@@ -11,27 +11,33 @@ import '../diary_view_model.dart';
 import 'diary_health_summary_card.dart';
 
 class StepsSummaryCard extends StatelessWidget {
-  const StepsSummaryCard({super.key});
+  const StepsSummaryCard({super.key, this.showEmptySkeleton = true});
+
+  final bool showEmptySkeleton;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     return Selector<
-        DiaryViewModel,
-        ({
-          bool isStepsWidgetLoading,
-          int? stepsForSelectedDay,
-          int targetSteps,
-          DateTime selectedDate,
-          bool showSkeleton,
-        })>(
+      DiaryViewModel,
+      ({
+        bool isStepsWidgetLoading,
+        int? stepsForSelectedDay,
+        int targetSteps,
+        DateTime selectedDate,
+        bool showSkeleton,
+      })
+    >(
       selector: (context, vm) => (
         isStepsWidgetLoading: vm.isStepsWidgetLoading,
         stepsForSelectedDay: vm.stepsForSelectedDay,
         targetSteps: vm.targetSteps,
         selectedDate: vm.selectedDate,
-        showSkeleton: !vm.hasDataForSelectedDate && !vm.isSelectedDateToday,
+        showSkeleton:
+            showEmptySkeleton &&
+            !vm.hasDataForSelectedDate &&
+            !vm.isSelectedDateToday,
       ),
       builder: (context, data, child) {
         if (data.isStepsWidgetLoading &&

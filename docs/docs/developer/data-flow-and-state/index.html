@@ -136,6 +136,7 @@
 <li><a href="../../user-guide/workout-history/index.html" class="sidebar-link">Review workout history</a></li>
 <li><a href="../../user-guide/training-plans/index.html" class="sidebar-link">Create and follow a training plan</a></li>
 <li><a href="../../user-guide/logging-food/index.html" class="sidebar-link">Log food and review calories and macronutrients</a></li>
+<li><a href="../../user-guide/wellbeing-diary/index.html" class="sidebar-link">Record wellbeing and symptoms</a></li>
 <li><a href="../../user-guide/food-catalogs/index.html" class="sidebar-link">Choose food catalog settings</a></li>
 <li><a href="../../user-guide/saved-meals/index.html" class="sidebar-link">Create and reuse recipes</a></li>
 <li><a href="../../user-guide/ai-meal-capture/index.html" class="sidebar-link">Configure and use AI Meal Capture</a></li>
@@ -183,6 +184,10 @@
 <h2 id="reads-and-writes" class="doc-h2">Reads and writes<a href="#reads-and-writes" class="header-anchor" aria-label="Link to section">#</a></h2>
 <p>Drift query watches rerun when relevant database tables change. Repository watch methods expose those results to consumers; view models map them into presentation state and notify listeners. For a concrete example, follow diary watch methods from their repository/data source to the screen's view model.</p>
 <p>Writes are asynchronous commands through repository APIs. A command may return an identifier, status, or computed result, so do not assume every write is <code>void</code> or that all resulting UI state arrives via a stream. A database watch is useful when multiple screens or services can change the same records; a local form may instead retain draft state until save.</p>
+<h2 id="wellbeing-entries" class="doc-h2">Wellbeing entries<a href="#wellbeing-entries" class="header-anchor" aria-label="Link to section">#</a></h2>
+<p><code>WellbeingRepository</code> stores events in <code>wellbeing_entries</code> (schema 51) and exposes all, selected-day and ongoing-entry watches. <code>kind</code> distinguishes complaints, bowel movements and ratings; optional symptom, severity, value, status, note and bowel fields hold category-specific data. Sleep quality is limited to one non-deleted entry per local wake-up day by repository writes.</p>
+<p><code>occurred_at</code> stores an instant for exact or approximate times. Day and day-part starts use local midnight plus <code>time_precision</code> and, for day parts, <code>day_part</code>; a day-part end uses a representative hour with <code>end_precision</code>. Compare imprecise times as ranges rather than treating those placeholders as exact. Night is conservatively treated as the whole named day. <code>duration_minutes</code> is used when an ended complaint has a duration instead of an end time. The diary and history use local calendar days. Full backups include the table; restoring an older backup without it produces an empty wellbeing diary.</p>
+<p>Editing and deleting use the entry's <code>updated_at</code> and status as an optimistic concurrency token. Drift stores timestamps at second precision, so each update, finish and undo advances the token by at least one second, even for rapid successive operations. A finish returns its revision to the undo action, which can only undo that exact finish if no later edit has occurred. The token can therefore be ahead of wall-clock time and must not be interpreted as the event time.</p>
 <h2 id="subscription-and-widget-lifetimes" class="doc-h2">Subscription and widget lifetimes<a href="#subscription-and-widget-lifetimes" class="header-anchor" aria-label="Link to section">#</a></h2>
 <p>The owner of a <code>StreamSubscription</code> must cancel it when its inputs change or its owner is disposed. When replacing a date- or filter-scoped query, guard against late events from the previous query; cancellation is asynchronous for <code>StreamSubscription.cancel()</code>, so the exact sequence and any generation guards should match the implementation. On disposal, cancel owned subscriptions and dispose owned notifiers/controllers. Do not dispose dependencies merely borrowed from Provider.</p>
 <p>Provider ownership matters: <code>ChangeNotifierProvider(create: ...)</code> owns and disposes the created notifier; <code>.value</code> exposes an existing object whose owner is elsewhere. <code>HomeWidgetSyncService</code>, for example, is created by the root provider and its registered provider disposer calls <code>dispose()</code>.</p>
@@ -208,6 +213,7 @@
       <!-- Right Table of Contents -->
       <aside class="docs-toc" aria-label="Table of contents"><div class="toc-sticky-box"><div class="toc-heading">On this page</div><ul class="toc-list">
 <li class="toc-item toc-item-l2"><a href="#reads-and-writes">Reads and writes</a></li>
+<li class="toc-item toc-item-l2"><a href="#wellbeing-entries">Wellbeing entries</a></li>
 <li class="toc-item toc-item-l2"><a href="#subscription-and-widget-lifetimes">Subscription and widget lifetimes</a></li>
 <li class="toc-item toc-item-l2"><a href="#async-ui-work">Async UI work</a></li>
 <li class="toc-item toc-item-l2"><a href="#where-to-trace-behavior">Where to trace behavior</a></li>

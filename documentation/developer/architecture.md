@@ -18,7 +18,7 @@ main()
 
 ## Persistence ownership
 
-`AppDatabase` is declared in `lib/data/drift_database.dart`; its current Drift schema version is **40** (`schemaVersion`). Production connections use SQLite. Feature repositories and local data sources provide the access boundary used by presentation and application code. `DatabaseHelper` in `lib/data/database_helper.dart` supplies the registered database and a testing injection path.
+`AppDatabase` is declared in `lib/data/drift_database.dart`; its current Drift schema version is **51** (`schemaVersion`). Production connections use SQLite. Feature repositories and local data sources provide the access boundary used by presentation and application code. `DatabaseHelper` in `lib/data/database_helper.dart` supplies the registered database and a testing injection path.
 
 Do not treat every piece of state as database state. Preferences such as selected display options use their owning services and storage; secrets use secure storage; transient screen state belongs to view models/widgets; platform health records remain owned by HealthKit or Health Connect. Backups are implemented separately by `BackupManager` and backup models. Trace the relevant feature before documenting a data owner's exact storage or retention.
 

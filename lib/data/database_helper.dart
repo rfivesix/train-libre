@@ -114,6 +114,7 @@ class DatabaseHelper {
         await dbInst.delete(dbInst.macroEntries).go();
         await dbInst.delete(dbInst.nutritionLogs).go();
         await dbInst.delete(dbInst.incompleteNutritionDays).go();
+        await dbInst.delete(dbInst.wellbeingEntries).go();
         await dbInst.customStatement('DELETE FROM off_products_archive');
         await dbInst.delete(dbInst.measurements).go();
         await dbInst.delete(dbInst.mealItems).go();

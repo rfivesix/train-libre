@@ -4,6 +4,23 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.8.0-beta.1] - 2026-12-02
+
+### Added
+- Added a wellbeing and symptom diary for recording symptoms, bowel movements, hunger, fullness, energy and sleep quality, with optional timing and notes.
+- Added ongoing-symptom actions and a filterable wellbeing history, plus local backup and restore, database migration, translations and a user guide.
+
+### Changed
+- Made empty diary days editable and refreshed the diary card layout and quick-action menu.
+- Updated Flutter dependency versions and generated documentation navigation.
+
+### Fixed
+- Preserved the selected diary day for retrospective wellbeing entries and rejected contradictory start and end times.
+- Protected wellbeing edits and undo actions from stale updates, and distinguished loading errors from an empty diary.
+- Updated glass preset handling and iOS slider keyboard focus for the current dependencies.
+- Dismissed the wellbeing completion message automatically and made its undo action visible against the snackbar background.
+- Aligned the empty wellbeing diary card with the other diary cards, placing its entry action inside the card.
+
 ## [1.7.1] - 2026-11-27
 
 ### Fixed

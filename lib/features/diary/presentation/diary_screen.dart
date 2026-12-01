@@ -7,6 +7,9 @@ import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
 
 import '../../../data/database_helper.dart';
+import '../../../data/drift_database.dart' show WellbeingEntry;
+import '../data/wellbeing_repository.dart';
+import 'wellbeing_diary.dart';
 import '../domain/models/daily_nutrition.dart';
 import 'dialogs/fluid_dialog_content.dart';
 import 'dialogs/macro_entry_form.dart';
@@ -116,6 +119,9 @@ class DiaryScreenState extends State<_DiaryScreenContent> {
   final ScrollController _scrollController = ScrollController();
   DateTime? _nutritionStatusDate;
   Stream<bool>? _nutritionStatus;
+  Stream<List<WellbeingEntry>>? _wellbeingDay;
+  late final Stream<List<WellbeingEntry>> _wellbeingActive =
+      WellbeingRepository().watchActive();
   bool _savingNutritionStatus = false;
 
   Future<void> _setIncompleteNutritionDay(
@@ -139,6 +145,7 @@ class DiaryScreenState extends State<_DiaryScreenContent> {
       if (mounted) setState(() => _savingNutritionStatus = false);
     }
   }
+
   DiaryViewModel get viewModel => context.read<DiaryViewModel>();
   ValueNotifier<DateTime> get selectedDateNotifier =>
       viewModel.selectedDateNotifier;
@@ -1033,15 +1040,25 @@ class DiaryScreenState extends State<_DiaryScreenContent> {
       _nutritionStatus = DatabaseHelper.instance.watchIncompleteNutritionDay(
         selectedDate,
       );
+      _wellbeingDay = WellbeingRepository().watchDay(selectedDate);
     }
     return StreamBuilder<bool>(
       stream: _nutritionStatus,
-      builder: (context, snapshot) => _buildDay(
-        context,
-        selectedDate,
-        snapshot.connectionState == ConnectionState.active
-            ? snapshot.data
-            : null,
+      builder: (context, snapshot) => StreamBuilder<List<WellbeingEntry>>(
+        key: ValueKey(selectedDate),
+        stream: _wellbeingDay,
+        builder: (context, daySnapshot) => StreamBuilder<List<WellbeingEntry>>(
+          stream: _wellbeingActive,
+          builder: (context, activeSnapshot) => _buildDay(
+            context,
+            selectedDate,
+            snapshot.connectionState == ConnectionState.active
+                ? snapshot.data
+                : null,
+            daySnapshot,
+            activeSnapshot,
+          ),
+        ),
       ),
     );
   }
@@ -1050,6 +1067,8 @@ class DiaryScreenState extends State<_DiaryScreenContent> {
     BuildContext context,
     DateTime selectedDate,
     bool? incomplete,
+    AsyncSnapshot<List<WellbeingEntry>> wellbeingEntries,
+    AsyncSnapshot<List<WellbeingEntry>> activeComplaints,
   ) {
     final isLoading = context.select<DiaryViewModel, bool>(
       (vm) => vm.isLoading,
@@ -1087,43 +1106,11 @@ class DiaryScreenState extends State<_DiaryScreenContent> {
       (vm) => vm.hasDataForSelectedDate,
     );
 
-    final showDayContent = hasDataForSelectedDate || incomplete == true;
     final isToday = selectedDate.isSameDate(DateTime.now());
     Widget weightCard() => WeightCard(date: selectedDate);
 
-    if (hasEverLoggedData == false && isToday && incomplete != true) {
-      return Column(
-        children: [
-          Padding(
-            padding: finalPadding.copyWith(bottom: 0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                weightCard(),
-                if (stepsEnabled) const StepsSummaryCard(),
-              ],
-            ),
-          ),
-          Expanded(
-            child: Padding(
-              padding: EdgeInsets.only(top: appBarHeight + basePadding.top),
-              child: ColdStartEmptyState(
-                icon: LucideIcons.notebook_pen,
-                title: l10n.emptyStateDiaryColdStartTitle,
-                subtitle: l10n.emptyStateDiaryColdStartSubtitle,
-                callToAction: l10n.emptyStateDiaryColdStartCallToAction,
-              ),
-            ),
-          ),
-        ],
-      );
-    }
-
-    // Today is a valid, initially empty diary. Showing the loading skeleton and
-    // the "no data" overlay there hides the actions a user needs to begin.
-    // Older empty days remain a gap in the historical record.
-    final bool showSkeleton =
-        (!showDayContent && !isToday) || isLoading || hasEverLoggedData == null;
+    // Empty days remain editable so entries can also be added retrospectively.
+    final bool showSkeleton = isLoading || hasEverLoggedData == null;
 
     Widget content = Skeletonizer(
       enabled: showSkeleton,
@@ -1137,6 +1124,10 @@ class DiaryScreenState extends State<_DiaryScreenContent> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  WellbeingEntriesState(
+                    snapshot: activeComplaints,
+                    builder: (entries) => WellbeingActiveCard(entries: entries),
+                  ),
                   Selector<
                     DiaryViewModel,
                     ({
@@ -1175,90 +1166,97 @@ class DiaryScreenState extends State<_DiaryScreenContent> {
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                              AppSectionHeader(
-                                title: l10n.today_overview_text,
-                                actionAlignment: CrossAxisAlignment.end,
-                                padding: incomplete == true
-                                    ? DesignConstants.sectionHeaderPadding.copyWith(
-                                        bottom: 0,
-                                      )
-                                    : null,
-                                action: !showSkeleton && incomplete != null
-                                    ? PlatformAdaptivePopupMenu<bool>(
-                                        autoAdjustToScreen: true,
-                                        enabled: !_savingNutritionStatus,
-                                        icon: Tooltip(
-                                          message: l10n.diaryNutritionDayOptions,
-                                          child: const SizedBox.square(
-                                            dimension: 44,
-                                            child: Align(
-                                              alignment: Alignment.bottomCenter,
-                                              child: Icon(
-                                                LucideIcons.ellipsis,
-                                                size: 20,
+                                AppSectionHeader(
+                                  title: l10n.today_overview_text,
+                                  actionAlignment: CrossAxisAlignment.end,
+                                  padding: incomplete == true
+                                      ? DesignConstants.sectionHeaderPadding
+                                            .copyWith(bottom: 0)
+                                      : null,
+                                  action: !showSkeleton && incomplete != null
+                                      ? PlatformAdaptivePopupMenu<bool>(
+                                          autoAdjustToScreen: true,
+                                          enabled: !_savingNutritionStatus,
+                                          icon: Tooltip(
+                                            message:
+                                                l10n.diaryNutritionDayOptions,
+                                            child: const SizedBox.square(
+                                              dimension: 44,
+                                              child: Align(
+                                                alignment:
+                                                    Alignment.bottomCenter,
+                                                child: Icon(
+                                                  LucideIcons.ellipsis,
+                                                  size: 20,
+                                                ),
                                               ),
                                             ),
                                           ),
-                                        ),
-                                        items: [
-                                          PlatformAdaptivePopupMenuItem(
-                                            value: !incomplete,
-                                            label: incomplete
-                                                ? l10n.diaryIncludeNutritionDay
-                                                : l10n.diaryMarkNutritionDayIncomplete,
-                                          ),
-                                        ],
-                                        onSelected: (value) =>
-                                            _setIncompleteNutritionDay(
-                                              selectedDate,
-                                              value,
+                                          items: [
+                                            PlatformAdaptivePopupMenuItem(
+                                              value: !incomplete,
+                                              label: incomplete
+                                                  ? l10n.diaryIncludeNutritionDay
+                                                  : l10n.diaryMarkNutritionDayIncomplete,
                                             ),
-                                      )
-                                    : null,
-                              ),
-                              if (incomplete == true) ...[
-                                Semantics(
-                                  liveRegion: true,
-                                  child: DiaryHealthSummaryCard(
-                                    title: l10n.diaryIncompleteDayTitle,
-                                    subtitle: l10n.diaryIncompleteDayDetail,
-                                    subtitleMaxLines: 1,
-                                    borderColor: Colors.orange.withValues(
-                                      alpha: Theme.of(context).brightness ==
-                                              Brightness.dark
-                                          ? 0.35
-                                          : 0.25,
-                                    ),
-                                    trailing: Tooltip(
-                                      message: l10n.diaryIncludeNutritionDay,
-                                      child: FilledButton(
-                                        onPressed: _savingNutritionStatus
-                                            ? null
-                                            : () => _setIncompleteNutritionDay(
+                                          ],
+                                          onSelected: (value) =>
+                                              _setIncompleteNutritionDay(
                                                 selectedDate,
-                                                false,
+                                                value,
                                               ),
-                                        style: FilledButton.styleFrom(
-                                          backgroundColor: Colors.orange,
-                                          foregroundColor: Colors.black,
-                                          minimumSize: const Size(44, 44),
-                                          padding: EdgeInsets.zero,
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius: BorderRadius.circular(
-                                              DesignConstants.borderRadiusM,
+                                        )
+                                      : null,
+                                ),
+                                if (incomplete == true) ...[
+                                  Semantics(
+                                    liveRegion: true,
+                                    child: DiaryHealthSummaryCard(
+                                      title: l10n.diaryIncompleteDayTitle,
+                                      subtitle: l10n.diaryIncompleteDayDetail,
+                                      subtitleMaxLines: 1,
+                                      borderColor: Colors.orange.withValues(
+                                        alpha:
+                                            Theme.of(context).brightness ==
+                                                Brightness.dark
+                                            ? 0.35
+                                            : 0.25,
+                                      ),
+                                      trailing: Tooltip(
+                                        message: l10n.diaryIncludeNutritionDay,
+                                        child: FilledButton(
+                                          onPressed: _savingNutritionStatus
+                                              ? null
+                                              : () =>
+                                                    _setIncompleteNutritionDay(
+                                                      selectedDate,
+                                                      false,
+                                                    ),
+                                          style: FilledButton.styleFrom(
+                                            backgroundColor: Colors.orange,
+                                            foregroundColor: Colors.black,
+                                            minimumSize: const Size(44, 44),
+                                            padding: EdgeInsets.zero,
+                                            shape: RoundedRectangleBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(
+                                                    DesignConstants
+                                                        .borderRadiusM,
+                                                  ),
                                             ),
                                           ),
-                                        ),
-                                        child: const Icon(
-                                          LucideIcons.rotate_ccw,
-                                          size: 20,
+                                          child: const Icon(
+                                            LucideIcons.rotate_ccw,
+                                            size: 20,
+                                          ),
                                         ),
                                       ),
                                     ),
                                   ),
-                                ),
-                                const SizedBox(height: DesignConstants.spacingXS),
-                              ],
+                                  const SizedBox(
+                                    height: DesignConstants.spacingXS,
+                                  ),
+                                ],
                               ],
                             ),
                           ),
@@ -1311,9 +1309,12 @@ class DiaryScreenState extends State<_DiaryScreenContent> {
                   ),
                   if (hasDataForSelectedDate || isToday || showSkeleton)
                     weightCard(),
-                  if (stepsEnabled) const StepsSummaryCard(),
-                  if (sleepEnabled) const SleepSummaryCard(),
-                  if (pulseEnabled) const PulseSummaryCard(),
+                  if (stepsEnabled)
+                    const StepsSummaryCard(showEmptySkeleton: false),
+                  if (sleepEnabled)
+                    const SleepSummaryCard(showEmptySkeleton: false),
+                  if (pulseEnabled)
+                    const PulseSummaryCard(showEmptySkeleton: false),
                   ManualPlanDiaryCard(
                     date: selectedDate,
                     fallback: hasWorkoutSummary || showSkeleton
@@ -1402,6 +1403,14 @@ class DiaryScreenState extends State<_DiaryScreenContent> {
                   const SizedBox(height: DesignConstants.spacingXL),
                   AppSectionHeader(title: l10n.protocol_today_capslock),
                   _buildTodaysLog(l10n),
+                  const SizedBox(height: DesignConstants.spacingXL),
+                  WellbeingEntriesState(
+                    snapshot: wellbeingEntries,
+                    builder: (entries) => WellbeingDiaryCard(
+                      date: selectedDate,
+                      entries: entries,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -1423,13 +1432,6 @@ class DiaryScreenState extends State<_DiaryScreenContent> {
         ],
       ),
     );
-
-    if (showSkeleton && !showDayContent && !isToday) {
-      content = ActiveGapOverlay(
-        message: l10n.emptyStateActiveGapOverlay,
-        background: content,
-      );
-    }
 
     return RefreshIndicator(
       onRefresh: () => syncHealthData(forceStepsRefresh: true),
@@ -1986,27 +1988,6 @@ class _MealCardState extends State<_MealCard> {
 
     return Selector<DiaryViewModel, List<TrackedFoodItem>>(
       selector: (context, vm) {
-        if (!vm.hasDataForSelectedDate && !vm.isSelectedDateToday) {
-          return [
-            TrackedFoodItem(
-              item: FoodItem(
-                name: 'Placeholder Food',
-                calories: 250,
-                protein: 10,
-                carbs: 30,
-                fat: 5,
-                barcode: 'dummy',
-                source: FoodItemSource.user,
-              ),
-              entry: FoodEntry(
-                barcode: 'dummy',
-                quantityInGrams: 100,
-                timestamp: DateTime.now(),
-                mealType: widget.mealKey,
-              ),
-            ),
-          ];
-        }
         return vm.entriesByMeal[widget.mealKey] ?? const [];
       },
       shouldRebuild: (prev, next) => !_listEquals(prev, next),
@@ -2387,16 +2368,6 @@ class _FluidsCardState extends State<_FluidsCard> {
 
     return Selector<DiaryViewModel, List<FluidEntry>>(
       selector: (context, vm) {
-        if (!vm.hasDataForSelectedDate && !vm.isSelectedDateToday) {
-          return [
-            FluidEntry(
-              timestamp: DateTime.now(),
-              quantityInMl: 250,
-              name: 'Water',
-              kcal: 0,
-            ),
-          ];
-        }
         return vm.fluidEntries;
       },
       shouldRebuild: (prev, next) => !_fluidListEquals(prev, next),

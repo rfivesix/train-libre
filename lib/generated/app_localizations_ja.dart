@@ -9508,4 +9508,366 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get rpeModerateEffort => '中程度';
+
+  @override
+  String get wbTitle => '体調';
+
+  @override
+  String get wbAdd => '記録を追加';
+
+  @override
+  String get wbEdit => '記録を編集';
+
+  @override
+  String get wbSave => '保存';
+
+  @override
+  String get wbDelete => '削除';
+
+  @override
+  String get wbKind => '何を記録しますか？';
+
+  @override
+  String get wbComplaint => '症状';
+
+  @override
+  String get wbBowel => '排便';
+
+  @override
+  String get wbAppetite => '空腹と満腹';
+
+  @override
+  String get wbEnergy => 'エネルギー';
+
+  @override
+  String get wbSleep => '睡眠の感じ';
+
+  @override
+  String get wbSymptom => 'どの症状ですか？';
+
+  @override
+  String get wbCustom => '独自の症状';
+
+  @override
+  String get wbMore => 'その他の症状';
+
+  @override
+  String get wbStrength => '強さ';
+
+  @override
+  String get wbUnknown => '未指定';
+
+  @override
+  String get wbMild => '軽い';
+
+  @override
+  String get wbModerate => '中程度';
+
+  @override
+  String get wbSevere => '強い';
+
+  @override
+  String get wbStart => '開始';
+
+  @override
+  String get wbStatus => '状態';
+
+  @override
+  String get wbOngoing => '継続中';
+
+  @override
+  String get wbEnded => '終了';
+
+  @override
+  String get wbDetails => '詳細';
+
+  @override
+  String get wbNote => 'メモ';
+
+  @override
+  String get wbDuration => '継続時間（分）';
+
+  @override
+  String get wbEnd => '終了';
+
+  @override
+  String get wbConsistency => '便の状態';
+
+  @override
+  String get wbUrgent => '切迫感';
+
+  @override
+  String get wbStraining => 'いきみ';
+
+  @override
+  String get wbExact => '正確';
+
+  @override
+  String get wbApproximate => 'おおよそ';
+
+  @override
+  String get wbPartOfDay => '時間帯';
+
+  @override
+  String get wbDateOnly => '日付のみ';
+
+  @override
+  String get wbMorning => '朝';
+
+  @override
+  String get wbNoon => '昼';
+
+  @override
+  String get wbAfternoon => '午後';
+
+  @override
+  String get wbEvening => '夕方';
+
+  @override
+  String get wbNight => '夜';
+
+  @override
+  String get wbHunger => '空腹';
+
+  @override
+  String get wbFullness => '満腹';
+
+  @override
+  String get wbNoHunger => '空腹なし';
+
+  @override
+  String get wbLittle => '少ない';
+
+  @override
+  String get wbHigh => '高い';
+
+  @override
+  String get wbVeryHigh => '非常に高い';
+
+  @override
+  String get wbVeryLow => '非常に低い';
+
+  @override
+  String get wbNotRested => '全く休めていない';
+
+  @override
+  String get wbSlightlyRested => 'あまり休めていない';
+
+  @override
+  String get wbPartlyRested => '少し休めた';
+
+  @override
+  String get wbWellRested => 'よく休めた';
+
+  @override
+  String get wbVeryRested => '十分に休めた';
+
+  @override
+  String get wbHard => '硬い';
+
+  @override
+  String get wbFormed => '形がある';
+
+  @override
+  String get wbSoft => '柔らかい';
+
+  @override
+  String get wbLiquid => '液状';
+
+  @override
+  String get wbBloating => '膨満感';
+
+  @override
+  String get wbAbdominalPain => '腹痛';
+
+  @override
+  String get wbDiscomfort => '満腹感';
+
+  @override
+  String get wbNausea => '吐き気';
+
+  @override
+  String get wbHeartburn => '胸やけ';
+
+  @override
+  String get wbDiarrhea => '下痢';
+
+  @override
+  String get wbConstipation => '便秘';
+
+  @override
+  String get wbHeadache => '頭痛';
+
+  @override
+  String get wbError => '保存できませんでした';
+
+  @override
+  String get wbRequired => '値を選択してください';
+
+  @override
+  String get wbInvalidEnd => '終了は開始より後にしてください';
+
+  @override
+  String get wellbeingTitle => '体調';
+
+  @override
+  String get wellbeingActiveTitle => '継続中の症状';
+
+  @override
+  String get wellbeingAdd => '記録を追加';
+
+  @override
+  String get wellbeingHistory => '履歴を見る';
+
+  @override
+  String get wellbeingEmpty => '記録なし';
+
+  @override
+  String get wellbeingOngoing => '継続中';
+
+  @override
+  String get wellbeingEnded => '終了';
+
+  @override
+  String get wellbeingEndNow => '今終了する';
+
+  @override
+  String get wellbeingUndo => '元に戻す';
+
+  @override
+  String get wellbeingEdit => '編集';
+
+  @override
+  String get wellbeingAll => 'すべて';
+
+  @override
+  String get wellbeingPeriod => '期間';
+
+  @override
+  String get wellbeingType => '記録の種類';
+
+  @override
+  String get wellbeingAllTime => '全期間';
+
+  @override
+  String get wellbeingNoResults => '該当する記録はありません';
+
+  @override
+  String wellbeingSince(String date) {
+    return '$dateから';
+  }
+
+  @override
+  String wellbeingFinishSuccess(String name) {
+    return '$nameを終了しました';
+  }
+
+  @override
+  String get wellbeingLoadError => '体調の記録を読み込めませんでした。';
+
+  @override
+  String get wellbeingSaveError => '記録を保存できませんでした';
+
+  @override
+  String get wellbeingDelete => '削除';
+
+  @override
+  String get wbSleepAlreadyExists => 'この日の睡眠の記録は既にあります。既存の記録を編集してください。';
+
+  @override
+  String get wbEditConflict => '記録が変更されました。もう一度開いてください。';
+
+  @override
+  String get wbFutureDate => '現在または過去の時刻を選択してください。';
+
+  @override
+  String get wbLogTitle => '体調を記録';
+
+  @override
+  String get wbNow => '今';
+
+  @override
+  String get wbTime => '時刻';
+
+  @override
+  String get wbWholeDay => '終日';
+
+  @override
+  String get wbQuestionHunger => '空腹感はどのくらいですか？';
+
+  @override
+  String get wbQuestionSatiety => '満腹感はどのくらいですか？';
+
+  @override
+  String get wbQuestionEnergy => 'エネルギーはどのくらいですか？';
+
+  @override
+  String get wbQuestionSleep => '目覚めのすっきり感は？';
+
+  @override
+  String get wbSelectRating => 'レベルを選択';
+
+  @override
+  String get wbWhenBowel => '排便はいつでしたか？';
+
+  @override
+  String get wbWhenFeeling => 'いつそのように感じましたか？';
+
+  @override
+  String get wbWhenSleep => 'いつ目が覚めましたか？';
+
+  @override
+  String get wbTapToChange => 'タップして変更';
+
+  @override
+  String get wbQuestionWhen => 'いつ始まりましたか？';
+
+  @override
+  String wbQuestionWhenItem(String name) {
+    return '$nameはいつ始まりましたか？';
+  }
+
+  @override
+  String get wbQuestionSeverity => '症状の強さはどのくらいですか？';
+
+  @override
+  String get wbQuestionStatus => '症状はまだ続いていますか？';
+
+  @override
+  String get wbQuestionBowel => '便の硬さはどのくらいでしたか？';
+
+  @override
+  String get wbQuestionKind => '体調について何を記録しますか？';
+
+  @override
+  String get wbRecent => '最近';
+
+  @override
+  String get wbSearchSymptom => '検索または入力…';
+
+  @override
+  String wbCreateSymptom(String name) {
+    return '+「$name」を作成';
+  }
+
+  @override
+  String get wbNone => 'なし';
+
+  @override
+  String get wbAssociatedFeatures => '関連する特徴';
+
+  @override
+  String get wbRating => '評価';
+
+  @override
+  String get wbAddNote => 'メモを追加…';
+
+  @override
+  String get wbPartShort => '時間帯';
+
+  @override
+  String get wbApply => '完了';
+
+  @override
+  String get wbApproximateShort => '約';
 }

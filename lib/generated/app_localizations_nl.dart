@@ -9983,4 +9983,369 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get rpeModerateEffort => 'Matig';
+
+  @override
+  String get wbTitle => 'Welzijn';
+
+  @override
+  String get wbAdd => 'Toevoegen';
+
+  @override
+  String get wbEdit => 'Bewerken';
+
+  @override
+  String get wbSave => 'Opslaan';
+
+  @override
+  String get wbDelete => 'Verwijderen';
+
+  @override
+  String get wbKind => 'Wat wil je bijhouden?';
+
+  @override
+  String get wbComplaint => 'Klacht';
+
+  @override
+  String get wbBowel => 'Ontlasting';
+
+  @override
+  String get wbAppetite => 'Honger en verzadiging';
+
+  @override
+  String get wbEnergy => 'Energie';
+
+  @override
+  String get wbSleep => 'Slaapgevoel';
+
+  @override
+  String get wbSymptom => 'Welke klacht?';
+
+  @override
+  String get wbCustom => 'Eigen klacht';
+
+  @override
+  String get wbMore => 'Meer klachten';
+
+  @override
+  String get wbStrength => 'Ernst';
+
+  @override
+  String get wbUnknown => 'Niet opgegeven';
+
+  @override
+  String get wbMild => 'Licht';
+
+  @override
+  String get wbModerate => 'Matig';
+
+  @override
+  String get wbSevere => 'Ernstig';
+
+  @override
+  String get wbStart => 'Begin';
+
+  @override
+  String get wbStatus => 'Status';
+
+  @override
+  String get wbOngoing => 'Nog aanwezig';
+
+  @override
+  String get wbEnded => 'Voorbij';
+
+  @override
+  String get wbDetails => 'Meer details';
+
+  @override
+  String get wbNote => 'Notitie';
+
+  @override
+  String get wbDuration => 'Duur in minuten';
+
+  @override
+  String get wbEnd => 'Einde';
+
+  @override
+  String get wbConsistency => 'Consistentie';
+
+  @override
+  String get wbUrgent => 'Aandrang';
+
+  @override
+  String get wbStraining => 'Persen';
+
+  @override
+  String get wbExact => 'Exact';
+
+  @override
+  String get wbApproximate => 'Ongeveer';
+
+  @override
+  String get wbPartOfDay => 'Dagdeel';
+
+  @override
+  String get wbDateOnly => 'Alleen datum';
+
+  @override
+  String get wbMorning => 'Ochtend';
+
+  @override
+  String get wbNoon => 'Middag';
+
+  @override
+  String get wbAfternoon => 'Namiddag';
+
+  @override
+  String get wbEvening => 'Avond';
+
+  @override
+  String get wbNight => 'Nacht';
+
+  @override
+  String get wbHunger => 'Honger';
+
+  @override
+  String get wbFullness => 'Verzadiging';
+
+  @override
+  String get wbNoHunger => 'Geen honger';
+
+  @override
+  String get wbLittle => 'Weinig';
+
+  @override
+  String get wbHigh => 'Hoog';
+
+  @override
+  String get wbVeryHigh => 'Zeer hoog';
+
+  @override
+  String get wbVeryLow => 'Zeer laag';
+
+  @override
+  String get wbNotRested => 'Niet uitgerust';
+
+  @override
+  String get wbSlightlyRested => 'Weinig uitgerust';
+
+  @override
+  String get wbPartlyRested => 'Gedeeltelijk uitgerust';
+
+  @override
+  String get wbWellRested => 'Goed uitgerust';
+
+  @override
+  String get wbVeryRested => 'Zeer uitgerust';
+
+  @override
+  String get wbHard => 'Hard';
+
+  @override
+  String get wbFormed => 'Gevormd';
+
+  @override
+  String get wbSoft => 'Zacht';
+
+  @override
+  String get wbLiquid => 'Vloeibaar';
+
+  @override
+  String get wbBloating => 'Opgeblazen gevoel';
+
+  @override
+  String get wbAbdominalPain => 'Buikpijn';
+
+  @override
+  String get wbDiscomfort => 'Vol gevoel';
+
+  @override
+  String get wbNausea => 'Misselijkheid';
+
+  @override
+  String get wbHeartburn => 'Brandend maagzuur';
+
+  @override
+  String get wbDiarrhea => 'Diarree';
+
+  @override
+  String get wbConstipation => 'Obstipatie';
+
+  @override
+  String get wbHeadache => 'Hoofdpijn';
+
+  @override
+  String get wbError => 'Opslaan mislukt';
+
+  @override
+  String get wbRequired => 'Selecteer een waarde';
+
+  @override
+  String get wbInvalidEnd => 'Het einde moet na het begin liggen';
+
+  @override
+  String get wellbeingTitle => 'Welzijn';
+
+  @override
+  String get wellbeingActiveTitle => 'Lopende klachten';
+
+  @override
+  String get wellbeingAdd => 'Toevoegen';
+
+  @override
+  String get wellbeingHistory => 'Geschiedenis bekijken';
+
+  @override
+  String get wellbeingEmpty => 'Geen gegevens';
+
+  @override
+  String get wellbeingOngoing => 'Nog aanwezig';
+
+  @override
+  String get wellbeingEnded => 'Voorbij';
+
+  @override
+  String get wellbeingEndNow => 'Nu beëindigen';
+
+  @override
+  String get wellbeingUndo => 'Ongedaan maken';
+
+  @override
+  String get wellbeingEdit => 'Bewerken';
+
+  @override
+  String get wellbeingAll => 'Alles';
+
+  @override
+  String get wellbeingPeriod => 'Periode';
+
+  @override
+  String get wellbeingType => 'Type registratie';
+
+  @override
+  String get wellbeingAllTime => 'Hele periode';
+
+  @override
+  String get wellbeingNoResults => 'Geen gegevens voor deze selectie';
+
+  @override
+  String wellbeingSince(String date) {
+    return 'Sinds $date';
+  }
+
+  @override
+  String wellbeingFinishSuccess(String name) {
+    return '$name beëindigd';
+  }
+
+  @override
+  String get wellbeingLoadError =>
+      'Welzijnsregistraties konden niet worden geladen.';
+
+  @override
+  String get wellbeingSaveError => 'Opslaan mislukt';
+
+  @override
+  String get wellbeingDelete => 'Verwijderen';
+
+  @override
+  String get wbSleepAlreadyExists =>
+      'Er bestaat al een slaapregistratie voor deze dag. Bewerk de bestaande registratie.';
+
+  @override
+  String get wbEditConflict =>
+      'Deze registratie is gewijzigd. Open deze opnieuw.';
+
+  @override
+  String get wbFutureDate => 'Kies een tijdstip in het verleden of het heden.';
+
+  @override
+  String get wbLogTitle => 'Welzijn registreren';
+
+  @override
+  String get wbNow => 'Nu';
+
+  @override
+  String get wbTime => 'Tijd';
+
+  @override
+  String get wbWholeDay => 'Hele dag';
+
+  @override
+  String get wbQuestionHunger => 'Hoeveel honger heb je?';
+
+  @override
+  String get wbQuestionSatiety => 'Hoe verzadigd voel je je?';
+
+  @override
+  String get wbQuestionEnergy => 'Hoe is je energie?';
+
+  @override
+  String get wbQuestionSleep => 'Hoe uitgerust werd je wakker?';
+
+  @override
+  String get wbSelectRating => 'Kies een niveau';
+
+  @override
+  String get wbWhenBowel => 'Wanneer had je ontlasting?';
+
+  @override
+  String get wbWhenFeeling => 'Wanneer voelde je je zo?';
+
+  @override
+  String get wbWhenSleep => 'Wanneer werd je wakker?';
+
+  @override
+  String get wbTapToChange => 'Tik om te wijzigen';
+
+  @override
+  String get wbQuestionWhen => 'Wanneer is het begonnen?';
+
+  @override
+  String wbQuestionWhenItem(String name) {
+    return 'Wanneer is $name begonnen?';
+  }
+
+  @override
+  String get wbQuestionSeverity => 'Hoe sterk is je klacht?';
+
+  @override
+  String get wbQuestionStatus => 'Heb je nog steeds last van je klacht?';
+
+  @override
+  String get wbQuestionBowel => 'Wat was de consistentie van je ontlasting?';
+
+  @override
+  String get wbQuestionKind => 'Wat wil je over je welzijn vastleggen?';
+
+  @override
+  String get wbRecent => 'Recent';
+
+  @override
+  String get wbSearchSymptom => 'Zoeken of zelf invoeren…';
+
+  @override
+  String wbCreateSymptom(String name) {
+    return '+ ‘$name’ aanmaken';
+  }
+
+  @override
+  String get wbNone => 'Geen';
+
+  @override
+  String get wbAssociatedFeatures => 'Kenmerken';
+
+  @override
+  String get wbRating => 'Beoordeling';
+
+  @override
+  String get wbAddNote => 'Notitie toevoegen…';
+
+  @override
+  String get wbPartShort => 'Dagdeel';
+
+  @override
+  String get wbApply => 'Klaar';
+
+  @override
+  String get wbApproximateShort => 'ca.';
 }

@@ -319,6 +319,15 @@ DOCS_STRUCTURE = [
                 "desc": "Log food in the Diary and understand calorie and macronutrient totals."
             },
             {
+                "id": "user-guide-wellbeing",
+                "title": "Record wellbeing and symptoms",
+                "slug": "wellbeing-diary",
+                "src_file": SRC_DOC_DIR / "user_guide" / "wellbeing_diary.md",
+                "out_dir": OUTPUT_DOCS_DIR / "user-guide" / "wellbeing-diary",
+                "url": "/docs/user-guide/wellbeing-diary/",
+                "desc": "Log wellbeing and symptoms, manage ongoing symptoms, and review history."
+            },
+            {
                 "id": "user-guide-food-catalogs",
                 "title": "Choose food catalog settings",
                 "slug": "food-catalogs",

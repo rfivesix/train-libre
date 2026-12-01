@@ -9966,4 +9966,370 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get rpeModerateEffort => 'Moderat';
+
+  @override
+  String get wbTitle => 'Befinden';
+
+  @override
+  String get wbAdd => 'Eintragen';
+
+  @override
+  String get wbEdit => 'Eintrag bearbeiten';
+
+  @override
+  String get wbSave => 'Speichern';
+
+  @override
+  String get wbDelete => 'Löschen';
+
+  @override
+  String get wbKind => 'Was möchtest du erfassen?';
+
+  @override
+  String get wbComplaint => 'Beschwerde';
+
+  @override
+  String get wbBowel => 'Stuhlgang';
+
+  @override
+  String get wbAppetite => 'Hunger & Sättigung';
+
+  @override
+  String get wbEnergy => 'Energie';
+
+  @override
+  String get wbSleep => 'Schlafgefühl';
+
+  @override
+  String get wbSymptom => 'Welche Beschwerde?';
+
+  @override
+  String get wbCustom => 'Eigene Beschwerde';
+
+  @override
+  String get wbMore => 'Weitere Beschwerden';
+
+  @override
+  String get wbStrength => 'Stärke';
+
+  @override
+  String get wbUnknown => 'Keine Angabe';
+
+  @override
+  String get wbMild => 'Leicht';
+
+  @override
+  String get wbModerate => 'Mittel';
+
+  @override
+  String get wbSevere => 'Stark';
+
+  @override
+  String get wbStart => 'Beginn';
+
+  @override
+  String get wbStatus => 'Status';
+
+  @override
+  String get wbOngoing => 'Läuft noch';
+
+  @override
+  String get wbEnded => 'Beendet';
+
+  @override
+  String get wbDetails => 'Weitere Angaben';
+
+  @override
+  String get wbNote => 'Notiz';
+
+  @override
+  String get wbDuration => 'Dauer in Minuten';
+
+  @override
+  String get wbEnd => 'Ende';
+
+  @override
+  String get wbConsistency => 'Konsistenz';
+
+  @override
+  String get wbUrgent => 'Dringlich';
+
+  @override
+  String get wbStraining => 'Pressen';
+
+  @override
+  String get wbExact => 'Genau';
+
+  @override
+  String get wbApproximate => 'Ungefähr';
+
+  @override
+  String get wbPartOfDay => 'Tagesabschnitt';
+
+  @override
+  String get wbDateOnly => 'Nur Datum';
+
+  @override
+  String get wbMorning => 'Morgens';
+
+  @override
+  String get wbNoon => 'Mittags';
+
+  @override
+  String get wbAfternoon => 'Nachmittags';
+
+  @override
+  String get wbEvening => 'Abends';
+
+  @override
+  String get wbNight => 'Nachts';
+
+  @override
+  String get wbHunger => 'Hunger';
+
+  @override
+  String get wbFullness => 'Sättigung';
+
+  @override
+  String get wbNoHunger => 'Kein Hunger';
+
+  @override
+  String get wbLittle => 'Wenig';
+
+  @override
+  String get wbHigh => 'Hoch';
+
+  @override
+  String get wbVeryHigh => 'Sehr hoch';
+
+  @override
+  String get wbVeryLow => 'Sehr niedrig';
+
+  @override
+  String get wbNotRested => 'Gar nicht erholt';
+
+  @override
+  String get wbSlightlyRested => 'Wenig erholt';
+
+  @override
+  String get wbPartlyRested => 'Teilweise erholt';
+
+  @override
+  String get wbWellRested => 'Gut erholt';
+
+  @override
+  String get wbVeryRested => 'Sehr erholt';
+
+  @override
+  String get wbHard => 'Hart';
+
+  @override
+  String get wbFormed => 'Geformt';
+
+  @override
+  String get wbSoft => 'Weich';
+
+  @override
+  String get wbLiquid => 'Flüssig';
+
+  @override
+  String get wbBloating => 'Blähungen';
+
+  @override
+  String get wbAbdominalPain => 'Bauchschmerzen';
+
+  @override
+  String get wbDiscomfort => 'Völlegefühl';
+
+  @override
+  String get wbNausea => 'Übelkeit';
+
+  @override
+  String get wbHeartburn => 'Sodbrennen';
+
+  @override
+  String get wbDiarrhea => 'Durchfall';
+
+  @override
+  String get wbConstipation => 'Verstopfung';
+
+  @override
+  String get wbHeadache => 'Kopfschmerzen';
+
+  @override
+  String get wbError => 'Fehler beim Speichern';
+
+  @override
+  String get wbRequired => 'Bitte einen Wert auswählen';
+
+  @override
+  String get wbInvalidEnd => 'Ende muss nach dem Beginn liegen';
+
+  @override
+  String get wellbeingTitle => 'Befinden';
+
+  @override
+  String get wellbeingActiveTitle => 'Aktuell laufende Beschwerden';
+
+  @override
+  String get wellbeingAdd => 'Eintragen';
+
+  @override
+  String get wellbeingHistory => 'Verlauf ansehen';
+
+  @override
+  String get wellbeingEmpty => 'Keine Einträge';
+
+  @override
+  String get wellbeingOngoing => 'Läuft noch';
+
+  @override
+  String get wellbeingEnded => 'Beendet';
+
+  @override
+  String get wellbeingEndNow => 'Jetzt beenden';
+
+  @override
+  String get wellbeingUndo => 'Rückgängig';
+
+  @override
+  String get wellbeingEdit => 'Bearbeiten';
+
+  @override
+  String get wellbeingAll => 'Alle';
+
+  @override
+  String get wellbeingPeriod => 'Zeitraum';
+
+  @override
+  String get wellbeingType => 'Eintragstyp';
+
+  @override
+  String get wellbeingAllTime => 'Gesamter Zeitraum';
+
+  @override
+  String get wellbeingNoResults => 'Keine Einträge für diese Auswahl';
+
+  @override
+  String wellbeingSince(String date) {
+    return 'Seit $date';
+  }
+
+  @override
+  String wellbeingFinishSuccess(String name) {
+    return '$name beendet';
+  }
+
+  @override
+  String get wellbeingLoadError =>
+      'Befindenseinträge konnten nicht geladen werden.';
+
+  @override
+  String get wellbeingSaveError => 'Eintrag konnte nicht gespeichert werden';
+
+  @override
+  String get wellbeingDelete => 'Löschen';
+
+  @override
+  String get wbSleepAlreadyExists =>
+      'Für diesen Tag gibt es bereits ein Schlafgefühl. Bitte bearbeite den vorhandenen Eintrag.';
+
+  @override
+  String get wbEditConflict =>
+      'Der Eintrag wurde zwischenzeitlich geändert. Öffne ihn erneut.';
+
+  @override
+  String get wbFutureDate =>
+      'Der Zeitpunkt muss in der Vergangenheit oder jetzt liegen.';
+
+  @override
+  String get wbLogTitle => 'Befinden eintragen';
+
+  @override
+  String get wbNow => 'Jetzt';
+
+  @override
+  String get wbTime => 'Uhrzeit';
+
+  @override
+  String get wbWholeDay => 'Ganzer Tag';
+
+  @override
+  String get wbQuestionHunger => 'Wie stark ist dein Hunger?';
+
+  @override
+  String get wbQuestionSatiety => 'Wie satt fühlst du dich?';
+
+  @override
+  String get wbQuestionEnergy => 'Wie hoch ist deine Energie?';
+
+  @override
+  String get wbQuestionSleep => 'Wie erholt bist du aufgewacht?';
+
+  @override
+  String get wbSelectRating => 'Wähle eine Stufe';
+
+  @override
+  String get wbWhenBowel => 'Wann war dein Stuhlgang?';
+
+  @override
+  String get wbWhenFeeling => 'Wann hast du dich so gefühlt?';
+
+  @override
+  String get wbWhenSleep => 'Wann bist du aufgewacht?';
+
+  @override
+  String get wbTapToChange => 'Zum Ändern tippen';
+
+  @override
+  String get wbQuestionWhen => 'Wann hat es begonnen?';
+
+  @override
+  String wbQuestionWhenItem(String name) {
+    return 'Wann hat $name begonnen?';
+  }
+
+  @override
+  String get wbQuestionSeverity => 'Wie stark ist deine Beschwerde?';
+
+  @override
+  String get wbQuestionStatus => 'Besteht deine Beschwerde noch?';
+
+  @override
+  String get wbQuestionBowel => 'Welche Konsistenz hatte dein Stuhlgang?';
+
+  @override
+  String get wbQuestionKind => 'Was möchtest du zu deinem Befinden festhalten?';
+
+  @override
+  String get wbRecent => 'Zuletzt';
+
+  @override
+  String get wbSearchSymptom => 'Suchen oder eigene eingeben…';
+
+  @override
+  String wbCreateSymptom(String name) {
+    return '+ „$name“ anlegen';
+  }
+
+  @override
+  String get wbNone => 'Keine';
+
+  @override
+  String get wbAssociatedFeatures => 'Begleitmerkmale';
+
+  @override
+  String get wbRating => 'Bewertung';
+
+  @override
+  String get wbAddNote => 'Notiz hinzufügen…';
+
+  @override
+  String get wbPartShort => 'Abschnitt';
+
+  @override
+  String get wbApply => 'Fertig';
+
+  @override
+  String get wbApproximateShort => 'ca.';
 }

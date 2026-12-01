@@ -33,7 +33,6 @@ import '../../../widgets/common/bottom_content_spacer.dart';
 import '../../../widgets/common/card_morph_route.dart';
 import '../../../widgets/common/common.dart';
 import '../../../widgets/common/summary_card.dart';
-import '../../../widgets/common/empty_states/card_empty_state_overlay.dart';
 import '../../app/presentation/widgets/glass_bottom_menu.dart';
 
 typedef _ManualPlanSummary = ({

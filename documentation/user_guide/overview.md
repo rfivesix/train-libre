@@ -45,6 +45,7 @@ Use this guide when you want to know how to complete a task in the app. For deta
 - [Read training statistics](training_statistics.md): Interpret Training Rhythm, personal bests, and Muscle Groups views.
 - [Read Body & Nutrition statistics](body_nutrition_statistics.md): Review weight and nutrition trends, coverage, and chart periods.
 - [Connect health data](health_data.md): Enable and sync steps, sleep, pulse, and body measurements.
+- [Record wellbeing and symptoms](wellbeing_diary.md): Log symptoms and wellbeing, manage ongoing symptoms, and review entries.
 
 ## Live Activities and Notifications
 

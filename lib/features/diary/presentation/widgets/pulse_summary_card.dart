@@ -14,7 +14,9 @@ import '../diary_view_model.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 
 class PulseSummaryCard extends StatelessWidget {
-  const PulseSummaryCard({super.key});
+  const PulseSummaryCard({super.key, this.showEmptySkeleton = true});
+
+  final bool showEmptySkeleton;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +34,10 @@ class PulseSummaryCard extends StatelessWidget {
       selector: (context, vm) => (
         pulseSummary: vm.pulseSummary,
         selectedDate: vm.selectedDate,
-        showSkeleton: !vm.hasDataForSelectedDate && !vm.isSelectedDateToday,
+        showSkeleton:
+            showEmptySkeleton &&
+            !vm.hasDataForSelectedDate &&
+            !vm.isSelectedDateToday,
       ),
       builder: (context, data, child) {
         final showSkeleton = data.showSkeleton;

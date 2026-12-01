@@ -11,7 +11,12 @@ import 'package:train_libre/features/workout/data/workout_photo_store.dart';
 import 'package:train_libre/core/infrastructure/backup_manager.dart';
 import 'package:train_libre/data/database_helper.dart';
 import 'package:train_libre/data/drift_database.dart'
-    show AppDatabase, ProductsCompanion, ExercisesCompanion;
+    show
+        AppDatabase,
+        ProductsCompanion,
+        ExercisesCompanion,
+        WellbeingEntriesCompanion;
+import 'package:train_libre/features/diary/data/wellbeing_repository.dart';
 import 'package:train_libre/features/diary/data/sources/product_local_data_source.dart';
 import 'package:train_libre/features/workout/data/sources/workout_local_data_source.dart';
 import 'package:train_libre/features/workout/data/manual_training_plan_repository.dart';
@@ -93,6 +98,105 @@ void main() {
     });
 
     test(
+      'wellbeing entries and active state survive backup and restore',
+      () async {
+        final repository = WellbeingRepository(db);
+        final start = DateTime(2026, 11, 26, 14, 30);
+        await repository.save(
+          WellbeingEntriesCompanion.insert(
+            kind: 'complaint',
+            occurredAt: start,
+            timePrecision: 'approx',
+            symptom: const drift.Value('custom symptom'),
+            severity: const drift.Value(2),
+            status: const drift.Value('active'),
+            note: const drift.Value('personal note'),
+          ),
+        );
+        final original = (await repository.watchAll().first).single;
+        final payload = await backupManager.generateBackupPayloadForTesting();
+        expect(payload['wellbeing_entries'], hasLength(1));
+        expect(
+          await backupManager.importBackupPayloadForTesting(payload),
+          isTrue,
+        );
+        final restored = (await repository.watchActive().first).single;
+        expect(restored.id, original.id);
+        expect(restored.symptom, 'custom symptom');
+        expect(restored.occurredAt, start);
+        expect(restored.timePrecision, 'approx');
+        expect(restored.severity, 2);
+        expect(restored.note, 'personal note');
+        final end = DateTime(2026, 11, 27, 15);
+        final revision = await repository.finish(restored.id, end);
+        expect(revision, isNotNull);
+        expect(await repository.finish(restored.id, end), isNull);
+        expect(
+          await repository.undoFinish(restored.id, end, revision!),
+          isTrue,
+        );
+        expect((await repository.watchActive().first).single.id, original.id);
+      },
+    );
+
+    test(
+      'wellbeing time precision, end and duration survive a backup',
+      () async {
+        final repo = WellbeingRepository(db);
+        final day = DateTime(2025, 3, 12);
+        await repo.save(
+          WellbeingEntriesCompanion.insert(
+            kind: 'complaint',
+            symptom: const drift.Value('headache'),
+            occurredAt: day,
+            timePrecision: 'part',
+            dayPart: const drift.Value('morning'),
+            status: const drift.Value('ended'),
+            endedAt: drift.Value(DateTime(2025, 3, 12, 15)),
+            endPrecision: const drift.Value('part'),
+          ),
+        );
+        await repo.save(
+          WellbeingEntriesCompanion.insert(
+            kind: 'complaint',
+            symptom: const drift.Value('nausea'),
+            occurredAt: day,
+            timePrecision: 'day',
+            status: const drift.Value('ended'),
+            durationMinutes: const drift.Value(35),
+          ),
+        );
+        final before = await repo.watchAll().first;
+        final payload = await backupManager.generateBackupPayloadForTesting();
+        expect(
+          await backupManager.importBackupPayloadForTesting(payload),
+          isTrue,
+        );
+        final after = await repo.watchAll().first;
+        expect(after.toSet(), before.toSet());
+      },
+    );
+
+    test('older backups without wellbeing restore successfully', () async {
+      final repo = WellbeingRepository(db);
+      await repo.save(
+        WellbeingEntriesCompanion.insert(
+          kind: 'hunger',
+          occurredAt: DateTime(2025, 3, 12),
+          timePrecision: 'day',
+          value: const drift.Value(3),
+        ),
+      );
+      final payload = await backupManager.generateBackupPayloadForTesting();
+      payload.remove('wellbeing_entries');
+      expect(
+        await backupManager.importBackupPayloadForTesting(payload),
+        isTrue,
+      );
+      expect(await repo.watchAll().first, isEmpty);
+    });
+
+    test(
       'manual plan revisions and occurrence history survive restore',
       () async {
         const workout = TrainingPlanDay(
@@ -171,24 +275,24 @@ void main() {
       final otherDay = DateTime(2026, 4, 2);
       await dbHelper.setIncompleteNutritionDay(otherDay, true);
 
-        final imported = await backupManager.importBackupPayloadForTesting(
-          payload,
-        );
-        expect(imported, isTrue);
+      final imported = await backupManager.importBackupPayloadForTesting(
+        payload,
+      );
+      expect(imported, isTrue);
 
-        final restoredMeals = await dbHelper.getMeals();
-        expect(restoredMeals.length, 1);
-        expect(restoredMeals.first['name'], 'Lunch Bowl');
-        expect(restoredMeals.first['notes'], 'High-carb pre-workout');
-        expect(restoredMeals.first['serving_count'], 2);
-        expect(restoredMeals.first['cooked_weight_in_grams'], 320);
+      final restoredMeals = await dbHelper.getMeals();
+      expect(restoredMeals.length, 1);
+      expect(restoredMeals.first['name'], 'Lunch Bowl');
+      expect(restoredMeals.first['notes'], 'High-carb pre-workout');
+      expect(restoredMeals.first['serving_count'], 2);
+      expect(restoredMeals.first['cooked_weight_in_grams'], 320);
 
-        final restoredItems = await dbHelper.getMealItems(
-          restoredMeals.first['id'] as int,
-        );
-        expect(restoredItems.length, 1);
-        expect(restoredItems.first['barcode'], 'base-apple');
-        expect(restoredItems.first['quantity_in_grams'], 180);
+      final restoredItems = await dbHelper.getMealItems(
+        restoredMeals.first['id'] as int,
+      );
+      expect(restoredItems.length, 1);
+      expect(restoredItems.first['barcode'], 'base-apple');
+      expect(restoredItems.first['quantity_in_grams'], 180);
 
       final restoredEntries = await dbHelper.getEntriesForDate(day);
       expect(restoredEntries.length, 1);

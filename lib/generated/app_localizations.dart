@@ -17366,6 +17366,714 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Moderate'**
   String get rpeModerateEffort;
+
+  /// No description provided for @wbTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wellbeing'**
+  String get wbTitle;
+
+  /// No description provided for @wbAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add entry'**
+  String get wbAdd;
+
+  /// No description provided for @wbEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit entry'**
+  String get wbEdit;
+
+  /// No description provided for @wbSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get wbSave;
+
+  /// No description provided for @wbDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get wbDelete;
+
+  /// No description provided for @wbKind.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like to track?'**
+  String get wbKind;
+
+  /// No description provided for @wbComplaint.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptom'**
+  String get wbComplaint;
+
+  /// No description provided for @wbBowel.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowel movement'**
+  String get wbBowel;
+
+  /// No description provided for @wbAppetite.
+  ///
+  /// In en, this message translates to:
+  /// **'Hunger & fullness'**
+  String get wbAppetite;
+
+  /// No description provided for @wbEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy'**
+  String get wbEnergy;
+
+  /// No description provided for @wbSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep quality'**
+  String get wbSleep;
+
+  /// No description provided for @wbSymptom.
+  ///
+  /// In en, this message translates to:
+  /// **'Which symptom?'**
+  String get wbSymptom;
+
+  /// No description provided for @wbCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom symptom'**
+  String get wbCustom;
+
+  /// No description provided for @wbMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More symptoms'**
+  String get wbMore;
+
+  /// No description provided for @wbStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Severity'**
+  String get wbStrength;
+
+  /// No description provided for @wbUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Not specified'**
+  String get wbUnknown;
+
+  /// No description provided for @wbMild.
+  ///
+  /// In en, this message translates to:
+  /// **'Mild'**
+  String get wbMild;
+
+  /// No description provided for @wbModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate'**
+  String get wbModerate;
+
+  /// No description provided for @wbSevere.
+  ///
+  /// In en, this message translates to:
+  /// **'Severe'**
+  String get wbSevere;
+
+  /// No description provided for @wbStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get wbStart;
+
+  /// No description provided for @wbStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get wbStatus;
+
+  /// No description provided for @wbOngoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ongoing'**
+  String get wbOngoing;
+
+  /// No description provided for @wbEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get wbEnded;
+
+  /// No description provided for @wbDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'More details'**
+  String get wbDetails;
+
+  /// No description provided for @wbNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get wbNote;
+
+  /// No description provided for @wbDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration in minutes'**
+  String get wbDuration;
+
+  /// No description provided for @wbEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get wbEnd;
+
+  /// No description provided for @wbConsistency.
+  ///
+  /// In en, this message translates to:
+  /// **'Consistency'**
+  String get wbConsistency;
+
+  /// No description provided for @wbUrgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent'**
+  String get wbUrgent;
+
+  /// No description provided for @wbStraining.
+  ///
+  /// In en, this message translates to:
+  /// **'Straining'**
+  String get wbStraining;
+
+  /// No description provided for @wbExact.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact'**
+  String get wbExact;
+
+  /// No description provided for @wbApproximate.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate'**
+  String get wbApproximate;
+
+  /// No description provided for @wbPartOfDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Time of day'**
+  String get wbPartOfDay;
+
+  /// No description provided for @wbDateOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Date only'**
+  String get wbDateOnly;
+
+  /// No description provided for @wbMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning'**
+  String get wbMorning;
+
+  /// No description provided for @wbNoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Midday'**
+  String get wbNoon;
+
+  /// No description provided for @wbAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Afternoon'**
+  String get wbAfternoon;
+
+  /// No description provided for @wbEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening'**
+  String get wbEvening;
+
+  /// No description provided for @wbNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Night'**
+  String get wbNight;
+
+  /// No description provided for @wbHunger.
+  ///
+  /// In en, this message translates to:
+  /// **'Hunger'**
+  String get wbHunger;
+
+  /// No description provided for @wbFullness.
+  ///
+  /// In en, this message translates to:
+  /// **'Fullness'**
+  String get wbFullness;
+
+  /// No description provided for @wbNoHunger.
+  ///
+  /// In en, this message translates to:
+  /// **'No hunger'**
+  String get wbNoHunger;
+
+  /// No description provided for @wbLittle.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get wbLittle;
+
+  /// No description provided for @wbHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get wbHigh;
+
+  /// No description provided for @wbVeryHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Very high'**
+  String get wbVeryHigh;
+
+  /// No description provided for @wbVeryLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Very low'**
+  String get wbVeryLow;
+
+  /// No description provided for @wbNotRested.
+  ///
+  /// In en, this message translates to:
+  /// **'Not rested'**
+  String get wbNotRested;
+
+  /// No description provided for @wbSlightlyRested.
+  ///
+  /// In en, this message translates to:
+  /// **'Slightly rested'**
+  String get wbSlightlyRested;
+
+  /// No description provided for @wbPartlyRested.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly rested'**
+  String get wbPartlyRested;
+
+  /// No description provided for @wbWellRested.
+  ///
+  /// In en, this message translates to:
+  /// **'Well rested'**
+  String get wbWellRested;
+
+  /// No description provided for @wbVeryRested.
+  ///
+  /// In en, this message translates to:
+  /// **'Very rested'**
+  String get wbVeryRested;
+
+  /// No description provided for @wbHard.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard'**
+  String get wbHard;
+
+  /// No description provided for @wbFormed.
+  ///
+  /// In en, this message translates to:
+  /// **'Formed'**
+  String get wbFormed;
+
+  /// No description provided for @wbSoft.
+  ///
+  /// In en, this message translates to:
+  /// **'Soft'**
+  String get wbSoft;
+
+  /// No description provided for @wbLiquid.
+  ///
+  /// In en, this message translates to:
+  /// **'Liquid'**
+  String get wbLiquid;
+
+  /// No description provided for @wbBloating.
+  ///
+  /// In en, this message translates to:
+  /// **'Bloating'**
+  String get wbBloating;
+
+  /// No description provided for @wbAbdominalPain.
+  ///
+  /// In en, this message translates to:
+  /// **'Abdominal pain'**
+  String get wbAbdominalPain;
+
+  /// No description provided for @wbDiscomfort.
+  ///
+  /// In en, this message translates to:
+  /// **'Fullness discomfort'**
+  String get wbDiscomfort;
+
+  /// No description provided for @wbNausea.
+  ///
+  /// In en, this message translates to:
+  /// **'Nausea'**
+  String get wbNausea;
+
+  /// No description provided for @wbHeartburn.
+  ///
+  /// In en, this message translates to:
+  /// **'Heartburn'**
+  String get wbHeartburn;
+
+  /// No description provided for @wbDiarrhea.
+  ///
+  /// In en, this message translates to:
+  /// **'Diarrhea'**
+  String get wbDiarrhea;
+
+  /// No description provided for @wbConstipation.
+  ///
+  /// In en, this message translates to:
+  /// **'Constipation'**
+  String get wbConstipation;
+
+  /// No description provided for @wbHeadache.
+  ///
+  /// In en, this message translates to:
+  /// **'Headache'**
+  String get wbHeadache;
+
+  /// No description provided for @wbError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save entry'**
+  String get wbError;
+
+  /// No description provided for @wbRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a value'**
+  String get wbRequired;
+
+  /// No description provided for @wbInvalidEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End must be after start'**
+  String get wbInvalidEnd;
+
+  /// No description provided for @wellbeingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wellbeing'**
+  String get wellbeingTitle;
+
+  /// No description provided for @wellbeingActiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ongoing symptoms'**
+  String get wellbeingActiveTitle;
+
+  /// No description provided for @wellbeingAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add entry'**
+  String get wellbeingAdd;
+
+  /// No description provided for @wellbeingHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'View history'**
+  String get wellbeingHistory;
+
+  /// No description provided for @wellbeingEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No entries'**
+  String get wellbeingEmpty;
+
+  /// No description provided for @wellbeingOngoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ongoing'**
+  String get wellbeingOngoing;
+
+  /// No description provided for @wellbeingEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get wellbeingEnded;
+
+  /// No description provided for @wellbeingEndNow.
+  ///
+  /// In en, this message translates to:
+  /// **'End now'**
+  String get wellbeingEndNow;
+
+  /// No description provided for @wellbeingUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get wellbeingUndo;
+
+  /// No description provided for @wellbeingEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get wellbeingEdit;
+
+  /// No description provided for @wellbeingAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get wellbeingAll;
+
+  /// No description provided for @wellbeingPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get wellbeingPeriod;
+
+  /// No description provided for @wellbeingType.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry type'**
+  String get wellbeingType;
+
+  /// No description provided for @wellbeingAllTime.
+  ///
+  /// In en, this message translates to:
+  /// **'All time'**
+  String get wellbeingAllTime;
+
+  /// No description provided for @wellbeingNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No entries for this selection'**
+  String get wellbeingNoResults;
+
+  /// No description provided for @wellbeingSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {date}'**
+  String wellbeingSince(String date);
+
+  /// No description provided for @wellbeingFinishSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} ended'**
+  String wellbeingFinishSuccess(String name);
+
+  /// No description provided for @wellbeingLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load wellbeing entries.'**
+  String get wellbeingLoadError;
+
+  /// No description provided for @wellbeingSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save entry'**
+  String get wellbeingSaveError;
+
+  /// No description provided for @wellbeingDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get wellbeingDelete;
+
+  /// No description provided for @wbSleepAlreadyExists.
+  ///
+  /// In en, this message translates to:
+  /// **'There is already a sleep quality entry for this day. Please edit the existing entry.'**
+  String get wbSleepAlreadyExists;
+
+  /// No description provided for @wbEditConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'This entry has changed. Open it again.'**
+  String get wbEditConflict;
+
+  /// No description provided for @wbFutureDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time in the past or the present.'**
+  String get wbFutureDate;
+
+  /// No description provided for @wbLogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log wellbeing'**
+  String get wbLogTitle;
+
+  /// No description provided for @wbNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get wbNow;
+
+  /// No description provided for @wbTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get wbTime;
+
+  /// No description provided for @wbWholeDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole day'**
+  String get wbWholeDay;
+
+  /// No description provided for @wbQuestionHunger.
+  ///
+  /// In en, this message translates to:
+  /// **'How hungry are you?'**
+  String get wbQuestionHunger;
+
+  /// No description provided for @wbQuestionSatiety.
+  ///
+  /// In en, this message translates to:
+  /// **'How full do you feel?'**
+  String get wbQuestionSatiety;
+
+  /// No description provided for @wbQuestionEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'How is your energy?'**
+  String get wbQuestionEnergy;
+
+  /// No description provided for @wbQuestionSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'How rested did you wake up?'**
+  String get wbQuestionSleep;
+
+  /// No description provided for @wbSelectRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a level'**
+  String get wbSelectRating;
+
+  /// No description provided for @wbWhenBowel.
+  ///
+  /// In en, this message translates to:
+  /// **'When was your bowel movement?'**
+  String get wbWhenBowel;
+
+  /// No description provided for @wbWhenFeeling.
+  ///
+  /// In en, this message translates to:
+  /// **'When did you feel this way?'**
+  String get wbWhenFeeling;
+
+  /// No description provided for @wbWhenSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'When did you wake up?'**
+  String get wbWhenSleep;
+
+  /// No description provided for @wbTapToChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to change'**
+  String get wbTapToChange;
+
+  /// No description provided for @wbQuestionWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'When did it start?'**
+  String get wbQuestionWhen;
+
+  /// No description provided for @wbQuestionWhenItem.
+  ///
+  /// In en, this message translates to:
+  /// **'When did {name} start?'**
+  String wbQuestionWhenItem(String name);
+
+  /// No description provided for @wbQuestionSeverity.
+  ///
+  /// In en, this message translates to:
+  /// **'How severe is your symptom?'**
+  String get wbQuestionSeverity;
+
+  /// No description provided for @wbQuestionStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Is your symptom still ongoing?'**
+  String get wbQuestionStatus;
+
+  /// No description provided for @wbQuestionBowel.
+  ///
+  /// In en, this message translates to:
+  /// **'What was the consistency of your bowel movement?'**
+  String get wbQuestionBowel;
+
+  /// No description provided for @wbQuestionKind.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like to record about how you feel?'**
+  String get wbQuestionKind;
+
+  /// No description provided for @wbRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get wbRecent;
+
+  /// No description provided for @wbSearchSymptom.
+  ///
+  /// In en, this message translates to:
+  /// **'Search or enter your own…'**
+  String get wbSearchSymptom;
+
+  /// No description provided for @wbCreateSymptom.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Create “{name}”'**
+  String wbCreateSymptom(String name);
+
+  /// No description provided for @wbNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get wbNone;
+
+  /// No description provided for @wbAssociatedFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'Associated features'**
+  String get wbAssociatedFeatures;
+
+  /// No description provided for @wbRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get wbRating;
+
+  /// No description provided for @wbAddNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note…'**
+  String get wbAddNote;
+
+  /// No description provided for @wbPartShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Day part'**
+  String get wbPartShort;
+
+  /// No description provided for @wbApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get wbApply;
+
+  /// No description provided for @wbApproximateShort.
+  ///
+  /// In en, this message translates to:
+  /// **'about'**
+  String get wbApproximateShort;
 }
 
 class _AppLocalizationsDelegate

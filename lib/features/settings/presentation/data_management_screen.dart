@@ -793,8 +793,9 @@ class _DataManagementScreenState extends State<DataManagementScreen> {
     }
 
     // Non-Android fallback: directory path picker.
-    final path = await FilePicker.getDirectoryPath();
-    if (path == null) return;
+    final directory = await FilePicker.pickDirectory();
+    if (directory == null) return;
+    final path = directory.toFilePath();
     await prefs.setString('auto_backup_dir', path);
     await prefs.remove('auto_backup_tree_uri');
     setState(() => _autoBackupDir = path);

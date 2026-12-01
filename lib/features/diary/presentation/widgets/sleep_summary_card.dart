@@ -15,7 +15,9 @@ import '../diary_view_model.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 
 class SleepSummaryCard extends StatelessWidget {
-  const SleepSummaryCard({super.key});
+  const SleepSummaryCard({super.key, this.showEmptySkeleton = true});
+
+  final bool showEmptySkeleton;
 
   String _formatSleepDuration(Duration value) {
     final hours = value.inHours;
@@ -29,16 +31,20 @@ class SleepSummaryCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return Selector<
-        DiaryViewModel,
-        ({
-          SleepDayOverviewData? sleepOverview,
-          DateTime selectedDate,
-          bool showSkeleton,
-        })>(
+      DiaryViewModel,
+      ({
+        SleepDayOverviewData? sleepOverview,
+        DateTime selectedDate,
+        bool showSkeleton,
+      })
+    >(
       selector: (context, vm) => (
         sleepOverview: vm.sleepOverview,
         selectedDate: vm.selectedDate,
-        showSkeleton: !vm.hasDataForSelectedDate && !vm.isSelectedDateToday,
+        showSkeleton:
+            showEmptySkeleton &&
+            !vm.hasDataForSelectedDate &&
+            !vm.isSelectedDateToday,
       ),
       builder: (context, data, child) {
         final showSkeleton = data.showSkeleton;

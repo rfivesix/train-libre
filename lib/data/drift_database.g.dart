@@ -36178,6 +36178,1058 @@ class TrainingPlanOccurrencesCompanion
   }
 }
 
+class $WellbeingEntriesTable extends WellbeingEntries
+    with TableInfo<$WellbeingEntriesTable, WellbeingEntry> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $WellbeingEntriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _localIdMeta = const VerificationMeta(
+    'localId',
+  );
+  @override
+  late final GeneratedColumn<int> localId = GeneratedColumn<int>(
+    'local_id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+    clientDefault: () => const Uuid().v4(),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _symptomMeta = const VerificationMeta(
+    'symptom',
+  );
+  @override
+  late final GeneratedColumn<String> symptom = GeneratedColumn<String>(
+    'symptom',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _occurredAtMeta = const VerificationMeta(
+    'occurredAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> occurredAt = GeneratedColumn<DateTime>(
+    'occurred_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _timePrecisionMeta = const VerificationMeta(
+    'timePrecision',
+  );
+  @override
+  late final GeneratedColumn<String> timePrecision = GeneratedColumn<String>(
+    'time_precision',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dayPartMeta = const VerificationMeta(
+    'dayPart',
+  );
+  @override
+  late final GeneratedColumn<String> dayPart = GeneratedColumn<String>(
+    'day_part',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _severityMeta = const VerificationMeta(
+    'severity',
+  );
+  @override
+  late final GeneratedColumn<int> severity = GeneratedColumn<int>(
+    'severity',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _valueMeta = const VerificationMeta('value');
+  @override
+  late final GeneratedColumn<int> value = GeneratedColumn<int>(
+    'value',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _endedAtMeta = const VerificationMeta(
+    'endedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> endedAt = GeneratedColumn<DateTime>(
+    'ended_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _endPrecisionMeta = const VerificationMeta(
+    'endPrecision',
+  );
+  @override
+  late final GeneratedColumn<String> endPrecision = GeneratedColumn<String>(
+    'end_precision',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _durationMinutesMeta = const VerificationMeta(
+    'durationMinutes',
+  );
+  @override
+  late final GeneratedColumn<int> durationMinutes = GeneratedColumn<int>(
+    'duration_minutes',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _urgencyMeta = const VerificationMeta(
+    'urgency',
+  );
+  @override
+  late final GeneratedColumn<bool> urgency = GeneratedColumn<bool>(
+    'urgency',
+    aliasedName,
+    true,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("urgency" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _strainingMeta = const VerificationMeta(
+    'straining',
+  );
+  @override
+  late final GeneratedColumn<bool> straining = GeneratedColumn<bool>(
+    'straining',
+    aliasedName,
+    true,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("straining" IN (0, 1))',
+    ),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    localId,
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    kind,
+    symptom,
+    occurredAt,
+    timePrecision,
+    dayPart,
+    severity,
+    value,
+    status,
+    endedAt,
+    endPrecision,
+    durationMinutes,
+    note,
+    urgency,
+    straining,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'wellbeing_entries';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<WellbeingEntry> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('local_id')) {
+      context.handle(
+        _localIdMeta,
+        localId.isAcceptableOrUnknown(data['local_id']!, _localIdMeta),
+      );
+    }
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('symptom')) {
+      context.handle(
+        _symptomMeta,
+        symptom.isAcceptableOrUnknown(data['symptom']!, _symptomMeta),
+      );
+    }
+    if (data.containsKey('occurred_at')) {
+      context.handle(
+        _occurredAtMeta,
+        occurredAt.isAcceptableOrUnknown(data['occurred_at']!, _occurredAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_occurredAtMeta);
+    }
+    if (data.containsKey('time_precision')) {
+      context.handle(
+        _timePrecisionMeta,
+        timePrecision.isAcceptableOrUnknown(
+          data['time_precision']!,
+          _timePrecisionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_timePrecisionMeta);
+    }
+    if (data.containsKey('day_part')) {
+      context.handle(
+        _dayPartMeta,
+        dayPart.isAcceptableOrUnknown(data['day_part']!, _dayPartMeta),
+      );
+    }
+    if (data.containsKey('severity')) {
+      context.handle(
+        _severityMeta,
+        severity.isAcceptableOrUnknown(data['severity']!, _severityMeta),
+      );
+    }
+    if (data.containsKey('value')) {
+      context.handle(
+        _valueMeta,
+        value.isAcceptableOrUnknown(data['value']!, _valueMeta),
+      );
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    }
+    if (data.containsKey('ended_at')) {
+      context.handle(
+        _endedAtMeta,
+        endedAt.isAcceptableOrUnknown(data['ended_at']!, _endedAtMeta),
+      );
+    }
+    if (data.containsKey('end_precision')) {
+      context.handle(
+        _endPrecisionMeta,
+        endPrecision.isAcceptableOrUnknown(
+          data['end_precision']!,
+          _endPrecisionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('duration_minutes')) {
+      context.handle(
+        _durationMinutesMeta,
+        durationMinutes.isAcceptableOrUnknown(
+          data['duration_minutes']!,
+          _durationMinutesMeta,
+        ),
+      );
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('urgency')) {
+      context.handle(
+        _urgencyMeta,
+        urgency.isAcceptableOrUnknown(data['urgency']!, _urgencyMeta),
+      );
+    }
+    if (data.containsKey('straining')) {
+      context.handle(
+        _strainingMeta,
+        straining.isAcceptableOrUnknown(data['straining']!, _strainingMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {localId};
+  @override
+  WellbeingEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return WellbeingEntry(
+      localId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}local_id'],
+      )!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      symptom: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}symptom'],
+      ),
+      occurredAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}occurred_at'],
+      )!,
+      timePrecision: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}time_precision'],
+      )!,
+      dayPart: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}day_part'],
+      ),
+      severity: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}severity'],
+      ),
+      value: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}value'],
+      ),
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      ),
+      endedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}ended_at'],
+      ),
+      endPrecision: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}end_precision'],
+      ),
+      durationMinutes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}duration_minutes'],
+      ),
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+      urgency: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}urgency'],
+      ),
+      straining: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}straining'],
+      ),
+    );
+  }
+
+  @override
+  $WellbeingEntriesTable createAlias(String alias) {
+    return $WellbeingEntriesTable(attachedDatabase, alias);
+  }
+}
+
+class WellbeingEntry extends DataClass implements Insertable<WellbeingEntry> {
+  final int localId;
+  final String id;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  final String kind;
+  final String? symptom;
+  final DateTime occurredAt;
+  final String timePrecision;
+  final String? dayPart;
+  final int? severity;
+  final int? value;
+  final String? status;
+  final DateTime? endedAt;
+  final String? endPrecision;
+  final int? durationMinutes;
+  final String? note;
+  final bool? urgency;
+  final bool? straining;
+  const WellbeingEntry({
+    required this.localId,
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.kind,
+    this.symptom,
+    required this.occurredAt,
+    required this.timePrecision,
+    this.dayPart,
+    this.severity,
+    this.value,
+    this.status,
+    this.endedAt,
+    this.endPrecision,
+    this.durationMinutes,
+    this.note,
+    this.urgency,
+    this.straining,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['local_id'] = Variable<int>(localId);
+    map['id'] = Variable<String>(id);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    map['kind'] = Variable<String>(kind);
+    if (!nullToAbsent || symptom != null) {
+      map['symptom'] = Variable<String>(symptom);
+    }
+    map['occurred_at'] = Variable<DateTime>(occurredAt);
+    map['time_precision'] = Variable<String>(timePrecision);
+    if (!nullToAbsent || dayPart != null) {
+      map['day_part'] = Variable<String>(dayPart);
+    }
+    if (!nullToAbsent || severity != null) {
+      map['severity'] = Variable<int>(severity);
+    }
+    if (!nullToAbsent || value != null) {
+      map['value'] = Variable<int>(value);
+    }
+    if (!nullToAbsent || status != null) {
+      map['status'] = Variable<String>(status);
+    }
+    if (!nullToAbsent || endedAt != null) {
+      map['ended_at'] = Variable<DateTime>(endedAt);
+    }
+    if (!nullToAbsent || endPrecision != null) {
+      map['end_precision'] = Variable<String>(endPrecision);
+    }
+    if (!nullToAbsent || durationMinutes != null) {
+      map['duration_minutes'] = Variable<int>(durationMinutes);
+    }
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    if (!nullToAbsent || urgency != null) {
+      map['urgency'] = Variable<bool>(urgency);
+    }
+    if (!nullToAbsent || straining != null) {
+      map['straining'] = Variable<bool>(straining);
+    }
+    return map;
+  }
+
+  WellbeingEntriesCompanion toCompanion(bool nullToAbsent) {
+    return WellbeingEntriesCompanion(
+      localId: Value(localId),
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      kind: Value(kind),
+      symptom: symptom == null && nullToAbsent
+          ? const Value.absent()
+          : Value(symptom),
+      occurredAt: Value(occurredAt),
+      timePrecision: Value(timePrecision),
+      dayPart: dayPart == null && nullToAbsent
+          ? const Value.absent()
+          : Value(dayPart),
+      severity: severity == null && nullToAbsent
+          ? const Value.absent()
+          : Value(severity),
+      value: value == null && nullToAbsent
+          ? const Value.absent()
+          : Value(value),
+      status: status == null && nullToAbsent
+          ? const Value.absent()
+          : Value(status),
+      endedAt: endedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(endedAt),
+      endPrecision: endPrecision == null && nullToAbsent
+          ? const Value.absent()
+          : Value(endPrecision),
+      durationMinutes: durationMinutes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(durationMinutes),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+      urgency: urgency == null && nullToAbsent
+          ? const Value.absent()
+          : Value(urgency),
+      straining: straining == null && nullToAbsent
+          ? const Value.absent()
+          : Value(straining),
+    );
+  }
+
+  factory WellbeingEntry.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return WellbeingEntry(
+      localId: serializer.fromJson<int>(json['localId']),
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      kind: serializer.fromJson<String>(json['kind']),
+      symptom: serializer.fromJson<String?>(json['symptom']),
+      occurredAt: serializer.fromJson<DateTime>(json['occurredAt']),
+      timePrecision: serializer.fromJson<String>(json['timePrecision']),
+      dayPart: serializer.fromJson<String?>(json['dayPart']),
+      severity: serializer.fromJson<int?>(json['severity']),
+      value: serializer.fromJson<int?>(json['value']),
+      status: serializer.fromJson<String?>(json['status']),
+      endedAt: serializer.fromJson<DateTime?>(json['endedAt']),
+      endPrecision: serializer.fromJson<String?>(json['endPrecision']),
+      durationMinutes: serializer.fromJson<int?>(json['durationMinutes']),
+      note: serializer.fromJson<String?>(json['note']),
+      urgency: serializer.fromJson<bool?>(json['urgency']),
+      straining: serializer.fromJson<bool?>(json['straining']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'localId': serializer.toJson<int>(localId),
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'kind': serializer.toJson<String>(kind),
+      'symptom': serializer.toJson<String?>(symptom),
+      'occurredAt': serializer.toJson<DateTime>(occurredAt),
+      'timePrecision': serializer.toJson<String>(timePrecision),
+      'dayPart': serializer.toJson<String?>(dayPart),
+      'severity': serializer.toJson<int?>(severity),
+      'value': serializer.toJson<int?>(value),
+      'status': serializer.toJson<String?>(status),
+      'endedAt': serializer.toJson<DateTime?>(endedAt),
+      'endPrecision': serializer.toJson<String?>(endPrecision),
+      'durationMinutes': serializer.toJson<int?>(durationMinutes),
+      'note': serializer.toJson<String?>(note),
+      'urgency': serializer.toJson<bool?>(urgency),
+      'straining': serializer.toJson<bool?>(straining),
+    };
+  }
+
+  WellbeingEntry copyWith({
+    int? localId,
+    String? id,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+    String? kind,
+    Value<String?> symptom = const Value.absent(),
+    DateTime? occurredAt,
+    String? timePrecision,
+    Value<String?> dayPart = const Value.absent(),
+    Value<int?> severity = const Value.absent(),
+    Value<int?> value = const Value.absent(),
+    Value<String?> status = const Value.absent(),
+    Value<DateTime?> endedAt = const Value.absent(),
+    Value<String?> endPrecision = const Value.absent(),
+    Value<int?> durationMinutes = const Value.absent(),
+    Value<String?> note = const Value.absent(),
+    Value<bool?> urgency = const Value.absent(),
+    Value<bool?> straining = const Value.absent(),
+  }) => WellbeingEntry(
+    localId: localId ?? this.localId,
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    kind: kind ?? this.kind,
+    symptom: symptom.present ? symptom.value : this.symptom,
+    occurredAt: occurredAt ?? this.occurredAt,
+    timePrecision: timePrecision ?? this.timePrecision,
+    dayPart: dayPart.present ? dayPart.value : this.dayPart,
+    severity: severity.present ? severity.value : this.severity,
+    value: value.present ? value.value : this.value,
+    status: status.present ? status.value : this.status,
+    endedAt: endedAt.present ? endedAt.value : this.endedAt,
+    endPrecision: endPrecision.present ? endPrecision.value : this.endPrecision,
+    durationMinutes: durationMinutes.present
+        ? durationMinutes.value
+        : this.durationMinutes,
+    note: note.present ? note.value : this.note,
+    urgency: urgency.present ? urgency.value : this.urgency,
+    straining: straining.present ? straining.value : this.straining,
+  );
+  WellbeingEntry copyWithCompanion(WellbeingEntriesCompanion data) {
+    return WellbeingEntry(
+      localId: data.localId.present ? data.localId.value : this.localId,
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      symptom: data.symptom.present ? data.symptom.value : this.symptom,
+      occurredAt: data.occurredAt.present
+          ? data.occurredAt.value
+          : this.occurredAt,
+      timePrecision: data.timePrecision.present
+          ? data.timePrecision.value
+          : this.timePrecision,
+      dayPart: data.dayPart.present ? data.dayPart.value : this.dayPart,
+      severity: data.severity.present ? data.severity.value : this.severity,
+      value: data.value.present ? data.value.value : this.value,
+      status: data.status.present ? data.status.value : this.status,
+      endedAt: data.endedAt.present ? data.endedAt.value : this.endedAt,
+      endPrecision: data.endPrecision.present
+          ? data.endPrecision.value
+          : this.endPrecision,
+      durationMinutes: data.durationMinutes.present
+          ? data.durationMinutes.value
+          : this.durationMinutes,
+      note: data.note.present ? data.note.value : this.note,
+      urgency: data.urgency.present ? data.urgency.value : this.urgency,
+      straining: data.straining.present ? data.straining.value : this.straining,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WellbeingEntry(')
+          ..write('localId: $localId, ')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('kind: $kind, ')
+          ..write('symptom: $symptom, ')
+          ..write('occurredAt: $occurredAt, ')
+          ..write('timePrecision: $timePrecision, ')
+          ..write('dayPart: $dayPart, ')
+          ..write('severity: $severity, ')
+          ..write('value: $value, ')
+          ..write('status: $status, ')
+          ..write('endedAt: $endedAt, ')
+          ..write('endPrecision: $endPrecision, ')
+          ..write('durationMinutes: $durationMinutes, ')
+          ..write('note: $note, ')
+          ..write('urgency: $urgency, ')
+          ..write('straining: $straining')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    localId,
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    kind,
+    symptom,
+    occurredAt,
+    timePrecision,
+    dayPart,
+    severity,
+    value,
+    status,
+    endedAt,
+    endPrecision,
+    durationMinutes,
+    note,
+    urgency,
+    straining,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is WellbeingEntry &&
+          other.localId == this.localId &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.kind == this.kind &&
+          other.symptom == this.symptom &&
+          other.occurredAt == this.occurredAt &&
+          other.timePrecision == this.timePrecision &&
+          other.dayPart == this.dayPart &&
+          other.severity == this.severity &&
+          other.value == this.value &&
+          other.status == this.status &&
+          other.endedAt == this.endedAt &&
+          other.endPrecision == this.endPrecision &&
+          other.durationMinutes == this.durationMinutes &&
+          other.note == this.note &&
+          other.urgency == this.urgency &&
+          other.straining == this.straining);
+}
+
+class WellbeingEntriesCompanion extends UpdateCompanion<WellbeingEntry> {
+  final Value<int> localId;
+  final Value<String> id;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<String> kind;
+  final Value<String?> symptom;
+  final Value<DateTime> occurredAt;
+  final Value<String> timePrecision;
+  final Value<String?> dayPart;
+  final Value<int?> severity;
+  final Value<int?> value;
+  final Value<String?> status;
+  final Value<DateTime?> endedAt;
+  final Value<String?> endPrecision;
+  final Value<int?> durationMinutes;
+  final Value<String?> note;
+  final Value<bool?> urgency;
+  final Value<bool?> straining;
+  const WellbeingEntriesCompanion({
+    this.localId = const Value.absent(),
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.symptom = const Value.absent(),
+    this.occurredAt = const Value.absent(),
+    this.timePrecision = const Value.absent(),
+    this.dayPart = const Value.absent(),
+    this.severity = const Value.absent(),
+    this.value = const Value.absent(),
+    this.status = const Value.absent(),
+    this.endedAt = const Value.absent(),
+    this.endPrecision = const Value.absent(),
+    this.durationMinutes = const Value.absent(),
+    this.note = const Value.absent(),
+    this.urgency = const Value.absent(),
+    this.straining = const Value.absent(),
+  });
+  WellbeingEntriesCompanion.insert({
+    this.localId = const Value.absent(),
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    required String kind,
+    this.symptom = const Value.absent(),
+    required DateTime occurredAt,
+    required String timePrecision,
+    this.dayPart = const Value.absent(),
+    this.severity = const Value.absent(),
+    this.value = const Value.absent(),
+    this.status = const Value.absent(),
+    this.endedAt = const Value.absent(),
+    this.endPrecision = const Value.absent(),
+    this.durationMinutes = const Value.absent(),
+    this.note = const Value.absent(),
+    this.urgency = const Value.absent(),
+    this.straining = const Value.absent(),
+  }) : kind = Value(kind),
+       occurredAt = Value(occurredAt),
+       timePrecision = Value(timePrecision);
+  static Insertable<WellbeingEntry> custom({
+    Expression<int>? localId,
+    Expression<String>? id,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<String>? kind,
+    Expression<String>? symptom,
+    Expression<DateTime>? occurredAt,
+    Expression<String>? timePrecision,
+    Expression<String>? dayPart,
+    Expression<int>? severity,
+    Expression<int>? value,
+    Expression<String>? status,
+    Expression<DateTime>? endedAt,
+    Expression<String>? endPrecision,
+    Expression<int>? durationMinutes,
+    Expression<String>? note,
+    Expression<bool>? urgency,
+    Expression<bool>? straining,
+  }) {
+    return RawValuesInsertable({
+      if (localId != null) 'local_id': localId,
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (kind != null) 'kind': kind,
+      if (symptom != null) 'symptom': symptom,
+      if (occurredAt != null) 'occurred_at': occurredAt,
+      if (timePrecision != null) 'time_precision': timePrecision,
+      if (dayPart != null) 'day_part': dayPart,
+      if (severity != null) 'severity': severity,
+      if (value != null) 'value': value,
+      if (status != null) 'status': status,
+      if (endedAt != null) 'ended_at': endedAt,
+      if (endPrecision != null) 'end_precision': endPrecision,
+      if (durationMinutes != null) 'duration_minutes': durationMinutes,
+      if (note != null) 'note': note,
+      if (urgency != null) 'urgency': urgency,
+      if (straining != null) 'straining': straining,
+    });
+  }
+
+  WellbeingEntriesCompanion copyWith({
+    Value<int>? localId,
+    Value<String>? id,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<String>? kind,
+    Value<String?>? symptom,
+    Value<DateTime>? occurredAt,
+    Value<String>? timePrecision,
+    Value<String?>? dayPart,
+    Value<int?>? severity,
+    Value<int?>? value,
+    Value<String?>? status,
+    Value<DateTime?>? endedAt,
+    Value<String?>? endPrecision,
+    Value<int?>? durationMinutes,
+    Value<String?>? note,
+    Value<bool?>? urgency,
+    Value<bool?>? straining,
+  }) {
+    return WellbeingEntriesCompanion(
+      localId: localId ?? this.localId,
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      kind: kind ?? this.kind,
+      symptom: symptom ?? this.symptom,
+      occurredAt: occurredAt ?? this.occurredAt,
+      timePrecision: timePrecision ?? this.timePrecision,
+      dayPart: dayPart ?? this.dayPart,
+      severity: severity ?? this.severity,
+      value: value ?? this.value,
+      status: status ?? this.status,
+      endedAt: endedAt ?? this.endedAt,
+      endPrecision: endPrecision ?? this.endPrecision,
+      durationMinutes: durationMinutes ?? this.durationMinutes,
+      note: note ?? this.note,
+      urgency: urgency ?? this.urgency,
+      straining: straining ?? this.straining,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (localId.present) {
+      map['local_id'] = Variable<int>(localId.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (symptom.present) {
+      map['symptom'] = Variable<String>(symptom.value);
+    }
+    if (occurredAt.present) {
+      map['occurred_at'] = Variable<DateTime>(occurredAt.value);
+    }
+    if (timePrecision.present) {
+      map['time_precision'] = Variable<String>(timePrecision.value);
+    }
+    if (dayPart.present) {
+      map['day_part'] = Variable<String>(dayPart.value);
+    }
+    if (severity.present) {
+      map['severity'] = Variable<int>(severity.value);
+    }
+    if (value.present) {
+      map['value'] = Variable<int>(value.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (endedAt.present) {
+      map['ended_at'] = Variable<DateTime>(endedAt.value);
+    }
+    if (endPrecision.present) {
+      map['end_precision'] = Variable<String>(endPrecision.value);
+    }
+    if (durationMinutes.present) {
+      map['duration_minutes'] = Variable<int>(durationMinutes.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (urgency.present) {
+      map['urgency'] = Variable<bool>(urgency.value);
+    }
+    if (straining.present) {
+      map['straining'] = Variable<bool>(straining.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WellbeingEntriesCompanion(')
+          ..write('localId: $localId, ')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('kind: $kind, ')
+          ..write('symptom: $symptom, ')
+          ..write('occurredAt: $occurredAt, ')
+          ..write('timePrecision: $timePrecision, ')
+          ..write('dayPart: $dayPart, ')
+          ..write('severity: $severity, ')
+          ..write('value: $value, ')
+          ..write('status: $status, ')
+          ..write('endedAt: $endedAt, ')
+          ..write('endPrecision: $endPrecision, ')
+          ..write('durationMinutes: $durationMinutes, ')
+          ..write('note: $note, ')
+          ..write('urgency: $urgency, ')
+          ..write('straining: $straining')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -36259,6 +37311,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $TrainingPlanActivationsTable(this);
   late final $TrainingPlanOccurrencesTable trainingPlanOccurrences =
       $TrainingPlanOccurrencesTable(this);
+  late final $WellbeingEntriesTable wellbeingEntries = $WellbeingEntriesTable(
+    this,
+  );
   late final Index idxNutritionConsumedAt = Index(
     'idx_nutrition_consumed_at',
     'CREATE INDEX idx_nutrition_consumed_at ON nutrition_logs (consumed_at)',
@@ -36274,6 +37329,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final Index idxMealEntriesConsumedAt = Index(
     'idx_meal_entries_consumed_at',
     'CREATE INDEX idx_meal_entries_consumed_at ON meal_entries (consumed_at)',
+  );
+  late final Index idxWellbeingOccurredAt = Index(
+    'idx_wellbeing_occurred_at',
+    'CREATE INDEX idx_wellbeing_occurred_at ON wellbeing_entries (occurred_at)',
   );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
@@ -36330,10 +37389,12 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     trainingPlanRevisions,
     trainingPlanActivations,
     trainingPlanOccurrences,
+    wellbeingEntries,
     idxNutritionConsumedAt,
     idxMacroEntriesConsumedAt,
     idxFluidConsumedAt,
     idxMealEntriesConsumedAt,
+    idxWellbeingOccurredAt,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -61345,6 +62406,489 @@ typedef $$TrainingPlanOccurrencesTableProcessedTableManager =
         bool workoutLogId,
       })
     >;
+typedef $$WellbeingEntriesTableCreateCompanionBuilder =
+    WellbeingEntriesCompanion Function({
+      Value<int> localId,
+      Value<String> id,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      required String kind,
+      Value<String?> symptom,
+      required DateTime occurredAt,
+      required String timePrecision,
+      Value<String?> dayPart,
+      Value<int?> severity,
+      Value<int?> value,
+      Value<String?> status,
+      Value<DateTime?> endedAt,
+      Value<String?> endPrecision,
+      Value<int?> durationMinutes,
+      Value<String?> note,
+      Value<bool?> urgency,
+      Value<bool?> straining,
+    });
+typedef $$WellbeingEntriesTableUpdateCompanionBuilder =
+    WellbeingEntriesCompanion Function({
+      Value<int> localId,
+      Value<String> id,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<String> kind,
+      Value<String?> symptom,
+      Value<DateTime> occurredAt,
+      Value<String> timePrecision,
+      Value<String?> dayPart,
+      Value<int?> severity,
+      Value<int?> value,
+      Value<String?> status,
+      Value<DateTime?> endedAt,
+      Value<String?> endPrecision,
+      Value<int?> durationMinutes,
+      Value<String?> note,
+      Value<bool?> urgency,
+      Value<bool?> straining,
+    });
+
+class $$WellbeingEntriesTableFilterComposer
+    extends Composer<_$AppDatabase, $WellbeingEntriesTable> {
+  $$WellbeingEntriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get localId => $composableBuilder(
+    column: $table.localId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get symptom => $composableBuilder(
+    column: $table.symptom,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get occurredAt => $composableBuilder(
+    column: $table.occurredAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get timePrecision => $composableBuilder(
+    column: $table.timePrecision,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get dayPart => $composableBuilder(
+    column: $table.dayPart,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get severity => $composableBuilder(
+    column: $table.severity,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get endedAt => $composableBuilder(
+    column: $table.endedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get endPrecision => $composableBuilder(
+    column: $table.endPrecision,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get durationMinutes => $composableBuilder(
+    column: $table.durationMinutes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get urgency => $composableBuilder(
+    column: $table.urgency,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get straining => $composableBuilder(
+    column: $table.straining,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$WellbeingEntriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $WellbeingEntriesTable> {
+  $$WellbeingEntriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get localId => $composableBuilder(
+    column: $table.localId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get symptom => $composableBuilder(
+    column: $table.symptom,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get occurredAt => $composableBuilder(
+    column: $table.occurredAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get timePrecision => $composableBuilder(
+    column: $table.timePrecision,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get dayPart => $composableBuilder(
+    column: $table.dayPart,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get severity => $composableBuilder(
+    column: $table.severity,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get endedAt => $composableBuilder(
+    column: $table.endedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get endPrecision => $composableBuilder(
+    column: $table.endPrecision,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get durationMinutes => $composableBuilder(
+    column: $table.durationMinutes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get urgency => $composableBuilder(
+    column: $table.urgency,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get straining => $composableBuilder(
+    column: $table.straining,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$WellbeingEntriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $WellbeingEntriesTable> {
+  $$WellbeingEntriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get localId =>
+      $composableBuilder(column: $table.localId, builder: (column) => column);
+
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get symptom =>
+      $composableBuilder(column: $table.symptom, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get occurredAt => $composableBuilder(
+    column: $table.occurredAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get timePrecision => $composableBuilder(
+    column: $table.timePrecision,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get dayPart =>
+      $composableBuilder(column: $table.dayPart, builder: (column) => column);
+
+  GeneratedColumn<int> get severity =>
+      $composableBuilder(column: $table.severity, builder: (column) => column);
+
+  GeneratedColumn<int> get value =>
+      $composableBuilder(column: $table.value, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get endedAt =>
+      $composableBuilder(column: $table.endedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get endPrecision => $composableBuilder(
+    column: $table.endPrecision,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get durationMinutes => $composableBuilder(
+    column: $table.durationMinutes,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<bool> get urgency =>
+      $composableBuilder(column: $table.urgency, builder: (column) => column);
+
+  GeneratedColumn<bool> get straining =>
+      $composableBuilder(column: $table.straining, builder: (column) => column);
+}
+
+class $$WellbeingEntriesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $WellbeingEntriesTable,
+          WellbeingEntry,
+          $$WellbeingEntriesTableFilterComposer,
+          $$WellbeingEntriesTableOrderingComposer,
+          $$WellbeingEntriesTableAnnotationComposer,
+          $$WellbeingEntriesTableCreateCompanionBuilder,
+          $$WellbeingEntriesTableUpdateCompanionBuilder,
+          (
+            WellbeingEntry,
+            BaseReferences<
+              _$AppDatabase,
+              $WellbeingEntriesTable,
+              WellbeingEntry
+            >,
+          ),
+          WellbeingEntry,
+          PrefetchHooks Function()
+        > {
+  $$WellbeingEntriesTableTableManager(
+    _$AppDatabase db,
+    $WellbeingEntriesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$WellbeingEntriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$WellbeingEntriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$WellbeingEntriesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> localId = const Value.absent(),
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String?> symptom = const Value.absent(),
+                Value<DateTime> occurredAt = const Value.absent(),
+                Value<String> timePrecision = const Value.absent(),
+                Value<String?> dayPart = const Value.absent(),
+                Value<int?> severity = const Value.absent(),
+                Value<int?> value = const Value.absent(),
+                Value<String?> status = const Value.absent(),
+                Value<DateTime?> endedAt = const Value.absent(),
+                Value<String?> endPrecision = const Value.absent(),
+                Value<int?> durationMinutes = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<bool?> urgency = const Value.absent(),
+                Value<bool?> straining = const Value.absent(),
+              }) => WellbeingEntriesCompanion(
+                localId: localId,
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                kind: kind,
+                symptom: symptom,
+                occurredAt: occurredAt,
+                timePrecision: timePrecision,
+                dayPart: dayPart,
+                severity: severity,
+                value: value,
+                status: status,
+                endedAt: endedAt,
+                endPrecision: endPrecision,
+                durationMinutes: durationMinutes,
+                note: note,
+                urgency: urgency,
+                straining: straining,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> localId = const Value.absent(),
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                required String kind,
+                Value<String?> symptom = const Value.absent(),
+                required DateTime occurredAt,
+                required String timePrecision,
+                Value<String?> dayPart = const Value.absent(),
+                Value<int?> severity = const Value.absent(),
+                Value<int?> value = const Value.absent(),
+                Value<String?> status = const Value.absent(),
+                Value<DateTime?> endedAt = const Value.absent(),
+                Value<String?> endPrecision = const Value.absent(),
+                Value<int?> durationMinutes = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<bool?> urgency = const Value.absent(),
+                Value<bool?> straining = const Value.absent(),
+              }) => WellbeingEntriesCompanion.insert(
+                localId: localId,
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                kind: kind,
+                symptom: symptom,
+                occurredAt: occurredAt,
+                timePrecision: timePrecision,
+                dayPart: dayPart,
+                severity: severity,
+                value: value,
+                status: status,
+                endedAt: endedAt,
+                endPrecision: endPrecision,
+                durationMinutes: durationMinutes,
+                note: note,
+                urgency: urgency,
+                straining: straining,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$WellbeingEntriesTable, WellbeingEntry>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $WellbeingEntriesTable,
+                    WellbeingEntry
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$WellbeingEntriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $WellbeingEntriesTable,
+      WellbeingEntry,
+      $$WellbeingEntriesTableFilterComposer,
+      $$WellbeingEntriesTableOrderingComposer,
+      $$WellbeingEntriesTableAnnotationComposer,
+      $$WellbeingEntriesTableCreateCompanionBuilder,
+      $$WellbeingEntriesTableUpdateCompanionBuilder,
+      (
+        WellbeingEntry,
+        BaseReferences<_$AppDatabase, $WellbeingEntriesTable, WellbeingEntry>,
+      ),
+      WellbeingEntry,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -61465,4 +63009,6 @@ class $AppDatabaseManager {
         _db,
         _db.trainingPlanOccurrences,
       );
+  $$WellbeingEntriesTableTableManager get wellbeingEntries =>
+      $$WellbeingEntriesTableTableManager(_db, _db.wellbeingEntries);
 }

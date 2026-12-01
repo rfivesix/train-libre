@@ -453,6 +453,7 @@ class BackupManager {
     // JSON document, and base64 images would multiply its size.
     onProgress?.call('meal_entries', 0.97);
     payload['meal_entries'] = await _fetchTable('meal_entries');
+    payload['wellbeing_entries'] = await _fetchTable('wellbeing_entries');
     payload['incomplete_nutrition_days'] = await _fetchTable(
       'incomplete_nutrition_days',
     );
@@ -920,6 +921,7 @@ class BackupManager {
           await dbInst.delete(dbInst.cardioActivities).go();
 
           // Clear general user tables
+          await dbInst.delete(dbInst.wellbeingEntries).go();
           await dbInst.delete(dbInst.goalReviews).go();
           await dbInst.delete(dbInst.goalEvents).go();
           await dbInst.delete(dbInst.userGoals).go();
@@ -1011,6 +1013,7 @@ class BackupManager {
           // restoring the logs first would leave the grouping dangling.
           onProgress?.call('meal_entries', 0.33);
           await _importTable('meal_entries', payload['meal_entries']);
+          await _importTable('wellbeing_entries', payload['wellbeing_entries']);
           await _importTable(
             'incomplete_nutrition_days',
             payload['incomplete_nutrition_days'],

@@ -1,3 +1,4 @@
+import '../../diary/presentation/wellbeing_entry_sheet.dart';
 import '../../../util/glass_preferences.dart';
 
 import 'dart:async';
@@ -486,6 +487,12 @@ class _MainScreenState extends State<MainScreen>
         break;
       case 'add_liquid':
         await _showAddFluidMenu();
+        break;
+      case 'log_wellbeing':
+        await showWellbeingEntrySheet(
+          context,
+          selectedDate: _currentActiveDate,
+        );
         break;
       case 'log_supplement':
         _showLogSupplementMenu();
@@ -1371,6 +1378,11 @@ class _MainScreenState extends State<MainScreen>
         'action': 'add_food',
       },
       {
+        'icon': LucideIcons.heart_pulse,
+        'label': l10n.wbLogTitle,
+        'action': 'log_wellbeing',
+      },
+      {
         'icon': LucideIcons.ruler,
         'label': l10n.addMeasurement,
         'action': 'add_measurement',
@@ -2057,6 +2069,7 @@ class _MainScreenState extends State<MainScreen>
         SpeedDialMenuOverlay(
           animation: _menuController,
           actions: _getSpeedDialActions(l10n),
+          onScroll: _syncAiChatActionCenter,
           aiChatActionKey: _aiChatActionKey,
           onClose: () {
             setState(() {

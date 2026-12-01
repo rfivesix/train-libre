@@ -129,7 +129,8 @@ class PlatformAdaptiveSlider extends StatelessWidget {
               : () => onChanged!((value - step).clamp(min, max)),
           child: ExcludeSemantics(
             child: Focus(
-              canRequestFocus: false,
+              focusNode: focusNode,
+              autofocus: autofocus,
               onKeyEvent: (_, event) {
                 if (onChanged == null ||
                     (event is! KeyDownEvent && event is! KeyRepeatEvent)) {
@@ -180,8 +181,6 @@ class PlatformAdaptiveSlider extends StatelessWidget {
                     activeColor: activeColor ?? theme.colorScheme.primary,
                     inactiveColor: inactiveColor,
                     label: semanticLabel,
-                    focusNode: focusNode,
-                    autofocus: autofocus,
                   ),
                 ),
               ),

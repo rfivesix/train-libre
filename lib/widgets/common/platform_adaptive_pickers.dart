@@ -6,6 +6,8 @@ export 'adaptive_target_rate_picker.dart';
 
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
+// table_calendar uses Flutter Material InkWell, which needs this ancestor.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart' as flutter_material;
 import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
@@ -372,64 +374,64 @@ Future<DateTime?> _showGlassDatePicker({
                       child: flutter_material.Material(
                         type: flutter_material.MaterialType.transparency,
                         child: TableCalendar<void>(
-                        firstDay: firstDate,
-                        lastDay: lastDate,
-                        focusedDay: focusedDate,
-                        selectedDayPredicate: (day) => isSameDay(day, tempDate),
-                        onDaySelected: (selectedDay, newFocusedDay) {
-                          HapticFeedbackService.instance.selectionFeedback();
-                          tempDate = selectedDay;
-                          focusedDate = newFocusedDay;
-                          setModalState(() {});
-                        },
-                        onPageChanged: (newFocusedDay) {
-                          focusedDate = newFocusedDay;
-                          setModalState(() {});
-                        },
-                        locale: Localizations.localeOf(ctx).toLanguageTag(),
-                        startingDayOfWeek: StartingDayOfWeek.monday,
-                        headerStyle: HeaderStyle(
-                          titleCentered: true,
-                          formatButtonVisible: false,
-                          leftChevronIcon: Icon(
-                            LucideIcons.chevron_left,
-                            color: theme.colorScheme.onSurface,
-                          ),
-                          rightChevronIcon: Icon(
-                            LucideIcons.chevron_right,
-                            color: theme.colorScheme.onSurface,
-                          ),
-                          titleTextStyle: theme.textTheme.titleMedium!.copyWith(
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        calendarStyle: CalendarStyle(
-                          outsideDaysVisible: false,
-                          defaultTextStyle: TextStyle(
-                            color: theme.colorScheme.onSurface,
-                          ),
-                          weekendTextStyle: TextStyle(
-                            color: theme.colorScheme.onSurface,
-                          ),
-                          todayDecoration: BoxDecoration(
-                            color: theme.colorScheme.primary.withValues(
-                              alpha: 0.18,
+                          firstDay: firstDate,
+                          lastDay: lastDate,
+                          focusedDay: focusedDate,
+                          selectedDayPredicate: (day) =>
+                              isSameDay(day, tempDate),
+                          onDaySelected: (selectedDay, newFocusedDay) {
+                            HapticFeedbackService.instance.selectionFeedback();
+                            tempDate = selectedDay;
+                            focusedDate = newFocusedDay;
+                            setModalState(() {});
+                          },
+                          onPageChanged: (newFocusedDay) {
+                            focusedDate = newFocusedDay;
+                            setModalState(() {});
+                          },
+                          locale: Localizations.localeOf(ctx).toLanguageTag(),
+                          startingDayOfWeek: StartingDayOfWeek.monday,
+                          headerStyle: HeaderStyle(
+                            titleCentered: true,
+                            formatButtonVisible: false,
+                            leftChevronIcon: Icon(
+                              LucideIcons.chevron_left,
+                              color: theme.colorScheme.onSurface,
                             ),
-                            shape: BoxShape.circle,
+                            rightChevronIcon: Icon(
+                              LucideIcons.chevron_right,
+                              color: theme.colorScheme.onSurface,
+                            ),
+                            titleTextStyle: theme.textTheme.titleMedium!
+                                .copyWith(fontWeight: FontWeight.w700),
                           ),
-                          todayTextStyle: TextStyle(
-                            color: theme.colorScheme.onSurface,
-                            fontWeight: FontWeight.w700,
+                          calendarStyle: CalendarStyle(
+                            outsideDaysVisible: false,
+                            defaultTextStyle: TextStyle(
+                              color: theme.colorScheme.onSurface,
+                            ),
+                            weekendTextStyle: TextStyle(
+                              color: theme.colorScheme.onSurface,
+                            ),
+                            todayDecoration: BoxDecoration(
+                              color: theme.colorScheme.primary.withValues(
+                                alpha: 0.18,
+                              ),
+                              shape: BoxShape.circle,
+                            ),
+                            todayTextStyle: TextStyle(
+                              color: theme.colorScheme.onSurface,
+                              fontWeight: FontWeight.w700,
+                            ),
+                            selectedDecoration: BoxDecoration(
+                              color: theme.colorScheme.primary,
+                              shape: BoxShape.circle,
+                            ),
+                            selectedTextStyle: TextStyle(
+                              color: theme.colorScheme.onPrimary,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
-                          selectedDecoration: BoxDecoration(
-                            color: theme.colorScheme.primary,
-                            shape: BoxShape.circle,
-                          ),
-                          selectedTextStyle: TextStyle(
-                            color: theme.colorScheme.onPrimary,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
                         ),
                       ),
                     )

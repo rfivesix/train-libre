@@ -136,6 +136,7 @@
 <li><a href="../../user-guide/workout-history/index.html" class="sidebar-link">Review workout history</a></li>
 <li><a href="../../user-guide/training-plans/index.html" class="sidebar-link">Create and follow a training plan</a></li>
 <li><a href="../../user-guide/logging-food/index.html" class="sidebar-link">Log food and review calories and macronutrients</a></li>
+<li><a href="../../user-guide/wellbeing-diary/index.html" class="sidebar-link">Record wellbeing and symptoms</a></li>
 <li><a href="../../user-guide/food-catalogs/index.html" class="sidebar-link">Choose food catalog settings</a></li>
 <li><a href="../../user-guide/saved-meals/index.html" class="sidebar-link">Create and reuse recipes</a></li>
 <li><a href="../../user-guide/ai-meal-capture/index.html" class="sidebar-link">Configure and use AI Meal Capture</a></li>
@@ -186,7 +187,7 @@
   ├─ construct data sources → repositories → services
   └─ MultiProvider → MyApp / navigation / feature screens</code></pre></div>
 <h2 id="persistence-ownership" class="doc-h2">Persistence ownership<a href="#persistence-ownership" class="header-anchor" aria-label="Link to section">#</a></h2>
-<p><code>AppDatabase</code> is declared in <code>lib/data/drift_database.dart</code>; its current Drift schema version is <strong>40</strong> (<code>schemaVersion</code>). Production connections use SQLite. Feature repositories and local data sources provide the access boundary used by presentation and application code. <code>DatabaseHelper</code> in <code>lib/data/database_helper.dart</code> supplies the registered database and a testing injection path.</p>
+<p><code>AppDatabase</code> is declared in <code>lib/data/drift_database.dart</code>; its current Drift schema version is <strong>51</strong> (<code>schemaVersion</code>). Production connections use SQLite. Feature repositories and local data sources provide the access boundary used by presentation and application code. <code>DatabaseHelper</code> in <code>lib/data/database_helper.dart</code> supplies the registered database and a testing injection path.</p>
 <p>Do not treat every piece of state as database state. Preferences such as selected display options use their owning services and storage; secrets use secure storage; transient screen state belongs to view models/widgets; platform health records remain owned by HealthKit or Health Connect. Backups are implemented separately by <code>BackupManager</code> and backup models. Trace the relevant feature before documenting a data owner's exact storage or retention.</p>
 <h2 id="migrations-repair-and-indexes" class="doc-h2">Migrations, repair, and indexes<a href="#migrations-repair-and-indexes" class="header-anchor" aria-label="Link to section">#</a></h2>
 <p><code>AppDatabase.migration</code> in <code>lib/data/drift_database.dart</code> runs <code>beforeOpen</code> setup, including foreign-key and recursive-trigger pragmas, <code>reconcileSchema()</code>, and creation/maintenance of selected derived structures. <code>MigrationStrategy.onUpgrade</code> contains versioned migrations; inspect its cases when adding a schema change and update the Drift schema version when required. The migration tests under <code>test/</code> are useful corroboration, but the migration implementation is authoritative.</p>

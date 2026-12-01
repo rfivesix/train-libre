@@ -22,12 +22,16 @@ class AppSegmentedControl<T> extends StatelessWidget {
   /// Optional height for the segmented control container.
   final double height;
 
+  /// Optional tint for the selected segment, for controls with semantic colors.
+  final Color? selectedColor;
+
   const AppSegmentedControl({
     super.key,
     required this.children,
     required this.groupValue,
     required this.onValueChanged,
     this.height = 36.0,
+    this.selectedColor,
   });
 
   @override
@@ -70,34 +74,38 @@ class AppSegmentedControl<T> extends StatelessWidget {
           return Stack(
             children: [
               // Animated sliding indicator pill
-              AnimatedPositioned(
-                duration: const Duration(milliseconds: 200),
-                curve: Curves.easeOutCubic,
-                left: validIndex * segmentWidth,
-                top: 0,
-                bottom: 0,
-                width: segmentWidth,
-                child: Container(
-                  decoration: ShapeDecoration(
-                    color: indicatorBg,
-                    shape: SmoothRectangleBorder(
-                      borderRadius: SmoothBorderRadius(
-                        cornerRadius: DesignConstants.borderRadiusM - 2,
-                        cornerSmoothing: 0.6,
+              if (selectedIndex >= 0)
+                AnimatedPositioned(
+                  duration: MediaQuery.disableAnimationsOf(context)
+                      ? Duration.zero
+                      : const Duration(milliseconds: 200),
+                  curve: Curves.easeOutCubic,
+                  left: validIndex * segmentWidth,
+                  top: 0,
+                  bottom: 0,
+                  width: segmentWidth,
+                  child: Container(
+                    decoration: ShapeDecoration(
+                      color:
+                          selectedColor?.withValues(alpha: 0.24) ?? indicatorBg,
+                      shape: SmoothRectangleBorder(
+                        borderRadius: SmoothBorderRadius(
+                          cornerRadius: DesignConstants.borderRadiusM - 2,
+                          cornerSmoothing: 0.6,
+                        ),
                       ),
+                      shadows: isDark
+                          ? const []
+                          : [
+                              BoxShadow(
+                                color: Colors.black.withValues(alpha: 0.12),
+                                blurRadius: 4,
+                                offset: const Offset(0, 1),
+                              ),
+                            ],
                     ),
-                    shadows: isDark
-                        ? const []
-                        : [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.12),
-                              blurRadius: 4,
-                              offset: const Offset(0, 1),
-                            ),
-                          ],
                   ),
                 ),
-              ),
 
               // Interactive Segment Labels Row
               Row(

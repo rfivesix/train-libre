@@ -1057,6 +1057,24 @@ class TrainingPlanOccurrences extends Table with HybridId, MetaColumns {
   DateTimeColumn get resolvedAt => dateTime().nullable()();
 }
 
+@TableIndex(name: 'idx_wellbeing_occurred_at', columns: {#occurredAt})
+class WellbeingEntries extends Table with HybridId, MetaColumns {
+  TextColumn get kind => text()();
+  TextColumn get symptom => text().nullable()();
+  DateTimeColumn get occurredAt => dateTime()();
+  TextColumn get timePrecision => text()();
+  TextColumn get dayPart => text().nullable()();
+  IntColumn get severity => integer().nullable()();
+  IntColumn get value => integer().nullable()();
+  TextColumn get status => text().nullable()();
+  DateTimeColumn get endedAt => dateTime().nullable()();
+  TextColumn get endPrecision => text().nullable()();
+  IntColumn get durationMinutes => integer().nullable()();
+  TextColumn get note => text().nullable()();
+  BoolColumn get urgency => boolean().nullable()();
+  BoolColumn get straining => boolean().nullable()();
+}
+
 @DriftDatabase(
   tables: [
     Profiles,
@@ -1109,6 +1127,7 @@ class TrainingPlanOccurrences extends Table with HybridId, MetaColumns {
     TrainingPlanRevisions,
     TrainingPlanActivations,
     TrainingPlanOccurrences,
+    WellbeingEntries,
   ],
 )
 /// The central Drift database class for the application.
@@ -1116,7 +1135,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 50;
+  int get schemaVersion => 51;
 
   /// Adds whatever the file is missing compared to the generated tables.
   ///
@@ -2320,6 +2339,17 @@ class AppDatabase extends _$AppDatabase {
               WHERE rpe IS NULL AND rir BETWEEN 0 AND 10
             ''');
           }
+        }
+        if (from < 51) {
+          if ((await _columnsOf(
+            this,
+            wellbeingEntries.actualTableName,
+          )).isEmpty) {
+            await m.createTable(wellbeingEntries);
+          }
+          await customStatement(
+            'CREATE INDEX IF NOT EXISTS idx_wellbeing_occurred_at ON wellbeing_entries (occurred_at)',
+          );
         }
         unawaited(
           TelemetryService.instance.trackDbMigrationStatus(

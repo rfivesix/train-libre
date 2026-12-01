@@ -45,7 +45,8 @@ class GlassPreferences {
     // Keep the library's calibrated material intact at the 50% midpoint.
     // Its demo does not define presets for the intermediate levels:
     // interpolate frost opacity around the supplied native-comparison value.
-    if (base.lensModel == GlassLensModel.paraxial && base.frost == 14) {
+    if (identical(base, LiquidGlassSettings.ios27Light) ||
+        identical(base, LiquidGlassSettings.ios27Dark)) {
       final level = ((opacity - 0.3) / 1.2).clamp(0.0, 1.0);
       if ((level - 0.5).abs() < 0.000001) return base;
       if (premium && supportsFrost) {
