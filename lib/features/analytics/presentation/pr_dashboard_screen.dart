@@ -13,6 +13,7 @@ import '../../../util/design_constants.dart';
 import '../../../util/timeframe_label_formatter.dart';
 import '../../../widgets/common/common.dart';
 import '../../../widgets/common/global_app_bar.dart';
+import '../../../widgets/common/card_morph_route.dart';
 import '../../../widgets/common/period_page_view.dart';
 import '../../statistics/domain/calendar_period_sequence.dart';
 import '../../../widgets/common/platform_adaptive_pickers.dart'
@@ -347,7 +348,11 @@ class _PRDashboardScreenState extends State<PRDashboardScreen> {
   Future<void> _openExerciseDetail(
     String exerciseName, {
     String? exerciseId,
+    required BuildContext sourceContext,
+    required WidgetBuilder sourceBuilder,
+    required void Function(bool) onSourceVisibilityChanged,
   }) async {
+    final sourceRect = CardMorphRoute.measureRect(sourceContext);
     final trimmed = exerciseName.trim();
     if (trimmed.isEmpty) return;
 
@@ -364,10 +369,14 @@ class _PRDashboardScreenState extends State<PRDashboardScreen> {
     exercise ??= await WorkoutLocalDataSource.instance.getExerciseByName(
       trimmed,
     );
-    if (!mounted || exercise == null) return;
+    if (!mounted || !sourceContext.mounted || exercise == null) return;
 
     await Navigator.of(context).push(
-      MaterialPageRoute(
+      CardMorphRoute<void>(
+        sourceRect: sourceRect,
+        sourceContext: sourceContext,
+        sourceBuilder: sourceBuilder,
+        onSourceVisibilityChanged: onSourceVisibilityChanged,
         builder: (_) => ExerciseDetailScreen(exercise: exercise!),
       ),
     );
@@ -424,16 +433,13 @@ class _PRDashboardScreenState extends State<PRDashboardScreen> {
   ) {
     final theme = Theme.of(context);
     final mutedColor = theme.colorScheme.onSurface.withValues(alpha: 0.55);
-    return SummaryCard(
+    Widget card(VoidCallback? onTap) => SummaryCard(
       margin: EdgeInsets.zero,
       padding: const EdgeInsets.symmetric(
         horizontal: DesignConstants.spacingM,
         vertical: DesignConstants.spacingS,
       ),
-      onTap: () => _openExerciseDetail(
-        record.exerciseName,
-        exerciseId: record.exerciseId,
-      ),
+      onTap: onTap,
       child: Row(
         children: [
           Expanded(
@@ -473,6 +479,19 @@ class _PRDashboardScreenState extends State<PRDashboardScreen> {
         ],
       ),
     );
+    return MorphSourceScope(
+      builder: (context, setHidden) => Builder(
+        builder: (sourceContext) => card(
+          () => _openExerciseDetail(
+            record.exerciseName,
+            exerciseId: record.exerciseId,
+            sourceContext: sourceContext,
+            sourceBuilder: (_) => card(null),
+            onSourceVisibilityChanged: setHidden,
+          ),
+        ),
+      ),
+    );
   }
 
   Widget _buildBodyContent(
@@ -491,20 +510,32 @@ class _PRDashboardScreenState extends State<PRDashboardScreen> {
             label: l10n.analyticsNewBestPerformances,
             subtitle: l10n.analyticsInTimeframe,
           ),
-          ValueSummaryCard(
-            value: strongestBreakthrough == null
-                ? '–'
-                : _formatDelta(strongestBreakthrough, unitService),
-            label: l10n.analyticsStrongestBreakthrough,
-            subtitle: strongestBreakthrough == null
-                ? l10n.analyticsNoRecordYet
-                : strongestBreakthrough.exerciseName,
-            onTap: strongestBreakthrough == null
-                ? null
-                : () => _openExerciseDetail(
-                    strongestBreakthrough.exerciseName,
-                    exerciseId: strongestBreakthrough.exerciseId,
-                  ),
+          MorphSourceScope(
+            builder: (context, setHidden) => Builder(
+              builder: (sourceContext) {
+                Widget card(VoidCallback? onTap) => ValueSummaryCard(
+                  value: strongestBreakthrough == null
+                      ? '–'
+                      : _formatDelta(strongestBreakthrough, unitService),
+                  label: l10n.analyticsStrongestBreakthrough,
+                  subtitle: strongestBreakthrough == null
+                      ? l10n.analyticsNoRecordYet
+                      : strongestBreakthrough.exerciseName,
+                  onTap: onTap,
+                );
+                return card(
+                  strongestBreakthrough == null
+                      ? null
+                      : () => _openExerciseDetail(
+                          strongestBreakthrough.exerciseName,
+                          exerciseId: strongestBreakthrough.exerciseId,
+                          sourceContext: sourceContext,
+                          sourceBuilder: (_) => card(null),
+                          onSourceVisibilityChanged: setHidden,
+                        ),
+                );
+              },
+            ),
           ),
         ]),
         const SizedBox(height: DesignConstants.spacingS),
@@ -702,6 +733,7 @@ class _PRDashboardScreenState extends State<PRDashboardScreen> {
       extendBodyBehindAppBar: true,
       appBar: scaffold.appBar,
       body: CalendarPeriodPageView(
+        waitForPageReady: true,
         block: _activeBlock,
         selection: CalendarPeriodSelection(
           anchor: _anchorDate,

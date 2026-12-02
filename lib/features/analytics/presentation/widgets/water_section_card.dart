@@ -720,6 +720,7 @@ class _WaterStatisticsScreenState extends State<WaterStatisticsScreen> {
       extendBodyBehindAppBar: true,
       appBar: scaffold.appBar,
       body: CalendarPeriodPageView(
+        waitForPageReady: true,
         block: _block,
         selection: CalendarPeriodSelection(
           anchor: _anchor,

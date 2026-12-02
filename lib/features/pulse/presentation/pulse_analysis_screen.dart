@@ -29,6 +29,7 @@ class PulseAnalysisScreen extends StatelessWidget {
   final DateTime? initialDate;
   @override
   Widget build(BuildContext context) => PeriodPageView(
+    waitForPageReady: true,
     initialDate: initialDate ?? DateTime.now(),
     initialBlock: initialScope.block,
     shellBuilder: (context, date, block, select, pages) =>

@@ -545,6 +545,7 @@ class _MeasurementsScreenState extends State<MeasurementsScreen> {
       floatingActionButton: scaffold.floatingActionButton,
       floatingActionButtonLocation: scaffold.floatingActionButtonLocation,
       body: CalendarPeriodPageView(
+        waitForPageReady: true,
         block: _activeBlock,
         selection: CalendarPeriodSelection(
           anchor: _anchorDate,

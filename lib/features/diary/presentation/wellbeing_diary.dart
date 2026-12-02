@@ -13,6 +13,8 @@ import '../../../widgets/common/app_card_container.dart';
 import '../../../widgets/common/app_section_header.dart';
 import '../../../widgets/common/bottom_content_spacer.dart';
 import '../../../widgets/common/global_app_bar.dart';
+import '../../../widgets/common/card_morph_route.dart';
+import '../../../widgets/common/morph_source.dart';
 import '../../../widgets/common/period_page_view.dart';
 import '../../statistics/domain/calendar_period_sequence.dart';
 import '../../../widgets/common/glass_actionable_card.dart';
@@ -262,19 +264,31 @@ class WellbeingActiveCard extends StatelessWidget {
               label: l10n.wellbeingEndNow,
               onPressed: () => _finish(context, entry),
             ),
-            TextButton(
-              style: TextButton.styleFrom(
-                padding: EdgeInsets.zero,
-                minimumSize: const Size(0, 40),
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            MorphSourceScope(
+              builder: (context, setHidden) => Builder(
+                builder: (sourceContext) {
+                  Widget button(VoidCallback? onPressed) => TextButton(
+                    style: TextButton.styleFrom(
+                      padding: EdgeInsets.zero,
+                      minimumSize: const Size(0, 40),
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    ),
+                    onPressed: onPressed,
+                    child: Text(l10n.wellbeingEdit),
+                  );
+                  return button(
+                    () => showWellbeingEntrySheet(
+                      context,
+                      selectedDate: entry.occurredAt.toLocal(),
+                      entry: entry,
+                      repository: repository,
+                      sourceContext: sourceContext,
+                      sourceBuilder: (_) => button(null),
+                      onSourceVisibilityChanged: setHidden,
+                    ),
+                  );
+                },
               ),
-              onPressed: () => showWellbeingEntrySheet(
-                context,
-                selectedDate: entry.occurredAt.toLocal(),
-                entry: entry,
-                repository: repository,
-              ),
-              child: Text(l10n.wellbeingEdit),
             ),
           ],
         ),
@@ -303,9 +317,17 @@ class WellbeingDiaryCard extends StatefulWidget {
 class _WellbeingDiaryCardState extends State<WellbeingDiaryCard> {
   bool _expanded = false;
 
-  void _openHistory(BuildContext context) {
+  void _openHistory(
+    BuildContext context,
+    BuildContext sourceContext,
+    WidgetBuilder sourceBuilder,
+    void Function(bool) setHidden,
+  ) {
     Navigator.of(context, rootNavigator: true).push(
-      MaterialPageRoute<void>(
+      CardMorphRoute<void>(
+        sourceContext: sourceContext,
+        sourceBuilder: sourceBuilder,
+        onSourceVisibilityChanged: setHidden,
         builder: (_) => WellbeingHistoryScreen(repository: widget.repository),
       ),
     );
@@ -442,15 +464,29 @@ class _WellbeingDiaryCardState extends State<WellbeingDiaryCard> {
       children: [
         AppSectionHeader(
           title: l10n.wellbeingTitle,
-          action: TextButton(
-            style: TextButton.styleFrom(
-              visualDensity: VisualDensity.compact,
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-              minimumSize: const Size(0, 32),
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          action: MorphSourceScope(
+            builder: (context, setHidden) => Builder(
+              builder: (sourceContext) {
+                Widget button(VoidCallback? onPressed) => TextButton(
+                  style: TextButton.styleFrom(
+                    visualDensity: VisualDensity.compact,
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    minimumSize: const Size(0, 32),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                  onPressed: onPressed,
+                  child: Text(l10n.wellbeingHistory),
+                );
+                return button(
+                  () => _openHistory(
+                    context,
+                    sourceContext,
+                    (_) => button(null),
+                    setHidden,
+                  ),
+                );
+              },
             ),
-            onPressed: () => _openHistory(context),
-            child: Text(l10n.wellbeingHistory),
           ),
         ),
         card,
@@ -505,7 +541,7 @@ class _WellbeingRow extends StatelessWidget {
           ),
       ],
     );
-    return ListTile(
+    Widget row(VoidCallback? onTap) => ListTile(
       contentPadding: showIcon
           ? EdgeInsets.zero
           : const EdgeInsetsDirectional.only(
@@ -547,11 +583,21 @@ class _WellbeingRow extends StatelessWidget {
               color: theme.colorScheme.onSurfaceVariant,
             )
           : null,
-      onTap: () => showWellbeingEntrySheet(
-        context,
-        selectedDate: entry.occurredAt.toLocal(),
-        entry: entry,
-        repository: repository,
+      onTap: onTap,
+    );
+    return MorphSourceScope(
+      builder: (context, setHidden) => Builder(
+        builder: (sourceContext) => row(
+          () => showWellbeingEntrySheet(
+            context,
+            selectedDate: entry.occurredAt.toLocal(),
+            entry: entry,
+            repository: repository,
+            sourceContext: sourceContext,
+            sourceBuilder: (_) => row(null),
+            onSourceVisibilityChanged: setHidden,
+          ),
+        ),
       ),
     );
   }
@@ -760,6 +806,7 @@ class _WellbeingHistoryScreenState extends State<WellbeingHistoryScreen> {
                 ..sort();
           final selectedSymptom = symptoms.contains(_symptom) ? _symptom : null;
           return CalendarPeriodPageView(
+            waitForPageReady: true,
             block: _activeBlock,
             selection: CalendarPeriodSelection(
               anchor: _anchorDate,

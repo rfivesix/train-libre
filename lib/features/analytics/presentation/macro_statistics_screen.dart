@@ -430,6 +430,7 @@ class _MacroStatisticsScreenState extends State<MacroStatisticsScreen> {
       extendBodyBehindAppBar: true,
       appBar: scaffold.appBar,
       body: CalendarPeriodPageView(
+        waitForPageReady: true,
         block: _activeBlock,
         selection: CalendarPeriodSelection(
           anchor: _anchorDate,

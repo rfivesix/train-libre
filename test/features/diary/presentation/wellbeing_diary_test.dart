@@ -9,10 +9,19 @@ import 'package:train_libre/features/diary/presentation/wellbeing_diary.dart';
 import 'package:train_libre/generated/app_localizations.dart';
 import 'package:train_libre/widgets/common/app_card_container.dart';
 import 'package:train_libre/widgets/common/global_app_bar.dart';
+import 'package:train_libre/widgets/common/card_morph_route.dart';
 import 'package:train_libre/widgets/common/time_range_filter.dart';
 import 'package:train_libre/widgets/common/app_button.dart';
 import 'package:train_libre/widgets/common/summary_card.dart';
 import 'package:train_libre/features/statistics/domain/timeframe_block.dart';
+
+class _RouteObserver extends NavigatorObserver {
+  Route<dynamic>? latest;
+  @override
+  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    latest = route;
+  }
+}
 
 void main() {
   late AppDatabase database;
@@ -67,6 +76,40 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 1));
   }
+
+  testWidgets('wellbeing entry opens and returns with a morph route', (
+    tester,
+  ) async {
+    final now = DateTime.now();
+    await seed(tester, symptom: 'nausea', time: now);
+    final entries = (await tester.runAsync(() => repository.watchAll().first))!;
+    final observer = _RouteObserver();
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        navigatorObservers: [observer],
+        home: Scaffold(
+          body: WellbeingDiaryCard(
+            date: now,
+            entries: entries,
+            repository: repository,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Nausea'));
+    await tester.pump();
+    expect(observer.latest, isA<CardMorphRoute<bool>>());
+    await tester.pumpAndSettle();
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('Nausea'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await disposeApp(tester);
+  });
 
   testWidgets('wellbeing loading and errors are distinct from an empty list', (
     tester,

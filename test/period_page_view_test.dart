@@ -342,4 +342,178 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.widget<Text>(find.byType(Text)).data, before);
   });
+  testWidgets('keeps the previous timeframe visible until the new one loads', (
+    tester,
+  ) async {
+    var block = TimeframeBlock.month;
+    final loading = Completer<void>();
+    final ready = Future<void>.value();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: StatefulBuilder(
+          builder: (context, update) {
+            final pageBlock = block;
+            return Scaffold(
+              appBar: AppBar(
+                actions: [
+                  TextButton(
+                    onPressed: () => update(() => block = TimeframeBlock.week),
+                    child: const Text('week'),
+                  ),
+                ],
+              ),
+              body: CalendarPeriodPageView(
+                waitForPageReady: true,
+                block: block,
+                selection: CalendarPeriodSelection(
+                  anchor: DateTime.now(),
+                  isRolling: true,
+                ),
+                onChanged: (_) {},
+                builder: (_, selection) => Builder(
+                  builder: (context) => FutureBuilder<void>(
+                    future: pageBlock == TimeframeBlock.week
+                        ? loading.future
+                        : ready,
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState == ConnectionState.done) {
+                        PeriodPageReady.report(context);
+                      }
+                      return Center(
+                        child: Text(
+                          snapshot.connectionState == ConnectionState.done
+                              ? 'ready $pageBlock'
+                              : 'loading $pageBlock',
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('ready TimeframeBlock.month'), findsOneWidget);
+    await tester.tap(find.text('week'));
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('ready TimeframeBlock.month'), findsOneWidget);
+    expect(find.text('loading TimeframeBlock.week'), findsNothing);
+    loading.complete();
+    await tester.pump();
+    await tester.pumpAndSettle();
+    expect(find.text('ready TimeframeBlock.week'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+  testWidgets('returns to the loaded period when swiping to a loading page', (
+    tester,
+  ) async {
+    final now = DateTime.now();
+    final sequence = CalendarPeriodSequence(
+      block: TimeframeBlock.month,
+      now: now,
+    );
+    var selection = CalendarPeriodSelection(anchor: now, isRolling: true);
+    final loading = Completer<void>();
+    final ready = Future<void>.value();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: StatefulBuilder(
+          builder: (context, update) => Scaffold(
+            body: CalendarPeriodPageView(
+              waitForPageReady: true,
+              block: TimeframeBlock.month,
+              selection: selection,
+              onChanged: (value) => update(() => selection = value),
+              builder: (_, period) => Builder(
+                builder: (context) {
+                  final index = sequence.indexOf(period);
+                  return FutureBuilder<void>(
+                    future: index == 9998 ? loading.future : ready,
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState == ConnectionState.done) {
+                        PeriodPageReady.report(context);
+                      }
+                      return Center(
+                        child: Text(
+                          snapshot.connectionState == ConnectionState.done
+                              ? 'page $index'
+                              : 'loading $index',
+                        ),
+                      );
+                    },
+                  );
+                },
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(PageView), const Offset(600, 0));
+    await tester.pumpAndSettle();
+    expect(find.text('page 9999'), findsOneWidget);
+    expect(find.text('loading 9998'), findsNothing);
+    loading.complete();
+    await tester.pump();
+    await tester.pumpAndSettle();
+    expect(find.text('page 9998'), findsOneWidget);
+  });
+  testWidgets('keeps the previous scope visible when a day or month loads', (
+    tester,
+  ) async {
+    final pending = Completer<void>();
+    final ready = Future<void>.value();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: PeriodPageView(
+          waitForPageReady: true,
+          initialDate: DateTime(2026, 3, 5),
+          initialBlock: TimeframeBlock.day,
+          shellBuilder: (context, date, block, select, pages) => Scaffold(
+            appBar: AppBar(
+              actions: [
+                TextButton(
+                  onPressed: () => select(date, TimeframeBlock.month),
+                  child: const Text('month'),
+                ),
+              ],
+            ),
+            body: pages,
+          ),
+          builder: (_, date, block, current, select) => Builder(
+            builder: (context) => FutureBuilder<void>(
+              future: block == TimeframeBlock.month ? pending.future : ready,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.done) {
+                  PeriodPageReady.report(context);
+                }
+                return Center(
+                  child: Text(
+                    snapshot.connectionState == ConnectionState.done
+                        ? 'ready $block'
+                        : 'loading $block',
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('month'));
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('ready TimeframeBlock.day'), findsOneWidget);
+    expect(find.text('loading TimeframeBlock.month'), findsNothing);
+    pending.complete();
+    await tester.pump();
+    await tester.pumpAndSettle();
+    expect(find.text('ready TimeframeBlock.month'), findsOneWidget);
+  });
 }

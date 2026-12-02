@@ -525,10 +525,14 @@ void main() {
 
     await tester.tap(find.text('Week'));
     await _pumpRouteTransition(tester);
+    await tester.pump();
+    await tester.pump();
     expect(find.text('Sleep window'), findsOneWidget);
 
     await tester.tap(find.text('Month'));
     await _pumpRouteTransition(tester);
+    await tester.pump();
+    await tester.pump();
     expect(find.text('Daily score states'), findsOneWidget);
   });
 

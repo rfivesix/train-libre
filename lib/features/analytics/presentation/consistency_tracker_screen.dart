@@ -507,6 +507,7 @@ class _ConsistencyTrackerScreenState extends State<ConsistencyTrackerScreen> {
       extendBodyBehindAppBar: true,
       appBar: scaffold.appBar,
       body: CalendarPeriodPageView(
+        waitForPageReady: true,
         block: _activeBlock,
         selection: CalendarPeriodSelection(
           anchor: _anchorDate,

@@ -35,6 +35,7 @@ class StepsModuleScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => PeriodPageView(
+    waitForPageReady: true,
     initialDate: initialDate ?? DateTime.now(),
     initialBlock: TimeframeBlock.values[initialScope.index],
     shellBuilder: (context, date, block, select, pages) {

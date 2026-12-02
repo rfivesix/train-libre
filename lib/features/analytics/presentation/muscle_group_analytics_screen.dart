@@ -376,6 +376,7 @@ class _MuscleGroupAnalyticsScreenState
       extendBodyBehindAppBar: true,
       appBar: scaffold.appBar,
       body: CalendarPeriodPageView(
+        waitForPageReady: true,
         block: _activeBlock,
         selection: CalendarPeriodSelection(
           anchor: _anchorDate,

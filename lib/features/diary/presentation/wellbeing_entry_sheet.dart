@@ -17,6 +17,7 @@ import '../../../widgets/common/app_section_header.dart';
 import '../../../widgets/common/app_segmented_control.dart';
 import '../../../widgets/common/app_settings_row.dart';
 import '../../../widgets/common/global_app_bar.dart';
+import '../../../widgets/common/card_morph_route.dart';
 import '../../app/presentation/widgets/glass_bottom_menu.dart';
 import '../data/wellbeing_repository.dart';
 import 'wellbeing_labels.dart';
@@ -39,6 +40,9 @@ Future<bool?> showWellbeingEntrySheet(
   required DateTime selectedDate,
   WellbeingEntry? entry,
   WellbeingRepository? repository,
+  BuildContext? sourceContext,
+  WidgetBuilder? sourceBuilder,
+  void Function(bool)? onSourceVisibilityChanged,
 }) async {
   final repo = repository ?? WellbeingRepository();
   _CategoryChoice? choice;
@@ -56,18 +60,22 @@ Future<bool?> showWellbeingEntrySheet(
     );
     if (choice == null || !context.mounted) return null;
   }
-  return Navigator.of(context, rootNavigator: true).push<bool>(
-    MaterialPageRoute(
-      builder: (_) => WellbeingEntryScreen(
-        selectedDate: selectedDate,
-        entry: entry,
-        repository: repo,
-        kind: entry?.kind ?? choice!.kind,
-        initialSymptom: choice?.symptom,
-      ),
-      fullscreenDialog: true,
-    ),
+  Widget buildEditor(BuildContext context) => WellbeingEntryScreen(
+    selectedDate: selectedDate,
+    entry: entry,
+    repository: repo,
+    kind: entry?.kind ?? choice!.kind,
+    initialSymptom: choice?.symptom,
   );
+  final route = entry != null && sourceContext != null && sourceContext.mounted
+      ? CardMorphRoute<bool>(
+          sourceContext: sourceContext,
+          sourceBuilder: sourceBuilder,
+          onSourceVisibilityChanged: onSourceVisibilityChanged,
+          builder: buildEditor,
+        )
+      : MaterialPageRoute<bool>(builder: buildEditor, fullscreenDialog: true);
+  return Navigator.of(context, rootNavigator: true).push<bool>(route);
 }
 
 class _CategoryChoice {

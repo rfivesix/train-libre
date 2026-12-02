@@ -28,7 +28,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Kept workout exercise notes with their exercise when adding or removing sets, reordering exercises, and restoring an active workout.
 - Localized the exercise detail tabs across supported languages.
 - Restored editing workout exercise notes by preserving the selected note type when opening its editor.
-- Kept the current statistics period visible while a manually selected period loads, and reused prepared pages for arrow navigation within the same timeframe.
+- Kept the current statistics and health period visible while another timeframe or period loads, including arrow and swipe navigation.
+- Restored card morph transitions when opening personal records and wellbeing entries or history.
 - Fixed WASO and sleep interruptions being marked unavailable on staged sleep nights without awakenings; fully recorded sleep-stage timelines without wake segments now score 0 minutes WASO and automatically recalculate on read.
 - Accepted BLS catalog schema 4 and displayed Swedish nutrient names when available.
 - Preserved the selected diary day for retrospective wellbeing entries and rejected contradictory start and end times.

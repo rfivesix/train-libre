@@ -47,6 +47,7 @@ class SleepDayOverviewPage extends StatelessWidget {
   final SleepImportService? _syncService;
   @override
   Widget build(BuildContext context) => PeriodPageView(
+    waitForPageReady: true,
     initialDate: _selectedDay ?? _viewModel?.selectedDay ?? DateTime.now(),
     initialBlock: (_initialScope ?? SleepPeriodScope.day).block,
     shellBuilder: (context, date, block, select, pages) =>
