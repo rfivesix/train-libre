@@ -1,3 +1,37 @@
+# Swedish localization progress
+
+Source: `app_en.arb`, counted by non-`@` message keys at task start (2026-12-02): 2,991, plus `"settingsBaseFoodLanguageSwedish"` added across all locales for a target of 2,992 keys per locale.
+
+| Chunk | Source key range | Swedish | Review |
+|---|---:|---|---|
+| 1 | 1–150 | Complete | Auto-checked placeholders/ICU |
+| 2 | 151–300 | Complete | Auto-checked placeholders/ICU |
+| 3 | 301–450 | Complete | Auto-checked placeholders/ICU |
+| 4 | 451–600 | Complete | Auto-checked placeholders/ICU |
+| 5 | 601–750 | Complete | Auto-checked placeholders/ICU |
+| 6 | 751–900 | Complete | Auto-checked placeholders/ICU |
+| 7 | 901–1050 | Complete | Auto-checked placeholders/ICU |
+| 8 | 1051–1200 | Complete | Auto-checked placeholders/ICU |
+| 9 | 1201–1350 | Complete | Auto-checked placeholders/ICU |
+| 10 | 1351–1500 | Complete | Auto-checked placeholders/ICU |
+| 11 | 1501–1650 | Complete | Auto-checked placeholders/ICU |
+| 12 | 1651–1800 | Complete | Auto-checked placeholders/ICU |
+| 13 | 1801–1950 | Complete | Auto-checked placeholders/ICU |
+| 14 | 1951–2100 | Complete | Auto-checked placeholders/ICU |
+| 15 | 2101–2250 | Complete | Auto-checked placeholders/ICU |
+| 16 | 2251–2400 | Complete | Auto-checked placeholders/ICU |
+| 17 | 2401–2550 | Complete | Auto-checked placeholders/ICU |
+| 18 | 2551–2700 | Complete | Auto-checked placeholders/ICU |
+| 19 | 2701–2850 | Complete | Auto-checked placeholders/ICU |
+| 20 | 2851–2992 | Complete | Auto-checked placeholders/ICU |
+
+Notes:
+- All 2,992 app message keys are translated in `lib/l10n/app_sv.arb` and generated into `lib/generated/app_localizations_sv.dart` (`flutter gen-l10n` reports zero untranslated keys).
+- Remaining non-ARB fallbacks: `legal_screen.dart` (German/English only), `WhatsNewService` (`whats_new_content.g.dart` falls back to English for `sv`), `cloud_chat_turn_view.dart` draft card labels (German/English), and `ai_prompts.dart` (German BLS guidance).
+- External catalog artifacts handled in separate workflows: BLS `food_translations` rows for `sv` (`count * 3`), OpenExerciseDB `sv` exercise/side-table translations, and BLS nutrient translations (`BlsNutrientRepository` falls back to English for `sv`). Schema v52 (`name_sv`/`category_sv`), `FoodSearchIndex` v2, and generic `exercise_translations` lookup are ready in the app.
+
+---
+
 # Spanish and Dutch localization progress
 
 Source: `app_en.arb`, counted by non-`@` message keys at task start (2026-10-29): 2,706. Six app-facing messages were added in this task: Spanish/Dutch base-food language names, the mixed/ready recovery-zone title, and localized feedback direct-send copy. Final target: 2,712 keys per locale.

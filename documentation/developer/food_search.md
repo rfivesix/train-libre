@@ -10,7 +10,7 @@ The two pickers also gated all search on OFF installation metadata, although usa
 
 ## Installed data and derived index
 
-`BasisDataManager` imports names and available German, English, French, Italian and Japanese translations into `products`. BLS curation imports `food_aliases` into `bls_food_alias_index`, retaining language, identity/broader scope and review status. Retired BLS rows (`legacy`) and OFF rows retained for diary references (`off_retained`) remain accessible by identity but are excluded from search.
+`BasisDataManager` imports names and available German, English, French, Italian, Japanese, Spanish, Dutch, and Swedish translations into `products`. BLS curation imports `food_aliases` into `bls_food_alias_index`, retaining language, identity/broader scope and review status. Retired BLS rows (`legacy`) and OFF rows retained for diary references (`off_retained`) remain accessible by identity but are excluded from search.
 
 BLS alias source data are maintained in the separate `train-libre-bls-catalog` repository, under `curation/foods/<BLS-code initial>/<BLS-code>.json`. The normalized German/English source names live separately under `data/source/bls/4.0/foods/`; alias edits must not modify those names or nutrient records. Run the catalog validator and strict app build, then package and publish a new immutable BLS catalog release. The app's `bls_food_catalog` updater downloads that release, verifies its manifest/checksums and imports it atomically; alias rows are replaced with the catalog snapshot and the local alias search index is rebuilt/maintained by database triggers. These alias additions need a BLS catalog release, but no app binary/schema release. Users receive them from **Update Databases** or the next catalog refresh.
 

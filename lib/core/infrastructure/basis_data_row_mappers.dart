@@ -134,13 +134,15 @@ class BasisDataRowMappers {
     final rawNameJa = row['name_ja']?.toString();
     final rawNameEs = row['name_es']?.toString();
     final rawNameNl = row['name_nl']?.toString();
+    final rawNameSv = row['name_sv']?.toString();
     final rawName = row['name']?.toString() ?? '';
 
     // Select the display name (for the legacy `name` column) based on preference.
     String displayName;
-    // BLS has no Swedish name column yet; use English for Swedish.
-    if (preferredLanguage == 'en' || preferredLanguage == 'sv') {
+    if (preferredLanguage == 'en') {
       displayName = parseString(rawNameEn ?? rawNameDe ?? rawName);
+    } else if (preferredLanguage == 'sv') {
+      displayName = parseString(rawNameSv ?? rawNameEn ?? rawNameDe ?? rawName);
     } else if (preferredLanguage == 'fr') {
       displayName = parseString(rawNameFr ?? rawNameEn ?? rawNameDe ?? rawName);
     } else if (preferredLanguage == 'it') {
@@ -393,8 +395,10 @@ class BasisDataRowMappers {
       nameJa: drift.Value(rawNameJa),
       nameEs: drift.Value(rawNameEs),
       nameNl: drift.Value(rawNameNl),
+      nameSv: drift.Value(rawNameSv),
       categoryEs: drift.Value(row['category_es']?.toString()),
       categoryNl: drift.Value(row['category_nl']?.toString()),
+      categorySv: drift.Value(row['category_sv']?.toString()),
       brand: drift.Value(parseString(row['brand'])),
       calories: drift.Value(parseInt(row['calories'])),
       protein: drift.Value(parseDouble(row['protein'])),
@@ -453,6 +457,7 @@ class BasisDataRowMappers {
       nameJa: drift.Value(row['name_ja'] as String?),
       nameEs: drift.Value(row['name_es'] as String?),
       nameNl: drift.Value(row['name_nl'] as String?),
+      nameSv: drift.Value(row['name_sv'] as String?),
       emoji: drift.Value(row['emoji'] as String?),
     );
   }
@@ -550,6 +555,7 @@ class BasisDataRowMappers {
       if (choice == BaseFoodLanguage.ja) return 'ja';
       if (choice == BaseFoodLanguage.es) return 'es';
       if (choice == BaseFoodLanguage.nl) return 'nl';
+      if (choice == BaseFoodLanguage.sv) return 'sv';
       // Auto: derive from the food DB region.
       return switch (offCountry) {
         OffCatalogCountry.us ||

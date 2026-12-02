@@ -15,7 +15,14 @@ from xml.sax.saxutils import escape
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.getcwd()
 SOURCE = "ios/TrainLibreLiveActivity/Localizable.xcstrings"
-LOCALES = {"en": "values", "de": "values-de", "fr": "values-fr", "it": "values-it", "ja": "values-ja"}
+LOCALES = {
+    "en": "values",
+    "de": "values-de",
+    "fr": "values-fr",
+    "it": "values-it",
+    "ja": "values-ja",
+    "sv": "values-sv",
+}
 
 # A key is either a plain identifier, or an identifier followed by the single
 # placeholder Xcode folds into the key itself.

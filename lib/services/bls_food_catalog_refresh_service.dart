@@ -439,11 +439,13 @@ class BlsFoodCatalogRefreshService {
           : sqflite.Sqflite.firstIntValue(
                   await db.rawQuery('''
               SELECT COUNT(*) FROM food_translations
-              WHERE language_code NOT IN ('es', 'nl')
+              WHERE language_code NOT IN ('es', 'nl', 'sv')
                 OR TRIM(name) = '' OR TRIM(category_name) = ''
             '''),
                 ) ??
                 0;
+      final hasSwedish = translationsByLanguage.containsKey('sv');
+      final expectedTranslationLanguageCount = hasSwedish ? 3 : 2;
       if (foods != manifest.expectedFoodCount ||
           facts != manifest.foodNutrientFactCount ||
           (manifest.expectedAliasCount != null &&
@@ -465,9 +467,13 @@ class BlsFoodCatalogRefreshService {
               })) ||
           (manifest.schemaVersion >= 3 &&
               (manifest.expectedFoodTranslationCount !=
-                      manifest.expectedFoodCount * 2 ||
+                      manifest.expectedFoodCount *
+                          expectedTranslationLanguageCount ||
                   translationsByLanguage['es'] != manifest.expectedFoodCount ||
                   translationsByLanguage['nl'] != manifest.expectedFoodCount ||
+                  (hasSwedish &&
+                      translationsByLanguage['sv'] !=
+                          manifest.expectedFoodCount) ||
                   invalidTranslationRows != 0)) ||
           !names.containsAll(required)) {
         throw const FormatException(
@@ -488,7 +494,8 @@ class BlsFoodCatalogRefreshService {
                   manifest.expectedAliasCount.toString()) ||
           (manifest.schemaVersion >= 3 &&
               (manifest.expectedFoodTranslationCount !=
-                  manifest.expectedFoodCount * 2))) {
+                  manifest.expectedFoodCount *
+                      expectedTranslationLanguageCount))) {
         throw const FormatException(
           'BLS database metadata does not match its manifest.',
         );
@@ -577,7 +584,8 @@ class BlsNutrientRepository {
           languageCode == 'it' ||
           languageCode == 'ja' ||
           languageCode == 'es' ||
-          languageCode == 'nl';
+          languageCode == 'nl' ||
+          languageCode == 'sv';
       final nameColumn = english ? 'name_en' : 'name_de';
       final groupColumn = english ? 'group_en' : 'group_de';
       final facts = <BlsNutrientFact>[];

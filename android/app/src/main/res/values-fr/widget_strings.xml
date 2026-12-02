@@ -6,12 +6,19 @@
 -->
 <resources>
     <string name="quick_action_add_food">Ajouter un aliment</string>
+    <string name="quick_action_add_food_description">Ouvre Train Libre pour enregistrer un aliment.</string>
     <string name="quick_action_add_liquid">Ajouter du liquide</string>
+    <string name="quick_action_add_liquid_description">Ouvre Train Libre pour enregistrer une boisson.</string>
     <string name="quick_action_add_measurement">Ajouter une mesure</string>
+    <string name="quick_action_add_measurement_description">Ouvre Train Libre pour enregistrer une mesure.</string>
     <string name="quick_action_ai_meal_capture">Repas IA</string>
+    <string name="quick_action_ai_meal_capture_description">Ouvre Train Libre pour capturer un repas avec l\'IA.</string>
     <string name="quick_action_log_supplement">Entrée de journal</string>
+    <string name="quick_action_log_supplement_description">Ouvre Train Libre pour enregistrer une prise de complément.</string>
     <string name="quick_action_scan_barcode">Scanner le code-barres</string>
+    <string name="quick_action_scan_barcode_description">Ouvre Train Libre et lance le scanner de codes-barres.</string>
     <string name="quick_action_start_workout">Commencer l\'entraînement</string>
+    <string name="quick_action_start_workout_description">Ouvre Train Libre et démarre un entraînement.</string>
     <string name="quick_action_type">Action</string>
     <string name="widget_last_workout_description">Votre dernière séance avec ses chiffres clés et sa carte musculaire.</string>
     <string name="widget_last_workout_duration">Durée</string>

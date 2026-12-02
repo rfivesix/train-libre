@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [1.8.0-beta.1] - 2026-12-02
 
 ### Added
+- Added complete Swedish (`sv`) app localization (`app_sv.arb`), including base-food language selection (`settingsBaseFoodLanguageSwedish`), manual training plan text, 24-hour pickers, Swedish carb abbreviations, iOS `InfoPlist.strings` and Live Activity strings, and Android widget strings.
+- Added Swedish base-food schema, search, and catalog import support (`products.name_sv`, `products.category_sv`, `food_categories.name_sv` in Drift schema v52, `food_search_v2` FTS5 index including `name_es`/`name_nl`/`name_sv` and `\u030a` folding, optional Swedish `food_translations` validation/import in BLS schema v3, and Swedish exercise search tokenization/synonyms).
 - Added Sweden to the Open Food Facts catalog pipeline and food database region selection, with Swedish product names and English fallback.
 - Added a wellbeing and symptom diary for recording symptoms, bowel movements, hunger, fullness, energy and sleep quality, with optional timing and notes.
 - Added ongoing-symptom actions and a filterable wellbeing history, plus local backup and restore, database migration, translations and a user guide.

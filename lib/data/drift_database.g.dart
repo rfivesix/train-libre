@@ -9636,6 +9636,26 @@ class $ProductsTable extends Products with TableInfo<$ProductsTable, Product> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _nameSvMeta = const VerificationMeta('nameSv');
+  @override
+  late final GeneratedColumn<String> nameSv = GeneratedColumn<String>(
+    'name_sv',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _categorySvMeta = const VerificationMeta(
+    'categorySv',
+  );
+  @override
+  late final GeneratedColumn<String> categorySv = GeneratedColumn<String>(
+    'category_sv',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     localId,
@@ -9677,6 +9697,8 @@ class $ProductsTable extends Products with TableInfo<$ProductsTable, Product> {
     categoryEs,
     nameNl,
     categoryNl,
+    nameSv,
+    categorySv,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -9951,6 +9973,18 @@ class $ProductsTable extends Products with TableInfo<$ProductsTable, Product> {
         categoryNl.isAcceptableOrUnknown(data['category_nl']!, _categoryNlMeta),
       );
     }
+    if (data.containsKey('name_sv')) {
+      context.handle(
+        _nameSvMeta,
+        nameSv.isAcceptableOrUnknown(data['name_sv']!, _nameSvMeta),
+      );
+    }
+    if (data.containsKey('category_sv')) {
+      context.handle(
+        _categorySvMeta,
+        categorySv.isAcceptableOrUnknown(data['category_sv']!, _categorySvMeta),
+      );
+    }
     return context;
   }
 
@@ -10116,6 +10150,14 @@ class $ProductsTable extends Products with TableInfo<$ProductsTable, Product> {
         DriftSqlType.string,
         data['${effectivePrefix}category_nl'],
       ),
+      nameSv: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name_sv'],
+      ),
+      categorySv: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category_sv'],
+      ),
     );
   }
 
@@ -10165,6 +10207,8 @@ class Product extends DataClass implements Insertable<Product> {
   final String? categoryEs;
   final String? nameNl;
   final String? categoryNl;
+  final String? nameSv;
+  final String? categorySv;
   const Product({
     required this.localId,
     required this.id,
@@ -10205,6 +10249,8 @@ class Product extends DataClass implements Insertable<Product> {
     this.categoryEs,
     this.nameNl,
     this.categoryNl,
+    this.nameSv,
+    this.categorySv,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -10300,6 +10346,12 @@ class Product extends DataClass implements Insertable<Product> {
     if (!nullToAbsent || categoryNl != null) {
       map['category_nl'] = Variable<String>(categoryNl);
     }
+    if (!nullToAbsent || nameSv != null) {
+      map['name_sv'] = Variable<String>(nameSv);
+    }
+    if (!nullToAbsent || categorySv != null) {
+      map['category_sv'] = Variable<String>(categorySv);
+    }
     return map;
   }
 
@@ -10392,6 +10444,12 @@ class Product extends DataClass implements Insertable<Product> {
       categoryNl: categoryNl == null && nullToAbsent
           ? const Value.absent()
           : Value(categoryNl),
+      nameSv: nameSv == null && nullToAbsent
+          ? const Value.absent()
+          : Value(nameSv),
+      categorySv: categorySv == null && nullToAbsent
+          ? const Value.absent()
+          : Value(categorySv),
     );
   }
 
@@ -10446,6 +10504,8 @@ class Product extends DataClass implements Insertable<Product> {
       categoryEs: serializer.fromJson<String?>(json['categoryEs']),
       nameNl: serializer.fromJson<String?>(json['nameNl']),
       categoryNl: serializer.fromJson<String?>(json['categoryNl']),
+      nameSv: serializer.fromJson<String?>(json['nameSv']),
+      categorySv: serializer.fromJson<String?>(json['categorySv']),
     );
   }
   @override
@@ -10493,6 +10553,8 @@ class Product extends DataClass implements Insertable<Product> {
       'categoryEs': serializer.toJson<String?>(categoryEs),
       'nameNl': serializer.toJson<String?>(nameNl),
       'categoryNl': serializer.toJson<String?>(categoryNl),
+      'nameSv': serializer.toJson<String?>(nameSv),
+      'categorySv': serializer.toJson<String?>(categorySv),
     };
   }
 
@@ -10536,6 +10598,8 @@ class Product extends DataClass implements Insertable<Product> {
     Value<String?> categoryEs = const Value.absent(),
     Value<String?> nameNl = const Value.absent(),
     Value<String?> categoryNl = const Value.absent(),
+    Value<String?> nameSv = const Value.absent(),
+    Value<String?> categorySv = const Value.absent(),
   }) => Product(
     localId: localId ?? this.localId,
     id: id ?? this.id,
@@ -10588,6 +10652,8 @@ class Product extends DataClass implements Insertable<Product> {
     categoryEs: categoryEs.present ? categoryEs.value : this.categoryEs,
     nameNl: nameNl.present ? nameNl.value : this.nameNl,
     categoryNl: categoryNl.present ? categoryNl.value : this.categoryNl,
+    nameSv: nameSv.present ? nameSv.value : this.nameSv,
+    categorySv: categorySv.present ? categorySv.value : this.categorySv,
   );
   Product copyWithCompanion(ProductsCompanion data) {
     return Product(
@@ -10654,6 +10720,10 @@ class Product extends DataClass implements Insertable<Product> {
       categoryNl: data.categoryNl.present
           ? data.categoryNl.value
           : this.categoryNl,
+      nameSv: data.nameSv.present ? data.nameSv.value : this.nameSv,
+      categorySv: data.categorySv.present
+          ? data.categorySv.value
+          : this.categorySv,
     );
   }
 
@@ -10698,7 +10768,9 @@ class Product extends DataClass implements Insertable<Product> {
           ..write('nameEs: $nameEs, ')
           ..write('categoryEs: $categoryEs, ')
           ..write('nameNl: $nameNl, ')
-          ..write('categoryNl: $categoryNl')
+          ..write('categoryNl: $categoryNl, ')
+          ..write('nameSv: $nameSv, ')
+          ..write('categorySv: $categorySv')
           ..write(')'))
         .toString();
   }
@@ -10744,6 +10816,8 @@ class Product extends DataClass implements Insertable<Product> {
     categoryEs,
     nameNl,
     categoryNl,
+    nameSv,
+    categorySv,
   ]);
   @override
   bool operator ==(Object other) =>
@@ -10787,7 +10861,9 @@ class Product extends DataClass implements Insertable<Product> {
           other.nameEs == this.nameEs &&
           other.categoryEs == this.categoryEs &&
           other.nameNl == this.nameNl &&
-          other.categoryNl == this.categoryNl);
+          other.categoryNl == this.categoryNl &&
+          other.nameSv == this.nameSv &&
+          other.categorySv == this.categorySv);
 }
 
 class ProductsCompanion extends UpdateCompanion<Product> {
@@ -10830,6 +10906,8 @@ class ProductsCompanion extends UpdateCompanion<Product> {
   final Value<String?> categoryEs;
   final Value<String?> nameNl;
   final Value<String?> categoryNl;
+  final Value<String?> nameSv;
+  final Value<String?> categorySv;
   const ProductsCompanion({
     this.localId = const Value.absent(),
     this.id = const Value.absent(),
@@ -10870,6 +10948,8 @@ class ProductsCompanion extends UpdateCompanion<Product> {
     this.categoryEs = const Value.absent(),
     this.nameNl = const Value.absent(),
     this.categoryNl = const Value.absent(),
+    this.nameSv = const Value.absent(),
+    this.categorySv = const Value.absent(),
   });
   ProductsCompanion.insert({
     this.localId = const Value.absent(),
@@ -10911,6 +10991,8 @@ class ProductsCompanion extends UpdateCompanion<Product> {
     this.categoryEs = const Value.absent(),
     this.nameNl = const Value.absent(),
     this.categoryNl = const Value.absent(),
+    this.nameSv = const Value.absent(),
+    this.categorySv = const Value.absent(),
   }) : barcode = Value(barcode),
        name = Value(name),
        calories = Value(calories),
@@ -10957,6 +11039,8 @@ class ProductsCompanion extends UpdateCompanion<Product> {
     Expression<String>? categoryEs,
     Expression<String>? nameNl,
     Expression<String>? categoryNl,
+    Expression<String>? nameSv,
+    Expression<String>? categorySv,
   }) {
     return RawValuesInsertable({
       if (localId != null) 'local_id': localId,
@@ -11000,6 +11084,8 @@ class ProductsCompanion extends UpdateCompanion<Product> {
       if (categoryEs != null) 'category_es': categoryEs,
       if (nameNl != null) 'name_nl': nameNl,
       if (categoryNl != null) 'category_nl': categoryNl,
+      if (nameSv != null) 'name_sv': nameSv,
+      if (categorySv != null) 'category_sv': categorySv,
     });
   }
 
@@ -11043,6 +11129,8 @@ class ProductsCompanion extends UpdateCompanion<Product> {
     Value<String?>? categoryEs,
     Value<String?>? nameNl,
     Value<String?>? categoryNl,
+    Value<String?>? nameSv,
+    Value<String?>? categorySv,
   }) {
     return ProductsCompanion(
       localId: localId ?? this.localId,
@@ -11085,6 +11173,8 @@ class ProductsCompanion extends UpdateCompanion<Product> {
       categoryEs: categoryEs ?? this.categoryEs,
       nameNl: nameNl ?? this.nameNl,
       categoryNl: categoryNl ?? this.categoryNl,
+      nameSv: nameSv ?? this.nameSv,
+      categorySv: categorySv ?? this.categorySv,
     );
   }
 
@@ -11212,6 +11302,12 @@ class ProductsCompanion extends UpdateCompanion<Product> {
     if (categoryNl.present) {
       map['category_nl'] = Variable<String>(categoryNl.value);
     }
+    if (nameSv.present) {
+      map['name_sv'] = Variable<String>(nameSv.value);
+    }
+    if (categorySv.present) {
+      map['category_sv'] = Variable<String>(categorySv.value);
+    }
     return map;
   }
 
@@ -11256,7 +11352,9 @@ class ProductsCompanion extends UpdateCompanion<Product> {
           ..write('nameEs: $nameEs, ')
           ..write('categoryEs: $categoryEs, ')
           ..write('nameNl: $nameNl, ')
-          ..write('categoryNl: $categoryNl')
+          ..write('categoryNl: $categoryNl, ')
+          ..write('nameSv: $nameSv, ')
+          ..write('categorySv: $categorySv')
           ..write(')'))
         .toString();
   }
@@ -20772,6 +20870,15 @@ class $FoodCategoriesTable extends FoodCategories
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _nameSvMeta = const VerificationMeta('nameSv');
+  @override
+  late final GeneratedColumn<String> nameSv = GeneratedColumn<String>(
+    'name_sv',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     key,
@@ -20783,6 +20890,7 @@ class $FoodCategoriesTable extends FoodCategories
     nameJa,
     nameEs,
     nameNl,
+    nameSv,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -20852,6 +20960,12 @@ class $FoodCategoriesTable extends FoodCategories
         nameNl.isAcceptableOrUnknown(data['name_nl']!, _nameNlMeta),
       );
     }
+    if (data.containsKey('name_sv')) {
+      context.handle(
+        _nameSvMeta,
+        nameSv.isAcceptableOrUnknown(data['name_sv']!, _nameSvMeta),
+      );
+    }
     return context;
   }
 
@@ -20897,6 +21011,10 @@ class $FoodCategoriesTable extends FoodCategories
         DriftSqlType.string,
         data['${effectivePrefix}name_nl'],
       ),
+      nameSv: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name_sv'],
+      ),
     );
   }
 
@@ -20916,6 +21034,7 @@ class FoodCategory extends DataClass implements Insertable<FoodCategory> {
   final String? nameJa;
   final String? nameEs;
   final String? nameNl;
+  final String? nameSv;
   const FoodCategory({
     required this.key,
     this.nameDe,
@@ -20926,6 +21045,7 @@ class FoodCategory extends DataClass implements Insertable<FoodCategory> {
     this.nameJa,
     this.nameEs,
     this.nameNl,
+    this.nameSv,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -20954,6 +21074,9 @@ class FoodCategory extends DataClass implements Insertable<FoodCategory> {
     }
     if (!nullToAbsent || nameNl != null) {
       map['name_nl'] = Variable<String>(nameNl);
+    }
+    if (!nullToAbsent || nameSv != null) {
+      map['name_sv'] = Variable<String>(nameSv);
     }
     return map;
   }
@@ -20985,6 +21108,9 @@ class FoodCategory extends DataClass implements Insertable<FoodCategory> {
       nameNl: nameNl == null && nullToAbsent
           ? const Value.absent()
           : Value(nameNl),
+      nameSv: nameSv == null && nullToAbsent
+          ? const Value.absent()
+          : Value(nameSv),
     );
   }
 
@@ -21003,6 +21129,7 @@ class FoodCategory extends DataClass implements Insertable<FoodCategory> {
       nameJa: serializer.fromJson<String?>(json['nameJa']),
       nameEs: serializer.fromJson<String?>(json['nameEs']),
       nameNl: serializer.fromJson<String?>(json['nameNl']),
+      nameSv: serializer.fromJson<String?>(json['nameSv']),
     );
   }
   @override
@@ -21018,6 +21145,7 @@ class FoodCategory extends DataClass implements Insertable<FoodCategory> {
       'nameJa': serializer.toJson<String?>(nameJa),
       'nameEs': serializer.toJson<String?>(nameEs),
       'nameNl': serializer.toJson<String?>(nameNl),
+      'nameSv': serializer.toJson<String?>(nameSv),
     };
   }
 
@@ -21031,6 +21159,7 @@ class FoodCategory extends DataClass implements Insertable<FoodCategory> {
     Value<String?> nameJa = const Value.absent(),
     Value<String?> nameEs = const Value.absent(),
     Value<String?> nameNl = const Value.absent(),
+    Value<String?> nameSv = const Value.absent(),
   }) => FoodCategory(
     key: key ?? this.key,
     nameDe: nameDe.present ? nameDe.value : this.nameDe,
@@ -21041,6 +21170,7 @@ class FoodCategory extends DataClass implements Insertable<FoodCategory> {
     nameJa: nameJa.present ? nameJa.value : this.nameJa,
     nameEs: nameEs.present ? nameEs.value : this.nameEs,
     nameNl: nameNl.present ? nameNl.value : this.nameNl,
+    nameSv: nameSv.present ? nameSv.value : this.nameSv,
   );
   FoodCategory copyWithCompanion(FoodCategoriesCompanion data) {
     return FoodCategory(
@@ -21053,6 +21183,7 @@ class FoodCategory extends DataClass implements Insertable<FoodCategory> {
       nameJa: data.nameJa.present ? data.nameJa.value : this.nameJa,
       nameEs: data.nameEs.present ? data.nameEs.value : this.nameEs,
       nameNl: data.nameNl.present ? data.nameNl.value : this.nameNl,
+      nameSv: data.nameSv.present ? data.nameSv.value : this.nameSv,
     );
   }
 
@@ -21067,7 +21198,8 @@ class FoodCategory extends DataClass implements Insertable<FoodCategory> {
           ..write('nameIt: $nameIt, ')
           ..write('nameJa: $nameJa, ')
           ..write('nameEs: $nameEs, ')
-          ..write('nameNl: $nameNl')
+          ..write('nameNl: $nameNl, ')
+          ..write('nameSv: $nameSv')
           ..write(')'))
         .toString();
   }
@@ -21083,6 +21215,7 @@ class FoodCategory extends DataClass implements Insertable<FoodCategory> {
     nameJa,
     nameEs,
     nameNl,
+    nameSv,
   );
   @override
   bool operator ==(Object other) =>
@@ -21096,7 +21229,8 @@ class FoodCategory extends DataClass implements Insertable<FoodCategory> {
           other.nameIt == this.nameIt &&
           other.nameJa == this.nameJa &&
           other.nameEs == this.nameEs &&
-          other.nameNl == this.nameNl);
+          other.nameNl == this.nameNl &&
+          other.nameSv == this.nameSv);
 }
 
 class FoodCategoriesCompanion extends UpdateCompanion<FoodCategory> {
@@ -21109,6 +21243,7 @@ class FoodCategoriesCompanion extends UpdateCompanion<FoodCategory> {
   final Value<String?> nameJa;
   final Value<String?> nameEs;
   final Value<String?> nameNl;
+  final Value<String?> nameSv;
   final Value<int> rowid;
   const FoodCategoriesCompanion({
     this.key = const Value.absent(),
@@ -21120,6 +21255,7 @@ class FoodCategoriesCompanion extends UpdateCompanion<FoodCategory> {
     this.nameJa = const Value.absent(),
     this.nameEs = const Value.absent(),
     this.nameNl = const Value.absent(),
+    this.nameSv = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   FoodCategoriesCompanion.insert({
@@ -21132,6 +21268,7 @@ class FoodCategoriesCompanion extends UpdateCompanion<FoodCategory> {
     this.nameJa = const Value.absent(),
     this.nameEs = const Value.absent(),
     this.nameNl = const Value.absent(),
+    this.nameSv = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : key = Value(key);
   static Insertable<FoodCategory> custom({
@@ -21144,6 +21281,7 @@ class FoodCategoriesCompanion extends UpdateCompanion<FoodCategory> {
     Expression<String>? nameJa,
     Expression<String>? nameEs,
     Expression<String>? nameNl,
+    Expression<String>? nameSv,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -21156,6 +21294,7 @@ class FoodCategoriesCompanion extends UpdateCompanion<FoodCategory> {
       if (nameJa != null) 'name_ja': nameJa,
       if (nameEs != null) 'name_es': nameEs,
       if (nameNl != null) 'name_nl': nameNl,
+      if (nameSv != null) 'name_sv': nameSv,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -21170,6 +21309,7 @@ class FoodCategoriesCompanion extends UpdateCompanion<FoodCategory> {
     Value<String?>? nameJa,
     Value<String?>? nameEs,
     Value<String?>? nameNl,
+    Value<String?>? nameSv,
     Value<int>? rowid,
   }) {
     return FoodCategoriesCompanion(
@@ -21182,6 +21322,7 @@ class FoodCategoriesCompanion extends UpdateCompanion<FoodCategory> {
       nameJa: nameJa ?? this.nameJa,
       nameEs: nameEs ?? this.nameEs,
       nameNl: nameNl ?? this.nameNl,
+      nameSv: nameSv ?? this.nameSv,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -21216,6 +21357,9 @@ class FoodCategoriesCompanion extends UpdateCompanion<FoodCategory> {
     if (nameNl.present) {
       map['name_nl'] = Variable<String>(nameNl.value);
     }
+    if (nameSv.present) {
+      map['name_sv'] = Variable<String>(nameSv.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -21234,6 +21378,7 @@ class FoodCategoriesCompanion extends UpdateCompanion<FoodCategory> {
           ..write('nameJa: $nameJa, ')
           ..write('nameEs: $nameEs, ')
           ..write('nameNl: $nameNl, ')
+          ..write('nameSv: $nameSv, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -44228,6 +44373,8 @@ typedef $$ProductsTableCreateCompanionBuilder = ProductsCompanion Function({
   Value<String?> categoryEs,
   Value<String?> nameNl,
   Value<String?> categoryNl,
+  Value<String?> nameSv,
+  Value<String?> categorySv,
 });
 typedef $$ProductsTableUpdateCompanionBuilder = ProductsCompanion Function({
   Value<int> localId,
@@ -44269,6 +44416,8 @@ typedef $$ProductsTableUpdateCompanionBuilder = ProductsCompanion Function({
   Value<String?> categoryEs,
   Value<String?> nameNl,
   Value<String?> categoryNl,
+  Value<String?> nameSv,
+  Value<String?> categorySv,
 });
 
 final class $$ProductsTableReferences
@@ -44513,6 +44662,16 @@ class $$ProductsTableFilterComposer
 
   ColumnFilters<String> get categoryNl => $composableBuilder(
     column: $table.categoryNl,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get nameSv => $composableBuilder(
+    column: $table.nameSv,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get categorySv => $composableBuilder(
+    column: $table.categorySv,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -44770,6 +44929,16 @@ class $$ProductsTableOrderingComposer
     column: $table.categoryNl,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get nameSv => $composableBuilder(
+    column: $table.nameSv,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get categorySv => $composableBuilder(
+    column: $table.categorySv,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$ProductsTableAnnotationComposer
@@ -44922,6 +45091,14 @@ class $$ProductsTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<String> get nameSv =>
+      $composableBuilder(column: $table.nameSv, builder: (column) => column);
+
+  GeneratedColumn<String> get categorySv => $composableBuilder(
+    column: $table.categorySv,
+    builder: (column) => column,
+  );
+
   Expression<T> nutritionLogsRefs<T extends Object>(
     Expression<T> Function($$NutritionLogsTableAnnotationComposer a) f,
   ) {
@@ -45040,6 +45217,8 @@ class $$ProductsTableTableManager
                 Value<String?> categoryEs = const Value.absent(),
                 Value<String?> nameNl = const Value.absent(),
                 Value<String?> categoryNl = const Value.absent(),
+                Value<String?> nameSv = const Value.absent(),
+                Value<String?> categorySv = const Value.absent(),
               }) => ProductsCompanion(
                 localId: localId,
                 id: id,
@@ -45080,6 +45259,8 @@ class $$ProductsTableTableManager
                 categoryEs: categoryEs,
                 nameNl: nameNl,
                 categoryNl: categoryNl,
+                nameSv: nameSv,
+                categorySv: categorySv,
               ),
           createCompanionCallback:
               ({
@@ -45122,6 +45303,8 @@ class $$ProductsTableTableManager
                 Value<String?> categoryEs = const Value.absent(),
                 Value<String?> nameNl = const Value.absent(),
                 Value<String?> categoryNl = const Value.absent(),
+                Value<String?> nameSv = const Value.absent(),
+                Value<String?> categorySv = const Value.absent(),
               }) => ProductsCompanion.insert(
                 localId: localId,
                 id: id,
@@ -45162,6 +45345,8 @@ class $$ProductsTableTableManager
                 categoryEs: categoryEs,
                 nameNl: nameNl,
                 categoryNl: categoryNl,
+                nameSv: nameSv,
+                categorySv: categorySv,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -51958,6 +52143,7 @@ typedef $$FoodCategoriesTableCreateCompanionBuilder =
       Value<String?> nameJa,
       Value<String?> nameEs,
       Value<String?> nameNl,
+      Value<String?> nameSv,
       Value<int> rowid,
     });
 typedef $$FoodCategoriesTableUpdateCompanionBuilder =
@@ -51971,6 +52157,7 @@ typedef $$FoodCategoriesTableUpdateCompanionBuilder =
       Value<String?> nameJa,
       Value<String?> nameEs,
       Value<String?> nameNl,
+      Value<String?> nameSv,
       Value<int> rowid,
     });
 
@@ -52025,6 +52212,11 @@ class $$FoodCategoriesTableFilterComposer
 
   ColumnFilters<String> get nameNl => $composableBuilder(
     column: $table.nameNl,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get nameSv => $composableBuilder(
+    column: $table.nameSv,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -52082,6 +52274,11 @@ class $$FoodCategoriesTableOrderingComposer
     column: $table.nameNl,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get nameSv => $composableBuilder(
+    column: $table.nameSv,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$FoodCategoriesTableAnnotationComposer
@@ -52119,6 +52316,9 @@ class $$FoodCategoriesTableAnnotationComposer
 
   GeneratedColumn<String> get nameNl =>
       $composableBuilder(column: $table.nameNl, builder: (column) => column);
+
+  GeneratedColumn<String> get nameSv =>
+      $composableBuilder(column: $table.nameSv, builder: (column) => column);
 }
 
 class $$FoodCategoriesTableTableManager
@@ -52163,6 +52363,7 @@ class $$FoodCategoriesTableTableManager
                 Value<String?> nameJa = const Value.absent(),
                 Value<String?> nameEs = const Value.absent(),
                 Value<String?> nameNl = const Value.absent(),
+                Value<String?> nameSv = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => FoodCategoriesCompanion(
                 key: key,
@@ -52174,6 +52375,7 @@ class $$FoodCategoriesTableTableManager
                 nameJa: nameJa,
                 nameEs: nameEs,
                 nameNl: nameNl,
+                nameSv: nameSv,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -52187,6 +52389,7 @@ class $$FoodCategoriesTableTableManager
                 Value<String?> nameJa = const Value.absent(),
                 Value<String?> nameEs = const Value.absent(),
                 Value<String?> nameNl = const Value.absent(),
+                Value<String?> nameSv = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => FoodCategoriesCompanion.insert(
                 key: key,
@@ -52198,6 +52401,7 @@ class $$FoodCategoriesTableTableManager
                 nameJa: nameJa,
                 nameEs: nameEs,
                 nameNl: nameNl,
+                nameSv: nameSv,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

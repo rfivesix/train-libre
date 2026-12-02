@@ -6,12 +6,19 @@
 -->
 <resources>
     <string name="quick_action_add_food">食品を追加</string>
+    <string name="quick_action_add_food_description">Train Libre を開いて食品を記録します。</string>
     <string name="quick_action_add_liquid">液体を追加</string>
+    <string name="quick_action_add_liquid_description">Train Libre を開いて飲み物を記録します。</string>
     <string name="quick_action_add_measurement">測定の追加</string>
+    <string name="quick_action_add_measurement_description">Train Libre を開いて測定値を記録します。</string>
     <string name="quick_action_ai_meal_capture">AIミール</string>
+    <string name="quick_action_ai_meal_capture_description">Train Libre を開いて AI で食事を記録します。</string>
     <string name="quick_action_log_supplement">ログの取り込み</string>
+    <string name="quick_action_log_supplement_description">Train Libre を開いてサプリメントの摂取を記録します。</string>
     <string name="quick_action_scan_barcode">バーコードをスキャン</string>
+    <string name="quick_action_scan_barcode_description">Train Libre を開いてバーコードスキャナーを起動します。</string>
     <string name="quick_action_start_workout">ワークアウトを開始する</string>
+    <string name="quick_action_start_workout_description">Train Libre を開いてワークアウトを開始します。</string>
     <string name="quick_action_type">アクション</string>
     <string name="widget_last_workout_description">直近のセッションの主要指標と筋肉マップ。</string>
     <string name="widget_last_workout_duration">時間</string>

@@ -5805,6 +5805,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsBaseFoodLanguageDutch => 'Niederländisch';
 
   @override
+  String get settingsBaseFoodLanguageSwedish => 'Schwedisch';
+
+  @override
   String get aiModelLabel => 'Modell';
 
   @override

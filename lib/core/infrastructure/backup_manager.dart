@@ -173,6 +173,7 @@ class BackupManager {
             nameJa: row.nameJa ?? row.name,
             nameEs: row.nameEs ?? row.name,
             nameNl: row.nameNl ?? row.name,
+            nameSv: row.nameSv ?? row.name,
             brand: row.brand ?? '',
             calories: row.calories,
             protein: row.protein,

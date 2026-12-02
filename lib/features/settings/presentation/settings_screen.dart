@@ -144,6 +144,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       BaseFoodLanguage.ja => l10n.settingsBaseFoodLanguageJapanese,
       BaseFoodLanguage.es => l10n.settingsBaseFoodLanguageSpanish,
       BaseFoodLanguage.nl => l10n.settingsBaseFoodLanguageDutch,
+      BaseFoodLanguage.sv => l10n.settingsBaseFoodLanguageSwedish,
     };
   }
 

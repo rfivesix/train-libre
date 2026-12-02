@@ -1013,6 +1013,7 @@ class _TimePickerState extends State<_TimePicker> {
                         'de',
                         'es',
                         'nl',
+                        'sv',
                       ].contains(Localizations.localeOf(context).languageCode),
                   onDateTimeChanged: (v) => date = v,
                 ),

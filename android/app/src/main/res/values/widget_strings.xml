@@ -6,12 +6,19 @@
 -->
 <resources>
     <string name="quick_action_add_food">Add Food</string>
+    <string name="quick_action_add_food_description">Opens Train Libre to log a food entry.</string>
     <string name="quick_action_add_liquid">Add Liquid</string>
+    <string name="quick_action_add_liquid_description">Opens Train Libre to log a drink.</string>
     <string name="quick_action_add_measurement">Add Measurement</string>
+    <string name="quick_action_add_measurement_description">Opens Train Libre to log a body measurement.</string>
     <string name="quick_action_ai_meal_capture">AI Meal</string>
+    <string name="quick_action_ai_meal_capture_description">Opens Train Libre to capture a meal with AI.</string>
     <string name="quick_action_log_supplement">Log Intake</string>
+    <string name="quick_action_log_supplement_description">Opens Train Libre to log a supplement intake.</string>
     <string name="quick_action_scan_barcode">Scan barcode</string>
+    <string name="quick_action_scan_barcode_description">Opens Train Libre and starts the barcode scanner.</string>
     <string name="quick_action_start_workout">Start Workout</string>
+    <string name="quick_action_start_workout_description">Opens Train Libre and starts a workout.</string>
     <string name="quick_action_type">Action</string>
     <string name="widget_last_workout_description">Your last session with its key figures and muscle map.</string>
     <string name="widget_last_workout_duration">Duration</string>

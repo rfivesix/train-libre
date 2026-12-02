@@ -108,6 +108,7 @@ class _CreateFoodScreenState extends State<CreateFoodScreen> {
         id: widget.foodItemToEdit?.id,
         nameEs: widget.foodItemToEdit?.nameEs ?? '',
         nameNl: widget.foodItemToEdit?.nameNl ?? '',
+        nameSv: widget.foodItemToEdit?.nameSv ?? '',
         barcode: _isEditing
             ? widget.foodItemToEdit!.barcode
             : "user_created_${DateTime.now().millisecondsSinceEpoch}",

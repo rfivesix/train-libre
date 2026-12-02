@@ -827,7 +827,7 @@ class _MacroHistoryStackedBarChartState
   }
   String _carbsShortLetter(BuildContext context) =>
       switch (Localizations.localeOf(context).languageCode) {
-        'de' || 'nl' => 'KH',
+        'de' || 'nl' || 'sv' => 'KH',
         'es' => 'HC',
         _ => 'C',
       };

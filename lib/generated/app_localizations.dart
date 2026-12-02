@@ -12,6 +12,7 @@ import 'app_localizations_fr.dart';
 import 'app_localizations_it.dart';
 import 'app_localizations_ja.dart';
 import 'app_localizations_nl.dart';
+import 'app_localizations_sv.dart';
 
 // ignore_for_file: type=lint
 
@@ -106,6 +107,7 @@ abstract class AppLocalizations {
     Locale('it'),
     Locale('ja'),
     Locale('nl'),
+    Locale('sv'),
   ];
 
   /// No description provided for @settingsWorkoutDisplay.
@@ -10119,6 +10121,12 @@ abstract class AppLocalizations {
   /// **'Dutch'**
   String get settingsBaseFoodLanguageDutch;
 
+  /// No description provided for @settingsBaseFoodLanguageSwedish.
+  ///
+  /// In en, this message translates to:
+  /// **'Swedish'**
+  String get settingsBaseFoodLanguageSwedish;
+
   /// No description provided for @aiModelLabel.
   ///
   /// In en, this message translates to:
@@ -18100,6 +18108,7 @@ class _AppLocalizationsDelegate
     'it',
     'ja',
     'nl',
+    'sv',
   ].contains(locale.languageCode);
 
   @override
@@ -18123,6 +18132,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsJa();
     case 'nl':
       return AppLocalizationsNl();
+    case 'sv':
+      return AppLocalizationsSv();
   }
 
   throw FlutterError(

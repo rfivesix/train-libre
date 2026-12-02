@@ -99,6 +99,30 @@ void main() {
 
       expect(await searchIds('Zossen'), contains('my-own-lift'));
     });
+
+    test('Swedish exercise names preserve å during search tokenization', () async {
+      await db
+          .into(db.exercises)
+          .insert(
+            ExercisesCompanion.insert(
+              id: const Value('sv-barbell-squat'),
+              isCustom: const Value(true),
+              source: const Value('user'),
+              categoryName: const Value('Legs'),
+            ),
+          );
+      await db
+          .into(db.exerciseTranslations)
+          .insert(
+            ExerciseTranslationsCompanion.insert(
+              exerciseId: 'sv-barbell-squat',
+              languageCode: 'sv',
+              name: 'Knäböj med skivstång',
+            ),
+          );
+
+      expect(await searchIds('skivstång'), contains('sv-barbell-squat'));
+    });
   });
 
   group('resolution still reaches retired exercises', () {

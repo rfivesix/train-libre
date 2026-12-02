@@ -45,6 +45,9 @@ class FoodItem {
   /// The name of the food item in Dutch.
   final String nameNl;
 
+  /// The name of the food item in Swedish.
+  final String nameSv;
+
   /// The brand or manufacturer of the food item.
   final String brand;
 
@@ -172,6 +175,7 @@ class FoodItem {
     this.nameJa = '',
     this.nameEs = '',
     this.nameNl = '',
+    this.nameSv = '',
     this.brand = '',
     required this.calories,
     required this.protein,
@@ -220,6 +224,7 @@ class FoodItem {
       'ja' => nameJa,
       'es' => nameEs,
       'nl' => nameNl,
+      'sv' => nameSv,
       _ => '',
     };
 
@@ -233,6 +238,7 @@ class FoodItem {
     if (nameJa.isNotEmpty) return nameJa;
     if (nameEs.isNotEmpty) return nameEs;
     if (nameNl.isNotEmpty) return nameNl;
+    if (nameSv.isNotEmpty) return nameSv;
     return name;
   }
 
@@ -277,6 +283,7 @@ class FoodItem {
       nameJa: map['name_ja'] ?? map['nameJa'] ?? map['name'] ?? '',
       nameEs: map['name_es'] ?? map['nameEs'] ?? '',
       nameNl: map['name_nl'] ?? map['nameNl'] ?? '',
+      nameSv: map['name_sv'] ?? map['nameSv'] ?? '',
       brand: map['brand'] ?? '',
       calories: (map['calories_100g'] as num?)?.round() ?? 0,
       protein: (map['protein_100g'] as num?)?.toDouble() ?? 0.0,
@@ -322,6 +329,7 @@ class FoodItem {
       'name_ja': nameJa,
       'name_es': nameEs,
       'name_nl': nameNl,
+      'name_sv': nameSv,
       'brand': brand,
       'calories_100g': calories,
       'protein_100g': protein,
@@ -406,6 +414,7 @@ class FoodItem {
     String? nameJa,
     String? nameEs,
     String? nameNl,
+    String? nameSv,
   }) {
     return FoodItem(
       id: id,
@@ -418,6 +427,7 @@ class FoodItem {
       nameJa: nameJa ?? this.nameJa,
       nameEs: nameEs ?? this.nameEs,
       nameNl: nameNl ?? this.nameNl,
+      nameSv: nameSv ?? this.nameSv,
       brand: brand,
       calories: calories,
       protein: protein,

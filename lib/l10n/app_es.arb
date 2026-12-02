@@ -2656,6 +2656,7 @@
   "settingsBaseFoodLanguageJapanese": "Japonés",
   "settingsBaseFoodLanguageSpanish": "Español",
   "settingsBaseFoodLanguageDutch": "Neerlandés",
+  "settingsBaseFoodLanguageSwedish": "Sueco",
   "aiModelLabel": "Modelo",
   "aiModelListFallbackTitle": "Se muestra la lista de modelos integrada",
   "aiModelListRetry": "Volver a cargar los modelos",

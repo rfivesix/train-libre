@@ -2498,6 +2498,7 @@
   "settingsBaseFoodLanguageJapanese": "日本語",
   "settingsBaseFoodLanguageSpanish": "スペイン語",
   "settingsBaseFoodLanguageDutch": "オランダ語",
+  "settingsBaseFoodLanguageSwedish": "スウェーデン語",
   "aiModelLabel": "モデル",
   "aiModelListFallbackTitle": "組み込みのモデル一覧を表示しています",
   "aiModelListRetry": "モデルを再読み込み",

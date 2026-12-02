@@ -4,6 +4,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:train_libre/data/drift_database.dart';
+import 'package:train_libre/data/food_search_index.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -20,6 +21,30 @@ void main() {
     var database = AppDatabase(NativeDatabase(file));
     await database.customSelect('SELECT 1').get();
     await database.customStatement('PRAGMA foreign_keys = OFF');
+    await database.customStatement(
+      'DROP TRIGGER IF EXISTS food_search_override_delete_v2',
+    );
+    await database.customStatement(
+      'DROP TRIGGER IF EXISTS food_search_override_update_v2',
+    );
+    await database.customStatement(
+      'DROP TRIGGER IF EXISTS food_search_override_insert_v2',
+    );
+    await database.customStatement(
+      'DROP TRIGGER IF EXISTS food_search_delete_v2',
+    );
+    await database.customStatement(
+      'DROP TRIGGER IF EXISTS food_search_update_v2',
+    );
+    await database.customStatement(
+      'DROP TRIGGER IF EXISTS food_search_insert_v2',
+    );
+    await database.customStatement(
+      'DROP VIEW IF EXISTS food_search_content_v2',
+    );
+    await database.customStatement(
+      'DROP TABLE IF EXISTS ${FoodSearchIndex.products}',
+    );
     await database.customStatement('ALTER TABLE products DROP COLUMN name_es');
     await database.customStatement(
       'ALTER TABLE products DROP COLUMN category_es',
@@ -46,7 +71,7 @@ void main() {
         .customSelect('PRAGMA table_info(food_categories)')
         .get();
 
-    expect(database.schemaVersion, 51);
+    expect(database.schemaVersion, 52);
     expect(
       productColumns.map((row) => row.read<String>('name')),
       containsAll(['name_es', 'category_es', 'name_nl', 'category_nl']),

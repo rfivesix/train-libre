@@ -104,6 +104,7 @@
 		4B2C70042F9A000100000001 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		4B2C70052F9A000100000001 /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		4B2C70062F9A000100000001 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		4B2C70072F9A000100000001 /* sv */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sv; path = sv.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		4B2C71012F9A000100000002 /* TrainLibreSceneDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TrainLibreSceneDelegate.swift; sourceTree = "<group>"; };
 		4B2C71032F9A000100000003 /* DepthScanPlugin.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DepthScanPlugin.swift; sourceTree = "<group>"; };
 		4B2C71042F9A000100000004 /* SpeechCapabilityPlugin.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SpeechCapabilityPlugin.swift; sourceTree = "<group>"; };
@@ -424,6 +425,7 @@
 				fr,
 				it,
 				ja,
+				sv,
 				Base,
 			);
 			mainGroup = 97C146E51CF9000F007C117D;
@@ -632,6 +634,7 @@
 				4B2C70042F9A000100000001 /* fr */,
 				4B2C70052F9A000100000001 /* it */,
 				4B2C70062F9A000100000001 /* ja */,
+				4B2C70072F9A000100000001 /* sv */,
 			);
 			name = InfoPlist.strings;
 			sourceTree = "<group>";

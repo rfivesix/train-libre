@@ -4,7 +4,7 @@ Train Libre has separate localization systems for app UI strings and catalog con
 
 ## App UI strings
 
-The canonical message catalogs are `lib/l10n/app_en.arb`, `app_de.arb`, `app_fr.arb`, `app_it.arb`, `app_ja.arb`, `app_es.arb`, and `app_nl.arb`. Flutter's generated localization output is under `lib/generated/`; edit the ARB sources, not generated Dart. `lib/main.dart` configures the generated delegates and `AppLocalizations.supportedLocales` on the app's `MaterialApp`.
+The canonical message catalogs are `lib/l10n/app_en.arb`, `app_de.arb`, `app_fr.arb`, `app_it.arb`, `app_ja.arb`, `app_es.arb`, `app_nl.arb`, and `app_sv.arb`. Flutter's generated localization output is under `lib/generated/`; edit the ARB sources, not generated Dart. `lib/main.dart` configures the generated delegates and `AppLocalizations.supportedLocales` on the app's `MaterialApp`.
 
 To add or change UI translations:
 
@@ -17,9 +17,16 @@ Fallback behavior for Flutter-generated messages follows the configured Flutter 
 
 ## Food catalog display languages
 
-`BaseFoodLanguageService` (`lib/services/base_food_language_service.dart`) persists a separate food display preference (`auto`, `en`, `de`, `fr`, `it`, `ja`, `es`, `nl`) in SharedPreferences. In automatic mode it considers the app language and active OFF catalog country, then falls back to English. It returns a language code used by catalog lookup; it does not control the app's UI locale. The Sweden OFF region uses `sv` for catalog language resolution; this does not add a Swedish UI locale or a Swedish BLS translation column.
+`BaseFoodLanguageService` (`lib/services/base_food_language_service.dart`) persists a separate food display preference (`auto`, `en`, `de`, `fr`, `it`, `ja`, `es`, `nl`, `sv`) in SharedPreferences. In automatic mode it considers the app language (`sv` resolves to `'sv'`) and active OFF catalog country (`se` resolves to `'sv'`), then falls back to English. It returns a language code used by catalog lookup; it does not control the app's UI locale.
 
-The base-food import and product schema are implemented in `lib/data/` and catalog tooling. Current data uses localized fields for supported languages, while exercise catalog translations use their own catalog schema and locale-selection logic. Check the actual importer, catalog manifest, and schema before adding a translation column or claiming an exercise fallback chain. Food search/index behavior is described in [Food search](food_search.md).
+For BLS base foods, Drift schema v52 (`Products.nameSv`, `Products.categorySv`, `FoodCategories.nameSv`) and `FoodSearchIndex` v2 (`food_search_v2` indexing `name_es`, `name_nl`, `name_sv` plus combining ring `\u030a` folding) store and index Swedish names when present, while `BasisDataRowMappers.mapProductRow` and `FoodItem.getLocalizedName` fall back to English (`name_en`) when Swedish translations are not yet in the catalog. `BlsFoodCatalogRefreshService` and `BasisDataManager` accept BLS schema v3 with either two (`es`, `nl`) or three (`es`, `nl`, `sv`) translation languages. External BLS `food_translations` (`sv`), BLS nutrient translations (`BlsNutrientRepository` falls back to English for `sv`), and OpenExerciseDB `sv` exercise translations are supplied by separate catalog releases; exercise search preserves Unicode letters including `å` and includes Swedish exercise/equipment synonyms. Food search/index behavior is described in [Food search](food_search.md).
+
+## Known fallbacks and non-ARB surfaces
+
+- `lib/features/settings/presentation/legal_screen.dart` provides German and English legal texts; Swedish (`sv`) and other locales fall back to English.
+- `lib/services/whats_new_service.dart` (`whats_new_content.g.dart`) currently ships `de`, `en`, `fr`, `it`, `ja`, `es`, and `nl`; `sv` falls back to English until new release notes are generated.
+- `lib/features/ai_assistant/presentation/widgets/cloud_chat_turn_view.dart` contains German/English draft card labels and `lib/services/ai_prompts.dart` (`_blsNamingGuidance`) supplies German BLS catalog naming guidance.
+- `lib/features/workout/presentation/manual_plan_text.dart`, `ios/Runner/sv.lproj/InfoPlist.strings`, `ios/TrainLibreLiveActivity/Localizable.xcstrings`, and `android/app/src/main/res/values-sv/widget_strings*.xml` include explicit Swedish (`sv`) copy.
 
 ## Adding locale support safely
 

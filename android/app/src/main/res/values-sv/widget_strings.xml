@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Generated from ios/TrainLibreLiveActivity/Localizable.xcstrings.
+  Both platforms show the same widgets, so they share one set of
+  translations; edit the catalogue, not this file.
+-->
+<resources>
+    <string name="quick_action_add_food">Lägg till livsmedel</string>
+    <string name="quick_action_add_food_description">Öppnar Train Libre för att logga ett livsmedel.</string>
+    <string name="quick_action_add_liquid">Lägg till dryck</string>
+    <string name="quick_action_add_liquid_description">Öppnar Train Libre för att logga en dryck.</string>
+    <string name="quick_action_add_measurement">Lägg till mätvärde</string>
+    <string name="quick_action_add_measurement_description">Öppnar Train Libre för att logga ett kroppsmått.</string>
+    <string name="quick_action_ai_meal_capture">AI-måltid</string>
+    <string name="quick_action_ai_meal_capture_description">Öppnar Train Libre för att registrera en måltid med AI.</string>
+    <string name="quick_action_log_supplement">Logga intag</string>
+    <string name="quick_action_log_supplement_description">Öppnar Train Libre för att logga ett kosttillskottsintag.</string>
+    <string name="quick_action_scan_barcode">Skanna streckkod</string>
+    <string name="quick_action_scan_barcode_description">Öppnar Train Libre och startar streckkodsskannern.</string>
+    <string name="quick_action_start_workout">Starta pass</string>
+    <string name="quick_action_start_workout_description">Öppnar Train Libre och startar ett träningspass.</string>
+    <string name="quick_action_type">Åtgärd</string>
+    <string name="widget_last_workout_description">Ditt senaste pass med nyckeltal och muskelkarta.</string>
+    <string name="widget_last_workout_duration">Tid</string>
+    <string name="widget_last_workout_empty_title">Redo för ditt första pass?</string>
+    <string name="widget_last_workout_name">Senaste passet</string>
+    <string name="widget_last_workout_placeholder_title">Presspass — Bröst &amp; triceps</string>
+    <string name="widget_last_workout_reps">Reps</string>
+    <string name="widget_last_workout_sets">Set</string>
+    <string name="widget_last_workout_volume">Vol. (%1$s)</string>
+    <string name="widget_measurements_description">Följ ett kroppsmått under en tidsperiod du väljer.</string>
+    <string name="widget_measurements_empty_body">Inga mätvärden i den här tidsperioden.</string>
+    <string name="widget_measurements_empty_cta">Lägg till ett värde</string>
+    <string name="widget_measurements_metric_title">Mätvärde</string>
+    <string name="widget_measurements_metric_weight">Kroppsvikt</string>
+    <string name="widget_measurements_name">Mätvärden</string>
+    <string name="widget_measurements_period_1m">1 månad</string>
+    <string name="widget_measurements_period_3m">3 månader</string>
+    <string name="widget_measurements_period_6m">6 månader</string>
+    <string name="widget_measurements_period_7d">7 dagar</string>
+    <string name="widget_measurements_period_max">Max</string>
+    <string name="widget_measurements_period_title">Tidsperiod</string>
+    <string name="widget_measurements_since">jmf %1$s</string>
+    <string name="widget_measurements_single_entry">endast en post</string>
+    <string name="widget_quick_actions_description">Två eller fyra valfria åtgärder direkt från hemskärmen.</string>
+    <string name="widget_quick_actions_intent_description">Välj åtgärderna som visas i widgeten. Den lilla widgeten visar de två första.</string>
+    <string name="widget_quick_actions_name">Snabbåtgärder</string>
+    <string name="widget_quick_actions_slot1">Åtgärd 1</string>
+    <string name="widget_quick_actions_slot2">Åtgärd 2</string>
+    <string name="widget_quick_actions_slot3">Åtgärd 3</string>
+    <string name="widget_quick_actions_slot4">Åtgärd 4</string>
+    <string name="widget_quick_actions_slot_single">Åtgärd</string>
+    <string name="widget_recovery_chip">Just nu</string>
+    <string name="widget_recovery_description">Vilka muskelgrupper som är återhämtade och redo att tränas.</string>
+    <string name="widget_recovery_empty_body">Inga återhämtningsdata ännu. Slutför ditt första pass.</string>
+    <string name="widget_recovery_name">Muskelberedskap</string>
+    <string name="widget_recovery_placeholder_headline">Flera muskelgrupper återhämtar sig fortfarande</string>
+    <string name="widget_recovery_state_fresh">Utvilad</string>
+    <string name="widget_recovery_state_fresh_short">Utv.</string>
+    <string name="widget_recovery_state_ready">Redo</string>
+    <string name="widget_recovery_state_ready_short">Redo</string>
+    <string name="widget_recovery_state_recovering">Återhämtar</string>
+    <string name="widget_recovery_state_recovering_short">Åter.</string>
+    <string name="widget_start_workout">Starta pass</string>
+    <string name="widget_steps_chip">Senaste 7 dagarna</string>
+    <string name="widget_steps_description">Ditt antal steg under de senaste sju dagarna.</string>
+    <string name="widget_steps_name">Steg</string>
+    <string name="widget_steps_no_access_body">Aktivera åtkomst till stegdata i Train Libre.</string>
+    <string name="widget_steps_no_access_cta">Öppna inställningar</string>
+    <string name="widget_steps_no_access_title">Stegåtkomst är avstängd</string>
+    <string name="widget_steps_percent_of_goal">%1$d%% av målet</string>
+    <string name="widget_steps_today">Idag</string>
+    <string name="widget_today_glance_day_mode_calendar_day">Kalenderdag</string>
+    <string name="widget_today_glance_day_mode_calendar_day_subtitle">Dagen växlar kl. 00:00</string>
+    <string name="widget_today_glance_day_mode_follow_app">Samma som appen</string>
+    <string name="widget_today_glance_day_mode_follow_app_subtitle">Dagen växlar kl. 03:00</string>
+    <string name="widget_today_glance_day_mode_title">Dag som visas</string>
+    <string name="widget_today_glance_description">Dagens kalorier, vatten och makron i korthet.</string>
+    <string name="widget_today_glance_empty_no_data">Öppna Train Libre för att hämta dagens värden</string>
+    <string name="widget_today_glance_empty_no_entries">Inget loggat idag — tryck för att lägga till</string>
+    <string name="widget_today_glance_name">Idag i korthet</string>
+</resources>

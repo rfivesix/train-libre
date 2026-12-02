@@ -379,6 +379,8 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
         return 'Copia de ';
       case 'nl':
         return 'Kopie van ';
+      case 'sv':
+        return 'Kopia av ';
       case 'en':
       default:
         return 'Copy of ';
@@ -496,6 +498,9 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
             : '',
         nameNl: _displayItem.nameNl.isNotEmpty
             ? '${_getCopyPrefix('nl')}${_displayItem.nameNl}'
+            : '',
+        nameSv: _displayItem.nameSv.isNotEmpty
+            ? '${_getCopyPrefix('sv')}${_displayItem.nameSv}'
             : '',
         brand: _displayItem.brand,
         calories: _displayItem.calories,

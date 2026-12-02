@@ -104,6 +104,7 @@ class ProductLocalDataSource {
     nameJa: food.nameJa,
     nameEs: food.nameEs,
     nameNl: food.nameNl,
+    nameSv: food.nameSv,
     brand: food.brand,
     calories: food.calories,
     protein: food.protein,
@@ -195,6 +196,7 @@ class ProductLocalDataSource {
       nameJa: Value(item.nameJa),
       nameEs: Value(item.nameEs),
       nameNl: Value(item.nameNl),
+      nameSv: Value(item.nameSv),
       brand: Value(item.brand),
       calories: Value(item.calories),
       protein: Value(item.protein),
@@ -262,6 +264,7 @@ class ProductLocalDataSource {
       nameJa: overrideRow?.name ?? row.nameJa ?? row.name,
       nameEs: overrideRow?.name ?? row.nameEs ?? row.name,
       nameNl: overrideRow?.name ?? row.nameNl ?? row.name,
+      nameSv: overrideRow?.name ?? row.nameSv ?? row.name,
       brand: overrideRow?.brand ?? row.brand ?? '',
       calories: overrideRow?.calories ?? row.calories,
       protein: overrideRow?.protein ?? row.protein,
@@ -335,6 +338,7 @@ class ProductLocalDataSource {
       nameJa: row.productName,
       nameEs: row.productName,
       nameNl: row.productName,
+      nameSv: row.productName,
       brand: row.brand ?? '',
       calories: row.calories,
       protein: row.protein,
@@ -492,6 +496,7 @@ class ProductLocalDataSource {
           nameJa: prod.nameJa ?? item.nameJa,
           nameEs: prod.nameEs ?? item.nameEs,
           nameNl: prod.nameNl ?? item.nameNl,
+          nameSv: prod.nameSv ?? item.nameSv,
         );
       }
       result[row.localId] = item;
@@ -557,6 +562,7 @@ class ProductLocalDataSource {
         'name_ja': row.nameJa,
         'name_es': row.nameEs,
         'name_nl': row.nameNl,
+        'name_sv': row.nameSv,
         'emoji': row.emoji,
       };
     }).toList();

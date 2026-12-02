@@ -11,8 +11,8 @@ Choose which regional product catalog Nutrition Explorer searches and which lang
 ## Choose the language for built-in food names
 
 1. In **Profile** > **Settings** > **Nutrition & Data**, tap **Base food display language**.
-2. Choose **Follow app language**, **English**, **German**, **French**, **Italian**, **Japanese**, **Spanish**, or **Dutch**, then tap **Save**.
-3. The choice controls the language used for Train Libre’s built-in food names. **Follow app language** uses the app’s language, with the selected region used as a fallback when needed. A language change takes effect after the food catalog is imported again on the next app startup.
+2. Choose **Follow app language**, **English**, **German**, **French**, **Italian**, **Japanese**, **Spanish**, **Dutch**, or **Swedish**, then tap **Save**.
+3. The choice controls the language used for Train Libre’s built-in food names. **Follow app language** uses the app’s language, with the selected region used as a fallback when needed. Swedish food names appear once the published BLS catalog includes Swedish translations; until then, English names are shown as the fallback. A language change takes effect after the food catalog is imported again on the next app startup.
 
 ## Update the databases manually
 

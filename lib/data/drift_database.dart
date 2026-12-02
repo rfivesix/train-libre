@@ -597,6 +597,8 @@ class Products extends Table with HybridId, MetaColumns {
   TextColumn get categoryEs => text().nullable()();
   TextColumn get nameNl => text().nullable()();
   TextColumn get categoryNl => text().nullable()();
+  TextColumn get nameSv => text().nullable()();
+  TextColumn get categorySv => text().nullable()();
 }
 
 // 12. NutritionLogs (replaces food_entries)
@@ -828,6 +830,7 @@ class FoodCategories extends Table {
   TextColumn get nameJa => text().nullable()();
   TextColumn get nameEs => text().nullable()();
   TextColumn get nameNl => text().nullable()();
+  TextColumn get nameSv => text().nullable()();
 
   @override
   Set<Column> get primaryKey => {key};
@@ -1135,7 +1138,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 51;
+  int get schemaVersion => 52;
 
   /// Adds whatever the file is missing compared to the generated tables.
   ///
@@ -2349,6 +2352,33 @@ class AppDatabase extends _$AppDatabase {
           }
           await customStatement(
             'CREATE INDEX IF NOT EXISTS idx_wellbeing_occurred_at ON wellbeing_entries (occurred_at)',
+          );
+        }
+        if (from < 52) {
+          Future<void> addColumnIfMissing(
+            String tableName,
+            String columnName,
+            Future<void> Function() addColumn,
+          ) async {
+            if (!await _columnExists(this, tableName, columnName)) {
+              await addColumn();
+            }
+          }
+
+          await addColumnIfMissing(
+            products.actualTableName,
+            products.nameSv.name,
+            () => m.addColumn(products, products.nameSv),
+          );
+          await addColumnIfMissing(
+            products.actualTableName,
+            products.categorySv.name,
+            () => m.addColumn(products, products.categorySv),
+          );
+          await addColumnIfMissing(
+            foodCategories.actualTableName,
+            foodCategories.nameSv.name,
+            () => m.addColumn(foodCategories, foodCategories.nameSv),
           );
         }
         unawaited(

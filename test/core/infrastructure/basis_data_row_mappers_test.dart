@@ -300,6 +300,21 @@ void main() {
           preferredLanguage: 'sv',
         );
         expect(product.name.value, 'Oats');
+
+        final swedishProduct = BasisDataRowMappers.mapProductRow(
+          {
+            'id': 'test-sv',
+            'name_de': 'Hafer',
+            'name_en': 'Oats',
+            'name_sv': 'Havre',
+            'category_sv': 'Spannmål',
+          },
+          sourceLabel: 'bls_food_catalog',
+          preferredLanguage: 'sv',
+        );
+        expect(swedishProduct.name.value, 'Havre');
+        expect(swedishProduct.nameSv.value, 'Havre');
+        expect(swedishProduct.categorySv.value, 'Spannmål');
       },
     );
 

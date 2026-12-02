@@ -223,7 +223,7 @@ extension ExercisesQueries on WorkoutLocalDataSource {
 
   List<String> _tokenizeAndClean(String input) {
     final sanitized = input.toLowerCase().replaceAll(
-      RegExp(r'[^a-z0-9äöüß ]', unicode: true),
+      RegExp(r'[^\p{L}\p{N} ]', unicode: true),
       ' ',
     );
     return sanitized.split(RegExp(r'\s+')).where((t) => t.isNotEmpty).toList();
@@ -492,6 +492,31 @@ extension ExercisesQueries on WorkoutLocalDataSource {
     // Cardio
     'radfahren': ['fahrrad', 'cycling', 'bike'],
     'fahrrad': ['radfahren', 'cycling', 'bike'],
+
+    // Swedish (sv) -> English / canonical synonyms
+    'bänkpress': ['bench press', 'benchpress'],
+    'knäböj': ['squat', 'squats'],
+    'marklyft': ['deadlift', 'deadlifts'],
+    'axelpress': ['overhead press', 'shoulder press', 'military press', 'ohp'],
+    'militärpress': ['military press', 'overhead press', 'axelpress', 'ohp'],
+    'chins': ['chinup', 'chinups', 'chin-up', 'chin-ups', 'pullup', 'pullups'],
+    'räckhäv': ['pullup', 'pullups', 'pull-up', 'pull-ups', 'chins'],
+    'armhävningar': ['armhävning', 'pushup', 'pushups', 'push-up', 'push-ups'],
+    'armhävning': ['armhävningar', 'pushup', 'pushups', 'push-up', 'push-ups'],
+    'utfall': ['lunge', 'lunges'],
+    'rodd': ['row', 'rows', 'rowing'],
+    'bicepscurl': ['bicep curl', 'biceps curl', 'curl'],
+    'benspark': ['leg extension', 'leg extensions'],
+    'lårcurl': ['leg curl', 'leg curls'],
+    'vadpress': ['vadhäv', 'vadhävning', 'calf raise', 'calf raises'],
+    'vadhäv': ['vadpress', 'calf raise', 'calf raises'],
+    'vadhävning': ['vadpress', 'calf raise', 'calf raises'],
+    'sidolyft': ['lateral raise', 'lateral raises'],
+    'latsdrag': ['lat pulldown', 'pulldown', 'lat'],
+    'hantel': ['hantlar', 'dumbbell'],
+    'hantlar': ['hantel', 'dumbbell'],
+    'skivstång': ['barbell'],
+    'kroppsvikt': ['bodyweight'],
   };
 
   static List<String> _expandTokenVariants(String token) {

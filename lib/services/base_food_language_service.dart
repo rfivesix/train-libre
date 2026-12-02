@@ -30,6 +30,9 @@ enum BaseFoodLanguage {
 
   /// Always show Dutch names.
   nl,
+
+  /// Always show Swedish names.
+  sv,
 }
 
 /// Persists and resolves the user's preferred display language for base foods.
@@ -76,6 +79,7 @@ class BaseFoodLanguageService {
     if (choice == BaseFoodLanguage.ja) return 'ja';
     if (choice == BaseFoodLanguage.es) return 'es';
     if (choice == BaseFoodLanguage.nl) return 'nl';
+    if (choice == BaseFoodLanguage.sv) return 'sv';
 
     final locale = Localizations.localeOf(context).languageCode;
     return resolveLanguageCodeFromLocale(
@@ -99,6 +103,7 @@ class BaseFoodLanguageService {
     if (choice == BaseFoodLanguage.ja) return 'ja';
     if (choice == BaseFoodLanguage.es) return 'es';
     if (choice == BaseFoodLanguage.nl) return 'nl';
+    if (choice == BaseFoodLanguage.sv) return 'sv';
 
     // Auto mode: follow locale with region fallback.
     if (locale == 'de') return 'de';

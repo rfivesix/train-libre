@@ -2504,6 +2504,7 @@
   "settingsBaseFoodLanguageJapanese": "Japanese",
   "settingsBaseFoodLanguageSpanish": "Spanish",
   "settingsBaseFoodLanguageDutch": "Dutch",
+  "settingsBaseFoodLanguageSwedish": "Swedish",
   "aiModelLabel": "Model",
   "aiModelListFallbackTitle": "Showing the built-in model list",
   "aiModelListRetry": "Reload models",

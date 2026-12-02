@@ -38,6 +38,7 @@ bool _uses24HourClock(BuildContext context) =>
       'de',
       'es',
       'nl',
+      'sv',
     }.contains(Localizations.localeOf(context).languageCode);
 
 enum AdaptiveDatePickerView { wheel, calendar }

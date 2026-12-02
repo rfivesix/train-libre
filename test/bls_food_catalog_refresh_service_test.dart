@@ -85,6 +85,23 @@ void main() {
       expect(parsed.expectedFoodTranslationCount, 14280);
     });
 
+    test('parses schema 3 three-language translation counts with Swedish', () {
+      final localizedManifest = {
+        ...manifest,
+        'food_alias_count': 0,
+        'schema_version': 3,
+        'min_app_schema_version': 3,
+        'food_translation_count': 21420,
+      };
+      final parsed = BlsFoodCatalogManifest.parse(
+        localizedManifest,
+        Uri.parse(baseUri),
+      );
+
+      expect(parsed.schemaVersion, 3);
+      expect(parsed.expectedFoodTranslationCount, 21420);
+    });
+
     test('requires translation count in schema 3 manifest', () {
       final localizedManifest = {
         ...manifest,
