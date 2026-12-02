@@ -186,15 +186,15 @@ import WidgetKit
     ) -> some View {
       if let startedAt = state.setTimerStartedAt {
         Text(state.setTimerDeadline ?? startedAt, style: .timer)
-          .font(.system(size: minimal ? 8 : 10, weight: .bold).monospacedDigit())
+          .font(.system(size: minimal ? 10 : 15, weight: .bold).monospacedDigit())
           .foregroundStyle(.white)
           .lineLimit(1)
-          .minimumScaleFactor(0.5)
+          .minimumScaleFactor(0.8)
           .multilineTextAlignment(.center)
-          .frame(width: minimal ? 34 : 50, alignment: .center)
+          .frame(width: minimal ? 34 : 45, alignment: .center)
           .padding(.horizontal, minimal ? 2 : 4)
           .padding(.vertical, minimal ? 1 : 2)
-          .background(LATheme.controlFill, in: RoundedRectangle(cornerRadius: minimal ? 6 : 7))
+          .background(Color.black, in: Capsule())
       } else {
         icon
       }

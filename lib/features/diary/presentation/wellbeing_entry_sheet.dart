@@ -743,7 +743,9 @@ class _WellbeingEntryScreenState extends State<WellbeingEntryScreen> {
     final labels = [
       for (var i = 1; i <= 5; i++) wellbeingValueLabel(l, _kind, i),
     ];
+    final topInset = MediaQuery.paddingOf(context).top + kToolbarHeight;
     return Scaffold(
+      extendBodyBehindAppBar: true,
       appBar: GlobalAppBar(
         leading: IconButton(
           tooltip: l.cancel,
@@ -764,11 +766,12 @@ class _WellbeingEntryScreenState extends State<WellbeingEntryScreen> {
         ],
       ),
       body: SafeArea(
+        top: false,
         child: Column(
           children: [
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+                padding: EdgeInsets.fromLTRB(16, topInset + 12, 16, 12),
                 children: [
                   if (_kind == 'complaint') ...[
                     _symptomSection(l),

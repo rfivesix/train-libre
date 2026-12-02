@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:train_libre/features/workout/presentation/widgets/live_workout_exercise_details.dart';
 import 'package:train_libre/features/workout/presentation/widgets/set_row_style.dart';
 import 'package:train_libre/features/workout/presentation/widgets/set_type_chip.dart';
+import 'package:train_libre/features/workout/presentation/widgets/add_set_button.dart';
 import 'package:train_libre/generated/app_localizations.dart';
 import 'package:train_libre/l10n/app_localization_delegates.dart';
 
@@ -32,6 +33,12 @@ void main() {
                   onDeleteNote: (_, _) async {},
                 ),
                 const SetTypeChip(setType: 'normal', setIndex: 1),
+                Builder(
+                  builder: (context) => AddSetButton(
+                    onPressed: () {},
+                    labelStyle: workoutActionTextStyle(context),
+                  ),
+                ),
               ],
             ),
           ),
@@ -62,9 +69,22 @@ void main() {
       expect(tester.getSize(pauseTile).width, lessThan(200));
       expect(tester.getSize(noteTile).width, lessThan(200));
       expect(find.textContaining('Pause:'), findsNothing);
+      for (final label in ['00:30', 'Notiz']) {
+        final style = tester.widget<Text>(find.text(label)).style!;
+        expect(style.fontSize, 14);
+        expect(style.fontWeight, FontWeight.w600);
+        expect(
+          style.color,
+          brightness == Brightness.dark ? Colors.white : Colors.black,
+        );
+      }
       expect(
         tester.widget<Text>(find.text('Note color')).style?.color,
         brightness == Brightness.dark ? Colors.white : Colors.black,
+      );
+      expect(
+        tester.widget<Text>(find.text('Satz hinzufügen')).style,
+        tester.widget<Text>(find.text('Notiz')).style,
       );
       expect(find.byIcon(LucideIcons.sticky_note_plus), findsOneWidget);
       await tester.tap(find.text('00:30'));

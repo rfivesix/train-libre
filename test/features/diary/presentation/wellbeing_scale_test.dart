@@ -7,6 +7,7 @@ import 'package:train_libre/features/diary/presentation/wellbeing_entry_sheet.da
 import 'package:train_libre/generated/app_localizations.dart';
 import 'package:train_libre/widgets/common/app_button.dart';
 import 'package:train_libre/widgets/common/app_card_container.dart';
+import 'package:train_libre/widgets/common/global_app_bar.dart';
 
 void main() {
   testWidgets('five-point rating announces its selection with large text', (
@@ -43,6 +44,9 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    final scaffold = tester.widget<Scaffold>(find.byType(Scaffold));
+    expect(scaffold.extendBodyBehindAppBar, isTrue);
+    expect(find.byType(GlobalAppBar), findsOneWidget);
     final slider = find.byKey(const Key('wellbeing_dot_slider'));
     expect(slider, findsOneWidget);
     expect(

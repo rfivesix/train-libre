@@ -43,6 +43,15 @@ Color setComparisonTextColor(BuildContext context) =>
     ? Colors.grey.shade500
     : Colors.grey.shade600;
 
+TextStyle? workoutActionTextStyle(BuildContext context) =>
+    Theme.of(context).textTheme.bodyMedium?.copyWith(
+      fontSize: 14,
+      fontWeight: FontWeight.w600,
+      color: Theme.of(context).brightness == Brightness.dark
+          ? Colors.white
+          : Colors.black,
+    );
+
 class SetRowTile extends StatelessWidget {
   const SetRowTile({
     super.key,

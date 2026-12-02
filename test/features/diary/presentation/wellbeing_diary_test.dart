@@ -453,6 +453,50 @@ void main() {
       await disposeApp(tester);
     },
   );
+  testWidgets('month history swipes across periods while filters stay fixed', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 760);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await seed(tester, symptom: 'nausea', time: DateTime.now());
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: WellbeingHistoryScreen(repository: repository),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('1M'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('1M'));
+    await tester.pumpAndSettle();
+    final period = find.byKey(const Key('wellbeing_history_period_filter'));
+    final initial = tester.widget<TimeRangeFilter>(period).displayDate;
+    final y = tester.getTopLeft(period).dy;
+    final page = find.byType(PageView);
+    final initialIndex = tester.widget<PageView>(page).controller!.page!;
+    await tester.dragFrom(
+      tester.getBottomLeft(page) + const Offset(100, -100),
+      const Offset(300, 0),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.widget<PageView>(page).controller!.page, initialIndex - 1);
+    expect(tester.widget<TimeRangeFilter>(period).displayDate, isNot(initial));
+    expect(tester.getTopLeft(period).dy, y);
+    final previous = tester.widget<TimeRangeFilter>(period).displayDate;
+    await tester.ensureVisible(find.byKey(const Key('time-range-next')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('time-range-next')));
+    await tester.pumpAndSettle();
+    expect(tester.widget<TimeRangeFilter>(period).displayDate, initial);
+    expect(tester.widget<TimeRangeFilter>(period).displayDate, isNot(previous));
+    await disposeApp(tester);
+  });
+
   testWidgets('MAX includes older entries and hides period arrows', (
     tester,
   ) async {

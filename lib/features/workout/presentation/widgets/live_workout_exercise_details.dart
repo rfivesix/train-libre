@@ -38,7 +38,7 @@ class LiveWorkoutExerciseDetails extends StatelessWidget {
         : l10n.timerOffLabel;
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -122,6 +122,8 @@ class LiveWorkoutExerciseDetails extends StatelessWidget {
                                 color: theme.brightness == Brightness.dark
                                     ? Colors.white
                                     : Colors.black,
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
                               ),
                             ),
                           ),
@@ -162,7 +164,7 @@ class _ExerciseAction extends StatelessWidget {
             children: [
               Icon(icon, size: 20),
               const SizedBox(width: 8),
-              Text(label, style: Theme.of(context).textTheme.bodyMedium),
+              Text(label, style: workoutActionTextStyle(context)),
             ],
           ),
         ),

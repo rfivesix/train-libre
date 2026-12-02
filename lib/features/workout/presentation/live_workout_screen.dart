@@ -33,6 +33,7 @@ import 'package:provider/provider.dart';
 
 import 'workout_summary_screen.dart';
 import 'widgets/add_set_button.dart';
+import 'widgets/set_row_style.dart';
 import 'widgets/workout_card.dart';
 import 'widgets/reorder_drag_proxy.dart';
 import 'widgets/reorderable_set_list.dart';
@@ -573,7 +574,7 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
             ),
           );
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 2),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -1684,6 +1685,7 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
                                                                                     Padding(
                                                                                       padding: const EdgeInsets.symmetric(horizontal: 16.0),
                                                                                       child: AddSetButton(
+                                                                                        labelStyle: workoutActionTextStyle(context),
                                                                                         onPressed: () => _addSet(routineExercise),
                                                                                       ),
                                                                                     ),

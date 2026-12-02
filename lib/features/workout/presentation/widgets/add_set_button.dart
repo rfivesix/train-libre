@@ -5,9 +5,10 @@ import '../../../../generated/app_localizations.dart';
 import '../../../../util/design_constants.dart';
 
 class AddSetButton extends StatelessWidget {
-  const AddSetButton({super.key, required this.onPressed});
+  const AddSetButton({super.key, required this.onPressed, this.labelStyle});
 
   final VoidCallback onPressed;
+  final TextStyle? labelStyle;
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +18,10 @@ class AddSetButton extends StatelessWidget {
       child: TextButton.icon(
         onPressed: onPressed,
         icon: const Icon(LucideIcons.plus, size: 20),
-        label: Text(AppLocalizations.of(context)!.addSetButton),
+        label: Text(
+          AppLocalizations.of(context)!.addSetButton,
+          style: labelStyle,
+        ),
         style: TextButton.styleFrom(
           foregroundColor: colors.onSurface,
           backgroundColor: Theme.of(context).brightness == Brightness.dark

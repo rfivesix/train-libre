@@ -13,6 +13,8 @@ import '../../../widgets/common/app_card_container.dart';
 import '../../../widgets/common/app_section_header.dart';
 import '../../../widgets/common/bottom_content_spacer.dart';
 import '../../../widgets/common/global_app_bar.dart';
+import '../../../widgets/common/period_page_view.dart';
+import '../../statistics/domain/calendar_period_sequence.dart';
 import '../../../widgets/common/glass_actionable_card.dart';
 import '../../app/presentation/widgets/glass_bottom_menu.dart';
 import '../../../widgets/common/platform_adaptive_pickers.dart'
@@ -581,34 +583,21 @@ class _WellbeingHistoryScreenState extends State<WellbeingHistoryScreen> {
 
   void _shiftPeriod(int direction) {
     if (_activeBlock == TimeframeBlock.maxBlock) return;
+    final sequence = CalendarPeriodSequence(
+      block: _activeBlock,
+      now: DateTime.now(),
+    );
+    final current = sequence.indexOf(
+      CalendarPeriodSelection(anchor: _anchorDate, isRolling: _isRolling),
+    );
+    final next = (current + direction).clamp(
+      0,
+      CalendarPeriodSequence.currentIndex,
+    );
+    final selection = sequence.at(next);
     setState(() {
-      final now = DateTime.now();
-      if (direction < 0) {
-        final current = _activeBlock.getBounds(now, DateTime(2020));
-        final selected = _activeBlock.getBounds(_anchorDate, DateTime(2020));
-        if (!_isRolling && selected.start == current.start) {
-          _isRolling = true;
-        } else if (_isRolling) {
-          _isRolling = false;
-          _anchorDate = _activeBlock.shift(now, -1);
-        } else {
-          _anchorDate = _activeBlock.shift(_anchorDate, -1);
-        }
-      } else if (_isRolling) {
-        _isRolling = false;
-        _anchorDate = now;
-      } else {
-        final previous = _activeBlock.getBounds(
-          _activeBlock.shift(now, -1),
-          DateTime(2020),
-        );
-        final selected = _activeBlock.getBounds(_anchorDate, DateTime(2020));
-        if (selected.start == previous.start) {
-          _isRolling = true;
-        } else {
-          _anchorDate = _activeBlock.shift(_anchorDate, 1);
-        }
-      }
+      _anchorDate = selection.anchor;
+      _isRolling = selection.isRolling;
     });
   }
 
@@ -770,105 +759,128 @@ class _WellbeingHistoryScreenState extends State<WellbeingHistoryScreen> {
                   .toList()
                 ..sort();
           final selectedSymptom = symptoms.contains(_symptom) ? _symptom : null;
-          final range = _activeBlock == TimeframeBlock.maxBlock
-              ? null
-              : _isRolling
-              ? _activeBlock.getRollingBounds()
-              : _activeBlock.getBounds(_anchorDate, DateTime(2020));
-          final rangeEndExclusive = range == null
-              ? null
-              : DateTime(range.end.year, range.end.month, range.end.day + 1);
-          final visible = entries.where((entry) {
-            final time = entry.occurredAt.toLocal();
-            return (range == null ||
-                    (!time.isBefore(range.start) &&
-                        time.isBefore(rangeEndExclusive!))) &&
-                (_kind == null || entry.kind == _kind) &&
-                (selectedSymptom == null || entry.symptom == selectedSymptom);
-          }).toList();
-          final locale = Localizations.localeOf(context).toString();
-          final groups = <List<WellbeingEntry>>[];
-          for (final entry in visible) {
-            if (groups.isEmpty ||
-                !DateUtils.isSameDay(
-                  groups.last.first.occurredAt.toLocal(),
-                  entry.occurredAt.toLocal(),
-                )) {
-              groups.add([entry]);
-            } else {
-              groups.last.add(entry);
-            }
-          }
-
-          return ListView(
-            padding: EdgeInsets.fromLTRB(
-              DesignConstants.spacingL,
-              topInset,
-              DesignConstants.spacingL,
-              DesignConstants.spacingL,
+          return CalendarPeriodPageView(
+            block: _activeBlock,
+            selection: CalendarPeriodSelection(
+              anchor: _anchorDate,
+              isRolling: _isRolling,
             ),
-            children: [
-              if (_kind == 'complaint' && symptoms.isNotEmpty) ...[
-                const SizedBox(height: DesignConstants.spacingM),
-                AppSectionHeader(title: l10n.wbComplaint),
-                _filterStrip([
-                  ChoiceChip(
-                    label: Text(l10n.wellbeingAll),
-                    selected: selectedSymptom == null,
-                    selectedColor: theme.colorScheme.primary,
-                    labelStyle: TextStyle(
-                      color: selectedSymptom == null
-                          ? theme.colorScheme.onPrimary
-                          : theme.colorScheme.onSurface,
-                    ),
-                    onSelected: (_) => setState(() => _symptom = null),
+            onChanged: (selection) => setState(() {
+              _anchorDate = selection.anchor;
+              _isRolling = selection.isRolling;
+            }),
+            builder: (context, selection) => Builder(
+              builder: (context) {
+                PeriodPageReady.report(context);
+                final range = _activeBlock == TimeframeBlock.maxBlock
+                    ? null
+                    : selection.isRolling
+                    ? _activeBlock.getRollingBounds()
+                    : _activeBlock.getBounds(selection.anchor, DateTime(2020));
+                final rangeEndExclusive = range == null
+                    ? null
+                    : DateTime(
+                        range.end.year,
+                        range.end.month,
+                        range.end.day + 1,
+                      );
+                final visible = entries.where((entry) {
+                  final time = entry.occurredAt.toLocal();
+                  return (range == null ||
+                          (!time.isBefore(range.start) &&
+                              time.isBefore(rangeEndExclusive!))) &&
+                      (_kind == null || entry.kind == _kind) &&
+                      (selectedSymptom == null ||
+                          entry.symptom == selectedSymptom);
+                }).toList();
+                final locale = Localizations.localeOf(context).toString();
+                final groups = <List<WellbeingEntry>>[];
+                for (final entry in visible) {
+                  if (groups.isEmpty ||
+                      !DateUtils.isSameDay(
+                        groups.last.first.occurredAt.toLocal(),
+                        entry.occurredAt.toLocal(),
+                      )) {
+                    groups.add([entry]);
+                  } else {
+                    groups.last.add(entry);
+                  }
+                }
+
+                return ListView(
+                  controller: PeriodScrollController.maybeOf(context),
+                  padding: EdgeInsets.fromLTRB(
+                    DesignConstants.spacingL,
+                    topInset,
+                    DesignConstants.spacingL,
+                    DesignConstants.spacingL,
                   ),
-                  for (final symptom in symptoms)
-                    ChoiceChip(
-                      label: Text(wellbeingSymptomLabel(l10n, symptom)),
-                      selected: selectedSymptom == symptom,
-                      selectedColor: theme.colorScheme.primary,
-                      labelStyle: TextStyle(
-                        color: selectedSymptom == symptom
-                            ? theme.colorScheme.onPrimary
-                            : theme.colorScheme.onSurface,
+                  children: [
+                    if (_kind == 'complaint' && symptoms.isNotEmpty) ...[
+                      const SizedBox(height: DesignConstants.spacingM),
+                      AppSectionHeader(title: l10n.wbComplaint),
+                      _filterStrip([
+                        ChoiceChip(
+                          label: Text(l10n.wellbeingAll),
+                          selected: selectedSymptom == null,
+                          selectedColor: theme.colorScheme.primary,
+                          labelStyle: TextStyle(
+                            color: selectedSymptom == null
+                                ? theme.colorScheme.onPrimary
+                                : theme.colorScheme.onSurface,
+                          ),
+                          onSelected: (_) => setState(() => _symptom = null),
+                        ),
+                        for (final symptom in symptoms)
+                          ChoiceChip(
+                            label: Text(wellbeingSymptomLabel(l10n, symptom)),
+                            selected: selectedSymptom == symptom,
+                            selectedColor: theme.colorScheme.primary,
+                            labelStyle: TextStyle(
+                              color: selectedSymptom == symptom
+                                  ? theme.colorScheme.onPrimary
+                                  : theme.colorScheme.onSurface,
+                            ),
+                            onSelected: (_) =>
+                                setState(() => _symptom = symptom),
+                          ),
+                      ]),
+                    ],
+                    if (groups.isEmpty)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 24),
+                        child: Text(
+                          l10n.wellbeingNoResults,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
                       ),
-                      onSelected: (_) => setState(() => _symptom = symptom),
-                    ),
-                ]),
-              ],
-              if (groups.isEmpty)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 24),
-                  child: Text(
-                    l10n.wellbeingNoResults,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                ),
-              for (final group in groups) ...[
-                const SizedBox(height: DesignConstants.spacingM),
-                AppSectionHeader(
-                  title: DateFormat.yMMMMEEEEd(locale)
-                      .format(group.first.occurredAt.toLocal()),
-                  autoUpperCase: false,
-                ),
-                for (final entry in group)
-                  SummaryCard(
-                    margin: const EdgeInsets.symmetric(
-                      vertical: DesignConstants.spacingXS,
-                    ),
-                    padding: EdgeInsets.zero,
-                    child: _WellbeingRow(
-                      entry: entry,
-                      repository: widget.repository,
-                      showIcon: false,
-                    ),
-                  ),
-              ],
-              const BottomContentSpacer(),
-            ],
+                    for (final group in groups) ...[
+                      const SizedBox(height: DesignConstants.spacingM),
+                      AppSectionHeader(
+                        title: DateFormat.yMMMMEEEEd(locale)
+                            .format(group.first.occurredAt.toLocal()),
+                        autoUpperCase: false,
+                      ),
+                      for (final entry in group)
+                        SummaryCard(
+                          margin: const EdgeInsets.symmetric(
+                            vertical: DesignConstants.spacingXS,
+                          ),
+                          padding: EdgeInsets.zero,
+                          child: _WellbeingRow(
+                            entry: entry,
+                            repository: widget.repository,
+                            showIcon: false,
+                          ),
+                        ),
+                    ],
+                    const BottomContentSpacer(),
+                  ],
+                );
+              },
+            ),
           );
         },
       ),
