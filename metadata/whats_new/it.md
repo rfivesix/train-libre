@@ -6,6 +6,18 @@
   Poi esegui: python3 script/build_whats_new.py --write --sync-store
 -->
 
+## 1.8.0
+
+{heart} Diario del benessere: Registra sintomi, evacuazioni, fame, energia e qualità del sonno e consulta la cronologia.
+
+{utensils} Hej, Svezia: Usa Train Libre in svedese e scopri i nomi svedesi nel catalogo alimentare.
+
+{chart_line} Scorri i periodi: Passa da un periodo all’altro nelle statistiche e nella cronologia del benessere con uno scorrimento.
+
+{dumbbell} Note di allenamento: Aggiungi più note a un esercizio, cambia il tipo e rimuovile con uno scorrimento.
+
+{moon} Sonno e timer di pausa: La continuità del sonno considera le notti completamente registrate senza fasi di veglia. Audio della pausa e attività in tempo reale su iOS sono migliorati.
+
 ## 1.7.1
 
 {chart_line} Statistiche e analisi dei progressi: La panoramica mostra a colpo d’occhio i dati principali e i giorni di allenamento. Le schermate rinnovate ti aiutano a seguire nel dettaglio alimentazione, progressi e record personali.

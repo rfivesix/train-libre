@@ -6,6 +6,18 @@
   récente en premier. Ensuite : python3 script/build_whats_new.py --write --sync-store
 -->
 
+## 1.8.0
+
+{heart} Journal de bien-être: Notez vos symptômes, votre transit, votre faim, votre énergie et la qualité de votre sommeil, puis consultez votre historique.
+
+{utensils} Hej, Suède: Utilisez Train Libre en suédois et découvrez les noms suédois du catalogue alimentaire.
+
+{chart_line} Parcourez les périodes: Balayez les statistiques et l’historique de bien-être pour changer de période.
+
+{dumbbell} Notes d’entraînement: Ajoutez plusieurs notes à un exercice, changez leur type et supprimez-les par balayage.
+
+{moon} Sommeil et minuteur de repos: La continuité du sommeil tient compte des nuits entièrement enregistrées sans phase d’éveil. Le son du repos et l’activité en direct sur iOS ont été améliorés.
+
 ## 1.7.1
 
 {chart_line} Statistiques et analyse des progrès: Retrouve en un coup d’œil tes indicateurs clés et tes jours d’entraînement. Les vues repensées facilitent le suivi détaillé de ton alimentation, de tes progrès et de tes records personnels.

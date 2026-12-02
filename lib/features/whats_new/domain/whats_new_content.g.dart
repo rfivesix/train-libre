@@ -16,6 +16,37 @@ import 'whats_new_release.dart';
 const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
   'en': <WhatsNewRelease>[
     WhatsNewRelease(
+      version: '1.8.0-beta.1',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.heart,
+          title: 'Wellbeing diary',
+          body: 'Record symptoms, bowel movements, hunger, energy and sleep quality, and review your history.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.utensils,
+          title: 'Hej, Sweden',
+          body: 'Use Train Libre in Swedish and explore Swedish food catalog names.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.chart_line,
+          title: 'Swipe through periods',
+          body: 'Move between time periods in statistics and wellbeing history with a swipe.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.dumbbell,
+          title: 'Workout notes',
+          body: 'Add multiple notes to an exercise, choose their type and remove them with a swipe.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.moon,
+          title: 'Sleep and rest timer improvements',
+          body: 'Sleep continuity handles fully recorded nights without wake segments, and iOS rest timer audio and Live Activity controls have been refined.',
+        ),
+      ],
+    ),
+    WhatsNewRelease(
       version: '1.7.1',
       releasedOn: '',
       entries: <WhatsNewEntry>[
@@ -328,6 +359,37 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
     ),
   ],
   'de': <WhatsNewRelease>[
+    WhatsNewRelease(
+      version: '1.8.0-beta.1',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.heart,
+          title: 'Wohlbefinden im Tagebuch',
+          body: 'Erfasse Beschwerden, Stuhlgang, Hunger, Energie und Schlafqualität und sieh dir deinen Verlauf an.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.utensils,
+          title: 'Hej, Schweden',
+          body: 'Nutze Train Libre auf Schwedisch und entdecke schwedische Namen im Lebensmittelkatalog.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.chart_line,
+          title: 'Zeiträume durchwischen',
+          body: 'Wechsle in der Statistik und im Wohlbefindensverlauf per Wischen zwischen Zeiträumen.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.dumbbell,
+          title: 'Workout-Notizen',
+          body: 'Füge einer Übung mehrere Notizen hinzu, ändere ihren Typ und entferne einzelne Notizen per Wisch.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.moon,
+          title: 'Schlaf und Pausentimer verbessert',
+          body: 'Die Schlafkontinuität berücksichtigt vollständig erfasste Nächte ohne Wachphasen. Der iOS-Pausenton und die Live-Aktivität wurden überarbeitet.',
+        ),
+      ],
+    ),
     WhatsNewRelease(
       version: '1.7.1',
       releasedOn: '',
@@ -642,6 +704,37 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
   ],
   'fr': <WhatsNewRelease>[
     WhatsNewRelease(
+      version: '1.8.0-beta.1',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.heart,
+          title: 'Journal de bien-être',
+          body: 'Notez vos symptômes, votre transit, votre faim, votre énergie et la qualité de votre sommeil, puis consultez votre historique.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.utensils,
+          title: 'Hej, Suède',
+          body: 'Utilisez Train Libre en suédois et découvrez les noms suédois du catalogue alimentaire.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.chart_line,
+          title: 'Parcourez les périodes',
+          body: 'Balayez les statistiques et l’historique de bien-être pour changer de période.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.dumbbell,
+          title: 'Notes d’entraînement',
+          body: 'Ajoutez plusieurs notes à un exercice, changez leur type et supprimez-les par balayage.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.moon,
+          title: 'Sommeil et minuteur de repos',
+          body: 'La continuité du sommeil tient compte des nuits entièrement enregistrées sans phase d’éveil. Le son du repos et l’activité en direct sur iOS ont été améliorés.',
+        ),
+      ],
+    ),
+    WhatsNewRelease(
       version: '1.7.1',
       releasedOn: '',
       entries: <WhatsNewEntry>[
@@ -955,6 +1048,37 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
   ],
   'it': <WhatsNewRelease>[
     WhatsNewRelease(
+      version: '1.8.0-beta.1',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.heart,
+          title: 'Diario del benessere',
+          body: 'Registra sintomi, evacuazioni, fame, energia e qualità del sonno e consulta la cronologia.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.utensils,
+          title: 'Hej, Svezia',
+          body: 'Usa Train Libre in svedese e scopri i nomi svedesi nel catalogo alimentare.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.chart_line,
+          title: 'Scorri i periodi',
+          body: 'Passa da un periodo all’altro nelle statistiche e nella cronologia del benessere con uno scorrimento.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.dumbbell,
+          title: 'Note di allenamento',
+          body: 'Aggiungi più note a un esercizio, cambia il tipo e rimuovile con uno scorrimento.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.moon,
+          title: 'Sonno e timer di pausa',
+          body: 'La continuità del sonno considera le notti completamente registrate senza fasi di veglia. Audio della pausa e attività in tempo reale su iOS sono migliorati.',
+        ),
+      ],
+    ),
+    WhatsNewRelease(
       version: '1.7.1',
       releasedOn: '',
       entries: <WhatsNewEntry>[
@@ -1267,6 +1391,37 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
     ),
   ],
   'ja': <WhatsNewRelease>[
+    WhatsNewRelease(
+      version: '1.8.0-beta.1',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.heart,
+          title: 'ウェルビーイング日記',
+          body: '症状、排便、空腹感、エネルギー、睡眠の質を記録し、履歴を確認できます。',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.utensils,
+          title: 'スウェーデン語に対応',
+          body: 'Train Libreをスウェーデン語で使い、食品カタログのスウェーデン語名を確認できます。',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.chart_line,
+          title: '期間をスワイプ',
+          body: '統計とウェルビーイングの履歴で、期間をスワイプして切り替えられます。',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.dumbbell,
+          title: 'ワークアウトメモ',
+          body: 'エクササイズに複数のメモを追加し、種類の変更やスワイプでの削除ができます。',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.moon,
+          title: '睡眠と休憩タイマーの改善',
+          body: '覚醒区間のない完全な睡眠記録を連続性の評価に反映します。iOSの休憩音とライブアクティビティも改善しました。',
+        ),
+      ],
+    ),
     WhatsNewRelease(
       version: '1.7.1',
       releasedOn: '',
@@ -1583,6 +1738,37 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
   ],
   'es': <WhatsNewRelease>[
     WhatsNewRelease(
+      version: '1.8.0-beta.1',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.heart,
+          title: 'Diario de bienestar',
+          body: 'Registra síntomas, deposiciones, hambre, energía y calidad del sueño y consulta tu historial.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.utensils,
+          title: 'Hej, Suecia',
+          body: 'Usa Train Libre en sueco y descubre los nombres suecos del catálogo de alimentos.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.chart_line,
+          title: 'Desliza entre períodos',
+          body: 'Cambia de período en las estadísticas y el historial de bienestar con un gesto.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.dumbbell,
+          title: 'Notas de entrenamiento',
+          body: 'Añade varias notas a un ejercicio, cambia su tipo y elimina notas deslizando.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.moon,
+          title: 'Mejoras del sueño y el descanso',
+          body: 'La continuidad del sueño contempla las noches registradas por completo sin fases de vigilia. También se han mejorado el sonido de descanso y la actividad en directo en iOS.',
+        ),
+      ],
+    ),
+    WhatsNewRelease(
       version: '1.7.1',
       releasedOn: '',
       entries: <WhatsNewEntry>[
@@ -1647,6 +1833,37 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
   ],
   'nl': <WhatsNewRelease>[
     WhatsNewRelease(
+      version: '1.8.0-beta.1',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.heart,
+          title: 'Welzijnsdagboek',
+          body: 'Leg klachten, stoelgang, honger, energie en slaapkwaliteit vast en bekijk je geschiedenis.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.utensils,
+          title: 'Hej, Zweden',
+          body: 'Gebruik Train Libre in het Zweeds en ontdek Zweedse namen in de voedingscatalogus.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.chart_line,
+          title: 'Veeg tussen perioden',
+          body: 'Wissel met een veeg tussen perioden in statistieken en de welzijnsgeschiedenis.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.dumbbell,
+          title: 'Trainingsnotities',
+          body: 'Voeg meerdere notities toe aan een oefening, wijzig het type en verwijder notities met een veeg.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.moon,
+          title: 'Verbeterde slaap- en rusttimer',
+          body: 'Slaapcontinuïteit houdt rekening met volledig geregistreerde nachten zonder waakfasen. Ook het rustgeluid en de liveactiviteit op iOS zijn verbeterd.',
+        ),
+      ],
+    ),
+    WhatsNewRelease(
       version: '1.7.1',
       releasedOn: '',
       entries: <WhatsNewEntry>[
@@ -1710,6 +1927,38 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
     ),
   ],
   'sv': <WhatsNewRelease>[
+    WhatsNewRelease(
+      version: '1.8.0-beta.1',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.heart,
+          title: 'Välmåendedagbok',
+          body: 'Registrera besvär, tarmtömningar, hunger, energi och sömnkvalitet och se din historik.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.utensils,
+          title: 'Hej, Sverige',
+          body: 'Använd Train Libre på svenska och upptäck svenska namn i livsmedelskatalogen.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.chart_line,
+          title: 'Svep mellan perioder',
+          body:
+              'Byt period i statistiken och välmåendets historik med ett svep.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.dumbbell,
+          title: 'Träningsanteckningar',
+          body: 'Lägg till flera anteckningar till en övning, ändra typ och ta bort enskilda anteckningar med ett svep.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.moon,
+          title: 'Bättre sömn- och vilotimer',
+          body: 'Sömnkontinuiteten tar hänsyn till fullständigt registrerade nätter utan vakna perioder. Viloljudet och Live Activity på iOS har också förbättrats.',
+        ),
+      ],
+    ),
     WhatsNewRelease(
       version: '1.7.1',
       releasedOn: '',

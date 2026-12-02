@@ -16,13 +16,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Added ongoing-symptom actions and a filterable wellbeing history, plus local backup and restore, database migration, translations and a user guide.
 
 ### Changed
-- Updated the live workout header with set-style rest and note buttons and support for multiple workout notes per exercise.
+- Added horizontal period swiping to wellbeing history and aligned the entry editor’s app bar with the app’s scroll-under transition.
+- Refined live workout header spacing and control typography, and aligned the compact iOS Live Activity set timer with the rest timer.
+- Updated the live workout header with compact rest and note controls. Add multiple notes per exercise, change their type from the note icon, and remove individual notes by swiping.
 - Animated macro chart bars and the sleep score ring when their values update within an existing view.
 - Decoupled iOS rest timer sound playback from notification banners by playing the timer chime via an active-rest background audio session (`AVAudioSession` playback with `.mixWithOthers`) when silent-mode bypass is enabled, syncing Live Activity adjustments via Darwin notifications and falling back to notification sound on audio interruptions.
 - Made empty diary days editable and refreshed the diary card layout and quick-action menu.
 - Updated Flutter dependency versions and generated documentation navigation.
 
 ### Fixed
+- Kept workout exercise notes with their exercise when adding or removing sets, reordering exercises, and restoring an active workout.
+- Localized the exercise detail tabs across supported languages.
 - Restored editing workout exercise notes by preserving the selected note type when opening its editor.
 - Kept the current statistics period visible while a manually selected period loads, and reused prepared pages for arrow navigation within the same timeframe.
 - Fixed WASO and sleep interruptions being marked unavailable on staged sleep nights without awakenings; fully recorded sleep-stage timelines without wake segments now score 0 minutes WASO and automatically recalculate on read.

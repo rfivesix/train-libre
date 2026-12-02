@@ -67,13 +67,13 @@ https://trainlibre.com
 https://trainlibre.com/privacy-policy/
 
 ## Release Notes (What's New / Release Notes in this version)
-Statistieken en voortgangsanalyse: Bekijk je belangrijkste cijfers en trainingsdagen in één oogopslag. Vernieuwde schermen helpen je om je voeding, voortgang en persoonlijke records in detail te volgen.
+Welzijnsdagboek: Leg klachten, stoelgang, honger, energie en slaapkwaliteit vast en bekijk je geschiedenis.
 
-Liveworkouts en setbeheer: Bekijk per spiergroep welke sets klaar zijn en welke nog op het programma staan. Versleep sets om ze te ordenen, toon desgewenst je geschatte maximumgewicht voor één herhaling en vier nieuwe records met animaties en haptische feedback.
+Hej, Zweden: Gebruik Train Libre in het Zweeds en ontdek Zweedse namen in de voedingscatalogus.
 
-Slaapanalyse en hartslag: Het nieuwe slaapoverzicht toont je slaapduur, slaapfasen en hartslag. Je rusthartslag uit Apple Gezondheid of Health Connect staat in je dagboek en statistieken. Met Apple Gezondheid zie je ook je hartslagvariabiliteit.
+Veeg tussen perioden: Wissel met een veeg tussen perioden in statistieken en de welzijnsgeschiedenis.
 
-Aanpasbare Liquid Glass-weergave: Pas het glaseffect aan met de schuifregelaar en bekijk het resultaat direct in het voorbeeld. Vernieuwde overgangen maken wisselen tussen schermen vloeiender.
+Trainingsnotities: Voeg meerdere notities toe aan een oefening, wijzig het type en verwijder notities met een veeg.
 
-Betere prestaties en betrouwbaarheid: Het statistiekenoverzicht scrolt vloeiender, trainingsdagen worden ook rond de overgang tussen zomer- en wintertijd correct weergegeven, en de stappentelling en rusttimer zijn verbeterd.
+Verbeterde slaap- en rusttimer: Slaapcontinuïteit houdt rekening met volledig geregistreerde nachten zonder waakfasen. Ook het rustgeluid en de liveactiviteit op iOS zijn verbeterd.
 

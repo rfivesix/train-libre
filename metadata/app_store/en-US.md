@@ -58,15 +58,15 @@ OPEN SOURCE AND OPEN DATA:
 Train Libre uses the community catalogs Open Food Facts and OpenExerciseDB. The complete source code is public, so you can verify our privacy commitments for yourself.
 
 ## Release Notes (What's New / Release Notes in this version)
-Statistics and progress analysis: The overview shows your key metrics and training days at a glance. Redesigned views help you track nutrition, progress and personal records in detail.
+Wellbeing diary: Record symptoms, bowel movements, hunger, energy and sleep quality, and review your history.
 
-Live workouts and set management: See which sets are complete and which are still planned for each muscle group. Drag to reorder sets, display your estimated one-rep max if you like, and celebrate new records with animation and haptic feedback.
+Hej, Sweden: Use Train Libre in Swedish and explore Swedish food catalog names.
 
-Sleep analysis and heart rate: The new sleep overview shows sleep duration, sleep stages and heart rate. Your resting heart rate from Apple Health or Health Connect appears in the Diary and Statistics. Apple Health also provides heart rate variability.
+Swipe through periods: Move between time periods in statistics and wellbeing history with a swipe.
 
-Customizable Liquid Glass appearance: Use the slider to adjust the glass appearance and see the result in the preview. Refined transitions make switching between views smoother.
+Workout notes: Add multiple notes to an exercise, choose their type and remove them with a swipe.
 
-Improved performance and reliability: The Statistics overview scrolls more smoothly, workout days display correctly around daylight saving time changes, and step counting and rest timers have been improved.
+Sleep and rest timer improvements: Sleep continuity handles fully recorded nights without wake segments, and iOS rest timer audio and Live Activity controls have been refined.
 
 ## Support URL (Support Web Page URL)
 https://trainlibre.com/support

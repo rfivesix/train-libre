@@ -58,15 +58,15 @@ OPEN SOURCE ET DONNÉES OUVERTES :
 Train Libre s’appuie sur les catalogues communautaires Open Food Facts et OpenExerciseDB. Le code source complet est public pour vous permettre de vérifier nos engagements en matière de confidentialité.
 
 ## Release Notes (What's New / Release Notes in this version)
-Statistiques et analyse des progrès: Retrouve en un coup d’œil tes indicateurs clés et tes jours d’entraînement. Les vues repensées facilitent le suivi détaillé de ton alimentation, de tes progrès et de tes records personnels.
+Journal de bien-être: Notez vos symptômes, votre transit, votre faim, votre énergie et la qualité de votre sommeil, puis consultez votre historique.
 
-Entraînement en direct et gestion des séries: Vois les séries terminées et celles qui restent à faire pour chaque groupe musculaire. Réorganise les séries en les faisant glisser, affiche si tu le souhaites ta charge maximale estimée sur une répétition et célèbre tes nouveaux records avec une animation et un retour haptique.
+Hej, Suède: Utilisez Train Libre en suédois et découvrez les noms suédois du catalogue alimentaire.
 
-Analyse du sommeil et fréquence cardiaque: Le nouvel aperçu du sommeil affiche la durée, les phases et la fréquence cardiaque. Ta fréquence cardiaque au repos issue d’Apple Santé ou de Health Connect apparaît dans le journal et les statistiques. Apple Santé te permet aussi de consulter la variabilité de ta fréquence cardiaque.
+Parcourez les périodes: Balayez les statistiques et l’historique de bien-être pour changer de période.
 
-Apparence Liquid Glass personnalisable: Ajuste l’effet de verre à l’aide d’un curseur et vois le résultat dans l’aperçu. Les transitions retravaillées fluidifient le passage d’un écran à l’autre.
+Notes d’entraînement: Ajoutez plusieurs notes à un exercice, changez leur type et supprimez-les par balayage.
 
-Performances et fiabilité améliorées: Le défilement de l’aperçu des statistiques est plus fluide, les jours d’entraînement s’affichent correctement lors des changements d’heure, et le comptage des pas ainsi que le minuteur de repos ont été améliorés.
+Sommeil et minuteur de repos: La continuité du sommeil tient compte des nuits entièrement enregistrées sans phase d’éveil. Le son du repos et l’activité en direct sur iOS ont été améliorés.
 
 ## Support URL (Support Web Page URL)
 https://trainlibre.com/support

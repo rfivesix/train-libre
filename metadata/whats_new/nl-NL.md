@@ -6,6 +6,18 @@
   Genereer opnieuw met: python3 script/build_whats_new.py --write --sync-store
 -->
 
+## 1.8.0
+
+{heart} Welzijnsdagboek: Leg klachten, stoelgang, honger, energie en slaapkwaliteit vast en bekijk je geschiedenis.
+
+{utensils} Hej, Zweden: Gebruik Train Libre in het Zweeds en ontdek Zweedse namen in de voedingscatalogus.
+
+{chart_line} Veeg tussen perioden: Wissel met een veeg tussen perioden in statistieken en de welzijnsgeschiedenis.
+
+{dumbbell} Trainingsnotities: Voeg meerdere notities toe aan een oefening, wijzig het type en verwijder notities met een veeg.
+
+{moon} Verbeterde slaap- en rusttimer: Slaapcontinuïteit houdt rekening met volledig geregistreerde nachten zonder waakfasen. Ook het rustgeluid en de liveactiviteit op iOS zijn verbeterd.
+
 ## 1.7.1
 
 {chart_line} Statistieken en voortgangsanalyse: Bekijk je belangrijkste cijfers en trainingsdagen in één oogopslag. Vernieuwde schermen helpen je om je voeding, voortgang en persoonlijke records in detail te volgen.

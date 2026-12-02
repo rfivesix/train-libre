@@ -6,6 +6,18 @@
   Newest version first. Regenerate with: python3 script/build_whats_new.py
 -->
 
+## 1.8.0
+
+{heart} Wellbeing diary: Record symptoms, bowel movements, hunger, energy and sleep quality, and review your history.
+
+{utensils} Hej, Sweden: Use Train Libre in Swedish and explore Swedish food catalogue names.
+
+{chart_line} Swipe through periods: Move between time periods in statistics and wellbeing history with a swipe.
+
+{dumbbell} Workout notes: Add multiple notes to an exercise, choose their type and remove them with a swipe.
+
+{moon} Sleep and rest timer improvements: Sleep continuity handles fully recorded nights without wake segments, and iOS rest timer audio and Live Activity controls have been refined.
+
 ## 1.7.1
 
 {chart_line} Statistics and progress analysis: The overview shows your key metrics and training days at a glance. Redesigned views help you track nutrition, progress and personal records in detail.

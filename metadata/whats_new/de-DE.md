@@ -6,6 +6,18 @@
   Danach ausführen: python3 script/build_whats_new.py --write --sync-store
 -->
 
+## 1.8.0
+
+{heart} Wohlbefinden im Tagebuch: Erfasse Beschwerden, Stuhlgang, Hunger, Energie und Schlafqualität und sieh dir deinen Verlauf an.
+
+{utensils} Hej, Schweden: Nutze Train Libre auf Schwedisch und entdecke schwedische Namen im Lebensmittelkatalog.
+
+{chart_line} Zeiträume durchwischen: Wechsle in der Statistik und im Wohlbefindensverlauf per Wischen zwischen Zeiträumen.
+
+{dumbbell} Workout-Notizen: Füge einer Übung mehrere Notizen hinzu, ändere ihren Typ und entferne einzelne Notizen per Wisch.
+
+{moon} Schlaf und Pausentimer verbessert: Die Schlafkontinuität berücksichtigt vollständig erfasste Nächte ohne Wachphasen. Der iOS-Pausenton und die Live-Aktivität wurden überarbeitet.
+
 ## 1.7.1
 
 {chart_line} Statistiken und Fortschrittsanalyse: Die Übersicht zeigt deine wichtigsten Kennzahlen und Trainingstage auf einen Blick. Überarbeitete Ansichten helfen dir, Ernährung, Fortschritt und persönliche Bestleistungen im Detail zu verfolgen.
