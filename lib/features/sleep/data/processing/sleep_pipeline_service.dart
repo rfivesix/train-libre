@@ -103,14 +103,7 @@ class SleepPipelineService {
       final analyses = await _analysesDao.findAll();
       final segments = await _segmentsDao.findAll();
       final stagedSessionIds = segments
-          .where(
-            (s) =>
-                s.stage == CanonicalSleepStage.awake.name ||
-                s.stage == CanonicalSleepStage.outOfBed.name ||
-                s.stage == CanonicalSleepStage.light.name ||
-                s.stage == CanonicalSleepStage.deep.name ||
-                s.stage == CanonicalSleepStage.rem.name,
-          )
+          .where((s) => _hasWakeCapabilityStage(_parseStage(s.stage)))
           .map((s) => s.sessionId)
           .toSet();
       final hasUnmigratedZeroWakeNight = analyses.any(
@@ -769,9 +762,7 @@ class SleepPipelineService {
         (s) => s.stage == CanonicalSleepStage.inBedOnly,
       );
       final hasWakeObservation = sourceSegments.any(
-        (s) =>
-            s.stage == CanonicalSleepStage.awake ||
-            s.stage == CanonicalSleepStage.outOfBed,
+        (s) => _hasWakeCapabilityStage(s.stage),
       );
       final coreScoreInput = SleepScoringInput(
         durationMinutes: combinedTotalSleepMinutes > 0
@@ -1254,6 +1245,14 @@ class SleepPipelineService {
         stage == CanonicalSleepStage.deep ||
         stage == CanonicalSleepStage.rem ||
         stage == CanonicalSleepStage.asleepUnspecified;
+  }
+
+  static bool _hasWakeCapabilityStage(CanonicalSleepStage stage) {
+    return stage == CanonicalSleepStage.awake ||
+        stage == CanonicalSleepStage.outOfBed ||
+        stage == CanonicalSleepStage.light ||
+        stage == CanonicalSleepStage.deep ||
+        stage == CanonicalSleepStage.rem;
   }
 
   static DateTime _normalizeDay(DateTime value) =>

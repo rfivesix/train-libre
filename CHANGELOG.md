@@ -20,6 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Updated Flutter dependency versions and generated documentation navigation.
 
 ### Fixed
+- Fixed WASO and sleep interruptions being marked unavailable on staged sleep nights without awakenings; nights with recorded sleep stages (light, deep, or REM) and no wake segments now score 0 minutes WASO and automatically recalculate on read.
 - Accepted BLS catalog schema 4 and displayed Swedish nutrient names when available.
 - Preserved the selected diary day for retrospective wellbeing entries and rejected contradictory start and end times.
 - Protected wellbeing edits and undo actions from stale updates, and distinguished loading errors from an empty diary.

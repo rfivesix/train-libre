@@ -137,8 +137,8 @@ void main() {
     expect(segments.read<int>('c'), greaterThan(0));
     expect(hrs.read<int>('c'), greaterThan(0));
     expect(analyses.readNullable<double>('score'), isNotNull);
-    // No wake samples were imported; zero interruptions cannot be inferred.
-    expect(analyses.readNullable<int>('interruptions_count'), isNull);
+    // Staged sleep with no wake segments records zero interruptions.
+    expect(analyses.readNullable<int>('interruptions_count'), 0);
     await db.close();
   });
 
