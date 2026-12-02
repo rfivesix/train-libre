@@ -17,10 +17,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 - Animated macro chart bars and the sleep score ring when their values update within an existing view.
+- Decoupled iOS rest timer sound playback from notification banners by playing the timer chime via an active-rest background audio session (`AVAudioSession` playback with `.mixWithOthers`) when silent-mode bypass is enabled, syncing Live Activity adjustments via Darwin notifications and falling back to notification sound on audio interruptions.
 - Made empty diary days editable and refreshed the diary card layout and quick-action menu.
 - Updated Flutter dependency versions and generated documentation navigation.
 
 ### Fixed
+- Restored editing workout exercise notes by preserving the selected note type when opening its editor.
 - Kept the current statistics period visible while a manually selected period loads, and reused prepared pages for arrow navigation within the same timeframe.
 - Fixed WASO and sleep interruptions being marked unavailable on staged sleep nights without awakenings; fully recorded sleep-stage timelines without wake segments now score 0 minutes WASO and automatically recalculate on read.
 - Accepted BLS catalog schema 4 and displayed Swedish nutrient names when available.

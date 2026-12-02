@@ -43,7 +43,7 @@ import 'widgets/exercise_e1rm_summary.dart';
 import 'widgets/log_mask_labels.dart';
 import 'widgets/live_workout_set_row.dart';
 import 'widgets/workout_keyboard_accessory_bar.dart';
-import 'widgets/exercise_notes_dialog.dart';
+import 'widgets/workout_exercise_notes_editor.dart';
 import 'widgets/live_workout_fab.dart';
 import 'widgets/live_workout_rest_bar.dart';
 import 'widgets/routine_pause_time_dialog.dart';
@@ -757,93 +757,22 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
   }
 
   void _editExerciseNotes(BuildContext context, RoutineExercise re) async {
-    final l10n = AppLocalizations.of(context)!;
     final manager = Provider.of<LiveWorkoutViewModel>(context, listen: false);
-
-    final canEditRoutineNote = manager.canEditRoutineNoteFor(re);
-    final scope = await showGlassBottomMenu<String>(
-      context: context,
-      title: l10n.noteTypeTitle,
-      contentBuilder: (ctx, close) {
-        Widget option({
-          required String key,
-          required IconData icon,
-          required String title,
-          required String description,
-        }) => ListTile(
-          leading: Icon(icon),
-          title: Text(title),
-          subtitle: Text(description),
-          onTap: () {
-            close();
-            Navigator.of(ctx).pop(key);
-          },
-        );
-
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            option(
-              key: 'exercise',
-              icon: LucideIcons.pin,
-              title: l10n.pinnedExerciseNoteTitle,
-              description: l10n.pinnedExerciseNoteDescription,
-            ),
-            if (canEditRoutineNote)
-              option(
-                key: 'routine',
-                icon: LucideIcons.bookmark,
-                title: l10n.pinnedRoutineNoteTitle,
-                description: l10n.pinnedRoutineNoteDescription,
-              ),
-            option(
-              key: 'workout',
-              icon: LucideIcons.file_text,
-              title: l10n.workoutExerciseNoteTitle,
-              description: l10n.workoutExerciseNoteDescription,
-            ),
-          ],
-        );
-      },
-    );
-    if (scope == null || !context.mounted) return;
-
-    final initialNotes = switch (scope) {
-      'exercise' => re.exercise.pinnedNote,
-      'routine' => re.notes,
-      _ => manager.workoutNoteFor(re),
-    };
-    final result = await showGlassBottomMenu<String?>(
-      context: context,
-      title: switch (scope) {
-        'exercise' => l10n.pinnedExerciseNoteTitle,
-        'routine' => l10n.pinnedRoutineNoteTitle,
-        _ => l10n.workoutExerciseNoteTitle,
-      },
-      contentBuilder: (ctx, close) => ExerciseNotesDialog(
-        initialNotes: initialNotes,
-        onSave: (notes) {
-          close();
-          Navigator.of(ctx).pop(notes);
-        },
-        onDelete: () {
-          close();
-          Navigator.of(ctx).pop('');
-        },
-        onCancel: () {
-          close();
-          Navigator.of(ctx).pop(null);
-        },
-      ),
+    final result = await showWorkoutExerciseNotesEditor(
+      context,
+      canEditRoutineNote: manager.canEditRoutineNoteFor(re),
+      pinnedNote: re.exercise.pinnedNote,
+      routineNote: re.notes,
+      workoutNote: manager.workoutNoteFor(re),
     );
     if (result == null) return;
-    switch (scope) {
+    switch (result.scope) {
       case 'exercise':
-        await manager.updatePinnedExerciseNote(re, result);
+        await manager.updatePinnedExerciseNote(re, result.note);
       case 'routine':
-        await manager.updateRoutineExerciseNote(re, result);
+        await manager.updateRoutineExerciseNote(re, result.note);
       default:
-        await manager.updateWorkoutExerciseNote(re, result);
+        await manager.updateWorkoutExerciseNote(re, result.note);
     }
   }
 

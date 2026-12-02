@@ -457,11 +457,13 @@ class LiveWorkoutViewModel extends ChangeNotifier
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     _appLifecycleState = state;
+    if (state == AppLifecycleState.resumed) {
+      if (isActive) _cancelRestSound();
+      return;
+    }
     final end = _targetRestEndTime;
     if (end == null || !end.isAfter(DateTime.now())) return;
-    if (state == AppLifecycleState.resumed) {
-      _cancelRestSound();
-    } else if (state == AppLifecycleState.inactive ||
+    if (state == AppLifecycleState.inactive ||
         state == AppLifecycleState.hidden ||
         state == AppLifecycleState.paused) {
       _scheduleRestSound(end);
