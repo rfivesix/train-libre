@@ -138,7 +138,8 @@ class BasisDataRowMappers {
 
     // Select the display name (for the legacy `name` column) based on preference.
     String displayName;
-    if (preferredLanguage == 'en') {
+    // BLS has no Swedish name column yet; use English for Swedish.
+    if (preferredLanguage == 'en' || preferredLanguage == 'sv') {
       displayName = parseString(rawNameEn ?? rawNameDe ?? rawName);
     } else if (preferredLanguage == 'fr') {
       displayName = parseString(rawNameFr ?? rawNameEn ?? rawNameDe ?? rawName);
@@ -562,6 +563,7 @@ class BasisDataRowMappers {
         OffCatalogCountry.jp => 'ja',
         OffCatalogCountry.nl => 'nl',
         OffCatalogCountry.es => 'es',
+        OffCatalogCountry.se => 'sv',
       };
     }
     if (preferredLanguage != null) {

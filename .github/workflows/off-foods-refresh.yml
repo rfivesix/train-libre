@@ -66,6 +66,9 @@ jobs:
           - country_code: au
             min_product_count: 5000
             max_removed_threshold: 500
+          - country_code: se
+            min_product_count: 5000
+            max_removed_threshold: 500
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
       COUNTRY_CODE: ${{ matrix.country_code }}

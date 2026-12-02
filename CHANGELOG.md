@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [1.8.0-beta.1] - 2026-12-02
 
 ### Added
+- Added Sweden to the Open Food Facts catalog pipeline and food database region selection, with Swedish product names and English fallback.
 - Added a wellbeing and symptom diary for recording symptoms, bowel movements, hunger, fullness, energy and sleep quality, with optional timing and notes.
 - Added ongoing-symptom actions and a filterable wellbeing history, plus local backup and restore, database migration, translations and a user guide.
 

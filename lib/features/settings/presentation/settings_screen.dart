@@ -240,6 +240,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       OffCatalogCountry.nl => l10n.settingsFoodDbRegionNetherlands,
       OffCatalogCountry.es => l10n.settingsFoodDbRegionSpain,
       OffCatalogCountry.au => l10n.settingsFoodDbRegionAustralia,
+      OffCatalogCountry.se => l10n.settingsFoodDbRegionSweden,
     };
   }
 

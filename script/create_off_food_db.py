@@ -72,6 +72,10 @@ COUNTRY_CONFIG: Dict[str, Dict[str, Any]] = {
         "preferred_languages": ("es", "en"),
         "country_tags": ("en:spain", "en:españa", "en:es"),
     },
+    "se": {
+        "preferred_languages": ("sv", "en"),
+        "country_tags": ("en:sweden",),
+    },
     "au": {
         "preferred_languages": ("en",),
         "country_tags": ("en:australia", "en:au"),

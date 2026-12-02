@@ -132,16 +132,14 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Choose food database region'), findsOneWidget);
-    expect(find.text('United States (US)'), findsWidgets);
+    expect(find.text('Sweden (SE)'), findsWidgets);
 
-    await tester.tap(
-      find
-          .widgetWithText(
-            RadioListTile<OffCatalogCountry>,
-            'United States (US)',
-          )
-          .first,
-    );
+    final sweden = find
+        .widgetWithText(RadioListTile<OffCatalogCountry>, 'Sweden (SE)')
+        .first;
+    await tester.ensureVisible(sweden);
+    await tester.pumpAndSettle();
+    await tester.tap(sweden);
     await tester.pumpAndSettle();
 
     final saveButton = find.widgetWithText(TextButton, 'Save');
@@ -150,15 +148,12 @@ void main() {
     await tester.pumpAndSettle();
 
     final prefs = await SharedPreferences.getInstance();
-    expect(prefs.getString(OffCatalogCountryService.preferenceKey), 'us');
+    expect(prefs.getString(OffCatalogCountryService.preferenceKey), 'se');
 
     expect(
-      find.textContaining('Food database region set to United States (US).'),
+      find.textContaining('Food database region set to Sweden (SE).'),
       findsOneWidget,
     );
-    expect(
-      find.textContaining('Current region: United States (US)'),
-      findsOneWidget,
-    );
+    expect(find.textContaining('Current region: Sweden (SE)'), findsOneWidget);
   });
 }

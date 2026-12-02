@@ -5,8 +5,8 @@ Choose which regional product catalog Nutrition Explorer searches and which lang
 ## Choose the product catalog region
 
 1. During setup, use **Select Region** and choose the country where you buy groceries. To change it later, open **Profile** > **Settings** and scroll to **Nutrition & Data**.
-2. Tap **Food database region**. Search or scroll the country list, select a region, then tap **Save**. The available regions are Germany, Switzerland, United States, United Kingdom, France, Italy, Japan, Austria, Netherlands, Spain, and Australia.
-3. The selected region changes the Open Food Facts source used for product search. The change applies on the next catalog refresh or import. To start that process manually, tap **Update Databases** in **Nutrition & Data** and follow the progress screen.
+2. Tap **Food database region**. Search or scroll the country list, select a region, then tap **Save**. The available regions are Germany, Switzerland, United States, United Kingdom, France, Italy, Japan, Austria, Netherlands, Spain, Australia, and Sweden.
+3. The selected region changes the Open Food Facts source used for product search. Sweden uses Swedish product names when available, with English as the first fallback. A region requires a published catalog release before it can be downloaded. The change applies on the next catalog refresh or import. To start that process manually, tap **Update Databases** in **Nutrition & Data** and follow the progress screen.
 
 ## Choose the language for built-in food names
 

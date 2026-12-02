@@ -24,6 +24,7 @@ void main() {
       expect(OffCatalogCountry.nl.primaryLanguageCode, equals('nl'));
       expect(OffCatalogCountry.es.primaryLanguageCode, equals('es'));
       expect(OffCatalogCountry.au.primaryLanguageCode, equals('en'));
+      expect(OffCatalogCountry.se.primaryLanguageCode, equals('sv'));
     });
 
     test(

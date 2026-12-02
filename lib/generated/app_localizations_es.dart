@@ -2779,6 +2779,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingsFoodDbRegionAustralia => 'Australia (AU)';
 
   @override
+  String get settingsFoodDbRegionSweden => 'Suecia (SE)';
+
+  @override
   String get settingsColorfulMacroBadgesTitle =>
       'Insignias de macronutrientes en color';
 

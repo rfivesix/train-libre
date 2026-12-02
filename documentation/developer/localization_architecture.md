@@ -17,7 +17,7 @@ Fallback behavior for Flutter-generated messages follows the configured Flutter 
 
 ## Food catalog display languages
 
-`BaseFoodLanguageService` (`lib/services/base_food_language_service.dart`) persists a separate food display preference (`auto`, `en`, `de`, `fr`, `it`, `ja`, `es`, `nl`) in SharedPreferences. In automatic mode it considers the app language and active OFF catalog country, then falls back to English. It returns a language code used by catalog lookup; it does not control the app's UI locale.
+`BaseFoodLanguageService` (`lib/services/base_food_language_service.dart`) persists a separate food display preference (`auto`, `en`, `de`, `fr`, `it`, `ja`, `es`, `nl`) in SharedPreferences. In automatic mode it considers the app language and active OFF catalog country, then falls back to English. It returns a language code used by catalog lookup; it does not control the app's UI locale. The Sweden OFF region uses `sv` for catalog language resolution; this does not add a Swedish UI locale or a Swedish BLS translation column.
 
 The base-food import and product schema are implemented in `lib/data/` and catalog tooling. Current data uses localized fields for supported languages, while exercise catalog translations use their own catalog schema and locale-selection logic. Check the actual importer, catalog manifest, and schema before adding a translation column or claiming an exercise fallback chain. Food search/index behavior is described in [Food search](food_search.md).
 

@@ -4986,6 +4986,12 @@ abstract class AppLocalizations {
   /// **'Australia (AU)'**
   String get settingsFoodDbRegionAustralia;
 
+  /// No description provided for @settingsFoodDbRegionSweden.
+  ///
+  /// In en, this message translates to:
+  /// **'Sweden (SE)'**
+  String get settingsFoodDbRegionSweden;
+
   /// No description provided for @settingsColorfulMacroBadgesTitle.
   ///
   /// In en, this message translates to:

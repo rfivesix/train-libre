@@ -86,6 +86,7 @@ class AppDataSources {
     OffCatalogCountry.nl,
     OffCatalogCountry.es,
     OffCatalogCountry.au,
+    OffCatalogCountry.se,
   ];
 
   /// OFF release-channel/manifest expectations per supported country.
@@ -336,6 +337,28 @@ class AppDataSources {
       legacyLocalCacheDbFileName: null,
       localManifestFileName: 'off_catalog_manifest_au_cached.json',
     ),
+    OffCatalogCountry.se: OffCatalogRemoteSourceConfig(
+      enabled: true,
+      sourceId: 'off_food_catalog',
+      countryCode: 'se',
+      channel: 'stable',
+      releaseTag: 'off-foods-se-stable',
+      baseUrl: 'https://github.com/rfivesix/train-libre/releases/download/off-foods-se-stable/',
+      manifestPath: 'off_catalog_manifest_se.json',
+      defaultDbPath: 'train_libre_off_se.db',
+      legacyDefaultDbPath: null,
+      defaultBuildReportPath: 'off_build_report_se.json',
+      bundledAssetDbPath: 'assets/db/train_libre_prep_se.db',
+      legacyBundledAssetDbPath: null,
+      minimumProductRows: 5000,
+      manifestTimeoutSeconds: 6,
+      downloadTimeoutSeconds: 45,
+      minCheckIntervalHours: 12,
+      localCacheDirectoryName: 'off_catalog_refresh',
+      localCacheDbFileName: 'train_libre_off_se_remote.db',
+      legacyLocalCacheDbFileName: null,
+      localManifestFileName: 'off_catalog_manifest_se_cached.json',
+    ),
   };
 
   static OffCatalogRemoteSourceConfig offCatalogForCountry(
@@ -396,7 +419,7 @@ class ExerciseCatalogRemoteSourceConfig {
   Duration get minCheckInterval => Duration(hours: minCheckIntervalHours);
 }
 
-enum OffCatalogCountry { de, ch, us, uk, fr, it, jp, at, nl, es, au }
+enum OffCatalogCountry { de, ch, us, uk, fr, it, jp, at, nl, es, au, se }
 
 extension OffCatalogCountryX on OffCatalogCountry {
   String get code => switch (this) {
@@ -411,6 +434,7 @@ extension OffCatalogCountryX on OffCatalogCountry {
     OffCatalogCountry.nl => 'nl',
     OffCatalogCountry.es => 'es',
     OffCatalogCountry.au => 'au',
+    OffCatalogCountry.se => 'se',
   };
 
   String get upperCode => code.toUpperCase();

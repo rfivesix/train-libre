@@ -107,6 +107,7 @@ class BaseFoodLanguageService {
     if (locale == 'ja') return 'ja';
     if (locale == 'es') return 'es';
     if (locale == 'nl') return 'nl';
+    if (locale == 'sv') return 'sv';
 
     // Non-German locale: check region for a sensible default.
     if (activeCountry == OffCatalogCountry.uk ||
@@ -124,6 +125,7 @@ class BaseFoodLanguageService {
     if (activeCountry == OffCatalogCountry.nl) return 'nl';
     if (activeCountry == OffCatalogCountry.es) return 'es';
     if (activeCountry == OffCatalogCountry.au) return 'en';
+    if (activeCountry == OffCatalogCountry.se) return 'sv';
 
     // Fallback: use English.
     return 'en';
