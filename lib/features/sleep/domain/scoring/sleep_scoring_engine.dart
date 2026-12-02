@@ -184,7 +184,7 @@ class SleepScoringResult {
 SleepScoringResult calculateSleepScore(
   SleepScoringInput input, {
   SleepScoringConfig config = const SleepScoringConfig(
-    analysisVersion: 'sleep-health-score-v4',
+    analysisVersion: 'sleep-health-score-v5',
   ),
 }) {
   final duration = input.durationMinutes;
