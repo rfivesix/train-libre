@@ -318,6 +318,7 @@ class _ConsistencyTrackerScreenState extends State<ConsistencyTrackerScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget._embedded && !_isLoading) PeriodPageReady.report(context);
     final l10n = AppLocalizations.of(context)!;
 
     final hasNoData = _weeklyMetrics.isEmpty;

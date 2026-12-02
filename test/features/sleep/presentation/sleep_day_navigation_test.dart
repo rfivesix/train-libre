@@ -292,6 +292,37 @@ SleepDayOverviewData _lowConfidenceDepthOverview() {
 }
 
 void main() {
+  testWidgets('sleep score ring interpolates updated scores', (tester) async {
+    final base = _sampleOverview();
+    SleepDayOverviewData overview(double score) => SleepDayOverviewData(
+      analysis: NightlySleepAnalysis(
+        id: 'animated',
+        sessionId: base.session.id,
+        nightDate: DateTime(2026, 3, 31),
+        analysisVersion: '1',
+        normalizationVersion: '1',
+        analyzedAtUtc: DateTime.utc(2026, 3, 31),
+        score: score,
+        sleepQuality: SleepQualityBucket.good,
+      ),
+      session: base.session,
+      timelineSegments: base.timelineSegments,
+      stageDataConfidence: base.stageDataConfidence,
+      totalSleepMinutes: base.totalSleepMinutes,
+      sleepHrAvg: base.sleepHrAvg,
+    );
+    Widget card(double score) => _testApp(
+      home: Scaffold(body: SleepScoreCard(overview: overview(score))),
+    );
+    await tester.pumpWidget(card(40));
+    expect(find.text('40'), findsOneWidget);
+    await tester.pumpWidget(card(80));
+    await tester.pump(const Duration(milliseconds: 150));
+    expect(find.text('60'), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(find.text('80'), findsOneWidget);
+  });
+
   testWidgets('keeps navigation fixed while swiping', (tester) async {
     final model = SleepDayViewModel(
       repository: _FakeSleepDayRepository(_sampleOverview()),
@@ -744,6 +775,8 @@ void main() {
 
     await tester.tap(find.byKey(const Key('time-range-prev')));
     await _pumpRouteTransition(tester);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 350));
     expect(find.text(_weekLabel(DateTime(2026, 3, 24))), findsOneWidget);
   });
 
@@ -785,6 +818,8 @@ void main() {
 
     await tester.tap(find.byKey(const Key('time-range-prev')));
     await _pumpRouteTransition(tester);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 350));
     expect(find.text(_monthLabel(DateTime(2026, 2, 28))), findsOneWidget);
   });
 

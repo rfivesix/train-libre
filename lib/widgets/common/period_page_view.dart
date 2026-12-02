@@ -42,6 +42,10 @@ class _PeriodPageViewState extends State<PeriodPageView> {
   late DateTime _current;
   late TimeframeBlock _block;
   int _generation = 0;
+  int _currentIndex = _origin;
+  int? _pending;
+  final _ready = <int>{};
+  final _keys = <int, GlobalKey>{};
   late PageController _controller;
   final _scrollCoordinator = _PeriodScrollCoordinator();
 
@@ -90,13 +94,47 @@ class _PeriodPageViewState extends State<PeriodPageView> {
     return _origin + (offset < 0 ? 0 : offset);
   }
 
+  int _indexOf(DateTime date) {
+    final start = _block.getBounds(_base, DateTime(2020)).start;
+    final target = _block.getBounds(date, DateTime(2020)).start;
+    final days = DateTime.utc(
+      target.year,
+      target.month,
+      target.day,
+    ).difference(DateTime.utc(start.year, start.month, start.day)).inDays;
+    final offset = switch (_block) {
+      TimeframeBlock.day => days,
+      TimeframeBlock.week => days ~/ 7,
+      TimeframeBlock.month =>
+        (target.year - start.year) * 12 + target.month - start.month,
+      _ => 0,
+    };
+    return _origin + offset;
+  }
+
   void _select(DateTime date, TimeframeBlock block) {
+    if (block == _block) {
+      final target = _indexOf(date);
+      if (target == _currentIndex) {
+        if (_pending != null) setState(() => _pending = null);
+        return;
+      }
+      setState(() => _pending = target);
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => _showWhenReady(target),
+      );
+      return;
+    }
     final oldController = _controller;
     setState(() {
       _controller = PageController(initialPage: _origin, keepPage: false);
       _base = date;
       _current = date;
       _block = block;
+      _currentIndex = _origin;
+      _pending = null;
+      _ready.clear();
+      _keys.clear();
       _generation++;
       _scrollCoordinator.currentPage = _origin;
     });
@@ -104,6 +142,46 @@ class _PeriodPageViewState extends State<PeriodPageView> {
       (_) => oldController.dispose(),
     );
   }
+
+  void _showWhenReady(int index) {
+    if (!mounted ||
+        _pending != index ||
+        !_ready.contains(index) ||
+        !_controller.hasClients) {
+      return;
+    }
+    final distance = (index - _currentIndex).abs();
+    _pending = null;
+    if (distance == 1) {
+      _controller.animateToPage(
+        index,
+        duration: const Duration(milliseconds: 280),
+        curve: Curves.easeInOut,
+      );
+    } else {
+      _controller.jumpToPage(index);
+    }
+    setState(() {});
+  }
+
+  Widget _page(BuildContext context, int index) => _PeriodScrollPage(
+    key: _keys.putIfAbsent(index, GlobalKey.new),
+    index: index,
+    coordinator: _scrollCoordinator,
+    onReady: () {
+      if (!mounted) return;
+      _ready.add(index);
+      _showWhenReady(index);
+    },
+    onDisposed: () => _ready.remove(index),
+    child: widget.builder(
+      context,
+      _dateAt(index - _origin),
+      _block,
+      index == _origin,
+      _select,
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -113,30 +191,30 @@ class _PeriodPageViewState extends State<PeriodPageView> {
       allowImplicitScrolling: true,
       itemCount: _lastPage + 1,
       onPageChanged: (index) {
+        _currentIndex = index;
         _scrollCoordinator.currentPage = index;
         setState(() => _current = _dateAt(index - _origin));
       },
-      itemBuilder: (context, index) => _PeriodScrollPage(
-        key: ValueKey(index),
-        index: index,
-        coordinator: _scrollCoordinator,
-        child: widget.builder(
-          context,
-          _dateAt(index - _origin),
-          _block,
-          index == _origin,
-          _select,
-        ),
-      ),
+      itemBuilder: _page,
+    );
+    final pending = _pending;
+    final content = Stack(
+      children: [
+        pages,
+        if (pending != null && (pending - _currentIndex).abs() > 1)
+          Positioned.fill(
+            child: Offstage(offstage: true, child: _page(context, pending)),
+          ),
+      ],
     );
     return widget.shellBuilder?.call(
           context,
           _current,
           _block,
           _select,
-          pages,
+          content,
         ) ??
-        pages;
+        content;
   }
 }
 
@@ -156,6 +234,26 @@ class PeriodScrollController extends InheritedWidget {
   @override
   bool updateShouldNotify(PeriodScrollController oldWidget) =>
       controller != oldWidget.controller;
+}
+
+/// Marks a lazily prepared period as ready for a manual transition.
+class PeriodPageReady extends InheritedWidget {
+  const PeriodPageReady({
+    super.key,
+    required this.onReady,
+    required super.child,
+  });
+  final VoidCallback onReady;
+  static void report(BuildContext context) {
+    final marker = context
+        .dependOnInheritedWidgetOfExactType<PeriodPageReady>();
+    if (marker == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) => marker.onReady());
+  }
+
+  @override
+  bool updateShouldNotify(PeriodPageReady oldWidget) =>
+      onReady != oldWidget.onReady;
 }
 
 class _PeriodScrollCoordinator {
@@ -195,7 +293,11 @@ class _PeriodScrollPage extends StatefulWidget {
     required this.index,
     required this.coordinator,
     required this.child,
+    this.onReady,
+    this.onDisposed,
   });
+  final VoidCallback? onReady;
+  final VoidCallback? onDisposed;
   final int index;
   final _PeriodScrollCoordinator coordinator;
   final Widget child;
@@ -222,6 +324,7 @@ class _PeriodScrollPageState extends State<_PeriodScrollPage> {
     if (identical(widget.coordinator.controllers[widget.index], _controller)) {
       widget.coordinator.controllers.remove(widget.index);
     }
+    widget.onDisposed?.call();
     _controller.dispose();
     super.dispose();
   }
@@ -260,7 +363,12 @@ class _PeriodScrollPageState extends State<_PeriodScrollPage> {
           if (notification is ScrollEndNotification) _userScrolling = false;
           return false;
         },
-        child: RepaintBoundary(child: widget.child),
+        child: widget.onReady == null
+            ? RepaintBoundary(child: widget.child)
+            : PeriodPageReady(
+                onReady: widget.onReady!,
+                child: RepaintBoundary(child: widget.child),
+              ),
       ),
     ),
   );
@@ -289,6 +397,9 @@ class _CalendarPeriodPageViewState extends State<CalendarPeriodPageView> {
   late PageController _controller;
   late int _current;
   int _generation = 0;
+  int? _pending;
+  final _ready = <int>{};
+  final _keys = <int, GlobalKey>{};
   final _scrollCoordinator = _PeriodScrollCoordinator();
 
   @override
@@ -311,18 +422,62 @@ class _CalendarPeriodPageViewState extends State<CalendarPeriodPageView> {
       now: DateTime.now(),
     );
     final index = sequence.indexOf(widget.selection);
-    if (widget.block != oldWidget.block || index != _current) {
+    if (widget.block != oldWidget.block) {
       final oldController = _controller;
       _sequence = sequence;
       _current = index;
+      _pending = null;
+      _ready.clear();
+      _keys.clear();
       _scrollCoordinator.currentPage = index;
       _controller = PageController(initialPage: index, keepPage: false);
       _generation++;
       WidgetsBinding.instance.addPostFrameCallback(
         (_) => oldController.dispose(),
       );
+    } else if (index != _current) {
+      _pending = index;
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => _showWhenReady(index),
+      );
+    } else {
+      _pending = null;
     }
   }
+
+  void _showWhenReady(int index) {
+    if (!mounted ||
+        _pending != index ||
+        !_ready.contains(index) ||
+        !_controller.hasClients) {
+      return;
+    }
+    final distance = (index - _current).abs();
+    _pending = null;
+    if (distance == 1) {
+      _controller.animateToPage(
+        index,
+        duration: const Duration(milliseconds: 280),
+        curve: Curves.easeInOut,
+      );
+    } else {
+      _controller.jumpToPage(index);
+    }
+    setState(() {});
+  }
+
+  Widget _page(BuildContext context, int index) => _PeriodScrollPage(
+    key: _keys.putIfAbsent(index, GlobalKey.new),
+    index: index,
+    coordinator: _scrollCoordinator,
+    onReady: () {
+      if (!mounted) return;
+      _ready.add(index);
+      _showWhenReady(index);
+    },
+    onDisposed: () => _ready.remove(index),
+    child: widget.builder(context, _sequence.at(index)),
+  );
 
   @override
   void dispose() {
@@ -331,24 +486,31 @@ class _CalendarPeriodPageViewState extends State<CalendarPeriodPageView> {
   }
 
   @override
-  Widget build(BuildContext context) => PageView.builder(
-    key: ValueKey(_generation),
-    controller: _controller,
-    physics: widget.block == TimeframeBlock.maxBlock
-        ? const NeverScrollableScrollPhysics()
-        : null,
-    allowImplicitScrolling: widget.block != TimeframeBlock.maxBlock,
-    itemCount: CalendarPeriodSequence.currentIndex + 1,
-    onPageChanged: (index) {
-      _current = index;
-      _scrollCoordinator.currentPage = index;
-      widget.onChanged(_sequence.at(index));
-    },
-    itemBuilder: (context, index) => _PeriodScrollPage(
-      key: ValueKey(index),
-      index: index,
-      coordinator: _scrollCoordinator,
-      child: widget.builder(context, _sequence.at(index)),
-    ),
-  );
+  Widget build(BuildContext context) {
+    final pages = PageView.builder(
+      key: ValueKey(_generation),
+      controller: _controller,
+      physics: widget.block == TimeframeBlock.maxBlock
+          ? const NeverScrollableScrollPhysics()
+          : null,
+      allowImplicitScrolling: widget.block != TimeframeBlock.maxBlock,
+      itemCount: CalendarPeriodSequence.currentIndex + 1,
+      onPageChanged: (index) {
+        _current = index;
+        _scrollCoordinator.currentPage = index;
+        if (_pending == null) widget.onChanged(_sequence.at(index));
+      },
+      itemBuilder: _page,
+    );
+    final pending = _pending;
+    return Stack(
+      children: [
+        pages,
+        if (pending != null && (pending - _current).abs() > 1)
+          Positioned.fill(
+            child: Offstage(offstage: true, child: _page(context, pending)),
+          ),
+      ],
+    );
+  }
 }

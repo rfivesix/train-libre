@@ -135,6 +135,7 @@ class _BodyNutritionCorrelationScreenState
 
   @override
   Widget build(BuildContext context) {
+    if (widget._embedded && !_isLoading) PeriodPageReady.report(context);
     final l10n = AppLocalizations.of(context)!;
     final topPadding = widget._embedded
         ? MediaQuery.paddingOf(context).top

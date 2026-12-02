@@ -334,6 +334,7 @@ class _MeasurementsScreenState extends State<MeasurementsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget._embedded && !_isLoading) PeriodPageReady.report(context);
     final l10n = AppLocalizations.of(context)!;
     final unitService = context.watch<UnitService>();
     final locale = Localizations.localeOf(context).toString();

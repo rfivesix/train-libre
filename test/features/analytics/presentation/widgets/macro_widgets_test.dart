@@ -16,12 +16,54 @@ class _FakeMacroAnalyticsDataAdapter extends MacroAnalyticsDataAdapter {
   final MacroPeriodSummary summary;
 
   @override
-  Future<MacroPeriodSummary> fetchSummary({required DateTimeRange range}) async {
+  Future<MacroPeriodSummary> fetchSummary({
+    required DateTimeRange range,
+  }) async {
     return summary;
   }
 }
 
 void main() {
+  testWidgets('macro bars interpolate height when their values change', (
+    tester,
+  ) async {
+    final date = DateTime(2026, 4, 10);
+    Widget chart(int calories, double protein, double carbs) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: Scaffold(
+        body: MacroHistoryStackedBarChart(
+          dailyIntakes: [
+            DailyMacroIntake(
+              date: date,
+              calories: calories,
+              proteinGrams: protein,
+              carbsGrams: carbs,
+              fatGrams: 20,
+            ),
+          ],
+          range: DateTimeRange(start: date, end: date),
+        ),
+      ),
+    );
+    final bar = find.byWidgetPredicate(
+      (w) =>
+          w is Container &&
+          w.child is ClipRRect &&
+          w.constraints?.maxHeight != null,
+    );
+    await tester.pumpWidget(chart(400, 20, 40));
+    await tester.pumpAndSettle();
+    final before = tester.getSize(bar).height;
+    await tester.pumpWidget(chart(1200, 100, 160));
+    await tester.pump(const Duration(milliseconds: 150));
+    final middle = tester.getSize(bar).height;
+    await tester.pumpAndSettle();
+    final after = tester.getSize(bar).height;
+    expect(middle, greaterThan(before));
+    expect(middle, lessThan(after));
+  });
+
   testWidgets('MacroHistoryStackedBarChart renders properly', (tester) async {
     final now = DateTime(2026, 4, 10);
     final days = List.generate(5, (i) {
@@ -411,10 +453,9 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      Finder caloriesCardFinder() => find.ancestor(
-        of: find.text('kcal'),
-        matching: find.byType(Container),
-      ).first;
+      Finder caloriesCardFinder() => find
+          .ancestor(of: find.text('kcal'), matching: find.byType(Container))
+          .first;
 
       final baselineHeight = tester.getSize(caloriesCardFinder()).height;
 
@@ -439,7 +480,8 @@ void main() {
         expect(
           tester.getSize(caloriesCardFinder()).height,
           baselineHeight,
-          reason: 'Calories card height shifted at bar index $i (${caloriesByIndex[i]} kcal)',
+          reason:
+              'Calories card height shifted at bar index $i (${caloriesByIndex[i]} kcal)',
         );
       }
 

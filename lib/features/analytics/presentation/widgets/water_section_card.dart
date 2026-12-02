@@ -476,9 +476,17 @@ class _WaterStatisticsScreenState extends State<WaterStatisticsScreen> {
         future: _future,
         builder: (context, snapshot) {
           final units = Provider.of<UnitService>(context);
+          if (widget._embedded &&
+              snapshot.connectionState == ConnectionState.done) {
+            PeriodPageReady.report(context);
+          }
           final summary = snapshot.data;
           if (summary == null) {
-            return const Center(child: CircularProgressIndicator());
+            return Center(
+              child: snapshot.hasError
+                  ? Text(l10n.noData)
+                  : const CircularProgressIndicator(),
+            );
           }
           final hasNoData = summary.trackedDays == 0;
           final mockRange = _block == TimeframeBlock.maxBlock

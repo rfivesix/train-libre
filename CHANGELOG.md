@@ -16,10 +16,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Added ongoing-symptom actions and a filterable wellbeing history, plus local backup and restore, database migration, translations and a user guide.
 
 ### Changed
+- Animated macro chart bars and the sleep score ring when their values update within an existing view.
 - Made empty diary days editable and refreshed the diary card layout and quick-action menu.
 - Updated Flutter dependency versions and generated documentation navigation.
 
 ### Fixed
+- Kept the current statistics period visible while a manually selected period loads, and reused prepared pages for arrow navigation within the same timeframe.
 - Accepted BLS catalog schema 4 and displayed Swedish nutrient names when available.
 - Preserved the selected diary day for retrospective wellbeing entries and rejected contradictory start and end times.
 - Protected wellbeing edits and undo actions from stale updates, and distinguished loading errors from an empty diary.

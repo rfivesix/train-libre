@@ -70,6 +70,30 @@ class _MacroChartBar {
   }
 }
 
+class _MacroBarGeometry {
+  const _MacroBarGeometry(this.height, this.protein, this.fat, this.carbs);
+  final double height;
+  final double protein;
+  final double fat;
+  final double carbs;
+}
+
+class _MacroBarGeometryTween extends Tween<_MacroBarGeometry> {
+  _MacroBarGeometryTween({super.end});
+  @override
+  _MacroBarGeometry lerp(double t) {
+    final a = begin!;
+    final b = end!;
+    double between(double x, double y) => x + (y - x) * t;
+    return _MacroBarGeometry(
+      between(a.height, b.height),
+      between(a.protein, b.protein),
+      between(a.fat, b.fat),
+      between(a.carbs, b.carbs),
+    );
+  }
+}
+
 class _MacroHistoryStackedBarChartState
     extends State<MacroHistoryStackedBarChart> {
   static const double _yAxisWidth = 32.0;
@@ -141,7 +165,9 @@ class _MacroHistoryStackedBarChartState
             proteinGrams: protein / divisor,
             carbsGrams: carbs / divisor,
             fatGrams: fat / divisor,
-            targetCalories: targetCount > 0 ? (targetSum / targetCount).round() : null,
+            targetCalories: targetCount > 0
+                ? (targetSum / targetCount).round()
+                : null,
             isIncomplete: tracked == 0 && chunk.any((day) => day.isIncomplete),
           ),
         ),
@@ -413,44 +439,41 @@ class _MacroHistoryStackedBarChartState
                             },
                             child: Row(
                               crossAxisAlignment: CrossAxisAlignment.end,
-                              children: List.generate(
-                                displayBars.length,
-                                (index) {
-                                  final bar = displayBars[index];
-                                  final isSelected =
-                                      widget.selectedDay != null &&
-                                      bar.containsDate(
-                                        widget.selectedDay!.date,
-                                      );
-                                  final isOtherSelected =
-                                      widget.selectedDay != null && !isSelected;
+                              children: List.generate(displayBars.length, (
+                                index,
+                              ) {
+                                final bar = displayBars[index];
+                                final isSelected =
+                                    widget.selectedDay != null &&
+                                    bar.containsDate(widget.selectedDay!.date);
+                                final isOtherSelected =
+                                    widget.selectedDay != null && !isSelected;
 
-                                  return Expanded(
-                                    child: Padding(
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: horizontalPad,
+                                return Expanded(
+                                  child: Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: horizontalPad,
+                                    ),
+                                    child: AnimatedOpacity(
+                                      duration: const Duration(
+                                        milliseconds: 120,
                                       ),
-                                      child: AnimatedOpacity(
-                                        duration: const Duration(
-                                          milliseconds: 120,
-                                        ),
-                                        opacity: isOtherSelected ? 0.35 : 1.0,
-                                        child: _buildStackedBar(
-                                          context,
-                                          item: bar.intake,
-                                          maxKcal: gridCeiling,
-                                          barWidth: barWidth,
-                                          proteinColor: proteinColor,
-                                          carbsColor: carbsColor,
-                                          fatColor: fatColor,
-                                          showDetails: showDetails,
-                                          isSelected: isSelected,
-                                        ),
+                                      opacity: isOtherSelected ? 0.35 : 1.0,
+                                      child: _buildStackedBar(
+                                        context,
+                                        item: bar.intake,
+                                        maxKcal: gridCeiling,
+                                        barWidth: barWidth,
+                                        proteinColor: proteinColor,
+                                        carbsColor: carbsColor,
+                                        fatColor: fatColor,
+                                        showDetails: showDetails,
+                                        isSelected: isSelected,
                                       ),
                                     ),
-                                  );
-                                },
-                              ),
+                                  ),
+                                );
+                              }),
                             ),
                           ),
                   ),
@@ -474,7 +497,9 @@ class _MacroHistoryStackedBarChartState
                   ),
 
                   // Dashed Calorie Target Line (follows historical targets per bar)
-                  if (displayBars.any((b) => (b.intake.targetCalories ?? 0) > 0))
+                  if (displayBars.any(
+                    (b) => (b.intake.targetCalories ?? 0) > 0,
+                  ))
                     Positioned(
                       left: 0,
                       right: _yAxisWidth,
@@ -523,10 +548,7 @@ class _MacroHistoryStackedBarChartState
           : DateFormat.MMMd(locale).format(bar.startDate);
     }
 
-    final double chipWidth = min(
-      barsWidth,
-      bar.isAggregated ? 140.0 : 80.0,
-    );
+    final double chipWidth = min(barsWidth, bar.isAggregated ? 140.0 : 80.0);
     const chipHeight = 20.0;
 
     final maxLeft = max(0.0, barsWidth - chipWidth);
@@ -634,105 +656,119 @@ class _MacroHistoryStackedBarChartState
           availableHeight * totalRatio,
         );
 
-        return Align(
-          alignment: Alignment.bottomCenter,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                height: barHeight,
-                decoration: isSelected
-                    ? BoxDecoration(
-                        borderRadius: BorderRadius.circular(
-                          min(showDetails ? 5.0 : 3.0, barWidth / 2),
-                        ),
-                        border: Border.all(
-                          color: theme.colorScheme.primary,
-                          width: selectionBorderWidth,
-                        ),
-                      )
-                    : null,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(barRadius),
-                  child: Column(
-                    children: [
-                      // Top: Protein
-                      Expanded(
-                        flex: proteinFlex,
-                        child: Container(
-                          color: proteinColor,
-                          alignment: Alignment.center,
-                          child: showDetails && item.proteinGrams >= 5
-                              ? FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: Text(
-                                    '${item.proteinGrams.round()}P',
-                                    maxLines: 1,
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 8,
+        return TweenAnimationBuilder<_MacroBarGeometry>(
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 300),
+          curve: Curves.easeInOut,
+          tween: _MacroBarGeometryTween(
+            end: _MacroBarGeometry(
+              barHeight,
+              proteinFlex.toDouble(),
+              fatFlex.toDouble(),
+              carbsFlex.toDouble(),
+            ),
+          ),
+          builder: (context, geometry, _) => Align(
+            alignment: Alignment.bottomCenter,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  height: geometry.height,
+                  decoration: isSelected
+                      ? BoxDecoration(
+                          borderRadius: BorderRadius.circular(
+                            min(showDetails ? 5.0 : 3.0, barWidth / 2),
+                          ),
+                          border: Border.all(
+                            color: theme.colorScheme.primary,
+                            width: selectionBorderWidth,
+                          ),
+                        )
+                      : null,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(barRadius),
+                    child: Column(
+                      children: [
+                        // Top: Protein
+                        Expanded(
+                          flex: max(1, geometry.protein.round()),
+                          child: Container(
+                            color: proteinColor,
+                            alignment: Alignment.center,
+                            child: showDetails && item.proteinGrams >= 5
+                                ? FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(
+                                      '${item.proteinGrams.round()}P',
+                                      maxLines: 1,
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 8,
+                                      ),
                                     ),
-                                  ),
-                                )
-                              : null,
+                                  )
+                                : null,
+                          ),
                         ),
-                      ),
-                      // Middle: Fat
-                      Expanded(
-                        flex: fatFlex,
-                        child: Container(
-                          color: fatColor,
-                          alignment: Alignment.center,
-                          padding: showDetails
-                              ? const EdgeInsets.symmetric(horizontal: 0.5)
-                              : EdgeInsets.zero,
-                          child: showDetails && item.fatGrams >= 5
-                              ? FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: Text(
-                                    '${item.fatGrams.round()}F',
-                                    maxLines: 1,
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 8,
+                        // Middle: Fat
+                        Expanded(
+                          flex: max(1, geometry.fat.round()),
+                          child: Container(
+                            color: fatColor,
+                            alignment: Alignment.center,
+                            padding: showDetails
+                                ? const EdgeInsets.symmetric(horizontal: 0.5)
+                                : EdgeInsets.zero,
+                            child: showDetails && item.fatGrams >= 5
+                                ? FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(
+                                      '${item.fatGrams.round()}F',
+                                      maxLines: 1,
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 8,
+                                      ),
                                     ),
-                                  ),
-                                )
-                              : null,
+                                  )
+                                : null,
+                          ),
                         ),
-                      ),
-                      // Bottom: Carbs
-                      Expanded(
-                        flex: carbsFlex,
-                        child: Container(
-                          color: carbsColor,
-                          alignment: Alignment.center,
-                          padding: showDetails
-                              ? const EdgeInsets.symmetric(horizontal: 0.5)
-                              : EdgeInsets.zero,
-                          child: showDetails && item.carbsGrams >= 5
-                              ? FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: Text(
-                                    '${item.carbsGrams.round()}${_carbsShortLetter(context)}',
-                                    maxLines: 1,
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 8,
+                        // Bottom: Carbs
+                        Expanded(
+                          flex: max(1, geometry.carbs.round()),
+                          child: Container(
+                            color: carbsColor,
+                            alignment: Alignment.center,
+                            padding: showDetails
+                                ? const EdgeInsets.symmetric(horizontal: 0.5)
+                                : EdgeInsets.zero,
+                            child: showDetails && item.carbsGrams >= 5
+                                ? FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(
+                                      '${item.carbsGrams.round()}${_carbsShortLetter(context)}',
+                                      maxLines: 1,
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 8,
+                                      ),
                                     ),
-                                  ),
-                                )
-                              : null,
+                                  )
+                                : null,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         );
       },
@@ -825,6 +861,7 @@ class _MacroHistoryStackedBarChartState
       children: labels,
     );
   }
+
   String _carbsShortLetter(BuildContext context) =>
       switch (Localizations.localeOf(context).languageCode) {
         'de' || 'nl' || 'sv' => 'KH',

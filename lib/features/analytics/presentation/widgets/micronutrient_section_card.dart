@@ -347,9 +347,17 @@ class _MicronutrientStatisticsScreenState
       body: FutureBuilder<MicronutrientPeriodSummary>(
         future: _future,
         builder: (context, snapshot) {
+          if (widget._embedded &&
+              snapshot.connectionState == ConnectionState.done) {
+            PeriodPageReady.report(context);
+          }
           final summary = snapshot.data;
           if (summary == null) {
-            return const Center(child: CircularProgressIndicator());
+            return Center(
+              child: snapshot.hasError
+                  ? Text(l10n.noData)
+                  : const CircularProgressIndicator(),
+            );
           }
           final grouped = <String, List<MicronutrientAverage>>{};
           for (final nutrient in summary.nutrients) {

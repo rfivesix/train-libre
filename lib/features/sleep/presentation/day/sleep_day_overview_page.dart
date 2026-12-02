@@ -172,6 +172,9 @@ class _SleepDayOverviewPageState extends State<_SleepPeriodScreen> {
       case SleepPeriodScope.day:
         return _SleepDayOverviewContent(repository: _queryRepository);
       case SleepPeriodScope.week:
+        if (!_isLoadingWeek && _queryRepository != null) {
+          PeriodPageReady.report(context);
+        }
         if (_isLoadingWeek) {
           return const Center(child: CircularProgressIndicator());
         }
@@ -217,6 +220,9 @@ class _SleepDayOverviewPageState extends State<_SleepPeriodScreen> {
         return weekContent;
 
       case SleepPeriodScope.month:
+        if (!_isLoadingMonth && _queryRepository != null) {
+          PeriodPageReady.report(context);
+        }
         if (_isLoadingMonth) {
           return const Center(child: CircularProgressIndicator());
         }
@@ -278,9 +284,13 @@ class _SleepDayOverviewPageState extends State<_SleepPeriodScreen> {
   }
 
   Future<void> _loadWeek() async {
-    final repo = await _ensureQueryRepository();
-    if (repo == null) return;
     setState(() => _isLoadingWeek = true);
+    final repo = await _ensureQueryRepository();
+    if (!mounted) return;
+    if (repo == null) {
+      setState(() => _isLoadingWeek = false);
+      return;
+    }
     try {
       final weekStart = _anchorDay.subtract(
         Duration(days: _anchorDay.weekday - DateTime.monday),
@@ -306,9 +316,13 @@ class _SleepDayOverviewPageState extends State<_SleepPeriodScreen> {
   }
 
   Future<void> _loadMonth() async {
-    final repo = await _ensureQueryRepository();
-    if (repo == null) return;
     setState(() => _isLoadingMonth = true);
+    final repo = await _ensureQueryRepository();
+    if (!mounted) return;
+    if (repo == null) {
+      setState(() => _isLoadingMonth = false);
+      return;
+    }
     try {
       final monthStart = DateTime(_anchorDay.year, _anchorDay.month, 1);
       final monthEnd = DateTime(_anchorDay.year, _anchorDay.month + 1, 0);
@@ -362,6 +376,7 @@ class _SleepDayOverviewContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final model = context.watch<SleepDayViewModel>();
+    if (!model.isLoading) PeriodPageReady.report(context);
     final overview = model.overview;
     if (model.isLoading) {
       return const Center(child: CircularProgressIndicator());

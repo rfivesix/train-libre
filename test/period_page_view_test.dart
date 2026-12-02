@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:train_libre/features/statistics/domain/timeframe_block.dart';
@@ -173,6 +175,127 @@ void main() {
     await tester.pumpAndSettle();
     expect(selection.isRolling, false);
     expect(sequence.indexOf(selection), CalendarPeriodSequence.currentIndex);
+  });
+
+  testWidgets(
+    'keeps the previous page until a distant selected period is ready',
+    (tester) async {
+      final now = DateTime.now();
+      final sequence = CalendarPeriodSequence(
+        block: TimeframeBlock.month,
+        now: now,
+      );
+      var selection = CalendarPeriodSelection(anchor: now, isRolling: true);
+      final target = sequence.at(9995);
+      final loading = Completer<void>();
+      await tester.pumpWidget(
+        MaterialApp(
+          home: StatefulBuilder(
+            builder: (context, update) => Scaffold(
+              appBar: AppBar(
+                actions: [
+                  TextButton(
+                    onPressed: () => update(() => selection = target),
+                    child: const Text('pick'),
+                  ),
+                ],
+              ),
+              body: CalendarPeriodPageView(
+                block: TimeframeBlock.month,
+                selection: selection,
+                onChanged: (value) => update(() => selection = value),
+                builder: (_, period) => Builder(
+                  builder: (context) {
+                    final index = sequence.indexOf(period);
+                    return FutureBuilder<void>(
+                      future: index == 9995 ? loading.future : Future.value(),
+                      builder: (context, snapshot) {
+                        if (snapshot.connectionState == ConnectionState.done) {
+                          PeriodPageReady.report(context);
+                        }
+                        return Center(
+                          child: Text(
+                            snapshot.connectionState == ConnectionState.done
+                                ? 'page $index'
+                                : 'loading $index',
+                          ),
+                        );
+                      },
+                    );
+                  },
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('page 9999'), findsOneWidget);
+      await tester.tap(find.text('pick'));
+      await tester.pump();
+      await tester.pump();
+      expect(find.text('page 9999'), findsOneWidget);
+      expect(find.text('loading 9995'), findsNothing);
+      loading.complete();
+      await tester.pump();
+      await tester.pumpAndSettle();
+      expect(find.text('page 9995'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('keeps the previous day visible while a distant day loads', (
+    tester,
+  ) async {
+    final anchor = DateTime(2026, 1, 15);
+    final loading = Completer<void>();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: PeriodPageView(
+          initialDate: anchor,
+          initialBlock: TimeframeBlock.day,
+          shellBuilder: (_, date, block, select, pages) => Scaffold(
+            appBar: AppBar(
+              actions: [
+                TextButton(
+                  onPressed: () => select(DateTime(2026, 1, 5), block),
+                  child: const Text('pick day'),
+                ),
+              ],
+            ),
+            body: pages,
+          ),
+          builder: (_, date, _, _, _) => Builder(
+            builder: (context) => FutureBuilder<void>(
+              future: date.day == 5 ? loading.future : Future.value(),
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.done) {
+                  PeriodPageReady.report(context);
+                }
+                return Center(
+                  child: Text(
+                    snapshot.connectionState == ConnectionState.done
+                        ? 'day ${date.day}'
+                        : 'loading day',
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('pick day'));
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('day 15'), findsOneWidget);
+    expect(find.text('loading day'), findsNothing);
+    loading.complete();
+    await tester.pump();
+    await tester.pumpAndSettle();
+    expect(find.text('day 5'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('does not swipe in the maximum range', (tester) async {

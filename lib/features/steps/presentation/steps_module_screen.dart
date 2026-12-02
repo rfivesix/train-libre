@@ -205,6 +205,7 @@ class _StepsModuleScreenState extends State<_StepsPeriodScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (!_isLoading) PeriodPageReady.report(context);
     final l10n = AppLocalizations.of(context)!;
     final padding = MediaQuery.paddingOf(context);
     return SeamlessLoadingOverlay(

@@ -144,6 +144,7 @@ class _MacroStatisticsScreenState extends State<MacroStatisticsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget._embedded && !_isLoading) PeriodPageReady.report(context);
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final macroColors = theme.extension<MacroColors>();

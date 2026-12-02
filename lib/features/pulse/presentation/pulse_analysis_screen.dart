@@ -111,11 +111,16 @@ class _PulseAnalysisScreenState extends State<_PulsePeriodScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (!_isLoading) PeriodPageReady.report(context);
     return SleepPeriodContent(
       child: _summary == null
-          ? const SizedBox(
+          ? SizedBox(
               height: 240,
-              child: Center(child: CircularProgressIndicator()),
+              child: Center(
+                child: _isLoading
+                    ? const CircularProgressIndicator()
+                    : Text(AppLocalizations.of(context)!.noData),
+              ),
             )
           : Stack(
               children: [

@@ -542,6 +542,7 @@ class _PRDashboardScreenState extends State<PRDashboardScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget._embedded && !_isLoading) PeriodPageReady.report(context);
     final double topPadding = widget._embedded
         ? MediaQuery.paddingOf(context).top
         : MediaQuery.paddingOf(context).top + kToolbarHeight + 56;
