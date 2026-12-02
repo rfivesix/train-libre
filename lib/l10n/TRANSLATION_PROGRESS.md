@@ -27,8 +27,8 @@ Source: `app_en.arb`, counted by non-`@` message keys at task start (2026-12-02)
 
 Notes:
 - All 2,992 app message keys are translated in `lib/l10n/app_sv.arb` and generated into `lib/generated/app_localizations_sv.dart` (`flutter gen-l10n` reports zero untranslated keys).
-- Remaining non-ARB fallbacks: `legal_screen.dart` (German/English only), `WhatsNewService` (`whats_new_content.g.dart` falls back to English for `sv`), `cloud_chat_turn_view.dart` draft card labels (German/English), and `ai_prompts.dart` (German BLS guidance).
-- External catalog artifacts handled in separate workflows: BLS `food_translations` rows for `sv` (`count * 3`), OpenExerciseDB `sv` exercise/side-table translations, and BLS nutrient translations (`BlsNutrientRepository` falls back to English for `sv`). Schema v52 (`name_sv`/`category_sv`), `FoodSearchIndex` v2, and generic `exercise_translations` lookup are ready in the app.
+- Remaining non-ARB fallbacks: `legal_screen.dart` (German/English only), `cloud_chat_turn_view.dart` draft card labels (German/English), and `ai_prompts.dart` (German BLS guidance).
+- External catalog artifacts handled in separate workflows: BLS `food_translations` rows for `sv` (`count * 3`), OpenExerciseDB `sv` exercise/side-table translations, and BLS nutrient translations (schema 4; English fallback for older catalogs). Schema v52 (`name_sv`/`category_sv`), `FoodSearchIndex` v2, and generic `exercise_translations` lookup are ready in the app.
 
 ---
 

@@ -33,6 +33,9 @@ class AppDataSources {
   /// raises it early accepts a catalog it then fails to read.
   static const int supportedCatalogSchemaVersion = 3;
 
+  /// Highest supported BLS catalog schema, independent of exercise catalogs.
+  static const int supportedBlsCatalogSchemaVersion = 4;
+
   static const String blsFoodCatalogReleaseBaseUrl =
       'https://github.com/rfivesix/train-libre-bls-catalog/releases/download/bls-foods-stable/';
   static const String blsFoodCatalogManifestFile = 'catalog_manifest.json';

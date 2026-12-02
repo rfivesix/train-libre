@@ -1709,10 +1709,43 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
       ],
     ),
   ],
+  'sv': <WhatsNewRelease>[
+    WhatsNewRelease(
+      version: '1.7.1',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.chart_line,
+          title: 'Statistik och framsteg',
+          body: 'Se dina viktigaste mått och träningsdagar i översikten och utforska kost, framsteg och personliga rekord.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.dumbbell,
+          title: 'Livepass och set',
+          body: 'Se genomförda och planerade set, ändra ordningen och visa uppskattat max för en repetition.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.moon,
+          title: 'Sömn och puls',
+          body: 'Följ sömnens längd och faser samt vilopuls. Med Apple Health kan du även se pulsvariation.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.sparkles,
+          title: 'Anpassningsbart glasutseende',
+          body: 'Ändra glasutseendet med reglaget och se resultatet direkt.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.shield,
+          title: 'Bättre prestanda och tillförlitlighet',
+          body: 'Statistiköversikten rullar smidigare och träning, stegräkning och vilotimer har förbättrats.',
+        ),
+      ],
+    ),
+  ],
 };
 
 /// Language used when the device language has no notes of its own.
 const String kWhatsNewFallbackLanguage = 'en';
 
 /// The version this catalog was generated for, taken from pubspec.yaml.
-const String kWhatsNewGeneratedForVersion = '1.7.1';
+const String kWhatsNewGeneratedForVersion = '1.8.0-beta.1';

@@ -78,8 +78,8 @@ class BlsFoodCatalogManifest {
 
     final schema = number('schema_version');
     final minimum = number('min_app_schema_version');
-    if (schema > AppDataSources.supportedCatalogSchemaVersion ||
-        minimum > AppDataSources.supportedCatalogSchemaVersion) {
+    if (schema > AppDataSources.supportedBlsCatalogSchemaVersion ||
+        minimum > AppDataSources.supportedBlsCatalogSchemaVersion) {
       throw const FormatException('BLS catalog requires a newer app version.');
     }
     return BlsFoodCatalogManifest(
@@ -588,6 +588,20 @@ class BlsNutrientRepository {
           languageCode == 'sv';
       final nameColumn = english ? 'name_en' : 'name_de';
       final groupColumn = english ? 'group_en' : 'group_de';
+      final hasSwedishTranslations =
+          languageCode == 'sv' &&
+          (await db.rawQuery(
+            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'nutrient_translations'",
+          )).isNotEmpty;
+      final nameExpression = hasSwedishTranslations
+          ? 'COALESCE(t.name, c.$nameColumn)'
+          : 'c.$nameColumn';
+      final groupExpression = hasSwedishTranslations
+          ? 'COALESCE(t.group_name, c.$groupColumn)'
+          : 'c.$groupColumn';
+      final translationJoin = hasSwedishTranslations
+          ? "LEFT JOIN nutrient_translations t ON t.component_code = c.component_code AND t.language_code = 'sv'"
+          : '';
       final facts = <BlsNutrientFact>[];
       const chunkSize = 300;
       for (
@@ -598,12 +612,13 @@ class BlsNutrientRepository {
         final chunk = uniqueBarcodes.skip(offset).take(chunkSize).toList();
         final placeholders = List.filled(chunk.length, '?').join(', ');
         final rows = await db.rawQuery('''
-        SELECT n.barcode, n.component_code, c.$nameColumn AS component_name,
-               c.unit, c.$groupColumn AS component_group,
+        SELECT n.barcode, n.component_code, $nameExpression AS component_name,
+               c.unit, $groupExpression AS component_group,
                n.value_numeric, n.value_text, o.label AS origin,
                r.citation AS reference
         FROM food_nutrients n
         JOIN nutrient_components c ON c.component_code = n.component_code
+        $translationJoin
         LEFT JOIN data_origins o ON o.origin_id = n.origin_id
         LEFT JOIN source_references r ON r.reference_id = n.reference_id
         WHERE n.barcode IN ($placeholders)

@@ -67,6 +67,19 @@ void main() {
       );
     });
 
+    test('accepts schema 4 Swedish catalog manifests', () {
+      final schema4 = {
+        ...manifest,
+        'food_alias_count': 830,
+        'schema_version': 4,
+        'min_app_schema_version': 4,
+        'food_translation_count': 21420,
+      };
+      final parsed = BlsFoodCatalogManifest.parse(schema4, Uri.parse(baseUri));
+      expect(parsed.schemaVersion, 4);
+      expect(parsed.expectedFoodTranslationCount, 21420);
+    });
+
     test('parses schema 3 localized food translation counts', () {
       final localizedManifest = {
         ...manifest,

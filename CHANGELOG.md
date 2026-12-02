@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [1.8.0-beta.1] - 2026-12-02
 
 ### Added
+- Added Swedish App Store and Google Play listing metadata.
 - Added complete Swedish (`sv`) app localization (`app_sv.arb`), including base-food language selection (`settingsBaseFoodLanguageSwedish`), manual training plan text, 24-hour pickers, Swedish carb abbreviations, iOS `InfoPlist.strings` and Live Activity strings, and Android widget strings.
 - Added Swedish base-food schema, search, and catalog import support (`products.name_sv`, `products.category_sv`, `food_categories.name_sv` in Drift schema v52, `food_search_v2` FTS5 index including `name_es`/`name_nl`/`name_sv` and `\u030a` folding, optional Swedish `food_translations` validation/import in BLS schema v3, and Swedish exercise search tokenization/synonyms).
 - Added Sweden to the Open Food Facts catalog pipeline and food database region selection, with Swedish product names and English fallback.
@@ -18,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Updated Flutter dependency versions and generated documentation navigation.
 
 ### Fixed
+- Accepted BLS catalog schema 4 and displayed Swedish nutrient names when available.
 - Preserved the selected diary day for retrospective wellbeing entries and rejected contradictory start and end times.
 - Protected wellbeing edits and undo actions from stale updates, and distinguished loading errors from an empty diary.
 - Updated glass preset handling and iOS slider keyboard focus for the current dependencies.

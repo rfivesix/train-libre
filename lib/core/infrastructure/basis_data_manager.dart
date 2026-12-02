@@ -1155,7 +1155,7 @@ class BasisDataManager {
       }
       final sourceSchema = int.tryParse(metadata['schema_version'] ?? '');
       if (sourceSchema == null ||
-          sourceSchema > AppDataSources.supportedCatalogSchemaVersion ||
+          sourceSchema > AppDataSources.supportedBlsCatalogSchemaVersion ||
           (sourceSchema >= 2 &&
               (aliasTable.isEmpty ||
                   int.tryParse(metadata['curated_alias_count'] ?? '') !=
@@ -1380,7 +1380,7 @@ class BasisDataManager {
       }
       final sourceSchema = int.tryParse(metadata['schema_version'] ?? '');
       if (sourceSchema == null ||
-          sourceSchema > AppDataSources.supportedCatalogSchemaVersion ||
+          sourceSchema > AppDataSources.supportedBlsCatalogSchemaVersion ||
           (sourceSchema >= 2 &&
               (aliasTable.isEmpty ||
                   int.tryParse(metadata['curated_alias_count'] ?? '') !=
