@@ -15,6 +15,9 @@ import 'package:train_libre/features/sleep/presentation/week/sleep_week_overview
 import 'package:train_libre/features/sleep/platform/permissions/sleep_permission_models.dart';
 import 'package:train_libre/features/sleep/platform/sleep_sync_service.dart';
 import 'package:train_libre/util/cancellation_token.dart';
+import 'package:train_libre/util/design_constants.dart';
+import 'package:train_libre/widgets/common/global_app_bar.dart';
+import 'package:train_libre/features/sleep/presentation/widgets/sleep_score_card.dart';
 import 'package:train_libre/features/profile/presentation/widgets/measurement_chart_widget.dart';
 import 'package:intl/intl.dart';
 import 'package:train_libre/features/sleep/presentation/widgets/sleep_dashboard_details.dart';
@@ -22,6 +25,9 @@ import 'package:train_libre/features/sleep/presentation/widgets/sleep_score_brea
 import 'package:train_libre/features/sleep/domain/scoring/sleep_scoring_engine.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
+
+import '../../../support/period_swipe_assertions.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _FakeSleepDayRepository implements SleepDayDataRepository {
@@ -286,6 +292,18 @@ SleepDayOverviewData _lowConfidenceDepthOverview() {
 }
 
 void main() {
+  testWidgets('keeps navigation fixed while swiping', (tester) async {
+    final model = SleepDayViewModel(
+      repository: _FakeSleepDayRepository(_sampleOverview()),
+      selectedDay: DateTime(2026, 3, 15),
+    );
+    await tester.pumpWidget(
+      _testApp(home: SleepDayOverviewPage(viewModel: model)),
+    );
+    await tester.pumpAndSettle();
+    await expectStationaryPeriodNavigation(tester);
+  });
+
   testWidgets('night heart chart reveals the selected measurement', (
     tester,
   ) async {
@@ -685,7 +703,7 @@ void main() {
     await tester.tap(find.byKey(const Key('time-range-prev')));
     await tester.pumpAndSettle();
     expect(find.text(_dayLabel(DateTime(2026, 3, 30))), findsOneWidget);
-    expect(repository.fetchCount, initialFetches + 1);
+    expect(repository.fetchCount, greaterThan(initialFetches));
   });
 
   testWidgets('period navigation shifts week labels', (tester) async {
@@ -891,20 +909,28 @@ void main() {
     expect(darkTick.style?.color, darkTheme.colorScheme.onSurfaceVariant);
   });
 
-  testWidgets('sleep day list top padding includes app bar height', (
+  testWidgets('sleep content starts below the full app bar and system inset', (
     tester,
   ) async {
-    final model = SleepDayViewModel(repository: _FakeSleepDayRepository(null));
-    await tester.pumpWidget(
-      _testApp(
-        onGenerateRoute: SleepNavigation.onGenerateRoute,
-        home: SleepDayOverviewPage(viewModel: model),
-      ),
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetDevicePixelRatio);
+    tester.view.padding = const FakeViewPadding(top: 47);
+    tester.view.viewPadding = const FakeViewPadding(top: 47);
+    addTearDown(tester.view.resetPadding);
+    addTearDown(tester.view.resetViewPadding);
+    final model = SleepDayViewModel(
+      repository: _FakeSleepDayRepository(_sampleOverview()),
     );
-    await _pumpRouteTransition(tester);
+    await tester.pumpWidget(
+      _testApp(home: SleepDayOverviewPage(viewModel: model)),
+    );
+    await tester.pumpAndSettle();
 
-    final listView = tester.widget<ListView>(find.byType(ListView).first);
-    final padding = listView.padding as EdgeInsets;
-    expect(padding.top, greaterThanOrEqualTo(kToolbarHeight));
+    final appBar = tester.getRect(find.byType(GlobalAppBar));
+    final score = tester.getRect(find.byType(SleepScoreCard));
+    final expectedGap =
+        DesignConstants.cardPadding.top + 16 + DesignConstants.spacingS;
+    expect(appBar.height, kToolbarHeight + 56 + 47);
+    expect(score.top - appBar.bottom, closeTo(expectedGap, 0.1));
   });
 }

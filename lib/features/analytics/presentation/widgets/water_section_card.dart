@@ -12,6 +12,8 @@ import '../../../../util/timeframe_label_formatter.dart';
 import '../../../../widgets/common/empty_states/active_gap_overlay.dart';
 import '../../../../widgets/common/empty_states/card_empty_state_overlay.dart';
 import '../../../../widgets/common/global_app_bar.dart';
+import '../../../../widgets/common/period_page_view.dart';
+import '../../../statistics/domain/calendar_period_sequence.dart';
 import '../../../../widgets/common/card_morph_route.dart';
 import '../../../../widgets/common/time_range_filter.dart';
 import '../../../../widgets/common/summary_card.dart';
@@ -296,7 +298,15 @@ class WaterStatisticsScreen extends StatefulWidget {
     required this.initialBlock,
     required this.initialAnchorDate,
     required this.initialIsRolling,
-  });
+  }) : _embedded = false;
+
+  const WaterStatisticsScreen._page({
+    required this.summary,
+    required this.initialBlock,
+    required this.initialAnchorDate,
+    required this.initialIsRolling,
+  }) : _embedded = true;
+  final bool _embedded;
 
   final WaterPeriodSummary summary;
   final TimeframeBlock initialBlock;
@@ -334,9 +344,11 @@ class _WaterStatisticsScreenState extends State<WaterStatisticsScreen> {
     _block = _blocks.contains(widget.initialBlock)
         ? widget.initialBlock
         : TimeframeBlock.week;
-    _rolling = widget.initialIsRolling;
+    _rolling = widget.initialIsRolling && _block != TimeframeBlock.maxBlock;
     _load(
-      initialRange: widget.initialBlock == _block ? widget.summary.range : null,
+      initialRange: !widget._embedded && widget.initialBlock == _block
+          ? widget.summary.range
+          : null,
     );
   }
 
@@ -420,8 +432,12 @@ class _WaterStatisticsScreenState extends State<WaterStatisticsScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final topPadding = MediaQuery.of(context).padding.top + kToolbarHeight + 56;
-    return Scaffold(
+    final topPadding = widget._embedded
+        ? MediaQuery.paddingOf(context).top
+        : MediaQuery.paddingOf(context).top + kToolbarHeight + 56;
+    final scrollController =
+        PeriodScrollController.maybeOf(context) ?? _scrollController;
+    final scaffold = Scaffold(
       extendBodyBehindAppBar: true,
       appBar: GlobalAppBar(
         title: l10n.water,
@@ -520,9 +536,8 @@ class _WaterStatisticsScreenState extends State<WaterStatisticsScreen> {
                     const SizedBox(width: DesignConstants.spacingM),
                     Text(
                       '${_displayWaterValue(day.milliliters, units).toStringAsFixed(1)} $waterUnit',
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
+                      style: Theme.of(context).textTheme.bodyMedium
+                          ?.copyWith(fontWeight: FontWeight.w600),
                       textAlign: TextAlign.end,
                     ),
                   ],
@@ -620,12 +635,12 @@ class _WaterStatisticsScreenState extends State<WaterStatisticsScreen> {
 
           if (hasNoData) {
             return CupertinoScrollbar(
-              controller: _scrollController,
+              controller: scrollController,
               thumbVisibility: true,
               thickness: 4,
               thicknessWhileDragging: 8,
               child: SingleChildScrollView(
-                controller: _scrollController,
+                controller: scrollController,
                 padding: EdgeInsets.only(
                   top: topPadding + DesignConstants.spacingS,
                   bottom: DesignConstants.bottomContentSpacer,
@@ -658,12 +673,12 @@ class _WaterStatisticsScreenState extends State<WaterStatisticsScreen> {
           }
 
           return CupertinoScrollbar(
-            controller: _scrollController,
+            controller: scrollController,
             thumbVisibility: true,
             thickness: 4,
             thicknessWhileDragging: 8,
             child: CustomScrollView(
-              controller: _scrollController,
+              controller: scrollController,
               slivers: [
                 SliverPadding(
                   padding: EdgeInsets.only(
@@ -690,6 +705,31 @@ class _WaterStatisticsScreenState extends State<WaterStatisticsScreen> {
             ),
           );
         },
+      ),
+    );
+    if (widget._embedded) return scaffold.body!;
+    return Scaffold(
+      extendBodyBehindAppBar: true,
+      appBar: scaffold.appBar,
+      body: CalendarPeriodPageView(
+        block: _block,
+        selection: CalendarPeriodSelection(
+          anchor: _anchor,
+          isRolling: _rolling,
+        ),
+        onChanged: (selection) {
+          setState(() {
+            _anchor = selection.anchor;
+            _rolling = selection.isRolling;
+            _load();
+          });
+        },
+        builder: (context, selection) => WaterStatisticsScreen._page(
+          summary: widget.summary,
+          initialBlock: _block,
+          initialAnchorDate: selection.anchor,
+          initialIsRolling: selection.isRolling,
+        ),
       ),
     );
   }

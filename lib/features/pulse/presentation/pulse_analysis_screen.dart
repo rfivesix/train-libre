@@ -6,6 +6,8 @@ import '../../analytics/domain/models/chart_data_point.dart';
 import '../../../util/design_constants.dart';
 import '../../profile/presentation/widgets/measurement_chart_widget.dart';
 import '../../../widgets/common/value_summary_card.dart';
+import '../../../widgets/common/period_page_view.dart';
+import '../../statistics/domain/timeframe_block.dart';
 import '../../sleep/presentation/widgets/sleep_period_scope_layout.dart';
 import '../data/pulse_repository.dart';
 import '../data/hrv_repository.dart';
@@ -15,9 +17,42 @@ import 'dart:async';
 
 import '../../../services/telemetry/telemetry_service.dart';
 
-class PulseAnalysisScreen extends StatefulWidget {
+class PulseAnalysisScreen extends StatelessWidget {
   const PulseAnalysisScreen({
     super.key,
+    this._repository,
+    this.initialScope = SleepPeriodScope.day,
+    this.initialDate,
+  });
+  final PulseAnalysisRepository? _repository;
+  final SleepPeriodScope initialScope;
+  final DateTime? initialDate;
+  @override
+  Widget build(BuildContext context) => PeriodPageView(
+    initialDate: initialDate ?? DateTime.now(),
+    initialBlock: initialScope.block,
+    shellBuilder: (context, date, block, select, pages) =>
+        SleepPeriodScopeLayout(
+          appBarTitle: _PulseCopy(context).title,
+          selectedScope: SleepPeriodScope.values[block.index],
+          anchorDate: date,
+          onScopeChanged: (scope) => select(date, scope.block),
+          onShiftPeriod: (direction) =>
+              select(block.shift(date, direction), block),
+          onAnchorChanged: (selection) => select(selection.anchorDate, block),
+          paged: true,
+          child: pages,
+        ),
+    builder: (context, date, block, isOrigin, select) => _PulsePeriodScreen(
+      repository: _repository,
+      initialScope: SleepPeriodScope.values[block.index],
+      initialDate: date,
+    ),
+  );
+}
+
+class _PulsePeriodScreen extends StatefulWidget {
+  const _PulsePeriodScreen({
     this._repository,
     this.initialScope = SleepPeriodScope.day,
     this.initialDate,
@@ -28,10 +63,10 @@ class PulseAnalysisScreen extends StatefulWidget {
   final DateTime? initialDate;
 
   @override
-  State<PulseAnalysisScreen> createState() => _PulseAnalysisScreenState();
+  State<_PulsePeriodScreen> createState() => _PulseAnalysisScreenState();
 }
 
-class _PulseAnalysisScreenState extends State<PulseAnalysisScreen> {
+class _PulseAnalysisScreenState extends State<_PulsePeriodScreen> {
   static const Duration _minimumCurrentDayWindow = Duration(minutes: 1);
   late final PulseAnalysisRepository _repository;
   late SleepPeriodScope _scope;
@@ -74,57 +109,9 @@ class _PulseAnalysisScreenState extends State<PulseAnalysisScreen> {
     }
   }
 
-  void _onScopeChanged(SleepPeriodScope scope) {
-    if (_scope == scope) return;
-    setState(() => _scope = scope);
-    _loadAnalysis();
-  }
-
-  void _shiftPeriod(int direction) {
-    setState(() {
-      switch (_scope) {
-        case SleepPeriodScope.day:
-          _anchorDate = DateTime(
-            _anchorDate.year,
-            _anchorDate.month,
-            _anchorDate.day + direction,
-          );
-          break;
-        case SleepPeriodScope.week:
-          _anchorDate = DateTime(
-            _anchorDate.year,
-            _anchorDate.month,
-            _anchorDate.day + 7 * direction,
-          );
-          break;
-        case SleepPeriodScope.month:
-          _anchorDate = DateTime(
-            _anchorDate.year,
-            _anchorDate.month + direction,
-            1,
-          );
-          break;
-      }
-    });
-    _loadAnalysis();
-  }
-
   @override
   Widget build(BuildContext context) {
-    final copy = _PulseCopy(context);
-    return SleepPeriodScopeLayout(
-      appBarTitle: copy.title,
-      selectedScope: _scope,
-      anchorDate: _anchorDate,
-      onScopeChanged: _onScopeChanged,
-      onShiftPeriod: _shiftPeriod,
-      onAnchorChanged: (selection) {
-        final date = selection.anchorDate;
-        setState(() {
-          _anchorDate = date;
-        });
-        _loadAnalysis();
-      },
+    return SleepPeriodContent(
       child: _summary == null
           ? const SizedBox(
               height: 240,

@@ -457,8 +457,52 @@ class _MeasurementChartWidgetState extends State<MeasurementChartWidget> {
             ),
     ];
 
+    final valueStyle = Theme.of(context).textTheme.headlineMedium
+        ?.copyWith(fontWeight: FontWeight.bold);
+    final secondaryStyle = Theme.of(context).textTheme.bodyMedium?.copyWith(
+      color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
+    );
+    final headerWidth = math.max(
+      1.0,
+      MediaQuery.sizeOf(context).width -
+          (widget.edgeToEdge ? 2 * DesignConstants.screenPaddingHorizontal : 0),
+    );
+    Size measureHeaderText(String text, TextStyle? style) {
+      final painter = TextPainter(
+        text: TextSpan(text: text, style: style),
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+      )..layout(maxWidth: headerWidth);
+      final size = painter.size;
+      painter.dispose();
+      return size;
+    }
+
+    final valueSize = measureHeaderText(displayValue, valueStyle);
+    final dateSize = displayDate.isEmpty
+        ? Size.zero
+        : measureHeaderText(displayDate, secondaryStyle);
+    final leftWidth =
+        valueSize.width +
+        (displayDate.isEmpty ? 0 : DesignConstants.spacingS + dateSize.width);
+    var headerHeight = leftWidth <= headerWidth
+        ? math.max(valueSize.height, dateSize.height)
+        : valueSize.height + DesignConstants.spacingXS + dateSize.height;
+    if (widget.trailingSummaryLabel != null) {
+      final summarySize = measureHeaderText(
+        widget.trailingSummaryLabel!,
+        secondaryStyle?.copyWith(fontWeight: FontWeight.w500),
+      );
+      headerHeight =
+          leftWidth + DesignConstants.spacingS + summarySize.width <=
+              headerWidth
+          ? math.max(headerHeight, summarySize.height)
+          : headerHeight + DesignConstants.spacingXS + summarySize.height;
+    }
+    final chartHeight = widget.height + math.max(0.0, headerHeight - 40.0);
+
     final chartWidget = SizedBox(
-      height: widget.height,
+      height: chartHeight,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -468,44 +512,40 @@ class _MeasurementChartWidgetState extends State<MeasurementChartWidget> {
                   ? DesignConstants.screenPaddingHorizontal
                   : 0.0,
             ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                Text(
-                  displayValue,
-                  style: Theme.of(context).textTheme.headlineMedium
-                      ?.copyWith(fontWeight: FontWeight.bold),
-                ),
-                if (displayDate.isNotEmpty) ...[
-                  const SizedBox(width: DesignConstants.spacingS),
-                  Flexible(
-                    child: Text(
-                      displayDate,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurface
-                            .withValues(alpha: 0.6),
-                      ),
+            child: LayoutBuilder(
+              builder: (context, constraints) => Wrap(
+                spacing: DesignConstants.spacingS,
+                runSpacing: DesignConstants.spacingXS,
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxWidth: constraints.maxWidth),
+                    child: Wrap(
+                      spacing: DesignConstants.spacingS,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(displayValue, style: valueStyle),
+                        if (displayDate.isNotEmpty)
+                          Text(displayDate, style: secondaryStyle),
+                      ],
                     ),
                   ),
-                ],
-                if (widget.trailingSummaryLabel != null) ...[
-                  const SizedBox(width: DesignConstants.spacingS),
-                  Expanded(
-                    child: Text(
-                      widget.trailingSummaryLabel!,
-                      textAlign: TextAlign.right,
-                      overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurface
-                            .withValues(alpha: 0.6),
-                        fontWeight: FontWeight.w500,
+                  if (widget.trailingSummaryLabel != null)
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxWidth: constraints.maxWidth,
+                      ),
+                      child: Text(
+                        widget.trailingSummaryLabel!,
+                        textAlign: TextAlign.right,
+                        style: secondaryStyle?.copyWith(
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ),
-                  ),
                 ],
-              ],
+              ),
             ),
           ),
           const SizedBox(height: DesignConstants.spacingS),
@@ -746,12 +786,12 @@ class _MeasurementChartWidgetState extends State<MeasurementChartWidget> {
     if (widget.edgeToEdge) {
       return SizedBox(
         width: double.infinity,
-        height: widget.height,
+        height: chartHeight,
         child: OverflowBox(
           maxWidth: MediaQuery.of(context).size.width,
           minWidth: MediaQuery.of(context).size.width,
-          maxHeight: widget.height,
-          minHeight: widget.height,
+          maxHeight: chartHeight,
+          minHeight: chartHeight,
           child: chartWidget,
         ),
       );

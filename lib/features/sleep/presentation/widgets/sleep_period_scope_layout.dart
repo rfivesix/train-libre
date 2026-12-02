@@ -8,6 +8,7 @@ import '../../../../generated/app_localizations.dart';
 import '../../../../util/design_constants.dart';
 import '../../../../widgets/common/common.dart';
 import '../../../../widgets/common/global_app_bar.dart';
+import '../../../../widgets/common/period_page_view.dart';
 import '../../../../widgets/common/algorithm_info_sheet.dart';
 import '../../../../widgets/common/platform_adaptive_pickers.dart'
     as adaptive_pickers;
@@ -39,6 +40,7 @@ class SleepPeriodScopeLayout extends StatelessWidget {
     required this.onShiftPeriod,
     required this.onAnchorChanged,
     required this.child,
+    this.paged = false,
   });
 
   final String appBarTitle;
@@ -49,11 +51,11 @@ class SleepPeriodScopeLayout extends StatelessWidget {
   final ValueChanged<int> onShiftPeriod;
   final ValueChanged<adaptive_pickers.TimeframeSelection> onAnchorChanged;
   final Widget child;
+  final bool paged;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final topPadding = MediaQuery.of(context).padding.top + kToolbarHeight + 56;
     final localeCode = Localizations.localeOf(context).languageCode;
     final timeframeFilter = TimeRangeFilter(
       ranges: [l10n.sleepScopeDay, l10n.sleepScopeWeek, l10n.sleepScopeMonth],
@@ -102,17 +104,7 @@ class SleepPeriodScopeLayout extends StatelessWidget {
         ],
         bottom: timeframeFilter,
       ),
-      body: ListView(
-        padding: DesignConstants.cardPadding.copyWith(
-          top: DesignConstants.cardPadding.top + topPadding + 16,
-          left: 0,
-          right: 0,
-        ),
-        children: [
-          const SizedBox(height: DesignConstants.spacingS),
-          child,
-        ],
-      ),
+      body: paged ? child : SleepPeriodContent(child: child),
     );
   }
 
@@ -135,5 +127,30 @@ class SleepPeriodScopeLayout extends StatelessWidget {
         return DateFormat.yMMMM(localeCode)
             .format(DateTime(normalized.year, normalized.month, 1));
     }
+  }
+}
+
+/// Scrolls one period below the stationary navigation bar.
+class SleepPeriodContent extends StatelessWidget {
+  const SleepPeriodContent({super.key, required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    // Scaffold supplies the full app-bar height in the body media padding
+    // when extendBodyBehindAppBar is enabled, including the system inset.
+    final topPadding = MediaQuery.paddingOf(context).top;
+    return ListView(
+      controller: PeriodScrollController.maybeOf(context),
+      padding: DesignConstants.cardPadding.copyWith(
+        top: DesignConstants.cardPadding.top + topPadding + 16,
+        left: 0,
+        right: 0,
+      ),
+      children: [
+        const SizedBox(height: DesignConstants.spacingS),
+        child,
+      ],
+    );
   }
 }

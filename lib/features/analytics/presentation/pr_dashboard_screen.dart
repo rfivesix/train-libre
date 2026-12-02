@@ -13,6 +13,8 @@ import '../../../util/design_constants.dart';
 import '../../../util/timeframe_label_formatter.dart';
 import '../../../widgets/common/common.dart';
 import '../../../widgets/common/global_app_bar.dart';
+import '../../../widgets/common/period_page_view.dart';
+import '../../statistics/domain/calendar_period_sequence.dart';
 import '../../../widgets/common/platform_adaptive_pickers.dart'
     as adaptive_pickers;
 import '../../../widgets/common/seamless_loading_overlay.dart';
@@ -25,13 +27,40 @@ import '../../statistics/domain/timeframe_block.dart';
 import '../../statistics/presentation/statistics_formatter.dart';
 import '../../workout/data/sources/workout_local_data_source.dart';
 
-typedef PeriodRecordsLoader =
-    Future<PeriodPersonalRecordsResult> Function(DateTime start, DateTime end);
+typedef PeriodRecordsLoader = Future<PeriodPersonalRecordsResult> Function(
+  DateTime start,
+  DateTime end,
+);
 
 class PRDashboardScreen extends StatefulWidget {
   final PeriodRecordsLoader? loadPeriodRecords;
 
-  const PRDashboardScreen({super.key, this.loadPeriodRecords});
+  const PRDashboardScreen({super.key, this.loadPeriodRecords})
+    : _embedded = false,
+      _initialBlock = TimeframeBlock.month,
+      _initialAnchor = null,
+      _initialRolling = true,
+      _initialMetric = ExerciseMetric.maxWeight,
+      _onMetricChanged = null;
+
+  const PRDashboardScreen._page({
+    required this.loadPeriodRecords,
+    required TimeframeBlock block,
+    required DateTime anchor,
+    required bool rolling,
+    required ExerciseMetric metric,
+    required this._onMetricChanged,
+  }) : _embedded = true,
+       _initialBlock = block,
+       _initialAnchor = anchor,
+       _initialRolling = rolling,
+       _initialMetric = metric;
+  final bool _embedded;
+  final TimeframeBlock _initialBlock;
+  final DateTime? _initialAnchor;
+  final bool _initialRolling;
+  final ExerciseMetric _initialMetric;
+  final ValueChanged<ExerciseMetric>? _onMetricChanged;
 
   @override
   State<PRDashboardScreen> createState() => _PRDashboardScreenState();
@@ -76,15 +105,31 @@ class _PRDashboardScreenState extends State<PRDashboardScreen> {
   @override
   void initState() {
     super.initState();
-    unawaited(
-      TelemetryService.instance.trackScreenView(
-        screenName: ScreenName.prDashboard,
-      ),
-    );
+    if (!widget._embedded) {
+      unawaited(
+        TelemetryService.instance.trackScreenView(
+          screenName: ScreenName.prDashboard,
+        ),
+      );
+    }
+    _activeBlock = widget._initialBlock;
+    _anchorDate = widget._initialAnchor ?? _anchorDate;
+    _isRolling = widget._initialRolling;
+    _selectedMetric = widget._initialMetric;
     _loadData();
   }
 
+  @override
+  void didUpdateWidget(PRDashboardScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget._embedded && widget._initialMetric != oldWidget._initialMetric) {
+      _selectedMetric = widget._initialMetric;
+    }
+  }
+
+  int _loadGeneration = 0;
   Future<void> _loadData() async {
+    final generation = ++_loadGeneration;
     setState(() => _isLoading = true);
 
     final bounds = _isRolling
@@ -109,7 +154,7 @@ class _PRDashboardScreenState extends State<PRDashboardScreen> {
 
     final result = await loader(bounds.start, queryEnd);
 
-    if (!mounted) return;
+    if (!mounted || generation != _loadGeneration) return;
     setState(() {
       _hasAnyCompletedWorkouts = result.hasAnyCompletedWorkouts;
       _recordsByMetric = result.recordsByMetric;
@@ -195,7 +240,8 @@ class _PRDashboardScreenState extends State<PRDashboardScreen> {
         '+${_formatDisplayWeight(record.deltaValue, unitService, fractionDigits: 0)} $weightUnit',
       ExerciseMetric.distance =>
         '+${_formatDisplayDistance(record.deltaValue, unitService)} $distanceUnit',
-      ExerciseMetric.duration => '+${_formatDurationDelta(record.deltaValue.round())}',
+      ExerciseMetric.duration =>
+        '+${_formatDurationDelta(record.deltaValue.round())}',
       ExerciseMetric.pace =>
         '-${_formatDurationDelta(_paceSecondsInUserUnit(record.deltaValue, unitService).round())} / $distanceUnit',
     };
@@ -335,6 +381,7 @@ class _PRDashboardScreenState extends State<PRDashboardScreen> {
       onSelected: (metric) {
         if (metric == _selectedMetric) return;
         setState(() => _selectedMetric = metric);
+        widget._onMetricChanged?.call(metric);
       },
       items: [
         for (final metric in _recordTypes)
@@ -416,19 +463,13 @@ class _PRDashboardScreenState extends State<PRDashboardScreen> {
                   '${_formatDelta(record, unitService)} · ${_formatRecordDate(record.achievedAt)}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: mutedColor,
-                  ),
+                  style: theme.textTheme.bodySmall?.copyWith(color: mutedColor),
                 ),
               ],
             ),
           ),
           const SizedBox(width: DesignConstants.spacingS),
-          Icon(
-            LucideIcons.chevron_right,
-            size: 16,
-            color: mutedColor,
-          ),
+          Icon(LucideIcons.chevron_right, size: 16, color: mutedColor),
         ],
       ),
     );
@@ -501,8 +542,9 @@ class _PRDashboardScreenState extends State<PRDashboardScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final double topPadding =
-        MediaQuery.of(context).padding.top + kToolbarHeight + 56;
+    final double topPadding = widget._embedded
+        ? MediaQuery.paddingOf(context).top
+        : MediaQuery.paddingOf(context).top + kToolbarHeight + 56;
 
     final showColdStartOverlay = !_isLoading && !_hasAnyCompletedWorkouts;
     final activeRecords = _recordsByMetric[_selectedMetric] ?? const [];
@@ -624,7 +666,7 @@ class _PRDashboardScreenState extends State<PRDashboardScreen> {
       showDateNavigation: _activeBlock != TimeframeBlock.maxBlock,
     );
 
-    return Scaffold(
+    final scaffold = Scaffold(
       extendBodyBehindAppBar: true,
       appBar: GlobalAppBar(
         title: l10n.prDashboardTitle,
@@ -635,6 +677,7 @@ class _PRDashboardScreenState extends State<PRDashboardScreen> {
         isEmpty: false,
         extendBodyBehindAppBar: true,
         child: SingleChildScrollView(
+          controller: PeriodScrollController.maybeOf(context),
           padding: DesignConstants.screenPadding.copyWith(
             top: topPadding + DesignConstants.spacingS,
             bottom: DesignConstants.bottomContentSpacer,
@@ -650,6 +693,33 @@ class _PRDashboardScreenState extends State<PRDashboardScreen> {
               bodyContent,
             ],
           ),
+        ),
+      ),
+    );
+    if (widget._embedded) return scaffold.body!;
+    return Scaffold(
+      extendBodyBehindAppBar: true,
+      appBar: scaffold.appBar,
+      body: CalendarPeriodPageView(
+        block: _activeBlock,
+        selection: CalendarPeriodSelection(
+          anchor: _anchorDate,
+          isRolling: _isRolling,
+        ),
+        onChanged: (selection) {
+          setState(() {
+            _anchorDate = selection.anchor;
+            _isRolling = selection.isRolling;
+          });
+          _loadData();
+        },
+        builder: (context, selection) => PRDashboardScreen._page(
+          loadPeriodRecords: widget.loadPeriodRecords,
+          block: _activeBlock,
+          anchor: selection.anchor,
+          rolling: selection.isRolling,
+          metric: _selectedMetric,
+          onMetricChanged: (metric) => setState(() => _selectedMetric = metric),
         ),
       ),
     );

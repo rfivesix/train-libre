@@ -14,6 +14,8 @@ import '../../../generated/app_localizations.dart';
 import '../../../util/design_constants.dart';
 import 'widgets/analytics_chart_defaults.dart';
 import '../../../widgets/common/global_app_bar.dart';
+import '../../../widgets/common/period_page_view.dart';
+import '../../statistics/domain/calendar_period_sequence.dart';
 import '../../../widgets/common/seamless_loading_overlay.dart';
 import '../../../widgets/common/common.dart';
 import '../../workout/presentation/widgets/muscle_color_helper.dart';
@@ -38,7 +40,28 @@ class MuscleGroupAnalyticsScreen extends StatefulWidget {
     super.key,
     this.initialBlock = TimeframeBlock.week,
     this.initialIsRolling = true,
-  });
+  }) : _embedded = false,
+       _initialAnchor = null,
+       _initialView = _MuscleAnalyticsView.grid,
+       _initialTotal = false,
+       _onOptionsChanged = null;
+
+  const MuscleGroupAnalyticsScreen._page({
+    required this.initialBlock,
+    required this.initialIsRolling,
+    required DateTime anchor,
+    required _MuscleAnalyticsView view,
+    required bool total,
+    required this._onOptionsChanged,
+  }) : _embedded = true,
+       _initialAnchor = anchor,
+       _initialView = view,
+       _initialTotal = total;
+  final bool _embedded;
+  final DateTime? _initialAnchor;
+  final _MuscleAnalyticsView _initialView;
+  final bool _initialTotal;
+  final void Function(_MuscleAnalyticsView, bool)? _onOptionsChanged;
 
   @override
   State<MuscleGroupAnalyticsScreen> createState() =>
@@ -82,24 +105,48 @@ class _MuscleGroupAnalyticsScreenState
         ? widget.initialBlock
         : TimeframeBlock.week;
     _isRolling = widget.initialIsRolling;
-    unawaited(
-      TelemetryService.instance.trackScreenView(
-        screenName: ScreenName.muscleGroupAnalytics,
-      ),
-    );
+    _anchorDate = widget._initialAnchor ?? _anchorDate;
+    _view = widget._initialView;
+    _showTotalVolume = widget._initialTotal;
+    if (!widget._embedded) {
+      unawaited(
+        TelemetryService.instance.trackScreenView(
+          screenName: ScreenName.muscleGroupAnalytics,
+        ),
+      );
+    }
     _loadData();
   }
 
+  @override
+  void didUpdateWidget(MuscleGroupAnalyticsScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget._embedded) {
+      _view = widget._initialView;
+      _showTotalVolume = widget._initialTotal;
+    }
+  }
+
+  int _loadGeneration = 0;
   Future<void> _loadData() async {
+    final generation = ++_loadGeneration;
     setState(() => _isLoading = true);
 
     final bounds = _isRolling
         ? _activeBlock.getRollingBounds()
         : _activeBlock.getBounds(_anchorDate, DateTime(2020));
-    final daysBack = DateTime.now()
-        .difference(bounds.start)
-        .inDays
-        .clamp(1, 3650);
+    final daysBack =
+        (DateTime.utc(bounds.end.year, bounds.end.month, bounds.end.day)
+                    .difference(
+                      DateTime.utc(
+                        bounds.start.year,
+                        bounds.start.month,
+                        bounds.start.day,
+                      ),
+                    )
+                    .inDays +
+                1)
+            .clamp(1, 3650);
 
     final weeksBack = _rangePolicy.resolveWeeksBack(
       metricId: StatisticsMetricId.muscleAnalytics,
@@ -109,9 +156,22 @@ class _MuscleGroupAnalyticsScreenState
     final data = await WorkoutLocalDataSource.instance.getMuscleGroupAnalytics(
       daysBack: daysBack,
       weeksBack: weeksBack,
+      startAt: bounds.start,
+      endAt: _isRolling
+          ? bounds.end
+          : DateTime(
+              bounds.end.year,
+              bounds.end.month,
+              bounds.end.day,
+              23,
+              59,
+              59,
+              999,
+              999,
+            ),
     );
 
-    if (!mounted) return;
+    if (!mounted || generation != _loadGeneration) return;
 
     setState(() {
       _analytics = data;
@@ -161,8 +221,9 @@ class _MuscleGroupAnalyticsScreenState
     final double totalWeeks =
         ((displayAnalytics['daysBack'] as int?) ?? 7) / 7.0;
 
-    final double topPadding =
-        MediaQuery.of(context).padding.top + kToolbarHeight + 56;
+    final double topPadding = widget._embedded
+        ? MediaQuery.paddingOf(context).top
+        : MediaQuery.paddingOf(context).top + kToolbarHeight + 56;
 
     Widget bodyContent = _buildMuscleContent(
       context,
@@ -285,7 +346,7 @@ class _MuscleGroupAnalyticsScreenState
       showDateNavigation: _activeBlock != TimeframeBlock.maxBlock,
     );
 
-    return Scaffold(
+    final scaffold = Scaffold(
       extendBodyBehindAppBar: true,
       appBar: GlobalAppBar(
         title: l10n.muscleAnalyticsTitle,
@@ -297,17 +358,45 @@ class _MuscleGroupAnalyticsScreenState
         isEmpty: false, // Handle empty state at timeframe/content level
         extendBodyBehindAppBar: true,
         child: SingleChildScrollView(
+          controller: PeriodScrollController.maybeOf(context),
           padding: DesignConstants.screenPadding.copyWith(
             top: topPadding + DesignConstants.spacingS,
             bottom: DesignConstants.bottomContentSpacer,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              bodyContent,
-              _buildVolumeModeToggle(l10n),
-            ],
+            children: [bodyContent, _buildVolumeModeToggle(l10n)],
           ),
+        ),
+      ),
+    );
+    if (widget._embedded) return scaffold.body!;
+    return Scaffold(
+      extendBodyBehindAppBar: true,
+      appBar: scaffold.appBar,
+      body: CalendarPeriodPageView(
+        block: _activeBlock,
+        selection: CalendarPeriodSelection(
+          anchor: _anchorDate,
+          isRolling: _isRolling,
+        ),
+        onChanged: (selection) {
+          setState(() {
+            _anchorDate = selection.anchor;
+            _isRolling = selection.isRolling;
+          });
+          _loadData();
+        },
+        builder: (context, selection) => MuscleGroupAnalyticsScreen._page(
+          initialBlock: _activeBlock,
+          initialIsRolling: selection.isRolling,
+          anchor: selection.anchor,
+          view: _view,
+          total: _showTotalVolume,
+          onOptionsChanged: (view, total) => setState(() {
+            _view = view;
+            _showTotalVolume = total;
+          }),
         ),
       ),
     );
@@ -348,6 +437,7 @@ class _MuscleGroupAnalyticsScreenState
           ),
           onPressed: () {
             setState(() => _showTotalVolume = !_showTotalVolume);
+            widget._onOptionsChanged?.call(_view, _showTotalVolume);
           },
         ),
       ),

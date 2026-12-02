@@ -374,6 +374,19 @@ void main() {
         ),
       );
 
+      final earlier = await helper.getMuscleGroupAnalytics(
+        daysBack: 7,
+        startAt: now.subtract(const Duration(days: 14)),
+        endAt: now.subtract(const Duration(days: 7)),
+      );
+      expect(earlier['muscles'], isEmpty);
+      final included = await helper.getMuscleGroupAnalytics(
+        daysBack: 7,
+        startAt: now.subtract(const Duration(days: 1)),
+        endAt: now.add(const Duration(seconds: 1)),
+      );
+      expect(included['muscles'], isNotEmpty);
+
       final result = await helper.getMuscleGroupAnalytics(daysBack: 7);
 
       expect(result['muscles'], isNotEmpty);

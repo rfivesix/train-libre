@@ -9,6 +9,8 @@ import '../../../../util/timeframe_label_formatter.dart';
 import '../../../../widgets/common/app_section_header.dart';
 import '../../../../widgets/common/card_morph_route.dart';
 import '../../../../widgets/common/global_app_bar.dart';
+import '../../../../widgets/common/period_page_view.dart';
+import '../../../statistics/domain/calendar_period_sequence.dart';
 import '../../../../widgets/common/morph_source.dart';
 import '../../../../widgets/common/summary_card.dart';
 import '../../../../widgets/common/time_range_filter.dart';
@@ -164,7 +166,16 @@ class MicronutrientStatisticsScreen extends StatefulWidget {
     this.initialAnchorDate,
     this.initialIsRolling = true,
     this.initialDay,
-  });
+  }) : _embedded = false;
+
+  const MicronutrientStatisticsScreen._page({
+    required this.initialBlock,
+    required this.initialAnchorDate,
+    required this.initialIsRolling,
+  }) : summary = null,
+       initialDay = null,
+       _embedded = true;
+  final bool _embedded;
 
   final MicronutrientPeriodSummary? summary;
   final TimeframeBlock initialBlock;
@@ -202,7 +213,11 @@ class _MicronutrientStatisticsScreenState
         ? TimeframeBlock.day
         : widget.initialBlock;
     _anchor = widget.initialDay ?? widget.initialAnchorDate ?? DateTime.now();
-    _rolling = widget.initialDay == null && widget.initialIsRolling;
+    _rolling =
+        widget.initialDay == null &&
+        widget.initialIsRolling &&
+        _block != TimeframeBlock.day &&
+        _block != TimeframeBlock.maxBlock;
     _load(initialSummary: widget.summary);
   }
 
@@ -236,7 +251,8 @@ class _MicronutrientStatisticsScreenState
     setState(() {
       _block = _blocks[index];
       _anchor = DateTime.now();
-      _rolling = _block != TimeframeBlock.day;
+      _rolling =
+          _block != TimeframeBlock.day && _block != TimeframeBlock.maxBlock;
       _load();
     });
   }
@@ -263,11 +279,30 @@ class _MicronutrientStatisticsScreenState
     });
   }
 
+  void _shift(int direction) {
+    final sequence = CalendarPeriodSequence(block: _block, now: DateTime.now());
+    final index = sequence.indexOf(
+      CalendarPeriodSelection(anchor: _anchor, isRolling: _rolling),
+    );
+    final selection = sequence.at(index + direction);
+    setState(() {
+      _anchor = selection.anchor;
+      _rolling = selection.isRolling;
+      _load();
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final dateFormat = DateFormat.yMMMd(l10n.localeName);
-    return Scaffold(
+    final scrollController =
+        PeriodScrollController.maybeOf(context) ?? _scrollController;
+    final currentIndex = CalendarPeriodSequence(
+      block: _block,
+      now: DateTime.now(),
+    ).indexOf(CalendarPeriodSelection(anchor: _anchor, isRolling: _rolling));
+    final scaffold = Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       extendBodyBehindAppBar: true,
       appBar: GlobalAppBar(
@@ -298,21 +333,13 @@ class _MicronutrientStatisticsScreenState
                     : TimeframeLabelFormatter.format(_block, _anchor, l10n)),
           onPrevious: _block == TimeframeBlock.maxBlock
               ? null
-              : () => setState(() {
-                  _rolling = false;
-                  _anchor = _block.shift(_anchor, -1);
-                  _load();
-                }),
+              : () => _shift(-1),
           onNext:
               _block == TimeframeBlock.maxBlock ||
-                  _anchor.isAfter(
-                    DateTime.now().subtract(const Duration(days: 1)),
-                  )
+                  currentIndex >= CalendarPeriodSequence.currentIndex
               ? null
-              : () => setState(() {
-                  _anchor = _block.shift(_anchor, 1);
-                  _load();
-                }),
+              : () => _shift(1),
+          nextEnabled: currentIndex < CalendarPeriodSequence.currentIndex,
           onTapDateDisplay: _pickDate,
           showDateNavigation: _block != TimeframeBlock.maxBlock,
         ),
@@ -330,13 +357,13 @@ class _MicronutrientStatisticsScreenState
           }
           final isDay = _block == TimeframeBlock.day;
           return CupertinoScrollbar(
-            controller: _scrollController,
+            controller: scrollController,
             thumbVisibility: true,
             thickness: 4,
             thicknessWhileDragging: 8,
             mainAxisMargin: 0,
             child: ListView(
-              controller: _scrollController,
+              controller: scrollController,
               padding: EdgeInsets.fromLTRB(
                 DesignConstants.cardPaddingInternal,
                 MediaQuery.paddingOf(context).top +
@@ -389,6 +416,31 @@ class _MicronutrientStatisticsScreenState
             ),
           );
         },
+      ),
+    );
+    if (widget._embedded) return scaffold.body!;
+    return Scaffold(
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      extendBodyBehindAppBar: true,
+      appBar: scaffold.appBar,
+      body: CalendarPeriodPageView(
+        block: _block,
+        selection: CalendarPeriodSelection(
+          anchor: _anchor,
+          isRolling: _rolling,
+        ),
+        onChanged: (selection) {
+          setState(() {
+            _anchor = selection.anchor;
+            _rolling = selection.isRolling;
+            _load();
+          });
+        },
+        builder: (context, selection) => MicronutrientStatisticsScreen._page(
+          initialBlock: _block,
+          initialAnchorDate: selection.anchor,
+          initialIsRolling: selection.isRolling,
+        ),
       ),
     );
   }

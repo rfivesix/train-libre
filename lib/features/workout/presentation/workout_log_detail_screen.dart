@@ -1529,12 +1529,9 @@ class _WorkoutLogDetailScreenState extends State<WorkoutLogDetailScreen> {
                   ),
                 ],
                 if (_heartRateSummary?.hasData == true)
-                  Padding(
-                    padding: DesignConstants.cardPadding.copyWith(top: 0),
-                    child: WorkoutHeartRateSection(
-                      summary: _heartRateSummary!,
-                      pulseTrackingEnabled: _pulseTrackingEnabled,
-                    ),
+                  WorkoutHeartRateSection(
+                    summary: _heartRateSummary!,
+                    pulseTrackingEnabled: _pulseTrackingEnabled,
                   ),
 
                 // NEW RECORDS SECTION

@@ -15,6 +15,8 @@ import '../../../util/design_constants.dart';
 import 'widgets/analytics_chart_defaults.dart';
 import 'widgets/training_heatmap.dart';
 import '../../../widgets/common/global_app_bar.dart';
+import '../../../widgets/common/period_page_view.dart';
+import '../../statistics/domain/calendar_period_sequence.dart';
 import '../../../widgets/common/seamless_loading_overlay.dart';
 import '../../../widgets/common/common.dart';
 
@@ -41,7 +43,24 @@ class ConsistencyTrackerScreen extends StatefulWidget {
     super.key,
     this.initialBlock = TimeframeBlock.threeMonths,
     this.initialIsRolling = true,
-  });
+  }) : _embedded = false,
+       _initialAnchor = null,
+       _initialMetric = _ConsistencyMetric.volume,
+       _onMetricChanged = null;
+
+  const ConsistencyTrackerScreen._page({
+    required this.initialBlock,
+    required this.initialIsRolling,
+    required DateTime anchor,
+    required _ConsistencyMetric metric,
+    required this._onMetricChanged,
+  }) : _embedded = true,
+       _initialAnchor = anchor,
+       _initialMetric = metric;
+  final bool _embedded;
+  final DateTime? _initialAnchor;
+  final _ConsistencyMetric _initialMetric;
+  final ValueChanged<_ConsistencyMetric>? _onMetricChanged;
 
   @override
   State<ConsistencyTrackerScreen> createState() =>
@@ -87,12 +106,24 @@ class _ConsistencyTrackerScreenState extends State<ConsistencyTrackerScreen> {
         ? widget.initialBlock
         : TimeframeBlock.month;
     _isRolling = widget.initialIsRolling;
-    unawaited(
-      TelemetryService.instance.trackScreenView(
-        screenName: ScreenName.consistencyTracker,
-      ),
-    );
+    _anchorDate = widget._initialAnchor ?? _anchorDate;
+    _selectedMetric = widget._initialMetric;
+    if (!widget._embedded) {
+      unawaited(
+        TelemetryService.instance.trackScreenView(
+          screenName: ScreenName.consistencyTracker,
+        ),
+      );
+    }
     _loadTimeframeData();
+  }
+
+  @override
+  void didUpdateWidget(ConsistencyTrackerScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget._embedded && widget._initialMetric != oldWidget._initialMetric) {
+      _selectedMetric = widget._initialMetric;
+    }
   }
 
   Future<void> _loadTimeframeData() async {
@@ -330,8 +361,9 @@ class _ConsistencyTrackerScreenState extends State<ConsistencyTrackerScreen> {
             weeklyMetrics: _weeklyMetrics,
           );
 
-    final double topPadding =
-        MediaQuery.of(context).padding.top + kToolbarHeight + 56;
+    final double topPadding = widget._embedded
+        ? MediaQuery.paddingOf(context).top
+        : MediaQuery.paddingOf(context).top + kToolbarHeight + 56;
 
     Widget bodyContent = _buildBodyContent(
       context,
@@ -446,7 +478,7 @@ class _ConsistencyTrackerScreenState extends State<ConsistencyTrackerScreen> {
                 ),
     );
 
-    return Scaffold(
+    final scaffold = Scaffold(
       extendBodyBehindAppBar: true,
       appBar: GlobalAppBar(
         title: l10n.consistencyTrackerTitle,
@@ -457,16 +489,41 @@ class _ConsistencyTrackerScreenState extends State<ConsistencyTrackerScreen> {
         isEmpty: false, // Handle empty state at timeframe/content level
         extendBodyBehindAppBar: true,
         child: SingleChildScrollView(
+          controller: PeriodScrollController.maybeOf(context),
           padding: DesignConstants.screenPadding.copyWith(
             top: topPadding + DesignConstants.spacingS,
             bottom: DesignConstants.bottomContentSpacer,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              bodyContent,
-            ],
+            children: [bodyContent],
           ),
+        ),
+      ),
+    );
+    if (widget._embedded) return scaffold.body!;
+    return Scaffold(
+      extendBodyBehindAppBar: true,
+      appBar: scaffold.appBar,
+      body: CalendarPeriodPageView(
+        block: _activeBlock,
+        selection: CalendarPeriodSelection(
+          anchor: _anchorDate,
+          isRolling: _isRolling,
+        ),
+        onChanged: (selection) {
+          setState(() {
+            _anchorDate = selection.anchor;
+            _isRolling = selection.isRolling;
+          });
+          _loadTimeframeData();
+        },
+        builder: (context, selection) => ConsistencyTrackerScreen._page(
+          initialBlock: _activeBlock,
+          initialIsRolling: selection.isRolling,
+          anchor: selection.anchor,
+          metric: _selectedMetric,
+          onMetricChanged: (value) => setState(() => _selectedMetric = value),
         ),
       ),
     );
@@ -652,7 +709,10 @@ class _ConsistencyTrackerScreenState extends State<ConsistencyTrackerScreen> {
           title: l10n.consistencyTrackerTitle,
           action: PlatformAdaptiveChipDropdown<_ConsistencyMetric>(
             selectedValue: _selectedMetric,
-            onSelected: (val) => setState(() => _selectedMetric = val),
+            onSelected: (val) {
+              setState(() => _selectedMetric = val);
+              widget._onMetricChanged?.call(val);
+            },
             items: [
               PlatformAdaptivePopupMenuItem(
                 value: _ConsistencyMetric.volume,

@@ -14,6 +14,8 @@ import '../../../util/design_constants.dart';
 import '../../../util/timeframe_label_formatter.dart';
 import '../../../widgets/common/common.dart';
 import '../../../widgets/common/global_app_bar.dart';
+import '../../../widgets/common/period_page_view.dart';
+import '../../statistics/domain/calendar_period_sequence.dart';
 import '../../../widgets/common/macro_badge_row.dart';
 import '../../../widgets/common/platform_adaptive_pickers.dart'
     as adaptive_pickers;
@@ -35,7 +37,15 @@ class MacroStatisticsScreen extends StatefulWidget {
     this.initialAnchorDate,
     this.initialIsRolling,
     this.adapter = const MacroAnalyticsDataAdapter(),
-  });
+  }) : _embedded = false;
+
+  const MacroStatisticsScreen._page({
+    required this.initialBlock,
+    required this.initialAnchorDate,
+    required this.initialIsRolling,
+    required this.adapter,
+  }) : _embedded = true;
+  final bool _embedded;
 
   @override
   State<MacroStatisticsScreen> createState() => _MacroStatisticsScreenState();
@@ -71,11 +81,13 @@ class _MacroStatisticsScreenState extends State<MacroStatisticsScreen> {
   @override
   void initState() {
     super.initState();
-    unawaited(
-      TelemetryService.instance.trackScreenView(
-        screenName: ScreenName.bodyNutritionCorrelation,
-      ),
-    );
+    if (!widget._embedded) {
+      unawaited(
+        TelemetryService.instance.trackScreenView(
+          screenName: ScreenName.bodyNutritionCorrelation,
+        ),
+      );
+    }
     _activeBlock = _validBlocks.contains(widget.initialBlock)
         ? widget.initialBlock
         : TimeframeBlock.week;
@@ -83,8 +95,10 @@ class _MacroStatisticsScreenState extends State<MacroStatisticsScreen> {
       _anchorDate = widget.initialAnchorDate!;
     }
     if (widget.initialIsRolling != null) {
-      _isRolling = widget.initialIsRolling!;
+      _isRolling =
+          widget.initialIsRolling! && _activeBlock != TimeframeBlock.maxBlock;
     }
+    if (_activeBlock == TimeframeBlock.maxBlock) _isRolling = false;
     _load();
   }
 
@@ -139,7 +153,11 @@ class _MacroStatisticsScreenState extends State<MacroStatisticsScreen> {
     final fatColor = macroColors?.fat ?? Colors.purple.shade300;
     final calColor = macroColors?.calories ?? Colors.orange;
 
-    final topPadding = MediaQuery.of(context).padding.top + kToolbarHeight + 56;
+    final topPadding = widget._embedded
+        ? MediaQuery.paddingOf(context).top
+        : MediaQuery.paddingOf(context).top + kToolbarHeight + 56;
+    final scrollController =
+        PeriodScrollController.maybeOf(context) ?? _scrollController;
 
     final timeframeFilter = TimeRangeFilter(
       ranges: _ranges(l10n),
@@ -369,7 +387,7 @@ class _MacroStatisticsScreenState extends State<MacroStatisticsScreen> {
       );
     }
 
-    return Scaffold(
+    final scaffold = Scaffold(
       extendBodyBehindAppBar: true,
       appBar: GlobalAppBar(title: l10n.nutrition, bottom: timeframeFilter),
       body: Stack(
@@ -378,13 +396,13 @@ class _MacroStatisticsScreenState extends State<MacroStatisticsScreen> {
             behavior: ScrollConfiguration.of(context)
                 .copyWith(scrollbars: false),
             child: CupertinoScrollbar(
-              controller: _scrollController,
+              controller: scrollController,
               thumbVisibility: true,
               thickness: 4,
               thicknessWhileDragging: 8,
               mainAxisMargin: 0,
               child: SingleChildScrollView(
-                controller: _scrollController,
+                controller: scrollController,
                 padding: EdgeInsets.only(
                   top: topPadding + DesignConstants.spacingS,
                   bottom: DesignConstants.bottomContentSpacer,
@@ -406,6 +424,31 @@ class _MacroStatisticsScreenState extends State<MacroStatisticsScreen> {
         ],
       ),
     );
+    if (widget._embedded) return scaffold.body!;
+    return Scaffold(
+      extendBodyBehindAppBar: true,
+      appBar: scaffold.appBar,
+      body: CalendarPeriodPageView(
+        block: _activeBlock,
+        selection: CalendarPeriodSelection(
+          anchor: _anchorDate,
+          isRolling: _isRolling,
+        ),
+        onChanged: (selection) {
+          setState(() {
+            _anchorDate = selection.anchor;
+            _isRolling = selection.isRolling;
+          });
+          _load();
+        },
+        builder: (context, selection) => MacroStatisticsScreen._page(
+          initialBlock: _activeBlock,
+          initialAnchorDate: selection.anchor,
+          initialIsRolling: selection.isRolling,
+          adapter: widget.adapter,
+        ),
+      ),
+    );
   }
 
   Widget _buildMetricsHeader(
@@ -417,8 +460,7 @@ class _MacroStatisticsScreenState extends State<MacroStatisticsScreen> {
     required Color fatColor,
     required Color carbsColor,
   }) {
-    final showAverage =
-        summary.trackedDays > 0 || summary.incompleteDays == 0;
+    final showAverage = summary.trackedDays > 0 || summary.incompleteDays == 0;
 
     // When a day is hovered/selected via press-and-hold, show its exact values.
     // Otherwise fall back to the period averages.
@@ -515,11 +557,7 @@ class _MacroStatisticsScreenState extends State<MacroStatisticsScreen> {
           fontWeight: FontWeight.bold,
           color: color,
         ) ??
-        TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.bold,
-          color: color,
-        );
+        TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: color);
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
@@ -567,11 +605,7 @@ class _MacroStatisticsScreenState extends State<MacroStatisticsScreen> {
                   textBaseline: TextBaseline.alphabetic,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
-                      value,
-                      maxLines: 1,
-                      style: valueStyle,
-                    ),
+                    Text(value, maxLines: 1, style: valueStyle),
                     if (unit != null) ...[
                       const SizedBox(width: 2),
                       Text(
@@ -603,8 +637,9 @@ class _MacroStatisticsScreenState extends State<MacroStatisticsScreen> {
     required Color carbsColor,
   }) {
     final l10n = AppLocalizations.of(context)!;
-    final hasTarget =
-        summary.dailyIntakes.any((d) => (d.targetCalories ?? 0) > 0);
+    final hasTarget = summary.dailyIntakes.any(
+      (d) => (d.targetCalories ?? 0) > 0,
+    );
     final calColor =
         Theme.of(context).extension<MacroColors>()?.calories ?? Colors.orange;
     return Wrap(

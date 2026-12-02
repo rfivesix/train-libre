@@ -8,6 +8,8 @@ import '../../../generated/app_localizations.dart';
 import '../../../util/body_nutrition_analytics_utils.dart';
 import '../../../util/design_constants.dart';
 import '../../../widgets/common/global_app_bar.dart';
+import '../../../widgets/common/period_page_view.dart';
+import '../../statistics/domain/calendar_period_sequence.dart';
 
 import '../../../widgets/common/common.dart';
 
@@ -43,7 +45,15 @@ class BodyNutritionCorrelationScreen extends StatefulWidget {
     this.initialAnchorDate,
     this.initialIsRolling = true,
     this.analyticsLoader,
-  });
+  }) : _embedded = false;
+
+  const BodyNutritionCorrelationScreen._page({
+    required this.initialBlock,
+    required this.initialAnchorDate,
+    required this.initialIsRolling,
+    required this.analyticsLoader,
+  }) : _embedded = true;
+  final bool _embedded;
 
   @override
   State<BodyNutritionCorrelationScreen> createState() =>
@@ -73,16 +83,19 @@ class _BodyNutritionCorrelationScreenState
   @override
   void initState() {
     super.initState();
-    unawaited(
-      TelemetryService.instance.trackScreenView(
-        screenName: ScreenName.bodyNutritionCorrelation,
-      ),
-    );
+    if (!widget._embedded) {
+      unawaited(
+        TelemetryService.instance.trackScreenView(
+          screenName: ScreenName.bodyNutritionCorrelation,
+        ),
+      );
+    }
     _activeBlock = _validBlocks.contains(widget.initialBlock)
         ? widget.initialBlock
         : TimeframeBlock.month;
     _anchorDate = widget.initialAnchorDate ?? _anchorDate;
-    _isRolling = widget.initialIsRolling;
+    _isRolling =
+        widget.initialIsRolling && _activeBlock != TimeframeBlock.maxBlock;
     _load();
   }
 
@@ -90,7 +103,8 @@ class _BodyNutritionCorrelationScreenState
     final loadEpoch = ++_loadEpoch;
     setState(() => _isLoading = true);
     try {
-      final loader = widget.analyticsLoader ?? BodyNutritionAnalyticsUtils.build;
+      final loader =
+          widget.analyticsLoader ?? BodyNutritionAnalyticsUtils.build;
       final analytics = await loader(
         selectedBlockType: _activeBlock,
         anchorDate: _anchorDate,
@@ -122,7 +136,9 @@ class _BodyNutritionCorrelationScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final topPadding = MediaQuery.of(context).padding.top + kToolbarHeight + 56;
+    final topPadding = widget._embedded
+        ? MediaQuery.paddingOf(context).top
+        : MediaQuery.paddingOf(context).top + kToolbarHeight + 56;
 
     final isInitialLoading = _isLoading && _analytics == null;
     final hasNoData =
@@ -258,7 +274,7 @@ class _BodyNutritionCorrelationScreenState
       showDateNavigation: _activeBlock != TimeframeBlock.maxBlock,
     );
 
-    return Scaffold(
+    final scaffold = Scaffold(
       extendBodyBehindAppBar: true,
       appBar: GlobalAppBar(
         title: l10n.bodyNutritionCorrelationTitle,
@@ -267,15 +283,14 @@ class _BodyNutritionCorrelationScreenState
       body: Stack(
         children: [
           SingleChildScrollView(
+            controller: PeriodScrollController.maybeOf(context),
             padding: EdgeInsets.only(
               top: topPadding + DesignConstants.spacingS,
               bottom: DesignConstants.bottomContentSpacer,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                bodyContent,
-              ],
+              children: [bodyContent],
             ),
           ),
           if (_isLoading)
@@ -289,6 +304,31 @@ class _BodyNutritionCorrelationScreenState
               ),
             ),
         ],
+      ),
+    );
+    if (widget._embedded) return scaffold.body!;
+    return Scaffold(
+      extendBodyBehindAppBar: true,
+      appBar: scaffold.appBar,
+      body: CalendarPeriodPageView(
+        block: _activeBlock,
+        selection: CalendarPeriodSelection(
+          anchor: _anchorDate,
+          isRolling: _isRolling,
+        ),
+        onChanged: (selection) {
+          setState(() {
+            _anchorDate = selection.anchor;
+            _isRolling = selection.isRolling;
+          });
+          _load();
+        },
+        builder: (context, selection) => BodyNutritionCorrelationScreen._page(
+          initialBlock: _activeBlock,
+          initialAnchorDate: selection.anchor,
+          initialIsRolling: selection.isRolling,
+          analyticsLoader: widget.analyticsLoader,
+        ),
       ),
     );
   }

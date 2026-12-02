@@ -28,6 +28,8 @@ import 'package:train_libre/generated/app_localizations.dart';
 import 'package:train_libre/l10n/app_localization_delegates.dart';
 import 'package:train_libre/services/unit_service.dart';
 import 'package:train_libre/widgets/common/empty_states/active_gap_overlay.dart';
+import 'package:train_libre/widgets/common/global_app_bar.dart';
+import 'package:train_libre/widgets/common/glass_fab.dart';
 import 'package:train_libre/widgets/common/empty_states/card_empty_state_overlay.dart';
 
 class _FakeMacroAdapter extends MacroAnalyticsDataAdapter {
@@ -97,6 +99,36 @@ Widget _wrapWithApp(Widget child, {double textScale = 1.0}) {
 void main() {
   setUp(() {
     SharedPreferences.setMockInitialValues({'unit_system': 'metric'});
+  });
+
+  testWidgets('measurements keep app bar and add action fixed during paging', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _wrapWithApp(MeasurementsScreen(repository: _EmptyProfileRepository())),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    final bar = find.byType(GlobalAppBar);
+    final fab = find.byType(GlassFab);
+    expect(bar, findsOneWidget);
+    expect(fab, findsOneWidget);
+    final barPosition = tester.getTopLeft(bar);
+    final fabPosition = tester.getTopLeft(fab);
+    final page = tester.widget<PageView>(find.byType(PageView));
+    final start = page.controller!.page!;
+    final gesture = await tester.startGesture(
+      tester.getTopLeft(find.byType(PageView)) + const Offset(8, 250),
+    );
+    await gesture.moveBy(const Offset(40, 0));
+    await tester.pump();
+    await gesture.moveBy(const Offset(100, 0));
+    await tester.pump();
+    expect(page.controller!.page!, lessThan(start));
+    expect(tester.getTopLeft(bar), barPosition);
+    expect(tester.getTopLeft(fab), fabPosition);
+    await gesture.up();
+    await tester.pump();
   });
 
   testWidgets(

@@ -12,6 +12,7 @@ import '../../../widgets/common/platform_adaptive_pickers.dart'
     as adaptive_pickers;
 import '../../../widgets/common/seamless_loading_overlay.dart';
 import '../../../widgets/common/time_range_filter.dart';
+import '../../../widgets/common/period_page_view.dart';
 import '../../statistics/domain/timeframe_block.dart';
 import '../data/steps_aggregation_repository.dart';
 import '../domain/steps_models.dart';
@@ -19,9 +20,76 @@ import 'widgets/steps_day_chart.dart';
 import 'widgets/steps_month_chart.dart';
 import 'widgets/steps_week_chart.dart';
 
-class StepsModuleScreen extends StatefulWidget {
+class StepsModuleScreen extends StatelessWidget {
   const StepsModuleScreen({
     super.key,
+    this.repository,
+    this.initialScope = StepsScope.day,
+    this.initialDate,
+    this.targetStepsLoader,
+  });
+  final StepsAggregationRepository? repository;
+  final StepsScope initialScope;
+  final DateTime? initialDate;
+  final Future<int> Function()? targetStepsLoader;
+
+  @override
+  Widget build(BuildContext context) => PeriodPageView(
+    initialDate: initialDate ?? DateTime.now(),
+    initialBlock: TimeframeBlock.values[initialScope.index],
+    shellBuilder: (context, date, block, select, pages) {
+      final l10n = AppLocalizations.of(context)!;
+      final filter = TimeRangeFilter(
+        ranges: [
+          l10n.stepsModuleDay,
+          l10n.filter7DaysShort,
+          l10n.filter1MonthShort,
+        ],
+        selectedIndex: block.index,
+        onSelected: (index) => select(date, TimeframeBlock.values[index]),
+        onPrevious: () => select(block.shift(date, -1), block),
+        onNext: () => select(block.shift(date, 1), block),
+        displayDate: TimeframeLabelFormatter.format(block, date, l10n),
+        onTapDateDisplay: () async {
+          final selected = await adaptive_pickers.showAdaptiveTimeframePicker(
+            context: context,
+            activeBlock: block,
+            initialAnchor: date,
+            earliestAvailableDay: DateTime(2020),
+            initialIsRolling: false,
+            supportRolling: false,
+          );
+          if (selected != null) select(selected.anchorDate, block);
+        },
+        nextEnabled: block
+            .getBounds(date, DateTime(2020))
+            .end
+            .isBefore(DateTime.now()),
+      );
+      final appBar = GlobalAppBar(title: l10n.steps, bottom: filter);
+      return Scaffold(
+        extendBodyBehindAppBar: true,
+        appBar: appBar,
+        body: Padding(
+          padding: EdgeInsets.only(
+            top:
+                MediaQuery.paddingOf(context).top + appBar.preferredSize.height,
+          ),
+          child: pages,
+        ),
+      );
+    },
+    builder: (context, date, block, isOrigin, select) => _StepsPeriodScreen(
+      repository: repository,
+      initialScope: StepsScope.values[block.index],
+      initialDate: date,
+      targetStepsLoader: targetStepsLoader,
+    ),
+  );
+}
+
+class _StepsPeriodScreen extends StatefulWidget {
+  const _StepsPeriodScreen({
     this.repository,
     this.initialScope = StepsScope.day,
     this.initialDate,
@@ -34,22 +102,13 @@ class StepsModuleScreen extends StatefulWidget {
   final Future<int> Function()? targetStepsLoader;
 
   @override
-  State<StepsModuleScreen> createState() => _StepsModuleScreenState();
+  State<_StepsPeriodScreen> createState() => _StepsModuleScreenState();
 }
 
-class _StepsModuleScreenState extends State<StepsModuleScreen> {
-  static const _scopes = [StepsScope.day, StepsScope.week, StepsScope.month];
-  static final _earliestPickerDate = DateTime(2020);
-
+class _StepsModuleScreenState extends State<_StepsPeriodScreen> {
   late final StepsAggregationRepository _repository;
   late StepsScope _scope;
   late DateTime _anchorDate;
-
-  TimeframeBlock get _activeBlock => switch (_scope) {
-    StepsScope.day => TimeframeBlock.day,
-    StepsScope.week => TimeframeBlock.week,
-    StepsScope.month => TimeframeBlock.month,
-  };
 
   bool _isLoading = true;
   bool _loadFailed = false;
@@ -144,91 +203,38 @@ class _StepsModuleScreenState extends State<StepsModuleScreen> {
     }
   }
 
-  void _selectDate(DateTime date) {
-    _anchorDate = DateUtils.dateOnly(date);
-    _loadScopeData();
-  }
-
-  Future<void> _pickDate() async {
-    final selected = await adaptive_pickers.showAdaptiveTimeframePicker(
-      context: context,
-      activeBlock: _activeBlock,
-      initialAnchor: _anchorDate,
-      earliestAvailableDay: _earliestPickerDate,
-      initialIsRolling: false,
-      supportRolling: false,
-    );
-    if (mounted && selected != null) {
-      _selectDate(selected.anchorDate);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final timeframeFilter = TimeRangeFilter(
-      ranges: [
-        l10n.stepsModuleDay,
-        l10n.filter7DaysShort,
-        l10n.filter1MonthShort,
-      ],
-      selectedIndex: _scopes.indexOf(_scope),
-      onSelected: (index) {
-        _scope = _scopes[index];
-        _loadScopeData();
-      },
-      onPrevious: () => _selectDate(_activeBlock.shift(_anchorDate, -1)),
-      onNext: () => _selectDate(_activeBlock.shift(_anchorDate, 1)),
-      displayDate: TimeframeLabelFormatter.format(
-        _activeBlock,
-        _anchorDate,
-        l10n,
-      ),
-      onTapDateDisplay: _pickDate,
-      nextEnabled: _activeBlock
-          .getBounds(_anchorDate, _earliestPickerDate)
-          .end
-          .isBefore(DateTime.now()),
-    );
-    final appBar = GlobalAppBar(title: l10n.steps, bottom: timeframeFilter);
     final padding = MediaQuery.paddingOf(context);
-
-    return Scaffold(
-      extendBodyBehindAppBar: true,
-      appBar: appBar,
-      body: Padding(
-        padding: EdgeInsets.only(
-          top: padding.top + appBar.preferredSize.height,
+    return SeamlessLoadingOverlay(
+      isLoading: _isLoading,
+      isEmpty: true,
+      child: SingleChildScrollView(
+        controller: PeriodScrollController.maybeOf(context),
+        padding: EdgeInsets.fromLTRB(
+          DesignConstants.cardPaddingInternal,
+          DesignConstants.spacingL,
+          DesignConstants.cardPaddingInternal,
+          padding.bottom + DesignConstants.spacingXL,
         ),
-        child: SeamlessLoadingOverlay(
-          isLoading: _isLoading,
-          isEmpty: true,
-          child: SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(
-              DesignConstants.cardPaddingInternal,
-              DesignConstants.spacingL,
-              DesignConstants.cardPaddingInternal,
-              padding.bottom + DesignConstants.spacingXL,
-            ),
-            child: _loadFailed
-                ? Text(l10n.noData)
-                : switch (_scope) {
-                    StepsScope.day => StepsDayChart(
-                      data: _dayData,
-                      dailyGoal: _dailyGoal,
-                    ),
-                    StepsScope.week => StepsWeekChart(
-                      data: _weekData,
-                      dailyGoal: _dailyGoal,
-                    ),
-                    StepsScope.month => StepsMonthChart(
-                      data: _monthData,
-                      anchorDate: _anchorDate,
-                      dailyGoal: _dailyGoal,
-                    ),
-                  },
-          ),
-        ),
+        child: _loadFailed
+            ? Text(l10n.noData)
+            : switch (_scope) {
+                StepsScope.day => StepsDayChart(
+                  data: _dayData,
+                  dailyGoal: _dailyGoal,
+                ),
+                StepsScope.week => StepsWeekChart(
+                  data: _weekData,
+                  dailyGoal: _dailyGoal,
+                ),
+                StepsScope.month => StepsMonthChart(
+                  data: _monthData,
+                  anchorDate: _anchorDate,
+                  dailyGoal: _dailyGoal,
+                ),
+              },
       ),
     );
   }

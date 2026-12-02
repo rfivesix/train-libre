@@ -5,6 +5,8 @@ import 'package:skeletonizer/skeletonizer.dart';
 import '../../../../data/database_helper.dart';
 import '../../../../generated/app_localizations.dart';
 import '../../../../widgets/common/common.dart';
+import '../../../../widgets/common/period_page_view.dart';
+import '../../../statistics/domain/timeframe_block.dart';
 
 import '../../../../util/design_constants.dart';
 import '../../data/repository/sleep_query_repository.dart';
@@ -27,7 +29,7 @@ import 'dart:async';
 
 import '../../../../services/telemetry/telemetry_service.dart';
 
-class SleepDayOverviewPage extends StatefulWidget {
+class SleepDayOverviewPage extends StatelessWidget {
   const SleepDayOverviewPage({
     super.key,
     this._repository,
@@ -37,7 +39,55 @@ class SleepDayOverviewPage extends StatefulWidget {
     this._selectedDay,
     this._syncService,
   });
+  final SleepDayDataRepository? _repository;
+  final SleepDayViewModel? _viewModel;
+  final SleepQueryRepository? _queryRepository;
+  final SleepPeriodScope? _initialScope;
+  final DateTime? _selectedDay;
+  final SleepImportService? _syncService;
+  @override
+  Widget build(BuildContext context) => PeriodPageView(
+    initialDate: _selectedDay ?? _viewModel?.selectedDay ?? DateTime.now(),
+    initialBlock: (_initialScope ?? SleepPeriodScope.day).block,
+    shellBuilder: (context, date, block, select, pages) =>
+        SleepPeriodScopeLayout(
+          appBarTitle: AppLocalizations.of(context)!.sleepSectionTitle,
+          selectedScope: SleepPeriodScope.values[block.index],
+          anchorDate: date,
+          onScopeChanged: (scope) => select(date, scope.block),
+          onShiftPeriod: (direction) =>
+              select(block.shift(date, direction), block),
+          onAnchorChanged: (selection) => select(selection.anchorDate, block),
+          paged: true,
+          child: pages,
+        ),
+    builder: (context, date, block, isOrigin, select) => _SleepPeriodScreen(
+      repository: _repository ?? _viewModel?.repository,
+      viewModel: isOrigin ? _viewModel : null,
+      syncOnLoad: isOrigin,
+      queryRepository: _queryRepository,
+      initialScope: SleepPeriodScope.values[block.index],
+      selectedDay: date,
+      syncService: _syncService ?? _viewModel?.syncService,
+      onPeriodChanged: select,
+    ),
+  );
+}
 
+class _SleepPeriodScreen extends StatefulWidget {
+  const _SleepPeriodScreen({
+    this._repository,
+    this._viewModel,
+    this._queryRepository,
+    this._initialScope,
+    this._selectedDay,
+    this._syncService,
+    required this.onPeriodChanged,
+    required this.syncOnLoad,
+  });
+
+  final bool syncOnLoad;
+  final void Function(DateTime, TimeframeBlock) onPeriodChanged;
   final SleepDayDataRepository? _repository;
   final SleepDayViewModel? _viewModel;
   final SleepQueryRepository? _queryRepository;
@@ -46,12 +96,12 @@ class SleepDayOverviewPage extends StatefulWidget {
   final SleepImportService? _syncService;
 
   @override
-  State<SleepDayOverviewPage> createState() => _SleepDayOverviewPageState();
+  State<_SleepPeriodScreen> createState() => _SleepDayOverviewPageState();
 }
 
 const _sleepOverviewSectionSpacing = DesignConstants.spacingM;
 
-class _SleepDayOverviewPageState extends State<SleepDayOverviewPage> {
+class _SleepDayOverviewPageState extends State<_SleepPeriodScreen> {
   late final SleepDayViewModel _dayViewModel;
   late final bool _ownsDayViewModel;
   late DateTime _anchorDay;
@@ -82,8 +132,10 @@ class _SleepDayOverviewPageState extends State<SleepDayOverviewPage> {
           repository: widget._repository ?? SleepDayRepository(),
           syncService: widget._syncService,
           selectedDay: _anchorDay,
+          syncOnLoad: widget.syncOnLoad,
+          disposeRepository: widget._repository == null,
+          disposeSyncService: widget._syncService == null,
         );
-    _dayViewModel.load();
     _queryRepository = widget._queryRepository;
   }
 
@@ -108,24 +160,9 @@ class _SleepDayOverviewPageState extends State<SleepDayOverviewPage> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
     return ChangeNotifierProvider.value(
       value: _dayViewModel,
-      child: SleepPeriodScopeLayout(
-        appBarTitle: l10n.sleepSectionTitle,
-        selectedScope: _scope,
-        anchorDate: _anchorDay,
-        onScopeChanged: _onScopeChanged,
-        onShiftPeriod: _shiftPeriod,
-        onAnchorChanged: (selection) {
-          final date = selection.anchorDate;
-          setState(() {
-            _anchorDay = date;
-          });
-          _loadScopeData();
-        },
-        child: _buildScopeContent(context),
-      ),
+      child: SleepPeriodContent(child: _buildScopeContent(context)),
     );
   }
 
@@ -222,40 +259,8 @@ class _SleepDayOverviewPageState extends State<SleepDayOverviewPage> {
     }
   }
 
-  void _onScopeChanged(SleepPeriodScope scope) {
-    if (_scope == scope) return;
-    setState(() => _scope = scope);
-    _loadScopeData();
-  }
-
-  void _shiftPeriod(int direction) {
-    if (direction == 0) return;
-    setState(() {
-      switch (_scope) {
-        case SleepPeriodScope.day:
-          _anchorDay = _anchorDay.add(Duration(days: direction));
-          break;
-        case SleepPeriodScope.week:
-          _anchorDay = _anchorDay.add(Duration(days: 7 * direction));
-          break;
-        case SleepPeriodScope.month:
-          _anchorDay = DateTime(
-            _anchorDay.year,
-            _anchorDay.month + direction,
-            1,
-          );
-          break;
-      }
-    });
-    _loadScopeData();
-  }
-
   void _selectDay(DateTime day) {
-    setState(() {
-      _anchorDay = _normalizeDate(day);
-      _scope = SleepPeriodScope.day;
-    });
-    _loadScopeData();
+    widget.onPeriodChanged(_normalizeDate(day), TimeframeBlock.day);
   }
 
   Future<void> _loadScopeData() async {
