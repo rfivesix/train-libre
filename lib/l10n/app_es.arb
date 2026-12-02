@@ -4619,5 +4619,8 @@
   "wbAddNote": "Añadir una nota…",
   "wbPartShort": "Franja",
   "wbApply": "Listo",
-  "wbApproximateShort": "aprox."
+  "wbApproximateShort": "aprox.",
+  "exerciseDetailTabSummary": "Resumen",
+  "exerciseDetailTabHistory": "Historial",
+  "exerciseDetailTabHowTo": "Cómo hacerlo"
 }

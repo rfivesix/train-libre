@@ -18088,6 +18088,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'about'**
   String get wbApproximateShort;
+
+  /// No description provided for @exerciseDetailTabSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get exerciseDetailTabSummary;
+
+  /// No description provided for @exerciseDetailTabHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get exerciseDetailTabHistory;
+
+  /// No description provided for @exerciseDetailTabHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'How to'**
+  String get exerciseDetailTabHowTo;
 }
 
 class _AppLocalizationsDelegate

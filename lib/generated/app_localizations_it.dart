@@ -10384,4 +10384,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get wbApproximateShort => 'circa';
+
+  @override
+  String get exerciseDetailTabSummary => 'Riepilogo';
+
+  @override
+  String get exerciseDetailTabHistory => 'Cronologia';
+
+  @override
+  String get exerciseDetailTabHowTo => 'Come si fa';
 }

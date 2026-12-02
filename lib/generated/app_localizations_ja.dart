@@ -9876,4 +9876,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get wbApproximateShort => '約';
+
+  @override
+  String get exerciseDetailTabSummary => '概要';
+
+  @override
+  String get exerciseDetailTabHistory => '履歴';
+
+  @override
+  String get exerciseDetailTabHowTo => 'やり方';
 }

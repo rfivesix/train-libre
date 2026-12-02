@@ -4128,5 +4128,8 @@
   "wbAddNote": "Ajouter une note…",
   "wbPartShort": "Période",
   "wbApply": "Terminé",
-  "wbApproximateShort": "env."
+  "wbApproximateShort": "env.",
+  "exerciseDetailTabSummary": "Résumé",
+  "exerciseDetailTabHistory": "Historique",
+  "exerciseDetailTabHowTo": "Instructions"
 }

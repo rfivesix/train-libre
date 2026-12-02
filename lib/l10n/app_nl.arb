@@ -4619,5 +4619,8 @@
   "wbAddNote": "Notitie toevoegen…",
   "wbPartShort": "Dagdeel",
   "wbApply": "Klaar",
-  "wbApproximateShort": "ca."
+  "wbApproximateShort": "ca.",
+  "exerciseDetailTabSummary": "Samenvatting",
+  "exerciseDetailTabHistory": "Geschiedenis",
+  "exerciseDetailTabHowTo": "Zo werkt het"
 }

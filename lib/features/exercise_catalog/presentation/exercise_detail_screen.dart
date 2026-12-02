@@ -480,10 +480,10 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
                 fontSize: 16,
                 fontWeight: FontWeight.w800,
               ),
-              tabs: const [
-                Tab(text: 'Zusammenfassung'),
-                Tab(text: 'Historie'),
-                Tab(text: 'So geht’s'),
+              tabs: [
+                Tab(text: l10n.exerciseDetailTabSummary),
+                Tab(text: l10n.exerciseDetailTabHistory),
+                Tab(text: l10n.exerciseDetailTabHowTo),
               ],
             ),
           ),

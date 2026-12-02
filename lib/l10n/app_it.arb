@@ -4128,5 +4128,8 @@
   "wbAddNote": "Aggiungi una nota…",
   "wbPartShort": "Fascia",
   "wbApply": "Fine",
-  "wbApproximateShort": "circa"
+  "wbApproximateShort": "circa",
+  "exerciseDetailTabSummary": "Riepilogo",
+  "exerciseDetailTabHistory": "Cronologia",
+  "exerciseDetailTabHowTo": "Come si fa"
 }

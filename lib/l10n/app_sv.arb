@@ -4686,5 +4686,8 @@
       }
     }
   },
-  "wbApproximateShort": "ca"
+  "wbApproximateShort": "ca",
+  "exerciseDetailTabSummary": "Sammanfattning",
+  "exerciseDetailTabHistory": "Historik",
+  "exerciseDetailTabHowTo": "Så gör du"
 }

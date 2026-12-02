@@ -4383,5 +4383,8 @@
       }
     }
   },
-  "wbApproximateShort": "about"
+  "wbApproximateShort": "about",
+  "exerciseDetailTabSummary": "Summary",
+  "exerciseDetailTabHistory": "History",
+  "exerciseDetailTabHowTo": "How to"
 }

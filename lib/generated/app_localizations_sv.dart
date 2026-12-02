@@ -10284,4 +10284,13 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get wbApproximateShort => 'ca';
+
+  @override
+  String get exerciseDetailTabSummary => 'Sammanfattning';
+
+  @override
+  String get exerciseDetailTabHistory => 'Historik';
+
+  @override
+  String get exerciseDetailTabHowTo => 'Så gör du';
 }

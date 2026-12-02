@@ -4128,5 +4128,8 @@
   "wbAddNote": "メモを追加…",
   "wbPartShort": "時間帯",
   "wbApply": "完了",
-  "wbApproximateShort": "約"
+  "wbApproximateShort": "約",
+  "exerciseDetailTabSummary": "概要",
+  "exerciseDetailTabHistory": "履歴",
+  "exerciseDetailTabHowTo": "やり方"
 }

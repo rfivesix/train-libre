@@ -10412,4 +10412,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get wbApproximateShort => 'env.';
+
+  @override
+  String get exerciseDetailTabSummary => 'Résumé';
+
+  @override
+  String get exerciseDetailTabHistory => 'Historique';
+
+  @override
+  String get exerciseDetailTabHowTo => 'Instructions';
 }

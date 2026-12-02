@@ -10354,4 +10354,13 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get wbApproximateShort => 'ca.';
+
+  @override
+  String get exerciseDetailTabSummary => 'Samenvatting';
+
+  @override
+  String get exerciseDetailTabHistory => 'Geschiedenis';
+
+  @override
+  String get exerciseDetailTabHowTo => 'Zo werkt het';
 }

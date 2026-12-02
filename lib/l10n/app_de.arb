@@ -4128,5 +4128,8 @@
   "wbAddNote": "Notiz hinzufügen…",
   "wbPartShort": "Abschnitt",
   "wbApply": "Fertig",
-  "wbApproximateShort": "ca."
+  "wbApproximateShort": "ca.",
+  "exerciseDetailTabSummary": "Zusammenfassung",
+  "exerciseDetailTabHistory": "Historie",
+  "exerciseDetailTabHowTo": "So geht’s"
 }
