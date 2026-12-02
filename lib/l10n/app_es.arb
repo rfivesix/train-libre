@@ -2939,6 +2939,7 @@
   "pinnedExerciseNoteDescription": "Se rellena cada vez que registras este ejercicio.",
   "pinnedRoutineNoteTitle": "Nota fija de la rutina",
   "pinnedRoutineNoteDescription": "Solo se rellena para este ejercicio dentro de esta rutina.",
+  "workoutExerciseNotesLimit": "Las notas de este ejercicio son demasiado largas. Acorta una nota e inténtalo de nuevo.",
   "workoutExerciseNoteTitle": "Nota del ejercicio en el entrenamiento",
   "workoutExerciseNoteDescription": "Solo se aplica a este ejercicio en este entrenamiento.",
   "deleteNoteTooltip": "Eliminar nota",

@@ -14,6 +14,7 @@ class ExerciseNotesDialog extends StatefulWidget {
   final Function(String) onSave;
   final VoidCallback onDelete;
   final VoidCallback onCancel;
+  final String? Function(String)? validate;
 
   const ExerciseNotesDialog({
     super.key,
@@ -21,6 +22,7 @@ class ExerciseNotesDialog extends StatefulWidget {
     required this.onSave,
     required this.onDelete,
     required this.onCancel,
+    this.validate,
   });
 
   @override
@@ -29,6 +31,7 @@ class ExerciseNotesDialog extends StatefulWidget {
 
 class _ExerciseNotesDialogState extends State<ExerciseNotesDialog> {
   late final TextEditingController _controller;
+  String? _error;
 
   @override
   void initState() {
@@ -52,6 +55,9 @@ class _ExerciseNotesDialogState extends State<ExerciseNotesDialog> {
       children: [
         TextField(
           controller: _controller,
+          onChanged: (_) {
+            if (_error != null) setState(() => _error = null);
+          },
           minLines: 2,
           maxLines: 5,
           maxLength: 10000,
@@ -60,6 +66,7 @@ class _ExerciseNotesDialogState extends State<ExerciseNotesDialog> {
           textCapitalization: TextCapitalization.sentences,
           decoration: InputDecoration(
             hintText: l10n.exerciseNoteHint,
+            errorText: _error,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(
                 DesignConstants.borderRadiusM,
@@ -94,7 +101,13 @@ class _ExerciseNotesDialogState extends State<ExerciseNotesDialog> {
             Expanded(
               child: AppButton.primary(
                 onPressed: () {
-                  widget.onSave(_controller.text.trim());
+                  final note = _controller.text.trim();
+                  final error = widget.validate?.call(note);
+                  if (error != null) {
+                    setState(() => _error = error);
+                    return;
+                  }
+                  widget.onSave(note);
                 },
                 label: l10n.save,
                 tooltip: l10n.save,

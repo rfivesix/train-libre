@@ -6,6 +6,7 @@ import '../exercise_catalog/domain/models/exercise.dart';
 import '../workout/domain/models/set_log.dart';
 import '../workout/domain/models/exercise_block_key.dart';
 import '../workout/domain/models/workout_log.dart';
+import '../workout/domain/models/workout_exercise_notes.dart';
 import '../../util/time_util.dart';
 import 'share_labels.dart';
 import 'share_set_type.dart';
@@ -72,7 +73,7 @@ class WorkoutShareFormatter {
           ? null
           : workout.exerciseNotesByBlock[entry.key.exerciseBlock!];
       if (workoutNote?.trim().isNotEmpty == true) {
-        buffer.writeln('${labels.notes}: ${workoutNote!.trim()}');
+        buffer.writeln('${labels.notes}: ${WorkoutExerciseNotes.display(workoutNote!).trim()}');
       }
       final pauseTimes =
           entry.value

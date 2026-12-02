@@ -2774,6 +2774,7 @@
   "pinnedExerciseNoteDescription": "Wird bei jeder Anmeldung dieser Übung vorausgefüllt.",
   "pinnedRoutineNoteTitle": "Gepinnte Routine-Notiz",
   "pinnedRoutineNoteDescription": "Wird nur für diese Übung in dieser Routine vorausgefüllt.",
+  "workoutExerciseNotesLimit": "Die Notizen für diese Übung sind zu lang. Kürze eine Notiz und versuche es erneut.",
   "workoutExerciseNoteTitle": "Workout-Notiz",
   "workoutExerciseNoteDescription": "Gilt nur für diese Übung in diesem Workout.",
   "deleteNoteTooltip": "Notiz löschen",

@@ -2787,6 +2787,7 @@
   "pinnedExerciseNoteDescription": "Prefilled every time you log this exercise.",
   "pinnedRoutineNoteTitle": "Pinned Routine Note",
   "pinnedRoutineNoteDescription": "Prefilled only for this exercise in this routine.",
+  "workoutExerciseNotesLimit": "The notes for this exercise are too long. Shorten a note and try again.",
   "workoutExerciseNoteTitle": "Workout Note",
   "workoutExerciseNoteDescription": "Applies only to this exercise in this workout.",
   "deleteNoteTooltip": "Delete note",

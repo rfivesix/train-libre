@@ -2774,6 +2774,7 @@
   "pinnedExerciseNoteDescription": "Préremplie à chaque enregistrement de cet exercice.",
   "pinnedRoutineNoteTitle": "Note de routine épinglée",
   "pinnedRoutineNoteDescription": "Préremplie uniquement pour cet exercice dans cette routine.",
+  "workoutExerciseNotesLimit": "Les notes de cet exercice sont trop longues. Raccourcissez une note et réessayez.",
   "workoutExerciseNoteTitle": "Note de séance",
   "workoutExerciseNoteDescription": "Concerne uniquement cet exercice dans cette séance.",
   "deleteNoteTooltip": "Supprimer la note",

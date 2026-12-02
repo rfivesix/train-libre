@@ -6469,6 +6469,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Precompilata solo per questo esercizio in questa routine.';
 
   @override
+  String get workoutExerciseNotesLimit =>
+      'Le note per questo esercizio sono troppo lunghe. Accorcia una nota e riprova.';
+
+  @override
   String get workoutExerciseNoteTitle => 'Nota allenamento';
 
   @override

@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Added ongoing-symptom actions and a filterable wellbeing history, plus local backup and restore, database migration, translations and a user guide.
 
 ### Changed
+- Updated the live workout header with set-style rest and note buttons and support for multiple workout notes per exercise.
 - Animated macro chart bars and the sleep score ring when their values update within an existing view.
 - Decoupled iOS rest timer sound playback from notification banners by playing the timer chime via an active-rest background audio session (`AVAudioSession` playback with `.mixWithOthers`) when silent-mode bypass is enabled, syncing Live Activity adjustments via Darwin notifications and falling back to notification sound on audio interruptions.
 - Made empty diary days editable and refreshed the diary card layout and quick-action menu.

@@ -14,6 +14,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../features/workout/data/sources/workout_local_data_source.dart';
+import '../../features/workout/domain/models/workout_exercise_notes.dart';
 import '../../data/database_helper.dart';
 import 'catalog_state_prefs.dart';
 import '../../services/health/steps_sync_service.dart';
@@ -890,7 +891,9 @@ class ExportManager {
             setNotes: set.notes,
             workoutComments: log.notes,
             exerciseBlock: set.exerciseBlock,
-            workoutExerciseNote: log.exerciseNotesByBlock[set.exerciseBlock],
+            workoutExerciseNote: log.exerciseNotesByBlock[set.exerciseBlock] == null
+                ? null
+                : WorkoutExerciseNotes.display(log.exerciseNotesByBlock[set.exerciseBlock]!),
           ),
         );
       }

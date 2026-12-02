@@ -6182,6 +6182,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pinnedRoutineNoteDescription => 'このルーティン内のこのエクササイズだけに表示されます。';
 
   @override
+  String get workoutExerciseNotesLimit =>
+      'このエクササイズのメモが長すぎます。メモを短くしてもう一度お試しください。';
+
+  @override
   String get workoutExerciseNoteTitle => 'ワークアウトメモ';
 
   @override

@@ -44,18 +44,24 @@ Color setComparisonTextColor(BuildContext context) =>
     : Colors.grey.shade600;
 
 class SetRowTile extends StatelessWidget {
-  const SetRowTile({super.key, required this.child, this.isCompleted = false});
+  const SetRowTile({
+    super.key,
+    required this.child,
+    this.isCompleted = false,
+    this.width = 36,
+  });
 
   final Widget child;
   final bool isCompleted;
+  final double? width;
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
-      width: 36,
+      width: width,
       height: 36,
-      alignment: Alignment.center,
+      alignment: width == null ? null : Alignment.center,
       decoration: BoxDecoration(
         color: isCompleted
             ? Colors.black.withValues(alpha: isDark ? 0.16 : 0.07)

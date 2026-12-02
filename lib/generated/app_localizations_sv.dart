@@ -6398,6 +6398,10 @@ class AppLocalizationsSv extends AppLocalizations {
       'Förifylls bara för den här övningen i den här rutinen.';
 
   @override
+  String get workoutExerciseNotesLimit =>
+      'Anteckningarna för övningen är för långa. Korta en anteckning och försök igen.';
+
+  @override
   String get workoutExerciseNoteTitle => 'Passanteckning';
 
   @override

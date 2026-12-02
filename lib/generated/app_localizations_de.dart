@@ -6433,6 +6433,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wird nur für diese Übung in dieser Routine vorausgefüllt.';
 
   @override
+  String get workoutExerciseNotesLimit =>
+      'Die Notizen für diese Übung sind zu lang. Kürze eine Notiz und versuche es erneut.';
+
+  @override
   String get workoutExerciseNoteTitle => 'Workout-Notiz';
 
   @override

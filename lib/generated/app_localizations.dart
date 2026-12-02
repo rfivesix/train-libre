@@ -11224,6 +11224,12 @@ abstract class AppLocalizations {
   /// **'Prefilled only for this exercise in this routine.'**
   String get pinnedRoutineNoteDescription;
 
+  /// No description provided for @workoutExerciseNotesLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'The notes for this exercise are too long. Shorten a note and try again.'**
+  String get workoutExerciseNotesLimit;
+
   /// No description provided for @workoutExerciseNoteTitle.
   ///
   /// In en, this message translates to:

@@ -2774,6 +2774,7 @@
   "pinnedExerciseNoteDescription": "このエクササイズを記録するたびに入力欄に表示されます。",
   "pinnedRoutineNoteTitle": "固定ルーティンメモ",
   "pinnedRoutineNoteDescription": "このルーティン内のこのエクササイズだけに表示されます。",
+  "workoutExerciseNotesLimit": "このエクササイズのメモが長すぎます。メモを短くしてもう一度お試しください。",
   "workoutExerciseNoteTitle": "ワークアウトメモ",
   "workoutExerciseNoteDescription": "このワークアウト内のこのエクササイズだけに適用されます。",
   "deleteNoteTooltip": "メモを削除",

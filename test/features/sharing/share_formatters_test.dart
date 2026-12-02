@@ -10,6 +10,8 @@ import 'package:train_libre/features/workout/domain/models/routine_exercise.dart
 import 'package:train_libre/features/workout/domain/models/set_log.dart';
 import 'package:train_libre/features/workout/domain/models/set_template.dart';
 import 'package:train_libre/features/workout/domain/models/workout_log.dart';
+import 'package:train_libre/features/workout/domain/models/workout_exercise_notes.dart';
+import 'package:train_libre/features/sharing/share_link_codec.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -29,6 +31,32 @@ void main() {
   );
 
   group('WorkoutShareFormatter', () {
+    test(
+      'multiple exercise notes share as readable text and round trip in JSON',
+      () {
+        final encodedNotes = WorkoutExerciseNotes.encode([
+          'First note',
+          'Second note',
+        ])!;
+        final workout = _workout([_set('Bench Press', block: 0)])
+            .copyWith(exerciseNotesByBlock: {0: encodedNotes});
+        final text = WorkoutShareFormatter(
+          english,
+          unitService: UnitService(),
+        ).format(workout);
+        expect(text, contains('First note\n\nSecond note'));
+        expect(text, isNot(contains('train-libre-workout-notes-v1:')));
+        final file = SharePortableCodec.encode(ShareLinkCodec.forWorkout(workout));
+        final decoded = SharePortableCodec.decode(file);
+        expect(
+          WorkoutExerciseNotes.decode(
+            (decoded.data['exercise_notes_by_block'] as Map)['0'] as String,
+          ),
+          ['First note', 'Second note'],
+        );
+      },
+    );
+
     test('formats weighted workout with normal per-set lines and volume', () {
       final formatter = WorkoutShareFormatter(
         english,

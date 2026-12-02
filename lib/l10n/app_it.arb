@@ -2774,6 +2774,7 @@
   "pinnedExerciseNoteDescription": "Precompilata ogni volta che registri questo esercizio.",
   "pinnedRoutineNoteTitle": "Nota routine fissata",
   "pinnedRoutineNoteDescription": "Precompilata solo per questo esercizio in questa routine.",
+  "workoutExerciseNotesLimit": "Le note per questo esercizio sono troppo lunghe. Accorcia una nota e riprova.",
   "workoutExerciseNoteTitle": "Nota allenamento",
   "workoutExerciseNoteDescription": "Si applica solo a questo esercizio in questo allenamento.",
   "deleteNoteTooltip": "Elimina nota",

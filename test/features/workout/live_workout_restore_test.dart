@@ -11,6 +11,7 @@ import 'package:train_libre/features/workout/domain/models/routine_exercise.dart
 import 'package:train_libre/features/workout/domain/models/set_log.dart';
 import 'package:train_libre/features/workout/domain/models/set_template.dart';
 import 'package:train_libre/features/workout/domain/models/workout_log.dart';
+import 'package:train_libre/features/workout/domain/models/workout_exercise_notes.dart';
 import 'package:train_libre/features/workout/presentation/live_workout_view_model.dart';
 import 'package:train_libre/services/haptic_feedback_service.dart';
 
@@ -122,6 +123,118 @@ void main() {
     ]);
     return log;
   }
+
+  test(
+    'multiple exercise notes survive restart and delete independently',
+    () async {
+      final workout = await startSession();
+      final exercise = manager.exercises.first;
+      await Future.wait([
+        manager.addWorkoutExerciseNote(exercise, 'First\n\nparagraph'),
+        manager.addWorkoutExerciseNote(exercise, 'Second note'),
+        manager.addWorkoutExerciseNote(exercise, 'Third note'),
+      ]);
+      expect(manager.workoutNotesFor(exercise), [
+        'First\n\nparagraph',
+        'Second note',
+        'Third note',
+      ]);
+      final log = await workoutDb.getWorkoutLogById(workout.id!);
+      expect(WorkoutExerciseNotes.decode(log!.exerciseNotesByBlock[0]), [
+        'First\n\nparagraph',
+        'Second note',
+        'Third note',
+      ]);
+
+      final restored = await restartApp();
+      final restoredExercise = restored.exercises.first;
+      expect(restored.workoutNotesFor(restoredExercise), [
+        'First\n\nparagraph',
+        'Second note',
+        'Third note',
+      ]);
+      await restored.deleteWorkoutExerciseNote(
+        restoredExercise,
+        1,
+        expected: 'Second note',
+      );
+      expect(restored.workoutNotesFor(restoredExercise), [
+        'First\n\nparagraph',
+        'Third note',
+      ]);
+      final restoredAgain = await restartApp();
+      expect(restoredAgain.workoutNotesFor(restoredAgain.exercises.first), [
+        'First\n\nparagraph',
+        'Third note',
+      ]);
+    },
+  );
+
+  test(
+    'notes stay with their exercise when adding sets and reordering',
+    () async {
+      await startSession();
+      final first = manager.exercises.first;
+      await manager.addWorkoutExerciseNote(first, 'Bench note');
+      await manager.addWorkoutExerciseNote(manager.exercises[1], 'Squat note');
+      await manager.addSetToExercise(first.id!);
+      expect(manager.workoutNotesFor(manager.exercises.first), ['Bench note']);
+      await manager.reorderExercise(0, 2);
+      expect(manager.workoutNotesFor(manager.exercises.first), ['Squat note']);
+      expect(manager.workoutNotesFor(manager.exercises.last), ['Bench note']);
+      final restored = await restartApp();
+      expect(restored.workoutNotesFor(restored.exercises.first), [
+        'Squat note',
+      ]);
+      expect(restored.workoutNotesFor(restored.exercises.last), ['Bench note']);
+      await restored.removeExercise(restored.exercises.last.id!);
+      await restored.addExercise(exerciseNamed('New exercise', 10));
+      final newExercise = restored.exercises.firstWhere(
+        (e) => e.exercise.canonicalName == 'New exercise',
+      );
+      expect(restored.workoutNotesFor(newExercise), isEmpty);
+    },
+  );
+
+  test('exercise notes survive removing and adding its last set', () async {
+    await startSession();
+    final exercise = manager.exercises.first;
+    await manager.addWorkoutExerciseNote(exercise, 'Keep this note');
+    for (final template in List<SetTemplate>.of(exercise.setTemplates)) {
+      await manager.removeSet(template.id!);
+    }
+    expect(manager.workoutNotesFor(manager.exercises.first), [
+      'Keep this note',
+    ]);
+    await manager.addSetToExercise(exercise.id!);
+    expect(manager.workoutNotesFor(manager.exercises.first), [
+      'Keep this note',
+    ]);
+    final restored = await restartApp();
+    expect(restored.workoutNotesFor(restored.exercises.first), [
+      'Keep this note',
+    ]);
+  });
+
+  test('note type survives edits and workout restoration', () async {
+    await startSession();
+    final exercise = manager.exercises.first;
+    await manager.addWorkoutExerciseNote(exercise, 'Pinned text');
+    await manager.setWorkoutNoteType(exercise, 0, 'Pinned text', 'exercise');
+    await manager.editWorkoutExerciseNote(
+      exercise,
+      0,
+      'Updated',
+      expected: 'Pinned text',
+    );
+    expect(manager.workoutNoteItemsFor(exercise), [
+      (text: 'Updated', type: 'exercise'),
+    ]);
+    final restored = await restartApp();
+    expect(restored.workoutNoteItemsFor(restored.exercises.first), [
+      (text: 'Updated', type: 'exercise'),
+    ]);
+  });
 
   test('one set with multiple records emits one haptic pattern', () async {
     const channel = MethodChannel('vibration');
@@ -368,10 +481,7 @@ void main() {
 
     final restored = await restartApp();
 
-    expect(
-      [for (final s in setsOf(restored, 0)) s.weightKg],
-      [80, 60, 100],
-    );
+    expect([for (final s in setsOf(restored, 0)) s.weightKg], [80, 60, 100]);
     expect([for (final s in setsOf(restored, 0)) s.reps], [8, 10, 5]);
   });
 

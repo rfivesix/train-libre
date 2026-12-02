@@ -2945,6 +2945,7 @@
   "pinnedExerciseNoteDescription": "Förifylls varje gång du loggar den här övningen.",
   "pinnedRoutineNoteTitle": "Fäst rutinanteckning",
   "pinnedRoutineNoteDescription": "Förifylls bara för den här övningen i den här rutinen.",
+  "workoutExerciseNotesLimit": "Anteckningarna för övningen är för långa. Korta en anteckning och försök igen.",
   "workoutExerciseNoteTitle": "Passanteckning",
   "workoutExerciseNoteDescription": "Gäller bara den här övningen i det här träningspasset.",
   "deleteNoteTooltip": "Ta bort anteckning",

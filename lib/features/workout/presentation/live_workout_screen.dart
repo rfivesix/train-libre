@@ -44,6 +44,7 @@ import 'widgets/log_mask_labels.dart';
 import 'widgets/live_workout_set_row.dart';
 import 'widgets/workout_keyboard_accessory_bar.dart';
 import 'widgets/workout_exercise_notes_editor.dart';
+import 'widgets/live_workout_exercise_details.dart';
 import 'widgets/live_workout_fab.dart';
 import 'widgets/live_workout_rest_bar.dart';
 import 'widgets/routine_pause_time_dialog.dart';
@@ -52,7 +53,6 @@ import 'package:flutter_lucide/flutter_lucide.dart';
 
 import '../../../widgets/common/platform_adaptive_dropdown.dart';
 
-import '../../../util/time_util.dart';
 import '../../../widgets/common/app_button.dart';
 import '../../../widgets/common/empty_states/cold_start_empty_state.dart';
 import '../../../services/telemetry/telemetry_service.dart';
@@ -63,8 +63,7 @@ import '../../diary/presentation/widgets/ai_neural_cloud_orb_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../domain/models/workout_log.dart';
-
-String _formatPauseTime(int? seconds) => formatPauseDuration(seconds);
+import '../domain/models/workout_exercise_notes.dart';
 
 /// The active workout tracking screen, managing the real-time session state.
 ///
@@ -481,39 +480,6 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
     return re.exercise.isCardio;
   }
 
-  Widget _buildPauseTimerRow({
-    required int? pauseSeconds,
-    required AppLocalizations l10n,
-    required TextTheme textTheme,
-    required ColorScheme colorScheme,
-    required VoidCallback onTap,
-  }) {
-    final textColor = textTheme.titleLarge?.color ?? colorScheme.onSurface;
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(8),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(LucideIcons.timer, size: 20, color: textColor),
-            const SizedBox(width: 8),
-            Text(
-              pauseSeconds != null && pauseSeconds > 0
-                  ? _formatPauseTime(pauseSeconds)
-                  : l10n.timerOffLabel.toUpperCase(),
-              style: textTheme.bodyMedium?.copyWith(
-                color: textColor,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   Widget _buildExerciseCardHeader(
     BuildContext context,
     RoutineExercise routineExercise,
@@ -756,24 +722,90 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
     });
   }
 
-  void _editExerciseNotes(BuildContext context, RoutineExercise re) async {
-    final manager = Provider.of<LiveWorkoutViewModel>(context, listen: false);
-    final result = await showWorkoutExerciseNotesEditor(
+  Future<void> _editExerciseNotes(
+    BuildContext context,
+    RoutineExercise exercise, {
+    int? index,
+  }) async {
+    final manager = context.read<LiveWorkoutViewModel>();
+    final notes = manager.workoutNotesFor(exercise);
+    final items = manager.workoutNoteItemsFor(exercise);
+    if (index != null && (index < 0 || index >= notes.length)) return;
+    final existing = index == null ? null : notes[index];
+    final l10n = AppLocalizations.of(context)!;
+    final result = await showWorkoutExerciseNoteEditor(
       context,
-      canEditRoutineNote: manager.canEditRoutineNoteFor(re),
-      pinnedNote: re.exercise.pinnedNote,
-      routineNote: re.notes,
-      workoutNote: manager.workoutNoteFor(re),
+      initialNote: existing,
+      validate: (value) {
+        final updated = List<String>.of(notes);
+        if (index == null) {
+          if (value.isNotEmpty) updated.add(value);
+        } else if (value.isEmpty) {
+          updated.removeAt(index);
+        } else {
+          updated[index] = value;
+        }
+        final encoded = WorkoutExerciseNotes.encode(updated);
+        return encoded != null && encoded.length > 10000
+            ? l10n.workoutExerciseNotesLimit
+            : null;
+      },
     );
     if (result == null) return;
-    switch (result.scope) {
-      case 'exercise':
-        await manager.updatePinnedExerciseNote(re, result.note);
-      case 'routine':
-        await manager.updateRoutineExerciseNote(re, result.note);
-      default:
-        await manager.updateWorkoutExerciseNote(re, result.note);
+    if (index == null) {
+      await manager.addWorkoutExerciseNote(exercise, result);
+    } else {
+      final type = items[index].type;
+      if (type == 'exercise' && exercise.exercise.pinnedNote == existing) {
+        await manager.updatePinnedExerciseNote(exercise, result);
+      } else if (type == 'routine' && exercise.notes == existing) {
+        await manager.updateRoutineExerciseNote(exercise, result);
+      }
+      await manager.editWorkoutExerciseNote(exercise, index, result, expected: existing);
     }
+  }
+
+  Future<void> _deleteExerciseNote(
+    LiveWorkoutViewModel manager, RoutineExercise exercise, int index, String note,
+  ) async {
+    final items = manager.workoutNoteItemsFor(exercise);
+    if (index < items.length && items[index].text == note) {
+      if (items[index].type == 'exercise' && exercise.exercise.pinnedNote == note) {
+        await manager.updatePinnedExerciseNote(exercise, null);
+      } else if (items[index].type == 'routine' && exercise.notes == note) {
+        await manager.updateRoutineExerciseNote(exercise, null);
+      }
+    }
+    await manager.deleteWorkoutExerciseNote(exercise, index, expected: note);
+  }
+
+  Future<void> _changeExerciseNoteType(
+    BuildContext context, RoutineExercise exercise, int index,
+  ) async {
+    final manager = context.read<LiveWorkoutViewModel>();
+    final items = manager.workoutNoteItemsFor(exercise);
+    if (index >= items.length) return;
+    final item = items[index];
+    final pinned = exercise.exercise.pinnedNote?.trim();
+    final routine = exercise.notes?.trim();
+    final scope = await showWorkoutExerciseNoteTypeMenu(
+      context,
+      currentType: item.type,
+      canPinExercise: exercise.exercise.uuid != null,
+      canPinRoutine: manager.canEditRoutineNoteFor(exercise),
+      exerciseAvailable: pinned == null || pinned.isEmpty || pinned == item.text,
+      routineAvailable: routine == null || routine.isEmpty || routine == item.text,
+    );
+    if (scope == null || scope == item.type) return;
+    if (scope == 'exercise') await manager.updatePinnedExerciseNote(exercise, item.text);
+    if (scope == 'routine') await manager.updateRoutineExerciseNote(exercise, item.text);
+    if (item.type == 'exercise' && pinned == item.text) {
+      await manager.updatePinnedExerciseNote(exercise, null);
+    }
+    if (item.type == 'routine' && routine == item.text) {
+      await manager.updateRoutineExerciseNote(exercise, null);
+    }
+    await manager.setWorkoutNoteType(exercise, index, item.text, scope);
   }
 
   void _addExercise({
@@ -1415,14 +1447,6 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
                                       itemBuilder: (context, index) {
                                         final routineExercise =
                                             exercises[index];
-                                        final exerciseNote = manager
-                                            .workoutNoteFor(
-                                              routineExercise,
-                                              workoutNotes,
-                                            )
-                                            ?.trim();
-                                        final hasExerciseNote =
-                                            exerciseNote?.isNotEmpty == true;
                                         final showE1rmSummary = !_isCardio(
                                           routineExercise,
                                         );
@@ -1494,106 +1518,42 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
                                                               onEditPauseTime:
                                                                   editPauseTime,
                                                             ),
-                                                            Selector<
-                                                              LiveWorkoutViewModel,
-                                                              int?
-                                                            >(
-                                                              selector: (_, vm) =>
-                                                                  vm.pauseTimes[routineExercise
-                                                                      .id!],
-                                                              builder: (context, pauseSeconds, _) {
-                                                                if (_isDragging) {
-                                                                  return const SizedBox.shrink();
-                                                                }
-                                                                final noteRow = InkWell(
-                                                                  onTap: () =>
-                                                                      _editExerciseNotes(
+                                                            if (!_isDragging)
+                                                              Selector<
+                                                                LiveWorkoutViewModel,
+                                                                int?
+                                                              >(
+                                                                selector: (_, vm) =>
+                                                                    vm.pauseTimes[routineExercise.id],
+                                                                builder: (context, pauseSeconds, _) =>
+                                                                    LiveWorkoutExerciseDetails(
+                                                                      pauseSeconds: pauseSeconds,
+                                                                      notes: manager.workoutNotesFor(
+                                                                        routineExercise,
+                                                                        workoutNotes,
+                                                                      ),
+                                                                      noteTypes: manager.workoutNoteItemsFor(
+                                                                        routineExercise,
+                                                                        workoutNotes,
+                                                                      ).map((note) => note.type).toList(),
+                                                                      onChangeNoteType: (index) => _changeExerciseNoteType(
+                                                                        context, routineExercise, index,
+                                                                      ),
+                                                                      onEditPause: () => editPauseTime(routineExercise),
+                                                                      onAddNote: () => _editExerciseNotes(
                                                                         context,
                                                                         routineExercise,
                                                                       ),
-                                                                  borderRadius:
-                                                                      BorderRadius.circular(
-                                                                        8,
-                                                                      ),
-                                                                  child: Padding(
-                                                                    padding:
-                                                                        const EdgeInsets.symmetric(
-                                                                          vertical:
-                                                                              4,
-                                                                        ),
-                                                                    child: Text(
-                                                                      hasExerciseNote
-                                                                          ? exerciseNote!
-                                                                          : l10n.workoutNoteAddHint,
-                                                                      maxLines:
-                                                                          hasExerciseNote
-                                                                          ? null
-                                                                          : 1,
-                                                                      overflow:
-                                                                          hasExerciseNote
-                                                                          ? TextOverflow.visible
-                                                                          : TextOverflow.ellipsis,
-                                                                      style: textTheme
-                                                                          .bodyMedium
-                                                                          ?.copyWith(
-                                                                            color:
-                                                                                colorScheme.onSurfaceVariant,
-                                                                          ),
-                                                                    ),
-                                                                  ),
-                                                                );
-                                                                final timerRow = _buildPauseTimerRow(
-                                                                  pauseSeconds:
-                                                                      pauseSeconds,
-                                                                  l10n: l10n,
-                                                                  textTheme:
-                                                                      textTheme,
-                                                                  colorScheme:
-                                                                      colorScheme,
-                                                                  onTap: () =>
-                                                                      editPauseTime(
+                                                                      onEditNote: (index) => _editExerciseNotes(
+                                                                        context,
                                                                         routineExercise,
+                                                                        index: index,
                                                                       ),
-                                                                );
-
-                                                                return Padding(
-                                                                  padding:
-                                                                      const EdgeInsets.fromLTRB(
-                                                                        16,
-                                                                        0,
-                                                                        16,
-                                                                        12,
+                                                                      onDeleteNote: (index, note) => _deleteExerciseNote(
+                                                                        manager, routineExercise, index, note,
                                                                       ),
-                                                                  child:
-                                                                      hasExerciseNote
-                                                                      ? Column(
-                                                                          crossAxisAlignment:
-                                                                              CrossAxisAlignment.start,
-                                                                          children: [
-                                                                            noteRow,
-                                                                            const SizedBox(
-                                                                              height: 2,
-                                                                            ),
-                                                                            timerRow,
-                                                                          ],
-                                                                        )
-                                                                      : Row(
-                                                                          children: [
-                                                                            timerRow,
-                                                                            const SizedBox(
-                                                                              width: 16,
-                                                                            ),
-                                                                            Expanded(
-                                                                              child: Align(
-                                                                                alignment: Alignment.centerRight,
-                                                                                child: noteRow,
-                                                                              ),
-                                                                            ),
-                                                                          ],
-                                                                        ),
-                                                                );
-                                                              },
-                                                            ),
+                                                                    ),
+                                                              ),
                                                             _isDragging
                                                                 ? const SizedBox.shrink()
                                                                 : AnimatedSize(

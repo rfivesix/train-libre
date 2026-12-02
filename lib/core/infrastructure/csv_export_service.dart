@@ -17,6 +17,7 @@ import '../../features/diary/data/sources/product_local_data_source.dart';
 import '../../features/diary/domain/models/food_item.dart';
 import '../../features/profile/data/sources/profile_local_data_source.dart';
 import '../../features/workout/data/sources/workout_local_data_source.dart';
+import '../../features/workout/domain/models/workout_exercise_notes.dart';
 import '../../services/telemetry/telemetry_service.dart';
 
 class CsvExportService {
@@ -348,7 +349,7 @@ class CsvExportService {
           s.notes ?? '',
           l.notes ?? '',
           s.exerciseBlock ?? '',
-          l.exerciseNotesByBlock[s.exerciseBlock] ?? '',
+          WorkoutExerciseNotes.display(l.exerciseNotesByBlock[s.exerciseBlock] ?? ''),
         ]);
       }
     }

@@ -2939,6 +2939,7 @@
   "pinnedExerciseNoteDescription": "Wordt telkens ingevuld wanneer je deze oefening registreert.",
   "pinnedRoutineNoteTitle": "Vaste routinenotitie",
   "pinnedRoutineNoteDescription": "Wordt alleen voor deze oefening in deze routine ingevuld.",
+  "workoutExerciseNotesLimit": "De notities voor deze oefening zijn te lang. Kort een notitie in en probeer het opnieuw.",
   "workoutExerciseNoteTitle": "Trainingsnotitie bij oefening",
   "workoutExerciseNoteDescription": "Geldt alleen voor deze oefening in deze training.",
   "deleteNoteTooltip": "Notitie verwijderen",
