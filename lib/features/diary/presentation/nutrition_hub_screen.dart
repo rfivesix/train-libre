@@ -1,3 +1,4 @@
+import '../../../widgets/common/app_scrollbar.dart';
 // lib/features/diary/presentation/nutrition_hub_screen.dart
 
 import 'dart:async';
@@ -452,125 +453,130 @@ class _NutritionHubScreenState extends State<NutritionHubScreen> {
 
           return RefreshIndicator(
             onRefresh: _refreshData,
-            child: ListView(
-              padding: finalPadding,
-              children: [
-                // Modul 1: Ziel- & Fortschrittskarte (Vollständiges Goal-Dashboard)
-                ActiveGoalDashboardWidget(
-                  goal: activeGoal,
-                  progress: activeProgress,
-                  chartPoints: chartPoints,
-                  onRefresh: _refreshData,
-                  onBaselineRecorded: () async {
-                    await _goalRepository.captureMissingBaseline(
-                      activeGoal!.id,
-                    );
-                    await _refreshData();
-                  },
-                  bleedChartToEdges: true,
-                  onHeaderTap: activeGoal != null
-                      ? () async {
-                          await Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder: (_) =>
-                                  GoalDetailScreen(goalId: activeGoal.id),
-                            ),
-                          );
-                          _refreshData();
-                        }
-                      : null,
-                ),
-                const SizedBox(height: DesignConstants.spacingL),
-
-                // Modul 2: Wöchentlicher Review (falls fällig oder ausstehend)
-                if (pendingReview != null) ...[
-                  AdaptiveReviewCard(
-                    activeGoal: activeGoal,
-                    pendingReview: pendingReview,
-                    isRecommendationDue:
-                        recommendationState.isAdaptiveRecommendationDueNow,
-                    nextDueAt:
-                        recommendationState.nextAdaptiveRecommendationDueAt,
+            child: AppScrollbar(
+              builder: (context, scrollController) => ListView(
+                controller: scrollController,
+                padding: finalPadding,
+                children: [
+                  // Modul 1: Ziel- & Fortschrittskarte (Vollständiges Goal-Dashboard)
+                  ActiveGoalDashboardWidget(
+                    goal: activeGoal,
+                    progress: activeProgress,
+                    chartPoints: chartPoints,
                     onRefresh: _refreshData,
+                    onBaselineRecorded: () async {
+                      await _goalRepository.captureMissingBaseline(
+                        activeGoal!.id,
+                      );
+                      await _refreshData();
+                    },
+                    bleedChartToEdges: true,
+                    onHeaderTap: activeGoal != null
+                        ? () async {
+                            await Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) =>
+                                    GoalDetailScreen(goalId: activeGoal.id),
+                              ),
+                            );
+                            _refreshData();
+                          }
+                        : null,
                   ),
                   const SizedBox(height: DesignConstants.spacingL),
-                ],
 
-                // A pending review is the single primary action. It already
-                // contains the recommendation, so the standalone card returns
-                // after the review has been completed.
-                if (pendingReview == null) ...[
-                  AppSectionHeader(title: l10n.adaptiveRecommendationCardTitle),
-                  _buildGoalsAndRecommendationCard(
-                    context,
-                    recommendationState,
-                    data['dailyGoals'] as db.DailyGoalsHistoryData?,
-                    data['recentDailyIntakes'] as List<DailyMacroIntake>?,
-                  ),
-                  const SizedBox(height: DesignConstants.spacingXL),
-                ],
-
-                // Supplements are a first-class nutrition workflow, not a
-                // utility hidden after recipes or exploration tools.
-                AppSectionHeader(title: l10n.supplementTrackerTitle),
-                Builder(
-                  builder: (sourceCtx) => MorphSourceScope(
-                    builder: (context, setHidden) => _buildNavigationCard(
-                      context: context,
-                      icon: LucideIcons.pill,
-                      title: l10n.supplementTrackerTitle,
-                      subtitle: l10n.supplementTrackerDescription,
-                      onTap: () {
-                        Navigator.of(context).push(
-                          CardMorphRoute(
-                            sourceContext: sourceCtx,
-                            sourceBuilder: (_) => _buildNavigationCard(
-                              context: context,
-                              icon: LucideIcons.pill,
-                              title: l10n.supplementTrackerTitle,
-                              subtitle: l10n.supplementTrackerDescription,
-                              onTap: () {},
-                            ),
-                            sourceBorderRadius: DesignConstants.borderRadiusM,
-                            onSourceVisibilityChanged: setHidden,
-                            builder: (_) => const SupplementHubScreen(),
-                          ),
-                        );
-                      },
+                  // Modul 2: Wöchentlicher Review (falls fällig oder ausstehend)
+                  if (pendingReview != null) ...[
+                    AdaptiveReviewCard(
+                      activeGoal: activeGoal,
+                      pendingReview: pendingReview,
+                      isRecommendationDue:
+                          recommendationState.isAdaptiveRecommendationDueNow,
+                      nextDueAt:
+                          recommendationState.nextAdaptiveRecommendationDueAt,
+                      onRefresh: _refreshData,
                     ),
-                  ),
-                ),
-                const SizedBox(height: DesignConstants.spacingXL),
+                    const SizedBox(height: DesignConstants.spacingL),
+                  ],
 
-                // Recipes mirror workout routines: one clear creation action,
-                // followed by the complete saved collection in a vertical list.
-                AppSectionHeader(title: l10n.nutritionSectionMyMeals),
-                SizedBox(
-                  width: double.infinity,
-                  child: AppButton.primary(
-                    label: l10n.mealsCreate,
-                    onPressed: _createMealAndOpenEditor,
-                  ),
-                ),
-                const SizedBox(height: DesignConstants.spacingM),
-                if (meals.isEmpty)
-                  SummaryCard(
-                    child: Text(
-                      l10n.emptyStateNutritionRecipesCallout,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurface
-                            .withValues(alpha: 0.6),
-                        height: 1.3,
+                  // A pending review is the single primary action. It already
+                  // contains the recommendation, so the standalone card returns
+                  // after the review has been completed.
+                  if (pendingReview == null) ...[
+                    AppSectionHeader(
+                      title: l10n.adaptiveRecommendationCardTitle,
+                    ),
+                    _buildGoalsAndRecommendationCard(
+                      context,
+                      recommendationState,
+                      data['dailyGoals'] as db.DailyGoalsHistoryData?,
+                      data['recentDailyIntakes'] as List<DailyMacroIntake>?,
+                    ),
+                    const SizedBox(height: DesignConstants.spacingXL),
+                  ],
+
+                  // Supplements are a first-class nutrition workflow, not a
+                  // utility hidden after recipes or exploration tools.
+                  AppSectionHeader(title: l10n.supplementTrackerTitle),
+                  Builder(
+                    builder: (sourceCtx) => MorphSourceScope(
+                      builder: (context, setHidden) => _buildNavigationCard(
+                        context: context,
+                        icon: LucideIcons.pill,
+                        title: l10n.supplementTrackerTitle,
+                        subtitle: l10n.supplementTrackerDescription,
+                        onTap: () {
+                          Navigator.of(context).push(
+                            CardMorphRoute(
+                              sourceContext: sourceCtx,
+                              sourceBuilder: (_) => _buildNavigationCard(
+                                context: context,
+                                icon: LucideIcons.pill,
+                                title: l10n.supplementTrackerTitle,
+                                subtitle: l10n.supplementTrackerDescription,
+                                onTap: () {},
+                              ),
+                              sourceBorderRadius: DesignConstants.borderRadiusM,
+                              onSourceVisibilityChanged: setHidden,
+                              builder: (_) => const SupplementHubScreen(),
+                            ),
+                          );
+                        },
                       ),
                     ),
-                  )
-                else
-                  for (final meal in meals) ...[
-                    _buildRecipeCard(context, meal),
-                    const SizedBox(height: DesignConstants.spacingS),
-                  ],
-                const BottomContentSpacer(),
-              ],
+                  ),
+                  const SizedBox(height: DesignConstants.spacingXL),
+
+                  // Recipes mirror workout routines: one clear creation action,
+                  // followed by the complete saved collection in a vertical list.
+                  AppSectionHeader(title: l10n.nutritionSectionMyMeals),
+                  SizedBox(
+                    width: double.infinity,
+                    child: AppButton.primary(
+                      label: l10n.mealsCreate,
+                      onPressed: _createMealAndOpenEditor,
+                    ),
+                  ),
+                  const SizedBox(height: DesignConstants.spacingM),
+                  if (meals.isEmpty)
+                    SummaryCard(
+                      child: Text(
+                        l10n.emptyStateNutritionRecipesCallout,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurface
+                              .withValues(alpha: 0.6),
+                          height: 1.3,
+                        ),
+                      ),
+                    )
+                  else
+                    for (final meal in meals) ...[
+                      _buildRecipeCard(context, meal),
+                      const SizedBox(height: DesignConstants.spacingS),
+                    ],
+                  const BottomContentSpacer(),
+                ],
+              ),
             ),
           );
         },

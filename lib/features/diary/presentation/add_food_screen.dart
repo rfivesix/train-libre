@@ -1,3 +1,4 @@
+import '../../../widgets/common/app_scrollbar.dart';
 import 'widgets/food_search_sections.dart';
 // lib/screens/add_food_screen.dart (Final & De-Materialisiert)
 
@@ -386,9 +387,8 @@ class _AddFoodScreenState extends State<AddFoodScreen>
   @override
   void initState() {
     super.initState();
-    _hasSearchableFoods = ProductLocalDataSource
-        .instance
-        .isKnownToHaveSearchableProducts
+    _hasSearchableFoods =
+        ProductLocalDataSource.instance.isKnownToHaveSearchableProducts
         ? true
         : null;
     unawaited(
@@ -769,12 +769,15 @@ class _AddFoodScreenState extends State<AddFoodScreen>
     return Column(
       children: [
         Expanded(
-          child: ListView.builder(
-            scrollCacheExtent: const ScrollCacheExtent.pixels(1500.0),
-            padding: _resultsPadding,
-            itemCount: _favoriteFoodItems.length,
-            itemBuilder: (context, index) =>
-                _buildFoodListItem(_favoriteFoodItems[index]),
+          child: AppScrollbar(
+            builder: (context, scrollController) => ListView.builder(
+              controller: scrollController,
+              scrollCacheExtent: const ScrollCacheExtent.pixels(1500.0),
+              padding: _resultsPadding,
+              itemCount: _favoriteFoodItems.length,
+              itemBuilder: (context, index) =>
+                  _buildFoodListItem(_favoriteFoodItems[index]),
+            ),
           ),
         ),
         // const BottomContentSpacer(),
@@ -798,12 +801,15 @@ class _AddFoodScreenState extends State<AddFoodScreen>
     return Column(
       children: [
         Expanded(
-          child: ListView.builder(
-            scrollCacheExtent: const ScrollCacheExtent.pixels(1500.0),
-            padding: _resultsPadding,
-            itemCount: _recentFoodItems.length,
-            itemBuilder: (context, index) =>
-                _buildFoodListItem(_recentFoodItems[index]),
+          child: AppScrollbar(
+            builder: (context, scrollController) => ListView.builder(
+              controller: scrollController,
+              scrollCacheExtent: const ScrollCacheExtent.pixels(1500.0),
+              padding: _resultsPadding,
+              itemCount: _recentFoodItems.length,
+              itemBuilder: (context, index) =>
+                  _buildFoodListItem(_recentFoodItems[index]),
+            ),
           ),
         ),
         //const BottomContentSpacer(),
@@ -1251,8 +1257,7 @@ class _AddFoodScreenState extends State<AddFoodScreen>
                       ? Text(emoji, style: const TextStyle(fontSize: 15))
                       : const Icon(LucideIcons.folder_open, size: 15),
                   label: Text(title),
-                  onPressed: () =>
-                      _openCategoryBottomSheet(cat, title, emoji),
+                  onPressed: () => _openCategoryBottomSheet(cat, title, emoji),
                 );
               },
             ),

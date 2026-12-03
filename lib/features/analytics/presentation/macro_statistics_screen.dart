@@ -398,7 +398,7 @@ class _MacroStatisticsScreenState extends State<MacroStatisticsScreen> {
                 .copyWith(scrollbars: false),
             child: CupertinoScrollbar(
               controller: scrollController,
-              thumbVisibility: true,
+              thumbVisibility: false,
               thickness: 4,
               thicknessWhileDragging: 8,
               mainAxisMargin: 0,

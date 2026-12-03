@@ -366,7 +366,7 @@ class _MicronutrientStatisticsScreenState
           final isDay = _block == TimeframeBlock.day;
           return CupertinoScrollbar(
             controller: scrollController,
-            thumbVisibility: true,
+            thumbVisibility: false,
             thickness: 4,
             thicknessWhileDragging: 8,
             mainAxisMargin: 0,

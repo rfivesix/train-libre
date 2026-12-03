@@ -1,3 +1,4 @@
+import '../../../widgets/common/app_scrollbar.dart';
 // lib/screens/legal_screen.dart
 
 import 'package:flutter/gestures.dart';
@@ -53,32 +54,37 @@ class _LegalScreenState extends State<LegalScreen> {
       body: Stack(
         children: [
           _buildBackground(theme),
-          CustomScrollView(
-            physics: const BouncingScrollPhysics(),
-            slivers: [
-              SliverPadding(
-                padding: EdgeInsets.fromLTRB(
-                  DesignConstants.screenPaddingHorizontal,
-                  topPadding + DesignConstants.spacingL,
-                  DesignConstants.screenPaddingHorizontal,
-                  DesignConstants.screenPaddingVertical,
+          AppScrollbar(
+            builder: (context, scrollController) => CustomScrollView(
+              controller: scrollController,
+              physics: const BouncingScrollPhysics(),
+              slivers: [
+                SliverPadding(
+                  padding: EdgeInsets.fromLTRB(
+                    DesignConstants.screenPaddingHorizontal,
+                    topPadding + DesignConstants.spacingL,
+                    DesignConstants.screenPaddingHorizontal,
+                    DesignConstants.screenPaddingVertical,
+                  ),
+                  sliver: SliverList(
+                    delegate: SliverChildListDelegate([
+                      _buildMetadataHeader(document, theme, l10n),
+                      const SizedBox(height: DesignConstants.spacingL),
+                      _buildLegalNotice(document, l10n),
+                      const SizedBox(height: DesignConstants.spacingXL),
+                      _buildPrivacyPolicy(document, l10n),
+                      const SizedBox(height: DesignConstants.spacingXL),
+                      _buildTermsOfService(document, l10n),
+                      const SizedBox(height: DesignConstants.spacingXXL),
+                      _buildBrowserButton(l10n),
+                      const SizedBox(
+                        height: DesignConstants.bottomContentSpacer,
+                      ),
+                    ]),
+                  ),
                 ),
-                sliver: SliverList(
-                  delegate: SliverChildListDelegate([
-                    _buildMetadataHeader(document, theme, l10n),
-                    const SizedBox(height: DesignConstants.spacingL),
-                    _buildLegalNotice(document, l10n),
-                    const SizedBox(height: DesignConstants.spacingXL),
-                    _buildPrivacyPolicy(document, l10n),
-                    const SizedBox(height: DesignConstants.spacingXL),
-                    _buildTermsOfService(document, l10n),
-                    const SizedBox(height: DesignConstants.spacingXXL),
-                    _buildBrowserButton(l10n),
-                    const SizedBox(height: DesignConstants.bottomContentSpacer),
-                  ]),
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ],
       ),

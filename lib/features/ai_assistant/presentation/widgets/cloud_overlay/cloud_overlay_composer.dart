@@ -148,7 +148,7 @@ class CloudOverlayComposer extends StatelessWidget {
         Widget messageField({required bool compact}) => Scrollbar(
           key: const ValueKey('ai-composer-scrollbar'),
           controller: chatInputScrollController,
-          thumbVisibility: !compact,
+          thumbVisibility: false,
           thickness: 2,
           radius: const Radius.circular(2),
           child: TextSelectionTheme(

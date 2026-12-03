@@ -113,7 +113,7 @@ class _WorkoutHistoryScreenState extends State<WorkoutHistoryScreen> {
                 .copyWith(scrollbars: false),
             child: CupertinoScrollbar(
               controller: _scrollController,
-              thumbVisibility: true,
+              thumbVisibility: false,
               thickness: 4,
               thicknessWhileDragging: 8,
               mainAxisMargin: 0,

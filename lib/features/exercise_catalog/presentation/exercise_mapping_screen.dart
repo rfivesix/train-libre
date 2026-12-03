@@ -210,7 +210,7 @@ class _ExerciseMappingScreenState extends State<ExerciseMappingScreen> {
         behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false),
         child: CupertinoScrollbar(
           controller: _scrollController,
-          thumbVisibility: true,
+          thumbVisibility: false,
           thickness: 4,
           thicknessWhileDragging: 8,
           mainAxisMargin: 0,

@@ -114,8 +114,6 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
   late FoodItem _displayItem;
   int? _trackedQuantity;
   bool get _hasPortionInfo => _trackedQuantity != null;
-  bool get _hasBlsMicronutrients =>
-      _blsNutrients.any((fact) => !_isCommonBlsNutrient(fact));
 
   /// True when the current entry has a positive logged quantity or the food
   /// item declares a serving size > 1g.
@@ -748,7 +746,7 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
         children: [
           CupertinoScrollbar(
             controller: _scrollController,
-            thumbVisibility: _hasBlsMicronutrients,
+            thumbVisibility: false,
             thickness: 4,
             thicknessWhileDragging: 8,
             mainAxisMargin: 0,

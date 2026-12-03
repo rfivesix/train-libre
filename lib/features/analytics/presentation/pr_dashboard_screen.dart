@@ -1,3 +1,5 @@
+import '../../../widgets/common/app_scrollbar.dart';
+
 import 'dart:async';
 
 import 'package:flutter_lucide/flutter_lucide.dart';
@@ -708,22 +710,25 @@ class _PRDashboardScreenState extends State<PRDashboardScreen> {
         isLoading: _isLoading,
         isEmpty: false,
         extendBodyBehindAppBar: true,
-        child: SingleChildScrollView(
+        child: AppScrollbar(
           controller: PeriodScrollController.maybeOf(context),
-          padding: DesignConstants.screenPadding.copyWith(
-            top: topPadding + DesignConstants.spacingS,
-            bottom: DesignConstants.bottomContentSpacer,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AppSectionHeader(
-                title: l10n.analyticsNewBestPerformances,
-                isFirst: true,
-                action: _buildRecordTypeDropdown(context),
-              ),
-              bodyContent,
-            ],
+          builder: (context, scrollController) => SingleChildScrollView(
+            controller: scrollController,
+            padding: DesignConstants.screenPadding.copyWith(
+              top: topPadding + DesignConstants.spacingS,
+              bottom: DesignConstants.bottomContentSpacer,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppSectionHeader(
+                  title: l10n.analyticsNewBestPerformances,
+                  isFirst: true,
+                  action: _buildRecordTypeDropdown(context),
+                ),
+                bodyContent,
+              ],
+            ),
           ),
         ),
       ),

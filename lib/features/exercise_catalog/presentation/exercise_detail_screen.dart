@@ -1,3 +1,5 @@
+import '../../../widgets/common/app_scrollbar.dart';
+
 // lib/features/exercise_catalog/presentation/exercise_detail_screen.dart
 import 'package:material_ui/material_ui.dart';
 
@@ -623,8 +625,7 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
                                   l10n.estimatedOneRepMaxInfoDetailsTitle,
                               technicalExplanation:
                                   l10n.estimatedOneRepMaxInfoDetails,
-                              citationUrl:
-                                  "https://trainlibre.com/docs/features/intelligent-workouts/#evidence",
+                              citationUrl: "https://trainlibre.com/docs/features/intelligent-workouts/#evidence",
                             ),
                             const SizedBox(width: DesignConstants.spacingXS),
                           ],
@@ -741,56 +742,59 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
         if (entries.isEmpty) {
           return Center(child: Text(l10n.exerciseAnalyticsNoData));
         }
-        return ListView.builder(
-          padding: EdgeInsets.only(
-            top: topPadding,
-            bottom: DesignConstants.spacingXL,
-          ),
-          itemCount: entries.length,
-          itemBuilder: (context, index) {
-            final entry = entries[index];
-            final log = entry.log;
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ListTile(
-                  title: Text(
-                    log.routineName ?? l10n.freeWorkoutTitle,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  subtitle: Text(
-                    DateFormat.yMMMMd(locale).add_Hm().format(log.startTime),
-                  ),
-                  trailing: const Icon(LucideIcons.chevron_right),
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => WorkoutLogDetailScreen(logId: log.id!),
+        return AppScrollbar(
+          builder: (context, scrollController) => ListView.builder(
+            controller: scrollController,
+            padding: EdgeInsets.only(
+              top: topPadding,
+              bottom: DesignConstants.spacingXL,
+            ),
+            itemCount: entries.length,
+            itemBuilder: (context, index) {
+              final entry = entries[index];
+              final log = entry.log;
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ListTile(
+                    title: Text(
+                      log.routineName ?? l10n.freeWorkoutTitle,
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    subtitle: Text(
+                      DateFormat.yMMMMd(locale).add_Hm().format(log.startTime),
+                    ),
+                    trailing: const Icon(LucideIcons.chevron_right),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => WorkoutLogDetailScreen(logId: log.id!),
+                      ),
                     ),
                   ),
-                ),
-                WorkoutExerciseLogCard(
-                  exerciseName: _currentExercise.getLocalizedName(context),
-                  exercise: _currentExercise,
-                  sets: entry.sets,
-                  isEditMode: false,
-                  isCardio: _currentExercise.isCardio,
-                  showExerciseHeader: false,
-                  mask: ExerciseLogMask.forExercise(_currentExercise),
-                  bodyweightKg: _bodyweightKg,
-                  weightControllers: const {},
-                  repsControllers: const {},
-                  rirControllers: const {},
-                  exerciseNote: null,
-                  onEditNotes: (_) {},
-                  onDeleteExercise: (_) {},
-                  onAddSet: () {},
-                  onDeleteSet: (_) {},
-                  index: index,
-                ),
-                const Divider(height: 1),
-              ],
-            );
-          },
+                  WorkoutExerciseLogCard(
+                    exerciseName: _currentExercise.getLocalizedName(context),
+                    exercise: _currentExercise,
+                    sets: entry.sets,
+                    isEditMode: false,
+                    isCardio: _currentExercise.isCardio,
+                    showExerciseHeader: false,
+                    mask: ExerciseLogMask.forExercise(_currentExercise),
+                    bodyweightKg: _bodyweightKg,
+                    weightControllers: const {},
+                    repsControllers: const {},
+                    rirControllers: const {},
+                    exerciseNote: null,
+                    onEditNotes: (_) {},
+                    onDeleteExercise: (_) {},
+                    onAddSet: () {},
+                    onDeleteSet: (_) {},
+                    index: index,
+                  ),
+                  const Divider(height: 1),
+                ],
+              );
+            },
+          ),
         );
       },
     );

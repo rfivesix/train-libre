@@ -644,7 +644,7 @@ class _WaterStatisticsScreenState extends State<WaterStatisticsScreen> {
           if (hasNoData) {
             return CupertinoScrollbar(
               controller: scrollController,
-              thumbVisibility: true,
+              thumbVisibility: false,
               thickness: 4,
               thicknessWhileDragging: 8,
               child: SingleChildScrollView(
@@ -682,7 +682,7 @@ class _WaterStatisticsScreenState extends State<WaterStatisticsScreen> {
 
           return CupertinoScrollbar(
             controller: scrollController,
-            thumbVisibility: true,
+            thumbVisibility: false,
             thickness: 4,
             thicknessWhileDragging: 8,
             child: CustomScrollView(
