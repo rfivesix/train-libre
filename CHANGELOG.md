@@ -30,6 +30,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Updated Flutter dependency versions and generated documentation navigation.
 
 ### Fixed
+- Prevented the diary from briefly jumping when switching days while health and wellbeing data load.
 - Eliminated the ~2-second startup delay, frame-1 database placeholder flash, premature "No exercises found" flash, and redundant remote catalog update checks when opening `ExerciseCatalogScreen`, and removed the frame-1 database placeholder flash in `AddFoodScreen` and `GeneralFoodSelectionScreen`.
 - Preserved `targetRepMin` and `targetRepMax` across workout-to-routine sync, routine-from-workout creation, backup restore, share imports, and session restoration (formatting equal bounds as a single rep number rather than `N-N`), and allowed `SetTemplate.copyWith` to clear target fields back to `null`.
 - Kept workout exercise notes with their exercise when adding or removing sets, reordering exercises, and restoring an active workout.

@@ -135,8 +135,8 @@ class DiaryViewModel extends ChangeNotifier {
   Map<String, List<MacroEntry>> macroEntriesByMeal = {};
   List<MealEntry> mealEntries = [];
   Map<String, MealEntry> get mealEntriesById => {
-        for (final m in mealEntries) m.id: m,
-      };
+    for (final m in mealEntries) m.id: m,
+  };
   List<FluidEntry> fluidEntries = [];
   List<TrackedSupplement> trackedSupplements = [];
   Map<String, dynamic>? workoutSummary;
@@ -167,10 +167,14 @@ class DiaryViewModel extends ChangeNotifier {
 
   SleepDayOverviewData? get sleepOverview =>
       healthSyncCoordinator.sleepOverview;
+  SleepDayOverviewData? get previousSleepOverview =>
+      healthSyncCoordinator.previousSleepOverview;
   bool get isSleepWidgetLoading => healthSyncCoordinator.isSleepWidgetLoading;
   bool get sleepTrackingEnabled => healthSyncCoordinator.sleepTrackingEnabled;
 
   PulseAnalysisSummary? get pulseSummary => healthSyncCoordinator.pulseSummary;
+  PulseAnalysisSummary? get previousPulseSummary =>
+      healthSyncCoordinator.previousPulseSummary;
   bool get isPulseWidgetLoading => healthSyncCoordinator.isPulseWidgetLoading;
   bool get pulseTrackingEnabled => healthSyncCoordinator.pulseTrackingEnabled;
 
@@ -184,9 +188,9 @@ class DiaryViewModel extends ChangeNotifier {
     required this._supplementRepo,
     required this._workoutRepo,
     DateTime? initialDate,
-  })  : selectedDateNotifier = ValueNotifier(
-          resolveDiaryInitialDate(initialDate: initialDate),
-        ) {
+  }) : selectedDateNotifier = ValueNotifier(
+         resolveDiaryInitialDate(initialDate: initialDate),
+       ) {
     healthSyncCoordinator.addListener(notifyListeners);
     _extraNutrientSubscription = _prefsRepo.watchOverviewExtraNutrient().listen(
       (nutrient) {
@@ -249,42 +253,47 @@ class DiaryViewModel extends ChangeNotifier {
       },
     );
 
-    _macroEntriesSubscription =
-        _nutritionRepo.watchMacroEntriesForDate(diaryDate).listen((entries) {
-      _activeMacroEntries = entries;
-      _updateCalculatedState();
-    });
+    _macroEntriesSubscription = _nutritionRepo
+        .watchMacroEntriesForDate(diaryDate)
+        .listen((entries) {
+          _activeMacroEntries = entries;
+          _updateCalculatedState();
+        });
 
-    _mealEntriesSubscription =
-        _nutritionRepo.watchMealEntriesForDate(diaryDate).listen((meals) {
-      _activeMealEntries = meals;
-      _updateCalculatedState();
-    });
+    _mealEntriesSubscription = _nutritionRepo
+        .watchMealEntriesForDate(diaryDate)
+        .listen((meals) {
+          _activeMealEntries = meals;
+          _updateCalculatedState();
+        });
 
-    _fluidsSubscription =
-        _nutritionRepo.watchFluidEntriesForDate(diaryDate).listen((fluids) {
-      _activeFluids = fluids;
-      _updateCalculatedState();
-    });
+    _fluidsSubscription = _nutritionRepo
+        .watchFluidEntriesForDate(diaryDate)
+        .listen((fluids) {
+          _activeFluids = fluids;
+          _updateCalculatedState();
+        });
 
-    _supplementsSubscription =
-        _supplementRepo.watchSupplementsForDate(diaryDate).listen((supps) {
-      _activeSupplements = supps;
-      _updateCalculatedState();
-    });
+    _supplementsSubscription = _supplementRepo
+        .watchSupplementsForDate(diaryDate)
+        .listen((supps) {
+          _activeSupplements = supps;
+          _updateCalculatedState();
+        });
 
-    _supplementLogsSubscription =
-        _supplementRepo.watchSupplementLogsForDate(diaryDate).listen((logs) {
-      _activeSupplementLogs = logs;
-      _updateCalculatedState();
-    });
+    _supplementLogsSubscription = _supplementRepo
+        .watchSupplementLogsForDate(diaryDate)
+        .listen((logs) {
+          _activeSupplementLogs = logs;
+          _updateCalculatedState();
+        });
 
     _workoutsSubscription = _workoutRepo
         .watchWorkoutLogsForDateRange(diaryDate, diaryDate)
         .listen((workouts) {
-      _activeWorkouts = workouts;
-      _updateCalculatedState();
-    });
+          _activeWorkouts = workouts;
+          _updateCalculatedState();
+        });
 
     unawaited(syncHealthData());
   }
@@ -400,8 +409,8 @@ class DiaryViewModel extends ChangeNotifier {
           _activeGoals?.targetSteps ?? StepsSyncService.defaultStepsGoal;
 
       hasEverLoggedData = await _nutritionRepo.hasAnyDiaryEntries();
-      hasWeightMeasurementForSelectedDate =
-          await _nutritionRepo.hasWeightMeasurementForDate(selectedDate);
+      hasWeightMeasurementForSelectedDate = await _nutritionRepo
+          .hasWeightMeasurementForDate(selectedDate);
 
       isLoading = false;
       notifyListeners();

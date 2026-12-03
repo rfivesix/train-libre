@@ -34,10 +34,12 @@ class DiaryHealthSyncCoordinator extends ChangeNotifier {
   bool stepsTrackingEnabled = false;
 
   SleepDayOverviewData? sleepOverview;
+  SleepDayOverviewData? previousSleepOverview;
   bool isSleepWidgetLoading = false;
   bool sleepTrackingEnabled = false;
 
   PulseAnalysisSummary? pulseSummary;
+  PulseAnalysisSummary? previousPulseSummary;
   bool isPulseWidgetLoading = false;
   bool pulseTrackingEnabled = false;
 
@@ -50,11 +52,14 @@ class DiaryHealthSyncCoordinator extends ChangeNotifier {
     if (_loadedDate != day) {
       _loadedDate = day;
       stepsForSelectedDay = null;
+      // Retain the old cards only to reserve their height while this day loads.
+      previousSleepOverview = sleepOverview ?? previousSleepOverview;
+      previousPulseSummary = pulseSummary ?? previousPulseSummary;
       sleepOverview = null;
       pulseSummary = null;
       isStepsWidgetLoading = false;
-      isSleepWidgetLoading = false;
-      isPulseWidgetLoading = false;
+      isSleepWidgetLoading = true;
+      isPulseWidgetLoading = true;
       notifyListeners();
     }
 
@@ -75,27 +80,35 @@ class DiaryHealthSyncCoordinator extends ChangeNotifier {
     }
 
     await Future.wait([
-      loadSteps().timeout(const Duration(seconds: 25), onTimeout: () {
-        if (isCurrentLoad(date)) {
-          isStepsWidgetLoading = false;
-          notifyListeners();
-        }
-      }),
+      loadSteps().timeout(
+        const Duration(seconds: 25),
+        onTimeout: () {
+          if (isCurrentLoad(date)) {
+            isStepsWidgetLoading = false;
+            notifyListeners();
+          }
+        },
+      ),
       _loadSleepAndSyncIfDue(
         date,
         force: forceStepsRefresh,
         isCurrentLoad: isCurrentLoad,
-      ).timeout(const Duration(seconds: 15), onTimeout: () {
-        if (isCurrentLoad(date)) {
-          isSleepWidgetLoading = false;
-          notifyListeners();
-        }
-      }),
+      ).timeout(
+        const Duration(seconds: 15),
+        onTimeout: () {
+          if (isCurrentLoad(date)) {
+            isSleepWidgetLoading = false;
+            previousSleepOverview = null;
+            notifyListeners();
+          }
+        },
+      ),
       _loadPulseForDate(date, isCurrentLoad: isCurrentLoad).timeout(
         const Duration(seconds: 10),
         onTimeout: () {
           if (isCurrentLoad(date)) {
             isPulseWidgetLoading = false;
+            previousPulseSummary = null;
             notifyListeners();
           }
         },
@@ -170,6 +183,7 @@ class DiaryHealthSyncCoordinator extends ChangeNotifier {
       if (!isCurrentLoad(date)) return;
       if (!enabled) {
         sleepOverview = null;
+        previousSleepOverview = null;
         sleepTrackingEnabled = false;
         isSleepWidgetLoading = false;
         notifyListeners();
@@ -182,12 +196,14 @@ class DiaryHealthSyncCoordinator extends ChangeNotifier {
       if (!isCurrentLoad(date)) return;
 
       sleepOverview = overview;
+      previousSleepOverview = null;
       sleepTrackingEnabled = true;
       isSleepWidgetLoading = false;
       notifyListeners();
     } catch (e) {
       if (!isCurrentLoad(date)) return;
       isSleepWidgetLoading = false;
+      previousSleepOverview = null;
       notifyListeners();
     }
   }
@@ -201,6 +217,7 @@ class DiaryHealthSyncCoordinator extends ChangeNotifier {
       if (!isCurrentLoad(date)) return;
       if (!enabled) {
         pulseSummary = null;
+        previousPulseSummary = null;
         pulseTrackingEnabled = false;
         isPulseWidgetLoading = false;
         notifyListeners();
@@ -217,12 +234,14 @@ class DiaryHealthSyncCoordinator extends ChangeNotifier {
       if (!isCurrentLoad(date)) return;
 
       pulseSummary = summary;
+      previousPulseSummary = null;
       pulseTrackingEnabled = true;
       isPulseWidgetLoading = false;
       notifyListeners();
     } catch (e) {
       if (!isCurrentLoad(date)) return;
       isPulseWidgetLoading = false;
+      previousPulseSummary = null;
       notifyListeners();
     }
   }
@@ -236,8 +255,9 @@ class DiaryHealthSyncCoordinator extends ChangeNotifier {
     try {
       final prefs = await SharedPreferences.getInstance();
       final lastSyncStr = prefs.getString('last_steps_sync');
-      final lastSync =
-          lastSyncStr != null ? DateTime.tryParse(lastSyncStr) : null;
+      final lastSync = lastSyncStr != null
+          ? DateTime.tryParse(lastSyncStr)
+          : null;
 
       if (force ||
           lastSync == null ||
@@ -267,8 +287,9 @@ class DiaryHealthSyncCoordinator extends ChangeNotifier {
     try {
       final prefs = await SharedPreferences.getInstance();
       final lastSyncStr = prefs.getString('last_sleep_sync');
-      final lastSync =
-          lastSyncStr != null ? DateTime.tryParse(lastSyncStr) : null;
+      final lastSync = lastSyncStr != null
+          ? DateTime.tryParse(lastSyncStr)
+          : null;
 
       if (force ||
           lastSync == null ||

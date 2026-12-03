@@ -1045,7 +1045,6 @@ class DiaryScreenState extends State<_DiaryScreenContent> {
     return StreamBuilder<bool>(
       stream: _nutritionStatus,
       builder: (context, snapshot) => StreamBuilder<List<WellbeingEntry>>(
-        key: ValueKey(selectedDate),
         stream: _wellbeingDay,
         builder: (context, daySnapshot) => StreamBuilder<List<WellbeingEntry>>(
           stream: _wellbeingActive,
@@ -1055,7 +1054,10 @@ class DiaryScreenState extends State<_DiaryScreenContent> {
             snapshot.connectionState == ConnectionState.active
                 ? snapshot.data
                 : null,
-            daySnapshot,
+            // StreamBuilder retains the previous stream's data while waiting.
+            daySnapshot.connectionState == ConnectionState.active
+                ? daySnapshot
+                : const AsyncSnapshot.nothing(),
             activeSnapshot,
           ),
         ),
