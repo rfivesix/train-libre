@@ -1831,6 +1831,11 @@ class _WorkoutLogDetailScreenState extends State<WorkoutLogDetailScreen> {
                                                   context,
                                                   key,
                                                 ),
+                                            onDeleteNote: () async {
+                                              setState(() {
+                                                _exerciseNotes.remove(key);
+                                              });
+                                            },
                                             onDeleteExercise: (_) =>
                                                 _onDeleteExercise(key, sets),
                                             onAddSet: () {

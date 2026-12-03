@@ -17,7 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Added ongoing-symptom actions and a filterable wellbeing history, plus local backup and restore, database migration, translations and a user guide.
 
 ### Changed
-- Aligned the routine editor and view cards with the updated Live Workout layout, including rest and note `SetRowTile` controls, bold routine note styling with swipe-to-delete, updated `AddSetButton` and set-input typography, compact RPE picker buttons (`showRpePicker` with `+`/`-`/confirm), and consistent row alignment while keeping set deletion.
+- Aligned the routine editor/view and workout detail cards with the updated Live Workout layout, including rest and note `SetRowTile` controls, bold note styling with swipe-to-delete, updated `AddSetButton` and set-input typography, compact RPE picker buttons (`showRpePicker` with `+`/`-`/confirm), and consistent row alignment while keeping set deletion.
 - Removed the `-` button from `WorkoutKeyboardAccessoryBar` on both Live Workout and Routine Edit screens.
 - Added horizontal period swiping to wellbeing history and aligned the entry editor’s app bar with the app’s scroll-under transition.
 - Refined live workout header spacing and control typography, and aligned the compact iOS Live Activity set timer with the rest timer.

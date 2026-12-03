@@ -1,8 +1,8 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../generated/app_localizations.dart';
-import '../../../../services/experience_level_service.dart';
 import '../../../../services/unit_service.dart';
 import '../../../../services/theme_service.dart';
 import '../../domain/classification/exercise_log_mask.dart';
@@ -14,9 +14,12 @@ import '../../../../util/time_util.dart';
 import '../../../../widgets/common/platform_adaptive_pickers.dart'
     as adaptive_pickers;
 import '../../../../util/design_constants.dart';
+import 'log_mask_labels.dart';
+import 'rpe_picker.dart';
 import 'set_row_style.dart';
 import 'set_type_chip.dart';
 import 'set_type_menu.dart';
+import 'workout_keyboard_accessory_bar.dart';
 
 /// A single row representing a set within an exercise log.
 /// Supports both view mode and edit mode (via nullable text controllers).
@@ -57,14 +60,55 @@ class WorkoutLogSetRow extends StatelessWidget {
   /// True where the old flag was: distance in one column, duration in the other.
   bool get isCardio => mask.logsDistance && mask.logsDuration;
 
+  Widget _buildInputColumn({required int flex, required Widget child}) {
+    return Expanded(
+      flex: flex,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 3),
+        child: child,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final mask = this.mask.withSnapshotMode(setLog.progression.loadMode?.name);
     final setType = setLog.setType;
     final unitService = context.read<UnitService>();
-    final showsIntensity = context
-        .watch<ExperienceLevelService>()
-        .showsIntensity;
+    final showsIntensity = showsIntensityColumn(context, mask);
+    final keepIntensitySpacer =
+        isEditMode && keepsIntensityPlaceholder(context, mask);
+    final isLightMode = Theme.of(context).brightness == Brightness.light;
+    final primaryFlex = mask.logsDuration ? 3 : 2;
+    final secondaryFlex = mask.logsDuration ? 3 : 2;
+    const inputTextStyle = TextStyle(fontSize: 18, fontWeight: FontWeight.bold);
+    final hintStyle = TextStyle(
+      color: Colors.grey.withValues(alpha: 0.5),
+      fontSize: 18,
+    );
+
+    Future<void> openRpe() async {
+      final ctrl = rirController;
+      if (ctrl == null) return;
+      FocusManager.instance.primaryFocus?.unfocus();
+      final current = double.tryParse(ctrl.text.trim().replaceAll(',', '.'));
+      final result = await showRpePicker(
+        context,
+        value: current,
+        allowComplete: false,
+      );
+      if (result == null) return;
+      ctrl.text = result.value == null ? '' : formatRpe(result.value!);
+    }
+
+    final VoidCallback? nextToRpe =
+        (showsIntensity &&
+            !mask.logsDistance &&
+            isEditMode &&
+            rirController != null)
+        ? openRpe
+        : null;
 
     // View Values
     String val1Display, val2Display;
@@ -106,33 +150,66 @@ class WorkoutLogSetRow extends StatelessWidget {
         setLog.isMaxDurationPR ||
         setLog.isFastestPacePR;
 
+    Widget buildRpeTile(String display) => Tooltip(
+      message: l10n.rpeEffortTitle,
+      child: Material(
+        color: isLightMode
+            ? DesignConstants.summaryCardSecondaryLightMode
+            : DesignConstants.summaryCardDarkMode,
+        borderRadius: BorderRadius.circular(DesignConstants.borderRadiusS),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(DesignConstants.borderRadiusS),
+          onTap: (isEditMode && rirController != null) ? openRpe : null,
+          child: SizedBox(
+            width: 36,
+            height: 36,
+            child: Center(
+              child: display.isEmpty
+                  ? const Icon(LucideIcons.gauge, size: 22, color: Colors.grey)
+                  : Text(
+                      display,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+            ),
+          ),
+        ),
+      ),
+    );
+
     final rowContent = Row(
       children: [
         // 1. SET NUMBER
-        Expanded(
-          flex: 2,
-          child: Center(
-            child: onSetTypeChanged != null
-                ? SetTypeMenu(
-                    currentSetType: setType,
-                    enabled: isEditMode,
-                    onSetTypeChanged: onSetTypeChanged!,
-                    child: SetTypeChip(
+        SizedBox(
+          width: 44,
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: Padding(
+              padding: const EdgeInsets.only(left: 4),
+              child: onSetTypeChanged != null
+                  ? SetTypeMenu(
+                      currentSetType: setType,
+                      enabled: isEditMode,
+                      onSetTypeChanged: onSetTypeChanged!,
+                      child: SetTypeChip(
+                        setType: setType,
+                        setIndex: workingSetIndex,
+                      ),
+                    )
+                  : SetTypeChip(
                       setType: setType,
                       setIndex: workingSetIndex,
+                      onTap: isEditMode ? onSetTypeTap : null,
                     ),
-                  )
-                : SetTypeChip(
-                    setType: setType,
-                    setIndex: workingSetIndex,
-                    onTap: isEditMode ? onSetTypeTap : null,
-                  ),
+            ),
           ),
         ),
 
         // 2. INPUT 1: WEIGHT / ADDED WEIGHT / ASSISTANCE / DISTANCE
-        Expanded(
-          flex: isCardio ? 4 : 2,
+        _buildInputColumn(
+          flex: primaryFlex,
           child: !mask.showsPrimary
               ? const SizedBox.shrink()
               : isEditMode
@@ -144,157 +221,158 @@ class WorkoutLogSetRow extends StatelessWidget {
                     decimal: true,
                   ),
                   textInputAction: TextInputAction.next,
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: inputTextStyle,
                   decoration: setFieldDecoration(
                     context,
                     isEditable: true,
-                    hintText: "-",
+                    hintText: '-',
+                    hintStyle: hintStyle,
                   ),
                 )
               : Text(
                   val1Display,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: inputTextStyle,
                 ),
         ),
-        const SizedBox(width: 8),
 
         // 3. INPUT 2: REPS / TIME
-        Expanded(
-          flex: isCardio ? 4 : 2,
+        _buildInputColumn(
+          flex: secondaryFlex,
           child: !mask.showsSecondary
               ? const SizedBox.shrink()
               : isEditMode
-              ? TextFormField(
-                  controller: repsController,
-                  readOnly: mask.logsDuration,
-                  textAlign: TextAlign.center,
-                  keyboardType: TextInputType.number,
-                  inputFormatters: mask.logsDuration
-                      ? [TimerInputFormatter()]
-                      : null,
-                  textInputAction: TextInputAction.next,
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                  ),
-                  decoration: setFieldDecoration(
-                    context,
-                    isEditable: true,
-                    hintText: mask.logsDuration ? "00:00" : "-",
-                  ),
-                  onTap: mask.logsDuration
-                      ? () async {
-                          final currentSeconds =
-                              parsePauseDuration(repsController?.text ?? "") ??
-                              0;
-                          final newDuration = await adaptive_pickers
-                              .showAdaptiveDurationPicker(
-                                context: context,
-                                initialDuration: Duration(
-                                  seconds: currentSeconds,
-                                ),
-                                title: AppLocalizations.of(context)!
-                                    .durationLabel,
-                                allowClear: true,
-                              );
-                          if (newDuration != null) {
-                            final seconds = newDuration.inSeconds;
-                            repsController?.text = seconds > 0
-                                ? formatPauseDuration(seconds)
-                                : "";
+              ? WorkoutKeyboardNextAction(
+                  onNext: nextToRpe,
+                  child: TextFormField(
+                    controller: repsController,
+                    readOnly: mask.logsDuration,
+                    textAlign: TextAlign.center,
+                    keyboardType: TextInputType.number,
+                    inputFormatters: mask.logsDuration
+                        ? [TimerInputFormatter()]
+                        : [FilteringTextInputFormatter.digitsOnly],
+                    textInputAction: TextInputAction.next,
+                    style: inputTextStyle,
+                    decoration: setFieldDecoration(
+                      context,
+                      isEditable: true,
+                      hintText: mask.logsDuration ? '00:00' : '-',
+                      hintStyle: hintStyle,
+                    ),
+                    onTap: mask.logsDuration
+                        ? () async {
+                            final currentSeconds =
+                                parsePauseDuration(
+                                  repsController?.text ?? '',
+                                ) ??
+                                0;
+                            final newDuration = await adaptive_pickers
+                                .showAdaptiveDurationPicker(
+                                  context: context,
+                                  initialDuration: Duration(
+                                    seconds: currentSeconds,
+                                  ),
+                                  title: l10n.durationLabel,
+                                  allowClear: true,
+                                );
+                            if (newDuration != null) {
+                              final seconds = newDuration.inSeconds;
+                              repsController?.text = seconds > 0
+                                  ? formatPauseDuration(seconds)
+                                  : '';
+                            }
                           }
-                        }
-                      : null,
+                        : null,
+                  ),
                 )
               : Text(
                   val2Display,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: inputTextStyle,
                 ),
         ),
 
-        // 4. INPUT 3: RIR / INTENSITY
-        //
-        // Below "pro" the whole column goes, header included. A value logged
-        // earlier stays in the row's data and reappears with the column.
-        if (showsIntensity) ...[
-          const SizedBox(width: 8),
-          Expanded(
-            flex: 2,
-            child: isEditMode
-                ? TextFormField(
-                    controller: rirController,
-                    textAlign: TextAlign.center,
-                    keyboardType: const TextInputType.numberWithOptions(
-                      decimal: true,
+        // 4. INPUT 3: RPE / CARDIO INTENSITY
+        if (showsIntensity || keepIntensitySpacer)
+          if (mask.logsDistance && showsIntensity)
+            _buildInputColumn(
+              flex: 2,
+              child: isEditMode
+                  ? TextFormField(
+                      controller: rirController,
+                      textAlign: TextAlign.center,
+                      keyboardType: TextInputType.number,
+                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                      textInputAction: TextInputAction.done,
+                      onFieldSubmitted: (_) =>
+                          FocusManager.instance.primaryFocus?.unfocus(),
+                      style: inputTextStyle,
+                      decoration: setFieldDecoration(
+                        context,
+                        isEditable: true,
+                        hintText: '-',
+                        hintStyle: hintStyle,
+                      ),
+                    )
+                  : Text(
+                      setLog.rir?.toString() ?? '-',
+                      textAlign: TextAlign.center,
+                      style: inputTextStyle.copyWith(color: Colors.grey),
                     ),
-                    textInputAction: TextInputAction.done,
-                    onFieldSubmitted: (_) =>
-                        FocusManager.instance.primaryFocus?.unfocus(),
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
+            )
+          else
+            SizedBox(
+              width: 44,
+              child: !showsIntensity
+                  ? const SizedBox.shrink()
+                  : Center(
+                      child: (isEditMode && rirController != null)
+                          ? ListenableBuilder(
+                              listenable: rirController!,
+                              builder: (context, _) {
+                                final raw = rirController!.text.trim();
+                                final parsed = double.tryParse(
+                                  raw.replaceAll(',', '.'),
+                                );
+                                final display = parsed != null
+                                    ? formatRpe(parsed)
+                                    : raw;
+                                return buildRpeTile(display);
+                              },
+                            )
+                          : buildRpeTile(
+                              setLog.rpe != null
+                                  ? formatRpe(setLog.rpe!)
+                                  : (setLog.rir != null
+                                        ? formatRpe(10 - setLog.rir!)
+                                        : ''),
+                            ),
                     ),
-                    decoration: setFieldDecoration(
-                      context,
-                      isEditable: true,
-                      hintText: "-",
-                    ),
-                  )
-                : Text(
-                    mask.logsDistance
-                        ? (setLog.rir?.toString() ?? '-')
-                        : (setLog.rpe?.toString().replaceFirst(
-                                RegExp(r'\.0$'),
-                                '',
-                              ) ??
-                              (setLog.rir == null
-                                  ? '-'
-                                  : (10 - setLog.rir!).toString())),
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.grey,
-                    ),
-                  ),
-          ),
-        ],
+            ),
 
-        // 5. CHECKBOX / DELETE
-        Padding(
-          padding: const EdgeInsets.only(right: 8.0),
-          child: SizedBox(
+        // 5. DELETE (edit mode only)
+        if (isEditMode)
+          SizedBox(
             width: 48,
-            child: isEditMode
-                ? IconButton(
-                    tooltip: AppLocalizations.of(context)!.delete,
-                    icon: const Icon(
-                      LucideIcons.trash,
-                      color: DesignConstants.brandRedColor,
-                    ),
-                    onPressed: onDelete,
-                  )
-                : const SizedBox.shrink(),
+            child: IconButton(
+              padding: const EdgeInsets.only(right: 4),
+              alignment: Alignment.centerRight,
+              tooltip: l10n.delete,
+              icon: const Icon(
+                LucideIcons.trash,
+                color: DesignConstants.brandRedColor,
+              ),
+              onPressed: onDelete,
+            ),
           ),
-        ),
       ],
     );
 
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(vertical: 4.0),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           child: rowContent,
         ),
         if (showCurrentSetE1rm || hasPR)

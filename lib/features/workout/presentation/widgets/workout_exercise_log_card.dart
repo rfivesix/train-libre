@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../generated/app_localizations.dart';
-import '../../../../services/experience_level_service.dart';
 import '../../../../services/unit_service.dart';
+import '../../../../util/design_constants.dart';
 import '../../domain/models/set_log.dart';
 import '../../../exercise_catalog/domain/models/exercise.dart';
 import '../../../exercise_catalog/presentation/exercise_detail_screen.dart';
@@ -14,6 +14,7 @@ import 'workout_card.dart';
 import '../../domain/classification/exercise_log_mask.dart';
 import 'log_mask_labels.dart';
 import 'reorderable_set_list.dart';
+import 'set_row_style.dart';
 import 'workout_log_set_row.dart';
 
 import 'package:flutter_lucide/flutter_lucide.dart';
@@ -45,6 +46,7 @@ class WorkoutExerciseLogCard extends StatelessWidget {
   final String? exerciseNote;
   final int? pauseSeconds;
   final Function(String exerciseName) onEditNotes;
+  final Future<void> Function()? onDeleteNote;
   final VoidCallback? onEditPauseTime;
   final Function(String exerciseName) onDeleteExercise;
   final VoidCallback onAddSet;
@@ -86,6 +88,7 @@ class WorkoutExerciseLogCard extends StatelessWidget {
     required this.exerciseNote,
     this.pauseSeconds,
     required this.onEditNotes,
+    this.onDeleteNote,
     this.onEditPauseTime,
     required this.onDeleteExercise,
     required this.onAddSet,
@@ -117,46 +120,115 @@ class WorkoutExerciseLogCard extends StatelessWidget {
     return null;
   }
 
-  Widget _buildPauseTimerRow({
+  Widget _buildDetailsSection(
+    BuildContext context, {
     required int? pauseSeconds,
     required AppLocalizations l10n,
-    required TextTheme textTheme,
-    required ColorScheme colorScheme,
-    VoidCallback? onTap,
+    required ThemeData theme,
+    required String? exerciseNote,
+    required bool hasExerciseNote,
   }) {
-    final textColor = textTheme.titleLarge?.color ?? colorScheme.onSurface;
-    final content = Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
+    final pause = pauseSeconds != null && pauseSeconds > 0
+        ? _formatPauseTime(pauseSeconds)
+        : l10n.timerOffLabel;
+
+    final noteContent = Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10),
       child: Row(
-        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(LucideIcons.timer, size: 20, color: textColor),
-          const SizedBox(width: 8),
-          Text(
-            pauseSeconds != null && pauseSeconds > 0
-                ? _formatPauseTime(pauseSeconds)
-                : l10n.timerOffLabel.toUpperCase(),
-            style: textTheme.bodyMedium?.copyWith(
-              color: textColor,
-              fontWeight: FontWeight.w700,
+          Icon(
+            LucideIcons.sticky_note,
+            size: 20,
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              exerciseNote ?? '',
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.brightness == Brightness.dark
+                    ? Colors.white
+                    : Colors.black,
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
         ],
       ),
     );
-    if (onTap == null) return content;
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(8),
-      child: content,
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              _HistoryExerciseAction(
+                icon: LucideIcons.timer,
+                label: pause,
+                onTap: isEditMode ? onEditPauseTime : null,
+              ),
+              if (isEditMode)
+                _HistoryExerciseAction(
+                  icon: LucideIcons.sticky_note_plus,
+                  label: l10n.wbNote,
+                  onTap: () => onEditNotes(exerciseName),
+                ),
+            ],
+          ),
+          if (hasExerciseNote)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: isEditMode
+                  ? Dismissible(
+                      key: ValueKey(
+                        'history_note_${index}_${exerciseName}_$exerciseNote',
+                      ),
+                      direction: DismissDirection.endToStart,
+                      confirmDismiss: (_) async {
+                        await onDeleteNote?.call();
+                        return false;
+                      },
+                      background: Container(
+                        alignment: Alignment.centerRight,
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        decoration: BoxDecoration(
+                          color: DesignConstants.brandRedColor,
+                          borderRadius: BorderRadius.circular(
+                            DesignConstants.borderRadiusS,
+                          ),
+                        ),
+                        child: Text(
+                          l10n.delete,
+                          style: const TextStyle(color: Colors.white),
+                        ),
+                      ),
+                      child: InkWell(
+                        onTap: () => onEditNotes(exerciseName),
+                        borderRadius: BorderRadius.circular(
+                          DesignConstants.borderRadiusS,
+                        ),
+                        child: noteContent,
+                      ),
+                    )
+                  : noteContent,
+            ),
+        ],
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final textTheme = Theme.of(context).textTheme;
-    final colorScheme = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final textTheme = theme.textTheme;
+    final colorScheme = theme.colorScheme;
     final trimmedNote = exerciseNote?.trim();
     final hasExerciseNote = trimmedNote?.isNotEmpty == true;
     final effectivePause = _effectivePauseSeconds;
@@ -243,10 +315,7 @@ class WorkoutExerciseLogCard extends StatelessWidget {
         children: [
           if (showExerciseHeader)
             Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 16.0,
-                vertical: 8.0,
-              ),
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 2),
               child: Row(
                 children: [
                   Expanded(
@@ -337,73 +406,13 @@ class WorkoutExerciseLogCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       if (showExerciseHeader)
-                        Builder(
-                          builder: (context) {
-                            final timerRow = _buildPauseTimerRow(
-                              pauseSeconds: effectivePause,
-                              l10n: l10n,
-                              textTheme: textTheme,
-                              colorScheme: colorScheme,
-                              onTap: isEditMode ? onEditPauseTime : null,
-                            );
-                            final noteText = Text(
-                              hasExerciseNote
-                                  ? trimmedNote!
-                                  : l10n.workoutNoteAddHint,
-                              maxLines: hasExerciseNote ? null : 1,
-                              overflow: hasExerciseNote
-                                  ? TextOverflow.visible
-                                  : TextOverflow.ellipsis,
-                              style: textTheme.bodyMedium?.copyWith(
-                                color: colorScheme.onSurfaceVariant,
-                              ),
-                            );
-                            final noteRow = isEditMode
-                                ? InkWell(
-                                    onTap: () => onEditNotes(exerciseName),
-                                    borderRadius: BorderRadius.circular(8),
-                                    child: Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                        vertical: 4,
-                                      ),
-                                      child: noteText,
-                                    ),
-                                  )
-                                : Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      vertical: 4,
-                                    ),
-                                    child: noteText,
-                                  );
-
-                            return Padding(
-                              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-                              child: hasExerciseNote
-                                  ? Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        noteRow,
-                                        const SizedBox(height: 2),
-                                        timerRow,
-                                      ],
-                                    )
-                                  : isEditMode
-                                  ? Row(
-                                      children: [
-                                        timerRow,
-                                        const SizedBox(width: 16),
-                                        Expanded(
-                                          child: Align(
-                                            alignment: Alignment.centerRight,
-                                            child: noteRow,
-                                          ),
-                                        ),
-                                      ],
-                                    )
-                                  : timerRow,
-                            );
-                          },
+                        _buildDetailsSection(
+                          context,
+                          pauseSeconds: effectivePause,
+                          l10n: l10n,
+                          theme: theme,
+                          exerciseNote: trimmedNote,
+                          hasExerciseNote: hasExerciseNote,
                         ),
 
                       // Header Row
@@ -428,47 +437,95 @@ class WorkoutExerciseLogCard extends StatelessWidget {
                                   );
                                   final secondary =
                                       LogMaskLabels.secondaryHeader(mask, l10n);
-                                  final wide =
-                                      mask.logsDistance || mask.logsDuration;
-                                  return Row(
-                                    children: [
-                                      _buildHeader(l10n.setLabel, flex: 2),
-                                      if (primary != null)
-                                        _buildHeader(
-                                          primary,
-                                          flex: wide ? 4 : 2,
-                                        )
-                                      else
-                                        Expanded(
-                                          flex: wide ? 4 : 2,
-                                          child: const SizedBox.shrink(),
+                                  final primaryFlex = mask.logsDuration ? 3 : 2;
+                                  final secondaryFlex = mask.logsDuration
+                                      ? 3
+                                      : 2;
+                                  final showsIntensity = showsIntensityColumn(
+                                    context,
+                                    mask,
+                                  );
+                                  final keepIntensitySpacer =
+                                      isEditMode &&
+                                      keepsIntensityPlaceholder(context, mask);
+                                  final headerStyle = TextStyle(
+                                    color: Colors.grey[600],
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.bold,
+                                  );
+                                  return Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 12,
+                                    ),
+                                    child: Row(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        SizedBox(
+                                          width: 44,
+                                          child: Align(
+                                            alignment: Alignment.centerLeft,
+                                            child: Padding(
+                                              padding: const EdgeInsets.only(
+                                                left: 4,
+                                              ),
+                                              child: SizedBox(
+                                                width: 36,
+                                                child: FittedBox(
+                                                  fit: BoxFit.scaleDown,
+                                                  child: Text(
+                                                    l10n.setLabel,
+                                                    style: headerStyle,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
                                         ),
-                                      const SizedBox(width: 8),
-                                      if (secondary != null)
-                                        _buildHeader(
-                                          secondary,
-                                          flex: wide ? 4 : 2,
-                                        )
-                                      else
-                                        Expanded(
-                                          flex: wide ? 4 : 2,
-                                          child: const SizedBox.shrink(),
-                                        ),
-                                      // Same level as the rows below, so the
-                                      // column is present or absent as a whole.
-                                      if (context
-                                          .watch<ExperienceLevelService>()
-                                          .showsIntensity) ...[
-                                        const SizedBox(width: 8),
-                                        _buildHeader(
+                                        if (primary != null)
+                                          _buildHeader(
+                                            primary,
+                                            flex: primaryFlex,
+                                          )
+                                        else
+                                          Expanded(
+                                            flex: primaryFlex,
+                                            child: const SizedBox.shrink(),
+                                          ),
+                                        if (secondary != null)
+                                          _buildHeader(
+                                            secondary,
+                                            flex: secondaryFlex,
+                                          )
+                                        else
+                                          Expanded(
+                                            flex: secondaryFlex,
+                                            child: const SizedBox.shrink(),
+                                          ),
+                                        if (showsIntensity)
                                           mask.logsDistance
-                                              ? l10n.cardioIntensityShortLabel
-                                              : 'RPE',
-                                          flex: 2,
-                                        ),
+                                              ? _buildHeader(
+                                                  l10n.cardioIntensityShortLabel,
+                                                  flex: 2,
+                                                )
+                                              : SizedBox(
+                                                  width: 44,
+                                                  child: Center(
+                                                    child: FittedBox(
+                                                      fit: BoxFit.scaleDown,
+                                                      child: Text(
+                                                        'RPE',
+                                                        style: headerStyle,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                )
+                                        else if (keepIntensitySpacer)
+                                          const SizedBox(width: 44),
+                                        if (isEditMode)
+                                          const SizedBox(width: 48),
                                       ],
-                                      const SizedBox(width: 48),
-                                    ],
+                                    ),
                                   );
                                 },
                               ),
@@ -515,13 +572,20 @@ class WorkoutExerciseLogCard extends StatelessWidget {
                                 },
                               ),
 
-                              if (isEditMode)
+                              if (isEditMode) ...[
+                                const SizedBox(
+                                  height: DesignConstants.spacingS,
+                                ),
                                 Padding(
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: 16.0,
                                   ),
-                                  child: AddSetButton(onPressed: onAddSet),
+                                  child: AddSetButton(
+                                    labelStyle: workoutActionTextStyle(context),
+                                    onPressed: onAddSet,
+                                  ),
                                 ),
+                              ],
                             ],
                           ),
                         ),
@@ -537,17 +601,56 @@ class WorkoutExerciseLogCard extends StatelessWidget {
   Widget _buildHeader(String text, {required int flex}) {
     return Expanded(
       flex: flex,
-      child: Center(
-        child: Text(
-          text,
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            color: Colors.grey[600],
-            fontSize: 12,
-            fontWeight: FontWeight.bold,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 3),
+        child: Center(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              text,
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              style: TextStyle(
+                color: Colors.grey[600],
+                fontSize: 12,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
           ),
         ),
       ),
     );
+  }
+}
+
+class _HistoryExerciseAction extends StatelessWidget {
+  const _HistoryExerciseAction({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final tile = SetRowTile(
+      width: null,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 20),
+            const SizedBox(width: 8),
+            Text(label, style: workoutActionTextStyle(context)),
+          ],
+        ),
+      ),
+    );
+    if (onTap == null) return tile;
+    return GestureDetector(onTap: onTap, child: tile);
   }
 }
