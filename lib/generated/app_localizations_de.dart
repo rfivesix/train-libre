@@ -7744,9 +7744,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Automatische Trainingsprogression aus';
 
   @override
-  String get workoutKeyboardInsertHyphen => 'Minuszeichen einfügen';
-
-  @override
   String get workoutKeyboardNextField => 'Zum nächsten Feld wechseln';
 
   @override
@@ -10351,4 +10348,20 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get exerciseDetailTabHowTo => 'So geht’s';
+
+  @override
+  String get repModeReps => 'Wiederholungen';
+
+  @override
+  String get repModeRange => 'Wiederholungsbereich';
+
+  @override
+  String get repRangeShortLabel => 'Wdh-Bereich';
+
+  @override
+  String get repRangeSeparator => 'bis';
+
+  @override
+  String get repRangeInvalidError =>
+      'Mindestwiederholungen dürfen nicht größer als Maximalwiederholungen sein.';
 }

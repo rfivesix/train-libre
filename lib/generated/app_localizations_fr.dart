@@ -7806,9 +7806,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get progressionToggleDisabled => 'Progression automatique désactivée';
 
   @override
-  String get workoutKeyboardInsertHyphen => 'Insérer un signe moins';
-
-  @override
   String get workoutKeyboardNextField => 'Passer au champ suivant';
 
   @override
@@ -10425,4 +10422,20 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get exerciseDetailTabHowTo => 'Instructions';
+
+  @override
+  String get repModeReps => 'Répétitions';
+
+  @override
+  String get repModeRange => 'Plage de rép.';
+
+  @override
+  String get repRangeShortLabel => 'Plage';
+
+  @override
+  String get repRangeSeparator => 'à';
+
+  @override
+  String get repRangeInvalidError =>
+      'Le minimum de répétitions ne peut pas dépasser le maximum.';
 }

@@ -735,6 +735,7 @@ extension WorkoutLoggingQueries on WorkoutLocalDataSource {
 
           // Templates
           for (final t in re.setTemplates) {
+            final parsed = parseRepRange(t.targetReps);
             await dbInstance
                 .into(dbInstance.routineSetTemplates)
                 .insert(
@@ -745,8 +746,8 @@ extension WorkoutLoggingQueries on WorkoutLocalDataSource {
                     targetWeight: drift.Value(t.targetWeight),
                     targetRir: drift.Value(t.targetRir),
                     targetRpe: drift.Value(t.targetRpe),
-                    targetRepMin: drift.Value(t.targetRepMin),
-                    targetRepMax: drift.Value(t.targetRepMax),
+                    targetRepMin: drift.Value(t.targetRepMin ?? parsed?.min),
+                    targetRepMax: drift.Value(t.targetRepMax ?? parsed?.max),
                   ),
                 );
           }

@@ -998,6 +998,8 @@ extension RoutinesQueries on WorkoutLocalDataSource {
                   targetWeight: drift.Value(t.targetWeight),
                   targetRir: drift.Value(t.targetRir),
                   targetRpe: drift.Value(t.targetRpe),
+                  targetRepMin: drift.Value(t.targetRepMin),
+                  targetRepMax: drift.Value(t.targetRepMax),
                   createdAt: drift.Value(t.createdAt),
                   updatedAt: drift.Value(t.updatedAt),
                 ),
@@ -1036,6 +1038,8 @@ extension RoutinesQueries on WorkoutLocalDataSource {
         final setLog = completedSets[i];
 
         String? targetReps;
+        int? targetRepMin;
+        int? targetRepMax;
         double? targetWeight;
         int? targetRir;
         double? targetRpe;
@@ -1043,6 +1047,9 @@ extension RoutinesQueries on WorkoutLocalDataSource {
         if (originalTemplates.isNotEmpty) {
           final lastTemplate = originalTemplates.last;
           targetReps = lastTemplate.targetReps;
+          final parsed = parseRepRange(targetReps);
+          targetRepMin = lastTemplate.targetRepMin ?? parsed?.min;
+          targetRepMax = lastTemplate.targetRepMax ?? parsed?.max;
           targetWeight = lastTemplate.targetWeight;
           targetRir = lastTemplate.targetRir;
           targetRpe = lastTemplate.targetRpe;
@@ -1061,6 +1068,8 @@ extension RoutinesQueries on WorkoutLocalDataSource {
                 targetWeight: drift.Value(targetWeight),
                 targetRir: drift.Value(targetRir),
                 targetRpe: drift.Value(targetRpe),
+                targetRepMin: drift.Value(targetRepMin),
+                targetRepMax: drift.Value(targetRepMax),
               ),
             );
 
@@ -1175,6 +1184,9 @@ extension RoutinesQueries on WorkoutLocalDataSource {
           }
 
           final targetReps = setLog.reps?.toString();
+          final repVal = (setLog.reps != null && setLog.reps! > 0)
+              ? setLog.reps
+              : null;
           final targetWeight = setLog.weight;
           final targetRir = setLog.rir;
           final targetRpe = setLog.rpe;
@@ -1189,6 +1201,8 @@ extension RoutinesQueries on WorkoutLocalDataSource {
                   targetWeight: drift.Value(targetWeight),
                   targetRir: drift.Value(targetRir),
                   targetRpe: drift.Value(targetRpe),
+                  targetRepMin: drift.Value(repVal),
+                  targetRepMax: drift.Value(repVal),
                 ),
               );
         }

@@ -7757,9 +7757,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get progressionToggleDisabled => 'Automatische progressie uit';
 
   @override
-  String get workoutKeyboardInsertHyphen => 'Minteken invoegen';
-
-  @override
   String get workoutKeyboardNextField => 'Naar het volgende veld';
 
   @override
@@ -10367,4 +10364,20 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get exerciseDetailTabHowTo => 'Zo werkt het';
+
+  @override
+  String get repModeReps => 'Herhalingen';
+
+  @override
+  String get repModeRange => 'Herhalingsbereik';
+
+  @override
+  String get repRangeShortLabel => 'Bereik';
+
+  @override
+  String get repRangeSeparator => 'tot';
+
+  @override
+  String get repRangeInvalidError =>
+      'Minimale herhalingen mogen niet hoger zijn dan maximale herhalingen.';
 }

@@ -13480,12 +13480,6 @@ abstract class AppLocalizations {
   /// **'Automatic progression off'**
   String get progressionToggleDisabled;
 
-  /// No description provided for @workoutKeyboardInsertHyphen.
-  ///
-  /// In en, this message translates to:
-  /// **'Insert minus sign'**
-  String get workoutKeyboardInsertHyphen;
-
   /// No description provided for @workoutKeyboardNextField.
   ///
   /// In en, this message translates to:
@@ -18112,6 +18106,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How to'**
   String get exerciseDetailTabHowTo;
+
+  /// No description provided for @repModeReps.
+  ///
+  /// In en, this message translates to:
+  /// **'Reps'**
+  String get repModeReps;
+
+  /// No description provided for @repModeRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Rep range'**
+  String get repModeRange;
+
+  /// No description provided for @repRangeShortLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rep range'**
+  String get repRangeShortLabel;
+
+  /// No description provided for @repRangeSeparator.
+  ///
+  /// In en, this message translates to:
+  /// **'to'**
+  String get repRangeSeparator;
+
+  /// No description provided for @repRangeInvalidError.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum reps cannot exceed maximum reps.'**
+  String get repRangeInvalidError;
 }
 
 class _AppLocalizationsDelegate

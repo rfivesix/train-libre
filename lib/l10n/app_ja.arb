@@ -3258,7 +3258,6 @@
   "progressionPolicy": "セットの進行方法",
   "progressionToggleEnabled": "自動進行をオン",
   "progressionToggleDisabled": "自動進行をオフ",
-  "workoutKeyboardInsertHyphen": "マイナス記号を挿入",
   "workoutKeyboardNextField": "次の入力欄へ移動",
   "workoutKeyboardClose": "キーボードを閉じる",
   "progressionSetOutcome": "セットの扱い",
@@ -4132,5 +4131,10 @@
   "wbApproximateShort": "約",
   "exerciseDetailTabSummary": "概要",
   "exerciseDetailTabHistory": "履歴",
-  "exerciseDetailTabHowTo": "やり方"
+  "exerciseDetailTabHowTo": "やり方",
+  "repModeReps": "レップ数",
+  "repModeRange": "レップ範囲",
+  "repRangeShortLabel": "レップ範囲",
+  "repRangeSeparator": "〜",
+  "repRangeInvalidError": "最小レップ数は最大レップ数を超えることはできません。"
 }

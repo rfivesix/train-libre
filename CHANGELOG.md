@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [1.8.0-beta.1] - 2026-12-02
 
 ### Added
+- Added a Reps / Rep Range selector (`PlatformAdaptivePopupMenu`) on routine exercise rep headers with dual `min` / `max` inputs in edit mode, compact `min-max` display in view mode, and preserved rep-range bounds when toggling between modes before saving.
 - Added horizontal swiping between statistics periods, keeping the current rolling window between the adjacent calendar periods.
 - Added Swedish App Store and Google Play listing metadata.
 - Added complete Swedish (`sv`) app localization (`app_sv.arb`), including base-food language selection (`settingsBaseFoodLanguageSwedish`), manual training plan text, 24-hour pickers, Swedish carb abbreviations, iOS `InfoPlist.strings` and Live Activity strings, and Android widget strings.
@@ -16,6 +17,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Added ongoing-symptom actions and a filterable wellbeing history, plus local backup and restore, database migration, translations and a user guide.
 
 ### Changed
+- Aligned the routine editor and view cards with the updated Live Workout layout, including rest and note `SetRowTile` controls, bold routine note styling with swipe-to-delete, updated `AddSetButton` and set-input typography, compact RPE picker buttons (`showRpePicker` with `+`/`-`/confirm), and consistent row alignment while keeping set deletion.
+- Removed the `-` button from `WorkoutKeyboardAccessoryBar` on both Live Workout and Routine Edit screens.
 - Added horizontal period swiping to wellbeing history and aligned the entry editor’s app bar with the app’s scroll-under transition.
 - Refined live workout header spacing and control typography, and aligned the compact iOS Live Activity set timer with the rest timer.
 - Updated the live workout header with compact rest and note controls. Add multiple notes per exercise, change their type from the note icon, and remove individual notes by swiping.
@@ -25,6 +28,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Updated Flutter dependency versions and generated documentation navigation.
 
 ### Fixed
+- Preserved `targetRepMin` and `targetRepMax` across workout-to-routine sync, routine-from-workout creation, backup restore, share imports, and session restoration (formatting equal bounds as a single rep number rather than `N-N`), and allowed `SetTemplate.copyWith` to clear target fields back to `null`.
 - Kept workout exercise notes with their exercise when adding or removing sets, reordering exercises, and restoring an active workout.
 - Localized the exercise detail tabs across supported languages.
 - Restored editing workout exercise notes by preserving the selected note type when opening its editor.

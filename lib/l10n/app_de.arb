@@ -3257,7 +3257,6 @@
   "progressionPolicy": "Satzprogression",
   "progressionToggleEnabled": "Automatische Trainingsprogression an",
   "progressionToggleDisabled": "Automatische Trainingsprogression aus",
-  "workoutKeyboardInsertHyphen": "Minuszeichen einfügen",
   "workoutKeyboardNextField": "Zum nächsten Feld wechseln",
   "workoutKeyboardClose": "Tastatur schließen",
   "progressionSetOutcome": "Satz gewertet als",
@@ -4132,5 +4131,10 @@
   "wbApproximateShort": "ca.",
   "exerciseDetailTabSummary": "Zusammenfassung",
   "exerciseDetailTabHistory": "Historie",
-  "exerciseDetailTabHowTo": "So geht’s"
+  "exerciseDetailTabHowTo": "So geht’s",
+  "repModeReps": "Wiederholungen",
+  "repModeRange": "Wiederholungsbereich",
+  "repRangeShortLabel": "Wdh-Bereich",
+  "repRangeSeparator": "bis",
+  "repRangeInvalidError": "Mindestwiederholungen dürfen nicht größer als Maximalwiederholungen sein."
 }

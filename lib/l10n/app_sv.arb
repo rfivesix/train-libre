@@ -3610,7 +3610,6 @@
   "progressionPolicy": "Setprogression",
   "progressionToggleEnabled": "Automatisk progression på",
   "progressionToggleDisabled": "Automatisk progression av",
-  "workoutKeyboardInsertHyphen": "Infoga minustecken",
   "workoutKeyboardNextField": "Gå till nästa fält",
   "workoutKeyboardClose": "Stäng tangentbord",
   "progressionSetOutcome": "Räkna set som",
@@ -4690,5 +4689,10 @@
   "wbApproximateShort": "ca",
   "exerciseDetailTabSummary": "Sammanfattning",
   "exerciseDetailTabHistory": "Historik",
-  "exerciseDetailTabHowTo": "Så gör du"
+  "exerciseDetailTabHowTo": "Så gör du",
+  "repModeReps": "Repetitioner",
+  "repModeRange": "Repetitionsintervall",
+  "repRangeShortLabel": "Intervall",
+  "repRangeSeparator": "till",
+  "repRangeInvalidError": "Minsta antal repetitioner får inte överstiga högsta."
 }

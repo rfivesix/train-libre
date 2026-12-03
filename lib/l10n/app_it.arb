@@ -3258,7 +3258,6 @@
   "progressionPolicy": "Progressione delle serie",
   "progressionToggleEnabled": "Progressione automatica attiva",
   "progressionToggleDisabled": "Progressione automatica disattivata",
-  "workoutKeyboardInsertHyphen": "Inserisci il segno meno",
   "workoutKeyboardNextField": "Vai al campo successivo",
   "workoutKeyboardClose": "Chiudi la tastiera",
   "progressionSetOutcome": "Valuta la serie come",
@@ -4132,5 +4131,10 @@
   "wbApproximateShort": "circa",
   "exerciseDetailTabSummary": "Riepilogo",
   "exerciseDetailTabHistory": "Cronologia",
-  "exerciseDetailTabHowTo": "Come si fa"
+  "exerciseDetailTabHowTo": "Come si fa",
+  "repModeReps": "Ripetizioni",
+  "repModeRange": "Intervallo rip.",
+  "repRangeShortLabel": "Intervallo",
+  "repRangeSeparator": "a",
+  "repRangeInvalidError": "Le ripetizioni minime non possono superare quelle massime."
 }

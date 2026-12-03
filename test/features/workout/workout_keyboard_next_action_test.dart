@@ -18,6 +18,7 @@ void main() {
       ])),
     ));
     await tester.pumpAndSettle();
+    expect(find.text('-'), findsNothing);
     await tester.tap(find.byIcon(LucideIcons.chevron_right));
     await tester.pump();
     expect(invoked, isTrue);

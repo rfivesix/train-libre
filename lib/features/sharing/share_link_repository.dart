@@ -14,6 +14,7 @@ import '../workout/domain/models/manual_training_plan.dart';
 import '../workout/domain/models/routine.dart';
 import '../workout/domain/models/set_template.dart';
 import '../workout/domain/models/set_log.dart';
+import '../workout/domain/parsers/rep_range_parser.dart';
 import 'share_link_codec.dart';
 
 class ShareLinkRepository {
@@ -241,14 +242,23 @@ class ShareLinkRepository {
       }
       final templates = (row['sets'] as List).map((raw) {
         final set = Map<String, dynamic>.from(raw as Map);
+        final rawReps = set['reps'] as String?;
+        final resolvedRange = resolveRepRange(
+          targetReps: rawReps,
+          targetRepMin: set['repMin'] as int?,
+          targetRepMax: set['repMax'] as int?,
+        );
+        final canonicalReps = resolvedRange != null
+            ? formatRepTarget(min: resolvedRange.min, max: resolvedRange.max)
+            : rawReps;
         return SetTemplate(
           setType: set['type'] as String? ?? 'normal',
-          targetReps: set['reps'] as String?,
+          targetReps: canonicalReps,
           targetWeight: (set['weight'] as num?)?.toDouble(),
           targetRir: (set['rir'] as num?)?.toInt(),
           targetRpe: (set['rpe'] as num?)?.toDouble(),
-          targetRepMin: set['repMin'] as int?,
-          targetRepMax: set['repMax'] as int?,
+          targetRepMin: resolvedRange?.min,
+          targetRepMax: resolvedRange?.max,
         );
       }).toList();
       await source.replaceSetTemplatesForExercise(entry.id!, templates);

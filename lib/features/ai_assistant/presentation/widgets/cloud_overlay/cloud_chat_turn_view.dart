@@ -626,7 +626,9 @@ class CloudChatTurnView extends StatelessWidget {
             final reps =
                 raw['reps'] ??
                 (raw['repMin'] != null
-                    ? '${raw['repMin']}-${raw['repMax']}'
+                    ? (raw['repMax'] == null || raw['repMin'] == raw['repMax']
+                          ? '${raw['repMin']}'
+                          : '${raw['repMin']}-${raw['repMax']}')
                     : null);
             final weight = raw['weight'];
             return [
@@ -665,7 +667,10 @@ class CloudChatTurnView extends StatelessWidget {
                             final reps =
                                 set['reps'] ??
                                 (set['repMin'] != null
-                                    ? '${set['repMin']}-${set['repMax']}'
+                                    ? (set['repMax'] == null ||
+                                              set['repMin'] == set['repMax']
+                                          ? '${set['repMin']}'
+                                          : '${set['repMin']}-${set['repMax']}')
                                     : null);
                             return [
                               reps?.toString(),

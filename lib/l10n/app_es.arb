@@ -3604,7 +3604,6 @@
   "progressionPolicy": "Progresión por serie",
   "progressionToggleEnabled": "Progresión automática activada",
   "progressionToggleDisabled": "Progresión automática desactivada",
-  "workoutKeyboardInsertHyphen": "Insertar signo menos",
   "workoutKeyboardNextField": "Ir al siguiente campo",
   "workoutKeyboardClose": "Cerrar teclado",
   "progressionSetOutcome": "Registrar la serie como",
@@ -4623,5 +4622,10 @@
   "wbApproximateShort": "aprox.",
   "exerciseDetailTabSummary": "Resumen",
   "exerciseDetailTabHistory": "Historial",
-  "exerciseDetailTabHowTo": "Cómo hacerlo"
+  "exerciseDetailTabHowTo": "Cómo hacerlo",
+  "repModeReps": "Repeticiones",
+  "repModeRange": "Rango de reps",
+  "repRangeShortLabel": "Rango",
+  "repRangeSeparator": "a",
+  "repRangeInvalidError": "Las repeticiones mínimas no pueden superar a las máximas."
 }

@@ -43,3 +43,31 @@ RepRange? parseRepRange(String? input) {
 
   return (min: minVal, max: maxVal);
 }
+
+/// Formats positive [min] and [max] repetition targets into canonical storage
+/// text (`"8-12"` for a range, `"10"` for a single value, or `null` if empty).
+String? formatRepTarget({int? min, int? max}) {
+  final validMin = (min != null && min > 0) ? min : null;
+  final validMax = (max != null && max > 0) ? max : null;
+  if (validMin == null && validMax == null) return null;
+  if (validMin != null && validMax != null) {
+    if (validMin > validMax) return null;
+    return validMin == validMax ? '$validMin' : '$validMin-$validMax';
+  }
+  return '${validMin ?? validMax}';
+}
+
+/// Resolves a [RepRange] from explicit bounds first, falling back to [targetReps].
+RepRange? resolveRepRange({
+  String? targetReps,
+  int? targetRepMin,
+  int? targetRepMax,
+}) {
+  if (targetRepMin != null &&
+      targetRepMax != null &&
+      targetRepMin > 0 &&
+      targetRepMax >= targetRepMin) {
+    return (min: targetRepMin, max: targetRepMax);
+  }
+  return parseRepRange(targetReps);
+}

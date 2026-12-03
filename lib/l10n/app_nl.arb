@@ -3604,7 +3604,6 @@
   "progressionPolicy": "Setprogressie",
   "progressionToggleEnabled": "Automatische progressie aan",
   "progressionToggleDisabled": "Automatische progressie uit",
-  "workoutKeyboardInsertHyphen": "Minteken invoegen",
   "workoutKeyboardNextField": "Naar het volgende veld",
   "workoutKeyboardClose": "Toetsenbord sluiten",
   "progressionSetOutcome": "Set registreren als",
@@ -4623,5 +4622,10 @@
   "wbApproximateShort": "ca.",
   "exerciseDetailTabSummary": "Samenvatting",
   "exerciseDetailTabHistory": "Geschiedenis",
-  "exerciseDetailTabHowTo": "Zo werkt het"
+  "exerciseDetailTabHowTo": "Zo werkt het",
+  "repModeReps": "Herhalingen",
+  "repModeRange": "Herhalingsbereik",
+  "repRangeShortLabel": "Bereik",
+  "repRangeSeparator": "tot",
+  "repRangeInvalidError": "Minimale herhalingen mogen niet hoger zijn dan maximale herhalingen."
 }

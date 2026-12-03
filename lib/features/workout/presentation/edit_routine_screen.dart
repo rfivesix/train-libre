@@ -20,6 +20,7 @@ import '../../exercise_catalog/domain/models/exercise.dart';
 import '../domain/models/routine.dart';
 import '../domain/models/routine_exercise.dart';
 import '../domain/models/set_template.dart';
+import '../domain/classification/exercise_log_mask.dart';
 import '../domain/parsers/rep_range_parser.dart' as progression_parser;
 import '../../../services/haptic_feedback_service.dart';
 import '../../exercise_catalog/presentation/exercise_catalog_screen.dart';
@@ -33,6 +34,7 @@ import 'widgets/edit_routine_exercise_card.dart';
 import 'widgets/exercise_notes_dialog.dart';
 import 'widgets/reorder_drag_proxy.dart';
 import 'widgets/routine_pause_time_dialog.dart';
+import 'widgets/routine_set_row_widget.dart';
 import 'widgets/workout_keyboard_accessory_bar.dart';
 import 'widgets/set_type_menu.dart';
 
@@ -158,13 +160,68 @@ class _EditRoutineScreenState extends State<EditRoutineScreen> {
       OverlayPortalController();
 
   final Map<int, TextEditingController> _repsControllers = {};
+  final Map<int, TextEditingController> _repsMaxControllers = {};
   final Map<int, TextEditingController> _weightControllers = {};
   final Map<int, TextEditingController> _rirControllers = {};
+  final Map<Object, RoutineRepInputMode> _repModes = {};
+  final Set<int> _promotedMaxOnlySetIds = <int>{};
   final Set<int> _deletingExerciseIds = <int>{};
   static const ShareService _shareService = ShareService();
 
   String _originalState = '';
   bool _canPop = false;
+
+  Object _modeKey(RoutineExercise re) => re.id ?? identityHashCode(re);
+
+  RoutineRepInputMode _inferInitialRepMode(RoutineExercise re) {
+    if (ExerciseLogMask.forExercise(re.exercise).logsDuration) {
+      return RoutineRepInputMode.reps;
+    }
+    for (final st in re.setTemplates) {
+      final range = progression_parser.resolveRepRange(
+        targetReps: st.targetReps,
+        targetRepMin: st.targetRepMin,
+        targetRepMax: st.targetRepMax,
+      );
+      if (range != null && range.min != range.max) {
+        return RoutineRepInputMode.range;
+      }
+    }
+    return RoutineRepInputMode.reps;
+  }
+
+  RoutineRepInputMode _repModeFor(RoutineExercise re) =>
+      _repModes[_modeKey(re)] ?? _inferInitialRepMode(re);
+
+  void _changeRepInputMode(RoutineExercise re, RoutineRepInputMode nextMode) {
+    final key = _modeKey(re);
+    final currentMode = _repModeFor(re);
+    if (currentMode == nextMode) return;
+
+    setState(() {
+      _repModes[key] = nextMode;
+      for (final st in re.setTemplates) {
+        final id = st.id;
+        if (id == null) continue;
+        final minCtrl = _repsControllers[id];
+        final maxCtrl = _repsMaxControllers[id];
+        if (minCtrl == null || maxCtrl == null) continue;
+
+        if (nextMode == RoutineRepInputMode.reps) {
+          // Keep maxCtrl intact so switching back to range restores it.
+          if (minCtrl.text.trim().isEmpty && maxCtrl.text.trim().isNotEmpty) {
+            minCtrl.text = maxCtrl.text.trim();
+            _promotedMaxOnlySetIds.add(id);
+          }
+        } else {
+          if (_promotedMaxOnlySetIds.remove(id) &&
+              minCtrl.text.trim() == maxCtrl.text.trim()) {
+            minCtrl.clear();
+          }
+        }
+      }
+    });
+  }
 
   String _serializeState() {
     final sb = StringBuffer();
@@ -175,8 +232,27 @@ class _EditRoutineScreenState extends State<EditRoutineScreen> {
         '${re.id}:${re.notes ?? ''}:${re.pauseSeconds ?? ''}:'
         '${re.supersetGroup ?? ''};',
       );
+      final mask = ExerciseLogMask.forExercise(re.exercise);
+      final mode = _repModeFor(re);
       for (var st in re.setTemplates) {
-        final reps = _repsControllers[st.id]?.text ?? '';
+        final String reps;
+        if (mask.logsDuration) {
+          reps = _repsControllers[st.id]?.text ?? '';
+        } else if (mode == RoutineRepInputMode.range) {
+          final minRaw = _repsControllers[st.id]?.text.trim() ?? '';
+          final maxRaw = _repsMaxControllers[st.id]?.text.trim() ?? '';
+          if (minRaw.isEmpty && maxRaw.isEmpty) {
+            reps = '';
+          } else {
+            final minVal = int.tryParse(minRaw);
+            final maxVal = int.tryParse(maxRaw);
+            reps =
+                progression_parser.formatRepTarget(min: minVal, max: maxVal) ??
+                '$minRaw-$maxRaw';
+          }
+        } else {
+          reps = _repsControllers[st.id]?.text.trim() ?? '';
+        }
         final weight = _weightControllers[st.id]?.text ?? '';
         final rir = _rirControllers[st.id]?.text ?? '';
         sb.write('${st.id}:${st.setType}:$reps:$weight:$rir,');
@@ -322,6 +398,9 @@ class _EditRoutineScreenState extends State<EditRoutineScreen> {
     for (var c in _repsControllers.values) {
       c.dispose();
     }
+    for (var c in _repsMaxControllers.values) {
+      c.dispose();
+    }
     for (var c in _weightControllers.values) {
       c.dispose();
     }
@@ -360,6 +439,9 @@ class _EditRoutineScreenState extends State<EditRoutineScreen> {
       for (var c in _repsControllers.values) {
         c.dispose();
       }
+      for (var c in _repsMaxControllers.values) {
+        c.dispose();
+      }
       for (var c in _weightControllers.values) {
         c.dispose();
       }
@@ -368,17 +450,38 @@ class _EditRoutineScreenState extends State<EditRoutineScreen> {
       }
 
       _repsControllers.clear();
+      _repsMaxControllers.clear();
       _weightControllers.clear();
       _rirControllers.clear();
+      _repModes.clear();
+      _promotedMaxOnlySetIds.clear();
 
       for (var re in routineWithExercises.exercises) {
         final isCardio = _isCardio(re);
+        final mask = ExerciseLogMask.forExercise(re.exercise);
+        _repModes[_modeKey(re)] = _inferInitialRepMode(re);
         for (var st in re.setTemplates) {
-          // FIX: For cardio, show empty when the value is "8-12" (DB default).
-          String repsText = st.targetReps ?? '';
-          if (isCardio && repsText == '8-12') repsText = '';
+          if (mask.logsDuration) {
+            String repsText = st.targetReps ?? '';
+            if (isCardio && repsText == '8-12') repsText = '';
+            _repsControllers[st.id!] = TextEditingController(text: repsText);
+            _repsMaxControllers[st.id!] = TextEditingController();
+          } else {
+            final range = progression_parser.resolveRepRange(
+              targetReps: st.targetReps,
+              targetRepMin: st.targetRepMin,
+              targetRepMax: st.targetRepMax,
+            );
+            _repsControllers[st.id!] = TextEditingController(
+              text: range?.min.toString() ?? '',
+            );
+            _repsMaxControllers[st.id!] = TextEditingController(
+              text: (range != null && range.max != range.min)
+                  ? range.max.toString()
+                  : '',
+            );
+          }
 
-          _repsControllers[st.id!] = TextEditingController(text: repsText);
           final unitService = context.read<UnitService>();
           final String weightText = (st.targetWeight == null)
               ? ''
@@ -454,11 +557,30 @@ class _EditRoutineScreenState extends State<EditRoutineScreen> {
       if (newRoutineExercise != null) {
         if (!mounted) return;
         final unitService = context.read<UnitService>();
+        final mask = ExerciseLogMask.forExercise(newRoutineExercise.exercise);
+        _repModes[_modeKey(newRoutineExercise)] = _inferInitialRepMode(
+          newRoutineExercise,
+        );
         for (var st in newRoutineExercise.setTemplates) {
-          // FIX: Empty reps for cardio.
-          final defaultReps = isCardio ? '' : st.targetReps;
-
-          _repsControllers[st.id!] = TextEditingController(text: defaultReps);
+          if (mask.logsDuration) {
+            final defaultReps = isCardio ? '' : (st.targetReps ?? '');
+            _repsControllers[st.id!] = TextEditingController(text: defaultReps);
+            _repsMaxControllers[st.id!] = TextEditingController();
+          } else {
+            final range = progression_parser.resolveRepRange(
+              targetReps: st.targetReps,
+              targetRepMin: st.targetRepMin,
+              targetRepMax: st.targetRepMax,
+            );
+            _repsControllers[st.id!] = TextEditingController(
+              text: range?.min.toString() ?? '',
+            );
+            _repsMaxControllers[st.id!] = TextEditingController(
+              text: (range != null && range.max != range.min)
+                  ? range.max.toString()
+                  : '',
+            );
+          }
 
           final String weightText = (st.targetWeight == null)
               ? ''
@@ -510,6 +632,24 @@ class _EditRoutineScreenState extends State<EditRoutineScreen> {
     }
 
     for (final exercise in _routineExercises) {
+      final mask = ExerciseLogMask.forExercise(exercise.exercise);
+      if (mask.logsReps &&
+          _repModeFor(exercise) == RoutineRepInputMode.range) {
+        for (final set in exercise.setTemplates) {
+          final minRaw = _repsControllers[set.id]?.text.trim() ?? '';
+          final maxRaw = _repsMaxControllers[set.id]?.text.trim() ?? '';
+          final minVal = int.tryParse(minRaw);
+          final maxVal = int.tryParse(maxRaw);
+          if (minVal != null && maxVal != null && minVal > maxVal) {
+            if (mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(l10n.repRangeInvalidError)),
+              );
+            }
+            return false;
+          }
+        }
+      }
       if (exercise.exercise.isCardio) continue;
       for (final set in exercise.setTemplates) {
         final raw = _rirControllers[set.id]?.text.trim() ?? '';
@@ -565,7 +705,10 @@ class _EditRoutineScreenState extends State<EditRoutineScreen> {
     }
 
     final db = WorkoutLocalDataSource.instance;
-    for (var re in _routineExercises) {
+    for (int i = 0; i < _routineExercises.length; i++) {
+      final re = _routineExercises[i];
+      final mask = ExerciseLogMask.forExercise(re.exercise);
+      final mode = _repModeFor(re);
       final List<SetTemplate> currentTemplates = [];
       for (var set in re.setTemplates) {
         final rirText = _rirControllers[set.id!]?.text ?? '';
@@ -574,30 +717,70 @@ class _EditRoutineScreenState extends State<EditRoutineScreen> {
             set.targetRpe ??
             (set.targetRir == null ? null : (10 - set.targetRir!).toDouble());
         final rpeChanged = !re.exercise.isCardio && targetRpe != oldRpe;
+
+        final String? targetReps;
+        final int? targetRepMin;
+        final int? targetRepMax;
+        if (mask.logsDuration) {
+          final rawDuration = _repsControllers[set.id!]?.text.trim() ?? '';
+          targetReps = rawDuration.isEmpty ? null : rawDuration;
+          targetRepMin = null;
+          targetRepMax = null;
+        } else if (mode == RoutineRepInputMode.range) {
+          final minVal = int.tryParse(
+            _repsControllers[set.id!]?.text.trim() ?? '',
+          );
+          final maxVal = int.tryParse(
+            _repsMaxControllers[set.id!]?.text.trim() ?? '',
+          );
+          final validMin = (minVal != null && minVal > 0) ? minVal : null;
+          final validMax = (maxVal != null && maxVal > 0) ? maxVal : null;
+          targetReps = progression_parser.formatRepTarget(
+            min: validMin,
+            max: validMax,
+          );
+          final resolved = progression_parser.resolveRepRange(
+            targetReps: targetReps,
+          );
+          targetRepMin = resolved?.min;
+          targetRepMax = resolved?.max;
+        } else {
+          final repVal = int.tryParse(
+            _repsControllers[set.id!]?.text.trim() ?? '',
+          );
+          final validRep = (repVal != null && repVal > 0) ? repVal : null;
+          targetReps = validRep?.toString();
+          targetRepMin = validRep;
+          targetRepMax = validRep;
+          _repsMaxControllers[set.id!]?.clear();
+          _promotedMaxOnlySetIds.remove(set.id);
+        }
+
+        final weightRawText = _weightControllers[set.id!]!.text.trim();
+        final double? parsedWeight = weightRawText.isEmpty
+            ? null
+            : (() {
+                final raw = double.tryParse(weightRawText.replaceAll(',', '.'));
+                if (raw == null) return null;
+                final unitService = context.read<UnitService>();
+                return unitService.convertToMetric(
+                  raw,
+                  re.exercise.isCardio
+                      ? UnitDimension.distance
+                      : UnitDimension.weight,
+                );
+              })();
+
         currentTemplates.add(
           set.copyWith(
-            targetReps: _repsControllers[set.id!]?.text,
-            targetRepMin: progression_parser
-                .parseRepRange(_repsControllers[set.id!]?.text)
-                ?.min,
-            targetRepMax: progression_parser
-                .parseRepRange(_repsControllers[set.id!]?.text)
-                ?.max,
-            targetWeight: _weightControllers[set.id!]!.text.isEmpty
-                ? null
-                : (() {
-                    final raw = double.tryParse(
-                      _weightControllers[set.id!]!.text.replaceAll(',', '.'),
-                    );
-                    if (raw == null) return null;
-                    final unitService = context.read<UnitService>();
-                    return unitService.convertToMetric(
-                      raw,
-                      re.exercise.isCardio
-                          ? UnitDimension.distance
-                          : UnitDimension.weight,
-                    );
-                  })(),
+            targetReps: targetReps,
+            clearTargetReps: targetReps == null,
+            targetRepMin: targetRepMin,
+            clearTargetRepMin: targetRepMin == null,
+            targetRepMax: targetRepMax,
+            clearTargetRepMax: targetRepMax == null,
+            targetWeight: parsedWeight,
+            clearTargetWeight: parsedWeight == null,
             targetRir: re.exercise.isCardio ? int.tryParse(rirText) : null,
             clearTargetRir: re.exercise.isCardio ? rirText.isEmpty : rpeChanged,
             targetRpe: rpeChanged ? targetRpe : null,
@@ -607,6 +790,7 @@ class _EditRoutineScreenState extends State<EditRoutineScreen> {
       }
       await db.replaceSetTemplatesForExercise(re.id!, currentTemplates);
       await db.updateRoutineExerciseNotes(re.id!, re.notes);
+      _routineExercises[i] = re.copyWith(setTemplates: currentTemplates);
     }
 
     _originalState = _serializeState();
@@ -684,15 +868,53 @@ class _EditRoutineScreenState extends State<EditRoutineScreen> {
 
   void _addSet(RoutineExercise routineExercise) {
     setState(() {
-      final isCardio = _isCardio(routineExercise);
+      final mask = ExerciseLogMask.forExercise(routineExercise.exercise);
+      final mode = _repModeFor(routineExercise);
       var syntheticId = DateTime.now().millisecondsSinceEpoch;
       while (_repsControllers.containsKey(syntheticId)) {
         syntheticId++;
       }
+
+      String minText = '';
+      String maxText = '';
+      String? targetReps;
+      int? targetRepMin;
+      int? targetRepMax;
+
+      if (mask.logsDuration) {
+        targetReps = '';
+      } else if (mode == RoutineRepInputMode.range) {
+        if (routineExercise.setTemplates.isNotEmpty) {
+          final lastSet = routineExercise.setTemplates.last;
+          minText = _repsControllers[lastSet.id]?.text.trim() ?? '';
+          maxText = _repsMaxControllers[lastSet.id]?.text.trim() ?? '';
+        }
+        if (minText.isEmpty && maxText.isEmpty) {
+          minText = '8';
+          maxText = '12';
+        }
+        targetRepMin = int.tryParse(minText);
+        targetRepMax = int.tryParse(maxText);
+        targetReps = progression_parser.formatRepTarget(
+          min: targetRepMin,
+          max: targetRepMax,
+        );
+      } else if (mask.logsReps) {
+        if (routineExercise.setTemplates.isNotEmpty) {
+          final lastSet = routineExercise.setTemplates.last;
+          minText = _repsControllers[lastSet.id]?.text.trim() ?? '';
+        }
+        targetRepMin = int.tryParse(minText);
+        targetRepMax = targetRepMin;
+        targetReps = minText;
+      }
+
       final newSet = SetTemplate(
         id: syntheticId,
         setType: 'normal',
-        targetReps: isCardio ? '' : '8-12', // FIX
+        targetReps: targetReps,
+        targetRepMin: targetRepMin,
+        targetRepMax: targetRepMax,
       );
 
       final exerciseIndex = _routineExercises.indexOf(routineExercise);
@@ -710,9 +932,8 @@ class _EditRoutineScreenState extends State<EditRoutineScreen> {
       );
       _routineExercises[exerciseIndex] = updatedExercise;
 
-      _repsControllers[newSet.id!] = TextEditingController(
-        text: newSet.targetReps,
-      );
+      _repsControllers[newSet.id!] = TextEditingController(text: minText);
+      _repsMaxControllers[newSet.id!] = TextEditingController(text: maxText);
       _weightControllers[newSet.id!] = TextEditingController();
       _rirControllers[newSet.id!] = TextEditingController();
     });
@@ -730,9 +951,28 @@ class _EditRoutineScreenState extends State<EditRoutineScreen> {
       _routineExercises[exerciseIndex] = updatedExercise;
 
       _repsControllers.remove(setTemplateId)?.dispose();
+      _repsMaxControllers.remove(setTemplateId)?.dispose();
+      _promotedMaxOnlySetIds.remove(setTemplateId);
       _weightControllers.remove(setTemplateId)?.dispose();
       _rirControllers.remove(setTemplateId)?.dispose();
     });
+  }
+
+  Future<void> _deleteExerciseNote(RoutineExercise re) async {
+    setState(() {
+      final exerciseIndex = _routineExercises.indexOf(re);
+      if (exerciseIndex != -1) {
+        _routineExercises[exerciseIndex] = re.copyWith(clearNotes: true);
+      }
+    });
+    if (re.id != null) {
+      await WorkoutLocalDataSource.instance.updateRoutineExerciseNotes(
+        re.id!,
+        null,
+      );
+    }
+    _originalState = _serializeState();
+    _routineChangedInSession = true;
   }
 
   void _editExerciseNotes(BuildContext context, RoutineExercise re) async {
@@ -1194,9 +1434,14 @@ class _EditRoutineScreenState extends State<EditRoutineScreen> {
                                               supersetLabel: membership?.label,
                                               supersetColor: supersetColor,
                                               repsControllers: _repsControllers,
+                                              repsMaxControllers:
+                                                  _repsMaxControllers,
                                               weightControllers:
                                                   _weightControllers,
                                               rirControllers: _rirControllers,
+                                              repInputMode: _repModeFor(
+                                                routineExercise,
+                                              ),
                                               onEditNotes: () {},
                                               onEditPauseTime: () {},
                                               onDeleteExercise: () {},
@@ -1353,13 +1598,28 @@ class _EditRoutineScreenState extends State<EditRoutineScreen> {
                                                           _onDragPointerCancel,
                                                       repsControllers:
                                                           _repsControllers,
+                                                      repsMaxControllers:
+                                                          _repsMaxControllers,
                                                       weightControllers:
                                                           _weightControllers,
                                                       rirControllers:
                                                           _rirControllers,
+                                                      repInputMode: _repModeFor(
+                                                        routineExercise,
+                                                      ),
+                                                      onRepInputModeChanged:
+                                                          (mode) =>
+                                                              _changeRepInputMode(
+                                                                routineExercise,
+                                                                mode,
+                                                              ),
                                                       onEditNotes: () =>
                                                           _editExerciseNotes(
                                                             context,
+                                                            routineExercise,
+                                                          ),
+                                                      onDeleteNote: () =>
+                                                          _deleteExerciseNote(
                                                             routineExercise,
                                                           ),
                                                       onEditPauseTime: () =>

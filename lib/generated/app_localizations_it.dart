@@ -7781,9 +7781,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get progressionToggleDisabled => 'Progressione automatica disattivata';
 
   @override
-  String get workoutKeyboardInsertHyphen => 'Inserisci il segno meno';
-
-  @override
   String get workoutKeyboardNextField => 'Vai al campo successivo';
 
   @override
@@ -10397,4 +10394,20 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get exerciseDetailTabHowTo => 'Come si fa';
+
+  @override
+  String get repModeReps => 'Ripetizioni';
+
+  @override
+  String get repModeRange => 'Intervallo rip.';
+
+  @override
+  String get repRangeShortLabel => 'Intervallo';
+
+  @override
+  String get repRangeSeparator => 'a';
+
+  @override
+  String get repRangeInvalidError =>
+      'Le ripetizioni minime non possono superare quelle massime.';
 }

@@ -56,4 +56,26 @@ void main() {
       expect(parseRepRange('12-8'), isNull); // min > max
     });
   });
+
+  group('formatRepTarget & resolveRepRange', () {
+    test('formats ranges, single values, and empty bounds', () {
+      expect(formatRepTarget(min: 8, max: 12), '8-12');
+      expect(formatRepTarget(min: 10, max: 10), '10');
+      expect(formatRepTarget(min: 20, max: null), '20');
+      expect(formatRepTarget(min: null, max: 15), '15');
+      expect(formatRepTarget(min: null, max: null), isNull);
+      expect(formatRepTarget(min: 0, max: null), isNull);
+      expect(formatRepTarget(min: 12, max: 8), isNull);
+    });
+
+    test('resolves explicit bounds before falling back to targetReps', () {
+      expect(
+        resolveRepRange(targetReps: '6-8', targetRepMin: 10, targetRepMax: 12),
+        (min: 10, max: 12),
+      );
+      expect(resolveRepRange(targetReps: '8-12'), (min: 8, max: 12));
+      expect(resolveRepRange(targetReps: '10'), (min: 10, max: 10));
+      expect(resolveRepRange(targetReps: '02:00'), isNull);
+    });
+  });
 }

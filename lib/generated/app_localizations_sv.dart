@@ -7704,9 +7704,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get progressionToggleDisabled => 'Automatisk progression av';
 
   @override
-  String get workoutKeyboardInsertHyphen => 'Infoga minustecken';
-
-  @override
   String get workoutKeyboardNextField => 'Gå till nästa fält';
 
   @override
@@ -10297,4 +10294,20 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get exerciseDetailTabHowTo => 'Så gör du';
+
+  @override
+  String get repModeReps => 'Repetitioner';
+
+  @override
+  String get repModeRange => 'Repetitionsintervall';
+
+  @override
+  String get repRangeShortLabel => 'Intervall';
+
+  @override
+  String get repRangeSeparator => 'till';
+
+  @override
+  String get repRangeInvalidError =>
+      'Minsta antal repetitioner får inte överstiga högsta.';
 }

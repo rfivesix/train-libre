@@ -7435,9 +7435,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get progressionToggleDisabled => '自動進行をオフ';
 
   @override
-  String get workoutKeyboardInsertHyphen => 'マイナス記号を挿入';
-
-  @override
   String get workoutKeyboardNextField => '次の入力欄へ移動';
 
   @override
@@ -9889,4 +9886,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get exerciseDetailTabHowTo => 'やり方';
+
+  @override
+  String get repModeReps => 'レップ数';
+
+  @override
+  String get repModeRange => 'レップ範囲';
+
+  @override
+  String get repRangeShortLabel => 'レップ範囲';
+
+  @override
+  String get repRangeSeparator => '〜';
+
+  @override
+  String get repRangeInvalidError => '最小レップ数は最大レップ数を超えることはできません。';
 }

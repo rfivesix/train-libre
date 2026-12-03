@@ -745,7 +745,9 @@ class LiveWorkoutViewModel extends ChangeNotifier
             // immutable on the SetLog prescription snapshot.
             targetWeight: s.weightKg,
             targetReps: s.prescribedRepMin != null && s.prescribedRepMax != null
-                ? '${s.prescribedRepMin}-${s.prescribedRepMax}'
+                ? (s.prescribedRepMin == s.prescribedRepMax
+                      ? '${s.prescribedRepMin}'
+                      : '${s.prescribedRepMin}-${s.prescribedRepMax}')
                 : s.reps?.toString(),
             targetRepMin: s.prescribedRepMin,
             targetRepMax: s.prescribedRepMax,

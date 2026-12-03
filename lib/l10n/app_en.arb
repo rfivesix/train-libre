@@ -3452,7 +3452,6 @@
   "progressionPolicy": "Set progression",
   "progressionToggleEnabled": "Automatic progression on",
   "progressionToggleDisabled": "Automatic progression off",
-  "workoutKeyboardInsertHyphen": "Insert minus sign",
   "workoutKeyboardNextField": "Move to next field",
   "workoutKeyboardClose": "Close keyboard",
   "progressionSetOutcome": "Count set as",
@@ -4387,5 +4386,10 @@
   "wbApproximateShort": "about",
   "exerciseDetailTabSummary": "Summary",
   "exerciseDetailTabHistory": "History",
-  "exerciseDetailTabHowTo": "How to"
+  "exerciseDetailTabHowTo": "How to",
+  "repModeReps": "Reps",
+  "repModeRange": "Rep range",
+  "repRangeShortLabel": "Rep range",
+  "repRangeSeparator": "to",
+  "repRangeInvalidError": "Minimum reps cannot exceed maximum reps."
 }

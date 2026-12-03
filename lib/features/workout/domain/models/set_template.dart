@@ -76,20 +76,30 @@ class SetTemplate {
     double? targetWeight,
     int? targetRir,
     double? targetRpe,
+    bool clearTargetReps = false,
+    bool clearTargetWeight = false,
     bool clearTargetRpe = false,
     bool clearTargetRir = false,
+    bool clearTargetRepMin = false,
+    bool clearTargetRepMax = false,
     int? targetRepMin,
     int? targetRepMax,
   }) {
     return SetTemplate(
       id: id ?? this.id,
       setType: setType ?? this.setType,
-      targetReps: targetReps ?? this.targetReps,
-      targetWeight: targetWeight ?? this.targetWeight,
+      targetReps: clearTargetReps ? null : (targetReps ?? this.targetReps),
+      targetWeight: clearTargetWeight
+          ? null
+          : (targetWeight ?? this.targetWeight),
       targetRir: clearTargetRir ? null : (targetRir ?? this.targetRir),
       targetRpe: clearTargetRpe ? null : (targetRpe ?? this.targetRpe),
-      targetRepMin: targetRepMin ?? this.targetRepMin,
-      targetRepMax: targetRepMax ?? this.targetRepMax,
+      targetRepMin: clearTargetRepMin
+          ? null
+          : (targetRepMin ?? this.targetRepMin),
+      targetRepMax: clearTargetRepMax
+          ? null
+          : (targetRepMax ?? this.targetRepMax),
     );
   }
 }
