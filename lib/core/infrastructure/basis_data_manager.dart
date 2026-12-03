@@ -31,6 +31,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import '../../generated/app_localizations.dart';
 import '../../features/diary/domain/use_cases/retain_historical_off_products_use_case.dart';
 import '../../features/exercise_catalog/domain/exercise_alias_migration.dart';
+import '../../features/exercise_catalog/domain/exercise_search_index.dart';
 import '../../features/app/presentation/widgets/glass_bottom_menu.dart'; // Added
 import '../../features/app/presentation/app_initializer_screen.dart'; // Added
 import '../../util/design_constants.dart'; // Added
@@ -123,12 +124,17 @@ class BasisDataManager {
   bool _offRowsVerified = false;
   bool _blsRowsVerified = false;
 
+  /// Whether the exercise catalog has already been verified present on this
+  /// launch. Lets screens render immediately without a placeholder flash.
+  bool get isExerciseCatalogKnownInitialized => _exerciseRowsVerified;
+
   /// Drops the memoized presence results, e.g. after a restore replaced the
   /// database underneath us.
   void invalidateCatalogPresenceCache() {
     _exerciseRowsVerified = false;
     _offRowsVerified = false;
     _blsRowsVerified = false;
+    ExerciseSearchIndex.invalidateAll();
   }
 
   Future<bool> isExerciseCatalogInitialized() async {
@@ -731,6 +737,7 @@ class BasisDataManager {
       }
     }
 
+    ExerciseSearchIndex.invalidateAll();
     _exerciseRowsVerified = await hasCatalog();
     await prefs.setBool(
       'is_exercise_catalog_initialized',
@@ -2621,6 +2628,7 @@ class BasisDataManager {
         'Übungen',
         collectProductBarcodes: false,
       );
+      ExerciseSearchIndex.invalidateAll();
     } finally {
       await assetDb.close();
     }

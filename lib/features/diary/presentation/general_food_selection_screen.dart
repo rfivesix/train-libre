@@ -49,7 +49,7 @@ class _GeneralFoodSelectionScreenState
   List<FoodItem> _customFoodItems = [];
   bool _isLoadingCustomFoods = false;
 
-  bool _hasSearchableFoods = false;
+  bool? _hasSearchableFoods;
   BaseFoodLanguage _baseFoodChoice = BaseFoodLanguage.auto;
 
   Future<void> _checkDbStatus() async {
@@ -65,6 +65,11 @@ class _GeneralFoodSelectionScreenState
   @override
   void initState() {
     super.initState();
+    _hasSearchableFoods = ProductLocalDataSource
+        .instance
+        .isKnownToHaveSearchableProducts
+        ? true
+        : null;
     _checkDbStatus();
     _loadBaseCategories();
     _loadCustomFoods();
@@ -253,7 +258,9 @@ class _GeneralFoodSelectionScreenState
 
     return Scaffold(
       appBar: GlobalAppBar(title: l10n.addFoodTitle),
-      body: !_hasSearchableFoods
+      body: _hasSearchableFoods == null
+          ? const Center(child: CircularProgressIndicator())
+          : _hasSearchableFoods == false
           ? DatabasePlaceholderWidget(
               title: l10n.offDownloadTitle,
               body: l10n.offPlaceholderText,

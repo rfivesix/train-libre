@@ -75,6 +75,10 @@ class AiCatalogSearchSession {
 /// Provides methods for searching products, managing favorites, and retrieving
 /// base foods from the katalog.
 class ProductLocalDataSource {
+  static final Expando<bool> _knownSearchableByDb = Expando<bool>(
+    'has_searchable_products',
+  );
+
   final db.AppDatabase _dbInstance;
 
   ProductLocalDataSource(this._dbInstance);
@@ -83,6 +87,11 @@ class ProductLocalDataSource {
       DatabaseHelper.instance.productLocalDataSource;
 
   db.AppDatabase get dbInstance => _dbInstance;
+
+  /// Whether [hasSearchableProducts] has already confirmed products exist on
+  /// this database instance, avoiding a frame-1 placeholder flash.
+  bool get isKnownToHaveSearchableProducts =>
+      _knownSearchableByDb[_dbInstance] == true;
 
   AiCatalogSearchSession createAiSearchSession() =>
       AiCatalogSearchSession(this);
@@ -611,7 +620,11 @@ class ProductLocalDataSource {
           readsFrom: {_dbInstance.products},
         )
         .get();
-    return result.isNotEmpty;
+    final hasAny = result.isNotEmpty;
+    if (hasAny) {
+      _knownSearchableByDb[_dbInstance] = true;
+    }
+    return hasAny;
   }
 
   /// Manual search presents base, user and OFF sections, each with its own

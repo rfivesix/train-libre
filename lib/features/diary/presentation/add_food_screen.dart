@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../data/database_helper.dart';
 import '../data/sources/product_local_data_source.dart';
 import '../../../generated/app_localizations.dart';
+import '../domain/food_name_matching.dart';
 import '../domain/models/food_entry.dart';
 import '../domain/models/food_item.dart';
 import '../domain/models/meal_entry.dart';
@@ -238,6 +239,9 @@ class _AddFoodScreenState extends State<AddFoodScreen>
     final fr = (category['name_fr'] as String?)?.trim();
     final it = (category['name_it'] as String?)?.trim();
     final ja = (category['name_ja'] as String?)?.trim();
+    final es = (category['name_es'] as String?)?.trim();
+    final nl = (category['name_nl'] as String?)?.trim();
+    final sv = (category['name_sv'] as String?)?.trim();
 
     String? pick(String? value) => value?.isNotEmpty == true ? value : null;
 
@@ -247,10 +251,102 @@ class _AddFoodScreenState extends State<AddFoodScreen>
       'fr' => pick(fr) ?? pick(en) ?? pick(de),
       'it' => pick(it) ?? pick(en) ?? pick(de),
       'ja' => pick(ja) ?? pick(en) ?? pick(de),
+      'es' => pick(es) ?? pick(en) ?? pick(de),
+      'nl' => pick(nl) ?? pick(en) ?? pick(de),
+      'sv' => pick(sv) ?? pick(en) ?? pick(de),
       _ => pick(en) ?? pick(de),
     };
 
     return localized ?? key;
+  }
+
+  List<Map<String, dynamic>> _matchingBaseCategories(String query) {
+    final qTokens = FoodNameMatching.tokens(query);
+    if (qTokens.isEmpty || _baseCategories.isEmpty) return const [];
+    const nameKeys = [
+      'name_de',
+      'name_en',
+      'name_fr',
+      'name_it',
+      'name_ja',
+      'name_es',
+      'name_nl',
+      'name_sv',
+    ];
+    final matches = <Map<String, dynamic>>[];
+    for (final cat in _baseCategories) {
+      final normalizedNames = <String>[
+        for (final k in nameKeys)
+          if ((cat[k] as String?)?.trim().isNotEmpty == true)
+            FoodNameMatching.normalize(cat[k] as String),
+      ].where((s) => s.isNotEmpty).toList();
+      if (normalizedNames.isEmpty) continue;
+      final isMatch = qTokens.every(
+        (qt) => normalizedNames.any(
+          (name) =>
+              name
+                  .split(' ')
+                  .any((w) => qt.length <= 2 ? w == qt : w.startsWith(qt)) ||
+              (qt.length >= 3 && name.contains(qt)),
+        ),
+      );
+      if (isMatch) matches.add(cat);
+    }
+    return matches.take(6).toList(growable: false);
+  }
+
+  Future<void> _openCategoryBottomSheet(
+    Map<String, dynamic> category,
+    String title,
+    String? emoji,
+  ) async {
+    final key = category['key'] as String;
+    final itemsFuture = _catItems.containsKey(key)
+        ? Future.value(_catItems[key]!)
+        : ProductLocalDataSource.instance
+              .getBaseFoods(categoryKey: key, limit: 500)
+              .then((items) {
+                _catItems[key] = items;
+                return items;
+              });
+
+    await showGlassBottomMenu<void>(
+      context: context,
+      title: emoji != null && emoji.isNotEmpty ? '$emoji $title' : title,
+      contentBuilder: (sheetContext, close) {
+        return FutureBuilder<List<FoodItem>>(
+          future: itemsFuture,
+          builder: (ctx, snapshot) {
+            if (!snapshot.hasData) {
+              return const Padding(
+                padding: EdgeInsets.symmetric(
+                  vertical: DesignConstants.spacingXL,
+                ),
+                child: Center(child: CircularProgressIndicator()),
+              );
+            }
+            final items = snapshot.data!;
+            if (items.isEmpty) {
+              return Padding(
+                padding: const EdgeInsets.symmetric(
+                  vertical: DesignConstants.spacingL,
+                ),
+                child: Center(
+                  child: Text(AppLocalizations.of(ctx)!.emptyCategory),
+                ),
+              );
+            }
+            return SizedBox(
+              height: MediaQuery.sizeOf(ctx).height * 0.55,
+              child: ListView.builder(
+                itemCount: items.length,
+                itemBuilder: (_, i) => _buildFoodListItem(items[i]),
+              ),
+            );
+          },
+        );
+      },
+    );
   }
 
   Future<void> _loadCategoryItems(String key) async {
@@ -275,7 +371,7 @@ class _AddFoodScreenState extends State<AddFoodScreen>
     */
   }
 
-  bool _hasSearchableFoods = false;
+  bool? _hasSearchableFoods;
 
   Future<void> _checkDbStatus() async {
     final initialized = await ProductLocalDataSource.instance
@@ -290,6 +386,11 @@ class _AddFoodScreenState extends State<AddFoodScreen>
   @override
   void initState() {
     super.initState();
+    _hasSearchableFoods = ProductLocalDataSource
+        .instance
+        .isKnownToHaveSearchableProducts
+        ? true
+        : null;
     unawaited(
       TelemetryService.instance.trackScreenView(
         screenName: ScreenName.addFoodSearch,
@@ -313,7 +414,7 @@ class _AddFoodScreenState extends State<AddFoodScreen>
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await _checkDbStatus();
       if (!mounted) return;
-      if (!_hasSearchableFoods) {
+      if (_hasSearchableFoods == false) {
         await BasisDataManager.instance.promptOffDatabaseDownloadIfFirstTime(
           context,
         );
@@ -987,7 +1088,16 @@ class _AddFoodScreenState extends State<AddFoodScreen>
       ),
     );
 
-    if (!_hasSearchableFoods) {
+    if (_hasSearchableFoods == null) {
+      return Column(
+        children: [
+          searchRow,
+          const Expanded(child: Center(child: CircularProgressIndicator())),
+        ],
+      );
+    }
+
+    if (_hasSearchableFoods == false) {
       return Column(
         children: [
           searchRow,
@@ -1109,15 +1219,50 @@ class _AddFoodScreenState extends State<AddFoodScreen>
 
     // BLS first; lexical ranking is retained within each section.
     final listItems = FoodSearchSections(_foundFoodItems);
+    final matchingCategories = _matchingBaseCategories(q);
+    final baseFoodLang = matchingCategories.isEmpty
+        ? 'en'
+        : BaseFoodLanguageService.resolveLanguageCode(
+            choice: Provider.of<ThemeService>(context).baseFoodLanguage,
+            context: context,
+          );
 
     return Column(
       children: [
         searchRow,
+        if (matchingCategories.isNotEmpty) ...[
+          const SizedBox(height: DesignConstants.spacingS),
+          SizedBox(
+            height: 40,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(
+                horizontal: DesignConstants.cardPaddingInternal,
+              ),
+              itemCount: matchingCategories.length,
+              separatorBuilder: (_, _) =>
+                  const SizedBox(width: DesignConstants.spacingS),
+              itemBuilder: (context, index) {
+                final cat = matchingCategories[index];
+                final emoji = (cat['emoji'] as String?)?.trim();
+                final title = _resolveBaseCategoryTitle(cat, baseFoodLang);
+                return ActionChip(
+                  avatar: emoji != null && emoji.isNotEmpty
+                      ? Text(emoji, style: const TextStyle(fontSize: 15))
+                      : const Icon(LucideIcons.folder_open, size: 15),
+                  label: Text(title),
+                  onPressed: () =>
+                      _openCategoryBottomSheet(cat, title, emoji),
+                );
+              },
+            ),
+          ),
+        ],
         const SizedBox(height: DesignConstants.spacingS),
         Expanded(
           child: (_isLoadingSearch && listItems.isEmpty)
               ? const Center(child: CircularProgressIndicator())
-              : (listItems.isEmpty
+              : (listItems.isEmpty && matchingCategories.isEmpty
                     ? Center(
                         child: Padding(
                           padding: const EdgeInsets.symmetric(

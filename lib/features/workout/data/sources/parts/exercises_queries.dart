@@ -11,44 +11,6 @@ part of '../workout_local_data_source.dart';
 /// two years ago still opens. It just must not be offered again.
 const String _kActiveExerciseSql = "(e.status IS NULL OR e.status = 'active')";
 
-/// Picks one translation per exercise, by language preference.
-///
-/// SQLite's documented bare-column rule does the work: in a `GROUP BY` query
-/// whose only aggregate is `MIN()`, the non-aggregated columns come from the
-/// row that produced the minimum. So this yields the name and description of
-/// the most-preferred language each exercise actually has.
-///
-/// The `ELSE 99` arm is not a leftover — it is what keeps an exercise visible
-/// when it exists only in a language nothing in this app speaks. Better a name
-/// in Polish than a blank row.
-///
-/// Takes exactly three placeholders whatever the chain's real length; a
-/// repeated code is harmless because `CASE` stops at the first match.
-const String _kBestTranslationJoinSql = '''
-      LEFT JOIN (
-        SELECT exercise_id, name, description, language_code,
-               MIN(CASE language_code
-                     WHEN ? THEN 0
-                     WHEN ? THEN 1
-                     WHEN ? THEN 2
-                     ELSE 99
-                   END) AS lang_rank
-        FROM exercise_translations
-        GROUP BY exercise_id
-      ) t_best ON e.id = t_best.exercise_id''';
-
-/// The three placeholder values for [_kBestTranslationJoinSql].
-List<drift.Variable> _bestTranslationVars(List<String> chain) {
-  final padded = [...chain];
-  while (padded.length < 3) {
-    padded.add(padded.isEmpty ? 'en' : padded.last);
-  }
-  return padded
-      .take(3)
-      .map((code) => drift.Variable.withString(code))
-      .toList(growable: false);
-}
-
 extension ExercisesQueries on WorkoutLocalDataSource {
   /// Retrieves all unique exercise categories present in the database.
   Future<List<String>> getAllCategories() async {
@@ -221,14 +183,6 @@ extension ExercisesQueries on WorkoutLocalDataSource {
     return muscles.toList()..sort();
   }
 
-  List<String> _tokenizeAndClean(String input) {
-    final sanitized = input.toLowerCase().replaceAll(
-      RegExp(r'[^\p{L}\p{N} ]', unicode: true),
-      ' ',
-    );
-    return sanitized.split(RegExp(r'\s+')).where((t) => t.isNotEmpty).toList();
-  }
-
   static String _transliterateToUmlauts(String text) {
     return text
         .replaceAll('ae', 'ä')
@@ -245,320 +199,10 @@ extension ExercisesQueries on WorkoutLocalDataSource {
         .replaceAll('ß', 'ss');
   }
 
-  static bool _isShortAcronym(String term) {
-    return const {'rdl', 'ohp', 'kh', 'lh'}.contains(term);
-  }
-
   static String _stripParenthesesAndClean(String input) {
     if (input.isEmpty) return '';
     final stripped = input.replaceAll(RegExp(r'\s*\([^)]*\)'), '').trim();
     return stripped.isEmpty ? input.trim() : stripped;
-  }
-
-  static const Map<String, List<String>> _kExerciseSynonyms = {
-    // Squat variations
-    'squat': ['squats', 'kniebeuge', 'kniebeugen'],
-    'squats': ['squat', 'kniebeuge', 'kniebeugen'],
-    'kniebeuge': ['kniebeugen', 'squat', 'squats'],
-    'kniebeugen': ['kniebeuge', 'squat', 'squats'],
-
-    // Deadlift variations
-    'deadlift': ['deadlifts', 'kreuzheben'],
-    'deadlifts': ['deadlift', 'kreuzheben'],
-    'kreuzheben': ['deadlift', 'deadlifts'],
-    'rdl': ['romanian deadlift', 'rumänisches kreuzheben'],
-    'romanian': ['rumänisch', 'rumänisches', 'rdl'],
-    'rumänisch': ['romanian', 'rdl'],
-    'rumänisches': ['romanian', 'rdl'],
-
-    // Bench press variations
-    'bankdrücken': ['bankdruecken', 'bench press', 'benchpress'],
-    'bankdruecken': ['bankdrücken', 'bench press', 'benchpress'],
-    'benchpress': ['bench press', 'bankdrücken', 'bankdruecken'],
-
-    // Overhead / Shoulder press
-    'ohp': ['overhead press', 'military press', 'schulterdrücken'],
-    'overheadpress': ['overhead press', 'ohp', 'schulterdrücken'],
-    'schulterdrücken': [
-      'schulterdruecken',
-      'overhead press',
-      'military press',
-      'ohp',
-    ],
-    'schulterdruecken': [
-      'schulterdrücken',
-      'overhead press',
-      'military press',
-      'ohp',
-    ],
-    'ueberkopfdrücken': [
-      'überkopfdrücken',
-      'overhead press',
-      'schulterdrücken',
-      'ohp',
-    ],
-    'überkopfdrücken': [
-      'ueberkopfdrücken',
-      'overhead press',
-      'schulterdrücken',
-      'ohp',
-    ],
-    'ueberkopfdruecken': [
-      'überkopfdrücken',
-      'overhead press',
-      'schulterdrücken',
-      'ohp',
-    ],
-    'schulterpresse': ['schulterdrücken', 'overhead press'],
-    'brustpresse': ['chest press', 'bankdrücken'],
-
-    // Pull-up / Chin-up variations
-    'klimmzug': [
-      'klimmzüge',
-      'klimmzuege',
-      'pullup',
-      'pullups',
-      'pull-up',
-      'pull-ups',
-      'chinup',
-      'chinups',
-    ],
-    'klimmzüge': [
-      'klimmzug',
-      'klimmzuege',
-      'pullup',
-      'pullups',
-      'pull-up',
-      'pull-ups',
-      'chinup',
-      'chinups',
-    ],
-    'klimmzuege': [
-      'klimmzug',
-      'klimmzüge',
-      'pullup',
-      'pullups',
-      'pull-up',
-      'pull-ups',
-      'chinup',
-      'chinups',
-    ],
-    'pullup': ['pullups', 'pull-up', 'pull-ups', 'klimmzug', 'klimmzüge'],
-    'pullups': ['pullup', 'pull-up', 'pull-ups', 'klimmzug', 'klimmzüge'],
-    'chinup': ['chinups', 'chin-up', 'chin-ups', 'klimmzug', 'klimmzüge'],
-    'chinups': ['chinup', 'chin-up', 'chin-ups', 'klimmzug', 'klimmzüge'],
-
-    // Push-up variations
-    'pushup': ['pushups', 'push-up', 'push-ups', 'liegestütz', 'liegestütze'],
-    'pushups': ['pushup', 'push-up', 'push-ups', 'liegestütz', 'liegestütze'],
-    'liegestütz': [
-      'liegestütze',
-      'liegestuetze',
-      'pushup',
-      'pushups',
-      'push-up',
-      'push-ups',
-    ],
-    'liegestütze': [
-      'liegestütz',
-      'liegestuetze',
-      'pushup',
-      'pushups',
-      'push-up',
-      'push-ups',
-    ],
-    'liegestuetze': [
-      'liegestütz',
-      'liegestütze',
-      'pushup',
-      'pushups',
-      'push-up',
-      'push-ups',
-    ],
-
-    // Dips
-    'dips': ['dip'],
-    'dip': ['dips'],
-
-    // Lunges
-    'lunge': ['lunges', 'ausfallschritt', 'ausfallschritte'],
-    'lunges': ['lunge', 'ausfallschritt', 'ausfallschritte'],
-    'ausfallschritt': ['ausfallschritte', 'lunge', 'lunges'],
-    'ausfallschritte': ['ausfallschritt', 'lunge', 'lunges'],
-
-    // Rows
-    'rudern': ['row', 'rows', 'rowing'],
-    'row': ['rows', 'rudern'],
-    'rows': ['row', 'rudern'],
-    'rowing': ['rudern', 'row'],
-
-    // Curls
-    'curl': ['curls', 'beugen'],
-    'curls': ['curl'],
-    'bizepscurl': ['bizeps curl', 'bicep curl', 'biceps curl', 'curl'],
-    'bizepscurls': ['bizeps curls', 'bicep curls', 'biceps curls', 'curls'],
-    'bicep': ['bizeps', 'biceps'],
-    'biceps': ['bizeps', 'bicep'],
-    'bizeps': ['bicep', 'biceps'],
-
-    // Triceps
-    'tricep': ['trizeps', 'triceps'],
-    'triceps': ['trizeps', 'tricep'],
-    'trizeps': ['tricep', 'triceps'],
-    'trizepsdrücken': [
-      'trizepsdruecken',
-      'seildrücken',
-      'triceps extension',
-      'tricep extension',
-    ],
-    'trizepsdruecken': [
-      'trizepsdrücken',
-      'seildrücken',
-      'triceps extension',
-      'tricep extension',
-    ],
-
-    // Legs
-    'beinstrecken': ['beinstrecker', 'leg extension', 'leg extensions'],
-    'beinstrecker': ['beinstrecken', 'leg extension', 'leg extensions'],
-    'legextension': [
-      'leg extension',
-      'leg extensions',
-      'beinstrecker',
-      'beinstrecken',
-    ],
-    'legextensions': [
-      'leg extension',
-      'leg extensions',
-      'beinstrecker',
-      'beinstrecken',
-    ],
-    'beinbeugen': ['beinbeuger', 'leg curl', 'leg curls'],
-    'beinbeuger': ['beinbeugen', 'leg curl', 'leg curls'],
-    'legcurl': ['leg curl', 'leg curls', 'beinbeuger', 'beinbeugen'],
-    'legcurls': ['leg curl', 'leg curls', 'beinbeuger', 'beinbeugen'],
-
-    // Calves
-    'wadenheben': [
-      'wadendrücken',
-      'wadendruecken',
-      'calf raise',
-      'calf raises',
-    ],
-    'wadendrücken': [
-      'wadenheben',
-      'wadendruecken',
-      'calf raise',
-      'calf raises',
-    ],
-    'wadendruecken': [
-      'wadenheben',
-      'wadendrücken',
-      'calf raise',
-      'calf raises',
-    ],
-    'calfraise': ['calf raise', 'calf raises', 'wadenheben', 'wadendrücken'],
-    'calfraises': ['calf raise', 'calf raises', 'wadenheben', 'wadendrücken'],
-    'calf': ['calves', 'waden'],
-    'calves': ['calf', 'waden'],
-    'waden': ['calf', 'calves'],
-
-    // Lateral raise / Face pull
-    'seitheben': ['seitenheben', 'lateral raise', 'lateral raises'],
-    'seitenheben': ['seitheben', 'lateral raise', 'lateral raises'],
-    'lateralraise': ['lateral raise', 'lateral raises', 'seitheben'],
-    'lateralraises': ['lateral raise', 'lateral raises', 'seitheben'],
-    'facepull': ['face pull', 'facepulls', 'face pulls'],
-    'facepulls': ['face pull', 'facepull', 'face pulls'],
-
-    // Lat pulldown
-    'latzug': ['lat', 'pulldown', 'lat pulldown', 'latzugmaschine'],
-    'latpulldown': ['lat pulldown', 'latzug'],
-
-    // Equipment abbreviations
-    'kurzhantel': ['kh', 'dumbbell'],
-    'kh': ['kurzhantel', 'dumbbell'],
-    'langhantel': ['lh', 'barbell'],
-    'lh': ['langhantel', 'barbell'],
-    'kabelzug': ['kabel', 'cable'],
-    'kabel': ['kabelzug', 'cable'],
-
-    // Hip abduction/adduction
-    'abduktion': ['abduktoren', 'abductor', 'abductors'],
-    'adduktion': ['adduktoren', 'adductor', 'adductors'],
-    'hüftabduktion': ['abduktoren', 'abduktion', 'abductor'],
-    'hüftadduktion': ['adduktoren', 'adduktion', 'adductor'],
-
-    // Cardio
-    'radfahren': ['fahrrad', 'cycling', 'bike'],
-    'fahrrad': ['radfahren', 'cycling', 'bike'],
-
-    // Swedish (sv) -> English / canonical synonyms
-    'bänkpress': ['bench press', 'benchpress'],
-    'knäböj': ['squat', 'squats'],
-    'marklyft': ['deadlift', 'deadlifts'],
-    'axelpress': ['overhead press', 'shoulder press', 'military press', 'ohp'],
-    'militärpress': ['military press', 'overhead press', 'axelpress', 'ohp'],
-    'chins': ['chinup', 'chinups', 'chin-up', 'chin-ups', 'pullup', 'pullups'],
-    'räckhäv': ['pullup', 'pullups', 'pull-up', 'pull-ups', 'chins'],
-    'armhävningar': ['armhävning', 'pushup', 'pushups', 'push-up', 'push-ups'],
-    'armhävning': ['armhävningar', 'pushup', 'pushups', 'push-up', 'push-ups'],
-    'utfall': ['lunge', 'lunges'],
-    'rodd': ['row', 'rows', 'rowing'],
-    'bicepscurl': ['bicep curl', 'biceps curl', 'curl'],
-    'benspark': ['leg extension', 'leg extensions'],
-    'lårcurl': ['leg curl', 'leg curls'],
-    'vadpress': ['vadhäv', 'vadhävning', 'calf raise', 'calf raises'],
-    'vadhäv': ['vadpress', 'calf raise', 'calf raises'],
-    'vadhävning': ['vadpress', 'calf raise', 'calf raises'],
-    'sidolyft': ['lateral raise', 'lateral raises'],
-    'latsdrag': ['lat pulldown', 'pulldown', 'lat'],
-    'hantel': ['hantlar', 'dumbbell'],
-    'hantlar': ['hantel', 'dumbbell'],
-    'skivstång': ['barbell'],
-    'kroppsvikt': ['bodyweight'],
-  };
-
-  static List<String> _expandTokenVariants(String token) {
-    final t = token.toLowerCase().trim();
-    if (t.isEmpty) return const [];
-    final variants = <String>{t};
-
-    final withUmlauts = _transliterateToUmlauts(t);
-    if (withUmlauts != t) variants.add(withUmlauts);
-    final withoutUmlauts = _transliterateFromUmlauts(t);
-    if (withoutUmlauts != t) variants.add(withoutUmlauts);
-
-    if (t.endsWith('e') && t.length > 3) {
-      variants.add(t.substring(0, t.length - 1));
-    }
-    if (t.endsWith('en') && t.length > 4) {
-      variants.add(t.substring(0, t.length - 2));
-      variants.add(t.substring(0, t.length - 1));
-    }
-    if (t.endsWith('s') && t.length > 3) {
-      variants.add(t.substring(0, t.length - 1));
-    }
-    if (t.endsWith('es') && t.length > 4) {
-      variants.add(t.substring(0, t.length - 2));
-    }
-
-    for (final v in [...variants]) {
-      final syns = _kExerciseSynonyms[v];
-      if (syns != null) {
-        variants.addAll(syns);
-      }
-    }
-
-    return variants.toList(growable: false);
-  }
-
-  static List<String> _expandTokensWithSynonyms(List<String> tokens) {
-    final Set<String> expanded = {...tokens};
-    for (final token in tokens) {
-      expanded.addAll(_expandTokenVariants(token));
-    }
-    return expanded.toList();
   }
 
   Future<List<Exercise>> searchExercises({
@@ -573,377 +217,28 @@ extension ExercisesQueries on WorkoutLocalDataSource {
     bool onlyPerformed = false,
   }) async {
     final dbInstance = await database;
-    final chain = await ExerciseLocaleChain.resolve(dbInstance, languageCode);
-    final rawQuery = query.trim();
-    if (rawQuery.isEmpty) {
-      return _executeSearchSql(
-        rawSearchQuery: '',
-        tokenGroups: const [],
-        isOrSearch: false,
-        selectedCategories: selectedCategories,
-        equipmentIds: equipmentIds,
-        usageTags: usageTags,
-        difficulties: difficulties,
-        mechanics: mechanics,
-        lateralities: lateralities,
-        chain: chain,
-        onlyPerformed: onlyPerformed,
-      );
-    }
+    final results = await Future.wait([
+      ExerciseLocaleChain.resolve(dbInstance, languageCode),
+      ExerciseSearchIndex.load(dbInstance),
+      ExerciseSearchIndex.loadDynamicOverlay(dbInstance),
+    ]);
+    final chain = results[0] as List<String>;
+    final index = results[1] as ExerciseSearchIndex;
+    final overlay = results[2] as ExerciseDynamicOverlay;
 
-    // Pass 1: Strict all-token match with raw query and per-token variants
-    final pass1Tokens = _tokenizeAndClean(rawQuery);
-    final pass1Groups = pass1Tokens
-        .map((t) => _expandTokenVariants(t))
-        .where((g) => g.isNotEmpty)
-        .toList(growable: false);
-
-    var results = await _executeSearchSql(
-      rawSearchQuery: rawQuery,
-      tokenGroups: pass1Groups,
-      isOrSearch: false,
+    return ExerciseSearchEngine.search(
+      entries: index.entries,
+      query: query,
+      localeChain: chain,
+      overlay: overlay,
       selectedCategories: selectedCategories,
       equipmentIds: equipmentIds,
       usageTags: usageTags,
       difficulties: difficulties,
       mechanics: mechanics,
       lateralities: lateralities,
-      chain: chain,
       onlyPerformed: onlyPerformed,
     );
-
-    if (results.isNotEmpty) return results;
-
-    // Pass 2: Sanitized search (stripping parenthetical qualifiers e.g. (Maschine), (Langhantel))
-    final cleanedQuery = _stripParenthesesAndClean(rawQuery);
-    if (cleanedQuery != rawQuery) {
-      final pass2Tokens = _tokenizeAndClean(cleanedQuery);
-      final pass2Groups = pass2Tokens
-          .map((t) => _expandTokenVariants(t))
-          .where((g) => g.isNotEmpty)
-          .toList(growable: false);
-
-      results = await _executeSearchSql(
-        rawSearchQuery: cleanedQuery,
-        tokenGroups: pass2Groups,
-        isOrSearch: false,
-        selectedCategories: selectedCategories,
-        equipmentIds: equipmentIds,
-        usageTags: usageTags,
-        difficulties: difficulties,
-        mechanics: mechanics,
-        lateralities: lateralities,
-        chain: chain,
-        onlyPerformed: onlyPerformed,
-      );
-
-      if (results.isNotEmpty) return results;
-    }
-
-    // Pass 3: Flexible OR search across tokens with synonym expansion
-    final pass3Tokens = _expandTokensWithSynonyms(pass1Tokens);
-    final pass3Groups = pass3Tokens
-        .map((t) => _expandTokenVariants(t))
-        .where((g) => g.isNotEmpty)
-        .toList(growable: false);
-
-    results = await _executeSearchSql(
-      rawSearchQuery: cleanedQuery,
-      tokenGroups: pass3Groups,
-      isOrSearch: true,
-      selectedCategories: selectedCategories,
-      equipmentIds: equipmentIds,
-      usageTags: usageTags,
-      difficulties: difficulties,
-      mechanics: mechanics,
-      lateralities: lateralities,
-      chain: chain,
-      onlyPerformed: onlyPerformed,
-    );
-
-    return results;
-  }
-
-  Future<List<Exercise>> _executeSearchSql({
-    required String rawSearchQuery,
-    required List<List<String>> tokenGroups,
-    required bool isOrSearch,
-    required List<String> selectedCategories,
-    required List<String> chain,
-    List<String> equipmentIds = const [],
-    List<String> usageTags = const [],
-    List<String> difficulties = const [],
-    List<String> mechanics = const [],
-    List<String> lateralities = const [],
-    bool onlyPerformed = false,
-  }) async {
-    final dbInstance = await database;
-    final rawSearchLower = rawSearchQuery.toLowerCase();
-    final umlautSearchLower = _transliterateToUmlauts(rawSearchLower);
-    final hasUmlautVariant =
-        umlautSearchLower.isNotEmpty && umlautSearchLower != rawSearchLower;
-    final ninetyDaysAgo = DateTime.now().subtract(const Duration(days: 90));
-
-    final String exactMatchExpr;
-    final exactMatchVars = <drift.Variable>[];
-
-    final String prefixMatchExpr;
-    final prefixMatchVars = <drift.Variable>[];
-
-    if (tokenGroups.isEmpty) {
-      exactMatchExpr = '0 AS is_exact_match';
-      prefixMatchExpr = '0 AS is_prefix_match';
-    } else {
-      final exactBuffer = StringBuffer();
-      exactBuffer.write('(CASE ');
-      exactBuffer.write('WHEN LOWER(t_best.name) = ? ');
-      exactMatchVars.add(drift.Variable.withString(rawSearchLower));
-      if (hasUmlautVariant) {
-        exactBuffer.write('OR LOWER(t_best.name) = ? ');
-        exactMatchVars.add(drift.Variable.withString(umlautSearchLower));
-      }
-      exactBuffer.write('THEN 3 ');
-
-      exactBuffer.write(
-        'WHEN EXISTS (SELECT 1 FROM exercise_translations tt_exact '
-        'WHERE tt_exact.exercise_id = e.id AND (LOWER(tt_exact.name) = ? ',
-      );
-      exactMatchVars.add(drift.Variable.withString(rawSearchLower));
-      if (hasUmlautVariant) {
-        exactBuffer.write('OR LOWER(tt_exact.name) = ? ');
-        exactMatchVars.add(drift.Variable.withString(umlautSearchLower));
-      }
-      exactBuffer.write(')) THEN 2 ');
-
-      exactBuffer.write(
-        'WHEN EXISTS (SELECT 1 FROM exercise_translations tt_term '
-        'WHERE tt_term.exercise_id = e.id AND (IFNULL(tt_term.search_terms, \'\') LIKE ? ',
-      );
-      exactMatchVars.add(drift.Variable.withString('%"$rawSearchLower"%'));
-      if (hasUmlautVariant) {
-        exactBuffer.write('OR IFNULL(tt_term.search_terms, \'\') LIKE ? ');
-        exactMatchVars.add(drift.Variable.withString('%"$umlautSearchLower"%'));
-      }
-      exactBuffer.write(')) THEN 1 ');
-      exactBuffer.write('ELSE 0 END) AS is_exact_match');
-      exactMatchExpr = exactBuffer.toString();
-
-      final prefixBuffer = StringBuffer();
-      prefixBuffer.write('(CASE ');
-      prefixBuffer.write('WHEN LOWER(t_best.name) LIKE ? ');
-      prefixMatchVars.add(drift.Variable.withString('$rawSearchLower%'));
-      if (hasUmlautVariant) {
-        prefixBuffer.write('OR LOWER(t_best.name) LIKE ? ');
-        prefixMatchVars.add(drift.Variable.withString('$umlautSearchLower%'));
-      }
-      prefixBuffer.write('THEN 2 ');
-
-      prefixBuffer.write(
-        'WHEN EXISTS (SELECT 1 FROM exercise_translations tt_pref '
-        'WHERE tt_pref.exercise_id = e.id AND (LOWER(tt_pref.name) LIKE ? ',
-      );
-      prefixMatchVars.add(drift.Variable.withString('$rawSearchLower%'));
-      if (hasUmlautVariant) {
-        prefixBuffer.write('OR LOWER(tt_pref.name) LIKE ? ');
-        prefixMatchVars.add(drift.Variable.withString('$umlautSearchLower%'));
-      }
-      prefixBuffer.write(')) THEN 1 ');
-      prefixBuffer.write('ELSE 0 END) AS is_prefix_match');
-      prefixMatchExpr = prefixBuffer.toString();
-    }
-
-    final whereClauses = <String>[
-      "NOT (e.source = 'wger' AND "
-          "EXISTS (SELECT 1 FROM exercises other_exercises "
-          "WHERE other_exercises.replaces_exercise_id = e.id))",
-      _kActiveExerciseSql,
-    ];
-
-    final tokenVars = <drift.Variable>[];
-    if (tokenGroups.isNotEmpty) {
-      final groupClauses = <String>[];
-      for (final group in tokenGroups) {
-        if (group.isEmpty) continue;
-        final orParts = <String>[];
-        for (final variant in group) {
-          if (_isShortAcronym(variant)) {
-            orParts.add(
-              '(tt.name LIKE ? OR tt.name LIKE ? OR tt.name LIKE ? OR tt.name LIKE ? OR tt.name = ? OR IFNULL(tt.search_terms, \'\') LIKE ?)',
-            );
-            tokenVars.add(drift.Variable.withString('%($variant)%'));
-            tokenVars.add(drift.Variable.withString('%-$variant%'));
-            tokenVars.add(drift.Variable.withString('% $variant %'));
-            tokenVars.add(drift.Variable.withString('$variant %'));
-            tokenVars.add(drift.Variable.withString(variant));
-            tokenVars.add(drift.Variable.withString('%"$variant"%'));
-          } else {
-            orParts.add(
-              '(tt.name LIKE ? OR IFNULL(tt.search_terms, \'\') LIKE ?)',
-            );
-            tokenVars.add(drift.Variable.withString('%$variant%'));
-            tokenVars.add(drift.Variable.withString('%$variant%'));
-          }
-        }
-        groupClauses.add(
-          '(EXISTS (SELECT 1 FROM exercise_translations tt '
-          'WHERE tt.exercise_id = e.id AND (${orParts.join(' OR ')})))',
-        );
-      }
-      if (groupClauses.isNotEmpty) {
-        if (isOrSearch) {
-          whereClauses.add('(${groupClauses.join(' OR ')})');
-        } else {
-          whereClauses.addAll(groupClauses);
-        }
-      }
-    }
-
-    if (selectedCategories.isNotEmpty) {
-      final placeholders = List.filled(
-        selectedCategories.length,
-        '?',
-      ).join(', ');
-      whereClauses.add('e.category_name IN ($placeholders)');
-    }
-
-    if (equipmentIds.isNotEmpty) {
-      final placeholders = List.filled(equipmentIds.length, '?').join(', ');
-      whereClauses.add(
-        'EXISTS (SELECT 1 FROM exercise_equipment ee '
-        "WHERE ee.exercise_id = e.id AND ee.kind = 'primary' "
-        'AND ee.equipment_id IN ($placeholders))',
-      );
-    }
-
-    if (usageTags.isNotEmpty) {
-      final placeholders = List.filled(usageTags.length, '?').join(', ');
-      whereClauses.add(
-        'EXISTS (SELECT 1 FROM exercise_tags et '
-        'WHERE et.exercise_id = e.id AND et.tag IN ($placeholders))',
-      );
-    }
-
-    for (final axis in [
-      (column: 'difficulty', values: difficulties),
-      (column: 'mechanic', values: mechanics),
-      (column: 'laterality', values: lateralities),
-    ]) {
-      if (axis.values.isEmpty) continue;
-      final placeholders = List.filled(axis.values.length, '?').join(', ');
-      whereClauses.add('e.${axis.column} IN ($placeholders)');
-    }
-
-    if (onlyPerformed) {
-      whereClauses.add(
-        'EXISTS (SELECT 1 FROM set_logs s '
-        'JOIN workout_logs w ON s.workout_log_id = w.id '
-        'WHERE (s.exercise_id = e.id '
-        'OR s.exercise_id = e.replaces_exercise_id '
-        'OR (s.exercise_name_snapshot IS NOT NULL AND LOWER(s.exercise_name_snapshot) = LOWER(IFNULL(t_best.name, \'\')))))',
-      );
-    }
-
-    final whereSection = whereClauses.join(' AND ');
-    final vars = <drift.Variable>[];
-
-    // 1. history subquery
-    vars.add(drift.Variable.withDateTime(ninetyDaysAgo));
-
-    // 2. exactMatchExpr
-    vars.addAll(exactMatchVars);
-
-    // 3. prefixMatchExpr
-    vars.addAll(prefixMatchVars);
-
-    // 4. the language-preference join
-    vars.addAll(_bestTranslationVars(chain));
-
-    // 5. WHERE token clauses
-    vars.addAll(tokenVars);
-
-    // 6. WHERE category IN placeholders
-    for (final cat in selectedCategories) {
-      vars.add(drift.Variable.withString(cat));
-    }
-
-    // 7. equipment, then 8. usage tags
-    for (final id in equipmentIds) {
-      vars.add(drift.Variable.withString(id));
-    }
-    for (final tag in usageTags) {
-      vars.add(drift.Variable.withString(tag));
-    }
-
-    // 9. the annotation axes
-    for (final value in [...difficulties, ...mechanics, ...lateralities]) {
-      vars.add(drift.Variable.withString(value));
-    }
-
-    final sql =
-        '''
-      SELECT e.*,
-             t_best.name AS display_name,
-             t_best.description AS display_description,
-             t_best.language_code AS display_language,
-             (SELECT pn.notes FROM pinned_exercise_notes pn
-               WHERE pn.exercise_id = e.id LIMIT 1) AS pinned_note,
-             (
-               SELECT (CASE WHEN COUNT(*) > 0 THEN 25 ELSE 0 END) +
-                      IFNULL(SUM(CASE WHEN w.start_time >= ? THEN 15 ELSE 0 END), 0)
-               FROM set_logs s
-               JOIN workout_logs w ON s.workout_log_id = w.id
-               WHERE (s.exercise_id = e.id
-                  OR s.exercise_id = e.replaces_exercise_id
-                  OR (s.exercise_name_snapshot IS NOT NULL AND LOWER(s.exercise_name_snapshot) = LOWER(IFNULL(t_best.name, ''))))
-             ) AS history_priority_score,
-             (
-               SELECT COUNT(*)
-               FROM set_logs s
-               WHERE (s.exercise_id = e.id
-                  OR s.exercise_id = e.replaces_exercise_id
-                  OR (s.exercise_name_snapshot IS NOT NULL AND LOWER(s.exercise_name_snapshot) = LOWER(IFNULL(t_best.name, ''))))
-             ) AS total_logged_sets,
-             (
-               SELECT MAX(w.start_time)
-               FROM set_logs s
-               JOIN workout_logs w ON s.workout_log_id = w.id
-               WHERE (s.exercise_id = e.id
-                  OR s.exercise_id = e.replaces_exercise_id
-                  OR (s.exercise_name_snapshot IS NOT NULL AND LOWER(s.exercise_name_snapshot) = LOWER(IFNULL(t_best.name, ''))))
-             ) AS last_logged_timestamp,
-             $exactMatchExpr,
-             (CASE WHEN e.is_custom = 1 OR e.source = 'user'
-              THEN 1 ELSE 0 END) AS is_custom_exercise,
-             $prefixMatchExpr
-      FROM exercises e
-$_kBestTranslationJoinSql
-      WHERE $whereSection
-      ORDER BY
-        is_exact_match DESC,
-        history_priority_score DESC,
-        is_custom_exercise DESC,
-        is_prefix_match DESC,
-        t_best.name ASC
-      LIMIT 100
-    ''';
-
-    final rows = await dbInstance
-        .customSelect(
-          sql,
-          variables: vars,
-          readsFrom: {
-            dbInstance.exercises,
-            dbInstance.exerciseTranslations,
-            dbInstance.exerciseEquipment,
-            dbInstance.exerciseTags,
-            dbInstance.setLogs,
-            dbInstance.workoutLogs,
-            dbInstance.pinnedExerciseNotes,
-          },
-        )
-        .get();
-
-    return rows.map((row) => _mapSearchRowToExercise(dbInstance, row)).toList();
   }
 
   /// Returns an [Exercise] only if an exact case-insensitive name match exists
@@ -1165,6 +460,7 @@ $_kBestTranslationJoinSql
       // Insert translations
       await _upsertTranslations(dbInstance, row.id, exercise);
       await _writePinnedExerciseNote(dbInstance, row.id, exercise.pinnedNote);
+      ExerciseSearchIndex.invalidate(dbInstance);
 
       return _mapExerciseRowToModel(dbInstance, row);
     });
@@ -1200,6 +496,7 @@ $_kBestTranslationJoinSql
         await _writePinnedExerciseNote(dbInstance, row.id, ex.pinnedNote);
       }
     });
+    ExerciseSearchIndex.invalidate(dbInstance);
   }
 
   Future<void> updateCustomExercise(Exercise exercise) async {
@@ -1243,6 +540,7 @@ $_kBestTranslationJoinSql
 
       await _upsertTranslations(dbInstance, existing.id, exercise);
     });
+    ExerciseSearchIndex.invalidate(dbInstance);
   }
 
   Future<List<Exercise>> getCustomExercises() async {
@@ -1315,6 +613,7 @@ $_kBestTranslationJoinSql
         dbInstance.exercises,
       )..where((tbl) => tbl.localId.equals(localId))).go();
 
+      ExerciseSearchIndex.invalidate(dbInstance);
       return hadLogs;
     });
   }
@@ -1387,68 +686,6 @@ $_kBestTranslationJoinSql
           ),
           mode: drift.InsertMode.insertOrReplace,
         );
-  }
-
-  /// Maps one search row to [Exercise].
-  ///
-  /// Carries exactly the one language the query resolved, under its real code.
-  /// A list shows one name per row; loading all 22 translations for 100 rows
-  /// to render one of them would be 2200 rows of waste.
-  Exercise _mapSearchRowToExercise(
-    db.AppDatabase dbInstance,
-    drift.QueryRow row,
-  ) {
-    final rawExercise = dbInstance.exercises.map(row.data);
-    final displayName = row.readNullable<String>('display_name') ?? '';
-    final displayDescription =
-        row.readNullable<String>('display_description') ?? '';
-    final displayLanguage =
-        row.readNullable<String>('display_language') ?? 'en';
-
-    final totalLoggedSets = row.readNullable<int>('total_logged_sets') ?? 0;
-    final lastLoggedRaw = row.data['last_logged_timestamp'];
-    final DateTime? lastPerformedAt = switch (lastLoggedRaw) {
-      int s when s > 10000000000 => DateTime.fromMillisecondsSinceEpoch(s),
-      int s => DateTime.fromMillisecondsSinceEpoch(s * 1000),
-      DateTime d => d,
-      String str => DateTime.tryParse(str),
-      _ => null,
-    };
-
-    return Exercise(
-      id: rawExercise.localId,
-      uuid: rawExercise.id,
-      source: rawExercise.source,
-      replacesExerciseId: rawExercise.replacesExerciseId,
-      texts: displayName.isEmpty
-          ? const {}
-          : {
-              displayLanguage: ExerciseText(
-                name: displayName,
-                description: displayDescription,
-              ),
-            },
-      categoryName: rawExercise.categoryName ?? 'Other',
-      imagePath: rawExercise.imagePath,
-      primaryMuscles: WorkoutLocalDataSource._parseMuscleList(
-        rawExercise.musclesPrimary,
-      ),
-      secondaryMuscles: WorkoutLocalDataSource._parseMuscleList(
-        rawExercise.musclesSecondary,
-      ),
-      trackingType: rawExercise.trackingType,
-      loadMode: rawExercise.loadMode,
-      primaryEquipment: rawExercise.primaryEquipment,
-      supportsAddedWeight: rawExercise.supportsAddedWeight,
-      mechanic: rawExercise.mechanic,
-      laterality: rawExercise.laterality,
-      difficulty: rawExercise.difficulty,
-      movementPattern: rawExercise.movementPattern,
-      forceVector: rawExercise.forceVector,
-      pinnedNote: row.readNullable<String>('pinned_note'),
-      lastPerformedAt: lastPerformedAt,
-      totalLoggedSets: totalLoggedSets,
-    );
   }
 
   /// Maps a Drift [db.Exercise] row to [Exercise], loading translations from the DB.
