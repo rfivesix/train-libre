@@ -1,12 +1,15 @@
 # Train Libre Roadmap
 
+## Proposed for 1.8.0
+* **Curated Training Plan & Routine Library:** Ship a small offline collection of starter plans and standalone routines, such as a three-day full-body plan and a four-day upper/lower split. Show the schedule, equipment, exercises, sets, and rep ranges before import. Use the existing import flow to save editable copies of a plan and its routines, or of a standalone routine. Users choose when to activate a copied plan.
+
 ## What's Next
-* **Curated Training Plan Library ("Store"):** A program library of curated training plans (e.g., PPL, upper/lower, hypertrophy blocks) that can be copied directly into personal routines. This includes building a clean, rigid internal infrastructure to handle preset templates that users can easily duplicate and edit.
+* **Expand the Training Plan & Routine Library:** Add more templates, such as push/pull/legs and hypertrophy blocks.
 * **Fitness Recipe Book & Nutrition Infrastructure:** Integrate a comprehensive recipe section backed by an open fitness recipe dataset or API. Users can browse or search fitness-focused recipes and instantly import their macro profiles and ingredients directly into their daily nutrition protocol as cooked meals, eliminating manual single-ingredient tracking.
 * **Advanced Training & Nutrition Goal Logic:** Introduce distinct training/rest‑day profiles and simple refeed/high‑day patterns on top of the adaptive TDEE estimator to dynamic adjust goals based on the active day type.
 
 ## Mid-term
-* **Multimodal AI Routine, Plan & Recipe Creation & Import:** Create or import routines, complete training plans, or recipes from raw text prompts, web URLs, or screenshots/photos. Uses the BYOK AI framework to parse content and strictly validate/match exercises and ingredients against the local SQLite catalog.
+* **AI Import from Web Pages and Images:** Add a guided import flow for routines, training plans, and recipes from web URLs, screenshots, and photos. Use the existing BYOK assistant, local catalog validation, and draft review.
 * **Wearable-/watch‑first logging experiences:** Implement wear-focused tracking modules for minimal‑friction set tracking directly from a smartwatch during active workouts.
 * Official Google Play Store release.
 
@@ -20,7 +23,6 @@
 
 ## Ideas / Potential
 *These are early ideas, not commitments. They will only happen if they make sense for users and for the project.*
-* **Daily Health & Symptom Diary:** Explore quick logging throughout the day using simple selections and optional notes. Track hunger (timing, frequency, and intensity), digestive symptoms (bloating, stomach aches, abdominal discomfort, and unusual fullness), bowel movements (timing and difficulties such as constipation), energy and fatigue, and sleep quality and restfulness. Let users review these entries alongside meals and workouts to spot possible patterns, such as symptoms after particular meals or changes in hunger on training days.
 * **Gym Machine Vision Recognition:** Snap a photo of gym equipment or a workout machine to automatically identify the station, map it to the corresponding exercise in the local catalog, and jump straight into logging sets. Planned for exploration once dedicated, high-quality exercise illustrations or animations are in place to ensure visual confirmation and prevent ambiguity.
 * **Optional low‑cost AI add‑on:** If there is enough demand, Train Libre might offer a privacy‑respecting subscription where the app manages the AI API key for you (no manual key setup, no per‑token billing hassle). The core app would stay open source, offline‑first, and fully usable without any subscription.
 * **On-Device Local AI Insights (BYOM - Bring Your Own Model):** Explore running ultra-lightweight, quantized LLMs directly on-device to provide intelligent, 100% private coaching adjustments and sleep/nutrition correlations without cloud leaks.
