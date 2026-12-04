@@ -2082,7 +2082,7 @@ class _MealCardState extends State<_MealCard> {
                       ),
                       const SizedBox(width: DesignConstants.spacingXS),
                       IconButton(
-                        icon: const Icon(LucideIcons.circle_plus),
+                        icon: const Icon(LucideIcons.plus),
                         color: theme.colorScheme.primary,
                         onPressed: widget.onAddFood,
                         tooltip: l10n.addFoodOption,
@@ -2434,7 +2434,7 @@ class _FluidsCardState extends State<_FluidsCard> {
                       ),
                       const SizedBox(width: DesignConstants.spacingXS),
                       IconButton(
-                        icon: const Icon(LucideIcons.circle_plus),
+                        icon: const Icon(LucideIcons.plus),
                         color: theme.colorScheme.primary,
                         onPressed: widget.onAddFluid,
                         tooltip: l10n.addLiquidOption,

@@ -35,6 +35,7 @@ import 'widgets/routine_folder_sheet.dart';
 import 'widgets/routine_folder_widgets.dart';
 import '../../../util/design_constants.dart';
 import '../../../widgets/common/app_button.dart';
+import '../../../widgets/common/app_card_grid.dart';
 import '../../../widgets/common/app_scrollbar.dart';
 import '../../../widgets/common/bottom_content_spacer.dart';
 import '../../../widgets/common/card_morph_route.dart';
@@ -829,7 +830,7 @@ class _WorkoutHubScreenState extends State<WorkoutHubScreen> {
   }) {
     final child = Padding(
       padding: const EdgeInsets.symmetric(
-        vertical: 14.0,
+        vertical: DesignConstants.spacingL,
         horizontal: DesignConstants.spacingM,
       ),
       child: Row(
@@ -837,7 +838,7 @@ class _WorkoutHubScreenState extends State<WorkoutHubScreen> {
         children: [
           Icon(
             icon,
-            size: 20,
+            size: DesignConstants.iconSizeM,
             color: Theme.of(context).colorScheme.primary,
           ),
           const SizedBox(width: DesignConstants.spacingS),
@@ -857,12 +858,13 @@ class _WorkoutHubScreenState extends State<WorkoutHubScreen> {
 
     return SummaryCard(
       margin: EdgeInsets.zero,
+      padding: EdgeInsets.zero,
       child: onTap == null
           ? child
           : InkWell(
               onTap: onTap,
               borderRadius: BorderRadius.circular(
-                DesignConstants.borderRadiusM,
+                DesignConstants.borderRadiusL,
               ),
               child: child,
             ),
@@ -870,96 +872,77 @@ class _WorkoutHubScreenState extends State<WorkoutHubScreen> {
   }
 
   Widget _buildQuickStartRow(BuildContext context, AppLocalizations l10n) {
-    return Column(
+    return AppCardGrid(
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: MorphSourceScope(
-                builder: (context, setHidden) => Builder(
-                  builder: (cardCtx) => _buildQuickActionCard(
-                    context: context,
-                    icon: LucideIcons.circle_plus,
-                    label: l10n.startEmptyWorkoutButton,
-                    onTap: () => _startEmptyWorkout(
-                      sourceContext: cardCtx,
-                      sourceBuilder: (_) => _buildQuickActionCard(
-                        context: context,
-                        icon: LucideIcons.circle_plus,
-                        label: l10n.startEmptyWorkoutButton,
-                      ),
-                      onSourceVisibilityChanged: setHidden,
-                    ),
-                  ),
+        MorphSourceScope(
+          builder: (context, setHidden) => Builder(
+            builder: (cardCtx) => _buildQuickActionCard(
+              context: context,
+              icon: LucideIcons.plus,
+              label: l10n.startEmptyWorkoutButton,
+              onTap: () => _startEmptyWorkout(
+                sourceContext: cardCtx,
+                sourceBuilder: (_) => _buildQuickActionCard(
+                  context: context,
+                  icon: LucideIcons.plus,
+                  label: l10n.startEmptyWorkoutButton,
                 ),
+                onSourceVisibilityChanged: setHidden,
               ),
             ),
-            const SizedBox(width: DesignConstants.spacingM),
-            Expanded(
-              child: MorphSourceScope(
-                builder: (context, setHidden) => Builder(
-                  builder: (cardCtx) => _buildQuickActionCard(
-                    context: context,
-                    icon: LucideIcons.folder_plus,
-                    label: l10n.addRoutineButton,
-                    onTap: () => _createNewRoutine(
-                      sourceContext: cardCtx,
-                      sourceBuilder: (_) => _buildQuickActionCard(
-                        context: context,
-                        icon: LucideIcons.folder_plus,
-                        label: l10n.addRoutineButton,
-                      ),
-                      onSourceVisibilityChanged: setHidden,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ],
+          ),
         ),
-        const SizedBox(height: DesignConstants.spacingM),
-        Row(
-          children: [
-            Expanded(
-              child: MorphSourceScope(
-                builder: (context, setHidden) => Builder(
-                  builder: (cardContext) => _buildQuickActionCard(
-                    context: context,
-                    icon: LucideIcons.book_open,
-                    label: l10n.curatedDiscover,
-                    onTap: () async {
-                      await Navigator.of(context).push(
-                        CardMorphRoute<void>(
-                          sourceContext: cardContext,
-                          sourceBuilder: (_) => _buildQuickActionCard(
-                            context: context,
-                            icon: LucideIcons.book_open,
-                            label: l10n.curatedDiscover,
-                          ),
-                          onSourceVisibilityChanged: setHidden,
-                          builder: (_) => const CuratedDiscoveryScreen(),
-                        ),
-                      );
-                      if (mounted) {
-                        setState(
-                          () => _manualPlanFuture = _loadManualPlanSummary(),
-                        );
-                      }
-                    },
-                  ),
+        MorphSourceScope(
+          builder: (context, setHidden) => Builder(
+            builder: (cardCtx) => _buildQuickActionCard(
+              context: context,
+              icon: LucideIcons.notepad_text,
+              label: l10n.addRoutineButton,
+              onTap: () => _createNewRoutine(
+                sourceContext: cardCtx,
+                sourceBuilder: (_) => _buildQuickActionCard(
+                  context: context,
+                  icon: LucideIcons.notepad_text,
+                  label: l10n.addRoutineButton,
                 ),
+                onSourceVisibilityChanged: setHidden,
               ),
             ),
-            const SizedBox(width: DesignConstants.spacingM),
-            Expanded(
-              child: _buildQuickActionCard(
-                context: context,
-                icon: LucideIcons.folder_plus,
-                label: l10n.workoutNewFolder,
-                onTap: _createFolder,
-              ),
+          ),
+        ),
+        MorphSourceScope(
+          builder: (context, setHidden) => Builder(
+            builder: (cardContext) => _buildQuickActionCard(
+              context: context,
+              icon: LucideIcons.notepad_text_dashed,
+              label: l10n.curatedDiscover,
+              onTap: () async {
+                await Navigator.of(context).push(
+                  CardMorphRoute<void>(
+                    sourceContext: cardContext,
+                    sourceBuilder: (_) => _buildQuickActionCard(
+                      context: context,
+                      icon: LucideIcons.notepad_text_dashed,
+                      label: l10n.curatedDiscover,
+                    ),
+                    onSourceVisibilityChanged: setHidden,
+                    builder: (_) => const CuratedDiscoveryScreen(),
+                  ),
+                );
+                if (mounted) {
+                  setState(
+                    () => _manualPlanFuture = _loadManualPlanSummary(),
+                  );
+                }
+              },
             ),
-          ],
+          ),
+        ),
+        _buildQuickActionCard(
+          context: context,
+          icon: LucideIcons.folder_plus_corner,
+          label: l10n.workoutNewFolder,
+          onTap: _createFolder,
         ),
       ],
     );

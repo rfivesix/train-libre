@@ -534,9 +534,8 @@ class _NutritionHubScreenState extends State<NutritionHubScreen> {
                                 icon: LucideIcons.pill,
                                 title: l10n.supplementTrackerTitle,
                                 subtitle: l10n.supplementTrackerDescription,
-                                onTap: () {},
                               ),
-                              sourceBorderRadius: DesignConstants.borderRadiusM,
+                              sourceBorderRadius: DesignConstants.borderRadiusL,
                               onSourceVisibilityChanged: setHidden,
                               builder: (_) => const SupplementHubScreen(),
                             ),
@@ -557,23 +556,26 @@ class _NutritionHubScreenState extends State<NutritionHubScreen> {
                       onPressed: _createMealAndOpenEditor,
                     ),
                   ),
-                  const SizedBox(height: DesignConstants.spacingM),
+                  const SizedBox(height: DesignConstants.spacingS),
                   if (meals.isEmpty)
                     SummaryCard(
+                      margin: const EdgeInsets.symmetric(
+                        vertical: DesignConstants.spacingXS,
+                      ),
+                      padding: const EdgeInsets.all(
+                        DesignConstants.cardPaddingInternal,
+                      ),
                       child: Text(
                         l10n.emptyStateNutritionRecipesCallout,
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: Theme.of(context).colorScheme.onSurface
-                              .withValues(alpha: 0.6),
-                          height: 1.3,
+                              .withValues(alpha: 0.65),
+                          height: 1.35,
                         ),
                       ),
                     )
                   else
-                    for (final meal in meals) ...[
-                      _buildRecipeCard(context, meal),
-                      const SizedBox(height: DesignConstants.spacingS),
-                    ],
+                    for (final meal in meals) _buildRecipeCard(context, meal),
                   const BottomContentSpacer(),
                 ],
               ),
@@ -614,15 +616,106 @@ class _NutritionHubScreenState extends State<NutritionHubScreen> {
 
   Widget _buildRecipeCard(BuildContext context, Map<String, dynamic> meal) {
     final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final summaryFuture = _mealIngredientSummary(
+      meal['id'] as int,
+      languageCode: Localizations.localeOf(context).languageCode,
+    );
+
+    Widget buildIngredientSummary() => FutureBuilder<String?>(
+      future: summaryFuture,
+      builder: (context, snapshot) {
+        final summary = snapshot.data;
+        if (summary == null || summary.isEmpty) {
+          return const SizedBox.shrink();
+        }
+        return Padding(
+          padding: const EdgeInsets.only(
+            top: DesignConstants.spacingXS,
+            right: DesignConstants.spacingS,
+          ),
+          child: Text(
+            summary,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurface.withValues(alpha: 0.65),
+              height: 1.35,
+            ),
+          ),
+        );
+      },
+    );
+
+    Widget buildCardPreview() => SummaryCard(
+      margin: const EdgeInsets.symmetric(vertical: DesignConstants.spacingXS),
+      padding: EdgeInsets.zero,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              DesignConstants.cardPaddingInternal,
+              DesignConstants.cardPaddingInternal,
+              DesignConstants.spacingS,
+              DesignConstants.spacingXS,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        meal['name'] as String,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: DesignConstants.spacingS),
+                    Icon(
+                      LucideIcons.ellipsis_vertical,
+                      color: theme.colorScheme.onSurfaceVariant,
+                      size: DesignConstants.iconSizeM,
+                    ),
+                  ],
+                ),
+                buildIngredientSummary(),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              DesignConstants.cardPaddingInternal,
+              DesignConstants.spacingS,
+              DesignConstants.cardPaddingInternal,
+              DesignConstants.cardPaddingInternal,
+            ),
+            child: SizedBox(
+              width: double.infinity,
+              child: AppButton.primary(
+                label: l10n.mealsAddToDiary,
+                onPressed: () {},
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+
     return MorphSourceScope(
       builder: (context, setHidden) => Builder(
         builder: (sourceContext) {
-          late final Widget card;
           Future<void> openRecipe({bool edit = false}) async {
             await Navigator.of(context).push(
               CardMorphRoute(
                 sourceContext: sourceContext,
-                sourceBuilder: (_) => card,
+                sourceBuilder: (_) => buildCardPreview(),
+                sourceBorderRadius: DesignConstants.borderRadiusL,
                 onSourceVisibilityChanged: setHidden,
                 builder: (_) => MealScreen(meal: meal, startInEdit: edit),
               ),
@@ -630,120 +723,121 @@ class _NutritionHubScreenState extends State<NutritionHubScreen> {
             await _refreshData();
           }
 
-          card = SummaryCard(
+          return SummaryCard(
+            margin: const EdgeInsets.symmetric(
+              vertical: DesignConstants.spacingXS,
+            ),
             padding: EdgeInsets.zero,
-            onTap: openRecipe,
-            child: Padding(
-              padding: const EdgeInsets.all(DesignConstants.spacingM),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          meal['name'] as String,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context).textTheme.titleMedium
-                              ?.copyWith(fontWeight: FontWeight.bold),
-                        ),
-                      ),
-                      PlatformAdaptivePopupMenu<String>(
-                        icon: const Padding(
-                          padding: EdgeInsets.all(8),
-                          child: Icon(LucideIcons.ellipsis_vertical),
-                        ),
-                        items: [
-                          PlatformAdaptivePopupMenuItem(
-                            value: 'share',
-                            label: l10n.share,
-                            icon: DesignConstants.adaptiveShareIcon,
-                          ),
-                          PlatformAdaptivePopupMenuItem(
-                            value: 'edit',
-                            label: l10n.mealsEdit,
-                            icon: LucideIcons.pencil,
-                          ),
-                          PlatformAdaptivePopupMenuItem(
-                            value: 'duplicate',
-                            label: l10n.mealDuplicate,
-                            icon: LucideIcons.copy,
-                          ),
-                          PlatformAdaptivePopupMenuItem(
-                            value: 'delete',
-                            label: l10n.mealsDelete,
-                            icon: LucideIcons.trash,
-                            isDestructive: true,
-                          ),
-                        ],
-                        onSelected: (action) async {
-                          switch (action) {
-                            case 'share':
-                              await const ShareService().showRecipeShareSheet(
-                                context: context,
-                                meal: meal,
-                              );
-                              break;
-                            case 'edit':
-                              await openRecipe(edit: true);
-                              break;
-                            case 'duplicate':
-                              await DatabaseHelper.instance.duplicateMeal(
-                                meal['id'] as int,
-                                copySuffix: l10n.mealCopySuffix,
-                              );
-                              await _refreshData();
-                              break;
-                            case 'delete':
-                              await _deleteRecipe(meal, l10n);
-                              break;
-                          }
-                        },
-                      ),
-                    ],
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                InkWell(
+                  onTap: openRecipe,
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(DesignConstants.borderRadiusL),
                   ),
-                  FutureBuilder<String?>(
-                    future: _mealIngredientSummary(
-                      meal['id'] as int,
-                      languageCode: Localizations.localeOf(context)
-                          .languageCode,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      DesignConstants.cardPaddingInternal,
+                      DesignConstants.cardPaddingInternal,
+                      DesignConstants.spacingS,
+                      DesignConstants.spacingXS,
                     ),
-                    builder: (context, snapshot) {
-                      final summary = snapshot.data;
-                      if (summary == null || summary.isEmpty) {
-                        return const SizedBox.shrink();
-                      }
-                      return Padding(
-                        padding: const EdgeInsets.only(
-                          top: DesignConstants.spacingXS,
-                        ),
-                        child: Text(
-                          summary,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context).textTheme.bodySmall
-                              ?.copyWith(
-                                color: Theme.of(context).colorScheme.onSurface
-                                    .withValues(alpha: 0.62),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Expanded(
+                              child: Text(
+                                meal['name'] as String,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                ),
                               ),
+                            ),
+                            PlatformAdaptivePopupMenu<String>(
+                              icon: Icon(
+                                LucideIcons.ellipsis_vertical,
+                                color: theme.colorScheme.onSurfaceVariant,
+                                size: DesignConstants.iconSizeM,
+                              ),
+                              items: [
+                                PlatformAdaptivePopupMenuItem(
+                                  value: 'share',
+                                  label: l10n.share,
+                                  icon: DesignConstants.adaptiveShareIcon,
+                                ),
+                                PlatformAdaptivePopupMenuItem(
+                                  value: 'edit',
+                                  label: l10n.mealsEdit,
+                                  icon: LucideIcons.pencil,
+                                ),
+                                PlatformAdaptivePopupMenuItem(
+                                  value: 'duplicate',
+                                  label: l10n.mealDuplicate,
+                                  icon: LucideIcons.copy,
+                                ),
+                                PlatformAdaptivePopupMenuItem(
+                                  value: 'delete',
+                                  label: l10n.mealsDelete,
+                                  icon: LucideIcons.trash,
+                                  isDestructive: true,
+                                ),
+                              ],
+                              onSelected: (action) async {
+                                switch (action) {
+                                  case 'share':
+                                    await const ShareService()
+                                        .showRecipeShareSheet(
+                                          context: context,
+                                          meal: meal,
+                                        );
+                                    break;
+                                  case 'edit':
+                                    await openRecipe(edit: true);
+                                    break;
+                                  case 'duplicate':
+                                    await DatabaseHelper.instance.duplicateMeal(
+                                      meal['id'] as int,
+                                      copySuffix: l10n.mealCopySuffix,
+                                    );
+                                    await _refreshData();
+                                    break;
+                                  case 'delete':
+                                    await _deleteRecipe(meal, l10n);
+                                    break;
+                                }
+                              },
+                            ),
+                          ],
                         ),
-                      );
-                    },
+                        buildIngredientSummary(),
+                      ],
+                    ),
                   ),
-                  const SizedBox(height: DesignConstants.spacingS),
-                  SizedBox(
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    DesignConstants.cardPaddingInternal,
+                    DesignConstants.spacingS,
+                    DesignConstants.cardPaddingInternal,
+                    DesignConstants.cardPaddingInternal,
+                  ),
+                  child: SizedBox(
                     width: double.infinity,
                     child: AppButton.primary(
                       label: l10n.mealsAddToDiary,
                       onPressed: () => _logRecipe(meal),
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           );
-          return card;
         },
       ),
     );
@@ -772,24 +866,63 @@ class _NutritionHubScreenState extends State<NutritionHubScreen> {
     required IconData icon,
     required String title,
     required String subtitle,
-    required VoidCallback onTap,
+    VoidCallback? onTap,
   }) {
-    return SummaryCard(
-      child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(
-          vertical: DesignConstants.spacingM,
-          horizontal: DesignConstants.spacingL,
-        ),
-        leading: Icon(
-          icon,
-          size: 40,
-          color: Theme.of(context).colorScheme.primary,
-        ),
-        title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
-        subtitle: Text(subtitle),
-        trailing: const Icon(LucideIcons.chevron_right),
-        onTap: onTap,
+    final theme = Theme.of(context);
+    final content = Padding(
+      padding: const EdgeInsets.all(DesignConstants.cardPaddingInternal),
+      child: Row(
+        children: [
+          Icon(
+            icon,
+            size: DesignConstants.iconSizeL,
+            color: theme.colorScheme.primary,
+          ),
+          const SizedBox(width: DesignConstants.spacingM),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  title,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: DesignConstants.spacingXS),
+                Text(
+                  subtitle,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurface.withValues(alpha: 0.65),
+                    height: 1.35,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: DesignConstants.spacingS),
+          Icon(
+            LucideIcons.chevron_right,
+            size: DesignConstants.iconSizeM,
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ],
       ),
+    );
+
+    return SummaryCard(
+      margin: EdgeInsets.zero,
+      padding: EdgeInsets.zero,
+      child: onTap == null
+          ? content
+          : InkWell(
+              onTap: onTap,
+              borderRadius: BorderRadius.circular(
+                DesignConstants.borderRadiusL,
+              ),
+              child: content,
+            ),
     );
   }
 }
