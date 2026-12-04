@@ -26,7 +26,8 @@ void main() {
               children: [
                 LiveWorkoutExerciseDetails(
                   pauseSeconds: 30,
-                  notes: const ['Note color'],
+                  notes: const ['Routinenotiz', 'Workoutnotiz'],
+                  noteTypes: const ['routine', 'workout'],
                   onEditPause: () => pauseTapped = true,
                   onAddNote: () => addTapped = true,
                   onEditNote: (_) {},
@@ -78,10 +79,22 @@ void main() {
           brightness == Brightness.dark ? Colors.white : Colors.black,
         );
       }
-      expect(
-        tester.widget<Text>(find.text('Note color')).style?.color,
-        brightness == Brightness.dark ? Colors.white : Colors.black,
-      );
+      for (final note in ['Routinenotiz', 'Workoutnotiz']) {
+        final style = tester.widget<Text>(find.text(note)).style;
+        expect(
+          style,
+          tester
+              .widget<Text>(find.text('Notiz'))
+              .style
+              ?.copyWith(color: Colors.grey.shade600),
+        );
+      }
+      for (final icon in [LucideIcons.bookmark, LucideIcons.sticky_note]) {
+        expect(
+          tester.widget<Icon>(find.byIcon(icon)).color,
+          Colors.grey.shade600,
+        );
+      }
       expect(
         tester.widget<Text>(find.text('Satz hinzufügen')).style,
         tester.widget<Text>(find.text('Notiz')).style,

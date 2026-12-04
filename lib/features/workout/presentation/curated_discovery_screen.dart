@@ -9,8 +9,10 @@ import '../../../generated/app_localizations.dart';
 import '../../../services/profile_service.dart';
 import '../../../util/design_constants.dart';
 import '../../../widgets/common/app_section_header.dart';
+import '../../../widgets/common/card_morph_route.dart';
 import '../../../widgets/common/dual_body_highlighter.dart';
 import '../../../widgets/common/global_app_bar.dart';
+import '../../../widgets/common/morph_source.dart';
 import '../../../widgets/common/platform_adaptive_dropdown.dart';
 import '../../../widgets/common/summary_card.dart';
 import '../../exercise_catalog/domain/body_slug_mapper.dart';
@@ -128,6 +130,23 @@ class _CuratedDiscoveryScreenState extends State<CuratedDiscoveryScreen> {
               }
               return true;
             }).toList();
+            final entries = <Object>[
+              if (visible.isEmpty)
+                l10n.curatedEmpty
+              else ...[
+                for (final section in [
+                  (
+                    l10n.curatedPlans,
+                    visible.where((item) => item.type == 'plan'),
+                  ),
+                  (
+                    l10n.curatedRoutines,
+                    visible.where((item) => item.type == 'routine'),
+                  ),
+                ])
+                  if (section.$2.isNotEmpty) ...[section.$1, ...section.$2],
+              ],
+            ];
 
             final appBar = GlobalAppBar(
               title: l10n.curatedDiscover,
@@ -224,7 +243,7 @@ class _CuratedDiscoveryScreenState extends State<CuratedDiscoveryScreen> {
             return Scaffold(
               extendBodyBehindAppBar: true,
               appBar: appBar,
-              body: ListView(
+              body: ListView.builder(
                 padding: EdgeInsets.fromLTRB(
                   16,
                   MediaQuery.paddingOf(context).top +
@@ -233,90 +252,102 @@ class _CuratedDiscoveryScreenState extends State<CuratedDiscoveryScreen> {
                   16,
                   32,
                 ),
-                children: [
-                  if (visible.isEmpty)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 24),
-                      child: Text(l10n.curatedEmpty),
-                    )
-                  else
-                    for (final section in [
-                      (
-                        l10n.curatedPlans,
-                        visible.where((item) => item.type == 'plan'),
-                      ),
-                      (
-                        l10n.curatedRoutines,
-                        visible.where((item) => item.type == 'routine'),
-                      ),
-                    ])
-                      if (section.$2.isNotEmpty) ...[
-                        AppSectionHeader(title: section.$1),
-                        for (final item in section.$2)
-                          SummaryCard(
-                            onTap: () => Navigator.of(context).push(
-                              MaterialPageRoute(
-                                builder: (_) =>
-                                    CuratedTemplateScreen(template: item),
-                              ),
-                            ),
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        item.title(language),
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .titleMedium
-                                            ?.copyWith(
-                                              fontWeight: FontWeight.bold,
-                                            ),
-                                      ),
-                                      const SizedBox(height: 4),
-                                      Text(
-                                        item.description(language),
-                                        maxLines: 2,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .bodyMedium
-                                            ?.copyWith(
-                                              color: Theme.of(context)
-                                                  .colorScheme
-                                                  .onSurfaceVariant,
-                                            ),
-                                      ),
-                                      const SizedBox(height: 4),
-                                      CuratedAuthor(
-                                        author: item.author,
-                                        authorId: item.authorId,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .bodySmall,
-                                      ),
-                                    ],
-                                  ),
+                itemCount: entries.length,
+                findChildIndexCallback: (key) {
+                  if (key is! ValueKey<String>) return null;
+                  final index = entries.indexWhere(
+                    (entry) =>
+                        entry is CuratedTemplate && entry.id == key.value,
+                  );
+                  return index < 0 ? null : index;
+                },
+                itemBuilder: (context, index) {
+                  final entry = entries[index];
+                  if (entry is String) {
+                    if (visible.isEmpty) {
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 24),
+                        child: Text(entry),
+                      );
+                    }
+                    return AppSectionHeader(title: entry);
+                  }
+                  final item = entry as CuratedTemplate;
+                  return MorphSourceScope(
+                    key: ValueKey(item.id),
+                    builder: (context, setHidden) => Builder(
+                      builder: (cardContext) {
+                        Widget buildCard({VoidCallback? onTap}) => SummaryCard(
+                          onTap: onTap,
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      item.title(language),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleMedium
+                                          ?.copyWith(
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      item.description(language),
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodyMedium
+                                          ?.copyWith(
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .onSurfaceVariant,
+                                          ),
+                                    ),
+                                    const SizedBox(height: 4),
+                                    CuratedAuthor(
+                                      author: item.author,
+                                      authorId: item.authorId,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodySmall,
+                                    ),
+                                  ],
                                 ),
-                                if (item.type == 'routine') ...[
-                                  const SizedBox(width: 8),
-                                  _RoutineMuscles(
-                                    exercises: _exerciseRows(item)
-                                        .map((row) => exercises[row['uuid']])
-                                        .whereType<Exercise>()
-                                        .toList(),
-                                  ),
-                                ],
+                              ),
+                              if (item.type == 'routine') ...[
                                 const SizedBox(width: 8),
-                                const Icon(LucideIcons.chevron_right, size: 20),
+                                _RoutineMuscles(
+                                  exercises: _exerciseRows(item)
+                                      .map((row) => exercises[row['uuid']])
+                                      .whereType<Exercise>()
+                                      .toList(),
+                                ),
                               ],
+                              const SizedBox(width: 8),
+                              const Icon(LucideIcons.chevron_right, size: 20),
+                            ],
+                          ),
+                        );
+                        return buildCard(
+                          onTap: () => Navigator.of(context).push(
+                            CardMorphRoute<void>(
+                              sourceContext: cardContext,
+                              sourceBuilder: (_) => buildCard(),
+                              onSourceVisibilityChanged: setHidden,
+                              builder: (_) =>
+                                  CuratedTemplateScreen(template: item),
                             ),
                           ),
-                      ],
-                ],
+                        );
+                      },
+                    ),
+                  );
+                },
               ),
             );
           },
@@ -343,16 +374,37 @@ class _RoutineMuscles extends StatelessWidget {
     return SizedBox(
       width: 58,
       child: IgnorePointer(
-        child: DualBodyHighlighter(
-          gender:
-              context.watch<ProfileService?>()?.gender.toBodyGender() ??
-              BodyGender.male,
-          frontHighlights: BodySlugMapper.forSide(highlights, BodySide.front),
-          backHighlights: BodySlugMapper.forSide(highlights, BodySide.back),
-          height: 65,
-          outlineWidth: 0.6,
+        child: RepaintBoundary(
+          child: CustomPaint(
+            painter: const _BodyRasterCacheHint(),
+            isComplex: true,
+            child: DualBodyHighlighter(
+              gender:
+                  context.watch<ProfileService?>()?.gender.toBodyGender() ??
+                  BodyGender.male,
+              frontHighlights: BodySlugMapper.forSide(
+                highlights,
+                BodySide.front,
+              ),
+              backHighlights: BodySlugMapper.forSide(highlights, BodySide.back),
+              height: 65,
+              outlineWidth: 0.6,
+            ),
+          ),
         ),
       ),
     );
   }
+}
+
+// The silhouettes are made of many paths. Hint that their shared layer is
+// worth raster-caching while each card moves through the viewport.
+class _BodyRasterCacheHint extends CustomPainter {
+  const _BodyRasterCacheHint();
+
+  @override
+  void paint(Canvas canvas, Size size) {}
+
+  @override
+  bool shouldRepaint(covariant _BodyRasterCacheHint oldDelegate) => false;
 }

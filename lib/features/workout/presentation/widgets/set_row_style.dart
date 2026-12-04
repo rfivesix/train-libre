@@ -52,6 +52,11 @@ TextStyle? workoutActionTextStyle(BuildContext context) =>
           : Colors.black,
     );
 
+Color get workoutNoteColor => Colors.grey.shade600;
+
+TextStyle? workoutNoteTextStyle(BuildContext context) =>
+    workoutActionTextStyle(context)?.copyWith(color: workoutNoteColor);
+
 class SetRowTile extends StatelessWidget {
   const SetRowTile({
     super.key,

@@ -2,6 +2,8 @@
 
 Train Libre has separate localization systems for app UI strings and catalog content. Adding a language to one does not automatically translate the other.
 
+Language and country codes represent different things: Swedish uses the ISO 639-1 language code `sv`, while Sweden uses the ISO 3166-1 country code `SE` (stored as `se` in OFF catalog identifiers). A locale such as `sv-SE` combines both. Use `sv` for Swedish translations in the app, OpenExerciseDB, BLS, and Open Food Facts data; use `se` for the Swedish OFF country catalog.
+
 ## App UI strings
 
 The canonical message catalogs are `lib/l10n/app_en.arb`, `app_de.arb`, `app_fr.arb`, `app_it.arb`, `app_ja.arb`, `app_es.arb`, `app_nl.arb`, and `app_sv.arb`. Flutter's generated localization output is under `lib/generated/`; edit the ARB sources, not generated Dart. `lib/main.dart` configures the generated delegates and `AppLocalizations.supportedLocales` on the app's `MaterialApp`.

@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:train_libre/data/database_helper.dart';
 import 'package:train_libre/data/drift_database.dart';
+import 'package:train_libre/features/workout/data/curated_library.dart';
 import 'package:train_libre/features/workout/presentation/curated_discovery_screen.dart';
 import 'package:train_libre/generated/app_localizations.dart';
 import 'package:train_libre/l10n/app_localization_delegates.dart';
@@ -81,5 +82,38 @@ void main() {
     );
     expect(find.text('Full Body Foundations · 3 days'), findsOneWidget);
     expect(find.text('Full Body · Squat & Bench'), findsNothing);
+  });
+
+  testWidgets('catalog builds cards as they are scrolled into view', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(400, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: appLocalizationDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const CuratedDiscoveryScreen(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final first = find.text(CuratedLibrary.templates.first.title('en'));
+    final last = find.text(CuratedLibrary.templates.last.title('en'));
+    expect(first, findsOneWidget);
+    expect(last, findsNothing);
+
+    final scrollable = find.descendant(
+      of: find.byType(ListView),
+      matching: find.byType(Scrollable),
+    );
+    await tester.scrollUntilVisible(last, 500, scrollable: scrollable);
+    expect(last, findsOneWidget);
+    await tester.scrollUntilVisible(first, -500, scrollable: scrollable);
+    expect(first, findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }

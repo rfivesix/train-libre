@@ -102,7 +102,6 @@ class EditRoutineExerciseCard extends StatelessWidget {
   Widget _buildDetailsSection(
     BuildContext context, {
     required AppLocalizations l10n,
-    required ThemeData theme,
     required String? exerciseNote,
     required bool hasExerciseNote,
   }) {
@@ -117,22 +116,12 @@ class EditRoutineExerciseCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            LucideIcons.bookmark,
-            size: 20,
-            color: theme.colorScheme.onSurfaceVariant,
-          ),
+          Icon(LucideIcons.bookmark, size: 20, color: workoutNoteColor),
           const SizedBox(width: 12),
           Expanded(
             child: Text(
               exerciseNote ?? '',
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.brightness == Brightness.dark
-                    ? Colors.white
-                    : Colors.black,
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-              ),
+              style: workoutNoteTextStyle(context),
             ),
           ),
         ],
@@ -317,7 +306,6 @@ class EditRoutineExerciseCard extends StatelessWidget {
                       _buildDetailsSection(
                         context,
                         l10n: l10n,
-                        theme: theme,
                         exerciseNote: exerciseNote,
                         hasExerciseNote: hasExerciseNote,
                       ),
@@ -473,11 +461,7 @@ class EditRoutineExerciseCard extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(
-                        labelText,
-                        maxLines: 1,
-                        style: headerStyle,
-                      ),
+                      Text(labelText, maxLines: 1, style: headerStyle),
                       const SizedBox(width: 2),
                       Icon(
                         LucideIcons.chevron_down,
@@ -493,7 +477,8 @@ class EditRoutineExerciseCard extends StatelessWidget {
         ),
       );
     } else {
-      final labelText = (mask.logsReps && repInputMode == RoutineRepInputMode.range)
+      final labelText =
+          (mask.logsReps && repInputMode == RoutineRepInputMode.range)
           ? l10n.repRangeShortLabel
           : secondary;
       secondaryHeader = _buildHeader(labelText, flex: secondaryFlex);

@@ -8,7 +8,9 @@ import '../../../../generated/app_localizations.dart';
 import '../../../../services/unit_service.dart';
 import '../../../../util/design_constants.dart';
 import '../../../../widgets/common/app_section_header.dart';
+import '../../../../widgets/common/card_morph_route.dart';
 import '../../../../widgets/common/global_app_bar.dart';
+import '../../../../widgets/common/morph_source.dart';
 import '../../../exercise_catalog/domain/models/exercise.dart';
 import '../../../sharing/share_link_codec.dart';
 import '../../data/sources/workout_local_data_source.dart';
@@ -174,7 +176,7 @@ class _CuratedRoutineSummaryState extends State<_CuratedRoutineSummary> {
           ],
         );
         final day = TrainingPlanDay(routineSnapshot: routine.toMap());
-        return PlanDayDetailCard(
+        Widget buildCard({VoidCallback? onTap}) => PlanDayDetailCard(
           plan: widget.plan,
           day: PlannedCalendarDay(
             date: DateTime(2000),
@@ -183,10 +185,20 @@ class _CuratedRoutineSummaryState extends State<_CuratedRoutineSummary> {
             status: PlannedDayStatus.planned,
           ),
           showStatus: false,
-          onViewRoutine: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (context) =>
-                  _CuratedRoutineScreen(routine: widget.routine),
+          onViewRoutine: onTap,
+        );
+        return MorphSourceScope(
+          builder: (context, setHidden) => Builder(
+            builder: (cardContext) => buildCard(
+              onTap: () => Navigator.of(context).push(
+                CardMorphRoute<void>(
+                  sourceContext: cardContext,
+                  sourceBuilder: (_) => buildCard(onTap: () {}),
+                  onSourceVisibilityChanged: setHidden,
+                  builder: (_) =>
+                      _CuratedRoutineScreen(routine: widget.routine),
+                ),
+              ),
             ),
           ),
         );

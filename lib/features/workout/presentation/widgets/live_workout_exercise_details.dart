@@ -32,7 +32,6 @@ class LiveWorkoutExerciseDetails extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
     final pause = pauseSeconds != null && pauseSeconds! > 0
         ? formatPauseDuration(pauseSeconds)
         : l10n.timerOffLabel;
@@ -110,7 +109,7 @@ class LiveWorkoutExerciseDetails extends StatelessWidget {
                                     ? LucideIcons.bookmark
                                     : LucideIcons.sticky_note,
                                 size: 20,
-                                color: theme.colorScheme.onSurfaceVariant,
+                                color: workoutNoteColor,
                               ),
                             ),
                           ),
@@ -118,13 +117,7 @@ class LiveWorkoutExerciseDetails extends StatelessWidget {
                           Expanded(
                             child: Text(
                               notes[index],
-                              style: theme.textTheme.bodyMedium?.copyWith(
-                                color: theme.brightness == Brightness.dark
-                                    ? Colors.white
-                                    : Colors.black,
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold,
-                              ),
+                              style: workoutNoteTextStyle(context),
                             ),
                           ),
                         ],

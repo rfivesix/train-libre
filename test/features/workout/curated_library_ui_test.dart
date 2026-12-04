@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart' as drift;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -15,6 +16,29 @@ import 'package:train_libre/features/workout/presentation/widgets/edit_routine_e
 import 'package:train_libre/features/workout/presentation/widgets/manual_plan_ui.dart';
 import 'package:train_libre/generated/app_localizations.dart';
 import 'package:train_libre/l10n/app_localization_delegates.dart';
+import 'package:train_libre/widgets/common/card_morph_route.dart';
+
+class _RouteObserver extends NavigatorObserver {
+  Route<dynamic>? latest;
+
+  @override
+  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    latest = route;
+  }
+}
+
+Future<void> _expectMorph(WidgetTester tester, _RouteObserver observer) async {
+  expect(observer.latest, isA<CardMorphRoute<void>>());
+  final route = observer.latest! as CardMorphRoute<void>;
+  expect(CardMorphRoute.measureRect(route.sourceContext), isNotNull);
+  expect(route.sourceBuilder, isNotNull);
+  expect(route.onSourceVisibilityChanged, isNotNull);
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 100));
+  expect(find.byKey(const ValueKey('cardMorphSurface')), findsWidgets);
+  expect(tester.takeException(), isNull);
+  await tester.pumpAndSettle();
+}
 
 void main() {
   late AppDatabase database;
@@ -68,6 +92,7 @@ void main() {
   tearDown(() async => DatabaseHelper.closeAndResetDriftDb());
 
   testWidgets('browse, preview, save and open the plan', (tester) async {
+    final observer = _RouteObserver();
     tester.view.physicalSize = const Size(1200, 2400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -79,6 +104,7 @@ void main() {
           ChangeNotifierProvider(create: (_) => ExperienceLevelService()),
         ],
         child: MaterialApp(
+          navigatorObservers: [observer],
           locale: const Locale('de'),
           localizationsDelegates: appLocalizationDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -90,7 +116,7 @@ void main() {
     expect(find.text('TRAININGSPLÄNE'), findsOneWidget);
     expect(find.text('ROUTINEN'), findsOneWidget);
     await tester.tap(find.text('Full Body Foundations · 3 days'));
-    await tester.pumpAndSettle();
+    await _expectMorph(tester, observer);
     expect(find.text('@rfivesix'), findsOneWidget);
     expect(
       find.text(
@@ -113,11 +139,34 @@ void main() {
     expect(find.byType(EditRoutineExerciseCard), findsNothing);
     expect(find.text('6 Übungen • 18 Sätze'), findsWidgets);
     await tester.tap(find.byType(PlanDayDetailCard).first);
-    await tester.pumpAndSettle();
+    await _expectMorph(tester, observer);
     expect(find.byType(EditRoutineExerciseCard), findsNWidgets(6));
     expect(find.text('ÜBUNGEN'), findsNothing);
     expect(find.text('8-12'), findsWidgets);
+    final firstExercise = find.byType(EditRoutineExerciseCard).first;
+    final note = tester.widget<Text>(
+      find.descendant(
+        of: firstExercise,
+        matching: find.textContaining('Full controlled depth.'),
+      ),
+    );
+    final header = tester.widget<Text>(
+      find.descendant(of: firstExercise, matching: find.text('Satz')),
+    );
+    final icon = tester.widget<Icon>(
+      find.descendant(
+        of: firstExercise,
+        matching: find.byIcon(LucideIcons.bookmark),
+      ),
+    );
+    expect(note.style?.fontSize, 14);
+    expect(note.style?.fontWeight, FontWeight.w600);
+    expect(note.style?.color, header.style?.color);
+    expect(icon.color, header.style?.color);
     await tester.binding.handlePopRoute();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.byKey(const ValueKey('cardMorphSurface')), findsWidgets);
     await tester.pumpAndSettle();
     expect(find.byType(PlanDayDetailCard), findsNWidgets(3));
     expect(find.byType(EditRoutineExerciseCard), findsNothing);
@@ -160,6 +209,52 @@ void main() {
     await tester.tap(find.text('Gespeicherten Plan öffnen'));
     await tester.pumpAndSettle();
     expect(find.text('Full Body Foundations · 3 days'), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('routine templates open with a card morph', (tester) async {
+    final observer = _RouteObserver();
+    final routine = CuratedLibrary.templates.firstWhere(
+      (template) => template.type == 'routine',
+    );
+    tester.view.physicalSize = const Size(1200, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider(create: (_) => UnitService()),
+          ChangeNotifierProvider(create: (_) => ExperienceLevelService()),
+        ],
+        child: MaterialApp(
+          navigatorObservers: [observer],
+          locale: const Locale('de'),
+          localizationsDelegates: appLocalizationDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const CuratedDiscoveryScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final title = find.text(routine.title('de'));
+    await tester.scrollUntilVisible(
+      title,
+      400,
+      scrollable: find.descendant(
+        of: find.byType(ListView),
+        matching: find.byType(Scrollable),
+      ),
+    );
+    await tester.tap(title);
+    await _expectMorph(tester, observer);
+    expect(find.byType(CuratedTemplateScreen), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.byKey(const ValueKey('cardMorphSurface')), findsWidgets);
+    await tester.pumpAndSettle();
+    expect(title, findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }
