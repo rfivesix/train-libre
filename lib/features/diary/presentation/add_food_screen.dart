@@ -769,14 +769,18 @@ class _AddFoodScreenState extends State<AddFoodScreen>
     return Column(
       children: [
         Expanded(
-          child: AppScrollbar(
-            builder: (context, scrollController) => ListView.builder(
-              controller: scrollController,
-              scrollCacheExtent: const ScrollCacheExtent.pixels(1500.0),
-              padding: _resultsPadding,
-              itemCount: _favoriteFoodItems.length,
-              itemBuilder: (context, index) =>
-                  _buildFoodListItem(_favoriteFoodItems[index]),
+          child: MediaQuery.removePadding(
+            context: context,
+            removeTop: true,
+            child: AppScrollbar(
+              builder: (context, scrollController) => ListView.builder(
+                controller: scrollController,
+                scrollCacheExtent: const ScrollCacheExtent.pixels(1500.0),
+                padding: _resultsPadding,
+                itemCount: _favoriteFoodItems.length,
+                itemBuilder: (context, index) =>
+                    _buildFoodListItem(_favoriteFoodItems[index]),
+              ),
             ),
           ),
         ),
@@ -801,14 +805,18 @@ class _AddFoodScreenState extends State<AddFoodScreen>
     return Column(
       children: [
         Expanded(
-          child: AppScrollbar(
-            builder: (context, scrollController) => ListView.builder(
-              controller: scrollController,
-              scrollCacheExtent: const ScrollCacheExtent.pixels(1500.0),
-              padding: _resultsPadding,
-              itemCount: _recentFoodItems.length,
-              itemBuilder: (context, index) =>
-                  _buildFoodListItem(_recentFoodItems[index]),
+          child: MediaQuery.removePadding(
+            context: context,
+            removeTop: true,
+            child: AppScrollbar(
+              builder: (context, scrollController) => ListView.builder(
+                controller: scrollController,
+                scrollCacheExtent: const ScrollCacheExtent.pixels(1500.0),
+                padding: _resultsPadding,
+                itemCount: _recentFoodItems.length,
+                itemBuilder: (context, index) =>
+                    _buildFoodListItem(_recentFoodItems[index]),
+              ),
             ),
           ),
         ),

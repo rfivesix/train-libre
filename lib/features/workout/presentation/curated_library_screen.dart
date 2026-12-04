@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../generated/app_localizations.dart';
 import '../../../util/design_constants.dart';
 import '../../../widgets/common/app_button.dart';
+import '../../../widgets/common/app_scrollbar.dart';
 import '../../../widgets/common/global_app_bar.dart';
 import '../../app/presentation/widgets/glass_bottom_menu.dart';
 import '../data/curated_library.dart';
@@ -113,22 +114,18 @@ class _CuratedTemplateScreenState extends State<CuratedTemplateScreen> {
         if (!mounted) return;
         if (activateNow == true) {
           await plans.activate(id, resume: false);
-          await WorkoutPlanNotificationOrchestrator(
-            repository: plans,
-          ).synchronize();
+          await WorkoutPlanNotificationOrchestrator(repository: plans)
+              .synchronize();
           if (!mounted) return;
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(l10n.curatedPlanActivated)));
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(l10n.curatedPlanActivated)));
         } else {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(l10n.curatedPlanSaved)));
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(l10n.curatedPlanSaved)));
         }
       } else {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(l10n.curatedRoutineSaved)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l10n.curatedRoutineSaved)));
       }
     } catch (_) {
       if (!mounted) return;
@@ -171,83 +168,87 @@ class _CuratedTemplateScreenState extends State<CuratedTemplateScreen> {
     final payload = template.payload;
     final isPlan = template.type == 'plan';
     final theme = Theme.of(context);
+    final topInset = MediaQuery.paddingOf(context).top;
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: GlobalAppBar(
         title: isPlan ? l10n.curatedPlans : l10n.curatedRoutines,
       ),
-      body: ListView(
-        padding: EdgeInsets.fromLTRB(
-          0,
-          MediaQuery.paddingOf(context).top + kToolbarHeight + 16,
-          0,
-          32,
-        ),
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: DesignConstants.screenPaddingHorizontal,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  template.title(language),
-                  style: theme.textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                CuratedAuthor(
-                  author: template.author,
-                  authorId: template.authorId,
-                  style: theme.textTheme.bodyMedium,
-                ),
-                const SizedBox(height: 14),
-                Text(
-                  template.description(language),
-                  style: theme.textTheme.bodyLarge,
-                ),
-                if (template.source != null) ...[
-                  const SizedBox(height: 8),
-                  Text(
-                    '${l10n.curatedSource} · ${template.source}',
-                    style: theme.textTheme.bodyMedium,
-                  ),
-                ],
-                if (_previousVersion != null && _importedId == null) ...[
-                  const SizedBox(height: 12),
-                  Text(
-                    l10n.curatedUpdateAvailable,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.colorScheme.primary,
-                    ),
-                  ),
-                ],
-              ],
-            ),
+      body: AppScrollbar(
+        builder: (context, scrollController) => ListView(
+          controller: scrollController,
+          padding: EdgeInsets.fromLTRB(
+            0,
+            topInset + kToolbarHeight + 16,
+            0,
+            32,
           ),
-          const SizedBox(height: DesignConstants.listSectionSpacing),
-          if (isPlan)
-            CuratedPlanPreview(payload: payload)
-          else
-            CuratedRoutinePreview(
-              routine: payload,
-              title: l10n.curatedExercises,
-            ),
-          if (_importedId != null) ...[
-            const SizedBox(height: 16),
+          children: [
             Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: DesignConstants.screenPaddingHorizontal,
               ),
-              child: AppButton.secondary(
-                label: l10n.curatedSaveAnother,
-                onPressed: _saving ? null : () => _save(anotherCopy: true),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    template.title(language),
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  CuratedAuthor(
+                    author: template.author,
+                    authorId: template.authorId,
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                  const SizedBox(height: 14),
+                  Text(
+                    template.description(language),
+                    style: theme.textTheme.bodyLarge,
+                  ),
+                  if (template.source != null) ...[
+                    const SizedBox(height: 8),
+                    Text(
+                      '${l10n.curatedSource} · ${template.source}',
+                      style: theme.textTheme.bodyMedium,
+                    ),
+                  ],
+                  if (_previousVersion != null && _importedId == null) ...[
+                    const SizedBox(height: 12),
+                    Text(
+                      l10n.curatedUpdateAvailable,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: theme.colorScheme.primary,
+                      ),
+                    ),
+                  ],
+                ],
               ),
             ),
+            const SizedBox(height: DesignConstants.listSectionSpacing),
+            if (isPlan)
+              CuratedPlanPreview(payload: payload)
+            else
+              CuratedRoutinePreview(
+                routine: payload,
+                title: l10n.curatedExercises,
+              ),
+            if (_importedId != null) ...[
+              const SizedBox(height: 16),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: DesignConstants.screenPaddingHorizontal,
+                ),
+                child: AppButton.secondary(
+                  label: l10n.curatedSaveAnother,
+                  onPressed: _saving ? null : () => _save(anotherCopy: true),
+                ),
+              ),
+            ],
           ],
-        ],
+        ),
       ),
       bottomNavigationBar: SafeArea(
         child: Padding(

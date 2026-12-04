@@ -8,6 +8,7 @@ import '../../../../generated/app_localizations.dart';
 import '../../../../services/unit_service.dart';
 import '../../../../util/design_constants.dart';
 import '../../../../widgets/common/app_section_header.dart';
+import '../../../../widgets/common/app_scrollbar.dart';
 import '../../../../widgets/common/card_morph_route.dart';
 import '../../../../widgets/common/global_app_bar.dart';
 import '../../../../widgets/common/morph_source.dart';
@@ -212,19 +213,27 @@ class _CuratedRoutineScreen extends StatelessWidget {
   final ShareLinkPayload routine;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    extendBodyBehindAppBar: true,
-    appBar: GlobalAppBar(title: routine.name),
-    body: ListView(
-      padding: EdgeInsets.fromLTRB(
-        0,
-        MediaQuery.paddingOf(context).top + kToolbarHeight + 16,
-        0,
-        32,
+  Widget build(BuildContext context) {
+    final topInset = MediaQuery.paddingOf(context).top;
+    return Scaffold(
+      extendBodyBehindAppBar: true,
+      appBar: GlobalAppBar(title: routine.name),
+      body: AppScrollbar(
+        builder: (context, scrollController) => ListView(
+          controller: scrollController,
+          padding: EdgeInsets.fromLTRB(
+            0,
+            topInset + kToolbarHeight + 16,
+            0,
+            32,
+          ),
+          children: [
+            CuratedRoutinePreview(routine: routine, showHeader: false),
+          ],
+        ),
       ),
-      children: [CuratedRoutinePreview(routine: routine, showHeader: false)],
-    ),
-  );
+    );
+  }
 }
 
 class CuratedRoutinePreview extends StatefulWidget {

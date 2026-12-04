@@ -28,6 +28,7 @@ import '../../../util/design_constants.dart';
 import '../../app/presentation/widgets/glass_bottom_menu.dart';
 import 'widgets/edit_routine_fab.dart';
 import '../../../widgets/common/card_morph_route.dart';
+import '../../../widgets/common/app_scrollbar.dart';
 import '../../../widgets/common/global_app_bar.dart';
 import 'reorder_scroll_anchor.dart';
 import 'widgets/edit_routine_exercise_card.dart';
@@ -633,8 +634,7 @@ class _EditRoutineScreenState extends State<EditRoutineScreen> {
 
     for (final exercise in _routineExercises) {
       final mask = ExerciseLogMask.forExercise(exercise.exercise);
-      if (mask.logsReps &&
-          _repModeFor(exercise) == RoutineRepInputMode.range) {
+      if (mask.logsReps && _repModeFor(exercise) == RoutineRepInputMode.range) {
         for (final set in exercise.setTemplates) {
           final minRaw = _repsControllers[set.id]?.text.trim() ?? '';
           final maxRaw = _repsMaxControllers[set.id]?.text.trim() ?? '';
@@ -1382,287 +1382,311 @@ class _EditRoutineScreenState extends State<EditRoutineScreen> {
                                   _trackReorderHover(e.position.dy);
                                 }
                               },
-                              child: ReorderableListView.builder(
-                                scrollController: _scrollController,
-                                buildDefaultDragHandles: false,
-                                scrollCacheExtent:
-                                    const ScrollCacheExtent.pixels(1500.0),
-                                header: ReorderHeadroom(
-                                  height: _isDragging ? _dynamicHeadroom : 0.0,
-                                ),
-                                itemCount: _routineExercises.length,
-                                padding: EdgeInsets.only(
-                                  top: _isEditMode ? 0.0 : topPadding,
-                                  bottom:
-                                      DesignConstants.bottomContentSpacer +
-                                      MediaQuery.paddingOf(context).bottom,
-                                ),
-                                proxyDecorator:
-                                    (
-                                      Widget child,
-                                      int index,
-                                      Animation<double> animation,
-                                    ) {
-                                      if (index >= 0 &&
-                                          index < _routineExercises.length) {
-                                        final routineExercise =
-                                            _routineExercises[index];
-                                        final membership = supersetMembershipAt(
-                                          _routineExercises,
-                                          index,
-                                        );
-                                        final supersetColor = membership == null
-                                            ? null
-                                            : DesignConstants
-                                                  .supersetColors[membership
-                                                      .groupIndex %
-                                                  DesignConstants
-                                                      .supersetColors
-                                                      .length];
-                                        final proxyChild =
-                                            EditRoutineExerciseCard(
-                                              routineExercise: routineExercise,
-                                              index: index,
-                                              isCardio: _isCardio(
-                                                routineExercise,
-                                              ),
-                                              isDragging: true,
-                                              isEditMode: _isEditMode,
-                                              canDrag: true,
-                                              showPauseAction:
-                                                  membership?.isLast ?? true,
-                                              supersetLabel: membership?.label,
-                                              supersetColor: supersetColor,
-                                              repsControllers: _repsControllers,
-                                              repsMaxControllers:
-                                                  _repsMaxControllers,
-                                              weightControllers:
-                                                  _weightControllers,
-                                              rirControllers: _rirControllers,
-                                              repInputMode: _repModeFor(
-                                                routineExercise,
-                                              ),
-                                              onEditNotes: () {},
-                                              onEditPauseTime: () {},
-                                              onDeleteExercise: () {},
-                                              onAddSet: () {},
-                                              onShowSetTypePicker: (_) {},
-                                              onSetTypeChanged: (_, _) {},
-                                              onRemoveSet: (_, _) {},
-                                            );
-                                        return buildReorderDragProxy(
-                                          context,
-                                          proxyChild,
-                                          animation,
-                                        );
-                                      }
-                                      return buildReorderDragProxy(
-                                        context,
-                                        child,
-                                        animation,
-                                      );
-                                    },
-                                onReorderStart: (index) {
-                                  if (!_isEditMode) return;
-                                  _isDragActive = true;
-                                  ReorderHapticFeedback.onDragStart(index);
-                                  _scrollAnchor.discard();
-                                  _collapseTimer?.cancel();
-                                  _expandTimer?.cancel();
-                                  if (!_isDragging) {
-                                    setState(() {
-                                      _isDragging = true;
-                                    });
-                                  }
-                                  WidgetsBinding.instance.addPostFrameCallback((
-                                    _,
-                                  ) {
-                                    if (_fabOverlayController.isShowing) {
-                                      _fabOverlayController.hide();
-                                      _fabOverlayController.show();
-                                    }
-                                  });
-                                },
-                                onReorderEnd: (index) {
-                                  _isDragActive = false;
-                                  ReorderHapticFeedback.onDragEnd();
-                                  _scheduleExpandAfterDrop();
-                                },
-                                onReorderItem: _onReorderItem,
-                                itemBuilder: (context, index) {
-                                  final routineExercise =
-                                      _routineExercises[index];
-                                  final bool isCardio = _isCardio(
-                                    routineExercise,
-                                  );
-                                  final membership = supersetMembershipAt(
-                                    _routineExercises,
-                                    index,
-                                  );
-                                  final supersetColor = membership == null
-                                      ? null
-                                      : DesignConstants
-                                            .supersetColors[membership
-                                                .groupIndex %
-                                            DesignConstants
-                                                .supersetColors
-                                                .length];
-
-                                  final isDeleting = _deletingExerciseIds
-                                      .contains(routineExercise.id);
-
-                                  return KeyedSubtree(
-                                    key: _scrollAnchor.keyFor(
-                                      routineExercise.id ?? index,
+                              child: MediaQuery.removePadding(
+                                context: context,
+                                removeTop: _isEditMode,
+                                child: AppScrollbar(
+                                  controller: _scrollController,
+                                  builder: (context, scrollController) => ReorderableListView.builder(
+                                    scrollController: scrollController,
+                                    buildDefaultDragHandles: false,
+                                    scrollCacheExtent:
+                                        const ScrollCacheExtent.pixels(1500.0),
+                                    header: ReorderHeadroom(
+                                      height: _isDragging
+                                          ? _dynamicHeadroom
+                                          : 0.0,
                                     ),
-                                    child: Column(
-                                      children: [
-                                        AnimatedSize(
-                                          duration: kReorderCardResizeDuration,
-                                          curve: Curves.easeInOutCubic,
-                                          alignment: Alignment.topCenter,
-                                          child: isDeleting
-                                              ? const SizedBox(
-                                                  width: double.infinity,
-                                                  height: 0,
-                                                )
-                                              : AnimatedOpacity(
-                                                  duration: const Duration(
-                                                    milliseconds: 180,
+                                    itemCount: _routineExercises.length,
+                                    padding: EdgeInsets.only(
+                                      top: _isEditMode ? 0.0 : topPadding,
+                                      bottom:
+                                          DesignConstants.bottomContentSpacer +
+                                          MediaQuery.paddingOf(context).bottom,
+                                    ),
+                                    proxyDecorator:
+                                        (
+                                          Widget child,
+                                          int index,
+                                          Animation<double> animation,
+                                        ) {
+                                          if (index >= 0 &&
+                                              index <
+                                                  _routineExercises.length) {
+                                            final routineExercise =
+                                                _routineExercises[index];
+                                            final membership =
+                                                supersetMembershipAt(
+                                                  _routineExercises,
+                                                  index,
+                                                );
+                                            final supersetColor =
+                                                membership == null
+                                                ? null
+                                                : DesignConstants
+                                                      .supersetColors[membership
+                                                          .groupIndex %
+                                                      DesignConstants
+                                                          .supersetColors
+                                                          .length];
+                                            final proxyChild =
+                                                EditRoutineExerciseCard(
+                                                  routineExercise:
+                                                      routineExercise,
+                                                  index: index,
+                                                  isCardio: _isCardio(
+                                                    routineExercise,
                                                   ),
-                                                  curve: Curves.easeOut,
-                                                  opacity: isDeleting
-                                                      ? 0.0
-                                                      : 1.0,
-                                                  child: RepaintBoundary(
-                                                    key: ValueKey(
-                                                      routineExercise.id,
-                                                    ),
-                                                    child: EditRoutineExerciseCard(
-                                                      routineExercise:
-                                                          routineExercise,
-                                                      index: index,
-                                                      isCardio: isCardio,
-                                                      isDragging: _isDragging,
-                                                      isEditMode: _isEditMode,
-                                                      canDrag: true,
-                                                      showPauseAction:
-                                                          membership?.isLast ??
-                                                          true,
-                                                      supersetLabel:
-                                                          membership?.label,
-                                                      supersetColor:
-                                                          supersetColor,
-                                                      continuesSupersetAbove:
-                                                          !(membership
-                                                                  ?.isFirst ??
-                                                              true),
-                                                      continuesSupersetBelow:
-                                                          !(membership
-                                                                  ?.isLast ??
-                                                              true),
-                                                      onToggleSupersetBelow:
-                                                          index + 1 <
-                                                              _routineExercises
-                                                                  .length
-                                                          ? () =>
-                                                                _toggleSupersetAfter(
-                                                                  index,
-                                                                )
-                                                          : null,
-                                                      isConnectedBelow:
-                                                          index + 1 <
-                                                              _routineExercises
-                                                                  .length &&
-                                                          routineExercise
-                                                                  .supersetGroup !=
-                                                              null &&
-                                                          routineExercise
-                                                                  .supersetGroup ==
-                                                              _routineExercises[index +
-                                                                      1]
-                                                                  .supersetGroup,
-                                                      onPointerDown: (e) =>
-                                                          _onDragPointerDown(
-                                                            e,
-                                                            routineExercise
-                                                                    .id ??
-                                                                index,
-                                                            index,
-                                                          ),
-                                                      onPointerMove:
-                                                          _onDragPointerMove,
-                                                      onPointerUp:
-                                                          _onDragPointerUp,
-                                                      onPointerCancel:
-                                                          _onDragPointerCancel,
-                                                      repsControllers:
-                                                          _repsControllers,
-                                                      repsMaxControllers:
-                                                          _repsMaxControllers,
-                                                      weightControllers:
-                                                          _weightControllers,
-                                                      rirControllers:
-                                                          _rirControllers,
-                                                      repInputMode: _repModeFor(
-                                                        routineExercise,
+                                                  isDragging: true,
+                                                  isEditMode: _isEditMode,
+                                                  canDrag: true,
+                                                  showPauseAction:
+                                                      membership?.isLast ??
+                                                      true,
+                                                  supersetLabel:
+                                                      membership?.label,
+                                                  supersetColor: supersetColor,
+                                                  repsControllers:
+                                                      _repsControllers,
+                                                  repsMaxControllers:
+                                                      _repsMaxControllers,
+                                                  weightControllers:
+                                                      _weightControllers,
+                                                  rirControllers:
+                                                      _rirControllers,
+                                                  repInputMode: _repModeFor(
+                                                    routineExercise,
+                                                  ),
+                                                  onEditNotes: () {},
+                                                  onEditPauseTime: () {},
+                                                  onDeleteExercise: () {},
+                                                  onAddSet: () {},
+                                                  onShowSetTypePicker: (_) {},
+                                                  onSetTypeChanged: (_, _) {},
+                                                  onRemoveSet: (_, _) {},
+                                                );
+                                            return buildReorderDragProxy(
+                                              context,
+                                              proxyChild,
+                                              animation,
+                                            );
+                                          }
+                                          return buildReorderDragProxy(
+                                            context,
+                                            child,
+                                            animation,
+                                          );
+                                        },
+                                    onReorderStart: (index) {
+                                      if (!_isEditMode) return;
+                                      _isDragActive = true;
+                                      ReorderHapticFeedback.onDragStart(index);
+                                      _scrollAnchor.discard();
+                                      _collapseTimer?.cancel();
+                                      _expandTimer?.cancel();
+                                      if (!_isDragging) {
+                                        setState(() {
+                                          _isDragging = true;
+                                        });
+                                      }
+                                      WidgetsBinding.instance
+                                          .addPostFrameCallback((_) {
+                                            if (_fabOverlayController
+                                                .isShowing) {
+                                              _fabOverlayController.hide();
+                                              _fabOverlayController.show();
+                                            }
+                                          });
+                                    },
+                                    onReorderEnd: (index) {
+                                      _isDragActive = false;
+                                      ReorderHapticFeedback.onDragEnd();
+                                      _scheduleExpandAfterDrop();
+                                    },
+                                    onReorderItem: _onReorderItem,
+                                    itemBuilder: (context, index) {
+                                      final routineExercise =
+                                          _routineExercises[index];
+                                      final bool isCardio = _isCardio(
+                                        routineExercise,
+                                      );
+                                      final membership = supersetMembershipAt(
+                                        _routineExercises,
+                                        index,
+                                      );
+                                      final supersetColor = membership == null
+                                          ? null
+                                          : DesignConstants
+                                                .supersetColors[membership
+                                                    .groupIndex %
+                                                DesignConstants
+                                                    .supersetColors
+                                                    .length];
+
+                                      final isDeleting = _deletingExerciseIds
+                                          .contains(routineExercise.id);
+
+                                      return KeyedSubtree(
+                                        key: _scrollAnchor.keyFor(
+                                          routineExercise.id ?? index,
+                                        ),
+                                        child: Column(
+                                          children: [
+                                            AnimatedSize(
+                                              duration:
+                                                  kReorderCardResizeDuration,
+                                              curve: Curves.easeInOutCubic,
+                                              alignment: Alignment.topCenter,
+                                              child: isDeleting
+                                                  ? const SizedBox(
+                                                      width: double.infinity,
+                                                      height: 0,
+                                                    )
+                                                  : AnimatedOpacity(
+                                                      duration: const Duration(
+                                                        milliseconds: 180,
                                                       ),
-                                                      onRepInputModeChanged:
-                                                          (mode) =>
-                                                              _changeRepInputMode(
+                                                      curve: Curves.easeOut,
+                                                      opacity: isDeleting
+                                                          ? 0.0
+                                                          : 1.0,
+                                                      child: RepaintBoundary(
+                                                        key: ValueKey(
+                                                          routineExercise.id,
+                                                        ),
+                                                        child: EditRoutineExerciseCard(
+                                                          routineExercise:
+                                                              routineExercise,
+                                                          index: index,
+                                                          isCardio: isCardio,
+                                                          isDragging:
+                                                              _isDragging,
+                                                          isEditMode:
+                                                              _isEditMode,
+                                                          canDrag: true,
+                                                          showPauseAction:
+                                                              membership
+                                                                  ?.isLast ??
+                                                              true,
+                                                          supersetLabel:
+                                                              membership?.label,
+                                                          supersetColor:
+                                                              supersetColor,
+                                                          continuesSupersetAbove:
+                                                              !(membership
+                                                                      ?.isFirst ??
+                                                                  true),
+                                                          continuesSupersetBelow:
+                                                              !(membership
+                                                                      ?.isLast ??
+                                                                  true),
+                                                          onToggleSupersetBelow:
+                                                              index + 1 <
+                                                                  _routineExercises
+                                                                      .length
+                                                              ? () =>
+                                                                    _toggleSupersetAfter(
+                                                                      index,
+                                                                    )
+                                                              : null,
+                                                          isConnectedBelow:
+                                                              index + 1 <
+                                                                  _routineExercises
+                                                                      .length &&
+                                                              routineExercise
+                                                                      .supersetGroup !=
+                                                                  null &&
+                                                              routineExercise
+                                                                      .supersetGroup ==
+                                                                  _routineExercises[index +
+                                                                          1]
+                                                                      .supersetGroup,
+                                                          onPointerDown: (e) =>
+                                                              _onDragPointerDown(
+                                                                e,
+                                                                routineExercise
+                                                                        .id ??
+                                                                    index,
+                                                                index,
+                                                              ),
+                                                          onPointerMove:
+                                                              _onDragPointerMove,
+                                                          onPointerUp:
+                                                              _onDragPointerUp,
+                                                          onPointerCancel:
+                                                              _onDragPointerCancel,
+                                                          repsControllers:
+                                                              _repsControllers,
+                                                          repsMaxControllers:
+                                                              _repsMaxControllers,
+                                                          weightControllers:
+                                                              _weightControllers,
+                                                          rirControllers:
+                                                              _rirControllers,
+                                                          repInputMode:
+                                                              _repModeFor(
+                                                                routineExercise,
+                                                              ),
+                                                          onRepInputModeChanged:
+                                                              (
+                                                                mode,
+                                                              ) => _changeRepInputMode(
                                                                 routineExercise,
                                                                 mode,
                                                               ),
-                                                      onEditNotes: () =>
-                                                          _editExerciseNotes(
-                                                            context,
-                                                            routineExercise,
-                                                          ),
-                                                      onDeleteNote: () =>
-                                                          _deleteExerciseNote(
-                                                            routineExercise,
-                                                          ),
-                                                      onEditPauseTime: () =>
-                                                          _editPauseTime(
-                                                            routineExercise,
-                                                          ),
-                                                      onDeleteExercise: () =>
-                                                          _deleteSingleExercise(
-                                                            routineExercise,
-                                                          ),
-                                                      onAddSet: () => _addSet(
-                                                        routineExercise,
+                                                          onEditNotes: () =>
+                                                              _editExerciseNotes(
+                                                                context,
+                                                                routineExercise,
+                                                              ),
+                                                          onDeleteNote: () =>
+                                                              _deleteExerciseNote(
+                                                                routineExercise,
+                                                              ),
+                                                          onEditPauseTime: () =>
+                                                              _editPauseTime(
+                                                                routineExercise,
+                                                              ),
+                                                          onDeleteExercise: () =>
+                                                              _deleteSingleExercise(
+                                                                routineExercise,
+                                                              ),
+                                                          onAddSet: () =>
+                                                              _addSet(
+                                                                routineExercise,
+                                                              ),
+                                                          onShowSetTypePicker:
+                                                              _showSetTypePicker,
+                                                          onSetTypeChanged:
+                                                              _changeSetType,
+                                                          onRemoveSet:
+                                                              (
+                                                                template,
+                                                                listIndex,
+                                                              ) => _removeSet(
+                                                                routineExercise,
+                                                                template.id!,
+                                                                listIndex,
+                                                              ),
+                                                          onReorderSet:
+                                                              (
+                                                                oldIndex,
+                                                                newIndex,
+                                                              ) => _reorderSet(
+                                                                routineExercise,
+                                                                oldIndex,
+                                                                newIndex,
+                                                              ),
+                                                        ),
                                                       ),
-                                                      onShowSetTypePicker:
-                                                          _showSetTypePicker,
-                                                      onSetTypeChanged:
-                                                          _changeSetType,
-                                                      onRemoveSet:
-                                                          (
-                                                            template,
-                                                            listIndex,
-                                                          ) => _removeSet(
-                                                            routineExercise,
-                                                            template.id!,
-                                                            listIndex,
-                                                          ),
-                                                      onReorderSet:
-                                                          (
-                                                            oldIndex,
-                                                            newIndex,
-                                                          ) => _reorderSet(
-                                                            routineExercise,
-                                                            oldIndex,
-                                                            newIndex,
-                                                          ),
                                                     ),
-                                                  ),
-                                                ),
+                                            ),
+                                          ],
                                         ),
-                                      ],
-                                    ),
-                                  );
-                                },
+                                      );
+                                    },
+                                  ),
+                                ),
                               ),
                             ),
                     ),

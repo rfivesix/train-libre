@@ -1095,12 +1095,6 @@ class DiaryScreenState extends State<_DiaryScreenContent> {
     const EdgeInsets basePadding = DesignConstants
         .cardPadding; // This is EdgeInsets.all(DesignConstants.spacingL)
 
-    // 3. Create the final combined padding
-    final EdgeInsets finalPadding = basePadding.copyWith(
-      // Take the original top value (16.0) and add the app bar height
-      top: basePadding.top + appBarHeight,
-    );
-
     final hasEverLoggedData = context.select<DiaryViewModel, bool?>(
       (vm) => vm.hasEverLoggedData,
     );
@@ -1113,6 +1107,21 @@ class DiaryScreenState extends State<_DiaryScreenContent> {
 
     // Empty days remain editable so entries can also be added retrospectively.
     final bool showSkeleton = isLoading || hasEverLoggedData == null;
+    final hasOverviewAction = !showSkeleton && incomplete != null;
+    final hasNoLeadingComplaints =
+        activeComplaints.hasData && activeComplaints.data!.isEmpty;
+    // The 44px overview action is bottom-aligned with its 20px title. When it
+    // is the first section, compensate for that extra height so its title
+    // lines up with the first section in the other hubs.
+    final headerOffset = hasOverviewAction && hasNoLeadingComplaints
+        ? 24.0
+        : 0.0;
+    final EdgeInsets finalPadding = basePadding.copyWith(
+      top: (basePadding.top + appBarHeight - headerOffset).clamp(
+        0.0,
+        double.infinity,
+      ),
+    );
 
     Widget content = Skeletonizer(
       enabled: showSkeleton,

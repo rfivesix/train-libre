@@ -9,6 +9,7 @@ import '../../../generated/app_localizations.dart';
 import '../../../services/profile_service.dart';
 import '../../../util/design_constants.dart';
 import '../../../widgets/common/app_section_header.dart';
+import '../../../widgets/common/app_scrollbar.dart';
 import '../../../widgets/common/card_morph_route.dart';
 import '../../../widgets/common/dual_body_highlighter.dart';
 import '../../../widgets/common/global_app_bar.dart';
@@ -87,6 +88,7 @@ class _CuratedDiscoveryScreenState extends State<CuratedDiscoveryScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final topInset = MediaQuery.paddingOf(context).top;
     final language = Localizations.localeOf(context).languageCode;
     final filterRowHeight = math.max(
       48.0,
@@ -243,111 +245,117 @@ class _CuratedDiscoveryScreenState extends State<CuratedDiscoveryScreen> {
             return Scaffold(
               extendBodyBehindAppBar: true,
               appBar: appBar,
-              body: ListView.builder(
-                padding: EdgeInsets.fromLTRB(
-                  16,
-                  MediaQuery.paddingOf(context).top +
-                      appBar.preferredSize.height +
-                      DesignConstants.spacingS,
-                  16,
-                  32,
-                ),
-                itemCount: entries.length,
-                findChildIndexCallback: (key) {
-                  if (key is! ValueKey<String>) return null;
-                  final index = entries.indexWhere(
-                    (entry) =>
-                        entry is CuratedTemplate && entry.id == key.value,
-                  );
-                  return index < 0 ? null : index;
-                },
-                itemBuilder: (context, index) {
-                  final entry = entries[index];
-                  if (entry is String) {
-                    if (visible.isEmpty) {
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 24),
-                        child: Text(entry),
-                      );
+              body: AppScrollbar(
+                builder: (context, scrollController) => ListView.builder(
+                  controller: scrollController,
+                  padding: EdgeInsets.fromLTRB(
+                    16,
+                    topInset +
+                        appBar.preferredSize.height +
+                        DesignConstants.spacingS,
+                    16,
+                    32,
+                  ),
+                  itemCount: entries.length,
+                  findChildIndexCallback: (key) {
+                    if (key is! ValueKey<String>) return null;
+                    final index = entries.indexWhere(
+                      (entry) =>
+                          entry is CuratedTemplate && entry.id == key.value,
+                    );
+                    return index < 0 ? null : index;
+                  },
+                  itemBuilder: (context, index) {
+                    final entry = entries[index];
+                    if (entry is String) {
+                      if (visible.isEmpty) {
+                        return Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 24),
+                          child: Text(entry),
+                        );
+                      }
+                      return AppSectionHeader(title: entry);
                     }
-                    return AppSectionHeader(title: entry);
-                  }
-                  final item = entry as CuratedTemplate;
-                  return MorphSourceScope(
-                    key: ValueKey(item.id),
-                    builder: (context, setHidden) => Builder(
-                      builder: (cardContext) {
-                        Widget buildCard({VoidCallback? onTap}) => SummaryCard(
-                          onTap: onTap,
-                          child: Row(
-                            children: [
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      item.title(language),
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .titleMedium
-                                          ?.copyWith(
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                    ),
-                                    const SizedBox(height: 4),
-                                    Text(
-                                      item.description(language),
-                                      maxLines: 2,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodyMedium
-                                          ?.copyWith(
-                                            color: Theme.of(context)
-                                                .colorScheme
-                                                .onSurfaceVariant,
-                                          ),
-                                    ),
-                                    const SizedBox(height: 4),
-                                    CuratedAuthor(
-                                      author: item.author,
-                                      authorId: item.authorId,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodySmall,
-                                    ),
-                                  ],
+                    final item = entry as CuratedTemplate;
+                    return MorphSourceScope(
+                      key: ValueKey(item.id),
+                      builder: (context, setHidden) => Builder(
+                        builder: (cardContext) {
+                          Widget buildCard({
+                            VoidCallback? onTap,
+                          }) => SummaryCard(
+                            onTap: onTap,
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        item.title(language),
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .titleMedium
+                                            ?.copyWith(
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        item.description(language),
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodyMedium
+                                            ?.copyWith(
+                                              color: Theme.of(context)
+                                                  .colorScheme
+                                                  .onSurfaceVariant,
+                                            ),
+                                      ),
+                                      const SizedBox(height: 4),
+                                      CuratedAuthor(
+                                        author: item.author,
+                                        authorId: item.authorId,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodySmall,
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                              ),
-                              if (item.type == 'routine') ...[
+                                if (item.type == 'routine') ...[
+                                  const SizedBox(width: 8),
+                                  _RoutineMuscles(
+                                    exercises: _exerciseRows(item)
+                                        .map((row) => exercises[row['uuid']])
+                                        .whereType<Exercise>()
+                                        .toList(),
+                                  ),
+                                ],
                                 const SizedBox(width: 8),
-                                _RoutineMuscles(
-                                  exercises: _exerciseRows(item)
-                                      .map((row) => exercises[row['uuid']])
-                                      .whereType<Exercise>()
-                                      .toList(),
-                                ),
+                                const Icon(LucideIcons.chevron_right, size: 20),
                               ],
-                              const SizedBox(width: 8),
-                              const Icon(LucideIcons.chevron_right, size: 20),
-                            ],
-                          ),
-                        );
-                        return buildCard(
-                          onTap: () => Navigator.of(context).push(
-                            CardMorphRoute<void>(
-                              sourceContext: cardContext,
-                              sourceBuilder: (_) => buildCard(),
-                              onSourceVisibilityChanged: setHidden,
-                              builder: (_) =>
-                                  CuratedTemplateScreen(template: item),
                             ),
-                          ),
-                        );
-                      },
-                    ),
-                  );
-                },
+                          );
+                          return buildCard(
+                            onTap: () => Navigator.of(context).push(
+                              CardMorphRoute<void>(
+                                sourceContext: cardContext,
+                                sourceBuilder: (_) => buildCard(),
+                                onSourceVisibilityChanged: setHidden,
+                                builder: (_) =>
+                                    CuratedTemplateScreen(template: item),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    );
+                  },
+                ),
               ),
             );
           },

@@ -18,6 +18,7 @@ import '../../../widgets/common/glass_fab.dart';
 import '../../../widgets/common/global_app_bar.dart';
 import '../../../widgets/common/summary_card.dart';
 import '../../../widgets/common/card_morph_route.dart';
+import '../../../widgets/common/app_scrollbar.dart';
 import '../../../widgets/common/common.dart';
 
 import 'package:flutter_lucide/flutter_lucide.dart';
@@ -281,147 +282,150 @@ class _RoutinesScreenState extends State<RoutinesScreen> {
             return _buildEmptyState(context, l10n, textTheme);
           }
 
-          return ListView.builder(
-            padding: DesignConstants.cardPadding.copyWith(
-              top: DesignConstants.cardPadding.top + topPadding,
-            ),
-            itemCount: routines.length + 1, // instead of +2
-            itemBuilder: (context, index) {
-              if (index == 0) {
-                return _buildStartEmptyWorkoutCard(context, l10n);
-              }
-              final routine = routines[index - 1];
-              return MorphSourceScope(
-                builder: (context, setHidden) => Builder(
-                  builder: (cardCtx) {
-                    // One definition of the card body, used four times: as the
-                    // real card, and as the copy that flies inside the container
-                    // for each of the three morphs that start here. The copies
-                    // are painted, never tapped, so they take no callbacks and
-                    // show a plain icon where the real card has its menu.
-                    Widget buildCardBody({
-                      VoidCallback? onStart,
-                      bool interactive = false,
-                    }) => SummaryCard(
-                      child: ListTile(
-                        leading: AppButton.primary(
-                          onPressed: onStart ?? () {},
-                          label: l10n.startButton,
-                          tooltip: l10n.startButton,
-                          size: AppButtonSize.small,
-                        ),
-                        title: Text(
-                          routine.name,
-                          style: const TextStyle(fontWeight: FontWeight.bold),
-                        ),
-                        subtitle: Text(l10n.editRoutineSubtitle),
-                        trailing: interactive
-                            ? PlatformAdaptivePopupMenu<String>(
-                                icon: Icon(
+          return AppScrollbar(
+            builder: (context, scrollController) => ListView.builder(
+              controller: scrollController,
+              padding: DesignConstants.cardPadding.copyWith(
+                top: DesignConstants.cardPadding.top + topPadding,
+              ),
+              itemCount: routines.length + 1, // instead of +2
+              itemBuilder: (context, index) {
+                if (index == 0) {
+                  return _buildStartEmptyWorkoutCard(context, l10n);
+                }
+                final routine = routines[index - 1];
+                return MorphSourceScope(
+                  builder: (context, setHidden) => Builder(
+                    builder: (cardCtx) {
+                      // One definition of the card body, used four times: as the
+                      // real card, and as the copy that flies inside the container
+                      // for each of the three morphs that start here. The copies
+                      // are painted, never tapped, so they take no callbacks and
+                      // show a plain icon where the real card has its menu.
+                      Widget buildCardBody({
+                        VoidCallback? onStart,
+                        bool interactive = false,
+                      }) => SummaryCard(
+                        child: ListTile(
+                          leading: AppButton.primary(
+                            onPressed: onStart ?? () {},
+                            label: l10n.startButton,
+                            tooltip: l10n.startButton,
+                            size: AppButtonSize.small,
+                          ),
+                          title: Text(
+                            routine.name,
+                            style: const TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                          subtitle: Text(l10n.editRoutineSubtitle),
+                          trailing: interactive
+                              ? PlatformAdaptivePopupMenu<String>(
+                                  icon: Icon(
+                                    LucideIcons.ellipsis_vertical,
+                                    color: textTheme.bodyMedium?.color,
+                                  ),
+                                  onSelected: (value) {
+                                    if (value == 'duplicate') {
+                                      _duplicateRoutine(routine.id!);
+                                    } else if (value == 'share') {
+                                      _shareRoutine(routine);
+                                    } else if (value == 'delete') {
+                                      _deleteRoutine(context, routine);
+                                    }
+                                  },
+                                  items: [
+                                    PlatformAdaptivePopupMenuItem<String>(
+                                      value: 'duplicate',
+                                      label: l10n.duplicate,
+                                      icon: LucideIcons.copy,
+                                    ),
+                                    PlatformAdaptivePopupMenuItem<String>(
+                                      value: 'share',
+                                      label: l10n.share,
+                                      icon: DesignConstants.adaptiveShareIcon,
+                                    ),
+                                    PlatformAdaptivePopupMenuItem<String>(
+                                      value: 'delete',
+                                      label: l10n.delete,
+                                      icon: LucideIcons.trash,
+                                      isDestructive: true,
+                                    ),
+                                  ],
+                                )
+                              : Icon(
                                   LucideIcons.ellipsis_vertical,
                                   color: textTheme.bodyMedium?.color,
                                 ),
-                                onSelected: (value) {
-                                  if (value == 'duplicate') {
-                                    _duplicateRoutine(routine.id!);
-                                  } else if (value == 'share') {
-                                    _shareRoutine(routine);
-                                  } else if (value == 'delete') {
-                                    _deleteRoutine(context, routine);
-                                  }
-                                },
-                                items: [
-                                  PlatformAdaptivePopupMenuItem<String>(
-                                    value: 'duplicate',
-                                    label: l10n.duplicate,
-                                    icon: LucideIcons.copy,
-                                  ),
-                                  PlatformAdaptivePopupMenuItem<String>(
-                                    value: 'share',
-                                    label: l10n.share,
-                                    icon: DesignConstants.adaptiveShareIcon,
-                                  ),
-                                  PlatformAdaptivePopupMenuItem<String>(
-                                    value: 'delete',
-                                    label: l10n.delete,
-                                    icon: LucideIcons.trash,
-                                    isDestructive: true,
-                                  ),
-                                ],
-                              )
-                            : Icon(
-                                LucideIcons.ellipsis_vertical,
-                                color: textTheme.bodyMedium?.color,
-                              ),
-                      ),
-                    );
+                        ),
+                      );
 
-                    return GlassActionableCard(
-                      dismissibleKey: Key('routine_${routine.id}'),
-                      onEdit: () {
-                        Navigator.of(context).push(
-                          CardMorphRoute(
+                      return GlassActionableCard(
+                        dismissibleKey: Key('routine_${routine.id}'),
+                        onEdit: () {
+                          Navigator.of(context).push(
+                            CardMorphRoute(
+                              sourceContext: cardCtx,
+                              sourceBuilder: (_) => buildCardBody(),
+                              onSourceVisibilityChanged: setHidden,
+                              builder: (context) =>
+                                  EditRoutineScreen(routine: routine),
+                            ),
+                          );
+                        },
+                        confirmDelete: () async {
+                          return await showDeleteConfirmation(
+                            context,
+                            content: l10n.deleteRoutineConfirmContent(
+                              routine.name,
+                            ),
+                          );
+                        },
+                        onDelete: () {
+                          setState(() {
+                            if (routine.id != null) {
+                              _dismissedRoutineIds.add(routine.id!);
+                            }
+                          });
+                          _performDeleteRoutine(routine);
+                        },
+                        additionalActions: [
+                          GlassContextAction(
+                            label: l10n.duplicate,
+                            icon: LucideIcons.copy,
+                            onTap: () => _duplicateRoutine(routine.id!),
+                          ),
+                          GlassContextAction(
+                            label: l10n.share,
+                            icon: DesignConstants.adaptiveShareIcon,
+                            onTap: () => _shareRoutine(routine),
+                          ),
+                        ],
+                        onTap: () {
+                          Navigator.of(context).push(
+                            CardMorphRoute(
+                              sourceContext: cardCtx,
+                              sourceBuilder: (_) => buildCardBody(),
+                              onSourceVisibilityChanged: setHidden,
+                              builder: (context) =>
+                                  EditRoutineScreen(routine: routine),
+                            ),
+                          );
+                        },
+                        child: buildCardBody(
+                          interactive: true,
+                          onStart: () => _startWorkout(
+                            routine,
                             sourceContext: cardCtx,
                             sourceBuilder: (_) => buildCardBody(),
                             onSourceVisibilityChanged: setHidden,
-                            builder: (context) =>
-                                EditRoutineScreen(routine: routine),
                           ),
-                        );
-                      },
-                      confirmDelete: () async {
-                        return await showDeleteConfirmation(
-                          context,
-                          content: l10n.deleteRoutineConfirmContent(
-                            routine.name,
-                          ),
-                        );
-                      },
-                      onDelete: () {
-                        setState(() {
-                          if (routine.id != null) {
-                            _dismissedRoutineIds.add(routine.id!);
-                          }
-                        });
-                        _performDeleteRoutine(routine);
-                      },
-                      additionalActions: [
-                        GlassContextAction(
-                          label: l10n.duplicate,
-                          icon: LucideIcons.copy,
-                          onTap: () => _duplicateRoutine(routine.id!),
                         ),
-                        GlassContextAction(
-                          label: l10n.share,
-                          icon: DesignConstants.adaptiveShareIcon,
-                          onTap: () => _shareRoutine(routine),
-                        ),
-                      ],
-                      onTap: () {
-                        Navigator.of(context).push(
-                          CardMorphRoute(
-                            sourceContext: cardCtx,
-                            sourceBuilder: (_) => buildCardBody(),
-                            onSourceVisibilityChanged: setHidden,
-                            builder: (context) =>
-                                EditRoutineScreen(routine: routine),
-                          ),
-                        );
-                      },
-                      child: buildCardBody(
-                        interactive: true,
-                        onStart: () => _startWorkout(
-                          routine,
-                          sourceContext: cardCtx,
-                          sourceBuilder: (_) => buildCardBody(),
-                          onSourceVisibilityChanged: setHidden,
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              );
-            },
+                      );
+                    },
+                  ),
+                );
+              },
+            ),
           );
         },
       ),

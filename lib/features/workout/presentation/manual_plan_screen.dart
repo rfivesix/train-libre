@@ -11,6 +11,7 @@ import '../../../services/telemetry/telemetry_service.dart';
 import '../../../util/design_constants.dart';
 import '../../../widgets/common/app_button.dart';
 import '../../../widgets/common/app_link_row.dart';
+import '../../../widgets/common/app_scrollbar.dart';
 import '../../../widgets/common/card_morph_route.dart';
 import '../../../widgets/common/global_app_bar.dart';
 import '../../../widgets/common/morph_source.dart';
@@ -130,7 +131,8 @@ class _ManualPlanScreenState extends State<ManualPlanScreen> {
   void _reload() => setState(() {});
 
   Future<void> _syncReminders() =>
-      WorkoutPlanNotificationOrchestrator(repository: _repository).synchronize();
+      WorkoutPlanNotificationOrchestrator(repository: _repository)
+          .synchronize();
 
   Future<void> _createOrEdit(ManualTrainingPlan? plan) async {
     final saved = await Navigator.of(context).push<bool>(
@@ -340,16 +342,17 @@ class _ManualPlanScreenState extends State<ManualPlanScreen> {
                       const SizedBox(height: DesignConstants.spacingL),
                       AppButton.danger(
                         label: text.get('deletePermanently'),
-                        onPressed: () => Navigator.of(
-                          ctx,
-                        ).pop((confirmed: true, deleteRoutines: deleteRoutines)),
+                        onPressed: () => Navigator.of(ctx).pop((
+                          confirmed: true,
+                          deleteRoutines: deleteRoutines,
+                        )),
                       ),
                       const SizedBox(height: DesignConstants.spacingS),
                       AppButton.secondary(
                         label: text.get('cancel'),
-                        onPressed: () => Navigator.of(
-                          ctx,
-                        ).pop((confirmed: false, deleteRoutines: false)),
+                        onPressed: () =>
+                            Navigator.of(ctx)
+                                .pop((confirmed: false, deleteRoutines: false)),
                       ),
                     ],
                   ),
@@ -372,9 +375,8 @@ class _ManualPlanScreenState extends State<ManualPlanScreen> {
     _selectedDate = null;
     _weekDirection = 0;
     _reload();
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(text.get('planDeleted'))));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(text.get('planDeleted'))));
   }
 
   Future<void> _viewWorkout(int workoutLogId) async {
@@ -731,66 +733,69 @@ class _ManualPlanScreenState extends State<ManualPlanScreen> {
             : plan.kind == TrainingPlanKind.week
             ? today.weekday - 1
             : null;
-        return ListView(
-          padding: EdgeInsets.only(
-            top: topPadding + DesignConstants.screenPaddingVertical,
-            bottom: 36,
-          ),
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: DesignConstants.screenPaddingHorizontal,
-              ),
-              child: _buildPlanHeader(
-                context,
-                plan,
-                canSwitch: rows.length > 1,
-                onSwitch: () => _selectPlan(rows, selectedId),
-              ),
+        return AppScrollbar(
+          builder: (context, scrollController) => ListView(
+            controller: scrollController,
+            padding: EdgeInsets.only(
+              top: topPadding + DesignConstants.screenPaddingVertical,
+              bottom: 36,
             ),
-            const SizedBox(height: DesignConstants.spacingL),
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: DesignConstants.screenPaddingHorizontal,
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: DesignConstants.screenPaddingHorizontal,
+                ),
+                child: _buildPlanHeader(
+                  context,
+                  plan,
+                  canSwitch: rows.length > 1,
+                  onSwitch: () => _selectPlan(rows, selectedId),
+                ),
               ),
-              child:
-                  FutureBuilder<
-                    ({
-                      List<PlannedCalendarDay> visible,
-                      PlannedCalendarDay? next,
-                    })
-                  >(
-                    future: _calendarData(plan, start, end),
-                    builder: (context, daySnapshot) {
-                      if (!daySnapshot.hasData) {
-                        return const Padding(
-                          padding: EdgeInsets.all(DesignConstants.spacingXL),
-                          child: Center(child: CircularProgressIndicator()),
+              const SizedBox(height: DesignConstants.spacingL),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: DesignConstants.screenPaddingHorizontal,
+                ),
+                child:
+                    FutureBuilder<
+                      ({
+                        List<PlannedCalendarDay> visible,
+                        PlannedCalendarDay? next,
+                      })
+                    >(
+                      future: _calendarData(plan, start, end),
+                      builder: (context, daySnapshot) {
+                        if (!daySnapshot.hasData) {
+                          return const Padding(
+                            padding: EdgeInsets.all(DesignConstants.spacingXL),
+                            child: Center(child: CircularProgressIndicator()),
+                          );
+                        }
+                        final next = daySnapshot.data!.next;
+                        return Column(
+                          children: [
+                            PlanOverviewCard(
+                              plan: plan,
+                              activeSlotIndex:
+                                  overviewActiveSlot ?? next?.slotIndex,
+                              onRoutineTap: _openRoutine,
+                            ),
+                            const SizedBox(height: DesignConstants.spacingL),
+                            _buildWeek(
+                              context,
+                              plan,
+                              start,
+                              daySnapshot.data!.visible,
+                              next,
+                            ),
+                          ],
                         );
-                      }
-                      final next = daySnapshot.data!.next;
-                      return Column(
-                        children: [
-                          PlanOverviewCard(
-                            plan: plan,
-                            activeSlotIndex:
-                                overviewActiveSlot ?? next?.slotIndex,
-                            onRoutineTap: _openRoutine,
-                          ),
-                          const SizedBox(height: DesignConstants.spacingL),
-                          _buildWeek(
-                            context,
-                            plan,
-                            start,
-                            daySnapshot.data!.visible,
-                            next,
-                          ),
-                        ],
-                      );
-                    },
-                  ),
-            ),
-          ],
+                      },
+                    ),
+              ),
+            ],
+          ),
         );
       },
     );

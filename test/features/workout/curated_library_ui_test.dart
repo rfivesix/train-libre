@@ -17,6 +17,7 @@ import 'package:train_libre/features/workout/presentation/widgets/manual_plan_ui
 import 'package:train_libre/generated/app_localizations.dart';
 import 'package:train_libre/l10n/app_localization_delegates.dart';
 import 'package:train_libre/widgets/common/card_morph_route.dart';
+import 'package:train_libre/widgets/common/app_scrollbar.dart';
 
 class _RouteObserver extends NavigatorObserver {
   Route<dynamic>? latest;
@@ -105,6 +106,11 @@ void main() {
         ],
         child: MaterialApp(
           navigatorObservers: [observer],
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(padding: const EdgeInsets.only(top: 44)),
+            child: child!,
+          ),
           locale: const Locale('de'),
           localizationsDelegates: appLocalizationDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -115,6 +121,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('TRAININGSPLÄNE'), findsOneWidget);
     expect(find.text('ROUTINEN'), findsOneWidget);
+    expect(find.byType(AppScrollbar), findsOneWidget);
+    expect(
+      (tester.widget<ListView>(find.byType(ListView)).padding! as EdgeInsets)
+          .top,
+      44 + kToolbarHeight + 48 + 8,
+    );
     await tester.tap(find.text('Full Body Foundations · 3 days'));
     await _expectMorph(tester, observer);
     expect(find.text('@rfivesix'), findsOneWidget);
@@ -125,6 +137,18 @@ void main() {
       findsNothing,
     );
     expect(find.byType(PlanOverviewCard), findsOneWidget);
+    expect(
+      (tester.widget<ListView>(find.byType(ListView)).padding! as EdgeInsets)
+          .top,
+      44 + kToolbarHeight + 16,
+    );
+    expect(
+      find.descendant(
+        of: find.byType(CuratedTemplateScreen),
+        matching: find.byType(AppScrollbar),
+      ),
+      findsOneWidget,
+    );
     expect(find.byType(PlanDayDetailCard), findsNWidgets(3));
     expect(find.text('ÜBUNGEN'), findsOneWidget);
     expect(
@@ -141,6 +165,12 @@ void main() {
     await tester.tap(find.byType(PlanDayDetailCard).first);
     await _expectMorph(tester, observer);
     expect(find.byType(EditRoutineExerciseCard), findsNWidgets(6));
+    expect(find.byType(AppScrollbar), findsOneWidget);
+    expect(
+      (tester.widget<ListView>(find.byType(ListView)).padding! as EdgeInsets)
+          .top,
+      44 + kToolbarHeight + 16,
+    );
     expect(find.text('ÜBUNGEN'), findsNothing);
     expect(find.text('8-12'), findsWidgets);
     final firstExercise = find.byType(EditRoutineExerciseCard).first;
