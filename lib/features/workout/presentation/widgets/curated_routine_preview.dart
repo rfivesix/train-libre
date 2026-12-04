@@ -483,7 +483,12 @@ class _CuratedExerciseCardState extends State<_CuratedExerciseCard> {
           exercise: exercise,
           setTemplates: _sets,
           pauseSeconds: (widget.raw['pause'] as num?)?.toInt(),
-          notes: widget.raw['notes'] as String?,
+          notes:
+              widget.raw['notes'] as String? ??
+              _resolveLocalizedNote(
+                widget.raw['localizedNotes'],
+                Localizations.localeOf(context).languageCode,
+              ),
         );
         return EditRoutineExerciseCard(
           routineExercise: routineExercise,
@@ -508,4 +513,10 @@ class _CuratedExerciseCardState extends State<_CuratedExerciseCard> {
       },
     );
   }
+}
+
+String? _resolveLocalizedNote(Object? localized, String languageCode) {
+  if (localized is! Map) return null;
+  final value = localized[languageCode] ?? localized['en'];
+  return value is String && value.trim().isNotEmpty ? value : null;
 }

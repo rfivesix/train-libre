@@ -34,6 +34,10 @@ void main() {
   testWidgets('difficulty and type filters narrow the catalog together', (
     tester,
   ) async {
+    tester.view.physicalSize = const Size(1200, 3200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(
       MaterialApp(
         locale: const Locale('en'),
@@ -54,8 +58,8 @@ void main() {
       tester.widget<ChoiceChip>(find.byType(ChoiceChip).at(1)).selected,
       isFalse,
     );
-    expect(find.text('Full body · 3 days'), findsOneWidget);
-    expect(find.text('Full body A'), findsOneWidget);
+    expect(find.text('Full Body Foundations · 3 days'), findsOneWidget);
+    expect(find.text('Full Body · Squat & Bench'), findsOneWidget);
     await tester.tap(find.byType(PlatformAdaptiveChipDropdown<String>).at(1));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Beginner').last);
@@ -64,9 +68,9 @@ void main() {
       tester.widget<ChoiceChip>(find.byType(ChoiceChip).at(1)).selected,
       isTrue,
     );
-    expect(find.text('Full body · 3 days'), findsOneWidget);
-    expect(find.text('Full body A'), findsOneWidget);
-    expect(find.text('Upper body A'), findsNothing);
+    expect(find.text('Full Body Foundations · 3 days'), findsOneWidget);
+    expect(find.text('Full Body · Squat & Bench'), findsOneWidget);
+    expect(find.text('Upper · Bench & Rows'), findsNothing);
     await tester.tap(find.byType(PlatformAdaptiveChipDropdown<String>).first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Training plans').last);
@@ -75,7 +79,7 @@ void main() {
       tester.widget<ChoiceChip>(find.byType(ChoiceChip).first).selected,
       isTrue,
     );
-    expect(find.text('Full body · 3 days'), findsOneWidget);
-    expect(find.text('Full body A'), findsNothing);
+    expect(find.text('Full Body Foundations · 3 days'), findsOneWidget);
+    expect(find.text('Full Body · Squat & Bench'), findsNothing);
   });
 }

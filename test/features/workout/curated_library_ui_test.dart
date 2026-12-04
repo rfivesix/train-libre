@@ -89,7 +89,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('TRAININGSPLÄNE'), findsOneWidget);
     expect(find.text('ROUTINEN'), findsOneWidget);
-    await tester.tap(find.text('Full body · 3 days'));
+    await tester.tap(find.text('Full Body Foundations · 3 days'));
     await tester.pumpAndSettle();
     expect(find.text('@rfivesix'), findsOneWidget);
     expect(
@@ -111,7 +111,7 @@ void main() {
     );
     expect(find.byType(PlanStatusIndicator), findsNothing);
     expect(find.byType(EditRoutineExerciseCard), findsNothing);
-    expect(find.text('6 Übungen • 21 Sätze'), findsWidgets);
+    expect(find.text('6 Übungen • 18 Sätze'), findsWidgets);
     await tester.tap(find.byType(PlanDayDetailCard).first);
     await tester.pumpAndSettle();
     expect(find.byType(EditRoutineExerciseCard), findsNWidgets(6));
@@ -123,7 +123,7 @@ void main() {
     expect(find.byType(EditRoutineExerciseCard), findsNothing);
     await tester.tap(find.byType(PlanDayDetailCard).at(1));
     await tester.pumpAndSettle();
-    expect(find.text('Full body B'), findsOneWidget);
+    expect(find.text('Full Body · Hinge & Pull'), findsOneWidget);
     expect(find.byType(EditRoutineExerciseCard), findsNWidgets(6));
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
@@ -159,7 +159,7 @@ void main() {
     expect(plans.where((p) => p.isActive), hasLength(1));
     await tester.tap(find.text('Gespeicherten Plan öffnen'));
     await tester.pumpAndSettle();
-    expect(find.text('Full body · 3 days'), findsWidgets);
+    expect(find.text('Full Body Foundations · 3 days'), findsWidgets);
     expect(tester.takeException(), isNull);
   });
 }
