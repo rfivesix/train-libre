@@ -67,10 +67,12 @@ class CalculateDailyNutritionUseCase {
     double totalVolume = 0.0;
     int totalSets = 0;
     int completedCount = 0;
+    final completedWorkouts = <WorkoutLog>[];
 
     for (final log in workoutLogs) {
       if (log.endTime == null) continue;
       completedCount++;
+      completedWorkouts.add(log);
       totalDuration += log.endTime!.difference(log.startTime);
       totalSets += log.sets.length;
       for (final set in log.sets) {
@@ -84,6 +86,7 @@ class CalculateDailyNutritionUseCase {
         'volume': totalVolume,
         'sets': totalSets,
         'count': completedCount,
+        'workouts': completedWorkouts,
       };
     }
 

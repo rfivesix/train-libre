@@ -337,4 +337,83 @@ void main() {
     expect(updatedLog.routineId, isNull);
     expect(updatedLog.routineNameSnapshot, 'Push');
   });
+  test('diary retains recorded plan day after deactivation, switching and deletion', () async {
+    final now = DateTime.now();
+    final yesterday = DateTime(now.year, now.month, now.day - 1);
+    final id = await repository.createPlan(
+      name: 'Original',
+      kind: TrainingPlanKind.week,
+      days: List.filled(7, workout),
+    );
+    final activation = await database
+        .select(database.trainingPlanActivations)
+        .getSingle();
+    await (database.update(
+      database.trainingPlanActivations,
+    )..where((t) => t.id.equals(activation.id))).write(
+      TrainingPlanActivationsCompanion(startedOn: drift.Value(yesterday)),
+    );
+    final plan = (await repository.activePlan())!;
+    final day = (await repository.calendar(id, yesterday, yesterday)).single;
+    final started = await repository.start(plan, day);
+    await (database.update(
+      database.workoutLogs,
+    )..where((t) => t.id.equals(started.log.id))).write(
+      WorkoutLogsCompanion(
+        status: const drift.Value('completed'),
+        endTime: drift.Value(now),
+      ),
+    );
+    await repository.reconcileWorkout(started.log.localId);
+    await repository.deactivate(id);
+    expect(
+      (await repository.diaryDay(yesterday))?.$2.workoutLogId,
+      started.log.localId,
+    );
+    expect(await repository.diaryDay(now), isNull);
+    await repository.createPlan(
+      name: 'New',
+      kind: TrainingPlanKind.week,
+      days: List.filled(7, rest)..[0] = workout,
+    );
+    expect((await repository.diaryDay(yesterday))?.$1.id, id);
+    await repository.deletePlan(id);
+    expect(await repository.loadPlan(id), isNull);
+    expect((await repository.allPlans()).any((plan) => plan.id == id), isFalse);
+    final archived = (await repository.diaryDay(yesterday))!;
+    expect(archived.$3, isTrue);
+    expect(archived.$2.workoutLogId, started.log.localId);
+    expect(archived.$2.status, PlannedDayStatus.partial);
+  });
+
+  test('recorded workout wins when plans change on the same day', () async {
+    final id = await repository.createPlan(
+      name: 'First',
+      kind: TrainingPlanKind.sequence,
+      days: [workout],
+    );
+    final plan = (await repository.activePlan())!;
+    final day = (await repository.calendar(
+      id,
+      DateTime.now(),
+      DateTime.now(),
+    )).single;
+    final started = await repository.start(plan, day);
+    await (database.update(
+      database.workoutLogs,
+    )..where((t) => t.id.equals(started.log.id))).write(
+      WorkoutLogsCompanion(
+        status: const drift.Value('completed'),
+        endTime: drift.Value(DateTime.now()),
+      ),
+    );
+    await repository.createPlan(
+      name: 'Second',
+      kind: TrainingPlanKind.sequence,
+      days: [workout],
+    );
+    final result = (await repository.diaryDay(DateTime.now()))!;
+    expect(result.$1.id, id);
+    expect(result.$2.workoutLogId, started.log.localId);
+  });
 }

@@ -29,7 +29,10 @@ import '../../../services/telemetry/telemetry_service.dart';
 /// Allows users to view high-level summaries of past workouts, delete entries,
 /// and navigate to detailed logs via [WorkoutLogDetailScreen].
 class WorkoutHistoryScreen extends StatefulWidget {
-  const WorkoutHistoryScreen({super.key});
+  const WorkoutHistoryScreen({super.key, this.date});
+
+  /// When supplied, shows only workouts started on this civil day.
+  final DateTime? date;
   @override
   State<WorkoutHistoryScreen> createState() => _WorkoutHistoryScreenState();
 }
@@ -90,7 +93,13 @@ class _WorkoutHistoryScreenState extends State<WorkoutHistoryScreen> {
             );
           }
 
-          final logs = snapshot.data ?? [];
+          final logs = (snapshot.data ?? <WorkoutLog>[])
+              .where(
+                (log) =>
+                    widget.date == null ||
+                    DateUtils.isSameDay(log.startTime, widget.date),
+              )
+              .toList();
           if (logs.isEmpty) {
             return Center(
               child: Padding(

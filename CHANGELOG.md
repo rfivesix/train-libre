@@ -35,6 +35,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Updated Flutter dependency versions and generated documentation navigation.
 
 ### Fixed
+- Preserved historical training plan days and linked workouts after deactivation or plan deletion, and improved diary workout names, navigation and card spacing.
 - Restored card morph transitions when opening curated training plans and routines, including routines inside a plan preview.
 - Corrected initial content spacing in curated template and routine previews, aligned the diary overview with the Workout hub, and fixed the scroll indicator's top position in recent and favorite foods.
 - Prevented the diary from briefly jumping when switching days while health and wellbeing data load.

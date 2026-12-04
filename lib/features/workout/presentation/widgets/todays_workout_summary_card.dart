@@ -30,6 +30,9 @@ class TodaysWorkoutSummaryCard extends StatelessWidget {
   /// Total number of workout sessions logged today.
   final int workoutCount;
 
+  /// Names of the completed sessions, in display order.
+  final List<String?> workoutNames;
+
   /// Callback when the card is tapped.
   final VoidCallback onTap;
 
@@ -39,6 +42,7 @@ class TodaysWorkoutSummaryCard extends StatelessWidget {
     required this.volume,
     required this.sets,
     required this.workoutCount,
+    required this.workoutNames,
     required this.onTap,
   });
 
@@ -53,41 +57,61 @@ class TodaysWorkoutSummaryCard extends StatelessWidget {
       volume,
       UnitDimension.weight,
     );
-    final subtitleText =
+    final statsText =
         '${formatDuration(duration)}  •  ${displayVolume.toStringAsFixed(0)} ${unitService.suffixFor(UnitDimension.weight)}  •  ${l10n.setCount(sets)}';
 
+    String displayName(String? name) =>
+        name == null || name.trim().isEmpty ? l10n.freeWorkoutTitle : name;
+    final title = workoutCount > 1
+        ? l10n.workoutsLabel
+        : displayName(workoutNames.isEmpty ? null : workoutNames.first);
+    final subtitleText = workoutCount > 1
+        ? workoutNames.map(displayName).join(', ')
+        : statsText;
+
     return SummaryCard(
-      // Padding is handled by ListTile.
+      // Match the padding of the other diary summary cards.
       padding: EdgeInsets.zero,
       margin: const EdgeInsets.symmetric(vertical: DesignConstants.spacingXS),
-      child: ListTile(
+      child: InkWell(
         onTap: onTap,
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: DesignConstants.spacingM,
-          vertical: DesignConstants.screenPaddingVertical,
-        ),
-        title: Text(
-          workoutCount > 1
-              ? l10n
-                    .workoutsLabel // "Workouts"
-              : l10n.workout, // "Workout"
-          style: theme.textTheme.titleMedium?.copyWith(
-            color: theme.brightness == Brightness.dark
-                ? Colors.white
-                : Colors.black,
-            fontWeight: FontWeight.bold,
+        borderRadius: BorderRadius.circular(DesignConstants.borderRadiusL),
+        child: Padding(
+          padding: const EdgeInsets.all(DesignConstants.spacingM),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        color: theme.brightness == Brightness.dark
+                            ? Colors.white
+                            : Colors.black,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: DesignConstants.spacingXS),
+                    Text(
+                      subtitleText,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: theme.colorScheme.onSurface,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: DesignConstants.spacingM),
+              Icon(
+                LucideIcons.chevron_right,
+                color: theme.colorScheme.onSurface,
+              ),
+            ],
           ),
-        ),
-        subtitle: Text(
-          subtitleText,
-          style: theme.textTheme.bodyMedium?.copyWith(
-            color: theme.colorScheme.onSurface,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        trailing: Icon(
-          LucideIcons.chevron_right,
-          color: theme.colorScheme.onSurface,
         ),
       ),
     );

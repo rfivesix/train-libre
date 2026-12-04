@@ -45,6 +45,8 @@ import '../../../services/theme_service.dart';
 import '../../../services/base_food_language_service.dart';
 import '../../../services/haptic_feedback_service.dart';
 import '../../workout/presentation/workout_history_screen.dart';
+import '../../workout/presentation/workout_log_detail_screen.dart';
+import '../../workout/domain/models/workout_log.dart';
 import '../../workout/presentation/widgets/todays_workout_summary_card.dart';
 import '../../workout/presentation/widgets/manual_plan_diary_card.dart';
 import 'widgets/weight_card.dart';
@@ -1336,6 +1338,7 @@ class DiaryScreenState extends State<_DiaryScreenContent> {
                                     'volume': 10000.0,
                                     'sets': 15,
                                     'count': 1,
+                                    'workouts': <WorkoutLog>[],
                                   }
                                 : vm.workoutSummary,
                             builder: (context, workoutSummary, child) {
@@ -1367,30 +1370,54 @@ class DiaryScreenState extends State<_DiaryScreenContent> {
                                                 workoutCount:
                                                     workoutSummary['count']
                                                         as int,
+                                                workoutNames:
+                                                    (workoutSummary['workouts']
+                                                            as List<WorkoutLog>)
+                                                        .map(
+                                                          (log) =>
+                                                              log.routineName,
+                                                        )
+                                                        .toList(),
                                                 onTap: onTap ?? () {},
                                               ),
                                             );
 
                                             return MorphSourceScope(
-                                              builder: (context, setHidden) =>
-                                                  buildSummaryCard(
-                                                    onTap: () {
-                                                      Navigator.of(
-                                                        context,
-                                                      ).push(
-                                                        CardMorphRoute(
-                                                          sourceContext:
-                                                              cardCtx,
-                                                          sourceBuilder: (_) =>
-                                                              buildSummaryCard(),
-                                                          onSourceVisibilityChanged:
-                                                              setHidden,
-                                                          builder: (context) =>
-                                                              const WorkoutHistoryScreen(),
-                                                        ),
-                                                      );
-                                                    },
-                                                  ),
+                                              builder: (context, setHidden) => buildSummaryCard(
+                                                onTap: () {
+                                                  Navigator.of(context).push(
+                                                    CardMorphRoute(
+                                                      sourceContext: cardCtx,
+                                                      sourceBuilder: (_) =>
+                                                          buildSummaryCard(),
+                                                      onSourceVisibilityChanged:
+                                                          setHidden,
+                                                      builder: (context) {
+                                                        final logs =
+                                                            workoutSummary['workouts']
+                                                                as List<
+                                                                  WorkoutLog
+                                                                >;
+                                                        return logs.length ==
+                                                                    1 &&
+                                                                logs
+                                                                        .single
+                                                                        .id !=
+                                                                    null
+                                                            ? WorkoutLogDetailScreen(
+                                                                logId: logs
+                                                                    .single
+                                                                    .id!,
+                                                              )
+                                                            : WorkoutHistoryScreen(
+                                                                date:
+                                                                    selectedDate,
+                                                              );
+                                                      },
+                                                    ),
+                                                  );
+                                                },
+                                              ),
                                             );
                                           },
                                         ),

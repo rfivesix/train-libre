@@ -28,9 +28,23 @@ class ManualTrainingPlanRepository {
     b.day,
   ).difference(DateTime.utc(a.year, a.month, a.day)).inDays;
 
-  Future<List<db.TrainingPlan>> allPlans() => (_db.select(
-    _db.trainingPlans,
-  )..orderBy([(t) => drift.OrderingTerm.desc(t.createdAt)])).get();
+  Future<List<db.TrainingPlan>> allPlans() =>
+      (_db.select(_db.trainingPlans)
+            ..where((t) => t.deletedAt.isNull())
+            ..orderBy([(t) => drift.OrderingTerm.desc(t.createdAt)]))
+          .get();
+
+  Stream<void> watchDiaryChanges() => _db
+      .customSelect(
+        'SELECT 1',
+        readsFrom: {
+          _db.trainingPlans,
+          _db.trainingPlanActivations,
+          _db.workoutLogs,
+        },
+      )
+      .watch()
+      .map((_) {});
 
   Future<ManualTrainingPlan?> activePlan() async {
     final row = await (_db.select(
@@ -39,11 +53,16 @@ class ManualTrainingPlanRepository {
     return row == null ? null : loadPlan(row.id);
   }
 
-  Future<ManualTrainingPlan?> loadPlan(String planId) async {
+  Future<ManualTrainingPlan?> loadPlan(
+    String planId, {
+    bool includeDeleted = false,
+  }) async {
     final plan = await (_db.select(
       _db.trainingPlans,
     )..where((t) => t.id.equals(planId))).getSingleOrNull();
-    if (plan == null) return null;
+    if (plan == null || (!includeDeleted && plan.deletedAt != null)) {
+      return null;
+    }
     final revisions =
         await (_db.select(_db.trainingPlanRevisions)
               ..where((t) => t.planId.equals(planId))
@@ -349,18 +368,20 @@ class ManualTrainingPlanRepository {
     Set<int> deleteRoutineLocalIds = const {},
   }) async {
     await _db.transaction(() async {
-      await (_db.delete(
-        _db.trainingPlanOccurrences,
-      )..where((t) => t.planId.equals(planId))).go();
-      await (_db.delete(
+      final today = _day(DateTime.now());
+      await (_db.update(
         _db.trainingPlanActivations,
-      )..where((t) => t.planId.equals(planId))).go();
-      await (_db.delete(
-        _db.trainingPlanRevisions,
-      )..where((t) => t.planId.equals(planId))).go();
-      await (_db.delete(
+      )..where((t) => t.planId.equals(planId) & t.endedOn.isNull())).write(
+        db.TrainingPlanActivationsCompanion(endedOn: drift.Value(today)),
+      );
+      await (_db.update(
         _db.trainingPlans,
-      )..where((t) => t.id.equals(planId))).go();
+      )..where((t) => t.id.equals(planId))).write(
+        db.TrainingPlansCompanion(
+          isActive: const drift.Value(false),
+          deletedAt: drift.Value(DateTime.now()),
+        ),
+      );
       await (_db.delete(_db.curatedTemplateImports)..where(
             (t) => t.entityType.equals('plan') & t.entityId.equals(planId),
           ))
@@ -453,7 +474,7 @@ class ManualTrainingPlanRepository {
     DateTime first,
     DateTime last,
   ) async {
-    final plan = await loadPlan(planId);
+    final plan = await loadPlan(planId, includeDeleted: true);
     if (plan == null) return [];
     // Older app builds could leave an occurrence behind after deleting its
     // workout. Skips are the only valid occurrences without a workout link;
@@ -561,6 +582,43 @@ class ManualTrainingPlanRepository {
       );
     }
     return results;
+  }
+
+  /// Finds the plan that was followed on a civil date, including archived plans.
+  /// A recorded occurrence wins when plans were switched on the same day.
+  Future<(ManualTrainingPlan, PlannedCalendarDay, bool)?> diaryDay(
+    DateTime date,
+  ) async {
+    final day = _day(date);
+    final today = _day(DateTime.now());
+    final activations =
+        await (_db.select(_db.trainingPlanActivations)
+              ..where(
+                (t) =>
+                    t.startedOn.isSmallerOrEqualValue(day) &
+                    (t.endedOn.isNull() | t.endedOn.isBiggerOrEqualValue(day)),
+              )
+              ..orderBy([(t) => drift.OrderingTerm.desc(t.localId)]))
+            .get();
+    (ManualTrainingPlan, PlannedCalendarDay, bool)? candidate;
+    for (final activation in activations) {
+      final row = await (_db.select(
+        _db.trainingPlans,
+      )..where((t) => t.id.equals(activation.planId))).getSingleOrNull();
+      if (row == null) continue;
+      if (day.isAfter(today) && !row.isActive) continue;
+      final plan = await loadPlan(row.id, includeDeleted: true);
+      if (plan == null) continue;
+      final days = await calendar(row.id, day, day);
+      if (days.isEmpty) continue;
+      final calendarDay = days.single;
+      final recorded = calendarDay.workoutLogId != null;
+      if (day == today && !row.isActive && !recorded) continue;
+      final result = (plan, calendarDay, row.deletedAt != null);
+      if (recorded) return result;
+      candidate ??= result;
+    }
+    return candidate;
   }
 
   db.TrainingPlanRevision _revisionAt(

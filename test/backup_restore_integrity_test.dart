@@ -15,6 +15,7 @@ import 'package:train_libre/data/drift_database.dart'
         AppDatabase,
         ProductsCompanion,
         ExercisesCompanion,
+        WorkoutLogsCompanion,
         WellbeingEntriesCompanion;
 import 'package:train_libre/features/diary/data/wellbeing_repository.dart';
 import 'package:train_libre/features/diary/data/sources/product_local_data_source.dart';
@@ -320,6 +321,37 @@ void main() {
         expect(restoredDay.status, PlannedDayStatus.skipped);
       },
     );
+
+    test('deleted plan and its linked workout survive backup restore', () async {
+      final plans = ManualTrainingPlanRepository(database: db);
+      final planId = await plans.createPlan(
+        name: 'Archived plan',
+        kind: TrainingPlanKind.sequence,
+        days: const [
+          TrainingPlanDay(routineSnapshot: {'name': 'Push', 'exercises': <Object>[]}),
+        ],
+      );
+      final today = DateTime.now();
+      final plan = (await plans.activePlan())!;
+      final day = (await plans.calendar(planId, today, today)).single;
+      final started = await plans.start(plan, day);
+      await (db.update(db.workoutLogs)..where((t) => t.id.equals(started.log.id))).write(
+        WorkoutLogsCompanion(status: const drift.Value('completed'), endTime: drift.Value(today)),
+      );
+      await plans.reconcileWorkout(started.log.localId);
+      await plans.deletePlan(planId);
+      final payload = await backupManager.generateBackupPayloadForTesting();
+      expect(await backupManager.importBackupPayloadForTesting(payload), isTrue);
+      expect(await plans.allPlans(), isEmpty);
+      final restored = (await plans.diaryDay(today))!;
+      expect(restored.$3, isTrue);
+      expect(restored.$2.status, PlannedDayStatus.partial);
+      expect(restored.$2.workoutLogId, isNotNull);
+      final log = await (db.select(db.workoutLogs)
+            ..where((t) => t.localId.equals(restored.$2.workoutLogId!)))
+          .getSingle();
+      expect(log.routineNameSnapshot, 'Push');
+    });
 
     test('meal templates, nutrition entries and incomplete days survive backup restore', () async {
       final day = DateTime(2026, 4, 1);
