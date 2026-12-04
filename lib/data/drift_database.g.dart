@@ -36323,6 +36323,442 @@ class TrainingPlanOccurrencesCompanion
   }
 }
 
+class $CuratedTemplateImportsTable extends CuratedTemplateImports
+    with TableInfo<$CuratedTemplateImportsTable, CuratedTemplateImport> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CuratedTemplateImportsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _templateIdMeta = const VerificationMeta(
+    'templateId',
+  );
+  @override
+  late final GeneratedColumn<String> templateId = GeneratedColumn<String>(
+    'template_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _templateVersionMeta = const VerificationMeta(
+    'templateVersion',
+  );
+  @override
+  late final GeneratedColumn<int> templateVersion = GeneratedColumn<int>(
+    'template_version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _entityTypeMeta = const VerificationMeta(
+    'entityType',
+  );
+  @override
+  late final GeneratedColumn<String> entityType = GeneratedColumn<String>(
+    'entity_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _entityIdMeta = const VerificationMeta(
+    'entityId',
+  );
+  @override
+  late final GeneratedColumn<String> entityId = GeneratedColumn<String>(
+    'entity_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _authorIdMeta = const VerificationMeta(
+    'authorId',
+  );
+  @override
+  late final GeneratedColumn<String> authorId = GeneratedColumn<String>(
+    'author_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _importedAtMeta = const VerificationMeta(
+    'importedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> importedAt = GeneratedColumn<DateTime>(
+    'imported_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    templateId,
+    templateVersion,
+    entityType,
+    entityId,
+    authorId,
+    importedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'curated_template_imports';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CuratedTemplateImport> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('template_id')) {
+      context.handle(
+        _templateIdMeta,
+        templateId.isAcceptableOrUnknown(data['template_id']!, _templateIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_templateIdMeta);
+    }
+    if (data.containsKey('template_version')) {
+      context.handle(
+        _templateVersionMeta,
+        templateVersion.isAcceptableOrUnknown(
+          data['template_version']!,
+          _templateVersionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_templateVersionMeta);
+    }
+    if (data.containsKey('entity_type')) {
+      context.handle(
+        _entityTypeMeta,
+        entityType.isAcceptableOrUnknown(data['entity_type']!, _entityTypeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entityTypeMeta);
+    }
+    if (data.containsKey('entity_id')) {
+      context.handle(
+        _entityIdMeta,
+        entityId.isAcceptableOrUnknown(data['entity_id']!, _entityIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entityIdMeta);
+    }
+    if (data.containsKey('author_id')) {
+      context.handle(
+        _authorIdMeta,
+        authorId.isAcceptableOrUnknown(data['author_id']!, _authorIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_authorIdMeta);
+    }
+    if (data.containsKey('imported_at')) {
+      context.handle(
+        _importedAtMeta,
+        importedAt.isAcceptableOrUnknown(data['imported_at']!, _importedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_importedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {entityType, entityId};
+  @override
+  CuratedTemplateImport map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CuratedTemplateImport(
+      templateId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}template_id'],
+      )!,
+      templateVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}template_version'],
+      )!,
+      entityType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entity_type'],
+      )!,
+      entityId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entity_id'],
+      )!,
+      authorId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}author_id'],
+      )!,
+      importedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}imported_at'],
+      )!,
+    );
+  }
+
+  @override
+  $CuratedTemplateImportsTable createAlias(String alias) {
+    return $CuratedTemplateImportsTable(attachedDatabase, alias);
+  }
+}
+
+class CuratedTemplateImport extends DataClass
+    implements Insertable<CuratedTemplateImport> {
+  final String templateId;
+  final int templateVersion;
+  final String entityType;
+  final String entityId;
+  final String authorId;
+  final DateTime importedAt;
+  const CuratedTemplateImport({
+    required this.templateId,
+    required this.templateVersion,
+    required this.entityType,
+    required this.entityId,
+    required this.authorId,
+    required this.importedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['template_id'] = Variable<String>(templateId);
+    map['template_version'] = Variable<int>(templateVersion);
+    map['entity_type'] = Variable<String>(entityType);
+    map['entity_id'] = Variable<String>(entityId);
+    map['author_id'] = Variable<String>(authorId);
+    map['imported_at'] = Variable<DateTime>(importedAt);
+    return map;
+  }
+
+  CuratedTemplateImportsCompanion toCompanion(bool nullToAbsent) {
+    return CuratedTemplateImportsCompanion(
+      templateId: Value(templateId),
+      templateVersion: Value(templateVersion),
+      entityType: Value(entityType),
+      entityId: Value(entityId),
+      authorId: Value(authorId),
+      importedAt: Value(importedAt),
+    );
+  }
+
+  factory CuratedTemplateImport.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CuratedTemplateImport(
+      templateId: serializer.fromJson<String>(json['templateId']),
+      templateVersion: serializer.fromJson<int>(json['templateVersion']),
+      entityType: serializer.fromJson<String>(json['entityType']),
+      entityId: serializer.fromJson<String>(json['entityId']),
+      authorId: serializer.fromJson<String>(json['authorId']),
+      importedAt: serializer.fromJson<DateTime>(json['importedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'templateId': serializer.toJson<String>(templateId),
+      'templateVersion': serializer.toJson<int>(templateVersion),
+      'entityType': serializer.toJson<String>(entityType),
+      'entityId': serializer.toJson<String>(entityId),
+      'authorId': serializer.toJson<String>(authorId),
+      'importedAt': serializer.toJson<DateTime>(importedAt),
+    };
+  }
+
+  CuratedTemplateImport copyWith({
+    String? templateId,
+    int? templateVersion,
+    String? entityType,
+    String? entityId,
+    String? authorId,
+    DateTime? importedAt,
+  }) => CuratedTemplateImport(
+    templateId: templateId ?? this.templateId,
+    templateVersion: templateVersion ?? this.templateVersion,
+    entityType: entityType ?? this.entityType,
+    entityId: entityId ?? this.entityId,
+    authorId: authorId ?? this.authorId,
+    importedAt: importedAt ?? this.importedAt,
+  );
+  CuratedTemplateImport copyWithCompanion(
+    CuratedTemplateImportsCompanion data,
+  ) {
+    return CuratedTemplateImport(
+      templateId: data.templateId.present
+          ? data.templateId.value
+          : this.templateId,
+      templateVersion: data.templateVersion.present
+          ? data.templateVersion.value
+          : this.templateVersion,
+      entityType: data.entityType.present
+          ? data.entityType.value
+          : this.entityType,
+      entityId: data.entityId.present ? data.entityId.value : this.entityId,
+      authorId: data.authorId.present ? data.authorId.value : this.authorId,
+      importedAt: data.importedAt.present
+          ? data.importedAt.value
+          : this.importedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CuratedTemplateImport(')
+          ..write('templateId: $templateId, ')
+          ..write('templateVersion: $templateVersion, ')
+          ..write('entityType: $entityType, ')
+          ..write('entityId: $entityId, ')
+          ..write('authorId: $authorId, ')
+          ..write('importedAt: $importedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    templateId,
+    templateVersion,
+    entityType,
+    entityId,
+    authorId,
+    importedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CuratedTemplateImport &&
+          other.templateId == this.templateId &&
+          other.templateVersion == this.templateVersion &&
+          other.entityType == this.entityType &&
+          other.entityId == this.entityId &&
+          other.authorId == this.authorId &&
+          other.importedAt == this.importedAt);
+}
+
+class CuratedTemplateImportsCompanion
+    extends UpdateCompanion<CuratedTemplateImport> {
+  final Value<String> templateId;
+  final Value<int> templateVersion;
+  final Value<String> entityType;
+  final Value<String> entityId;
+  final Value<String> authorId;
+  final Value<DateTime> importedAt;
+  final Value<int> rowid;
+  const CuratedTemplateImportsCompanion({
+    this.templateId = const Value.absent(),
+    this.templateVersion = const Value.absent(),
+    this.entityType = const Value.absent(),
+    this.entityId = const Value.absent(),
+    this.authorId = const Value.absent(),
+    this.importedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CuratedTemplateImportsCompanion.insert({
+    required String templateId,
+    required int templateVersion,
+    required String entityType,
+    required String entityId,
+    required String authorId,
+    required DateTime importedAt,
+    this.rowid = const Value.absent(),
+  }) : templateId = Value(templateId),
+       templateVersion = Value(templateVersion),
+       entityType = Value(entityType),
+       entityId = Value(entityId),
+       authorId = Value(authorId),
+       importedAt = Value(importedAt);
+  static Insertable<CuratedTemplateImport> custom({
+    Expression<String>? templateId,
+    Expression<int>? templateVersion,
+    Expression<String>? entityType,
+    Expression<String>? entityId,
+    Expression<String>? authorId,
+    Expression<DateTime>? importedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (templateId != null) 'template_id': templateId,
+      if (templateVersion != null) 'template_version': templateVersion,
+      if (entityType != null) 'entity_type': entityType,
+      if (entityId != null) 'entity_id': entityId,
+      if (authorId != null) 'author_id': authorId,
+      if (importedAt != null) 'imported_at': importedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CuratedTemplateImportsCompanion copyWith({
+    Value<String>? templateId,
+    Value<int>? templateVersion,
+    Value<String>? entityType,
+    Value<String>? entityId,
+    Value<String>? authorId,
+    Value<DateTime>? importedAt,
+    Value<int>? rowid,
+  }) {
+    return CuratedTemplateImportsCompanion(
+      templateId: templateId ?? this.templateId,
+      templateVersion: templateVersion ?? this.templateVersion,
+      entityType: entityType ?? this.entityType,
+      entityId: entityId ?? this.entityId,
+      authorId: authorId ?? this.authorId,
+      importedAt: importedAt ?? this.importedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (templateId.present) {
+      map['template_id'] = Variable<String>(templateId.value);
+    }
+    if (templateVersion.present) {
+      map['template_version'] = Variable<int>(templateVersion.value);
+    }
+    if (entityType.present) {
+      map['entity_type'] = Variable<String>(entityType.value);
+    }
+    if (entityId.present) {
+      map['entity_id'] = Variable<String>(entityId.value);
+    }
+    if (authorId.present) {
+      map['author_id'] = Variable<String>(authorId.value);
+    }
+    if (importedAt.present) {
+      map['imported_at'] = Variable<DateTime>(importedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CuratedTemplateImportsCompanion(')
+          ..write('templateId: $templateId, ')
+          ..write('templateVersion: $templateVersion, ')
+          ..write('entityType: $entityType, ')
+          ..write('entityId: $entityId, ')
+          ..write('authorId: $authorId, ')
+          ..write('importedAt: $importedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $WellbeingEntriesTable extends WellbeingEntries
     with TableInfo<$WellbeingEntriesTable, WellbeingEntry> {
   @override
@@ -37456,6 +37892,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $TrainingPlanActivationsTable(this);
   late final $TrainingPlanOccurrencesTable trainingPlanOccurrences =
       $TrainingPlanOccurrencesTable(this);
+  late final $CuratedTemplateImportsTable curatedTemplateImports =
+      $CuratedTemplateImportsTable(this);
   late final $WellbeingEntriesTable wellbeingEntries = $WellbeingEntriesTable(
     this,
   );
@@ -37534,6 +37972,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     trainingPlanRevisions,
     trainingPlanActivations,
     trainingPlanOccurrences,
+    curatedTemplateImports,
     wellbeingEntries,
     idxNutritionConsumedAt,
     idxMacroEntriesConsumedAt,
@@ -62610,6 +63049,264 @@ typedef $$TrainingPlanOccurrencesTableProcessedTableManager =
         bool workoutLogId,
       })
     >;
+typedef $$CuratedTemplateImportsTableCreateCompanionBuilder =
+    CuratedTemplateImportsCompanion Function({
+      required String templateId,
+      required int templateVersion,
+      required String entityType,
+      required String entityId,
+      required String authorId,
+      required DateTime importedAt,
+      Value<int> rowid,
+    });
+typedef $$CuratedTemplateImportsTableUpdateCompanionBuilder =
+    CuratedTemplateImportsCompanion Function({
+      Value<String> templateId,
+      Value<int> templateVersion,
+      Value<String> entityType,
+      Value<String> entityId,
+      Value<String> authorId,
+      Value<DateTime> importedAt,
+      Value<int> rowid,
+    });
+
+class $$CuratedTemplateImportsTableFilterComposer
+    extends Composer<_$AppDatabase, $CuratedTemplateImportsTable> {
+  $$CuratedTemplateImportsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get templateId => $composableBuilder(
+    column: $table.templateId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get templateVersion => $composableBuilder(
+    column: $table.templateVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entityType => $composableBuilder(
+    column: $table.entityType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entityId => $composableBuilder(
+    column: $table.entityId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get authorId => $composableBuilder(
+    column: $table.authorId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get importedAt => $composableBuilder(
+    column: $table.importedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CuratedTemplateImportsTableOrderingComposer
+    extends Composer<_$AppDatabase, $CuratedTemplateImportsTable> {
+  $$CuratedTemplateImportsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get templateId => $composableBuilder(
+    column: $table.templateId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get templateVersion => $composableBuilder(
+    column: $table.templateVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entityType => $composableBuilder(
+    column: $table.entityType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entityId => $composableBuilder(
+    column: $table.entityId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get authorId => $composableBuilder(
+    column: $table.authorId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get importedAt => $composableBuilder(
+    column: $table.importedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CuratedTemplateImportsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CuratedTemplateImportsTable> {
+  $$CuratedTemplateImportsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get templateId => $composableBuilder(
+    column: $table.templateId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get templateVersion => $composableBuilder(
+    column: $table.templateVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get entityType => $composableBuilder(
+    column: $table.entityType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get entityId =>
+      $composableBuilder(column: $table.entityId, builder: (column) => column);
+
+  GeneratedColumn<String> get authorId =>
+      $composableBuilder(column: $table.authorId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get importedAt => $composableBuilder(
+    column: $table.importedAt,
+    builder: (column) => column,
+  );
+}
+
+class $$CuratedTemplateImportsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CuratedTemplateImportsTable,
+          CuratedTemplateImport,
+          $$CuratedTemplateImportsTableFilterComposer,
+          $$CuratedTemplateImportsTableOrderingComposer,
+          $$CuratedTemplateImportsTableAnnotationComposer,
+          $$CuratedTemplateImportsTableCreateCompanionBuilder,
+          $$CuratedTemplateImportsTableUpdateCompanionBuilder,
+          (
+            CuratedTemplateImport,
+            BaseReferences<
+              _$AppDatabase,
+              $CuratedTemplateImportsTable,
+              CuratedTemplateImport
+            >,
+          ),
+          CuratedTemplateImport,
+          PrefetchHooks Function()
+        > {
+  $$CuratedTemplateImportsTableTableManager(
+    _$AppDatabase db,
+    $CuratedTemplateImportsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CuratedTemplateImportsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$CuratedTemplateImportsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$CuratedTemplateImportsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> templateId = const Value.absent(),
+                Value<int> templateVersion = const Value.absent(),
+                Value<String> entityType = const Value.absent(),
+                Value<String> entityId = const Value.absent(),
+                Value<String> authorId = const Value.absent(),
+                Value<DateTime> importedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CuratedTemplateImportsCompanion(
+                templateId: templateId,
+                templateVersion: templateVersion,
+                entityType: entityType,
+                entityId: entityId,
+                authorId: authorId,
+                importedAt: importedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String templateId,
+                required int templateVersion,
+                required String entityType,
+                required String entityId,
+                required String authorId,
+                required DateTime importedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => CuratedTemplateImportsCompanion.insert(
+                templateId: templateId,
+                templateVersion: templateVersion,
+                entityType: entityType,
+                entityId: entityId,
+                authorId: authorId,
+                importedAt: importedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $CuratedTemplateImportsTable,
+                    CuratedTemplateImport
+                  >(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $CuratedTemplateImportsTable,
+                    CuratedTemplateImport
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CuratedTemplateImportsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CuratedTemplateImportsTable,
+      CuratedTemplateImport,
+      $$CuratedTemplateImportsTableFilterComposer,
+      $$CuratedTemplateImportsTableOrderingComposer,
+      $$CuratedTemplateImportsTableAnnotationComposer,
+      $$CuratedTemplateImportsTableCreateCompanionBuilder,
+      $$CuratedTemplateImportsTableUpdateCompanionBuilder,
+      (
+        CuratedTemplateImport,
+        BaseReferences<
+          _$AppDatabase,
+          $CuratedTemplateImportsTable,
+          CuratedTemplateImport
+        >,
+      ),
+      CuratedTemplateImport,
+      PrefetchHooks Function()
+    >;
 typedef $$WellbeingEntriesTableCreateCompanionBuilder =
     WellbeingEntriesCompanion Function({
       Value<int> localId,
@@ -63212,6 +63909,11 @@ class $AppDatabaseManager {
       $$TrainingPlanOccurrencesTableTableManager(
         _db,
         _db.trainingPlanOccurrences,
+      );
+  $$CuratedTemplateImportsTableTableManager get curatedTemplateImports =>
+      $$CuratedTemplateImportsTableTableManager(
+        _db,
+        _db.curatedTemplateImports,
       );
   $$WellbeingEntriesTableTableManager get wellbeingEntries =>
       $$WellbeingEntriesTableTableManager(_db, _db.wellbeingEntries);

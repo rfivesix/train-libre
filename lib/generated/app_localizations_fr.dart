@@ -10438,4 +10438,93 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get repRangeInvalidError =>
       'Le minimum de répétitions ne peut pas dépasser le maximum.';
+
+  @override
+  String get curatedFilterType => 'Type';
+
+  @override
+  String get curatedDiscover => 'Découvrir les modèles';
+
+  @override
+  String get curatedPlans => 'Plans d’entraînement';
+
+  @override
+  String get curatedRoutines => 'Routines';
+
+  @override
+  String curatedBy(String author) {
+    return 'Sélectionné par $author';
+  }
+
+  @override
+  String get curatedSavePlan => 'Enregistrer le plan';
+
+  @override
+  String get curatedSaveRoutine => 'Enregistrer la routine';
+
+  @override
+  String get curatedOpenPlan => 'Ouvrir le plan enregistré';
+
+  @override
+  String get curatedOpenRoutine => 'Ouvrir la routine enregistrée';
+
+  @override
+  String get curatedPlanSaved => 'Enregistré dans vos plans d’entraînement.';
+
+  @override
+  String get curatedRoutineSaved => 'Enregistré dans vos routines.';
+
+  @override
+  String get curatedSaveError =>
+      'Impossible d’enregistrer ce modèle. Réessayez.';
+
+  @override
+  String get curatedEmpty => 'Aucun modèle disponible.';
+
+  @override
+  String get curatedCopySaved => 'Copie enregistrée';
+
+  @override
+  String get curatedSaveAnother => 'Enregistrer une autre copie';
+
+  @override
+  String get curatedPlanInactive =>
+      'Ce plan est enregistré inactif. Vous pouvez le modifier et l’activer dans vos plans.';
+
+  @override
+  String get curatedEquipment => 'Équipement';
+
+  @override
+  String get curatedSource => 'Source';
+
+  @override
+  String get curatedSchedule => 'Planning';
+
+  @override
+  String get curatedExercises => 'Exercices';
+
+  @override
+  String get curatedUpdateAvailable =>
+      'Une nouvelle édition est disponible. Vous pouvez l’enregistrer comme nouvelle copie.';
+
+  @override
+  String get curatedActivatePlanTitle => 'Activer le plan d’entraînement ?';
+
+  @override
+  String get curatedActivatePlanBody =>
+      'Le plan a été enregistré. Voulez-vous le définir dès maintenant comme plan d’entraînement actif ?';
+
+  @override
+  String curatedActivatePlanReplaceBody(String planName) {
+    return 'Le plan a été enregistré. L’activer maintenant mettra en pause votre plan actuel « $planName ».';
+  }
+
+  @override
+  String get curatedActivateNow => 'Activer maintenant';
+
+  @override
+  String get curatedNotNow => 'Plus tard';
+
+  @override
+  String get curatedPlanActivated => 'Plan d’entraînement activé.';
 }

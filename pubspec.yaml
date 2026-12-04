@@ -112,6 +112,7 @@ flutter:
   uses-material-design: true
 
   assets:
+    - assets/images/curated_author_rfivesix.png
     - assets/icon/train-libre_icon_dark_green_no_bg.svg
     - assets/db/catalog_manifest.json
     - assets/db/train_libre_training.db

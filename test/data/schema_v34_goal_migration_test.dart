@@ -42,7 +42,7 @@ void main() {
   Future<void> assertCurrentAndReopen(File file) async {
     var database = AppDatabase(NativeDatabase(file));
     await database.customSelect('SELECT 1').get();
-    expect(database.schemaVersion, 52);
+    expect(database.schemaVersion, 53);
     expect(
       await _tables(database),
       containsAll(['user_goals', 'goal_events', 'goal_reviews']),

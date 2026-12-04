@@ -25,6 +25,7 @@ import 'live_workout_view_model.dart';
 import '../data/manual_training_plan_repository.dart';
 import '../domain/models/manual_training_plan.dart';
 import 'manual_plan_screen.dart';
+import 'curated_discovery_screen.dart';
 import 'manual_plan_text.dart';
 import 'widgets/manual_plan_ui.dart';
 import '../../../util/design_constants.dart';
@@ -340,6 +341,9 @@ class _WorkoutHubScreenState extends State<WorkoutHubScreen> {
                     builder: (_) => const ManualPlanScreen(),
                   ),
                 );
+                if (mounted) {
+                  setState(() => _manualPlanFuture = _loadManualPlanSummary());
+                }
               }
 
               if (plan == null) {
@@ -602,95 +606,156 @@ class _WorkoutHubScreenState extends State<WorkoutHubScreen> {
       ),
     );
 
-    return Row(
+    Widget buildDiscoverContent({VoidCallback? onTap}) => SummaryCard(
+      margin: EdgeInsets.zero,
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          vertical: 14.0,
+          horizontal: DesignConstants.spacingM,
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              LucideIcons.book_open,
+              size: 20,
+              color: Theme.of(context).colorScheme.primary,
+            ),
+            const SizedBox(width: DesignConstants.spacingS),
+            Flexible(
+              child: Text(
+                l10n.curatedDiscover,
+                style: Theme.of(context).textTheme.titleSmall
+                    ?.copyWith(fontWeight: FontWeight.bold),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    return Column(
       children: [
-        Expanded(
-          child: MorphSourceScope(
-            builder: (context, setHidden) => Builder(
-              builder: (cardCtx) => SummaryCard(
-                margin: EdgeInsets.zero,
-                child: InkWell(
-                  onTap: () => _startEmptyWorkout(
-                    sourceContext: cardCtx,
-                    sourceBuilder: (_) => buildEmptyWorkoutContent(),
-                    onSourceVisibilityChanged: setHidden,
-                  ),
-                  borderRadius: BorderRadius.circular(
-                    DesignConstants.borderRadiusM,
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 14.0,
-                      horizontal: DesignConstants.spacingM,
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          LucideIcons.circle_plus,
-                          size: 20,
-                          color: Theme.of(context).colorScheme.primary,
+        Row(
+          children: [
+            Expanded(
+              child: MorphSourceScope(
+                builder: (context, setHidden) => Builder(
+                  builder: (cardCtx) => SummaryCard(
+                    margin: EdgeInsets.zero,
+                    child: InkWell(
+                      onTap: () => _startEmptyWorkout(
+                        sourceContext: cardCtx,
+                        sourceBuilder: (_) => buildEmptyWorkoutContent(),
+                        onSourceVisibilityChanged: setHidden,
+                      ),
+                      borderRadius: BorderRadius.circular(
+                        DesignConstants.borderRadiusM,
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 14.0,
+                          horizontal: DesignConstants.spacingM,
                         ),
-                        const SizedBox(width: DesignConstants.spacingS),
-                        Flexible(
-                          child: Text(
-                            l10n.startEmptyWorkoutButton,
-                            style: Theme.of(context).textTheme.titleSmall
-                                ?.copyWith(fontWeight: FontWeight.bold),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              LucideIcons.circle_plus,
+                              size: 20,
+                              color: Theme.of(context).colorScheme.primary,
+                            ),
+                            const SizedBox(width: DesignConstants.spacingS),
+                            Flexible(
+                              child: Text(
+                                l10n.startEmptyWorkoutButton,
+                                style: Theme.of(context).textTheme.titleSmall
+                                    ?.copyWith(fontWeight: FontWeight.bold),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ],
                         ),
-                      ],
+                      ),
                     ),
                   ),
                 ),
               ),
             ),
-          ),
-        ),
-        const SizedBox(width: DesignConstants.spacingM),
-        Expanded(
-          child: MorphSourceScope(
-            builder: (context, setHidden) => Builder(
-              builder: (cardCtx) => SummaryCard(
-                margin: EdgeInsets.zero,
-                child: InkWell(
-                  onTap: () => _createNewRoutine(
-                    sourceContext: cardCtx,
-                    sourceBuilder: (_) => buildCreateRoutineContent(),
-                    onSourceVisibilityChanged: setHidden,
-                  ),
-                  borderRadius: BorderRadius.circular(
-                    DesignConstants.borderRadiusM,
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 14.0,
-                      horizontal: DesignConstants.spacingM,
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          LucideIcons.folder_plus,
-                          size: 20,
-                          color: Theme.of(context).colorScheme.primary,
+            const SizedBox(width: DesignConstants.spacingM),
+            Expanded(
+              child: MorphSourceScope(
+                builder: (context, setHidden) => Builder(
+                  builder: (cardCtx) => SummaryCard(
+                    margin: EdgeInsets.zero,
+                    child: InkWell(
+                      onTap: () => _createNewRoutine(
+                        sourceContext: cardCtx,
+                        sourceBuilder: (_) => buildCreateRoutineContent(),
+                        onSourceVisibilityChanged: setHidden,
+                      ),
+                      borderRadius: BorderRadius.circular(
+                        DesignConstants.borderRadiusM,
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 14.0,
+                          horizontal: DesignConstants.spacingM,
                         ),
-                        const SizedBox(width: DesignConstants.spacingS),
-                        Flexible(
-                          child: Text(
-                            l10n.addRoutineButton,
-                            style: Theme.of(context).textTheme.titleSmall
-                                ?.copyWith(fontWeight: FontWeight.bold),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              LucideIcons.folder_plus,
+                              size: 20,
+                              color: Theme.of(context).colorScheme.primary,
+                            ),
+                            const SizedBox(width: DesignConstants.spacingS),
+                            Flexible(
+                              child: Text(
+                                l10n.addRoutineButton,
+                                style: Theme.of(context).textTheme.titleSmall
+                                    ?.copyWith(fontWeight: FontWeight.bold),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ],
                         ),
-                      ],
+                      ),
                     ),
                   ),
                 ),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: DesignConstants.spacingM),
+        MorphSourceScope(
+          builder: (context, setHidden) => Builder(
+            builder: (cardContext) => SizedBox(
+              width: double.infinity,
+              child: buildDiscoverContent(
+                onTap: () async {
+                  await Navigator.of(context).push(
+                    CardMorphRoute<void>(
+                      sourceContext: cardContext,
+                      sourceBuilder: (_) => buildDiscoverContent(),
+                      onSourceVisibilityChanged: setHidden,
+                      builder: (_) => const CuratedDiscoveryScreen(),
+                    ),
+                  );
+                  if (mounted) {
+                    setState(
+                      () => _manualPlanFuture = _loadManualPlanSummary(),
+                    );
+                  }
+                },
               ),
             ),
           ),

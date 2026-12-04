@@ -10310,4 +10310,92 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get repRangeInvalidError =>
       'Minsta antal repetitioner får inte överstiga högsta.';
+
+  @override
+  String get curatedFilterType => 'Typ';
+
+  @override
+  String get curatedDiscover => 'Upptäck mallar';
+
+  @override
+  String get curatedPlans => 'Träningsplaner';
+
+  @override
+  String get curatedRoutines => 'Rutiner';
+
+  @override
+  String curatedBy(String author) {
+    return 'Utvald av $author';
+  }
+
+  @override
+  String get curatedSavePlan => 'Spara plan';
+
+  @override
+  String get curatedSaveRoutine => 'Spara rutin';
+
+  @override
+  String get curatedOpenPlan => 'Öppna sparad plan';
+
+  @override
+  String get curatedOpenRoutine => 'Öppna sparad rutin';
+
+  @override
+  String get curatedPlanSaved => 'Sparad bland dina träningsplaner.';
+
+  @override
+  String get curatedRoutineSaved => 'Sparad bland dina rutiner.';
+
+  @override
+  String get curatedSaveError => 'Mallen kunde inte sparas. Försök igen.';
+
+  @override
+  String get curatedEmpty => 'Inga mallar tillgängliga.';
+
+  @override
+  String get curatedCopySaved => 'Kopia sparad';
+
+  @override
+  String get curatedSaveAnother => 'Spara en kopia till';
+
+  @override
+  String get curatedPlanInactive =>
+      'Planen sparas som inaktiv. Du kan redigera och aktivera den bland dina planer.';
+
+  @override
+  String get curatedEquipment => 'Utrustning';
+
+  @override
+  String get curatedSource => 'Källa';
+
+  @override
+  String get curatedSchedule => 'Schema';
+
+  @override
+  String get curatedExercises => 'Övningar';
+
+  @override
+  String get curatedUpdateAvailable =>
+      'En ny utgåva finns tillgänglig. Du kan spara den som en ny kopia.';
+
+  @override
+  String get curatedActivatePlanTitle => 'Aktivera träningsplan?';
+
+  @override
+  String get curatedActivatePlanBody =>
+      'Planen har sparats. Vill du ställa in den som din aktiva träningsplan nu?';
+
+  @override
+  String curatedActivatePlanReplaceBody(String planName) {
+    return 'Planen har sparats. Om du aktiverar den nu pausas din nuvarande plan ”$planName”.';
+  }
+
+  @override
+  String get curatedActivateNow => 'Aktivera nu';
+
+  @override
+  String get curatedNotNow => 'Inte nu';
+
+  @override
+  String get curatedPlanActivated => 'Träningsplanen har aktiverats.';
 }

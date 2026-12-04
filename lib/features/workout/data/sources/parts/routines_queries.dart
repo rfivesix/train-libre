@@ -567,6 +567,13 @@ extension RoutinesQueries on WorkoutLocalDataSource {
         [routine.name, routine.id],
       );
 
+      await (dbInstance.delete(dbInstance.curatedTemplateImports)..where(
+            (tbl) =>
+                tbl.entityType.equals('routine') &
+                tbl.entityId.equals(routine.id),
+          ))
+          .go();
+
       await (dbInstance.delete(
         dbInstance.routines,
       )..where((tbl) => tbl.localId.equals(routineId))).go();

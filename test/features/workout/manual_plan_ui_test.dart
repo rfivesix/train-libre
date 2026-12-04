@@ -2,7 +2,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
+import 'package:drift/drift.dart' as drift;
 import 'package:drift/native.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:train_libre/data/database_helper.dart';
 import 'package:train_libre/data/drift_database.dart';
 import 'package:train_libre/features/workout/data/manual_training_plan_repository.dart';
 import 'package:train_libre/features/workout/domain/models/manual_training_plan.dart';
@@ -433,6 +436,65 @@ void main() {
       );
 
       expect(v1Rect.width, equals(v2Rect.width));
+    },
+  );
+
+  testWidgets(
+    'deleting a plan removes it and optionally its exclusive routines',
+    (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      final db = AppDatabase(NativeDatabase.memory());
+      DatabaseHelper.setDriftDb(db);
+      addTearDown(DatabaseHelper.closeAndResetDriftDb);
+      final repo = ManualTrainingPlanRepository(database: db);
+
+      final routine = await db
+          .into(db.routines)
+          .insertReturning(
+            const RoutinesCompanion(name: drift.Value('Push Day')),
+          );
+      final planId = await repo.createPlan(
+        name: 'Removable Plan',
+        kind: TrainingPlanKind.sequence,
+        days: [
+          TrainingPlanDay(
+            routineUuid: routine.id,
+            routineSnapshot: {
+              'id': routine.localId,
+              'name': 'Push Day',
+              'exercises': [],
+            },
+          ),
+        ],
+      );
+
+      await tester.pumpWidget(
+        _app(ManualPlanScreen(repository: repo, initialPlanId: planId)),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Removable Plan'), findsOneWidget);
+      await tester.tap(find.byIcon(LucideIcons.ellipsis));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Plan löschen'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Trainingsplan löschen?'), findsOneWidget);
+      expect(
+        find.text('Zugehörige Routinen unwiderruflich löschen'),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Zugehörige Routinen unwiderruflich löschen'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Unwiderruflich löschen'));
+      await tester.pumpAndSettle();
+
+      expect(await db.select(db.trainingPlans).get(), isEmpty);
+      expect(await db.select(db.routines).get(), isEmpty);
+      expect(find.text('Noch kein Trainingsplan'), findsOneWidget);
+      expect(tester.takeException(), isNull);
     },
   );
 }

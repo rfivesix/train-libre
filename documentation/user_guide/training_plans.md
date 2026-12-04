@@ -4,6 +4,12 @@ Create a weekly schedule or repeating sequence from your saved routines, then st
 
 The built-in AI assistant can prepare a new plan or a revision from your saved routines. Approve access to the relevant plan and routine data when asked, review the proposed days and routines, and apply the draft only when it is correct. New plans are saved inactive; revisions to an active plan preserve the current cycle by default.
 
+## Use a curated template
+
+Open **Workout** and choose **Discover templates** to browse the bundled training plan and routines. Open an item to inspect its exercises and prescribed sets before saving it. Saving a plan creates your own inactive plan and copies its routines. Open **Saved plans** to edit or activate it. A saved routine appears with your routines, where you can edit it or start a workout.
+
+The bundled collection is available offline. Your saved copies can be edited independently, and a full backup includes their source information.
+
 ## Create a plan
 
 1. Open **Workout** and tap the **Plan** card. If you have no plan yet, tap **Create**; otherwise tap the plus button in the plan screen.

@@ -10364,4 +10364,93 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get repRangeInvalidError =>
       'Mindestwiederholungen dürfen nicht größer als Maximalwiederholungen sein.';
+
+  @override
+  String get curatedFilterType => 'Typ';
+
+  @override
+  String get curatedDiscover => 'Vorlagen entdecken';
+
+  @override
+  String get curatedPlans => 'Trainingspläne';
+
+  @override
+  String get curatedRoutines => 'Routinen';
+
+  @override
+  String curatedBy(String author) {
+    return 'Kuratiert von $author';
+  }
+
+  @override
+  String get curatedSavePlan => 'Plan übernehmen';
+
+  @override
+  String get curatedSaveRoutine => 'Routine übernehmen';
+
+  @override
+  String get curatedOpenPlan => 'Gespeicherten Plan öffnen';
+
+  @override
+  String get curatedOpenRoutine => 'Gespeicherte Routine öffnen';
+
+  @override
+  String get curatedPlanSaved => 'In deinen Trainingsplänen gespeichert.';
+
+  @override
+  String get curatedRoutineSaved => 'In deinen Routinen gespeichert.';
+
+  @override
+  String get curatedSaveError =>
+      'Die Vorlage konnte nicht gespeichert werden. Versuche es erneut.';
+
+  @override
+  String get curatedEmpty => 'Keine Vorlagen verfügbar.';
+
+  @override
+  String get curatedCopySaved => 'Kopie gespeichert';
+
+  @override
+  String get curatedSaveAnother => 'Weitere Kopie speichern';
+
+  @override
+  String get curatedPlanInactive =>
+      'Dieser Plan wird inaktiv gespeichert. Du kannst ihn in deinen Plänen bearbeiten und aktivieren.';
+
+  @override
+  String get curatedEquipment => 'Ausrüstung';
+
+  @override
+  String get curatedSource => 'Quelle';
+
+  @override
+  String get curatedSchedule => 'Ablauf';
+
+  @override
+  String get curatedExercises => 'Übungen';
+
+  @override
+  String get curatedUpdateAvailable =>
+      'Eine neue Ausgabe ist verfügbar. Du kannst sie als neue Kopie speichern.';
+
+  @override
+  String get curatedActivatePlanTitle => 'Trainingsplan aktivieren?';
+
+  @override
+  String get curatedActivatePlanBody =>
+      'Der Plan wurde gespeichert. Möchtest du ihn jetzt direkt als aktiven Trainingsplan festlegen?';
+
+  @override
+  String curatedActivatePlanReplaceBody(String planName) {
+    return 'Der Plan wurde gespeichert. Wenn du ihn jetzt aktivierst, wird dein aktueller Plan „$planName“ pausiert.';
+  }
+
+  @override
+  String get curatedActivateNow => 'Jetzt aktivieren';
+
+  @override
+  String get curatedNotNow => 'Später';
+
+  @override
+  String get curatedPlanActivated => 'Trainingsplan aktiviert.';
 }

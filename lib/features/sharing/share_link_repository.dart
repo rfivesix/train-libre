@@ -82,6 +82,17 @@ class ShareLinkRepository {
     );
   }
 
+  /// Imports a plan as a new inactive local plan and returns its identity.
+  Future<String> importPlan(ShareLinkPayload payload) async {
+    payload = ShareLinkPayload.fromJson(payload.toJson());
+    if (payload.type != 'plan') {
+      throw const FormatException('Expected a training plan');
+    }
+    return DatabaseHelper.instance.dbInstance.transaction(
+      () => _importPlan(payload),
+    );
+  }
+
   /// Appends an immutable plan revision while preserving the plan identity.
   Future<void> replacePlan(
     String planId,
@@ -279,7 +290,7 @@ class ShareLinkRepository {
     return (await source.getRoutineById(routine.id!))!;
   }
 
-  Future<void> _importPlan(
+  Future<String> _importPlan(
     ShareLinkPayload payload, {
     bool activate = false,
   }) async {
@@ -312,7 +323,7 @@ class ShareLinkRepository {
       }
       days.add(day);
     }
-    await repository.createPlan(
+    return repository.createPlan(
       name: payload.name,
       kind: kind,
       days: days,

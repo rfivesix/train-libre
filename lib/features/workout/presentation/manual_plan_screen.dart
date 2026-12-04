@@ -97,7 +97,9 @@ Future<void> startManualPlanDay(
 
 class ManualPlanScreen extends StatefulWidget {
   final ManualTrainingPlanRepository? repository;
-  const ManualPlanScreen({super.key, this.repository});
+  const ManualPlanScreen({super.key, this.repository, this.initialPlanId});
+
+  final String? initialPlanId;
 
   @override
   State<ManualPlanScreen> createState() => _ManualPlanScreenState();
@@ -119,6 +121,7 @@ class _ManualPlanScreenState extends State<ManualPlanScreen> {
       ),
     );
     _repository = widget.repository ?? ManualTrainingPlanRepository();
+    _selectedId = widget.initialPlanId;
   }
 
   DateTime _day(DateTime date) => DateTime(date.year, date.month, date.day);
@@ -127,7 +130,7 @@ class _ManualPlanScreenState extends State<ManualPlanScreen> {
   void _reload() => setState(() {});
 
   Future<void> _syncReminders() =>
-      WorkoutPlanNotificationOrchestrator().synchronize();
+      WorkoutPlanNotificationOrchestrator(repository: _repository).synchronize();
 
   Future<void> _createOrEdit(ManualTrainingPlan? plan) async {
     final saved = await Navigator.of(context).push<bool>(
@@ -264,7 +267,114 @@ class _ManualPlanScreenState extends State<ManualPlanScreen> {
           context: context,
           plan: plan,
         );
+      case 'delete':
+        await _deletePlan(plan);
     }
+  }
+
+  Future<void> _deletePlan(ManualTrainingPlan plan) async {
+    final text = ManualPlanText(context);
+    final associated = await _repository.associatedRoutines(plan.id);
+    if (!mounted) return;
+    final result =
+        await showGlassBottomMenu<({bool confirmed, bool deleteRoutines})>(
+          context: context,
+          title: text.get('deletePlanTitle'),
+          contentBuilder: (ctx, _) {
+            var deleteRoutines = false;
+            return StatefulBuilder(
+              builder: (ctx, setSheetState) {
+                final theme = Theme.of(ctx);
+                return Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: DesignConstants.spacingS,
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        text.get('deletePlanBody'),
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodyMedium,
+                      ),
+                      if (associated.exclusive.isNotEmpty) ...[
+                        const SizedBox(height: DesignConstants.spacingM),
+                        SummaryCard(
+                          margin: EdgeInsets.zero,
+                          padding: EdgeInsets.zero,
+                          useSecondarySurface: true,
+                          disableShadow: true,
+                          child: CheckboxListTile(
+                            value: deleteRoutines,
+                            onChanged: (value) => setSheetState(
+                              () => deleteRoutines = value ?? false,
+                            ),
+                            title: Text(
+                              text.get('deleteAssociatedRoutines'),
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            subtitle: Text(
+                              associated.exclusive
+                                  .map((r) => r.name)
+                                  .join(', '),
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                            controlAffinity: ListTileControlAffinity.leading,
+                          ),
+                        ),
+                      ],
+                      if (associated.sharedWithOtherPlans.isNotEmpty) ...[
+                        const SizedBox(height: DesignConstants.spacingS),
+                        Text(
+                          text.get('sharedRoutinesKept'),
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                      const SizedBox(height: DesignConstants.spacingL),
+                      AppButton.danger(
+                        label: text.get('deletePermanently'),
+                        onPressed: () => Navigator.of(
+                          ctx,
+                        ).pop((confirmed: true, deleteRoutines: deleteRoutines)),
+                      ),
+                      const SizedBox(height: DesignConstants.spacingS),
+                      AppButton.secondary(
+                        label: text.get('cancel'),
+                        onPressed: () => Navigator.of(
+                          ctx,
+                        ).pop((confirmed: false, deleteRoutines: false)),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            );
+          },
+        );
+    if (result?.confirmed != true || !mounted) return;
+    await _repository.deletePlan(
+      plan.id,
+      deleteRoutineLocalIds: result!.deleteRoutines
+          ? associated.exclusive.map((r) => r.localId).toSet()
+          : const {},
+    );
+    await _syncReminders();
+    if (!mounted) return;
+    _selectedId = null;
+    _weekAnchor = null;
+    _selectedDate = null;
+    _weekDirection = 0;
+    _reload();
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(text.get('planDeleted'))));
   }
 
   Future<void> _viewWorkout(int workoutLogId) async {
@@ -598,9 +708,9 @@ class _ManualPlanScreenState extends State<ManualPlanScreen> {
     double topPadding,
   ) {
     final selectedId =
-        _selectedId ??
-        rows.where((row) => row.isActive).firstOrNull?.id ??
-        rows.first.id;
+        (_selectedId != null && rows.any((row) => row.id == _selectedId))
+        ? _selectedId!
+        : (rows.where((row) => row.isActive).firstOrNull?.id ?? rows.first.id);
     return FutureBuilder<ManualTrainingPlan?>(
       future: _repository.loadPlan(selectedId),
       builder: (context, planSnapshot) {
@@ -764,6 +874,13 @@ class _ManualPlanScreenState extends State<ManualPlanScreen> {
                       label: text.get('deactivate'),
                       icon: LucideIcons.pause,
                     ),
+                  PlatformAdaptivePopupMenuItem(
+                    value: 'delete',
+                    label: text.get('delete'),
+                    icon: LucideIcons.trash,
+                    isDestructive: true,
+                    showDividerAbove: true,
+                  ),
                 ],
               ),
             ],

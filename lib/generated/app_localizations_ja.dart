@@ -9901,4 +9901,89 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get repRangeInvalidError => '最小レップ数は最大レップ数を超えることはできません。';
+
+  @override
+  String get curatedFilterType => '種類';
+
+  @override
+  String get curatedDiscover => 'テンプレートを探す';
+
+  @override
+  String get curatedPlans => 'トレーニングプラン';
+
+  @override
+  String get curatedRoutines => 'ルーティン';
+
+  @override
+  String curatedBy(String author) {
+    return '$author が選定';
+  }
+
+  @override
+  String get curatedSavePlan => 'プランを保存';
+
+  @override
+  String get curatedSaveRoutine => 'ルーティンを保存';
+
+  @override
+  String get curatedOpenPlan => '保存したプランを開く';
+
+  @override
+  String get curatedOpenRoutine => '保存したルーティンを開く';
+
+  @override
+  String get curatedPlanSaved => 'トレーニングプランに保存しました。';
+
+  @override
+  String get curatedRoutineSaved => 'ルーティンに保存しました。';
+
+  @override
+  String get curatedSaveError => 'テンプレートを保存できませんでした。もう一度お試しください。';
+
+  @override
+  String get curatedEmpty => 'テンプレートはありません。';
+
+  @override
+  String get curatedCopySaved => 'コピーを保存しました';
+
+  @override
+  String get curatedSaveAnother => '別のコピーを保存';
+
+  @override
+  String get curatedPlanInactive => 'プランは無効な状態で保存されます。プラン画面で編集して有効にできます。';
+
+  @override
+  String get curatedEquipment => '器具';
+
+  @override
+  String get curatedSource => '出典';
+
+  @override
+  String get curatedSchedule => 'スケジュール';
+
+  @override
+  String get curatedExercises => 'エクササイズ';
+
+  @override
+  String get curatedUpdateAvailable => '新しいバージョンがあります。新しいコピーとして保存できます。';
+
+  @override
+  String get curatedActivatePlanTitle => 'トレーニングプランを有効化しますか？';
+
+  @override
+  String get curatedActivatePlanBody => 'プランを保存しました。今すぐアクティブなトレーニングプランに設定しますか？';
+
+  @override
+  String curatedActivatePlanReplaceBody(String planName) {
+    return 'プランを保存しました。今すぐ有効化すると、現在のプラン「$planName」は一時停止されます。';
+  }
+
+  @override
+  String get curatedActivateNow => '今すぐ有効化';
+
+  @override
+  String get curatedNotNow => 'あとで';
+
+  @override
+  String get curatedPlanActivated => 'トレーニングプランを有効化しました。';
 }

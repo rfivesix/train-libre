@@ -32,7 +32,7 @@ void main() {
           .get();
       final names = columns.map((row) => row.read<String>('name')).toSet();
 
-      expect(database.schemaVersion, 52);
+      expect(database.schemaVersion, 53);
       expect(
         names,
         containsAll(<String>{

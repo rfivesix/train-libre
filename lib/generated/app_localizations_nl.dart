@@ -10380,4 +10380,93 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get repRangeInvalidError =>
       'Minimale herhalingen mogen niet hoger zijn dan maximale herhalingen.';
+
+  @override
+  String get curatedFilterType => 'Type';
+
+  @override
+  String get curatedDiscover => 'Sjablonen ontdekken';
+
+  @override
+  String get curatedPlans => 'Trainingsplannen';
+
+  @override
+  String get curatedRoutines => 'Routines';
+
+  @override
+  String curatedBy(String author) {
+    return 'Samengesteld door $author';
+  }
+
+  @override
+  String get curatedSavePlan => 'Plan opslaan';
+
+  @override
+  String get curatedSaveRoutine => 'Routine opslaan';
+
+  @override
+  String get curatedOpenPlan => 'Opgeslagen plan openen';
+
+  @override
+  String get curatedOpenRoutine => 'Opgeslagen routine openen';
+
+  @override
+  String get curatedPlanSaved => 'Opgeslagen bij je trainingsplannen.';
+
+  @override
+  String get curatedRoutineSaved => 'Opgeslagen bij je routines.';
+
+  @override
+  String get curatedSaveError =>
+      'Het sjabloon kon niet worden opgeslagen. Probeer het opnieuw.';
+
+  @override
+  String get curatedEmpty => 'Geen sjablonen beschikbaar.';
+
+  @override
+  String get curatedCopySaved => 'Kopie opgeslagen';
+
+  @override
+  String get curatedSaveAnother => 'Nog een kopie opslaan';
+
+  @override
+  String get curatedPlanInactive =>
+      'Dit plan wordt inactief opgeslagen. Je kunt het bij je plannen bewerken en activeren.';
+
+  @override
+  String get curatedEquipment => 'Uitrusting';
+
+  @override
+  String get curatedSource => 'Bron';
+
+  @override
+  String get curatedSchedule => 'Schema';
+
+  @override
+  String get curatedExercises => 'Oefeningen';
+
+  @override
+  String get curatedUpdateAvailable =>
+      'Er is een nieuwe editie beschikbaar. Je kunt deze als nieuwe kopie opslaan.';
+
+  @override
+  String get curatedActivatePlanTitle => 'Trainingsplan activeren?';
+
+  @override
+  String get curatedActivatePlanBody =>
+      'Het plan is opgeslagen. Wil je het nu direct als actief trainingsplan instellen?';
+
+  @override
+  String curatedActivatePlanReplaceBody(String planName) {
+    return 'Het plan is opgeslagen. Als je het nu activeert, wordt je huidige plan \"$planName\" gepauzeerd.';
+  }
+
+  @override
+  String get curatedActivateNow => 'Nu activeren';
+
+  @override
+  String get curatedNotNow => 'Niet nu';
+
+  @override
+  String get curatedPlanActivated => 'Trainingsplan geactiveerd.';
 }

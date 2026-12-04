@@ -98,6 +98,93 @@ void main() {
     });
 
     test(
+      'curated origins follow restored plans and remapped routines',
+      () async {
+        final routine = await workoutDb.createRoutine('Example');
+        final routineRow = await (db.select(
+          db.routines,
+        )..where((row) => row.localId.equals(routine.id!))).getSingle();
+        final planId = await ManualTrainingPlanRepository(database: db)
+            .createPlan(
+              name: 'Example plan',
+              kind: TrainingPlanKind.sequence,
+              days: const [
+                TrainingPlanDay(
+                  routineSnapshot: {'name': 'Example', 'exercises': []},
+                ),
+              ],
+              activate: false,
+            );
+        await db.customStatement(
+          "INSERT INTO curated_template_imports VALUES (?, ?, ?, ?, ?, ?)",
+          ['routine-template', 2, 'routine', routineRow.id, 'r56', 1000],
+        );
+        await db.customStatement(
+          "INSERT INTO curated_template_imports VALUES (?, ?, ?, ?, ?, ?)",
+          ['plan-template', 1, 'plan', planId, 'r56', 1000],
+        );
+
+        final payload = await backupManager.generateBackupPayloadForTesting();
+        expect(
+          await backupManager.importBackupPayloadForTesting(payload),
+          isTrue,
+        );
+        final restoredRoutine = await db.select(db.routines).getSingle();
+        final origins = await db.select(db.curatedTemplateImports).get();
+        expect(origins, hasLength(2));
+        expect(
+          origins.singleWhere((row) => row.entityType == 'routine').entityId,
+          restoredRoutine.id,
+        );
+        expect(
+          origins.singleWhere((row) => row.entityType == 'plan').entityId,
+          planId,
+        );
+        expect(
+          origins
+              .singleWhere((row) => row.entityType == 'routine')
+              .templateVersion,
+          2,
+        );
+
+        await (db.delete(
+          db.routines,
+        )..where((row) => row.id.equals(restoredRoutine.id))).go();
+        await (db.delete(
+          db.trainingPlanRevisions,
+        )..where((row) => row.planId.equals(planId))).go();
+        await (db.delete(
+          db.trainingPlans,
+        )..where((row) => row.id.equals(planId))).go();
+        expect(await db.select(db.curatedTemplateImports).get(), isEmpty);
+      },
+    );
+
+    test(
+      'a standalone curated routine keeps its origin without any plans',
+      () async {
+        final routine = await workoutDb.createRoutine('Standalone');
+        final row = await (db.select(
+          db.routines,
+        )..where((row) => row.localId.equals(routine.id!))).getSingle();
+        await db.customStatement(
+          "INSERT INTO curated_template_imports VALUES (?, ?, ?, ?, ?, ?)",
+          ['routine-template', 1, 'routine', row.id, 'r56', 1000],
+        );
+
+        final payload = await backupManager.generateBackupPayloadForTesting();
+        expect(
+          await backupManager.importBackupPayloadForTesting(payload),
+          isTrue,
+        );
+        final restoredRoutine = await db.select(db.routines).getSingle();
+        final origin = await db.select(db.curatedTemplateImports).getSingle();
+        expect(origin.entityId, restoredRoutine.id);
+        expect(origin.templateId, 'routine-template');
+      },
+    );
+
+    test(
       'wellbeing entries and active state survive backup and restore',
       () async {
         final repository = WellbeingRepository(db);

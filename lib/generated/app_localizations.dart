@@ -18136,6 +18136,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Minimum reps cannot exceed maximum reps.'**
   String get repRangeInvalidError;
+
+  /// No description provided for @curatedFilterType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get curatedFilterType;
+
+  /// No description provided for @curatedDiscover.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover templates'**
+  String get curatedDiscover;
+
+  /// No description provided for @curatedPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Training plans'**
+  String get curatedPlans;
+
+  /// No description provided for @curatedRoutines.
+  ///
+  /// In en, this message translates to:
+  /// **'Routines'**
+  String get curatedRoutines;
+
+  /// No description provided for @curatedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Curated by {author}'**
+  String curatedBy(String author);
+
+  /// No description provided for @curatedSavePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Save plan'**
+  String get curatedSavePlan;
+
+  /// No description provided for @curatedSaveRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Save routine'**
+  String get curatedSaveRoutine;
+
+  /// No description provided for @curatedOpenPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Open saved plan'**
+  String get curatedOpenPlan;
+
+  /// No description provided for @curatedOpenRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Open saved routine'**
+  String get curatedOpenRoutine;
+
+  /// No description provided for @curatedPlanSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to your training plans.'**
+  String get curatedPlanSaved;
+
+  /// No description provided for @curatedRoutineSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to your routines.'**
+  String get curatedRoutineSaved;
+
+  /// No description provided for @curatedSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save this template. Please try again.'**
+  String get curatedSaveError;
+
+  /// No description provided for @curatedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No templates available.'**
+  String get curatedEmpty;
+
+  /// No description provided for @curatedCopySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy saved'**
+  String get curatedCopySaved;
+
+  /// No description provided for @curatedSaveAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Save another copy'**
+  String get curatedSaveAnother;
+
+  /// No description provided for @curatedPlanInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'This plan is saved inactive. You can edit and activate it in your plans.'**
+  String get curatedPlanInactive;
+
+  /// No description provided for @curatedEquipment.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment'**
+  String get curatedEquipment;
+
+  /// No description provided for @curatedSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get curatedSource;
+
+  /// No description provided for @curatedSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get curatedSchedule;
+
+  /// No description provided for @curatedExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercises'**
+  String get curatedExercises;
+
+  /// No description provided for @curatedUpdateAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'A newer edition is available. You can save it as a new copy.'**
+  String get curatedUpdateAvailable;
+
+  /// No description provided for @curatedActivatePlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Activate training plan?'**
+  String get curatedActivatePlanTitle;
+
+  /// No description provided for @curatedActivatePlanBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The plan has been saved. Would you like to set it as your active training plan now?'**
+  String get curatedActivatePlanBody;
+
+  /// No description provided for @curatedActivatePlanReplaceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The plan has been saved. Activating it now will pause your current plan \"{planName}\".'**
+  String curatedActivatePlanReplaceBody(String planName);
+
+  /// No description provided for @curatedActivateNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Activate now'**
+  String get curatedActivateNow;
+
+  /// No description provided for @curatedNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get curatedNotNow;
+
+  /// No description provided for @curatedPlanActivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Training plan activated.'**
+  String get curatedPlanActivated;
 }
 
 class _AppLocalizationsDelegate

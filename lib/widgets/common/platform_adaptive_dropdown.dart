@@ -544,6 +544,7 @@ class PlatformAdaptiveChipDropdown<T> extends StatelessWidget {
   final List<PlatformAdaptivePopupMenuItem<T>> items;
   final ValueChanged<T> onSelected;
   final String? selectedLabel;
+  final bool isSelected;
   final double menuWidth;
   final bool enabled;
   final bool autoAdjustToScreen;
@@ -554,6 +555,7 @@ class PlatformAdaptiveChipDropdown<T> extends StatelessWidget {
     required this.items,
     required this.onSelected,
     this.selectedLabel,
+    this.isSelected = false,
     this.menuWidth = 220.0,
     this.enabled = true,
     this.autoAdjustToScreen = true,
@@ -582,20 +584,30 @@ class PlatformAdaptiveChipDropdown<T> extends StatelessWidget {
       items: items,
       icon: IgnorePointer(
         child: ChoiceChip(
-          selected: false,
+          selected: isSelected,
+          showCheckmark: false,
+          selectedColor: theme.colorScheme.primary,
+          side: isSelected ? BorderSide.none : null,
           onSelected: enabled ? (_) {} : null,
           materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
           label: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(resolvedLabel),
+              Text(
+                resolvedLabel,
+                style: isSelected
+                    ? TextStyle(color: theme.colorScheme.onPrimary)
+                    : null,
+              ),
               const SizedBox(width: 4),
               Icon(
                 LucideIcons.chevron_down,
                 size: 16,
-                color: enabled
-                    ? theme.colorScheme.onSurface
-                    : theme.disabledColor,
+                color: !enabled
+                    ? theme.disabledColor
+                    : isSelected
+                    ? theme.colorScheme.onPrimary
+                    : theme.colorScheme.onSurface,
               ),
             ],
           ),

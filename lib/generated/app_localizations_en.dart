@@ -10280,4 +10280,93 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get repRangeInvalidError => 'Minimum reps cannot exceed maximum reps.';
+
+  @override
+  String get curatedFilterType => 'Type';
+
+  @override
+  String get curatedDiscover => 'Discover templates';
+
+  @override
+  String get curatedPlans => 'Training plans';
+
+  @override
+  String get curatedRoutines => 'Routines';
+
+  @override
+  String curatedBy(String author) {
+    return 'Curated by $author';
+  }
+
+  @override
+  String get curatedSavePlan => 'Save plan';
+
+  @override
+  String get curatedSaveRoutine => 'Save routine';
+
+  @override
+  String get curatedOpenPlan => 'Open saved plan';
+
+  @override
+  String get curatedOpenRoutine => 'Open saved routine';
+
+  @override
+  String get curatedPlanSaved => 'Saved to your training plans.';
+
+  @override
+  String get curatedRoutineSaved => 'Saved to your routines.';
+
+  @override
+  String get curatedSaveError =>
+      'Could not save this template. Please try again.';
+
+  @override
+  String get curatedEmpty => 'No templates available.';
+
+  @override
+  String get curatedCopySaved => 'Copy saved';
+
+  @override
+  String get curatedSaveAnother => 'Save another copy';
+
+  @override
+  String get curatedPlanInactive =>
+      'This plan is saved inactive. You can edit and activate it in your plans.';
+
+  @override
+  String get curatedEquipment => 'Equipment';
+
+  @override
+  String get curatedSource => 'Source';
+
+  @override
+  String get curatedSchedule => 'Schedule';
+
+  @override
+  String get curatedExercises => 'Exercises';
+
+  @override
+  String get curatedUpdateAvailable =>
+      'A newer edition is available. You can save it as a new copy.';
+
+  @override
+  String get curatedActivatePlanTitle => 'Activate training plan?';
+
+  @override
+  String get curatedActivatePlanBody =>
+      'The plan has been saved. Would you like to set it as your active training plan now?';
+
+  @override
+  String curatedActivatePlanReplaceBody(String planName) {
+    return 'The plan has been saved. Activating it now will pause your current plan \"$planName\".';
+  }
+
+  @override
+  String get curatedActivateNow => 'Activate now';
+
+  @override
+  String get curatedNotNow => 'Not now';
+
+  @override
+  String get curatedPlanActivated => 'Training plan activated.';
 }

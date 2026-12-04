@@ -106,6 +106,15 @@ class ManualPlanText {
       'removeDay': 'Tag entfernen',
       'hubNoPlanDescription': 'Erstelle deinen eigenen Trainingsrhythmus',
       'hubNoUpcomingWorkout': 'Aktuell ist keine Einheit offen',
+      'delete': 'Plan löschen',
+      'deletePlanTitle': 'Trainingsplan löschen?',
+      'deletePlanBody':
+          'Dieser Trainingsplan wird unwiderruflich gelöscht. Dein Trainingsverlauf und absolvierte Einheiten bleiben erhalten.',
+      'deleteAssociatedRoutines': 'Zugehörige Routinen unwiderruflich löschen',
+      'sharedRoutinesKept':
+          'Routinen, die auch in anderen Plänen verwendet werden, bleiben erhalten.',
+      'deletePermanently': 'Unwiderruflich löschen',
+      'planDeleted': 'Trainingsplan gelöscht.',
     },
     'en': {
       'plans': 'Training plans',
@@ -205,6 +214,14 @@ class ManualPlanText {
       'removeDay': 'Remove day',
       'hubNoPlanDescription': 'Build your own training rhythm',
       'hubNoUpcomingWorkout': 'No session is currently due',
+      'delete': 'Delete plan',
+      'deletePlanTitle': 'Delete training plan?',
+      'deletePlanBody':
+          'This training plan will be permanently deleted. Your workout history and completed sessions remain intact.',
+      'deleteAssociatedRoutines': 'Permanently delete associated routines',
+      'sharedRoutinesKept': 'Routines also used in other plans will be kept.',
+      'deletePermanently': 'Delete permanently',
+      'planDeleted': 'Training plan deleted.',
     },
     'sv': {
       'plans': 'Träningsplaner',
@@ -304,6 +321,15 @@ class ManualPlanText {
       'removeDay': 'Ta bort dag',
       'hubNoPlanDescription': 'Skapa din egen träningsrytm',
       'hubNoUpcomingWorkout': 'Inget pass är planerat just nu',
+      'delete': 'Ta bort plan',
+      'deletePlanTitle': 'Ta bort träningsplan?',
+      'deletePlanBody':
+          'Den här träningsplanen tas bort permanent. Din träningshistorik och slutförda pass finns kvar.',
+      'deleteAssociatedRoutines': 'Ta bort tillhörande rutiner permanent',
+      'sharedRoutinesKept':
+          'Rutiner som även används i andra planer behålls.',
+      'deletePermanently': 'Ta bort permanent',
+      'planDeleted': 'Träningsplan borttagen.',
     },
     'fr': {
       'plans': 'Plans d’entraînement',
@@ -400,6 +426,16 @@ class ManualPlanText {
       'removeDay': 'Supprimer le jour',
       'hubNoPlanDescription': 'Créez votre propre rythme d’entraînement',
       'hubNoUpcomingWorkout': 'Aucune séance n’est actuellement prévue',
+      'delete': 'Supprimer le plan',
+      'deletePlanTitle': 'Supprimer le plan d’entraînement ?',
+      'deletePlanBody':
+          'Ce plan d’entraînement sera supprimé définitivement. Votre historique et vos séances terminées restent conservés.',
+      'deleteAssociatedRoutines':
+          'Supprimer définitivement les routines associées',
+      'sharedRoutinesKept':
+          'Les routines également utilisées dans d’autres plans seront conservées.',
+      'deletePermanently': 'Supprimer définitivement',
+      'planDeleted': 'Plan d’entraînement supprimé.',
     },
     'it': {
       'plans': 'Piani di allenamento',
@@ -498,6 +534,16 @@ class ManualPlanText {
       'removeDay': 'Rimuovi giorno',
       'hubNoPlanDescription': 'Crea il tuo ritmo di allenamento',
       'hubNoUpcomingWorkout': 'Nessuna sessione è attualmente prevista',
+      'delete': 'Elimina piano',
+      'deletePlanTitle': 'Eliminare il piano di allenamento?',
+      'deletePlanBody':
+          'Questo piano di allenamento verrà eliminato definitivamente. La cronologia e le sessioni completate restano intatte.',
+      'deleteAssociatedRoutines':
+          'Elimina definitivamente le routine associate',
+      'sharedRoutinesKept':
+          'Le routine usate anche in altri piani verranno mantenute.',
+      'deletePermanently': 'Elimina definitivamente',
+      'planDeleted': 'Piano di allenamento eliminato.',
     },
     'ja': {
       'plans': 'トレーニングプラン',
@@ -589,6 +635,14 @@ class ManualPlanText {
       'removeDay': '日を削除',
       'hubNoPlanDescription': '自分のトレーニングリズムを作成',
       'hubNoUpcomingWorkout': '現在予定されているセッションはありません',
+      'delete': 'プランを削除',
+      'deletePlanTitle': 'トレーニングプランを削除しますか？',
+      'deletePlanBody':
+          'このトレーニングプランは完全に削除されます。履歴と完了済みセッションは保持されます。',
+      'deleteAssociatedRoutines': '関連するルーティンも完全に削除する',
+      'sharedRoutinesKept': '他のプランでも使用されているルーティンは保持されます。',
+      'deletePermanently': '完全に削除',
+      'planDeleted': 'トレーニングプランを削除しました。',
     },
   };
 }

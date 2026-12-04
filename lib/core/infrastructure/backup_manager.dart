@@ -390,6 +390,9 @@ class BackupManager {
     // Immutable manual-plan revisions and occurrence history are exported
     // separately so older JSON backups continue to mean "no plan".
     payload['training_plans'] = await _fetchTable('training_plans');
+    payload['curated_template_imports'] = await _fetchTable(
+      'curated_template_imports',
+    );
     payload['training_plan_revisions'] = await _fetchTable(
       'training_plan_revisions',
     );
@@ -953,6 +956,7 @@ class BackupManager {
           )..where((t) => t.source.equals('user'))).go();
 
           // Clear workout tables
+          await dbInst.delete(dbInst.curatedTemplateImports).go();
           await dbInst.delete(dbInst.pinnedExerciseNotes).go();
           await dbInst.delete(dbInst.trainingPlanOccurrences).go();
           await dbInst.delete(dbInst.trainingPlanActivations).go();
@@ -1565,8 +1569,7 @@ class BackupManager {
     Map<String, dynamic> payload,
     TrainLibreBackup backup,
   ) async {
-    final rawPlans = payload['training_plans'];
-    if (rawPlans is! List || rawPlans.isEmpty) return;
+    final rawPlans = payload['training_plans'] as List? ?? [];
 
     final dbInst = _dbHelper.dbInstance;
     final oldRoutines =
@@ -1667,6 +1670,26 @@ class BackupManager {
       mappedOccurrences.add(row);
     }
     await _importTable('training_plan_occurrences', mappedOccurrences);
+    final imports = (payload['curated_template_imports'] as List?) ?? [];
+    final planIds = (await dbInst.select(dbInst.trainingPlans).get())
+        .map((plan) => plan.id)
+        .toSet();
+    final mappedImports = <Map<String, dynamic>>[];
+    for (final original in imports) {
+      if (original is! Map) continue;
+      final row = Map<String, dynamic>.from(original);
+      final oldId = row['entity_id'];
+      if (oldId is! String) continue;
+      if (row['entity_type'] == 'routine') {
+        final newId = routineUuidMap[oldId];
+        if (newId == null) continue;
+        row['entity_id'] = newId;
+      } else if (row['entity_type'] != 'plan' || !planIds.contains(oldId)) {
+        continue;
+      }
+      mappedImports.add(row);
+    }
+    await _importTable('curated_template_imports', mappedImports);
   }
 
   Future<void> _importTable(String tableName, List<dynamic>? rows) async {

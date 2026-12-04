@@ -1060,6 +1060,19 @@ class TrainingPlanOccurrences extends Table with HybridId, MetaColumns {
   DateTimeColumn get resolvedAt => dateTime().nullable()();
 }
 
+/// Origin of a user's editable copy of a published training template.
+class CuratedTemplateImports extends Table {
+  TextColumn get templateId => text()();
+  IntColumn get templateVersion => integer()();
+  TextColumn get entityType => text()();
+  TextColumn get entityId => text()();
+  TextColumn get authorId => text()();
+  DateTimeColumn get importedAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {entityType, entityId};
+}
+
 @TableIndex(name: 'idx_wellbeing_occurred_at', columns: {#occurredAt})
 class WellbeingEntries extends Table with HybridId, MetaColumns {
   TextColumn get kind => text()();
@@ -1130,6 +1143,7 @@ class WellbeingEntries extends Table with HybridId, MetaColumns {
     TrainingPlanRevisions,
     TrainingPlanActivations,
     TrainingPlanOccurrences,
+    CuratedTemplateImports,
     WellbeingEntries,
   ],
 )
@@ -1138,7 +1152,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 52;
+  int get schemaVersion => 53;
 
   /// Adds whatever the file is missing compared to the generated tables.
   ///
@@ -1224,6 +1238,20 @@ class AppDatabase extends _$AppDatabase {
       // Keep derived search indexes correct for INSERT OR REPLACE deletes.
       await customStatement('PRAGMA recursive_triggers = ON;');
       await reconcileSchema();
+      await customStatement('''
+        CREATE TRIGGER IF NOT EXISTS curated_import_plan_deleted
+        AFTER DELETE ON training_plans BEGIN
+          DELETE FROM curated_template_imports
+          WHERE entity_type = 'plan' AND entity_id = OLD.id;
+        END
+      ''');
+      await customStatement('''
+        CREATE TRIGGER IF NOT EXISTS curated_import_routine_deleted
+        AFTER DELETE ON routines BEGIN
+          DELETE FROM curated_template_imports
+          WHERE entity_type = 'routine' AND entity_id = OLD.id;
+        END
+      ''');
       await _createAssistantSchema(this);
       await customStatement('''
             CREATE TABLE IF NOT EXISTS bls_food_alias_index (
@@ -1327,6 +1355,10 @@ class AppDatabase extends _$AppDatabase {
     },
     onUpgrade: (Migrator m, int from, int to) async {
       try {
+        if (from < 53 &&
+            !await _tableExists(this, curatedTemplateImports.actualTableName)) {
+          await m.createTable(curatedTemplateImports);
+        }
         if (from < 44) await _createHealthNutritionImportTable();
         if (from < 42) await _createAssistantSchema(this);
         if (from < 39) {

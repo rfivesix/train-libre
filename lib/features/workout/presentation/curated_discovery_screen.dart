@@ -1,0 +1,358 @@
+import 'dart:math' as math;
+
+import 'package:flutter_body_highlighter/flutter_body_highlighter.dart';
+import 'package:flutter_lucide/flutter_lucide.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+
+import '../../../generated/app_localizations.dart';
+import '../../../services/profile_service.dart';
+import '../../../util/design_constants.dart';
+import '../../../widgets/common/app_section_header.dart';
+import '../../../widgets/common/dual_body_highlighter.dart';
+import '../../../widgets/common/global_app_bar.dart';
+import '../../../widgets/common/platform_adaptive_dropdown.dart';
+import '../../../widgets/common/summary_card.dart';
+import '../../exercise_catalog/domain/body_slug_mapper.dart';
+import '../../exercise_catalog/domain/models/exercise.dart';
+import '../data/curated_library.dart';
+import '../data/sources/workout_local_data_source.dart';
+import 'curated_library_screen.dart';
+import 'widgets/curated_author.dart';
+
+class CuratedDiscoveryScreen extends StatefulWidget {
+  const CuratedDiscoveryScreen({super.key});
+
+  @override
+  State<CuratedDiscoveryScreen> createState() => _CuratedDiscoveryScreenState();
+}
+
+class _CuratedDiscoveryScreenState extends State<CuratedDiscoveryScreen> {
+  String _type = 'all';
+  String _difficulty = 'all';
+  String _equipment = 'all';
+  late final Future<Map<String, Exercise>> _exercises;
+  Future<List<({String id, String name})>>? _equipmentNames;
+  String? _language;
+
+  @override
+  void initState() {
+    super.initState();
+    _exercises = _loadExercises();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final language = Localizations.localeOf(context).languageCode;
+    if (_language != language) {
+      _language = language;
+      _equipmentNames = WorkoutLocalDataSource.instance.getPrimaryEquipment(
+        language,
+      );
+    }
+  }
+
+  Iterable<Map> _exerciseRows(CuratedTemplate template) {
+    if (template.type == 'routine') {
+      return (template.payload.data['exercises'] as List).whereType<Map>();
+    }
+    return (template.payload.data['days'] as List).whereType<Map>().expand((
+      day,
+    ) {
+      final data = day['d'];
+      if (data is! Map || data['exercises'] is! List) return <Map>[];
+      return (data['exercises'] as List).whereType<Map>();
+    });
+  }
+
+  Future<Map<String, Exercise>> _loadExercises() async {
+    final ids = CuratedLibrary.templates
+        .expand(_exerciseRows)
+        .map((row) => row['uuid'])
+        .whereType<String>()
+        .toSet();
+    final result = <String, Exercise>{};
+    for (final id in ids) {
+      final exercise = await WorkoutLocalDataSource.instance.getExerciseByUuid(
+        id,
+      );
+      if (exercise != null) result[id] = exercise;
+    }
+    return result;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final language = Localizations.localeOf(context).languageCode;
+    final filterRowHeight = math.max(
+      48.0,
+      MediaQuery.textScalerOf(context).scale(20) + 24,
+    );
+    return FutureBuilder<Map<String, Exercise>>(
+      future: _exercises,
+      builder: (context, exerciseSnapshot) {
+        final exercises = exerciseSnapshot.data ?? {};
+        return FutureBuilder<List<({String id, String name})>>(
+          future: _equipmentNames,
+          builder: (context, equipmentSnapshot) {
+            final equipmentLabels = {
+              for (final item
+                  in equipmentSnapshot.data ?? <({String id, String name})>[])
+                item.id: item.name,
+            };
+            final usedEquipment =
+                exercises.values
+                    .map((exercise) => exercise.primaryEquipment)
+                    .whereType<String>()
+                    .where((id) => id.isNotEmpty)
+                    .toSet()
+                    .toList()
+                  ..sort(
+                    (a, b) => (equipmentLabels[a] ?? a).compareTo(
+                      equipmentLabels[b] ?? b,
+                    ),
+                  );
+            final visible = CuratedLibrary.templates.where((item) {
+              if (_type != 'all' && item.type != _type) return false;
+              if (_difficulty != 'all' &&
+                  item.difficulty?.name != _difficulty) {
+                return false;
+              }
+              if (_equipment != 'all') {
+                final equipment = _exerciseRows(item)
+                    .map((row) => exercises[row['uuid']]?.primaryEquipment)
+                    .whereType<String>();
+                if (!equipment.contains(_equipment)) return false;
+              }
+              return true;
+            }).toList();
+
+            final appBar = GlobalAppBar(
+              title: l10n.curatedDiscover,
+              bottomHeight: filterRowHeight,
+              bottom: Align(
+                alignment: Alignment.centerLeft,
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  clipBehavior: Clip.none,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: DesignConstants.cardPaddingInternal,
+                  ),
+                  child: Row(
+                    children: [
+                      PlatformAdaptiveChipDropdown<String>(
+                        selectedValue: _type,
+                        selectedLabel: _type == 'all'
+                            ? l10n.curatedFilterType
+                            : null,
+                        isSelected: _type != 'all',
+                        items: [
+                          PlatformAdaptivePopupMenuItem(
+                            value: 'all',
+                            label: l10n.filterAll,
+                          ),
+                          PlatformAdaptivePopupMenuItem(
+                            value: 'plan',
+                            label: l10n.curatedPlans,
+                          ),
+                          PlatformAdaptivePopupMenuItem(
+                            value: 'routine',
+                            label: l10n.curatedRoutines,
+                          ),
+                        ],
+                        onSelected: (value) => setState(() => _type = value),
+                      ),
+                      const SizedBox(width: DesignConstants.spacingS),
+                      PlatformAdaptiveChipDropdown<String>(
+                        selectedValue: _difficulty,
+                        selectedLabel: _difficulty == 'all'
+                            ? l10n.catalogFilterDifficulty
+                            : null,
+                        isSelected: _difficulty != 'all',
+                        items: [
+                          PlatformAdaptivePopupMenuItem(
+                            value: 'all',
+                            label: l10n.filterAll,
+                          ),
+                          PlatformAdaptivePopupMenuItem(
+                            value: 'beginner',
+                            label: l10n.exerciseDifficultyBeginner,
+                          ),
+                          PlatformAdaptivePopupMenuItem(
+                            value: 'intermediate',
+                            label: l10n.exerciseDifficultyIntermediate,
+                          ),
+                          PlatformAdaptivePopupMenuItem(
+                            value: 'advanced',
+                            label: l10n.exerciseDifficultyAdvanced,
+                          ),
+                        ],
+                        onSelected: (value) =>
+                            setState(() => _difficulty = value),
+                      ),
+                      const SizedBox(width: DesignConstants.spacingS),
+                      PlatformAdaptiveChipDropdown<String>(
+                        selectedValue: _equipment,
+                        selectedLabel: _equipment == 'all'
+                            ? l10n.catalogFilterEquipment
+                            : null,
+                        isSelected: _equipment != 'all',
+                        items: [
+                          PlatformAdaptivePopupMenuItem(
+                            value: 'all',
+                            label: l10n.filterAll,
+                          ),
+                          for (final id in usedEquipment)
+                            PlatformAdaptivePopupMenuItem(
+                              value: id,
+                              label:
+                                  equipmentLabels[id] ??
+                                  id.replaceAll('_', ' '),
+                            ),
+                        ],
+                        onSelected: (value) =>
+                            setState(() => _equipment = value),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+
+            return Scaffold(
+              extendBodyBehindAppBar: true,
+              appBar: appBar,
+              body: ListView(
+                padding: EdgeInsets.fromLTRB(
+                  16,
+                  MediaQuery.paddingOf(context).top +
+                      appBar.preferredSize.height +
+                      DesignConstants.spacingS,
+                  16,
+                  32,
+                ),
+                children: [
+                  if (visible.isEmpty)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 24),
+                      child: Text(l10n.curatedEmpty),
+                    )
+                  else
+                    for (final section in [
+                      (
+                        l10n.curatedPlans,
+                        visible.where((item) => item.type == 'plan'),
+                      ),
+                      (
+                        l10n.curatedRoutines,
+                        visible.where((item) => item.type == 'routine'),
+                      ),
+                    ])
+                      if (section.$2.isNotEmpty) ...[
+                        AppSectionHeader(title: section.$1),
+                        for (final item in section.$2)
+                          SummaryCard(
+                            onTap: () => Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) =>
+                                    CuratedTemplateScreen(template: item),
+                              ),
+                            ),
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        item.title(language),
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .titleMedium
+                                            ?.copyWith(
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        item.description(language),
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodyMedium
+                                            ?.copyWith(
+                                              color: Theme.of(context)
+                                                  .colorScheme
+                                                  .onSurfaceVariant,
+                                            ),
+                                      ),
+                                      const SizedBox(height: 4),
+                                      CuratedAuthor(
+                                        author: item.author,
+                                        authorId: item.authorId,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodySmall,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                if (item.type == 'routine') ...[
+                                  const SizedBox(width: 8),
+                                  _RoutineMuscles(
+                                    exercises: _exerciseRows(item)
+                                        .map((row) => exercises[row['uuid']])
+                                        .whereType<Exercise>()
+                                        .toList(),
+                                  ),
+                                ],
+                                const SizedBox(width: 8),
+                                const Icon(LucideIcons.chevron_right, size: 20),
+                              ],
+                            ),
+                          ),
+                      ],
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+}
+
+class _RoutineMuscles extends StatelessWidget {
+  const _RoutineMuscles({required this.exercises});
+  final List<Exercise> exercises;
+
+  @override
+  Widget build(BuildContext context) {
+    final highlights = BodySlugMapper.mergedHighlights(
+      primaryMuscles: exercises
+          .expand((exercise) => exercise.primaryMuscles)
+          .toList(),
+      secondaryMuscles: exercises
+          .expand((exercise) => exercise.secondaryMuscles)
+          .toList(),
+    );
+    return SizedBox(
+      width: 58,
+      child: IgnorePointer(
+        child: DualBodyHighlighter(
+          gender:
+              context.watch<ProfileService?>()?.gender.toBodyGender() ??
+              BodyGender.male,
+          frontHighlights: BodySlugMapper.forSide(highlights, BodySide.front),
+          backHighlights: BodySlugMapper.forSide(highlights, BodySide.back),
+          height: 65,
+          outlineWidth: 0.6,
+        ),
+      ),
+    );
+  }
+}

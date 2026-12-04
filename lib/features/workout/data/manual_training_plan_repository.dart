@@ -295,6 +295,104 @@ class ManualTrainingPlanRepository {
     });
   }
 
+  Future<({List<db.Routine> exclusive, List<db.Routine> sharedWithOtherPlans})>
+  associatedRoutines(String planId) async {
+    final plan = await loadPlan(planId);
+    if (plan == null) {
+      return (exclusive: <db.Routine>[], sharedWithOtherPlans: <db.Routine>[]);
+    }
+    final uuids = <String>[];
+    final seen = <String>{};
+    for (final day in plan.days) {
+      final uuid = day.routineUuid;
+      if (uuid != null && seen.add(uuid)) {
+        uuids.add(uuid);
+      }
+    }
+    if (uuids.isEmpty) {
+      return (exclusive: <db.Routine>[], sharedWithOtherPlans: <db.Routine>[]);
+    }
+
+    final rows = await (_db.select(
+      _db.routines,
+    )..where((t) => t.id.isIn(uuids))).get();
+    final byUuid = {for (final row in rows) row.id: row};
+
+    final otherPlanRoutineIds = <String>{};
+    for (final other in await allPlans()) {
+      if (other.id == planId) continue;
+      final loaded = await loadPlan(other.id);
+      if (loaded == null) continue;
+      for (final day in loaded.days) {
+        if (day.routineUuid != null) {
+          otherPlanRoutineIds.add(day.routineUuid!);
+        }
+      }
+    }
+
+    final exclusive = <db.Routine>[];
+    final shared = <db.Routine>[];
+    for (final uuid in uuids) {
+      final routine = byUuid[uuid];
+      if (routine == null) continue;
+      if (otherPlanRoutineIds.contains(uuid)) {
+        shared.add(routine);
+      } else {
+        exclusive.add(routine);
+      }
+    }
+    return (exclusive: exclusive, sharedWithOtherPlans: shared);
+  }
+
+  Future<void> deletePlan(
+    String planId, {
+    Set<int> deleteRoutineLocalIds = const {},
+  }) async {
+    await _db.transaction(() async {
+      await (_db.delete(
+        _db.trainingPlanOccurrences,
+      )..where((t) => t.planId.equals(planId))).go();
+      await (_db.delete(
+        _db.trainingPlanActivations,
+      )..where((t) => t.planId.equals(planId))).go();
+      await (_db.delete(
+        _db.trainingPlanRevisions,
+      )..where((t) => t.planId.equals(planId))).go();
+      await (_db.delete(
+        _db.trainingPlans,
+      )..where((t) => t.id.equals(planId))).go();
+      await (_db.delete(_db.curatedTemplateImports)..where(
+            (t) => t.entityType.equals('plan') & t.entityId.equals(planId),
+          ))
+          .go();
+
+      for (final localId in deleteRoutineLocalIds) {
+        final routine = await (_db.select(
+          _db.routines,
+        )..where((t) => t.localId.equals(localId))).getSingleOrNull();
+        if (routine == null) continue;
+        await _db.customStatement(
+          '''
+          UPDATE workout_logs
+          SET routine_id = NULL,
+              routine_name_snapshot = COALESCE(routine_name_snapshot, ?)
+          WHERE routine_id = ?
+          ''',
+          [routine.name, routine.id],
+        );
+        await (_db.delete(_db.curatedTemplateImports)..where(
+              (t) =>
+                  t.entityType.equals('routine') &
+                  t.entityId.equals(routine.id),
+            ))
+            .go();
+        await (_db.delete(
+          _db.routines,
+        )..where((t) => t.localId.equals(localId))).go();
+      }
+    });
+  }
+
   Future<List<db.TrainingPlanRevision>> revisions(String planId) =>
       (_db.select(_db.trainingPlanRevisions)
             ..where((t) => t.planId.equals(planId))

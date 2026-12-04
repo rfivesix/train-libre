@@ -226,4 +226,115 @@ void main() {
       isEmpty,
     );
   });
+
+  test('deletePlan removes plan data while optionally keeping routines', () async {
+    final routineA = await database
+        .into(database.routines)
+        .insertReturning(const RoutinesCompanion(name: drift.Value('Push')));
+    final routineShared = await database
+        .into(database.routines)
+        .insertReturning(const RoutinesCompanion(name: drift.Value('Legs')));
+
+    final planId = await repository.createPlan(
+      name: 'To Delete',
+      kind: TrainingPlanKind.sequence,
+      days: [
+        TrainingPlanDay(
+          routineUuid: routineA.id,
+          routineSnapshot: {'id': routineA.localId, 'name': 'Push', 'exercises': []},
+        ),
+        TrainingPlanDay(
+          routineUuid: routineShared.id,
+          routineSnapshot: {
+            'id': routineShared.localId,
+            'name': 'Legs',
+            'exercises': [],
+          },
+        ),
+      ],
+    );
+    await repository.createPlan(
+      name: 'Keeper Plan',
+      kind: TrainingPlanKind.sequence,
+      days: [
+        TrainingPlanDay(
+          routineUuid: routineShared.id,
+          routineSnapshot: {
+            'id': routineShared.localId,
+            'name': 'Legs',
+            'exercises': [],
+          },
+        ),
+      ],
+      activate: false,
+    );
+
+    await database.customStatement(
+      'INSERT INTO curated_template_imports '
+      '(template_id, template_version, entity_type, entity_id, author_id, imported_at) '
+      'VALUES (?, ?, ?, ?, ?, ?)',
+      ['t1', 1, 'plan', planId, 'r56', 1000],
+    );
+    await database.customStatement(
+      'INSERT INTO curated_template_imports '
+      '(template_id, template_version, entity_type, entity_id, author_id, imported_at) '
+      'VALUES (?, ?, ?, ?, ?, ?)',
+      ['t2', 1, 'routine', routineA.id, 'r56', 1000],
+    );
+
+    final log = await database
+        .into(database.workoutLogs)
+        .insertReturning(
+          WorkoutLogsCompanion(
+            startTime: drift.Value(DateTime.now()),
+            routineId: drift.Value(routineA.id),
+            routineNameSnapshot: const drift.Value('Push'),
+          ),
+        );
+
+    final associated = await repository.associatedRoutines(planId);
+    expect(associated.exclusive.map((r) => r.localId), [routineA.localId]);
+    expect(associated.sharedWithOtherPlans.map((r) => r.localId), [
+      routineShared.localId,
+    ]);
+
+    await repository.deletePlan(planId);
+    expect(await repository.loadPlan(planId), isNull);
+    expect(await database.select(database.routines).get(), hasLength(2));
+    expect(
+      await (database.select(database.curatedTemplateImports)
+            ..where((t) => t.entityType.equals('plan')))
+          .get(),
+      isEmpty,
+    );
+
+    final secondPlanId = await repository.createPlan(
+      name: 'Delete With Routine',
+      kind: TrainingPlanKind.sequence,
+      days: [
+        TrainingPlanDay(
+          routineUuid: routineA.id,
+          routineSnapshot: {'id': routineA.localId, 'name': 'Push', 'exercises': []},
+        ),
+      ],
+    );
+    await repository.deletePlan(
+      secondPlanId,
+      deleteRoutineLocalIds: {routineA.localId},
+    );
+
+    final remainingRoutines = await database.select(database.routines).get();
+    expect(remainingRoutines.map((r) => r.localId), [routineShared.localId]);
+    expect(
+      await (database.select(database.curatedTemplateImports)
+            ..where((t) => t.entityType.equals('routine')))
+          .get(),
+      isEmpty,
+    );
+    final updatedLog = await (database.select(database.workoutLogs)
+          ..where((t) => t.localId.equals(log.localId)))
+        .getSingle();
+    expect(updatedLog.routineId, isNull);
+    expect(updatedLog.routineNameSnapshot, 'Push');
+  });
 }
