@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter_body_highlighter/flutter_body_highlighter.dart';
@@ -7,6 +8,7 @@ import 'package:provider/provider.dart';
 
 import '../../../generated/app_localizations.dart';
 import '../../../services/profile_service.dart';
+import '../../../services/telemetry/telemetry_service.dart';
 import '../../../util/design_constants.dart';
 import '../../../widgets/common/app_section_header.dart';
 import '../../../widgets/common/app_scrollbar.dart';
@@ -41,6 +43,11 @@ class _CuratedDiscoveryScreenState extends State<CuratedDiscoveryScreen> {
   @override
   void initState() {
     super.initState();
+    unawaited(
+      TelemetryService.instance.trackScreenView(
+        screenName: ScreenName.curatedDiscovery,
+      ),
+    );
     _exercises = _loadExercises();
   }
 

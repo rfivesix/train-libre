@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../generated/app_localizations.dart';
+import '../../../services/telemetry/telemetry_service.dart';
 import '../../../util/design_constants.dart';
 import '../../../widgets/common/app_button.dart';
 import '../../../widgets/common/app_scrollbar.dart';
@@ -35,6 +38,11 @@ class _CuratedTemplateScreenState extends State<CuratedTemplateScreen> {
   @override
   void initState() {
     super.initState();
+    unawaited(
+      TelemetryService.instance.trackScreenView(
+        screenName: ScreenName.curatedTemplate,
+      ),
+    );
     _load();
   }
 
@@ -68,6 +76,13 @@ class _CuratedTemplateScreenState extends State<CuratedTemplateScreen> {
         widget.template,
         languageCode: Localizations.localeOf(context).languageCode,
         createAnotherCopy: anotherCopy,
+      );
+      unawaited(
+        TelemetryService.instance.trackFeatureUsed(
+          featureKey: widget.template.type == 'plan'
+              ? FeatureKey.curatedPlanSaved
+              : FeatureKey.curatedRoutineSaved,
+        ),
       );
       if (!mounted) return;
       setState(() {

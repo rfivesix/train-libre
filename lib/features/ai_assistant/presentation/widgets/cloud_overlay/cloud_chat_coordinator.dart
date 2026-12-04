@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../../services/ai_service.dart';
 import '../../../../../services/haptic_feedback_service.dart';
 import '../../../../../services/telemetry/telemetry_service.dart';
+import '../../../../../services/telemetry/assistant_telemetry.dart';
 import '../../../application/assistant_chat_service.dart';
 import '../../../data/ai_overlay_live_chat_service.dart';
 import '../../../data/assistant_history_repository.dart';
@@ -515,6 +516,7 @@ class CloudChatCoordinator extends ChangeNotifier {
       if (_isDisposed || _activeGenerationId != generationId) return;
 
       if (submission.access != null) {
+        _trackAccessRequested();
         _conversationId = submission.conversationId;
         _pendingAccess = submission.access;
         _pendingQuestion = prompt;
@@ -542,6 +544,7 @@ class CloudChatCoordinator extends ChangeNotifier {
       if (submission.changeProposal != null) {
         turn.assistantMessageId = submission.proposalMessageId;
         turn.changeProposal = submission.changeProposal;
+        _trackDraft('ai_assistant_draft_presented', turn);
         turn.proposalStatus = 'proposal_pending';
         turn.response = submission.changeProposal!.summary;
         notifyListeners();
@@ -591,7 +594,7 @@ class CloudChatCoordinator extends ChangeNotifier {
   }
 
   void resolvePermission(bool approved) {
-    if (_pendingAccess != null) {
+    if (_permissionPending && (!useLiveAi || _pendingAccess != null)) {
       unawaited(
         TelemetryService.instance.track(
           'ai_assistant_data_access_decided',
@@ -607,6 +610,27 @@ class CloudChatCoordinator extends ChangeNotifier {
     } else {
       _resolveDemoPermission(approved);
     }
+  }
+
+  void _trackAccessRequested() {
+    unawaited(
+      TelemetryService.instance.track(
+        'ai_assistant_data_access_requested',
+        properties: {'mode': useLiveAi ? 'live' : 'demo'},
+      ),
+    );
+  }
+
+  void _trackDraft(String event, AiChatTurn turn) {
+    unawaited(
+      TelemetryService.instance.track(
+        event,
+        properties: AssistantTelemetry.draftProperties(
+          contentType: turn.changeProposal?.payload.type,
+          operation: turn.changeProposal?.operation.name,
+        ),
+      ),
+    );
   }
 
   void _trackPromptSent(
@@ -757,6 +781,7 @@ class CloudChatCoordinator extends ChangeNotifier {
         final turn = _chatTurns.last;
         turn.assistantMessageId = messageId;
         turn.changeProposal = proposal;
+        _trackDraft('ai_assistant_draft_presented', turn);
         turn.proposalStatus = 'proposal_pending';
         notifyListeners();
       },
@@ -797,17 +822,10 @@ class CloudChatCoordinator extends ChangeNotifier {
       if (_isDisposed || message == null) return;
       turn.proposalStatus = approved ? 'proposal_applied' : 'proposal_rejected';
       turn.response = message;
-      if (approved) {
-        unawaited(
-          TelemetryService.instance.track(
-            'ai_assistant_draft_applied',
-            properties: {
-              'content_type': turn.changeProposal?.payload.type ?? 'unknown',
-              'operation': turn.changeProposal?.operation.name ?? 'unknown',
-            },
-          ),
-        );
-      }
+      _trackDraft(
+        approved ? 'ai_assistant_draft_applied' : 'ai_assistant_draft_rejected',
+        turn,
+      );
     } catch (error) {
       if (!_isDisposed) {
         turn.response = '${turn.changeProposal?.summary ?? ''}\n\n$error';
@@ -829,6 +847,7 @@ class CloudChatCoordinator extends ChangeNotifier {
     final gate = Completer<bool>();
     _additionalAccessGate = gate;
     _pendingAccess = access;
+    _trackAccessRequested();
     _pendingQuestion = question;
     _permissionPending = true;
     _showPermissionBadge = true;
@@ -980,6 +999,7 @@ class CloudChatCoordinator extends ChangeNotifier {
 
   void requestDemoPermission() {
     if (useLiveAi || !_isGenerating || _chatTurns.isEmpty) return;
+    _trackAccessRequested();
     // Invalidate delayed demo startup work before changing the state. Otherwise
     // a fast approval can make an old startup callback look current again.
     ++_activeGenerationId;

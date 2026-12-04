@@ -367,7 +367,12 @@ class ManualTrainingPlanRepository {
     String planId, {
     Set<int> deleteRoutineLocalIds = const {},
   }) async {
-    await _db.transaction(() async {
+    final deletedKind = await _db.transaction(() async {
+      final plan =
+          await (_db.select(_db.trainingPlans)
+                ..where((t) => t.id.equals(planId) & t.deletedAt.isNull()))
+              .getSingleOrNull();
+      if (plan == null) return null;
       final today = _day(DateTime.now());
       await (_db.update(
         _db.trainingPlanActivations,
@@ -411,7 +416,13 @@ class ManualTrainingPlanRepository {
           _db.routines,
         )..where((t) => t.localId.equals(localId))).go();
       }
+      return plan.kind;
     });
+    if (deletedKind != null) {
+      unawaited(
+        TelemetryService.instance.trackTrainingPlanDeleted(kind: deletedKind),
+      );
+    }
   }
 
   Future<List<db.TrainingPlanRevision>> revisions(String planId) =>

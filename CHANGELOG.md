@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [1.8.0-beta.1] - 2026-12-02
 
 ### Added
+- Added privacy-limited telemetry for curated training library views and saves, training plan deletion, and AI assistant data-access requests and draft outcomes.
 - Added training plan deletion from the plan menu, with optional permanent deletion of exclusive associated routines while preserving workout history and keeping routines shared with other plans.
 - Added an offline library of curated training templates, with a test plan and two routines. Preview and save editable copies, with source identity retained in backups, a full-width discovery entry in the workout hub, AppBar filter chips with active-state highlighting, 1-click plan activation after saving, and smooth collapsible routine previews matching routine editor card alignment.
 - Added a Reps / Rep Range selector (`PlatformAdaptivePopupMenu`) on routine exercise rep headers with dual `min` / `max` inputs in edit mode, compact `min-max` display in view mode, and preserved rep-range bounds when toggling between modes before saving.
