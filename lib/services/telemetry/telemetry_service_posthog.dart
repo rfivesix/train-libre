@@ -14,8 +14,15 @@ import 'package:uuid/uuid.dart';
 import 'telemetry_service.dart';
 
 /// PostHog EU TelemetryService implementation with strict opt-in,
-/// IP anonymization, 2-ID strategy (DAU/MAU vs in-app events), and no PII capture.
+/// IP anonymization and separated identifiers. Explicitly submitted feedback
+/// reports may contain personal or health data.
 class PostHogTelemetryService implements TelemetryService {
+  PostHogTelemetryService({this.feedbackClient, this.feedbackDistinctId});
+
+  @visibleForTesting
+  final http.Client? feedbackClient;
+  @visibleForTesting
+  final Future<String> Function()? feedbackDistinctId;
   static const String _prefOptInKey = 'telemetry_opt_in';
   static const String _prefDeviceIdKey = 'telemetry_persistent_device_id';
   static const String _prefFoodLogCountKey = 'telemetry_daily_food_count';
@@ -886,6 +893,90 @@ class PostHogTelemetryService implements TelemetryService {
         ...?diagnosticsSummary,
       },
     );
+  }
+
+  @override
+  Future<bool> sendFeedbackReport({
+    required String reportText,
+    required List<String> includedSections,
+    required int userNoteLength,
+    required Map<String, dynamic> reportProperties,
+  }) async {
+    if (!_optedIn || reportText.isEmpty) return false;
+    String distinctId;
+    try {
+      if (feedbackDistinctId == null && !_sdkConfigured) return false;
+      distinctId =
+          await (feedbackDistinctId?.call() ?? Posthog().getDistinctId());
+    } catch (_) {
+      return false;
+    }
+    if (!_optedIn || distinctId.trim().isEmpty) return false;
+    final now = DateTime.now().toUtc().toIso8601String();
+    final eventId = const Uuid().v7();
+    final body = jsonEncode({
+      'created_at': now,
+      'batch': [
+        {
+          'event': 'feedback_report_submitted',
+          'uuid': eventId,
+          'distinct_id': distinctId,
+          'timestamp': now,
+          'options': {'process_person_profile': false},
+          'properties': {
+            for (final entry in reportProperties.entries)
+              if (entry.key.startsWith('diag_') ||
+                  entry.key.startsWith('perf_') ||
+                  const {
+                    'user_note',
+                    'report_generated_at',
+                    'app_version',
+                    'build_number',
+                    'platform',
+                    'os_version',
+                  }.contains(entry.key))
+                entry.key: entry.value,
+            ..._privacyProperties,
+            'submission_method': 'posthog_direct',
+            'included_sections': includedSections,
+            'has_user_note': userNoteLength > 0,
+            'user_note_length': userNoteLength,
+          },
+        },
+      ],
+    });
+    // Leave room for server-side metadata. Never silently truncate a report.
+    if (utf8.encode(body).length > 850000) return false;
+    final client = feedbackClient ?? http.Client();
+    try {
+      final response = await client
+          .post(
+            Uri.parse('$_postHogEuHost/i/v1/analytics/events'),
+            headers: {
+              'Authorization': 'Bearer $_defaultApiKey',
+              'Content-Type': 'application/json',
+              'User-Agent': 'train-libre-feedback/1.0',
+              'PostHog-Sdk-Info': 'train-libre-feedback/1.0',
+              'PostHog-Request-Id': const Uuid().v4(),
+              'PostHog-Attempt': '1',
+              'PostHog-Request-Timestamp': now,
+            },
+            body: body,
+          )
+          .timeout(const Duration(seconds: 20));
+      if (response.statusCode != 200) return false;
+      final decoded = jsonDecode(response.body);
+      final result = decoded is Map ? decoded['results'] : null;
+      final event = result is Map ? result[eventId] : null;
+      return event is Map &&
+          (event['result'] == 'ok' ||
+              (event['result'] == 'warning' &&
+                  event['details'] == 'person_processing_disabled'));
+    } catch (_) {
+      return false;
+    } finally {
+      if (feedbackClient == null) client.close();
+    }
   }
 
   @override

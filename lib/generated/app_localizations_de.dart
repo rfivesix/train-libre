@@ -1731,7 +1731,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get feedbackReportIncludeUserNote => 'Benutzernotiz';
 
   @override
-  String get feedbackReportGeneratePreview => 'Vorschau erzeugen';
+  String get feedbackReportGeneratePreview => 'Vorschau anzeigen';
+
+  @override
+  String get feedbackReportHidePreview => 'Vorschau ausblenden';
 
   @override
   String get feedbackReportPreviewTitle => 'Vorschau';
@@ -9469,7 +9472,25 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get feedbackReportDirectSent =>
-      'Diagnosebericht direkt an den Entwickler gesendet. Vielen Dank!';
+      'PostHog hat den Bericht angenommen. Vielen Dank!';
+
+  @override
+  String get feedbackReportConfirmTitle => 'Diagnosebericht senden?';
+
+  @override
+  String get feedbackReportConfirmBody =>
+      'Der gesamte angezeigte Bericht kann persönliche Angaben und Gesundheitsdaten enthalten. Mit deiner Zustimmung wird er über PostHog an den Entwickler übermittelt, damit dieser dein Problem untersuchen kann. Bitte prüfe die Vorschau und vermeide Namen, Adressen, Kontaktdaten und andere persönliche Angaben in deiner Notiz. Der Versand ist freiwillig.';
+
+  @override
+  String get feedbackReportConfirmSend => 'Ich stimme zu und sende';
+
+  @override
+  String get feedbackReportDirectFailed =>
+      'Der Versand konnte nicht bestätigt werden. Der Bericht bleibt verfügbar. Prüfe deine Verbindung oder nutze Kopieren, Speichern, Teilen oder E-Mail. Ein sehr großer Bericht kann nicht direkt gesendet werden.';
+
+  @override
+  String get feedbackReportPolicyDisclosure =>
+      'Ein Diagnosebericht kann freiwillig und nur nach ausdrücklicher Bestätigung für jeden einzelnen Versand vollständig über PostHog an den Entwickler übermittelt werden. Die Vorschau einschließlich einer gewählten Notiz kann persönliche Angaben und Gesundheitsdaten enthalten und dient der Untersuchung von Problemen. Vor dem Versand können Sie die Auswahl und den Inhalt prüfen oder abbrechen.';
 
   @override
   String get feedbackReportDirectSend => 'Direkt an den Entwickler senden';

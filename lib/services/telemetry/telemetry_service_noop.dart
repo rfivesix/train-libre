@@ -199,6 +199,14 @@ class NoOpTelemetryService implements TelemetryService {
   }) async {}
 
   @override
+  Future<bool> sendFeedbackReport({
+    required String reportText,
+    required List<String> includedSections,
+    required int userNoteLength,
+    required Map<String, dynamic> reportProperties,
+  }) async => false;
+
+  @override
   Future<void> trackPerformanceStall({
     required Map<String, dynamic> properties,
   }) async {}

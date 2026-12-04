@@ -1,7 +1,7 @@
 # Charte de confidentialité pour l'application mobile « Train Libre » et le site web
 
-**Version 1.9**<br>
-**En date du : 30 octobre 2026**
+**Version 1.10**<br>
+**En date du : 4 décembre 2026**
 
 Cette charte de confidentialité vous informe conformément aux articles 13 et 14 du Règlement Général sur la Protection des Données (RGPD) du traitement des données à caractère personnel et des données relatives à la santé dans l'application mobile « Train Libre » ainsi que lors de votre visite sur ce site web.
 
@@ -102,6 +102,8 @@ Vous pouvez créer et partager des sauvegardes ou exports, et activer des sauveg
 Les statistiques sont désactivées par défaut. Lorsqu’elles sont activées, l’application utilise le point d’entrée PostHog EU pour des événements pseudonymes. Ceux-ci peuvent inclure des identifiants techniques, le contexte de l’application et de l’appareil, l’utilisation des écrans et fonctions, des nombres exacts d’exercices et leur durée, le nombre d’entrées alimentaires, l’état des requêtes d’IA et des indicateurs issus de fonctions liées à la nutrition ou au poids. Même sans nom, ces événements peuvent être personnels ou liés à la santé. L’application configure des options liées à l’IP et à la géolocalisation, mais le traitement réseau et serveur dépend également de la configuration du service.
 
 Vous pouvez désactiver les futurs envois dans les réglages. La commande d’effacement réinitialise les identifiants et compteurs locaux et tente une demande d’effacement ; elle ne confirme pas l’effacement côté serveur et peut ne pas couvrir les identifiants antérieurs ou les sauvegardes. Contactez feedback@schotte.me pour obtenir de l’aide. Les rapports de diagnostic peuvent aussi être partagés par les moyens que vous choisissez ; leur envoi direct à PostHog nécessite l’activation des statistiques. Vérifiez le contenu et le destinataire avant le partage. La conservation, les accords de sous-traitance, les lieux d’hébergement et les transferts internationaux doivent être confirmés à partir de la configuration et des accords actuels du service.
+
+Un rapport de diagnostic peut être envoyé volontairement en intégralité au développeur via PostHog, uniquement après confirmation explicite pour chaque envoi. L’aperçu, y compris une note facultative, peut contenir des informations personnelles et des données de santé et sert à examiner les problèmes. Vous pouvez vérifier le contenu sélectionné ou annuler avant l’envoi.
 
 ## 7. Vos droits (RGPD)
 

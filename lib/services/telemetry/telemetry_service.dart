@@ -767,13 +767,22 @@ abstract class TelemetryService {
     required bool isPriorOnly,
   });
 
-  /// Event 11: feedback_report_submitted (Voluntary diagnostic report submission, ZERO PII)
+  /// Metadata about sharing a report; this method never includes its text.
   Future<void> trackFeedbackReportSubmitted({
     required List<String> includedSections,
     required bool hasUserNote,
     required int userNoteLength,
     required String submissionMethod,
     Map<String, dynamic>? diagnosticsSummary,
+  });
+
+  /// Sends the explicitly approved preview. True means PostHog accepted the
+  /// event; false leaves the report available for a manual retry or export.
+  Future<bool> sendFeedbackReport({
+    required String reportText,
+    required List<String> includedSections,
+    required int userNoteLength,
+    required Map<String, dynamic> reportProperties,
   });
 
   /// Event 8: performance_stall

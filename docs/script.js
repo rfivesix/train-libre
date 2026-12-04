@@ -165,8 +165,8 @@
       tos_p4_t: "4. Open Source Governing",
 
       // LEGAL & PRIVACY (Verbatim from assets/legal/privacy_policy.md)
-      legal_version: "Version 1.9",
-      legal_date: "30. Oktober 2026 / October 30, 2026",
+      legal_version: "Version 1.10",
+      legal_date: "4. Dezember 2026 / December 4, 2026",
 
       // Legal Notice (English)
       imp_angaben: "Information according to § 5 DDG:",
@@ -408,8 +408,8 @@
       tos_p4_t: "4. Open-Source-Regelung",
 
       // LEGAL & PRIVACY (Verbatim from assets/legal/privacy_policy.md)
-      legal_version: "Version 1.9",
-      legal_date: "30. Oktober 2026 / October 30, 2026",
+      legal_version: "Version 1.10",
+      legal_date: "4. Dezember 2026 / December 4, 2026",
 
       // Impressum (Deutsch)
       imp_angaben: "Angaben gemäß § 5 DDG:",
@@ -647,8 +647,8 @@
       "tos_p2_t": "2. Exclusion de garantie / Garantie « en l'état »",
       "tos_p3_t": "3. Autonomie des données",
       "tos_p4_t": "4. Licence open source",
-      "legal_version": "Version 1.9",
-      "legal_date": "30 octobre 2026",
+      "legal_version": "Version 1.10",
+      "legal_date": "4 décembre 2026",
       "imp_angaben": "Informations conformément à l'article 5 de la loi DDG Allemande :",
       "imp_service_provider": "Prestataire de services / Responsable de l'application Train Libre :",
       "imp_name": "Richard Georg Schotte",
@@ -881,8 +881,8 @@
       "tos_p2_t": "2. Esclusione di garanzia / Garanzia «così com'è»",
       "tos_p3_t": "3. Autonomia dei dati",
       "tos_p4_t": "4. Licenza open source",
-      "legal_version": "Versione 1.9",
-      "legal_date": "30 ottobre 2026",
+      "legal_version": "Versione 1.10",
+      "legal_date": "4 dicembre 2026",
       "imp_angaben": "Informazioni ai sensi dell'art. 5 della legge tedesca DDG:",
       "imp_service_provider": "Fornitore di servizi / Responsabile dell'applicazione Train Libre:",
       "imp_name": "Richard Georg Schotte",
@@ -1088,8 +1088,8 @@
       "tos_p2_t": "2. 免責事項／現状有姿（As-Is）の保証否認",
       "tos_p3_t": "3. データの自主性",
       "tos_p4_t": "4. オープンソースによる統治",
-      "legal_version": "バージョン 1.9",
-      "legal_date": "2026年10月30日",
+      "legal_version": "バージョン 1.10",
+      "legal_date": "2026年12月4日",
       "imp_angaben": "ドイツDDG法第5条に基づく情報：",
       "imp_service_provider": "サービスプロバイダー/Train Libreアプリ責任者：",
       "imp_name": "Richard Georg Schotte",

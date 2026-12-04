@@ -1741,7 +1741,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get feedbackReportIncludeUserNote => 'Remarque utilisateur';
 
   @override
-  String get feedbackReportGeneratePreview => 'Générer un aperçu';
+  String get feedbackReportGeneratePreview => 'Afficher l’aperçu';
+
+  @override
+  String get feedbackReportHidePreview => 'Masquer l’aperçu';
 
   @override
   String get feedbackReportPreviewTitle => 'Aperçu';
@@ -9545,7 +9548,25 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get feedbackReportDirectSent =>
-      'Rapport de diagnostic envoyé directement au développeur. Merci !';
+      'PostHog a accepté le rapport. Merci !';
+
+  @override
+  String get feedbackReportConfirmTitle => 'Envoyer le rapport de diagnostic ?';
+
+  @override
+  String get feedbackReportConfirmBody =>
+      'L’ensemble de l’aperçu peut contenir des informations personnelles et des données de santé. Avec votre accord, il sera envoyé au développeur via PostHog pour examiner votre problème. Vérifiez l’aperçu et évitez les noms, adresses, coordonnées et autres informations personnelles dans votre note. L’envoi est facultatif.';
+
+  @override
+  String get feedbackReportConfirmSend => 'Je consens et envoie';
+
+  @override
+  String get feedbackReportDirectFailed =>
+      'La réception n’a pas pu être confirmée. Votre rapport reste disponible. Vérifiez votre connexion ou utilisez copier, enregistrer, partager ou e-mail. Les rapports très volumineux ne peuvent pas être envoyés directement.';
+
+  @override
+  String get feedbackReportPolicyDisclosure =>
+      'Un rapport de diagnostic peut être envoyé volontairement en intégralité au développeur via PostHog, uniquement après confirmation explicite pour chaque envoi. L’aperçu, y compris une note facultative, peut contenir des informations personnelles et des données de santé et sert à examiner les problèmes. Vous pouvez vérifier le contenu sélectionné ou annuler avant l’envoi.';
 
   @override
   String get feedbackReportDirectSend => 'Envoyer directement au développeur';

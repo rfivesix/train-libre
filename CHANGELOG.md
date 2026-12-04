@@ -20,6 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Added ongoing-symptom actions and a filterable wellbeing history, plus local backup and restore, database migration, translations and a user guide.
 
 ### Changed
+- Updated the feedback screen with an expanding note, settings-style section switches, a live optional preview and immediately available sharing actions; direct sending is shown only when telemetry is enabled. Updated the privacy policy version to 1.10.
 - Overhauled the offline curated training library (`curated_programs.dart` and `CuratedRoutinePreview`) with 6 evidence-based training plans (2-day Minimalist Full Body, 3-day Full Body Foundations, 3-day Dumbbell Home, 4-day Upper/Lower, 5-day Upper/Lower/PPL hybrid, and 6-day Push/Pull/Legs) and 23 descriptively named routines (`Full Body · Squat & Bench`, `Upper · Bench & Rows`, `Push · Chest & Triceps`, etc.) featuring non-redundant exercise selection, realistic warm-ups, differentiated RIR targets (1–2 RIR), stretched-position coverage, and concise per-exercise coaching cues displayed in both previews and saved routines.
 - Added scroll indicators to the Workout hub, training plans, routines and curated template discovery and previews, as well as exercise history, recent and favorite foods, the PR Dashboard, Settings, About and its library licenses, Legal, and the Nutrition hub; indicators appear while scrolling and fade out afterward.
 - Reduced work while scrolling curated templates by building list entries on demand and allowing the body illustrations to be raster-cached.
@@ -36,6 +37,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Updated Flutter dependency versions and generated documentation navigation.
 
 ### Fixed
+- Restored structured PostHog feedback fields, including the selected user note, complete diagnostics and performance metrics from the reviewed preview.
+- Fixed direct feedback submissions rejected by PostHog because the request omitted its required creation timestamp.
+- Send the complete reviewed feedback preview, including its selected note and diagnostics, only after an explicit per-submission confirmation, with localized privacy disclosures and truthful delivery status.
 - Preserved historical training plan days and linked workouts after deactivation or plan deletion, and improved diary workout names, navigation and card spacing.
 - Restored card morph transitions when opening curated training plans and routines, including routines inside a plan preview.
 - Corrected initial content spacing in curated template and routine previews, aligned the diary overview with the Workout hub, and fixed the scroll indicator's top position in recent and favorite foods.

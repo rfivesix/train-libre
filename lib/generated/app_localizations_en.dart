@@ -1723,7 +1723,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feedbackReportIncludeUserNote => 'User note';
 
   @override
-  String get feedbackReportGeneratePreview => 'Generate preview';
+  String get feedbackReportGeneratePreview => 'Show preview';
+
+  @override
+  String get feedbackReportHidePreview => 'Hide preview';
 
   @override
   String get feedbackReportPreviewTitle => 'Preview';
@@ -9394,7 +9397,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get feedbackReportDirectSent =>
-      'Diagnostic report sent directly to the developer. Thank you!';
+      'PostHog accepted the report. Thank you!';
+
+  @override
+  String get feedbackReportConfirmTitle => 'Send diagnostic report?';
+
+  @override
+  String get feedbackReportConfirmBody =>
+      'The entire preview may contain personal information and health data. With your consent it will be sent through PostHog to the developer to investigate your issue. Review the preview and avoid names, addresses, contact details and other personal information in your note. Sending is voluntary.';
+
+  @override
+  String get feedbackReportConfirmSend => 'I consent and send';
+
+  @override
+  String get feedbackReportDirectFailed =>
+      'Delivery could not be confirmed. Your report remains available. Check your connection or use copy, save, share or email. Very large reports cannot be sent directly.';
+
+  @override
+  String get feedbackReportPolicyDisclosure =>
+      'A diagnostic report may be sent voluntarily in full through PostHog to the developer only after explicit confirmation for each submission. The preview, including an optional note, may contain personal information and health data and is used to investigate issues. You can review the selected content or cancel before sending.';
 
   @override
   String get feedbackReportDirectSend => 'Send directly to the developer';

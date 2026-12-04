@@ -6,6 +6,8 @@ import 'package:train_libre/features/feedback_report/application/feedback_report
 import 'package:train_libre/features/feedback_report/domain/feedback_report_builder.dart';
 import 'package:train_libre/features/feedback_report/presentation/feedback_report_screen.dart';
 import 'package:train_libre/generated/app_localizations.dart';
+import 'package:train_libre/widgets/common/app_info_row.dart';
+import 'package:train_libre/widgets/common/app_button.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -52,15 +54,17 @@ FeedbackReportBuilder _builder() {
 
 Future<String> _previewText(WidgetTester tester) async {
   final previewFinder = find.byKey(const Key('feedback_report_preview_text'));
-  final preview = tester.widget<SelectableText>(previewFinder);
-  return preview.data ?? preview.textSpan!.toPlainText();
+  return tester.widget<AppInfoRow>(previewFinder).subtitle!;
 }
 
 Future<void> _tapGeneratePreview(WidgetTester tester) async {
   final button = find.byKey(
     const Key('feedback_report_generate_preview_button'),
   );
-  await tester.tap(button);
+  if (tester.widget<AppButton>(button).label == 'Show preview') {
+    await tester.tap(button);
+  }
+  await tester.pump(const Duration(milliseconds: 300));
   await tester.pumpAndSettle();
 }
 

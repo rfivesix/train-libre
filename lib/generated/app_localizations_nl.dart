@@ -1734,7 +1734,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get feedbackReportIncludeUserNote => 'Notitie van gebruiker';
 
   @override
-  String get feedbackReportGeneratePreview => 'Voorbeeld maken';
+  String get feedbackReportGeneratePreview => 'Voorbeeld tonen';
+
+  @override
+  String get feedbackReportHidePreview => 'Voorbeeld verbergen';
 
   @override
   String get feedbackReportPreviewTitle => 'Voorbeeld';
@@ -9487,7 +9490,25 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get feedbackReportDirectSent =>
-      'Diagnoserapport rechtstreeks naar de ontwikkelaar verzonden. Bedankt!';
+      'PostHog heeft het rapport ontvangen. Bedankt!';
+
+  @override
+  String get feedbackReportConfirmTitle => 'Diagnoserapport verzenden?';
+
+  @override
+  String get feedbackReportConfirmBody =>
+      'De volledige voorvertoning kan persoonlijke informatie en gezondheidsgegevens bevatten. Met je toestemming wordt deze via PostHog naar de ontwikkelaar gestuurd om je probleem te onderzoeken. Controleer de voorvertoning en vermijd namen, adressen, contactgegevens en andere persoonlijke informatie in je notitie. Verzenden is vrijwillig.';
+
+  @override
+  String get feedbackReportConfirmSend => 'Ik stem toe en verzend';
+
+  @override
+  String get feedbackReportDirectFailed =>
+      'Ontvangst kon niet worden bevestigd. Je rapport blijft beschikbaar. Controleer je verbinding of gebruik kopiëren, opslaan, delen of e-mail. Zeer grote rapporten kunnen niet direct worden verzonden.';
+
+  @override
+  String get feedbackReportPolicyDisclosure =>
+      'Een diagnoserapport kan vrijwillig en volledig via PostHog naar de ontwikkelaar worden verzonden, uitsluitend na uitdrukkelijke bevestiging bij elke verzending. De voorvertoning, inclusief een eventuele notitie, kan persoonlijke informatie en gezondheidsgegevens bevatten en wordt gebruikt om problemen te onderzoeken. Je kunt de geselecteerde inhoud controleren of annuleren voordat je verzendt.';
 
   @override
   String get feedbackReportDirectSend =>

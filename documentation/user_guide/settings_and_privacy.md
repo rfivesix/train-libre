@@ -12,8 +12,8 @@ Find the app tour, send a diagnostic report, manage optional usage statistics, r
 1. In **Profile > Settings**, under **Support / About**, tap **Send feedback**.
 2. In **Feedback report**, optionally enter a note describing what happened and what you expected.
 3. Under **Include in report**, switch off any sections you do not want to include: **Adaptive nutrition diagnostics**, **Backup / restore diagnostics**, **Performance log (frame timings)**, or **User note**.
-4. Tap **Generate preview** and review the report. Nothing is sent automatically.
-5. Choose **Copy**, **Save**, **Share**, or **Email**. Email opens a draft addressed to the developer so you can review or edit it before sending. **Send directly to developer** requires **Share pseudonymised usage statistics** to be enabled; otherwise, use one of the other options.
+4. Tap **Show preview** to review the current report. The preview updates when you change the note or selected sections; nothing is sent automatically.
+5. Choose **Copy**, **Save**, **Share**, or **Email**. Email opens a draft addressed to the developer so you can review or edit it before sending. **Send directly to developer** requires **Share pseudonymised usage statistics** to be enabled. It sends the selected report contents as structured fields through PostHog only after you confirm the warning for that submission; otherwise, use one of the other options. The available actions use the latest note and section selections even if the preview is hidden.
 
 The preview shows what will be included. Reports can contain app and device details, selected diagnostic information, and your note. Copying, saving, sharing, and emailing are actions you control; review the preview before using them.
 
@@ -23,7 +23,7 @@ The preview shows what will be included. Reports can contain app and device deta
 2. Turn the switch on or off. The setting is optional and can be changed later.
 3. To request deletion of telemetry identifiers and past telemetry data, tap **Delete telemetry data**, review the confirmation, and choose **Delete data now**. This resets local telemetry identifiers and counters and sends a deletion request to the PostHog server in the EU. It does not delete your workouts, food logs, or other app records.
 
-The app describes this telemetry as pseudonymised usage information, such as screen views, feature use, and error reports, without names, email addresses, or personal or health records. See **Privacy Policy** in the Legal screen for the full privacy terms.
+Usage events may include pseudonymous technical and health-related indicators. A directly submitted feedback report can additionally contain personal or health information in its selected preview. See **Privacy Policy** in the Legal screen for the full privacy terms.
 
 ## Review app and legal information
 

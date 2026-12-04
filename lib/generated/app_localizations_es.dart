@@ -1738,7 +1738,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get feedbackReportIncludeUserNote => 'Nota del usuario';
 
   @override
-  String get feedbackReportGeneratePreview => 'Generar vista previa';
+  String get feedbackReportGeneratePreview => 'Mostrar vista previa';
+
+  @override
+  String get feedbackReportHidePreview => 'Ocultar vista previa';
 
   @override
   String get feedbackReportPreviewTitle => 'Vista previa';
@@ -9548,7 +9551,25 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get feedbackReportDirectSent =>
-      'Informe de diagnóstico enviado directamente al desarrollador. ¡Gracias!';
+      'PostHog ha aceptado el informe. ¡Gracias!';
+
+  @override
+  String get feedbackReportConfirmTitle => '¿Enviar informe de diagnóstico?';
+
+  @override
+  String get feedbackReportConfirmBody =>
+      'La vista previa completa puede contener información personal y datos de salud. Con tu consentimiento se enviará al desarrollador mediante PostHog para investigar el problema. Revisa la vista previa y evita nombres, direcciones, datos de contacto y otra información personal en tu nota. El envío es voluntario.';
+
+  @override
+  String get feedbackReportConfirmSend => 'Acepto y envío';
+
+  @override
+  String get feedbackReportDirectFailed =>
+      'No se pudo confirmar la recepción. El informe sigue disponible. Comprueba la conexión o usa copiar, guardar, compartir o correo electrónico. Los informes muy grandes no se pueden enviar directamente.';
+
+  @override
+  String get feedbackReportPolicyDisclosure =>
+      'El informe de diagnóstico puede enviarse voluntariamente y completo al desarrollador mediante PostHog solo tras una confirmación expresa para cada envío. La vista previa, incluida una nota opcional, puede contener información personal y datos de salud y se utiliza para investigar problemas. Puedes revisar el contenido seleccionado o cancelar antes de enviarlo.';
 
   @override
   String get feedbackReportDirectSend => 'Enviar directamente al desarrollador';

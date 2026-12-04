@@ -1731,7 +1731,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get feedbackReportIncludeUserNote => 'Nota per l\'utente';
 
   @override
-  String get feedbackReportGeneratePreview => 'Genera anteprima';
+  String get feedbackReportGeneratePreview => 'Mostra anteprima';
+
+  @override
+  String get feedbackReportHidePreview => 'Nascondi anteprima';
 
   @override
   String get feedbackReportPreviewTitle => 'Anteprima';
@@ -9517,7 +9520,25 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get feedbackReportDirectSent =>
-      'Rapporto diagnostico inviato direttamente allo sviluppatore. Grazie!';
+      'PostHog ha accettato il rapporto. Grazie!';
+
+  @override
+  String get feedbackReportConfirmTitle => 'Inviare il rapporto diagnostico?';
+
+  @override
+  String get feedbackReportConfirmBody =>
+      'L’intera anteprima può contenere informazioni personali e dati sanitari. Con il tuo consenso sarà inviata allo sviluppatore tramite PostHog per esaminare il problema. Controlla l’anteprima ed evita nomi, indirizzi, recapiti e altre informazioni personali nella nota. L’invio è facoltativo.';
+
+  @override
+  String get feedbackReportConfirmSend => 'Acconsento e invio';
+
+  @override
+  String get feedbackReportDirectFailed =>
+      'Impossibile confermare la ricezione. Il rapporto resta disponibile. Controlla la connessione oppure usa copia, salva, condividi o email. Rapporti molto grandi non possono essere inviati direttamente.';
+
+  @override
+  String get feedbackReportPolicyDisclosure =>
+      'Un rapporto diagnostico può essere inviato volontariamente per intero allo sviluppatore tramite PostHog solo dopo una conferma esplicita per ogni invio. L’anteprima, inclusa un’eventuale nota, può contenere informazioni personali e dati sanitari ed è usata per esaminare i problemi. Puoi controllare il contenuto selezionato o annullare prima dell’invio.';
 
   @override
   String get feedbackReportDirectSend => 'Invia direttamente allo sviluppatore';

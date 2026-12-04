@@ -1724,7 +1724,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get feedbackReportIncludeUserNote => 'Användaranteckning';
 
   @override
-  String get feedbackReportGeneratePreview => 'Skapa förhandsvisning';
+  String get feedbackReportGeneratePreview => 'Visa förhandsgranskning';
+
+  @override
+  String get feedbackReportHidePreview => 'Dölj förhandsgranskning';
 
   @override
   String get feedbackReportPreviewTitle => 'Förhandsvisning';
@@ -9421,7 +9424,25 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get feedbackReportDirectSent =>
-      'Diagnosrapport skickad direkt till utvecklaren. Tack!';
+      'PostHog har tagit emot rapporten. Tack!';
+
+  @override
+  String get feedbackReportConfirmTitle => 'Skicka diagnosrapport?';
+
+  @override
+  String get feedbackReportConfirmBody =>
+      'Hela förhandsgranskningen kan innehålla personuppgifter och hälsodata. Med ditt samtycke skickas den via PostHog till utvecklaren för att undersöka problemet. Granska innehållet och undvik namn, adresser, kontaktuppgifter och andra personuppgifter i din anteckning. Det är frivilligt att skicka.';
+
+  @override
+  String get feedbackReportConfirmSend => 'Jag samtycker och skickar';
+
+  @override
+  String get feedbackReportDirectFailed =>
+      'Mottagandet kunde inte bekräftas. Rapporten finns kvar. Kontrollera anslutningen eller använd kopiera, spara, dela eller e-post. Mycket stora rapporter kan inte skickas direkt.';
+
+  @override
+  String get feedbackReportPolicyDisclosure =>
+      'En diagnosrapport kan frivilligt skickas i sin helhet till utvecklaren via PostHog, endast efter uttrycklig bekräftelse vid varje sändning. Förhandsgranskningen, inklusive en valfri anteckning, kan innehålla personuppgifter och hälsodata och används för att undersöka problem. Du kan granska det valda innehållet eller avbryta före sändning.';
 
   @override
   String get feedbackReportDirectSend => 'Skicka direkt till utvecklaren';

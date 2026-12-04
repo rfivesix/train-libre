@@ -1698,7 +1698,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get feedbackReportIncludeUserNote => 'ユーザーメモ';
 
   @override
-  String get feedbackReportGeneratePreview => 'プレビューの生成';
+  String get feedbackReportGeneratePreview => 'プレビューを表示';
+
+  @override
+  String get feedbackReportHidePreview => 'プレビューを非表示';
 
   @override
   String get feedbackReportPreviewTitle => 'プレビュー';
@@ -9059,7 +9062,25 @@ class AppLocalizationsJa extends AppLocalizations {
       '直接送信には仮名化された利用統計を有効にする必要があります。設定で有効にするか、メールまたは共有を利用してください。';
 
   @override
-  String get feedbackReportDirectSent => '診断レポートを開発者に直接送信しました。ありがとうございます！';
+  String get feedbackReportDirectSent => 'PostHogがレポートを受け付けました。ありがとうございます。';
+
+  @override
+  String get feedbackReportConfirmTitle => '診断レポートを送信しますか？';
+
+  @override
+  String get feedbackReportConfirmBody =>
+      'プレビュー全体には個人情報や健康データが含まれる場合があります。同意すると、問題を調査するためPostHogを通じて開発者に送信されます。プレビューを確認し、メモには氏名、住所、連絡先などの個人情報を記載しないでください。送信は任意です。';
+
+  @override
+  String get feedbackReportConfirmSend => '同意して送信';
+
+  @override
+  String get feedbackReportDirectFailed =>
+      '受信を確認できませんでした。レポートは引き続き利用できます。接続を確認するか、コピー、保存、共有、メールをご利用ください。非常に大きなレポートは直接送信できません。';
+
+  @override
+  String get feedbackReportPolicyDisclosure =>
+      '診断レポートは任意で、送信のたびに明示的に確認した場合に限り、PostHogを通じて全体が開発者に送信されます。任意のメモを含むプレビューには個人情報や健康データが含まれる場合があり、問題の調査に使用されます。送信前に選択した内容を確認するか、キャンセルできます。';
 
   @override
   String get feedbackReportDirectSend => '開発者に直接送信';

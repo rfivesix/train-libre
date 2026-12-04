@@ -3095,8 +3095,14 @@ abstract class AppLocalizations {
   /// No description provided for @feedbackReportGeneratePreview.
   ///
   /// In en, this message translates to:
-  /// **'Generate preview'**
+  /// **'Show preview'**
   String get feedbackReportGeneratePreview;
+
+  /// No description provided for @feedbackReportHidePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide preview'**
+  String get feedbackReportHidePreview;
 
   /// No description provided for @feedbackReportPreviewTitle.
   ///
@@ -16532,8 +16538,38 @@ abstract class AppLocalizations {
   /// No description provided for @feedbackReportDirectSent.
   ///
   /// In en, this message translates to:
-  /// **'Diagnostic report sent directly to the developer. Thank you!'**
+  /// **'PostHog accepted the report. Thank you!'**
   String get feedbackReportDirectSent;
+
+  /// No description provided for @feedbackReportConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send diagnostic report?'**
+  String get feedbackReportConfirmTitle;
+
+  /// No description provided for @feedbackReportConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The entire preview may contain personal information and health data. With your consent it will be sent through PostHog to the developer to investigate your issue. Review the preview and avoid names, addresses, contact details and other personal information in your note. Sending is voluntary.'**
+  String get feedbackReportConfirmBody;
+
+  /// No description provided for @feedbackReportConfirmSend.
+  ///
+  /// In en, this message translates to:
+  /// **'I consent and send'**
+  String get feedbackReportConfirmSend;
+
+  /// No description provided for @feedbackReportDirectFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery could not be confirmed. Your report remains available. Check your connection or use copy, save, share or email. Very large reports cannot be sent directly.'**
+  String get feedbackReportDirectFailed;
+
+  /// No description provided for @feedbackReportPolicyDisclosure.
+  ///
+  /// In en, this message translates to:
+  /// **'A diagnostic report may be sent voluntarily in full through PostHog to the developer only after explicit confirmation for each submission. The preview, including an optional note, may contain personal information and health data and is used to investigate issues. You can review the selected content or cancel before sending.'**
+  String get feedbackReportPolicyDisclosure;
 
   /// No description provided for @feedbackReportDirectSend.
   ///

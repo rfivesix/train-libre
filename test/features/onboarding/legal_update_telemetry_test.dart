@@ -32,7 +32,7 @@ class _Telemetry extends NoOpTelemetryService {
 void main() {
   Future<AppLocalizations> showScreen(WidgetTester tester, bool enabled) async {
     SharedPreferences.setMockInitialValues({
-      'acceptedLegalVersion': '1.8',
+      'acceptedLegalVersion': '1.9',
       TelemetryConsentPrompt.followUpDoneKey: true,
     });
     TelemetryService.instance = _Telemetry(enabled);
@@ -71,7 +71,7 @@ void main() {
     expect(find.text(l10n.telemetryConsentTitle), findsOneWidget);
     expect(
       (await SharedPreferences.getInstance()).getString('acceptedLegalVersion'),
-      '1.8',
+      '1.9',
     );
     await tester.ensureVisible(
       find.byKey(const Key('telemetry_consent_decline')),
