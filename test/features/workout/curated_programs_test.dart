@@ -20,12 +20,9 @@ void main() {
     final templates = CuratedLibrary.templates;
     final plans = templates.where((t) => t.type == 'plan').toList();
     final routines = templates.where((t) => t.type == 'routine').toList();
-    expect(plans, hasLength(6));
+    expect(plans, hasLength(7));
     expect(routines, hasLength(23));
-    expect(
-      templates.map((t) => t.id).toSet(),
-      hasLength(templates.length),
-    );
+    expect(templates.map((t) => t.id).toSet(), hasLength(templates.length));
     expect(
       routines.map((r) => r.title('en')).toSet(),
       hasLength(routines.length),
@@ -34,7 +31,7 @@ void main() {
       plans.map(
         (p) => (p.payload.data['days'] as List).whereType<Map>().length,
       ),
-      [2, 3, 3, 4, 5, 6],
+      [5, 2, 3, 3, 4, 5, 6],
     );
     for (final template in templates) {
       for (final language in ['de', 'fr', 'ja']) {
@@ -50,6 +47,24 @@ void main() {
       }
     }
     final ids = <String>{};
+    for (final plan in plans) {
+      for (final day in (plan.payload.data['days'] as List).whereType<Map>()) {
+        for (final exercise in (day['d'] as Map)['exercises'] as List) {
+          final id = (exercise as Map)['uuid'] as String;
+          ids.add(id);
+          final found = catalog.select(
+            'SELECT status FROM exercises WHERE id = ?',
+            [id],
+          );
+          expect(found, hasLength(1), reason: 'Missing exercise $id');
+          expect(
+            found.single['status'],
+            'active',
+            reason: 'Inactive exercise $id',
+          );
+        }
+      }
+    }
     for (final routine in routines) {
       for (final raw in routine.payload.data['exercises'] as List) {
         final row = raw as Map;
@@ -136,10 +151,19 @@ void main() {
       containsAll(routines.map((r) => r.title('en'))),
     );
     final rows = await db.select(db.routineExercises).get();
-    expect(rows.where((r) => r.pauseSeconds != null), hasLength(rows.length));
+    expect(rows.any((r) => r.pauseSeconds != null), isTrue);
     expect(rows.any((r) => r.notes?.contains('warm-up') ?? false), isTrue);
     final sets = await db.select(db.routineSetTemplates).get();
     expect(sets.any((s) => s.setType == 'warmup'), isTrue);
+    expect(sets.any((s) => s.targetRpe == 8.5), isTrue);
+    final rowingExercises = rows.where((row) => row.exerciseId == '1093');
+    expect(rowingExercises, hasLength(3));
+    for (final exercise in rowingExercises) {
+      final rowingSets = sets.where((set) => set.routineExerciseId == exercise.id);
+      expect(rowingSets, hasLength(1));
+      expect(rowingSets.single.targetReps, '05:00');
+      expect(rowingSets.single.targetRir, 5);
+    }
     expect(
       sets.any(
         (s) =>

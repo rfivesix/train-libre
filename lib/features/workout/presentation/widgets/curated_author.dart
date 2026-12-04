@@ -18,9 +18,7 @@ class CuratedAuthor extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isRfivesix = authorId == 'r56' || authorId == 'rfivesix';
-    final handle = isRfivesix
-        ? 'rfivesix'
-        : author.replaceFirst(RegExp(r'^@'), '');
+    final handle = author.replaceFirst(RegExp(r'^@'), '');
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [

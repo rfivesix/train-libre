@@ -1,4 +1,5 @@
 import '../../sharing/share_link_codec.dart';
+import 'curated_ff6_plan.dart';
 import 'curated_library.dart';
 
 // Evidence-based programming grounded in:
@@ -1570,6 +1571,7 @@ CuratedTemplate _plan(
 );
 
 List<CuratedTemplate> buildCuratedTemplates() => List.unmodifiable([
+  buildFf6Plan(),
   _plan(
     'minimalist-full-body-2',
     'Minimalist Full Body · 2 days',
