@@ -507,6 +507,7 @@ class PlanDayDetailCard extends StatelessWidget {
     this.onSkip,
     this.onViewWorkout,
     this.onViewRoutine,
+    this.showStatus = true,
   });
 
   final ManualTrainingPlan plan;
@@ -515,13 +516,14 @@ class PlanDayDetailCard extends StatelessWidget {
   final VoidCallback? onSkip;
   final VoidCallback? onViewWorkout;
   final VoidCallback? onViewRoutine;
+  final bool showStatus;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final text = ManualPlanText(context);
     final metadata = plannedDayMetadata(context, day.day);
-    final sequenceLabel = plan.kind == TrainingPlanKind.sequence
+    final sequenceLabel = showStatus && plan.kind == TrainingPlanKind.sequence
         ? '${text.get('day')} ${day.slotIndex + 1} ${DesignConstants.metadataSeparator}${plan.days.length} ${text.get('days')}'
         : null;
 
@@ -567,8 +569,10 @@ class PlanDayDetailCard extends StatelessWidget {
                           ],
                         ),
                 ),
-                const SizedBox(width: DesignConstants.spacingS),
-                PlanStatusIndicator(status: day.status),
+                if (showStatus) ...[
+                  const SizedBox(width: DesignConstants.spacingS),
+                  PlanStatusIndicator(status: day.status),
+                ],
               ],
             ),
             if (metadata.isNotEmpty) ...[

@@ -4,6 +4,71 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:train_libre/data/database_helper.dart';
 import 'package:train_libre/data/drift_database.dart';
 import 'package:train_libre/features/workout/data/curated_library.dart';
+import 'package:train_libre/features/sharing/share_link_codec.dart';
+
+final _routineA = ShareLinkPayload('routine', 'Test routine A', {
+  'exercises': [
+    for (final id in ['1551', '1312'])
+      {
+        'uuid': id,
+        'name': 'Exercise $id',
+        'pause': 90,
+        'sets': [
+          {'type': 'normal', 'reps': '8-12'},
+        ],
+      },
+  ],
+});
+final _routineB = ShareLinkPayload('routine', 'Test routine B', {
+  'exercises': [
+    for (final id in ['475', '81'])
+      {
+        'uuid': id,
+        'name': 'Exercise $id',
+        'pause': 90,
+        'sets': [
+          {'type': 'normal', 'reps': '8-12'},
+        ],
+      },
+  ],
+});
+final _plan = CuratedTemplate(
+  id: 'test.plan',
+  version: 1,
+  authorId: 'test',
+  author: 'test',
+  type: 'plan',
+  titles: const {'en': 'Test plan', 'de': 'Testplan'},
+  descriptions: const {'en': '', 'de': ''},
+  payload: ShareLinkPayload('plan', 'Test plan', {
+    'kind': 'week',
+    'days': [
+      {
+        ..._routineA.toJson(),
+        'titles': {'en': 'Test routine A', 'de': 'Testroutine A'},
+      },
+      null,
+      {
+        ..._routineB.toJson(),
+        'titles': {'en': 'Test routine B', 'de': 'Testroutine B'},
+      },
+      null,
+      null,
+      null,
+      null,
+    ],
+  }),
+);
+final _routine = CuratedTemplate(
+  id: 'test.routine',
+  version: 1,
+  authorId: 'test',
+  author: 'test',
+  type: 'routine',
+  titles: const {'en': 'Test routine A'},
+  descriptions: const {'en': ''},
+  payload: _routineA,
+);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -41,7 +106,7 @@ void main() {
   test(
     'plan import creates two routines, keeps inactive, and is idempotent',
     () async {
-      final template = CuratedLibrary.templates.first;
+      final template = _plan;
       final planId = await repository.importTemplate(
         template,
         languageCode: 'de',
@@ -80,10 +145,7 @@ void main() {
     await (database.delete(
       database.exercises,
     )..where((row) => row.id.equals('81'))).go();
-    await expectLater(
-      repository.importTemplate(CuratedLibrary.templates.first),
-      throwsFormatException,
-    );
+    await expectLater(repository.importTemplate(_plan), throwsFormatException);
     expect(await database.select(database.trainingPlans).get(), isEmpty);
     expect(await database.select(database.routines).get(), isEmpty);
     expect(
@@ -93,7 +155,7 @@ void main() {
   });
 
   test('a new edition creates a separate copy and preserves edits', () async {
-    final first = CuratedLibrary.templates[1];
+    final first = _routine;
     final firstId = await repository.importTemplate(first);
     await (database.update(database.routines)
           ..where((row) => row.id.equals(firstId)))
@@ -143,7 +205,7 @@ void main() {
               reason: drift.Value('renamed_id'),
             ),
           );
-      final template = CuratedLibrary.templates.first;
+      final template = _plan;
       await repository.importTemplate(template);
       final exercises = await database.select(database.routineExercises).get();
       expect(exercises.where((row) => row.exerciseId == '475'), hasLength(2));
@@ -170,7 +232,7 @@ void main() {
           ),
         );
     await expectLater(
-      repository.importTemplate(CuratedLibrary.templates[1]),
+      repository.importTemplate(_routine),
       throwsFormatException,
     );
     expect(await database.select(database.routines).get(), isEmpty);
@@ -198,10 +260,7 @@ void main() {
             reason: const drift.Value('merged'),
           ),
         );
-    await expectLater(
-      repository.importTemplate(CuratedLibrary.templates.first),
-      throwsFormatException,
-    );
+    await expectLater(repository.importTemplate(_plan), throwsFormatException);
     expect(await database.select(database.trainingPlans).get(), isEmpty);
     expect(await database.select(database.routines).get(), isEmpty);
   });

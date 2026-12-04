@@ -4,13 +4,16 @@ import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../generated/app_localizations.dart';
 import '../../../../services/unit_service.dart';
 import '../../../../util/design_constants.dart';
 import '../../../../widgets/common/app_section_header.dart';
+import '../../../../widgets/common/global_app_bar.dart';
 import '../../../exercise_catalog/domain/models/exercise.dart';
 import '../../../sharing/share_link_codec.dart';
 import '../../data/sources/workout_local_data_source.dart';
 import '../../domain/models/manual_training_plan.dart';
+import '../../domain/models/routine.dart';
 import '../../domain/models/routine_exercise.dart';
 import '../../domain/models/set_template.dart';
 import '../../domain/parsers/rep_range_parser.dart';
@@ -88,15 +91,128 @@ class CuratedPlanPreview extends StatelessWidget {
           ),
         ),
         const SizedBox(height: DesignConstants.spacingL),
+        Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: DesignConstants.screenPaddingHorizontal,
+          ),
+          child: AppSectionHeader(
+            title: AppLocalizations.of(context)!.curatedExercises,
+          ),
+        ),
         for (final routine in routines)
-          CuratedRoutinePreview(
-            key: ValueKey(jsonEncode(routine.toJson())),
-            routine: routine,
-            collapsible: true,
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: DesignConstants.screenPaddingHorizontal,
+            ),
+            child: _CuratedRoutineSummary(
+              key: ValueKey(jsonEncode(routine.toJson())),
+              routine: routine,
+              plan: plan,
+            ),
           ),
       ],
     );
   }
+}
+
+class _CuratedRoutineSummary extends StatefulWidget {
+  const _CuratedRoutineSummary({
+    super.key,
+    required this.routine,
+    required this.plan,
+  });
+
+  final ShareLinkPayload routine;
+  final ManualTrainingPlan plan;
+
+  @override
+  State<_CuratedRoutineSummary> createState() => _CuratedRoutineSummaryState();
+}
+
+class _CuratedRoutineSummaryState extends State<_CuratedRoutineSummary> {
+  late final Future<List<Exercise?>> _exercises;
+
+  @override
+  void initState() {
+    super.initState();
+    final rows = widget.routine.data['exercises'] as List;
+    _exercises = Future.wait(
+      rows.map((raw) {
+        final id = (raw as Map)['uuid'] as String?;
+        return id == null
+            ? Future<Exercise?>.value(null)
+            : WorkoutLocalDataSource.instance.getExerciseByUuid(id);
+      }),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final rows = widget.routine.data['exercises'] as List;
+    return FutureBuilder<List<Exercise?>>(
+      future: _exercises,
+      builder: (context, snapshot) {
+        final routine = Routine(
+          name: widget.routine.name,
+          exercises: [
+            for (final (index, raw) in rows.indexed)
+              RoutineExercise(
+                exercise:
+                    snapshot.data?[index] ??
+                    Exercise.single(
+                      languageCode: 'en',
+                      name: (raw as Map)['name'] as String,
+                      categoryName: 'Strength',
+                      primaryMuscles: const [],
+                      secondaryMuscles: const [],
+                    ),
+                setTemplates: [
+                  for (final set in (raw as Map)['sets'] as List)
+                    SetTemplate(setType: (set as Map)['type'] as String),
+                ],
+              ),
+          ],
+        );
+        final day = TrainingPlanDay(routineSnapshot: routine.toMap());
+        return PlanDayDetailCard(
+          plan: widget.plan,
+          day: PlannedCalendarDay(
+            date: DateTime(2000),
+            slotIndex: 0,
+            day: day,
+            status: PlannedDayStatus.planned,
+          ),
+          showStatus: false,
+          onViewRoutine: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (context) =>
+                  _CuratedRoutineScreen(routine: widget.routine),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _CuratedRoutineScreen extends StatelessWidget {
+  const _CuratedRoutineScreen({required this.routine});
+  final ShareLinkPayload routine;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    extendBodyBehindAppBar: true,
+    appBar: GlobalAppBar(title: routine.name),
+    body: ListView(
+      padding: EdgeInsets.fromLTRB(
+        0,
+        MediaQuery.paddingOf(context).top + kToolbarHeight + 16,
+        0,
+        32,
+      ),
+      children: [CuratedRoutinePreview(routine: routine, showHeader: false)],
+    ),
+  );
 }
 
 class CuratedRoutinePreview extends StatefulWidget {
@@ -104,11 +220,13 @@ class CuratedRoutinePreview extends StatefulWidget {
     super.key,
     required this.routine,
     this.collapsible = false,
+    this.showHeader = true,
     this.title,
   });
 
   final ShareLinkPayload routine;
   final bool collapsible;
+  final bool showHeader;
   final String? title;
 
   @override
@@ -200,7 +318,7 @@ class _CuratedRoutinePreviewState extends State<CuratedRoutinePreview>
             borderRadius: BorderRadius.circular(DesignConstants.borderRadiusS),
             child: header,
           )
-        else
+        else if (widget.showHeader)
           header,
         ClipRect(
           child: SizeTransition(

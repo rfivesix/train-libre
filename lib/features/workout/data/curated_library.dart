@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:drift/drift.dart' as drift;
 
 import '../../../data/database_helper.dart';
+import 'curated_programs.dart';
 import '../../sharing/share_link_codec.dart';
 import '../../sharing/share_link_repository.dart';
 
@@ -44,90 +45,7 @@ class CuratedTemplate {
 class CuratedLibrary {
   CuratedLibrary._();
 
-  static Map<String, dynamic> _exercise(String id, String name) => {
-    'uuid': id,
-    'name': name,
-    'pause': 90,
-    'sets': [
-      {'type': 'normal', 'reps': '8-12'},
-      {'type': 'normal', 'reps': '8-12'},
-    ],
-  };
-
-  static final _routineA = ShareLinkPayload('routine', 'Test routine A', {
-    'exercises': [
-      _exercise('1551', 'Push-Up'),
-      _exercise('1312', 'Bodyweight Squat'),
-    ],
-  });
-  static final _routineB = ShareLinkPayload('routine', 'Test routine B', {
-    'exercises': [
-      _exercise('475', 'Pull-Up'),
-      _exercise('81', 'One-Arm Dumbbell Row'),
-    ],
-  });
-
-  static final List<CuratedTemplate> templates = List.unmodifiable([
-    CuratedTemplate(
-      id: 'r56.test-plan',
-      version: 1,
-      authorId: 'r56',
-      author: 'rfivesix',
-      difficulty: CuratedDifficulty.intermediate,
-      type: 'plan',
-      titles: const {'en': 'Test plan', 'de': 'Testplan'},
-      descriptions: const {
-        'en': 'A simple test plan with two routines and two exercises each.',
-        'de': 'Ein einfacher Testplan mit zwei Routinen und je zwei Übungen.',
-      },
-      payload: ShareLinkPayload('plan', 'Test plan', {
-        'kind': 'week',
-        'days': [
-          {
-            ..._routineA.toJson(),
-            'titles': {'en': 'Test routine A', 'de': 'Testroutine A'},
-          },
-          null,
-          {
-            ..._routineB.toJson(),
-            'titles': {'en': 'Test routine B', 'de': 'Testroutine B'},
-          },
-          null,
-          null,
-          null,
-          null,
-        ],
-      }),
-    ),
-    CuratedTemplate(
-      id: 'r56.test-routine-a',
-      version: 1,
-      authorId: 'r56',
-      author: 'rfivesix',
-      difficulty: CuratedDifficulty.beginner,
-      type: 'routine',
-      titles: const {'en': 'Test routine A', 'de': 'Testroutine A'},
-      descriptions: const {
-        'en': 'Two exercises from the test plan.',
-        'de': 'Zwei Übungen aus dem Testplan.',
-      },
-      payload: _routineA,
-    ),
-    CuratedTemplate(
-      id: 'r56.test-routine-b',
-      version: 1,
-      authorId: 'r56',
-      author: 'rfivesix',
-      difficulty: CuratedDifficulty.intermediate,
-      type: 'routine',
-      titles: const {'en': 'Test routine B', 'de': 'Testroutine B'},
-      descriptions: const {
-        'en': 'Two exercises from the test plan.',
-        'de': 'Zwei Übungen aus dem Testplan.',
-      },
-      payload: _routineB,
-    ),
-  ]);
+  static final List<CuratedTemplate> templates = buildCuratedTemplates();
 }
 
 class CuratedLibraryRepository {
@@ -204,6 +122,22 @@ class CuratedLibraryRepository {
         return localized;
       }).toList();
       serialized['d'] = data;
+    }
+    void localizeNotes(Map<String, dynamic> routine) {
+      final data = routine['d'] as Map;
+      for (final raw in data['exercises'] as List) {
+        final entry = raw as Map;
+        final notes = entry.remove('localizedNotes');
+        if (notes is Map) entry['notes'] = notes[languageCode] ?? notes['en'];
+      }
+    }
+
+    if (template.type == 'plan') {
+      for (final day in (serialized['d'] as Map)['days'] as List) {
+        if (day is Map<String, dynamic>) localizeNotes(day);
+      }
+    } else {
+      localizeNotes(serialized);
     }
     final payload = ShareLinkPayload.fromJson(serialized);
     return database.transaction(() async {

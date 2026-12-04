@@ -51,37 +51,31 @@ void main() {
       findsNWidgets(3),
     );
     expect(
-      tester
-          .widget<ChoiceChip>(find.byType(ChoiceChip).at(1))
-          .selected,
+      tester.widget<ChoiceChip>(find.byType(ChoiceChip).at(1)).selected,
       isFalse,
     );
-    expect(find.text('Test plan'), findsOneWidget);
-    expect(find.text('Test routine A'), findsOneWidget);
-    expect(find.text('Test routine B'), findsOneWidget);
+    expect(find.text('Full body · 3 days'), findsOneWidget);
+    expect(find.text('Full body A'), findsOneWidget);
     await tester.tap(find.byType(PlatformAdaptiveChipDropdown<String>).at(1));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Beginner').last);
     await tester.pumpAndSettle();
     expect(
-      tester
-          .widget<ChoiceChip>(find.byType(ChoiceChip).at(1))
-          .selected,
+      tester.widget<ChoiceChip>(find.byType(ChoiceChip).at(1)).selected,
       isTrue,
     );
-    expect(find.text('Test plan'), findsNothing);
-    expect(find.text('Test routine A'), findsOneWidget);
-    expect(find.text('Test routine B'), findsNothing);
+    expect(find.text('Full body · 3 days'), findsOneWidget);
+    expect(find.text('Full body A'), findsOneWidget);
+    expect(find.text('Upper body A'), findsNothing);
     await tester.tap(find.byType(PlatformAdaptiveChipDropdown<String>).first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Training plans').last);
     await tester.pumpAndSettle();
     expect(
-      tester
-          .widget<ChoiceChip>(find.byType(ChoiceChip).first)
-          .selected,
+      tester.widget<ChoiceChip>(find.byType(ChoiceChip).first).selected,
       isTrue,
     );
-    expect(find.text('No templates available.'), findsOneWidget);
+    expect(find.text('Full body · 3 days'), findsOneWidget);
+    expect(find.text('Full body A'), findsNothing);
   });
 }

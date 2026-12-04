@@ -1,6 +1,5 @@
 import 'package:drift/drift.dart' as drift;
 import 'package:drift/native.dart';
-import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -10,6 +9,8 @@ import 'package:train_libre/services/experience_level_service.dart';
 import 'package:train_libre/data/database_helper.dart';
 import 'package:train_libre/data/drift_database.dart';
 import 'package:train_libre/features/workout/presentation/curated_discovery_screen.dart';
+import 'package:train_libre/features/workout/presentation/curated_library_screen.dart';
+import 'package:train_libre/features/workout/data/curated_library.dart';
 import 'package:train_libre/features/workout/presentation/widgets/edit_routine_exercise_card.dart';
 import 'package:train_libre/features/workout/presentation/widgets/manual_plan_ui.dart';
 import 'package:train_libre/generated/app_localizations.dart';
@@ -21,14 +22,19 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     database = AppDatabase(NativeDatabase.memory());
     DatabaseHelper.setDriftDb(database);
-    for (final id in ['1551', '1312', '475', '81']) {
+    for (final id
+        in CuratedLibrary.templates
+            .where((t) => t.type == 'routine')
+            .expand((t) => t.payload.data['exercises'] as List)
+            .map((e) => e['uuid'] as String)
+            .toSet()) {
       await database
           .into(database.exercises)
           .insert(
             ExercisesCompanion(
               id: drift.Value(id),
               status: const drift.Value('active'),
-              primaryEquipment: drift.Value(id == '1551' ? 'test_bench' : null),
+              primaryEquipment: drift.Value(id == '371' ? 'test_bench' : null),
             ),
           );
     }
@@ -53,7 +59,7 @@ void main() {
         .into(database.exerciseEquipment)
         .insert(
           const ExerciseEquipmentCompanion(
-            exerciseId: drift.Value('1551'),
+            exerciseId: drift.Value('371'),
             equipmentId: drift.Value('test_bench'),
             kind: drift.Value('primary'),
           ),
@@ -83,7 +89,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('TRAININGSPLÄNE'), findsOneWidget);
     expect(find.text('ROUTINEN'), findsOneWidget);
-    await tester.tap(find.text('Testplan'));
+    await tester.tap(find.text('Full body · 3 days'));
     await tester.pumpAndSettle();
     expect(find.text('@rfivesix'), findsOneWidget);
     expect(
@@ -93,19 +99,35 @@ void main() {
       findsNothing,
     );
     expect(find.byType(PlanOverviewCard), findsOneWidget);
-    expect(find.byType(EditRoutineExerciseCard), findsNWidgets(4));
+    expect(find.byType(PlanDayDetailCard), findsNWidgets(3));
+    expect(find.text('ÜBUNGEN'), findsOneWidget);
     expect(
-      tester.getTopLeft(find.byType(EditRoutineExerciseCard).first).dx,
-      0.0,
+      tester.getTopLeft(find.text('ÜBUNGEN')).dy,
+      greaterThan(tester.getBottomLeft(find.byType(PlanOverviewCard)).dy),
     );
-    expect(find.text('Plan übernehmen'), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.text('ÜBUNGEN')).dy,
+      lessThan(tester.getTopLeft(find.byType(PlanDayDetailCard).first).dy),
+    );
+    expect(find.byType(PlanStatusIndicator), findsNothing);
+    expect(find.byType(EditRoutineExerciseCard), findsNothing);
+    expect(find.text('6 Übungen • 21 Sätze'), findsWidgets);
+    await tester.tap(find.byType(PlanDayDetailCard).first);
+    await tester.pumpAndSettle();
+    expect(find.byType(EditRoutineExerciseCard), findsNWidgets(6));
+    expect(find.text('ÜBUNGEN'), findsNothing);
     expect(find.text('8-12'), findsWidgets);
-    await tester.tap(find.byIcon(LucideIcons.chevron_down).first);
+    await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.byType(EditRoutineExerciseCard), findsNWidgets(2));
-    await tester.tap(find.byIcon(LucideIcons.chevron_down).first);
+    expect(find.byType(PlanDayDetailCard), findsNWidgets(3));
+    expect(find.byType(EditRoutineExerciseCard), findsNothing);
+    await tester.tap(find.byType(PlanDayDetailCard).at(1));
     await tester.pumpAndSettle();
-    expect(find.byType(EditRoutineExerciseCard), findsNWidgets(4));
+    expect(find.text('Full body B'), findsOneWidget);
+    expect(find.byType(EditRoutineExerciseCard), findsNWidgets(6));
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('Plan übernehmen'), findsOneWidget);
     await tester.tap(find.text('Plan übernehmen'));
     await tester.pumpAndSettle();
     expect(find.text('Trainingsplan aktivieren?'), findsOneWidget);
@@ -115,6 +137,18 @@ void main() {
     var plans = await database.select(database.trainingPlans).get();
     expect(plans, hasLength(1));
     expect(plans.single.isActive, isFalse);
+    await tester.scrollUntilVisible(
+      find.text('Weitere Kopie speichern'),
+      600,
+      scrollable: find
+          .descendant(
+            of: find.byType(CuratedTemplateScreen),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await tester.drag(find.byType(ListView).last, const Offset(0, -300));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Weitere Kopie speichern'));
     await tester.pumpAndSettle();
     expect(find.text('Trainingsplan aktivieren?'), findsOneWidget);
@@ -125,7 +159,7 @@ void main() {
     expect(plans.where((p) => p.isActive), hasLength(1));
     await tester.tap(find.text('Gespeicherten Plan öffnen'));
     await tester.pumpAndSettle();
-    expect(find.text('Testplan'), findsWidgets);
+    expect(find.text('Full body · 3 days'), findsWidgets);
     expect(tester.takeException(), isNull);
   });
 }
