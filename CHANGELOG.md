@@ -40,6 +40,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Updated Flutter dependency versions and generated documentation navigation.
 
 ### Fixed
+- Removed personal weight targets from the Discover training plan, while keeping 0 kg of added weight for pull-ups.
 - Restored structured PostHog feedback fields, including the selected user note, complete diagnostics and performance metrics from the reviewed preview.
 - Fixed direct feedback submissions rejected by PostHog because the request omitted its required creation timestamp.
 - Send the complete reviewed feedback preview, including its selected note and diagnostics, only after an explicit per-submission confirmation, with localized privacy disclosures and truthful delivery status.

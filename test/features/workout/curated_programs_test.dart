@@ -156,6 +156,24 @@ void main() {
     final sets = await db.select(db.routineSetTemplates).get();
     expect(sets.any((s) => s.setType == 'warmup'), isTrue);
     expect(sets.any((s) => s.targetRpe == 8.5), isTrue);
+    for (final exercise in rows) {
+      for (final set in sets.where((s) => s.routineExerciseId == exercise.id)) {
+        if (exercise.exerciseId == '475') {
+          expect(set.targetWeight, anyOf(isNull, 0.0));
+        } else {
+          expect(set.targetWeight, isNull, reason: exercise.exerciseId);
+        }
+      }
+    }
+    final pullUpIds = rows
+        .where((row) => row.exerciseId == '475')
+        .map((row) => row.id)
+        .toSet();
+    expect(
+      sets.where((set) => pullUpIds.contains(set.routineExerciseId) &&
+          set.targetWeight == 0.0),
+      hasLength(7),
+    );
     final rowingExercises = rows.where((row) => row.exerciseId == '1093');
     expect(rowingExercises, hasLength(3));
     for (final exercise in rowingExercises) {

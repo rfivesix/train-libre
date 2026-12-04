@@ -1,5 +1,5 @@
 import '../../sharing/share_link_codec.dart';
-import 'curated_ff6_plan.dart';
+import 'curated_rfivesix_plan.dart';
 import 'curated_library.dart';
 
 // Evidence-based programming grounded in:
@@ -9,8 +9,7 @@ import 'curated_library.dart';
 // - Lengthened-position hypertrophy (Maeo et al., 2021/2023) & straight-knee calves (Kinoshita et al., 2023)
 // - Time-efficient minimalist resistance training (Iversen et al., 2021)
 const _guidance = {
-  'en':
-      'Start with 5 minutes of easy general movement. Warm-up sets use roughly 50% and 75% of your first work-set load and should feel easy. Work sets use double progression at the listed RIR (2 RIR on heavy free-weight compounds, 1–2 RIR on stable machines and isolations): when every work set reaches the top of the rep range with clean technique, increase the load slightly next session. Unilateral reps are per side.',
+  'en': 'Start with 5 minutes of easy general movement. Warm-up sets use roughly 50% and 75% of your first work-set load and should feel easy. Work sets use double progression at the listed RIR (2 RIR on heavy free-weight compounds, 1–2 RIR on stable machines and isolations): when every work set reaches the top of the rep range with clean technique, increase the load slightly next session. Unilateral reps are per side.',
 };
 
 class _Exercise {
@@ -37,7 +36,8 @@ class _Exercise {
     'sets': [
       if (warmups >= 1) {'type': 'warmup', 'reps': '8'},
       if (warmups >= 2) {'type': 'warmup', 'reps': '5'},
-      for (var i = 0; i < work; i++) {'type': 'normal', 'reps': reps, 'rir': rir},
+      for (var i = 0; i < work; i++)
+        {'type': 'normal', 'reps': reps, 'rir': rir},
     ],
   };
 }
@@ -97,8 +97,7 @@ const _expressSquatPress = _Routine(
       3,
       150,
       warmups: 2,
-      cue:
-          '2 light warm-up sets (50%, 75%) before work sets. Full controlled knee flexion.',
+      cue: '2 light warm-up sets (50%, 75%) before work sets. Full controlled knee flexion.',
     ),
     _Exercise(
       '537',
@@ -124,8 +123,7 @@ const _expressSquatPress = _Routine(
       2,
       90,
       rir: 1,
-      cue:
-          'Control the eccentric to full knee extension for stretched hamstring tension.',
+      cue: 'Control the eccentric to full knee extension for stretched hamstring tension.',
     ),
     _Exercise(
       '1807',
@@ -161,8 +159,7 @@ const _expressHingeRow = _Routine(
       3,
       180,
       warmups: 2,
-      cue:
-          '2 light warm-up sets (50%, 75%). Push hips back until hamstrings reach full stretch.',
+      cue: '2 light warm-up sets (50%, 75%). Push hips back until hamstrings reach full stretch.',
     ),
     _Exercise(
       '129',
@@ -179,8 +176,7 @@ const _expressHingeRow = _Routine(
       '8-12',
       3,
       120,
-      cue:
-          'Elbows flared ~45° to load upper back and mid-traps without lower-back fatigue.',
+      cue: 'Elbows flared ~45° to load upper back and mid-traps without lower-back fatigue.',
     ),
     _Exercise(
       '369',
@@ -198,8 +194,7 @@ const _expressHingeRow = _Routine(
       2,
       90,
       rir: 1,
-      cue:
-          'Step slightly forward so the arm starts behind the torso for a deep biceps stretch.',
+      cue: 'Step slightly forward so the arm starts behind the torso for a deep biceps stretch.',
     ),
     _Exercise(
       '622',
@@ -208,7 +203,8 @@ const _expressHingeRow = _Routine(
       2,
       90,
       rir: 1,
-      cue: 'Straight knees; pause 1–2s in the deep bottom stretch on every rep.',
+      cue:
+          'Straight knees; pause 1–2s in the deep bottom stretch on every rep.',
     ),
   ],
   _beginner,
@@ -238,8 +234,7 @@ const _fullSquatBench = _Routine(
       3,
       150,
       warmups: 1,
-      cue:
-          '1 light warm-up set. Lower dumbbells deep to chest level with elbows tucked ~45°.',
+      cue: '1 light warm-up set. Lower dumbbells deep to chest level with elbows tucked ~45°.',
     ),
     _Exercise(
       '1117',
@@ -255,8 +250,7 @@ const _fullSquatBench = _Routine(
       '10-12',
       2,
       90,
-      cue:
-          'Control the lowering phase to full knee extension for stretched tension.',
+      cue: 'Control the lowering phase to full knee extension for stretched tension.',
     ),
     _Exercise(
       '348',
@@ -290,8 +284,7 @@ const _fullHingePull = _Routine(
       3,
       150,
       warmups: 2,
-      cue:
-          '2 light warm-up sets (50%, 75%). Hinge hips back with soft knees and neutral spine.',
+      cue: '2 light warm-up sets (50%, 75%). Hinge hips back with soft knees and neutral spine.',
     ),
     _Exercise(
       '355',
@@ -308,8 +301,7 @@ const _fullHingePull = _Routine(
       '8-10',
       3,
       150,
-      cue:
-          'Keep elbows slightly forward of torso; press through a full controlled range.',
+      cue: 'Keep elbows slightly forward of torso; press through a full controlled range.',
     ),
     _Exercise(
       '369',
@@ -392,7 +384,8 @@ const _fullSplitIncline = _Routine(
       '12-15',
       2,
       90,
-      cue: 'Sweep hands wide with soft elbows; focus tension on the rear delts.',
+      cue:
+          'Sweep hands wide with soft elbows; focus tension on the rear delts.',
     ),
   ],
   _beginner,
@@ -531,7 +524,8 @@ const _dbLungeIncline = _Routine(
       3,
       150,
       warmups: 1,
-      cue: '1 light warm-up set per side. Reps per leg; drive through mid-foot.',
+      cue:
+          '1 light warm-up set per side. Reps per leg; drive through mid-foot.',
     ),
     _Exercise(
       '537',
@@ -772,7 +766,8 @@ const _upperInclinePullup = _Routine(
       2,
       90,
       rir: 1,
-      cue: 'Arm behind torso for peak biceps tension in the stretched position.',
+      cue:
+          'Arm behind torso for peak biceps tension in the stretched position.',
     ),
     _Exercise(
       '805',
@@ -799,8 +794,7 @@ const _lowerHingeGlutes = _Routine(
       3,
       150,
       warmups: 2,
-      cue:
-          '2 light warm-up sets (50%, 75%) before work sets. Deep knee-over-toe flexion.',
+      cue: '2 light warm-up sets (50%, 75%) before work sets. Deep knee-over-toe flexion.',
     ),
     _Exercise(
       '294',
@@ -864,8 +858,7 @@ const _hybridUpperStrength = _Routine(
       3,
       180,
       warmups: 2,
-      cue:
-          '2 light warm-up sets (50%, 75%) before work sets. Controlled lower to upper chest.',
+      cue: '2 light warm-up sets (50%, 75%) before work sets. Controlled lower to upper chest.',
     ),
     _Exercise(
       '513',
@@ -874,7 +867,8 @@ const _hybridUpperStrength = _Routine(
       3,
       150,
       warmups: 1,
-      cue: '1 light warm-up set. Drive elbows wide for mid-traps and rhomboids.',
+      cue:
+          '1 light warm-up set. Drive elbows wide for mid-traps and rhomboids.',
     ),
     _Exercise(
       '129',
@@ -990,8 +984,7 @@ const _hybridPushHypertrophy = _Routine(
       3,
       150,
       warmups: 2,
-      cue:
-          '2 light warm-up sets (50%, 75%) before work sets. Deep chest stretch at bottom.',
+      cue: '2 light warm-up sets (50%, 75%) before work sets. Deep chest stretch at bottom.',
     ),
     _Exercise(
       '567',
@@ -999,8 +992,7 @@ const _hybridPushHypertrophy = _Routine(
       '8-10',
       3,
       150,
-      cue:
-          'Controlled eccentric to shoulder level; avoid slamming dumbbells together.',
+      cue: 'Controlled eccentric to shoulder level; avoid slamming dumbbells together.',
     ),
     _Exercise(
       '1689',
@@ -1054,8 +1046,7 @@ const _hybridPullHypertrophy = _Routine(
       3,
       120,
       warmups: 2,
-      cue:
-          '2 light warm-up sets (50%, 75%). Keep elbows tucked in front of torso.',
+      cue: '2 light warm-up sets (50%, 75%). Keep elbows tucked in front of torso.',
     ),
     _Exercise(
       '1283',
@@ -1182,8 +1173,7 @@ const _pushChestTriceps = _Routine(
       3,
       180,
       warmups: 2,
-      cue:
-          '2 light warm-up sets (50%, 75%) before work sets. Controlled pause near chest.',
+      cue: '2 light warm-up sets (50%, 75%) before work sets. Controlled pause near chest.',
     ),
     _Exercise(
       '537',
@@ -1245,8 +1235,7 @@ const _pullUpperBackBiceps = _Routine(
       3,
       150,
       warmups: 2,
-      cue:
-          '2 light warm-up sets (50%, 75%). Flare elbows to target mid-traps and rhomboids.',
+      cue: '2 light warm-up sets (50%, 75%). Flare elbows to target mid-traps and rhomboids.',
     ),
     _Exercise(
       '723',
@@ -1371,8 +1360,7 @@ const _pushDeltsIncline = _Routine(
       3,
       180,
       warmups: 2,
-      cue:
-          '2 light warm-up sets (50%, 75%) before work sets. Lower cleanly to upper chest.',
+      cue: '2 light warm-up sets (50%, 75%) before work sets. Lower cleanly to upper chest.',
     ),
     _Exercise(
       '543',
@@ -1390,7 +1378,8 @@ const _pushDeltsIncline = _Routine(
       3,
       90,
       rir: 1,
-      cue: 'Step forward for a deep pec stretch; bring hands smoothly together.',
+      cue:
+          'Step forward for a deep pec stretch; bring hands smoothly together.',
     ),
     _Exercise(
       '1654',
@@ -1462,8 +1451,7 @@ const _pullLatsRearDelts = _Routine(
       2,
       90,
       rir: 1,
-      cue:
-          'Pull rope toward forehead with external rotation for rear delts and traps.',
+      cue: 'Pull rope toward forehead with external rotation for rear delts and traps.',
     ),
     _Exercise(
       '1493',
@@ -1499,8 +1487,7 @@ const _legsHingeGlutes = _Routine(
       3,
       180,
       warmups: 2,
-      cue:
-          '2 light warm-up sets (50%, 75%) before work sets. Hinge to full hamstring stretch.',
+      cue: '2 light warm-up sets (50%, 75%) before work sets. Hinge to full hamstring stretch.',
     ),
     _Exercise(
       '371',
@@ -1584,7 +1571,15 @@ List<CuratedTemplate> buildCuratedTemplates() => List.unmodifiable([
     'Full Body Foundations · 3 days',
     'Balanced 3-day full-body foundation for beginners (Monday, Wednesday and Friday). Covers every major movement pattern with manageable per-session volume and clean progression.',
     _beginner,
-    [_fullSquatBench, null, _fullHingePull, null, _fullSplitIncline, null, null],
+    [
+      _fullSquatBench,
+      null,
+      _fullHingePull,
+      null,
+      _fullSplitIncline,
+      null,
+      null,
+    ],
   ),
   _plan(
     'dumbbell-home-3',

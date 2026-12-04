@@ -43,7 +43,7 @@ CuratedTemplate buildFf6Plan() {
   const title = 'Arnold / Upper Lower · 5 days';
   return CuratedTemplate(
     id: 'train-libre.rfivesix-arnold-upper-lower-5',
-    version: 1,
+    version: 2,
     authorId: 'r56',
     author: 'rfivesix',
     type: 'plan',
@@ -102,10 +102,10 @@ CuratedTemplate buildFf6Plan() {
           "Pull-ups, incline dumbbell presses, barbell rows and pec deck flyes.",
           [
             _exercise("475", "Pull-Up", 90, [
-              _set("5-8", type: "warmup", repMin: 5, repMax: 8),
-              _set(null, type: "failure", rir: 0, rpe: 10.0),
-              _set(null, type: "failure", rir: 0, rpe: 10.0),
-              _set(null, type: "failure", rir: 0, rpe: 10.0),
+              _set("5-8", type: "warmup", repMin: 5, repMax: 8, weight: 0.0),
+              _set(null, type: "failure", rir: 0, rpe: 10.0, weight: 0.0),
+              _set(null, type: "failure", rir: 0, rpe: 10.0, weight: 0.0),
+              _set(null, type: "failure", rir: 0, rpe: 10.0, weight: 0.0),
             ]),
             _exercise("537", "Incline Bench Press - Dumbbell", 180, [
               _set("10-20", type: "warmup", repMin: 10, repMax: 20),
@@ -143,27 +143,13 @@ CuratedTemplate buildFf6Plan() {
           "Shoulder presses, lateral raises, triceps extensions and curls.",
           [
             _exercise("1093", "Indoor Rowing Machine", null, [
-              _set("05:00", rir: 5, weight: 0.0),
+              _set("05:00", rir: 5),
             ]),
             _exercise("567", "Dumbbell Shoulder Press", 120, [
-              _set("8-12", type: "warmup", repMin: 8, repMax: 12, weight: 18.0),
-              _set("5-8", type: "warmup", repMin: 5, repMax: 8, weight: 18.0),
-              _set(
-                "6-10",
-                rir: 1,
-                rpe: 9.0,
-                repMin: 6,
-                repMax: 10,
-                weight: 26.0,
-              ),
-              _set(
-                "6-10",
-                rir: 1,
-                rpe: 9.0,
-                repMin: 6,
-                repMax: 10,
-                weight: 26.0,
-              ),
+              _set("8-12", type: "warmup", repMin: 8, repMax: 12),
+              _set("5-8", type: "warmup", repMin: 5, repMax: 8),
+              _set("6-10", rir: 1, rpe: 9.0, repMin: 6, repMax: 10),
+              _set("6-10", rir: 1, rpe: 9.0, repMin: 6, repMax: 10),
             ]),
             _exercise("211", "Dumbbell Triceps Extension", 90, [
               _set("8-12", type: "warmup", repMin: 8, repMax: 12),
@@ -180,16 +166,9 @@ CuratedTemplate buildFf6Plan() {
               ),
             ]),
             _exercise("1567", "Alternating Dumbbell Hammer Curl", 90, [
-              _set("8-12", type: "warmup", repMin: 8, repMax: 12, weight: 12.0),
-              _set("8-12", type: "warmup", repMin: 8, repMax: 12, weight: 22.0),
-              _set(
-                "8-12",
-                rir: 1,
-                rpe: 9.0,
-                repMin: 8,
-                repMax: 12,
-                weight: 26.0,
-              ),
+              _set("8-12", type: "warmup", repMin: 8, repMax: 12),
+              _set("8-12", type: "warmup", repMin: 8, repMax: 12),
+              _set("8-12", rir: 1, rpe: 9.0, repMin: 8, repMax: 12),
               _set(
                 "8-12",
                 type: "failure",
@@ -197,16 +176,17 @@ CuratedTemplate buildFf6Plan() {
                 rpe: 10.0,
                 repMin: 8,
                 repMax: 12,
-                weight: 24.0,
               ),
             ]),
             _exercise("1654", "Machine Lateral Raise", 90, [
+              _set("10-15", type: "warmup", repMin: 10, repMax: 15),
               _set(
-                "10-15",
-                type: "warmup",
-                repMin: 10,
-                repMax: 15,
-                weight: 65.0,
+                "12-20",
+                type: "failure",
+                rir: 0,
+                rpe: 10.0,
+                repMin: 12,
+                repMax: 20,
               ),
               _set(
                 "12-20",
@@ -215,16 +195,6 @@ CuratedTemplate buildFf6Plan() {
                 rpe: 10.0,
                 repMin: 12,
                 repMax: 20,
-                weight: 65.0,
-              ),
-              _set(
-                "12-20",
-                type: "failure",
-                rir: 0,
-                rpe: 10.0,
-                repMin: 12,
-                repMax: 20,
-                weight: 65.0,
               ),
               _set(
                 "12-20",
@@ -236,15 +206,8 @@ CuratedTemplate buildFf6Plan() {
               ),
             ]),
             _exercise("660", "Cable Straight-Bar Triceps Extension", 90, [
-              _set("8-12", type: "warmup", repMin: 8, repMax: 12, weight: 35.0),
-              _set(
-                "10-15",
-                rir: 1,
-                rpe: 9.0,
-                repMin: 10,
-                repMax: 15,
-                weight: 37.5,
-              ),
+              _set("8-12", type: "warmup", repMin: 8, repMax: 12),
+              _set("10-15", rir: 1, rpe: 9.0, repMin: 10, repMax: 15),
               _set(
                 "10-15",
                 type: "failure",
@@ -252,19 +215,11 @@ CuratedTemplate buildFf6Plan() {
                 rpe: 10.0,
                 repMin: 10,
                 repMax: 15,
-                weight: 35.0,
               ),
             ]),
             _exercise("1658", "Preacher Curl - Externally Rotated", 90, [
-              _set("8-12", type: "warmup", repMin: 8, repMax: 12, weight: 60.0),
-              _set(
-                "8-12",
-                rir: 1,
-                rpe: 9.0,
-                repMin: 8,
-                repMax: 12,
-                weight: 65.0,
-              ),
+              _set("8-12", type: "warmup", repMin: 8, repMax: 12),
+              _set("8-12", rir: 1, rpe: 9.0, repMin: 8, repMax: 12),
               _set(
                 "8-12",
                 type: "failure",
@@ -272,7 +227,6 @@ CuratedTemplate buildFf6Plan() {
                 rpe: 10.0,
                 repMin: 8,
                 repMax: 12,
-                weight: 55.0,
               ),
             ]),
           ],
