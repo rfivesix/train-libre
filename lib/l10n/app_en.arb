@@ -4426,5 +4426,16 @@
   "@curatedActivatePlanReplaceBody": {"placeholders": {"planName": {"type": "String"}}},
   "curatedActivateNow": "Activate now",
   "curatedNotNow": "Not now",
-  "curatedPlanActivated": "Training plan activated."
+  "curatedPlanActivated": "Training plan activated.",
+  "workoutMyRoutines": "My Routines",
+  "workoutNewFolder": "New Folder",
+  "workoutCreateFolderTitle": "Create New Folder",
+  "workoutRenameFolderTitle": "Rename Folder",
+  "workoutNewFolderHint": "New Folder",
+  "workoutFolderNameExists": "A folder with this name already exists.",
+  "workoutFolderAddRoutine": "Add Routine",
+  "workoutRenameFolder": "Rename Folder",
+  "workoutDeleteFolder": "Delete Folder",
+  "workoutDeleteFolderTitle": "Delete Folder",
+  "workoutDeleteFolderConfirmContent": "Deleting this folder will move all routines to \"My Routines\"."
 }

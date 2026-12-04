@@ -52,10 +52,12 @@ import '../../../services/telemetry/telemetry_service.dart';
 class EditRoutineScreen extends StatefulWidget {
   /// The [Routine] to be edited. If null, a new routine is created.
   final Routine? routine;
+  final String? initialFolderId;
   final bool offerPlanUpdateOnSave;
   const EditRoutineScreen({
     super.key,
     this.routine,
+    this.initialFolderId,
     this.offerPlanUpdateOnSave = true,
   });
 
@@ -677,6 +679,7 @@ class _EditRoutineScreenState extends State<EditRoutineScreen> {
     if (_isNewRoutine) {
       final newRoutine = await WorkoutLocalDataSource.instance.createRoutine(
         _nameController.text.trim(),
+        folderId: widget.initialFolderId,
       );
       unawaited(
         TelemetryService.instance.trackFeatureUsed(

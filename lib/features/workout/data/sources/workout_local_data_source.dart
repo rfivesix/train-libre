@@ -17,6 +17,7 @@ import '../../../exercise_catalog/domain/muscle_vocabulary.dart';
 import '../../../exercise_catalog/domain/models/exercise.dart';
 import '../../domain/models/routine.dart';
 import '../../domain/models/routine_exercise.dart';
+import '../../domain/models/routine_folder.dart';
 import '../../domain/models/set_log.dart';
 import '../../domain/models/set_template.dart';
 import '../../domain/models/workout_log.dart';

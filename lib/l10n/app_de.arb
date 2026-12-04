@@ -4169,5 +4169,16 @@
   "curatedActivatePlanReplaceBody": "Der Plan wurde gespeichert. Wenn du ihn jetzt aktivierst, wird dein aktueller Plan „{planName}“ pausiert.",
   "curatedActivateNow": "Jetzt aktivieren",
   "curatedNotNow": "Später",
-  "curatedPlanActivated": "Trainingsplan aktiviert."
+  "curatedPlanActivated": "Trainingsplan aktiviert.",
+  "workoutMyRoutines": "Meine Routinen",
+  "workoutNewFolder": "Neuer Ordner",
+  "workoutCreateFolderTitle": "Neuen Ordner erstellen",
+  "workoutRenameFolderTitle": "Ordner umbenennen",
+  "workoutNewFolderHint": "Neuer Ordner",
+  "workoutFolderNameExists": "Ein Ordner mit diesem Namen existiert bereits.",
+  "workoutFolderAddRoutine": "Routine hinzufügen",
+  "workoutRenameFolder": "Ordner umbenennen",
+  "workoutDeleteFolder": "Ordner löschen",
+  "workoutDeleteFolderTitle": "Ordner löschen",
+  "workoutDeleteFolderConfirmContent": "Durch das Löschen dieses Ordners werden alle Routinen in den Ordner „Meine Routinen“ verschoben."
 }

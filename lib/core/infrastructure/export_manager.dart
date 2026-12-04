@@ -276,6 +276,7 @@ class ExportManager {
         )
       ''',
     ),
+    _WorkbookTableSpec('routine_folders', 'routine_folders'),
     _WorkbookTableSpec('routines', 'routines'),
     _WorkbookTableSpec('routine_exercises', 'routine_exercises'),
     _WorkbookTableSpec('routine_set_templates', 'routine_set_templates'),

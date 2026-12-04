@@ -3198,6 +3198,454 @@ class ExercisesCompanion extends UpdateCompanion<Exercise> {
   }
 }
 
+class $RoutineFoldersTable extends RoutineFolders
+    with TableInfo<$RoutineFoldersTable, RoutineFolder> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RoutineFoldersTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _localIdMeta = const VerificationMeta(
+    'localId',
+  );
+  @override
+  late final GeneratedColumn<int> localId = GeneratedColumn<int>(
+    'local_id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+    clientDefault: () => const Uuid().v4(),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _orderIndexMeta = const VerificationMeta(
+    'orderIndex',
+  );
+  @override
+  late final GeneratedColumn<int> orderIndex = GeneratedColumn<int>(
+    'order_index',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    localId,
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    name,
+    orderIndex,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'routine_folders';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<RoutineFolder> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('local_id')) {
+      context.handle(
+        _localIdMeta,
+        localId.isAcceptableOrUnknown(data['local_id']!, _localIdMeta),
+      );
+    }
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('order_index')) {
+      context.handle(
+        _orderIndexMeta,
+        orderIndex.isAcceptableOrUnknown(data['order_index']!, _orderIndexMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {localId};
+  @override
+  RoutineFolder map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return RoutineFolder(
+      localId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}local_id'],
+      )!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      orderIndex: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}order_index'],
+      )!,
+    );
+  }
+
+  @override
+  $RoutineFoldersTable createAlias(String alias) {
+    return $RoutineFoldersTable(attachedDatabase, alias);
+  }
+}
+
+class RoutineFolder extends DataClass implements Insertable<RoutineFolder> {
+  final int localId;
+  final String id;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  final String name;
+  final int orderIndex;
+  const RoutineFolder({
+    required this.localId,
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.name,
+    required this.orderIndex,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['local_id'] = Variable<int>(localId);
+    map['id'] = Variable<String>(id);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    map['name'] = Variable<String>(name);
+    map['order_index'] = Variable<int>(orderIndex);
+    return map;
+  }
+
+  RoutineFoldersCompanion toCompanion(bool nullToAbsent) {
+    return RoutineFoldersCompanion(
+      localId: Value(localId),
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      name: Value(name),
+      orderIndex: Value(orderIndex),
+    );
+  }
+
+  factory RoutineFolder.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return RoutineFolder(
+      localId: serializer.fromJson<int>(json['localId']),
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      name: serializer.fromJson<String>(json['name']),
+      orderIndex: serializer.fromJson<int>(json['orderIndex']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'localId': serializer.toJson<int>(localId),
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'name': serializer.toJson<String>(name),
+      'orderIndex': serializer.toJson<int>(orderIndex),
+    };
+  }
+
+  RoutineFolder copyWith({
+    int? localId,
+    String? id,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+    String? name,
+    int? orderIndex,
+  }) => RoutineFolder(
+    localId: localId ?? this.localId,
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    name: name ?? this.name,
+    orderIndex: orderIndex ?? this.orderIndex,
+  );
+  RoutineFolder copyWithCompanion(RoutineFoldersCompanion data) {
+    return RoutineFolder(
+      localId: data.localId.present ? data.localId.value : this.localId,
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      name: data.name.present ? data.name.value : this.name,
+      orderIndex: data.orderIndex.present
+          ? data.orderIndex.value
+          : this.orderIndex,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RoutineFolder(')
+          ..write('localId: $localId, ')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('name: $name, ')
+          ..write('orderIndex: $orderIndex')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    localId,
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    name,
+    orderIndex,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is RoutineFolder &&
+          other.localId == this.localId &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.name == this.name &&
+          other.orderIndex == this.orderIndex);
+}
+
+class RoutineFoldersCompanion extends UpdateCompanion<RoutineFolder> {
+  final Value<int> localId;
+  final Value<String> id;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<String> name;
+  final Value<int> orderIndex;
+  const RoutineFoldersCompanion({
+    this.localId = const Value.absent(),
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.name = const Value.absent(),
+    this.orderIndex = const Value.absent(),
+  });
+  RoutineFoldersCompanion.insert({
+    this.localId = const Value.absent(),
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    required String name,
+    this.orderIndex = const Value.absent(),
+  }) : name = Value(name);
+  static Insertable<RoutineFolder> custom({
+    Expression<int>? localId,
+    Expression<String>? id,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<String>? name,
+    Expression<int>? orderIndex,
+  }) {
+    return RawValuesInsertable({
+      if (localId != null) 'local_id': localId,
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (name != null) 'name': name,
+      if (orderIndex != null) 'order_index': orderIndex,
+    });
+  }
+
+  RoutineFoldersCompanion copyWith({
+    Value<int>? localId,
+    Value<String>? id,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<String>? name,
+    Value<int>? orderIndex,
+  }) {
+    return RoutineFoldersCompanion(
+      localId: localId ?? this.localId,
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      name: name ?? this.name,
+      orderIndex: orderIndex ?? this.orderIndex,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (localId.present) {
+      map['local_id'] = Variable<int>(localId.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (orderIndex.present) {
+      map['order_index'] = Variable<int>(orderIndex.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RoutineFoldersCompanion(')
+          ..write('localId: $localId, ')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('name: $name, ')
+          ..write('orderIndex: $orderIndex')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $RoutinesTable extends Routines with TableInfo<$RoutinesTable, Routine> {
   @override
   final GeneratedDatabase attachedDatabase;
@@ -3308,6 +3756,31 @@ class $RoutinesTable extends Routines with TableInfo<$RoutinesTable, Routine> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _folderIdMeta = const VerificationMeta(
+    'folderId',
+  );
+  @override
+  late final GeneratedColumn<String> folderId = GeneratedColumn<String>(
+    'folder_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES routine_folders (id) ON DELETE SET NULL',
+    ),
+  );
+  static const VerificationMeta _sortOrderMeta = const VerificationMeta(
+    'sortOrder',
+  );
+  @override
+  late final GeneratedColumn<int> sortOrder = GeneratedColumn<int>(
+    'sort_order',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     localId,
@@ -3319,6 +3792,8 @@ class $RoutinesTable extends Routines with TableInfo<$RoutinesTable, Routine> {
     name,
     isPublic,
     lastUsedAt,
+    folderId,
+    sortOrder,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -3388,6 +3863,18 @@ class $RoutinesTable extends Routines with TableInfo<$RoutinesTable, Routine> {
         ),
       );
     }
+    if (data.containsKey('folder_id')) {
+      context.handle(
+        _folderIdMeta,
+        folderId.isAcceptableOrUnknown(data['folder_id']!, _folderIdMeta),
+      );
+    }
+    if (data.containsKey('sort_order')) {
+      context.handle(
+        _sortOrderMeta,
+        sortOrder.isAcceptableOrUnknown(data['sort_order']!, _sortOrderMeta),
+      );
+    }
     return context;
   }
 
@@ -3433,6 +3920,14 @@ class $RoutinesTable extends Routines with TableInfo<$RoutinesTable, Routine> {
         DriftSqlType.dateTime,
         data['${effectivePrefix}last_used_at'],
       ),
+      folderId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}folder_id'],
+      ),
+      sortOrder: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sort_order'],
+      ),
     );
   }
 
@@ -3452,6 +3947,8 @@ class Routine extends DataClass implements Insertable<Routine> {
   final String name;
   final bool isPublic;
   final DateTime? lastUsedAt;
+  final String? folderId;
+  final int? sortOrder;
   const Routine({
     required this.localId,
     required this.id,
@@ -3462,6 +3959,8 @@ class Routine extends DataClass implements Insertable<Routine> {
     required this.name,
     required this.isPublic,
     this.lastUsedAt,
+    this.folderId,
+    this.sortOrder,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -3480,6 +3979,12 @@ class Routine extends DataClass implements Insertable<Routine> {
     map['is_public'] = Variable<bool>(isPublic);
     if (!nullToAbsent || lastUsedAt != null) {
       map['last_used_at'] = Variable<DateTime>(lastUsedAt);
+    }
+    if (!nullToAbsent || folderId != null) {
+      map['folder_id'] = Variable<String>(folderId);
+    }
+    if (!nullToAbsent || sortOrder != null) {
+      map['sort_order'] = Variable<int>(sortOrder);
     }
     return map;
   }
@@ -3501,6 +4006,12 @@ class Routine extends DataClass implements Insertable<Routine> {
       lastUsedAt: lastUsedAt == null && nullToAbsent
           ? const Value.absent()
           : Value(lastUsedAt),
+      folderId: folderId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(folderId),
+      sortOrder: sortOrder == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sortOrder),
     );
   }
 
@@ -3519,6 +4030,8 @@ class Routine extends DataClass implements Insertable<Routine> {
       name: serializer.fromJson<String>(json['name']),
       isPublic: serializer.fromJson<bool>(json['isPublic']),
       lastUsedAt: serializer.fromJson<DateTime?>(json['lastUsedAt']),
+      folderId: serializer.fromJson<String?>(json['folderId']),
+      sortOrder: serializer.fromJson<int?>(json['sortOrder']),
     );
   }
   @override
@@ -3534,6 +4047,8 @@ class Routine extends DataClass implements Insertable<Routine> {
       'name': serializer.toJson<String>(name),
       'isPublic': serializer.toJson<bool>(isPublic),
       'lastUsedAt': serializer.toJson<DateTime?>(lastUsedAt),
+      'folderId': serializer.toJson<String?>(folderId),
+      'sortOrder': serializer.toJson<int?>(sortOrder),
     };
   }
 
@@ -3547,6 +4062,8 @@ class Routine extends DataClass implements Insertable<Routine> {
     String? name,
     bool? isPublic,
     Value<DateTime?> lastUsedAt = const Value.absent(),
+    Value<String?> folderId = const Value.absent(),
+    Value<int?> sortOrder = const Value.absent(),
   }) => Routine(
     localId: localId ?? this.localId,
     id: id ?? this.id,
@@ -3557,6 +4074,8 @@ class Routine extends DataClass implements Insertable<Routine> {
     name: name ?? this.name,
     isPublic: isPublic ?? this.isPublic,
     lastUsedAt: lastUsedAt.present ? lastUsedAt.value : this.lastUsedAt,
+    folderId: folderId.present ? folderId.value : this.folderId,
+    sortOrder: sortOrder.present ? sortOrder.value : this.sortOrder,
   );
   Routine copyWithCompanion(RoutinesCompanion data) {
     return Routine(
@@ -3571,6 +4090,8 @@ class Routine extends DataClass implements Insertable<Routine> {
       lastUsedAt: data.lastUsedAt.present
           ? data.lastUsedAt.value
           : this.lastUsedAt,
+      folderId: data.folderId.present ? data.folderId.value : this.folderId,
+      sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
     );
   }
 
@@ -3585,7 +4106,9 @@ class Routine extends DataClass implements Insertable<Routine> {
           ..write('userId: $userId, ')
           ..write('name: $name, ')
           ..write('isPublic: $isPublic, ')
-          ..write('lastUsedAt: $lastUsedAt')
+          ..write('lastUsedAt: $lastUsedAt, ')
+          ..write('folderId: $folderId, ')
+          ..write('sortOrder: $sortOrder')
           ..write(')'))
         .toString();
   }
@@ -3601,6 +4124,8 @@ class Routine extends DataClass implements Insertable<Routine> {
     name,
     isPublic,
     lastUsedAt,
+    folderId,
+    sortOrder,
   );
   @override
   bool operator ==(Object other) =>
@@ -3614,7 +4139,9 @@ class Routine extends DataClass implements Insertable<Routine> {
           other.userId == this.userId &&
           other.name == this.name &&
           other.isPublic == this.isPublic &&
-          other.lastUsedAt == this.lastUsedAt);
+          other.lastUsedAt == this.lastUsedAt &&
+          other.folderId == this.folderId &&
+          other.sortOrder == this.sortOrder);
 }
 
 class RoutinesCompanion extends UpdateCompanion<Routine> {
@@ -3627,6 +4154,8 @@ class RoutinesCompanion extends UpdateCompanion<Routine> {
   final Value<String> name;
   final Value<bool> isPublic;
   final Value<DateTime?> lastUsedAt;
+  final Value<String?> folderId;
+  final Value<int?> sortOrder;
   const RoutinesCompanion({
     this.localId = const Value.absent(),
     this.id = const Value.absent(),
@@ -3637,6 +4166,8 @@ class RoutinesCompanion extends UpdateCompanion<Routine> {
     this.name = const Value.absent(),
     this.isPublic = const Value.absent(),
     this.lastUsedAt = const Value.absent(),
+    this.folderId = const Value.absent(),
+    this.sortOrder = const Value.absent(),
   });
   RoutinesCompanion.insert({
     this.localId = const Value.absent(),
@@ -3648,6 +4179,8 @@ class RoutinesCompanion extends UpdateCompanion<Routine> {
     required String name,
     this.isPublic = const Value.absent(),
     this.lastUsedAt = const Value.absent(),
+    this.folderId = const Value.absent(),
+    this.sortOrder = const Value.absent(),
   }) : name = Value(name);
   static Insertable<Routine> custom({
     Expression<int>? localId,
@@ -3659,6 +4192,8 @@ class RoutinesCompanion extends UpdateCompanion<Routine> {
     Expression<String>? name,
     Expression<bool>? isPublic,
     Expression<DateTime>? lastUsedAt,
+    Expression<String>? folderId,
+    Expression<int>? sortOrder,
   }) {
     return RawValuesInsertable({
       if (localId != null) 'local_id': localId,
@@ -3670,6 +4205,8 @@ class RoutinesCompanion extends UpdateCompanion<Routine> {
       if (name != null) 'name': name,
       if (isPublic != null) 'is_public': isPublic,
       if (lastUsedAt != null) 'last_used_at': lastUsedAt,
+      if (folderId != null) 'folder_id': folderId,
+      if (sortOrder != null) 'sort_order': sortOrder,
     });
   }
 
@@ -3683,6 +4220,8 @@ class RoutinesCompanion extends UpdateCompanion<Routine> {
     Value<String>? name,
     Value<bool>? isPublic,
     Value<DateTime?>? lastUsedAt,
+    Value<String?>? folderId,
+    Value<int?>? sortOrder,
   }) {
     return RoutinesCompanion(
       localId: localId ?? this.localId,
@@ -3694,6 +4233,8 @@ class RoutinesCompanion extends UpdateCompanion<Routine> {
       name: name ?? this.name,
       isPublic: isPublic ?? this.isPublic,
       lastUsedAt: lastUsedAt ?? this.lastUsedAt,
+      folderId: folderId ?? this.folderId,
+      sortOrder: sortOrder ?? this.sortOrder,
     );
   }
 
@@ -3727,6 +4268,12 @@ class RoutinesCompanion extends UpdateCompanion<Routine> {
     if (lastUsedAt.present) {
       map['last_used_at'] = Variable<DateTime>(lastUsedAt.value);
     }
+    if (folderId.present) {
+      map['folder_id'] = Variable<String>(folderId.value);
+    }
+    if (sortOrder.present) {
+      map['sort_order'] = Variable<int>(sortOrder.value);
+    }
     return map;
   }
 
@@ -3741,7 +4288,9 @@ class RoutinesCompanion extends UpdateCompanion<Routine> {
           ..write('userId: $userId, ')
           ..write('name: $name, ')
           ..write('isPublic: $isPublic, ')
-          ..write('lastUsedAt: $lastUsedAt')
+          ..write('lastUsedAt: $lastUsedAt, ')
+          ..write('folderId: $folderId, ')
+          ..write('sortOrder: $sortOrder')
           ..write(')'))
         .toString();
   }
@@ -37817,6 +38366,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $ProfilesTable profiles = $ProfilesTable(this);
   late final $AppSettingsTable appSettings = $AppSettingsTable(this);
   late final $ExercisesTable exercises = $ExercisesTable(this);
+  late final $RoutineFoldersTable routineFolders = $RoutineFoldersTable(this);
   late final $RoutinesTable routines = $RoutinesTable(this);
   late final $RoutineExercisesTable routineExercises = $RoutineExercisesTable(
     this,
@@ -37925,6 +38475,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     profiles,
     appSettings,
     exercises,
+    routineFolders,
     routines,
     routineExercises,
     routineSetTemplates,
@@ -37982,6 +38533,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'routine_folders',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('routines', kind: UpdateKind.update)],
+    ),
     WritePropagation(
       on: TableUpdateQuery.onTableName(
         'routines',
@@ -40376,6 +40934,349 @@ typedef $$ExercisesTableProcessedTableManager =
         bool exerciseTranslationsRefs,
       })
     >;
+typedef $$RoutineFoldersTableCreateCompanionBuilder =
+    RoutineFoldersCompanion Function({
+      Value<int> localId,
+      Value<String> id,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      required String name,
+      Value<int> orderIndex,
+    });
+typedef $$RoutineFoldersTableUpdateCompanionBuilder =
+    RoutineFoldersCompanion Function({
+      Value<int> localId,
+      Value<String> id,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<String> name,
+      Value<int> orderIndex,
+    });
+
+final class $$RoutineFoldersTableReferences
+    extends BaseReferences<_$AppDatabase, $RoutineFoldersTable, RoutineFolder> {
+  $$RoutineFoldersTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static MultiTypedResultKey<$RoutinesTable, List<Routine>> _routinesRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.routines,
+    aliasName: 'routine_folders__id__routines__folder_id',
+  );
+
+  $$RoutinesTableProcessedTableManager get routinesRefs {
+    final manager = $$RoutinesTableTableManager(
+      $_db,
+      $_db.routines,
+    ).filter((f) => f.folderId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_routinesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$RoutineFoldersTableFilterComposer
+    extends Composer<_$AppDatabase, $RoutineFoldersTable> {
+  $$RoutineFoldersTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get localId => $composableBuilder(
+    column: $table.localId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get orderIndex => $composableBuilder(
+    column: $table.orderIndex,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> routinesRefs(
+    Expression<bool> Function($$RoutinesTableFilterComposer f) f,
+  ) {
+    final $$RoutinesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.routines,
+      getReferencedColumn: (t) => t.folderId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$RoutinesTableFilterComposer(
+            $db: $db,
+            $table: $db.routines,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$RoutineFoldersTableOrderingComposer
+    extends Composer<_$AppDatabase, $RoutineFoldersTable> {
+  $$RoutineFoldersTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get localId => $composableBuilder(
+    column: $table.localId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get orderIndex => $composableBuilder(
+    column: $table.orderIndex,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$RoutineFoldersTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RoutineFoldersTable> {
+  $$RoutineFoldersTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get localId =>
+      $composableBuilder(column: $table.localId, builder: (column) => column);
+
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<int> get orderIndex => $composableBuilder(
+    column: $table.orderIndex,
+    builder: (column) => column,
+  );
+
+  Expression<T> routinesRefs<T extends Object>(
+    Expression<T> Function($$RoutinesTableAnnotationComposer a) f,
+  ) {
+    final $$RoutinesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.routines,
+      getReferencedColumn: (t) => t.folderId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$RoutinesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.routines,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$RoutineFoldersTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $RoutineFoldersTable,
+          RoutineFolder,
+          $$RoutineFoldersTableFilterComposer,
+          $$RoutineFoldersTableOrderingComposer,
+          $$RoutineFoldersTableAnnotationComposer,
+          $$RoutineFoldersTableCreateCompanionBuilder,
+          $$RoutineFoldersTableUpdateCompanionBuilder,
+          (RoutineFolder, $$RoutineFoldersTableReferences),
+          RoutineFolder,
+          PrefetchHooks Function({bool routinesRefs})
+        > {
+  $$RoutineFoldersTableTableManager(
+    _$AppDatabase db,
+    $RoutineFoldersTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RoutineFoldersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RoutineFoldersTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$RoutineFoldersTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> localId = const Value.absent(),
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<int> orderIndex = const Value.absent(),
+              }) => RoutineFoldersCompanion(
+                localId: localId,
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                name: name,
+                orderIndex: orderIndex,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> localId = const Value.absent(),
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                required String name,
+                Value<int> orderIndex = const Value.absent(),
+              }) => RoutineFoldersCompanion.insert(
+                localId: localId,
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                name: name,
+                orderIndex: orderIndex,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$RoutineFoldersTable, RoutineFolder>(table),
+                  $$RoutineFoldersTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({routinesRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (routinesRefs) db.routines],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (routinesRefs)
+                    await $_getPrefetchedDataByColumns<
+                      RoutineFolder,
+                      $RoutineFoldersTable,
+                      Routine,
+                      $RoutinesTable
+                    >(
+                      currentTable: table,
+                      referencedTable: $$RoutineFoldersTableReferences
+                          ._routinesRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$RoutineFoldersTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).routinesRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'folder_id',
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$RoutineFoldersTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $RoutineFoldersTable,
+      RoutineFolder,
+      $$RoutineFoldersTableFilterComposer,
+      $$RoutineFoldersTableOrderingComposer,
+      $$RoutineFoldersTableAnnotationComposer,
+      $$RoutineFoldersTableCreateCompanionBuilder,
+      $$RoutineFoldersTableUpdateCompanionBuilder,
+      (RoutineFolder, $$RoutineFoldersTableReferences),
+      RoutineFolder,
+      PrefetchHooks Function({bool routinesRefs})
+    >;
 typedef $$RoutinesTableCreateCompanionBuilder = RoutinesCompanion Function({
   Value<int> localId,
   Value<String> id,
@@ -40386,6 +41287,8 @@ typedef $$RoutinesTableCreateCompanionBuilder = RoutinesCompanion Function({
   required String name,
   Value<bool> isPublic,
   Value<DateTime?> lastUsedAt,
+  Value<String?> folderId,
+  Value<int?> sortOrder,
 });
 typedef $$RoutinesTableUpdateCompanionBuilder = RoutinesCompanion Function({
   Value<int> localId,
@@ -40397,11 +41300,30 @@ typedef $$RoutinesTableUpdateCompanionBuilder = RoutinesCompanion Function({
   Value<String> name,
   Value<bool> isPublic,
   Value<DateTime?> lastUsedAt,
+  Value<String?> folderId,
+  Value<int?> sortOrder,
 });
 
 final class $$RoutinesTableReferences
     extends BaseReferences<_$AppDatabase, $RoutinesTable, Routine> {
   $$RoutinesTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $RoutineFoldersTable _folderIdTable(_$AppDatabase db) =>
+      db.routineFolders.createAlias('routines__folder_id__routine_folders__id');
+
+  $$RoutineFoldersTableProcessedTableManager? get folderId {
+    final $_column = $_itemColumn<String>('folder_id');
+    if ($_column == null) return null;
+    final manager = $$RoutineFoldersTableTableManager(
+      $_db,
+      $_db.routineFolders,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_folderIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
 
   static MultiTypedResultKey<$RoutineExercisesTable, List<RoutineExercise>>
   _routineExercisesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
@@ -40495,6 +41417,34 @@ class $$RoutinesTableFilterComposer
     column: $table.lastUsedAt,
     builder: (column) => ColumnFilters(column),
   );
+
+  ColumnFilters<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$RoutineFoldersTableFilterComposer get folderId {
+    final $$RoutineFoldersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.folderId,
+      referencedTable: $db.routineFolders,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$RoutineFoldersTableFilterComposer(
+            $db: $db,
+            $table: $db.routineFolders,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
 
   Expression<bool> routineExercisesRefs(
     Expression<bool> Function($$RoutineExercisesTableFilterComposer f) f,
@@ -40600,6 +41550,34 @@ class $$RoutinesTableOrderingComposer
     column: $table.lastUsedAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$RoutineFoldersTableOrderingComposer get folderId {
+    final $$RoutineFoldersTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.folderId,
+      referencedTable: $db.routineFolders,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$RoutineFoldersTableOrderingComposer(
+            $db: $db,
+            $table: $db.routineFolders,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
 }
 
 class $$RoutinesTableAnnotationComposer
@@ -40639,6 +41617,32 @@ class $$RoutinesTableAnnotationComposer
     column: $table.lastUsedAt,
     builder: (column) => column,
   );
+
+  GeneratedColumn<int> get sortOrder =>
+      $composableBuilder(column: $table.sortOrder, builder: (column) => column);
+
+  $$RoutineFoldersTableAnnotationComposer get folderId {
+    final $$RoutineFoldersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.folderId,
+      referencedTable: $db.routineFolders,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$RoutineFoldersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.routineFolders,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
 
   Expression<T> routineExercisesRefs<T extends Object>(
     Expression<T> Function($$RoutineExercisesTableAnnotationComposer a) f,
@@ -40705,6 +41709,7 @@ class $$RoutinesTableTableManager
           (Routine, $$RoutinesTableReferences),
           Routine,
           PrefetchHooks Function({
+            bool folderId,
             bool routineExercisesRefs,
             bool workoutLogsRefs,
           })
@@ -40731,6 +41736,8 @@ class $$RoutinesTableTableManager
                 Value<String> name = const Value.absent(),
                 Value<bool> isPublic = const Value.absent(),
                 Value<DateTime?> lastUsedAt = const Value.absent(),
+                Value<String?> folderId = const Value.absent(),
+                Value<int?> sortOrder = const Value.absent(),
               }) => RoutinesCompanion(
                 localId: localId,
                 id: id,
@@ -40741,6 +41748,8 @@ class $$RoutinesTableTableManager
                 name: name,
                 isPublic: isPublic,
                 lastUsedAt: lastUsedAt,
+                folderId: folderId,
+                sortOrder: sortOrder,
               ),
           createCompanionCallback:
               ({
@@ -40753,6 +41762,8 @@ class $$RoutinesTableTableManager
                 required String name,
                 Value<bool> isPublic = const Value.absent(),
                 Value<DateTime?> lastUsedAt = const Value.absent(),
+                Value<String?> folderId = const Value.absent(),
+                Value<int?> sortOrder = const Value.absent(),
               }) => RoutinesCompanion.insert(
                 localId: localId,
                 id: id,
@@ -40763,6 +41774,8 @@ class $$RoutinesTableTableManager
                 name: name,
                 isPublic: isPublic,
                 lastUsedAt: lastUsedAt,
+                folderId: folderId,
+                sortOrder: sortOrder,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -40773,14 +41786,47 @@ class $$RoutinesTableTableManager
               )
               .toList(),
           prefetchHooksCallback:
-              ({routineExercisesRefs = false, workoutLogsRefs = false}) {
+              ({
+                folderId = false,
+                routineExercisesRefs = false,
+                workoutLogsRefs = false,
+              }) {
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
                     if (routineExercisesRefs) db.routineExercises,
                     if (workoutLogsRefs) db.workoutLogs,
                   ],
-                  addJoins: null,
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (folderId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.folderId,
+                            referencedTable: $$RoutinesTableReferences
+                                ._folderIdTable(db),
+                            referencedColumn: $$RoutinesTableReferences
+                                ._folderIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (routineExercisesRefs)
@@ -40843,7 +41889,11 @@ typedef $$RoutinesTableProcessedTableManager =
       $$RoutinesTableUpdateCompanionBuilder,
       (Routine, $$RoutinesTableReferences),
       Routine,
-      PrefetchHooks Function({bool routineExercisesRefs, bool workoutLogsRefs})
+      PrefetchHooks Function({
+        bool folderId,
+        bool routineExercisesRefs,
+        bool workoutLogsRefs,
+      })
     >;
 typedef $$RoutineExercisesTableCreateCompanionBuilder =
     RoutineExercisesCompanion Function({
@@ -63800,6 +64850,8 @@ class $AppDatabaseManager {
       $$AppSettingsTableTableManager(_db, _db.appSettings);
   $$ExercisesTableTableManager get exercises =>
       $$ExercisesTableTableManager(_db, _db.exercises);
+  $$RoutineFoldersTableTableManager get routineFolders =>
+      $$RoutineFoldersTableTableManager(_db, _db.routineFolders);
   $$RoutinesTableTableManager get routines =>
       $$RoutinesTableTableManager(_db, _db.routines);
   $$RoutineExercisesTableTableManager get routineExercises =>

@@ -10419,4 +10419,39 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get curatedPlanActivated => 'Träningsplanen har aktiverats.';
+
+  @override
+  String get workoutMyRoutines => 'Mina rutiner';
+
+  @override
+  String get workoutNewFolder => 'Ny mapp';
+
+  @override
+  String get workoutCreateFolderTitle => 'Skapa ny mapp';
+
+  @override
+  String get workoutRenameFolderTitle => 'Byt namn på mapp';
+
+  @override
+  String get workoutNewFolderHint => 'Ny mapp';
+
+  @override
+  String get workoutFolderNameExists =>
+      'En mapp med det här namnet finns redan.';
+
+  @override
+  String get workoutFolderAddRoutine => 'Lägg till rutin';
+
+  @override
+  String get workoutRenameFolder => 'Byt namn på mapp';
+
+  @override
+  String get workoutDeleteFolder => 'Ta bort mapp';
+
+  @override
+  String get workoutDeleteFolderTitle => 'Ta bort mapp';
+
+  @override
+  String get workoutDeleteFolderConfirmContent =>
+      'Om du tar bort den här mappen flyttas alla rutiner till \"Mina rutiner\".';
 }

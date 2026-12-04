@@ -1,6 +1,7 @@
 // lib/features/workout/data/workout_repository.dart
 import '../../exercise_catalog/domain/models/exercise.dart';
 import '../domain/models/routine.dart';
+import '../domain/models/routine_folder.dart';
 import '../domain/models/set_log.dart';
 import '../domain/models/workout_log.dart';
 import 'sources/workout_local_data_source.dart';
@@ -15,7 +16,8 @@ class WorkoutRepository
         WorkoutPinnedExerciseNotesRepository,
         ProgressionHistoryRepository,
         ProgressionPrescriptionRepository,
-        WorkoutFinalizationRepository {
+        WorkoutFinalizationRepository,
+        RoutineFolderRepository {
   @override
   Future<BodyweightHistory> getBodyweightHistory() =>
       _localDataSource.getBodyweightHistory();
@@ -232,4 +234,31 @@ class WorkoutRepository
   @override
   Future<void> updateWorkoutLogPhotos(int logId, List<String> paths) =>
       _localDataSource.updateWorkoutLogPhotos(logId, paths);
+
+  @override
+  Stream<List<RoutineFolder>> watchRoutineFolders() =>
+      _localDataSource.watchRoutineFolders();
+
+  @override
+  Future<RoutineFolder> createRoutineFolder(String name) =>
+      _localDataSource.createRoutineFolder(name);
+
+  @override
+  Future<void> renameRoutineFolder(String folderUuid, String newName) =>
+      _localDataSource.renameRoutineFolder(folderUuid, newName);
+
+  @override
+  Future<void> deleteRoutineFolder(String folderUuid) =>
+      _localDataSource.deleteRoutineFolder(folderUuid);
+
+  @override
+  Future<void> moveRoutineToFolder({
+    required int routineId,
+    required String? targetFolderId,
+    required int targetIndex,
+  }) => _localDataSource.moveRoutineToFolder(
+    routineId: routineId,
+    targetFolderId: targetFolderId,
+    targetIndex: targetIndex,
+  );
 }

@@ -200,6 +200,14 @@ class TrainLibreBackup {
             return Routine(
               id: routineMap['id'],
               name: routineMap['name'],
+              lastUsedAt: routineMap['last_used_at'] is String
+                  ? DateTime.tryParse(routineMap['last_used_at'] as String)
+                  : null,
+              createdAt: routineMap['created_at'] is String
+                  ? DateTime.tryParse(routineMap['created_at'] as String)
+                  : null,
+              folderId: routineMap['folder_id'] as String?,
+              sortOrder: (routineMap['sort_order'] as num?)?.toInt(),
               exercises:
                   (routineMap['exercises'] as List<dynamic>?)?.map((re) {
                     final reMap = re as Map<String, dynamic>;

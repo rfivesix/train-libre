@@ -18334,6 +18334,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Training plan activated.'**
   String get curatedPlanActivated;
+
+  /// No description provided for @workoutMyRoutines.
+  ///
+  /// In en, this message translates to:
+  /// **'My Routines'**
+  String get workoutMyRoutines;
+
+  /// No description provided for @workoutNewFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'New Folder'**
+  String get workoutNewFolder;
+
+  /// No description provided for @workoutCreateFolderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create New Folder'**
+  String get workoutCreateFolderTitle;
+
+  /// No description provided for @workoutRenameFolderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename Folder'**
+  String get workoutRenameFolderTitle;
+
+  /// No description provided for @workoutNewFolderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'New Folder'**
+  String get workoutNewFolderHint;
+
+  /// No description provided for @workoutFolderNameExists.
+  ///
+  /// In en, this message translates to:
+  /// **'A folder with this name already exists.'**
+  String get workoutFolderNameExists;
+
+  /// No description provided for @workoutFolderAddRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Routine'**
+  String get workoutFolderAddRoutine;
+
+  /// No description provided for @workoutRenameFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename Folder'**
+  String get workoutRenameFolder;
+
+  /// No description provided for @workoutDeleteFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Folder'**
+  String get workoutDeleteFolder;
+
+  /// No description provided for @workoutDeleteFolderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Folder'**
+  String get workoutDeleteFolderTitle;
+
+  /// No description provided for @workoutDeleteFolderConfirmContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting this folder will move all routines to \"My Routines\".'**
+  String get workoutDeleteFolderConfirmContent;
 }
 
 class _AppLocalizationsDelegate

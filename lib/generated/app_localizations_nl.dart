@@ -10490,4 +10490,38 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get curatedPlanActivated => 'Trainingsplan geactiveerd.';
+
+  @override
+  String get workoutMyRoutines => 'Mijn schema\'s';
+
+  @override
+  String get workoutNewFolder => 'Nieuwe map';
+
+  @override
+  String get workoutCreateFolderTitle => 'Nieuwe map maken';
+
+  @override
+  String get workoutRenameFolderTitle => 'Map hernoemen';
+
+  @override
+  String get workoutNewFolderHint => 'Nieuwe map';
+
+  @override
+  String get workoutFolderNameExists => 'Er bestaat al een map met deze naam.';
+
+  @override
+  String get workoutFolderAddRoutine => 'Schema toevoegen';
+
+  @override
+  String get workoutRenameFolder => 'Map hernoemen';
+
+  @override
+  String get workoutDeleteFolder => 'Map verwijderen';
+
+  @override
+  String get workoutDeleteFolderTitle => 'Map verwijderen';
+
+  @override
+  String get workoutDeleteFolderConfirmContent =>
+      'Door deze map te verwijderen worden alle schema\'s verplaatst naar \'Mijn schema\'s\'.';
 }

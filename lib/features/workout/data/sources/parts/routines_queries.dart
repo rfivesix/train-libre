@@ -60,13 +60,285 @@ extension RoutinesQueries on WorkoutLocalDataSource {
     );
   }
 
+  RoutineFolder _mapRoutineFolderRow(db.RoutineFolder row) => RoutineFolder(
+    id: row.localId,
+    uuid: row.id,
+    name: row.name,
+    orderIndex: row.orderIndex,
+    createdAt: row.createdAt,
+  );
+
+  int _compareRoutineRows(db.Routine a, db.Routine b) =>
+      compareRoutinesInFolder<db.Routine>(
+        idOf: (r) => r.localId,
+        nameOf: (r) => r.name,
+        sortOrderOf: (r) => r.sortOrder,
+        lastUsedAtOf: (r) => r.lastUsedAt,
+        createdAtOf: (r) => r.createdAt,
+        a: a,
+        b: b,
+      );
+
+  Future<int?> _nextTopSortOrderInFolder(
+    db.AppDatabase dbInstance,
+    String? folderId,
+  ) async {
+    final rows =
+        await (dbInstance.select(dbInstance.routines)..where(
+              (tbl) => folderId == null
+                  ? tbl.folderId.isNull()
+                  : tbl.folderId.equals(folderId),
+            ))
+            .get();
+    final orders = rows
+        .map((r) => r.sortOrder)
+        .whereType<int>()
+        .toList(growable: false);
+    if (orders.isEmpty) return null;
+    final minOrder = orders.reduce((a, b) => a < b ? a : b);
+    return minOrder - 1;
+  }
+
+  Stream<List<RoutineFolder>> watchRoutineFolders() {
+    final dbInstance = _dbInstance;
+    final query = dbInstance.select(dbInstance.routineFolders)
+      ..orderBy([
+        (t) => drift.OrderingTerm(expression: t.orderIndex),
+        (t) => drift.OrderingTerm(
+          expression: t.createdAt,
+          mode: drift.OrderingMode.desc,
+        ),
+        (t) => drift.OrderingTerm(
+          expression: t.localId,
+          mode: drift.OrderingMode.desc,
+        ),
+      ]);
+    return query.watch().map(
+      (rows) => rows.map(_mapRoutineFolderRow).toList(growable: false),
+    );
+  }
+
+  Future<List<RoutineFolder>> getAllRoutineFolders() async {
+    final dbInstance = await database;
+    final rows =
+        await (dbInstance.select(dbInstance.routineFolders)..orderBy([
+              (t) => drift.OrderingTerm(expression: t.orderIndex),
+              (t) => drift.OrderingTerm(
+                expression: t.createdAt,
+                mode: drift.OrderingMode.desc,
+              ),
+              (t) => drift.OrderingTerm(
+                expression: t.localId,
+                mode: drift.OrderingMode.desc,
+              ),
+            ]))
+            .get();
+    return rows.map(_mapRoutineFolderRow).toList(growable: false);
+  }
+
+  Future<RoutineFolder> createRoutineFolder(String name) async {
+    final trimmed = name.trim();
+    if (trimmed.isEmpty) {
+      throw ArgumentError.value(name, 'name', 'Folder name must not be empty');
+    }
+
+    final dbInstance = await database;
+    return dbInstance.transaction(() async {
+      final existing = await dbInstance.select(dbInstance.routineFolders).get();
+      final normalized = trimmed.toLowerCase();
+      if (existing.any((f) => f.name.trim().toLowerCase() == normalized)) {
+        throw ArgumentError.value(
+          name,
+          'name',
+          'A folder with this name already exists',
+        );
+      }
+
+      final minOrderQuery = dbInstance.selectOnly(dbInstance.routineFolders)
+        ..addColumns([dbInstance.routineFolders.orderIndex.min()]);
+      final minOrderResult = await minOrderQuery.getSingle();
+      final minOrder = minOrderResult.read(
+        dbInstance.routineFolders.orderIndex.min(),
+      );
+      final nextOrder = (minOrder ?? 1) - 1;
+
+      final row = await dbInstance
+          .into(dbInstance.routineFolders)
+          .insertReturning(
+            db.RoutineFoldersCompanion(
+              name: drift.Value(trimmed),
+              orderIndex: drift.Value(nextOrder),
+            ),
+          );
+      return _mapRoutineFolderRow(row);
+    });
+  }
+
+  Future<void> renameRoutineFolder(String folderUuid, String newName) async {
+    final trimmed = newName.trim();
+    if (trimmed.isEmpty) {
+      throw ArgumentError.value(
+        newName,
+        'newName',
+        'Folder name must not be empty',
+      );
+    }
+
+    final dbInstance = await database;
+    await dbInstance.transaction(() async {
+      final existing = await dbInstance.select(dbInstance.routineFolders).get();
+      final normalized = trimmed.toLowerCase();
+      if (existing.any(
+        (f) =>
+            f.id != folderUuid && f.name.trim().toLowerCase() == normalized,
+      )) {
+        throw ArgumentError.value(
+          newName,
+          'newName',
+          'A folder with this name already exists',
+        );
+      }
+
+      await (dbInstance.update(
+        dbInstance.routineFolders,
+      )..where((tbl) => tbl.id.equals(folderUuid))).write(
+        db.RoutineFoldersCompanion(
+          name: drift.Value(trimmed),
+          updatedAt: drift.Value(DateTime.now()),
+        ),
+      );
+    });
+  }
+
+  Future<void> deleteRoutineFolder(String folderUuid) async {
+    final dbInstance = await database;
+    await dbInstance.transaction(() async {
+      final folderRoutines =
+          await (dbInstance.select(dbInstance.routines)
+                ..where((tbl) => tbl.folderId.equals(folderUuid)))
+              .get();
+      folderRoutines.sort(_compareRoutineRows);
+
+      final myRoutines =
+          await (dbInstance.select(dbInstance.routines)
+                ..where((tbl) => tbl.folderId.isNull()))
+              .get();
+      final myOrders = myRoutines
+          .map((r) => r.sortOrder)
+          .whereType<int>()
+          .toList(growable: false);
+      final hasManualOrderInMyRoutines = myOrders.isNotEmpty;
+      final maxOrder = hasManualOrderInMyRoutines
+          ? myOrders.reduce((a, b) => a > b ? a : b)
+          : -1;
+
+      final now = DateTime.now();
+      for (int i = 0; i < folderRoutines.length; i++) {
+        final routine = folderRoutines[i];
+        await (dbInstance.update(
+          dbInstance.routines,
+        )..where((tbl) => tbl.localId.equals(routine.localId))).write(
+          db.RoutinesCompanion(
+            folderId: const drift.Value(null),
+            sortOrder: drift.Value(
+              hasManualOrderInMyRoutines ? maxOrder + 1 + i : null,
+            ),
+            updatedAt: drift.Value(now),
+          ),
+        );
+      }
+
+      await (dbInstance.delete(
+        dbInstance.routineFolders,
+      )..where((tbl) => tbl.id.equals(folderUuid))).go();
+    });
+  }
+
+  Future<void> moveRoutineToFolder({
+    required int routineId,
+    required String? targetFolderId,
+    required int targetIndex,
+  }) async {
+    final dbInstance = await database;
+    await dbInstance.transaction(() async {
+      final moved =
+          await (dbInstance.select(dbInstance.routines)
+                ..where((tbl) => tbl.localId.equals(routineId)))
+              .getSingleOrNull();
+      if (moved == null) return;
+
+      final sourceFolderId = moved.folderId;
+      final targetRows =
+          await (dbInstance.select(dbInstance.routines)..where(
+                (tbl) =>
+                    (targetFolderId == null
+                        ? tbl.folderId.isNull()
+                        : tbl.folderId.equals(targetFolderId)) &
+                    tbl.localId.equals(routineId).not(),
+              ))
+              .get();
+      targetRows.sort(_compareRoutineRows);
+
+      final clampedIndex = targetIndex.clamp(0, targetRows.length);
+      targetRows.insert(clampedIndex, moved);
+
+      final now = DateTime.now();
+      for (int i = 0; i < targetRows.length; i++) {
+        final row = targetRows[i];
+        await (dbInstance.update(
+          dbInstance.routines,
+        )..where((tbl) => tbl.localId.equals(row.localId))).write(
+          db.RoutinesCompanion(
+            folderId: drift.Value(targetFolderId),
+            sortOrder: drift.Value(i),
+            updatedAt: drift.Value(now),
+          ),
+        );
+      }
+
+      if (sourceFolderId != targetFolderId) {
+        final sourceRows =
+            await (dbInstance.select(dbInstance.routines)..where(
+                  (tbl) => sourceFolderId == null
+                      ? tbl.folderId.isNull()
+                      : tbl.folderId.equals(sourceFolderId),
+                ))
+                .get();
+        if (sourceRows.any((r) => r.sortOrder != null)) {
+          sourceRows.sort(_compareRoutineRows);
+          for (int i = 0; i < sourceRows.length; i++) {
+            await (dbInstance.update(
+              dbInstance.routines,
+            )..where((tbl) => tbl.localId.equals(sourceRows[i].localId))).write(
+              db.RoutinesCompanion(
+                sortOrder: drift.Value(i),
+                updatedAt: drift.Value(now),
+              ),
+            );
+          }
+        }
+      }
+    });
+  }
+
   Future<List<Routine>> getAllRoutines() async {
     final dbInstance = await database;
     final rows = await (dbInstance.select(
       dbInstance.routines,
     )..orderBy([(t) => drift.OrderingTerm(expression: t.name)])).get();
 
-    return rows.map((r) => Routine(id: r.localId, name: r.name)).toList();
+    return rows
+        .map(
+          (r) => Routine(
+            id: r.localId,
+            name: r.name,
+            lastUsedAt: r.lastUsedAt,
+            createdAt: r.createdAt,
+            folderId: r.folderId,
+            sortOrder: r.sortOrder,
+          ),
+        )
+        .toList();
   }
 
   Stream<List<Routine>> watchAllRoutines() {
@@ -81,6 +353,8 @@ extension RoutinesQueries on WorkoutLocalDataSource {
               name: r.name,
               lastUsedAt: r.lastUsedAt,
               createdAt: r.createdAt,
+              folderId: r.folderId,
+              sortOrder: r.sortOrder,
             ),
           )
           .toList();
@@ -207,26 +481,13 @@ extension RoutinesQueries on WorkoutLocalDataSource {
             exercises: domainExercises,
             lastUsedAt: r.lastUsedAt,
             createdAt: r.createdAt,
+            folderId: r.folderId,
+            sortOrder: r.sortOrder,
           ),
         );
       }
 
-      // Sort routines descending by COALESCE(lastUsedAt, createdAt)
-      routines.sort((a, b) {
-        final aTime =
-            a.lastUsedAt ??
-            a.createdAt ??
-            DateTime.fromMillisecondsSinceEpoch(0);
-        final bTime =
-            b.lastUsedAt ??
-            b.createdAt ??
-            DateTime.fromMillisecondsSinceEpoch(0);
-        final cmp = bTime.compareTo(aTime);
-        if (cmp != 0) return cmp;
-        final idCmp = (b.id ?? 0).compareTo(a.id ?? 0);
-        if (idCmp != 0) return idCmp;
-        return a.name.compareTo(b.name);
-      });
+      routines.sort(compareRoutinesByFolderOrder);
 
       return routines;
     });
@@ -252,15 +513,18 @@ extension RoutinesQueries on WorkoutLocalDataSource {
     return detailed;
   }
 
-  Future<Routine> createRoutine(String name) async {
+  Future<Routine> createRoutine(String name, {String? folderId}) async {
     final dbInstance = await database;
     final now = DateTime.now();
+    final sortOrder = await _nextTopSortOrderInFolder(dbInstance, folderId);
     final row = await dbInstance
         .into(dbInstance.routines)
         .insertReturning(
           db.RoutinesCompanion(
             name: drift.Value(name),
             lastUsedAt: drift.Value(now),
+            folderId: drift.Value(folderId),
+            sortOrder: drift.Value(sortOrder),
           ),
         );
     return Routine(
@@ -268,6 +532,8 @@ extension RoutinesQueries on WorkoutLocalDataSource {
       name: row.name,
       lastUsedAt: row.lastUsedAt,
       createdAt: row.createdAt,
+      folderId: row.folderId,
+      sortOrder: row.sortOrder,
     );
   }
 
@@ -485,6 +751,10 @@ extension RoutinesQueries on WorkoutLocalDataSource {
       id: routineRow.localId,
       name: routineRow.name,
       exercises: normalizeSupersetGroups(exercisesList),
+      lastUsedAt: routineRow.lastUsedAt,
+      createdAt: routineRow.createdAt,
+      folderId: routineRow.folderId,
+      sortOrder: routineRow.sortOrder,
     );
   }
 
@@ -584,7 +854,10 @@ extension RoutinesQueries on WorkoutLocalDataSource {
     final original = await getRoutineById(routineId);
     if (original == null) return;
 
-    final newRoutine = await createRoutine('${original.name} (Kopie)');
+    final newRoutine = await createRoutine(
+      '${original.name} (Kopie)',
+      folderId: original.folderId,
+    );
     if (newRoutine.id == null) return;
 
     for (final re in original.exercises) {
@@ -1114,9 +1387,17 @@ extension RoutinesQueries on WorkoutLocalDataSource {
 
     return await dbInstance.transaction(() async {
       // 1. Create Routine
+      final now = DateTime.now();
+      final sortOrder = await _nextTopSortOrderInFolder(dbInstance, null);
       final routineRow = await dbInstance
           .into(dbInstance.routines)
-          .insertReturning(db.RoutinesCompanion(name: drift.Value(name)));
+          .insertReturning(
+            db.RoutinesCompanion(
+              name: drift.Value(name),
+              lastUsedAt: drift.Value(now),
+              sortOrder: drift.Value(sortOrder),
+            ),
+          );
 
       // 2. Load completed session sets
       final completedSets =
@@ -1225,7 +1506,14 @@ extension RoutinesQueries on WorkoutLocalDataSource {
         }
       }
 
-      return Routine(id: routineRow.localId, name: routineRow.name);
+      return Routine(
+        id: routineRow.localId,
+        name: routineRow.name,
+        lastUsedAt: routineRow.lastUsedAt,
+        createdAt: routineRow.createdAt,
+        folderId: routineRow.folderId,
+        sortOrder: routineRow.sortOrder,
+      );
     });
   }
 }

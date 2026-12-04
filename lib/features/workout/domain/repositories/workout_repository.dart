@@ -1,6 +1,7 @@
 // lib/features/workout/domain/repositories/workout_repository.dart
 import '../../../exercise_catalog/domain/models/exercise.dart';
 import '../models/routine.dart';
+import '../models/routine_folder.dart';
 import '../models/set_log.dart';
 import '../models/workout_log.dart';
 import '../classification/set_load.dart';
@@ -115,5 +116,20 @@ abstract interface class WorkoutPinnedExerciseNotesRepository {
   Future<void> savePinnedExerciseNote({
     required String exerciseUuid,
     required String? notes,
+  });
+}
+
+/// Optional capability for managing workout routine folders and cross-folder
+/// drag-and-drop ordering. Kept separate so unrelated [IWorkoutRepository] test
+/// doubles do not need to implement folder persistence.
+abstract interface class RoutineFolderRepository {
+  Stream<List<RoutineFolder>> watchRoutineFolders();
+  Future<RoutineFolder> createRoutineFolder(String name);
+  Future<void> renameRoutineFolder(String folderUuid, String newName);
+  Future<void> deleteRoutineFolder(String folderUuid);
+  Future<void> moveRoutineToFolder({
+    required int routineId,
+    required String? targetFolderId,
+    required int targetIndex,
   });
 }

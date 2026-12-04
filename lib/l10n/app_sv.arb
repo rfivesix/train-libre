@@ -4727,5 +4727,16 @@
   "curatedActivatePlanReplaceBody": "Planen har sparats. Om du aktiverar den nu pausas din nuvarande plan ”{planName}”.",
   "curatedActivateNow": "Aktivera nu",
   "curatedNotNow": "Inte nu",
-  "curatedPlanActivated": "Träningsplanen har aktiverats."
+  "curatedPlanActivated": "Träningsplanen har aktiverats.",
+  "workoutMyRoutines": "Mina rutiner",
+  "workoutNewFolder": "Ny mapp",
+  "workoutCreateFolderTitle": "Skapa ny mapp",
+  "workoutRenameFolderTitle": "Byt namn på mapp",
+  "workoutNewFolderHint": "Ny mapp",
+  "workoutFolderNameExists": "En mapp med det här namnet finns redan.",
+  "workoutFolderAddRoutine": "Lägg till rutin",
+  "workoutRenameFolder": "Byt namn på mapp",
+  "workoutDeleteFolder": "Ta bort mapp",
+  "workoutDeleteFolderTitle": "Ta bort mapp",
+  "workoutDeleteFolderConfirmContent": "Om du tar bort den här mappen flyttas alla rutiner till \"Mina rutiner\"."
 }

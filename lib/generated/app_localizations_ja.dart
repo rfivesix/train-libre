@@ -10007,4 +10007,38 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get curatedPlanActivated => 'トレーニングプランを有効化しました。';
+
+  @override
+  String get workoutMyRoutines => 'マイルーチン';
+
+  @override
+  String get workoutNewFolder => '新しいフォルダ';
+
+  @override
+  String get workoutCreateFolderTitle => '新しいフォルダを作成';
+
+  @override
+  String get workoutRenameFolderTitle => 'フォルダ名を変更';
+
+  @override
+  String get workoutNewFolderHint => '新しいフォルダ';
+
+  @override
+  String get workoutFolderNameExists => 'この名前のフォルダはすでに存在します。';
+
+  @override
+  String get workoutFolderAddRoutine => 'ルーチンを追加';
+
+  @override
+  String get workoutRenameFolder => 'フォルダ名を変更';
+
+  @override
+  String get workoutDeleteFolder => 'フォルダを削除';
+
+  @override
+  String get workoutDeleteFolderTitle => 'フォルダを削除';
+
+  @override
+  String get workoutDeleteFolderConfirmContent =>
+      'このフォルダを削除すると、すべてのルーチンが「マイルーチン」に移動されます。';
 }

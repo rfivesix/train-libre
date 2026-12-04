@@ -390,6 +390,7 @@ class BackupManager {
     // Immutable manual-plan revisions and occurrence history are exported
     // separately so older JSON backups continue to mean "no plan".
     payload['training_plans'] = await _fetchTable('training_plans');
+    payload['routine_folders'] = await _fetchTable('routine_folders');
     payload['curated_template_imports'] = await _fetchTable(
       'curated_template_imports',
     );
@@ -967,6 +968,7 @@ class BackupManager {
           await dbInst.delete(dbInst.routineSetTemplates).go();
           await dbInst.delete(dbInst.routineExercises).go();
           await dbInst.delete(dbInst.routines).go();
+          await dbInst.delete(dbInst.routineFolders).go();
           await (dbInst.delete(
             dbInst.exercises,
           )..where((tbl) => tbl.isCustom.equals(true))).go();
@@ -1108,6 +1110,11 @@ class BackupManager {
           onProgress?.call('custom_exercises', 0.70);
           await _workoutDb.importCustomExercises(backup.customExercises);
           token?.throwIfCancelled();
+
+          final rawRoutineFolders = payload['routine_folders'];
+          if (rawRoutineFolders is List && rawRoutineFolders.isNotEmpty) {
+            await _importTable('routine_folders', rawRoutineFolders);
+          }
 
           onProgress?.call('workouts', 0.80);
           await _workoutDb.importWorkoutData(

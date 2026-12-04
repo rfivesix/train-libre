@@ -394,13 +394,24 @@ class ExerciseTranslations extends Table with HybridId, MetaColumns {
   ];
 }
 
-// 4. Routines
+// 4. RoutineFolders & Routines
+class RoutineFolders extends Table with HybridId, MetaColumns {
+  TextColumn get name => text()();
+  IntColumn get orderIndex => integer().withDefault(const Constant(0))();
+}
+
 class Routines extends Table with HybridId, MetaColumns {
   TextColumn get userId =>
       text().nullable()(); // Nullable for local use without login
   TextColumn get name => text()();
   BoolColumn get isPublic => boolean().withDefault(const Constant(false))();
   DateTimeColumn get lastUsedAt => dateTime().nullable()();
+  TextColumn get folderId => text().nullable().references(
+    RoutineFolders,
+    #id,
+    onDelete: KeyAction.setNull,
+  )();
+  IntColumn get sortOrder => integer().nullable()();
 }
 
 // 5. RoutineExercises
@@ -1096,6 +1107,7 @@ class WellbeingEntries extends Table with HybridId, MetaColumns {
     Profiles,
     AppSettings,
     Exercises,
+    RoutineFolders,
     Routines,
     RoutineExercises,
     RoutineSetTemplates,
@@ -1152,7 +1164,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 53;
+  int get schemaVersion => 54;
 
   /// Adds whatever the file is missing compared to the generated tables.
   ///
@@ -2412,6 +2424,25 @@ class AppDatabase extends _$AppDatabase {
             foodCategories.nameSv.name,
             () => m.addColumn(foodCategories, foodCategories.nameSv),
           );
+        }
+        if (from < 54) {
+          if (!await _tableExists(this, routineFolders.actualTableName)) {
+            await m.createTable(routineFolders);
+          }
+          if (!await _columnExists(
+            this,
+            routines.actualTableName,
+            routines.folderId.name,
+          )) {
+            await m.addColumn(routines, routines.folderId);
+          }
+          if (!await _columnExists(
+            this,
+            routines.actualTableName,
+            routines.sortOrder.name,
+          )) {
+            await m.addColumn(routines, routines.sortOrder);
+          }
         }
         unawaited(
           TelemetryService.instance.trackDbMigrationStatus(

@@ -10550,4 +10550,39 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get curatedPlanActivated => 'Plan de entrenamiento activado.';
+
+  @override
+  String get workoutMyRoutines => 'Mis rutinas';
+
+  @override
+  String get workoutNewFolder => 'Nueva carpeta';
+
+  @override
+  String get workoutCreateFolderTitle => 'Crear nueva carpeta';
+
+  @override
+  String get workoutRenameFolderTitle => 'Renombrar carpeta';
+
+  @override
+  String get workoutNewFolderHint => 'Nueva carpeta';
+
+  @override
+  String get workoutFolderNameExists =>
+      'Ya existe una carpeta con este nombre.';
+
+  @override
+  String get workoutFolderAddRoutine => 'Añadir rutina';
+
+  @override
+  String get workoutRenameFolder => 'Renombrar carpeta';
+
+  @override
+  String get workoutDeleteFolder => 'Eliminar carpeta';
+
+  @override
+  String get workoutDeleteFolderTitle => 'Eliminar carpeta';
+
+  @override
+  String get workoutDeleteFolderConfirmContent =>
+      'Al eliminar esta carpeta, todas las rutinas se moverán a \"Mis rutinas\".';
 }

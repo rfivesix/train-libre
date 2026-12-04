@@ -4660,5 +4660,16 @@
   "curatedActivatePlanReplaceBody": "El plan se ha guardado. Si lo activas ahora, se pausará tu plan actual «{planName}».",
   "curatedActivateNow": "Activar ahora",
   "curatedNotNow": "Ahora no",
-  "curatedPlanActivated": "Plan de entrenamiento activado."
+  "curatedPlanActivated": "Plan de entrenamiento activado.",
+  "workoutMyRoutines": "Mis rutinas",
+  "workoutNewFolder": "Nueva carpeta",
+  "workoutCreateFolderTitle": "Crear nueva carpeta",
+  "workoutRenameFolderTitle": "Renombrar carpeta",
+  "workoutNewFolderHint": "Nueva carpeta",
+  "workoutFolderNameExists": "Ya existe una carpeta con este nombre.",
+  "workoutFolderAddRoutine": "Añadir rutina",
+  "workoutRenameFolder": "Renombrar carpeta",
+  "workoutDeleteFolder": "Eliminar carpeta",
+  "workoutDeleteFolderTitle": "Eliminar carpeta",
+  "workoutDeleteFolderConfirmContent": "Al eliminar esta carpeta, todas las rutinas se moverán a \"Mis rutinas\"."
 }

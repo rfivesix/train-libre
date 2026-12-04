@@ -4169,5 +4169,16 @@
   "curatedActivatePlanReplaceBody": "プランを保存しました。今すぐ有効化すると、現在のプラン「{planName}」は一時停止されます。",
   "curatedActivateNow": "今すぐ有効化",
   "curatedNotNow": "あとで",
-  "curatedPlanActivated": "トレーニングプランを有効化しました。"
+  "curatedPlanActivated": "トレーニングプランを有効化しました。",
+  "workoutMyRoutines": "マイルーチン",
+  "workoutNewFolder": "新しいフォルダ",
+  "workoutCreateFolderTitle": "新しいフォルダを作成",
+  "workoutRenameFolderTitle": "フォルダ名を変更",
+  "workoutNewFolderHint": "新しいフォルダ",
+  "workoutFolderNameExists": "この名前のフォルダはすでに存在します。",
+  "workoutFolderAddRoutine": "ルーチンを追加",
+  "workoutRenameFolder": "フォルダ名を変更",
+  "workoutDeleteFolder": "フォルダを削除",
+  "workoutDeleteFolderTitle": "フォルダを削除",
+  "workoutDeleteFolderConfirmContent": "このフォルダを削除すると、すべてのルーチンが「マイルーチン」に移動されます。"
 }

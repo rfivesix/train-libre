@@ -693,11 +693,25 @@ extension WorkoutLoggingQueries on WorkoutLocalDataSource {
   }) async {
     final dbInstance = await database;
     await dbInstance.transaction(() async {
+      final folderRows = await dbInstance.select(dbInstance.routineFolders).get();
+      final existingFolderIds = {for (final f in folderRows) f.id};
+
       // Routines
       for (final r in routines) {
+        final folderId =
+            r.folderId != null && existingFolderIds.contains(r.folderId)
+            ? r.folderId
+            : null;
         final rRow = await dbInstance
             .into(dbInstance.routines)
-            .insertReturning(db.RoutinesCompanion(name: drift.Value(r.name)));
+            .insertReturning(
+              db.RoutinesCompanion(
+                name: drift.Value(r.name),
+                folderId: drift.Value(folderId),
+                sortOrder: drift.Value(r.sortOrder),
+                lastUsedAt: drift.Value(r.lastUsedAt),
+              ),
+            );
         final newRoutineId = rRow.id; // UUID
 
         for (
@@ -1033,6 +1047,7 @@ extension WorkoutLoggingQueries on WorkoutLocalDataSource {
       await dbInstance.delete(dbInstance.routineSetTemplates).go();
       await dbInstance.delete(dbInstance.routineExercises).go();
       await dbInstance.delete(dbInstance.routines).go();
+      await dbInstance.delete(dbInstance.routineFolders).go();
       // Delete only custom exercises
       await (dbInstance.delete(
         dbInstance.exercises,

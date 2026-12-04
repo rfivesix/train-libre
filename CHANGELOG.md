@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [1.8.0-beta.1] - 2026-12-02
 
 ### Added
+- Added a routine folder system in the Workout Hub: a 2x2 Start grid with a `New Folder` action, a glass bottom sheet for creating and renaming folders with empty/duplicate name validation, smoothly animated collapsible folder sections with vertical menus above `My Routines`, dashed `Add Routine` slots inside empty folders, cross-folder and intra-folder drag-and-drop reordering, safe folder deletion moving routines back to `My Routines`, and full backup/restore persistence (Drift schema v54).
 - Added privacy-limited telemetry for curated training library views and saves, training plan deletion, and AI assistant data-access requests and draft outcomes.
 - Added training plan deletion from the plan menu, with optional permanent deletion of exclusive associated routines while preserving workout history and keeping routines shared with other plans.
 - Added an offline library of curated training templates, with a test plan and two routines. Preview and save editable copies, with source identity retained in backups, a full-width discovery entry in the workout hub, AppBar filter chips with active-state highlighting, 1-click plan activation after saving, and smooth collapsible routine previews matching routine editor card alignment.

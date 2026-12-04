@@ -4660,5 +4660,16 @@
   "curatedActivatePlanReplaceBody": "Het plan is opgeslagen. Als je het nu activeert, wordt je huidige plan \"{planName}\" gepauzeerd.",
   "curatedActivateNow": "Nu activeren",
   "curatedNotNow": "Niet nu",
-  "curatedPlanActivated": "Trainingsplan geactiveerd."
+  "curatedPlanActivated": "Trainingsplan geactiveerd.",
+  "workoutMyRoutines": "Mijn schema's",
+  "workoutNewFolder": "Nieuwe map",
+  "workoutCreateFolderTitle": "Nieuwe map maken",
+  "workoutRenameFolderTitle": "Map hernoemen",
+  "workoutNewFolderHint": "Nieuwe map",
+  "workoutFolderNameExists": "Er bestaat al een map met deze naam.",
+  "workoutFolderAddRoutine": "Schema toevoegen",
+  "workoutRenameFolder": "Map hernoemen",
+  "workoutDeleteFolder": "Map verwijderen",
+  "workoutDeleteFolderTitle": "Map verwijderen",
+  "workoutDeleteFolderConfirmContent": "Door deze map te verwijderen worden alle schema's verplaatst naar 'Mijn schema's'."
 }
