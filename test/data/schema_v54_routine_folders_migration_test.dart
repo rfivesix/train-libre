@@ -52,7 +52,7 @@ void main() {
           .toSet();
       final migratedRows = await database.select(database.routines).get();
 
-      expect(database.schemaVersion, 54);
+      expect(database.schemaVersion, 55);
       expect(tableNames, contains('routine_folders'));
       expect(routineColumnNames, containsAll(['folder_id', 'sort_order']));
       expect(migratedRows.length, 1);

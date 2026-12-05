@@ -1380,6 +1380,7 @@ void main() {
           defaultDose: 3.2,
           unit: 'g',
           isTracked: false,
+          isInOverview: false,
         );
         final customTrackedSupplement = Supplement(
           id: 102,
@@ -1407,6 +1408,7 @@ void main() {
           (s) => s.name == 'Tracked Citrulline',
         );
         expect(untrackedInDb.isTracked, isFalse);
+        expect(untrackedInDb.isInOverview, isFalse);
         expect(trackedInDb.isTracked, isTrue);
 
         // 2. Generate backup
@@ -1421,6 +1423,7 @@ void main() {
           (s) => s['name'] == 'Tracked Citrulline',
         );
         expect(rawUntracked['is_tracked'], 0);
+        expect(rawUntracked['is_in_overview'], 0);
         expect(rawTracked['is_tracked'], 1);
 
         // 3. Clear database and restore
@@ -1439,6 +1442,7 @@ void main() {
           (s) => s.name == 'Tracked Citrulline',
         );
         expect(restoredUntracked.isTracked, isFalse);
+        expect(restoredUntracked.isInOverview, isFalse);
         expect(restoredTracked.isTracked, isTrue);
 
         // 5. Test compatibility with legacy/boolean/null formats

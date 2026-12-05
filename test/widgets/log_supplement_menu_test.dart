@@ -80,14 +80,12 @@ class _FakeProfileRepo implements IProfileRepository {
   Future<List<ChartDataPoint>> getChartDataForTypeAndRange(
     String type,
     DateTimeRange range,
-  ) async =>
-      const [];
+  ) async => const [];
   @override
   Stream<List<ChartDataPoint>> watchChartDataForTypeAndRange(
     String type,
     DateTimeRange range,
-  ) =>
-      Stream.value(const []);
+  ) => Stream.value(const []);
   @override
   Future<db.Profile?> getUserProfile() async => null;
   @override
@@ -113,6 +111,33 @@ class _FakeProfileRepo implements IProfileRepository {
 }
 
 void main() {
+  testWidgets('removed supplements do not appear in the logging picker', (
+    tester,
+  ) async {
+    final repo = _FakeSupplementRepo([
+      Supplement(id: 1, name: 'Visible', defaultDose: 1, unit: 'g'),
+      Supplement(
+        id: 2,
+        name: 'Removed',
+        defaultDose: 2,
+        unit: 'g',
+        isInOverview: false,
+      ),
+    ]);
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: LogSupplementMenu(close: () {}, repository: repo),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Visible'), findsOneWidget);
+    expect(find.text('Removed'), findsNothing);
+  });
+
   testWidgets(
     'LogSupplementMenu renders supplement items with titleMedium font style',
     (tester) async {
@@ -191,43 +216,40 @@ void main() {
     },
   );
 
-  testWidgets(
-    'showGlassBottomMenu clips scrolling content',
-    (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          locale: const Locale('en'),
-          home: Scaffold(
-            body: Builder(
-              builder: (context) => ElevatedButton(
-                onPressed: () {
-                  showGlassBottomMenu(
-                    context: context,
-                    title: 'Test Title',
-                    contentBuilder: (ctx, close) => const Text('Inner Content'),
-                  );
-                },
-                child: const Text('Open'),
-              ),
+  testWidgets('showGlassBottomMenu clips scrolling content', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('en'),
+        home: Scaffold(
+          body: Builder(
+            builder: (context) => ElevatedButton(
+              onPressed: () {
+                showGlassBottomMenu(
+                  context: context,
+                  title: 'Test Title',
+                  contentBuilder: (ctx, close) => const Text('Inner Content'),
+                );
+              },
+              child: const Text('Open'),
             ),
           ),
         ),
-      );
+      ),
+    );
 
-      await tester.tap(find.text('Open'));
-      await tester.pumpAndSettle();
+    await tester.tap(find.text('Open'));
+    await tester.pumpAndSettle();
 
-      final scrollViewFinder = find.byType(SingleChildScrollView);
-      expect(scrollViewFinder, findsOneWidget);
+    final scrollViewFinder = find.byType(SingleChildScrollView);
+    expect(scrollViewFinder, findsOneWidget);
 
-      final scrollView = tester.widget<SingleChildScrollView>(scrollViewFinder);
-      expect(scrollView.clipBehavior, Clip.hardEdge);
-      expect(
-        scrollView.padding,
-        const EdgeInsets.only(top: DesignConstants.spacingXS),
-      );
-    },
-  );
+    final scrollView = tester.widget<SingleChildScrollView>(scrollViewFinder);
+    expect(scrollView.clipBehavior, Clip.hardEdge);
+    expect(
+      scrollView.padding,
+      const EdgeInsets.only(top: DesignConstants.spacingXS),
+    );
+  });
 }

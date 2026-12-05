@@ -116,6 +116,7 @@ flutter:
     - assets/icon/train-libre_icon_dark_green_no_bg.svg
     - assets/db/catalog_manifest.json
     - assets/db/train_libre_training.db
+    - assets/db/opensupplementdb.sqlite
     - assets/privacy/
     - assets/legal/
     - assets/sounds/

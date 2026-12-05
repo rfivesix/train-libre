@@ -16357,6 +16357,21 @@ class $SupplementsTable extends Supplements
     ),
     defaultValue: const Constant(true),
   );
+  static const VerificationMeta _isInOverviewMeta = const VerificationMeta(
+    'isInOverview',
+  );
+  @override
+  late final GeneratedColumn<bool> isInOverview = GeneratedColumn<bool>(
+    'is_in_overview',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_in_overview" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     localId,
@@ -16373,6 +16388,7 @@ class $SupplementsTable extends Supplements
     notes,
     isBuiltin,
     isTracked,
+    isInOverview,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -16473,6 +16489,15 @@ class $SupplementsTable extends Supplements
         isTracked.isAcceptableOrUnknown(data['is_tracked']!, _isTrackedMeta),
       );
     }
+    if (data.containsKey('is_in_overview')) {
+      context.handle(
+        _isInOverviewMeta,
+        isInOverview.isAcceptableOrUnknown(
+          data['is_in_overview']!,
+          _isInOverviewMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -16538,6 +16563,10 @@ class $SupplementsTable extends Supplements
         DriftSqlType.bool,
         data['${effectivePrefix}is_tracked'],
       )!,
+      isInOverview: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_in_overview'],
+      )!,
     );
   }
 
@@ -16562,6 +16591,7 @@ class Supplement extends DataClass implements Insertable<Supplement> {
   final String? notes;
   final bool isBuiltin;
   final bool isTracked;
+  final bool isInOverview;
   const Supplement({
     required this.localId,
     required this.id,
@@ -16577,6 +16607,7 @@ class Supplement extends DataClass implements Insertable<Supplement> {
     this.notes,
     required this.isBuiltin,
     required this.isTracked,
+    required this.isInOverview,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -16605,6 +16636,7 @@ class Supplement extends DataClass implements Insertable<Supplement> {
     }
     map['is_builtin'] = Variable<bool>(isBuiltin);
     map['is_tracked'] = Variable<bool>(isTracked);
+    map['is_in_overview'] = Variable<bool>(isInOverview);
     return map;
   }
 
@@ -16632,6 +16664,7 @@ class Supplement extends DataClass implements Insertable<Supplement> {
           : Value(notes),
       isBuiltin: Value(isBuiltin),
       isTracked: Value(isTracked),
+      isInOverview: Value(isInOverview),
     );
   }
 
@@ -16655,6 +16688,7 @@ class Supplement extends DataClass implements Insertable<Supplement> {
       notes: serializer.fromJson<String?>(json['notes']),
       isBuiltin: serializer.fromJson<bool>(json['isBuiltin']),
       isTracked: serializer.fromJson<bool>(json['isTracked']),
+      isInOverview: serializer.fromJson<bool>(json['isInOverview']),
     );
   }
   @override
@@ -16675,6 +16709,7 @@ class Supplement extends DataClass implements Insertable<Supplement> {
       'notes': serializer.toJson<String?>(notes),
       'isBuiltin': serializer.toJson<bool>(isBuiltin),
       'isTracked': serializer.toJson<bool>(isTracked),
+      'isInOverview': serializer.toJson<bool>(isInOverview),
     };
   }
 
@@ -16693,6 +16728,7 @@ class Supplement extends DataClass implements Insertable<Supplement> {
     Value<String?> notes = const Value.absent(),
     bool? isBuiltin,
     bool? isTracked,
+    bool? isInOverview,
   }) => Supplement(
     localId: localId ?? this.localId,
     id: id ?? this.id,
@@ -16708,6 +16744,7 @@ class Supplement extends DataClass implements Insertable<Supplement> {
     notes: notes.present ? notes.value : this.notes,
     isBuiltin: isBuiltin ?? this.isBuiltin,
     isTracked: isTracked ?? this.isTracked,
+    isInOverview: isInOverview ?? this.isInOverview,
   );
   Supplement copyWithCompanion(SupplementsCompanion data) {
     return Supplement(
@@ -16727,6 +16764,9 @@ class Supplement extends DataClass implements Insertable<Supplement> {
       notes: data.notes.present ? data.notes.value : this.notes,
       isBuiltin: data.isBuiltin.present ? data.isBuiltin.value : this.isBuiltin,
       isTracked: data.isTracked.present ? data.isTracked.value : this.isTracked,
+      isInOverview: data.isInOverview.present
+          ? data.isInOverview.value
+          : this.isInOverview,
     );
   }
 
@@ -16746,7 +16786,8 @@ class Supplement extends DataClass implements Insertable<Supplement> {
           ..write('dailyLimit: $dailyLimit, ')
           ..write('notes: $notes, ')
           ..write('isBuiltin: $isBuiltin, ')
-          ..write('isTracked: $isTracked')
+          ..write('isTracked: $isTracked, ')
+          ..write('isInOverview: $isInOverview')
           ..write(')'))
         .toString();
   }
@@ -16767,6 +16808,7 @@ class Supplement extends DataClass implements Insertable<Supplement> {
     notes,
     isBuiltin,
     isTracked,
+    isInOverview,
   );
   @override
   bool operator ==(Object other) =>
@@ -16785,7 +16827,8 @@ class Supplement extends DataClass implements Insertable<Supplement> {
           other.dailyLimit == this.dailyLimit &&
           other.notes == this.notes &&
           other.isBuiltin == this.isBuiltin &&
-          other.isTracked == this.isTracked);
+          other.isTracked == this.isTracked &&
+          other.isInOverview == this.isInOverview);
 }
 
 class SupplementsCompanion extends UpdateCompanion<Supplement> {
@@ -16803,6 +16846,7 @@ class SupplementsCompanion extends UpdateCompanion<Supplement> {
   final Value<String?> notes;
   final Value<bool> isBuiltin;
   final Value<bool> isTracked;
+  final Value<bool> isInOverview;
   const SupplementsCompanion({
     this.localId = const Value.absent(),
     this.id = const Value.absent(),
@@ -16818,6 +16862,7 @@ class SupplementsCompanion extends UpdateCompanion<Supplement> {
     this.notes = const Value.absent(),
     this.isBuiltin = const Value.absent(),
     this.isTracked = const Value.absent(),
+    this.isInOverview = const Value.absent(),
   });
   SupplementsCompanion.insert({
     this.localId = const Value.absent(),
@@ -16834,6 +16879,7 @@ class SupplementsCompanion extends UpdateCompanion<Supplement> {
     this.notes = const Value.absent(),
     this.isBuiltin = const Value.absent(),
     this.isTracked = const Value.absent(),
+    this.isInOverview = const Value.absent(),
   }) : name = Value(name),
        dose = Value(dose),
        unit = Value(unit);
@@ -16852,6 +16898,7 @@ class SupplementsCompanion extends UpdateCompanion<Supplement> {
     Expression<String>? notes,
     Expression<bool>? isBuiltin,
     Expression<bool>? isTracked,
+    Expression<bool>? isInOverview,
   }) {
     return RawValuesInsertable({
       if (localId != null) 'local_id': localId,
@@ -16868,6 +16915,7 @@ class SupplementsCompanion extends UpdateCompanion<Supplement> {
       if (notes != null) 'notes': notes,
       if (isBuiltin != null) 'is_builtin': isBuiltin,
       if (isTracked != null) 'is_tracked': isTracked,
+      if (isInOverview != null) 'is_in_overview': isInOverview,
     });
   }
 
@@ -16886,6 +16934,7 @@ class SupplementsCompanion extends UpdateCompanion<Supplement> {
     Value<String?>? notes,
     Value<bool>? isBuiltin,
     Value<bool>? isTracked,
+    Value<bool>? isInOverview,
   }) {
     return SupplementsCompanion(
       localId: localId ?? this.localId,
@@ -16902,6 +16951,7 @@ class SupplementsCompanion extends UpdateCompanion<Supplement> {
       notes: notes ?? this.notes,
       isBuiltin: isBuiltin ?? this.isBuiltin,
       isTracked: isTracked ?? this.isTracked,
+      isInOverview: isInOverview ?? this.isInOverview,
     );
   }
 
@@ -16950,6 +17000,9 @@ class SupplementsCompanion extends UpdateCompanion<Supplement> {
     if (isTracked.present) {
       map['is_tracked'] = Variable<bool>(isTracked.value);
     }
+    if (isInOverview.present) {
+      map['is_in_overview'] = Variable<bool>(isInOverview.value);
+    }
     return map;
   }
 
@@ -16969,7 +17022,8 @@ class SupplementsCompanion extends UpdateCompanion<Supplement> {
           ..write('dailyLimit: $dailyLimit, ')
           ..write('notes: $notes, ')
           ..write('isBuiltin: $isBuiltin, ')
-          ..write('isTracked: $isTracked')
+          ..write('isTracked: $isTracked, ')
+          ..write('isInOverview: $isInOverview')
           ..write(')'))
         .toString();
   }
@@ -49926,6 +49980,7 @@ typedef $$SupplementsTableCreateCompanionBuilder =
       Value<String?> notes,
       Value<bool> isBuiltin,
       Value<bool> isTracked,
+      Value<bool> isInOverview,
     });
 typedef $$SupplementsTableUpdateCompanionBuilder =
     SupplementsCompanion Function({
@@ -49943,6 +49998,7 @@ typedef $$SupplementsTableUpdateCompanionBuilder =
       Value<String?> notes,
       Value<bool> isBuiltin,
       Value<bool> isTracked,
+      Value<bool> isInOverview,
     });
 
 final class $$SupplementsTableReferences
@@ -50070,6 +50126,11 @@ class $$SupplementsTableFilterComposer
 
   ColumnFilters<bool> get isTracked => $composableBuilder(
     column: $table.isTracked,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isInOverview => $composableBuilder(
+    column: $table.isInOverview,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -50204,6 +50265,11 @@ class $$SupplementsTableOrderingComposer
     column: $table.isTracked,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<bool> get isInOverview => $composableBuilder(
+    column: $table.isInOverview,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$SupplementsTableAnnotationComposer
@@ -50258,6 +50324,11 @@ class $$SupplementsTableAnnotationComposer
 
   GeneratedColumn<bool> get isTracked =>
       $composableBuilder(column: $table.isTracked, builder: (column) => column);
+
+  GeneratedColumn<bool> get isInOverview => $composableBuilder(
+    column: $table.isInOverview,
+    builder: (column) => column,
+  );
 
   Expression<T> supplementLogsRefs<T extends Object>(
     Expression<T> Function($$SupplementLogsTableAnnotationComposer a) f,
@@ -50357,6 +50428,7 @@ class $$SupplementsTableTableManager
                 Value<String?> notes = const Value.absent(),
                 Value<bool> isBuiltin = const Value.absent(),
                 Value<bool> isTracked = const Value.absent(),
+                Value<bool> isInOverview = const Value.absent(),
               }) => SupplementsCompanion(
                 localId: localId,
                 id: id,
@@ -50372,6 +50444,7 @@ class $$SupplementsTableTableManager
                 notes: notes,
                 isBuiltin: isBuiltin,
                 isTracked: isTracked,
+                isInOverview: isInOverview,
               ),
           createCompanionCallback:
               ({
@@ -50389,6 +50462,7 @@ class $$SupplementsTableTableManager
                 Value<String?> notes = const Value.absent(),
                 Value<bool> isBuiltin = const Value.absent(),
                 Value<bool> isTracked = const Value.absent(),
+                Value<bool> isInOverview = const Value.absent(),
               }) => SupplementsCompanion.insert(
                 localId: localId,
                 id: id,
@@ -50404,6 +50478,7 @@ class $$SupplementsTableTableManager
                 notes: notes,
                 isBuiltin: isBuiltin,
                 isTracked: isTracked,
+                isInOverview: isInOverview,
               ),
           withReferenceMapper: (p0) => p0
               .map(

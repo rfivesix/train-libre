@@ -163,6 +163,10 @@ class DatabaseHelper {
             dailyGoal: drift.Value(s.dailyGoal),
             dailyLimit: drift.Value(s.dailyLimit),
             isTracked: drift.Value(s.isTracked),
+            isInOverview: drift.Value(s.isInOverview),
+            code: drift.Value(s.code),
+            notes: drift.Value(s.notes),
+            isBuiltin: drift.Value(s.isBuiltin),
             createdAt: drift.Value(DateTime.now()),
             updatedAt: drift.Value(DateTime.now()),
             id: s.id != null
@@ -395,6 +399,7 @@ class DatabaseHelper {
             .get();
     return rows.map((row) => DateTime.parse(row.day)).toSet();
   }
+
   Future<DateTime?> getEarliestFoodEntryDate() async {
     final logs = await getAllFoodEntries();
     if (logs.isEmpty) return null;

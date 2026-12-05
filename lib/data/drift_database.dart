@@ -738,6 +738,7 @@ class Supplements extends Table with HybridId, MetaColumns {
   TextColumn get notes => text().nullable()();
   BoolColumn get isBuiltin => boolean().withDefault(const Constant(false))();
   BoolColumn get isTracked => boolean().withDefault(const Constant(true))();
+  BoolColumn get isInOverview => boolean().withDefault(const Constant(true))();
 }
 
 // 14. SupplementLogs
@@ -1164,7 +1165,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 54;
+  int get schemaVersion => 55;
 
   /// Adds whatever the file is missing compared to the generated tables.
   ///
@@ -2443,6 +2444,14 @@ class AppDatabase extends _$AppDatabase {
           )) {
             await m.addColumn(routines, routines.sortOrder);
           }
+        }
+        if (from < 55 &&
+            !await _columnExists(
+              this,
+              supplements.actualTableName,
+              supplements.isInOverview.name,
+            )) {
+          await m.addColumn(supplements, supplements.isInOverview);
         }
         unawaited(
           TelemetryService.instance.trackDbMigrationStatus(
