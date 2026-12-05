@@ -7,9 +7,10 @@ import '../data/sources/supplement_local_data_source.dart';
 import '../../../generated/app_localizations.dart';
 import '../domain/models/supplement.dart';
 import 'create_supplement_screen.dart';
+import '../catalog/supplement_catalog_screen.dart';
+import '../catalog/supplement_catalog.dart';
 import '../../../util/design_constants.dart';
 import '../../../util/supplement_l10n.dart';
-import '../../app/presentation/widgets/glass_bottom_menu.dart';
 import '../../../widgets/common/glass_fab.dart';
 import '../../../widgets/common/card_morph_route.dart';
 import '../../../widgets/common/global_app_bar.dart';
@@ -18,7 +19,6 @@ import '../../../widgets/common/summary_card.dart';
 
 import 'package:flutter_lucide/flutter_lucide.dart';
 
-import '../../../widgets/common/app_button.dart';
 import '../../../widgets/common/glass_actionable_card.dart';
 import '../../../widgets/common/morph_source.dart';
 
@@ -29,8 +29,9 @@ import '../../../services/telemetry/telemetry_service.dart';
 /// A screen for managing the catalog of available supplements (Supplement Hub).
 class SupplementHubScreen extends StatefulWidget {
   final SupplementRepository? repository;
+  final SupplementCatalog? catalog;
 
-  const SupplementHubScreen({super.key, this.repository});
+  const SupplementHubScreen({super.key, this.repository, this.catalog});
 
   @override
   State<SupplementHubScreen> createState() => _SupplementHubScreenState();
@@ -45,6 +46,7 @@ class _SupplementHubScreenState extends State<SupplementHubScreen> {
   bool _isLoading = true;
   bool _isFabHidden = false;
   List<Supplement> _supplements = const [];
+  List<Supplement> _removed = const [];
 
   @override
   void initState() {
@@ -62,7 +64,7 @@ class _SupplementHubScreenState extends State<SupplementHubScreen> {
     final list = await _repository.getAllSupplements();
     if (!mounted) return;
 
-    final sortedList = List<Supplement>.from(list)
+    final sortedList = list.where((s) => s.isInOverview).toList()
       ..sort((a, b) {
         if (a.isTracked != b.isTracked) {
           return a.isTracked ? -1 : 1;
@@ -72,6 +74,7 @@ class _SupplementHubScreenState extends State<SupplementHubScreen> {
 
     setState(() {
       _supplements = sortedList;
+      _removed = list.where((s) => !s.isInOverview).toList();
       _isLoading = false;
     });
   }
@@ -96,66 +99,88 @@ class _SupplementHubScreenState extends State<SupplementHubScreen> {
     if (changed == true) _load();
   }
 
-  Future<void> _delete(Supplement s) async {
-    final l10n = AppLocalizations.of(context)!;
+  Future<void> _remove(Supplement supplement) async {
     try {
-      final ok =
-          await showGlassBottomMenu<bool>(
-            context: context,
-            title: l10n.deleteConfirmTitle,
-            contentBuilder: (ctx, close) {
-              return Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                    child: Text(
-                      l10n.deleteSupplementConfirm,
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: AppButton.secondary(
-                          onPressed: () {
-                            close();
-                            Navigator.of(ctx).pop(false);
-                          },
-                          label: l10n.cancel,
-                          tooltip: l10n.cancel,
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: AppButton.primary(
-                          onPressed: () {
-                            close();
-                            Navigator.of(ctx).pop(true);
-                          },
-                          label: l10n.delete,
-                          tooltip: l10n.delete,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              );
-            },
-          ) ??
-          false;
-
-      if (!ok) return;
-
-      await _repository.deleteSupplement(s.id!);
+      await _repository.updateSupplement(supplement.withOverview(false));
       if (!mounted) return;
-      _load();
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(l10n.deleted)));
+      await _load();
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(AppLocalizations.of(context)!.suppRemoved)),
+        );
+      }
     } catch (e) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(l10n.operationNotAllowed)));
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.operationNotAllowed),
+          ),
+        );
+      }
+    }
+  }
+
+  Future<void> _restore(Supplement supplement) async {
+    try {
+      await _repository.updateSupplement(supplement.withOverview(true));
+      if (mounted) await _load();
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.operationNotAllowed),
+          ),
+        );
+      }
+    }
+  }
+
+  Future<void> _openCatalogDetails(
+    Supplement supplement, {
+    BuildContext? sourceContext,
+    WidgetBuilder? sourceBuilder,
+    MorphSourceVisibilityCallback? onSourceVisibilityChanged,
+  }) async {
+    try {
+      final catalog = widget.catalog ?? SupplementCatalog();
+      final entries = await catalog.entries(
+        language: Localizations.localeOf(context).languageCode,
+      );
+      final matches = entries.where(
+        (entry) =>
+            supplement.code == entry.code ||
+            (entry.id == 'caffeine' && supplement.isCaffeine) ||
+            (entry.id == 'creatine-monohydrate' && supplement.isCreatine),
+      );
+      if (!mounted || (sourceContext != null && !sourceContext.mounted)) return;
+      if (matches.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.suppCatalogError),
+          ),
+        );
+        await _navigateToEdit(supplement);
+        return;
+      }
+      await Navigator.of(context).push(
+        CardMorphRoute(
+          sourceContext: sourceContext,
+          sourceBuilder: sourceBuilder,
+          onSourceVisibilityChanged: onSourceVisibilityChanged,
+          builder: (_) => SupplementCatalogDetailScreen(
+            item: matches.first,
+            catalog: catalog,
+            repository: _repository,
+          ),
+        ),
+      );
+      if (mounted) _load();
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context)!.suppCatalogError)),
+      );
+      await _navigateToEdit(supplement);
     }
   }
 
@@ -211,15 +236,26 @@ class _SupplementHubScreenState extends State<SupplementHubScreen> {
                     ),
                 ],
               ),
-              trailing: isBuiltin
-                  ? null
-                  : const Icon(LucideIcons.chevron_right),
-              onTap: () => _navigateToEdit(
-                s,
-                sourceContext: cardCtx,
-                sourceBuilder: (_) => content,
-                onSourceVisibilityChanged: setHidden,
-              ),
+              trailing: const Icon(LucideIcons.chevron_right),
+              onTap: () {
+                if (s.isCaffeine ||
+                    s.isCreatine ||
+                    (s.code?.startsWith('opensupplementdb:') ?? false)) {
+                  _openCatalogDetails(
+                    s,
+                    sourceContext: cardCtx,
+                    sourceBuilder: (_) => content,
+                    onSourceVisibilityChanged: setHidden,
+                  );
+                } else {
+                  _navigateToEdit(
+                    s,
+                    sourceContext: cardCtx,
+                    sourceBuilder: (_) => content,
+                    onSourceVisibilityChanged: setHidden,
+                  );
+                }
+              },
             ),
           );
 
@@ -233,8 +269,9 @@ class _SupplementHubScreenState extends State<SupplementHubScreen> {
               sourceBuilder: (_) => content,
               onSourceVisibilityChanged: setHidden,
             ),
-            onDelete: () => _delete(s),
-            confirmDelete: () async => false,
+            onDelete: () => _remove(s),
+            deleteLabel: l10n.suppRemove,
+            confirmDelete: () async => true,
             child: content,
           );
         },
@@ -275,6 +312,23 @@ class _SupplementHubScreenState extends State<SupplementHubScreen> {
                     )
                   else
                     ..._supplements.map((s) => _tile(s, l10n)),
+                  if (_removed.isNotEmpty)
+                    SummaryCard(
+                      padding: EdgeInsets.zero,
+                      child: ExpansionTile(
+                        title: Text(l10n.suppRemovedItems),
+                        children: [
+                          for (final item in _removed)
+                            ListTile(
+                              title: Text(localizeSupplementName(item, l10n)),
+                              trailing: TextButton(
+                                onPressed: () => _restore(item),
+                                child: Text(l10n.suppRestore),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
                 ],
               ),
             ),
@@ -303,14 +357,14 @@ class _SupplementHubScreenState extends State<SupplementHubScreen> {
           child: Builder(
             builder: (fabCtx) {
               Widget buildFab({VoidCallback? onPressed}) => GlassFab(
-                label: l10n.createSupplementTitle,
+                label: l10n.suppExplorerTitle,
                 onPressed: onPressed ?? () {},
               );
 
               return GlassFab(
-                label: l10n.createSupplementTitle,
+                label: l10n.suppExplorerTitle,
                 onPressed: () async {
-                  final created = await Navigator.of(context).push<bool>(
+                  await Navigator.of(context).push<bool>(
                     CardMorphRoute(
                       sourceContext: fabCtx,
                       sourceBorderRadius: 28.0,
@@ -318,11 +372,13 @@ class _SupplementHubScreenState extends State<SupplementHubScreen> {
                       onSourceVisibilityChanged: (hidden) {
                         if (mounted) setState(() => _isFabHidden = hidden);
                       },
-                      builder: (context) =>
-                          CreateSupplementScreen(repository: _repository),
+                      builder: (context) => SupplementCatalogScreen(
+                        repository: _repository,
+                        catalog: widget.catalog,
+                      ),
                     ),
                   );
-                  if (created == true) _load();
+                  if (mounted) _load();
                 },
               );
             },

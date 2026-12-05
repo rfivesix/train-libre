@@ -15,11 +15,13 @@ import '../../../widgets/common/common.dart';
 class CreateSupplementScreen extends StatefulWidget {
   /// The supplement to edit, or null if creating a new one.
   final Supplement? supplementToEdit;
+  final Supplement? initialSupplement;
   final SupplementRepository? repository;
 
   const CreateSupplementScreen({
     super.key,
     this.supplementToEdit,
+    this.initialSupplement,
     this.repository,
   });
 
@@ -50,8 +52,8 @@ class _CreateSupplementScreenState extends State<CreateSupplementScreen> {
   @override
   void initState() {
     super.initState();
-    if (_isEditing) {
-      final s = widget.supplementToEdit!;
+    if (_isEditing || widget.initialSupplement != null) {
+      final s = widget.supplementToEdit ?? widget.initialSupplement!;
       _nameController.text = s.name;
       _doseController.text = s.defaultDose.toString();
       _goalController.text = s.dailyGoal?.toString() ?? '';
@@ -77,7 +79,7 @@ class _CreateSupplementScreenState extends State<CreateSupplementScreen> {
 
     final newSupplement = Supplement(
       id: editing?.id,
-      code: editing?.code, // Keep for edit; null for new.
+      code: editing?.code ?? widget.initialSupplement?.code,
       name: _nameController.text.trim(),
       defaultDose:
           double.tryParse(_doseController.text.replaceAll(',', '.')) ?? 0.0,
@@ -93,6 +95,7 @@ class _CreateSupplementScreenState extends State<CreateSupplementScreen> {
           : _notesController.text.trim(),
       isBuiltin: editing?.isBuiltin ?? false,
       isTracked: _isTracked,
+      isInOverview: editing?.isInOverview ?? true,
     );
 
     if (_isEditing) {

@@ -10,6 +10,186 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
+  String get suppRemovedItems => 'Entfernte Supplements';
+
+  @override
+  String get suppRemove => 'Aus meinen Supplements entfernen';
+
+  @override
+  String get suppRemoved => 'Aus meinen Supplements entfernt';
+
+  @override
+  String get suppRestore => 'Wieder hinzufügen';
+
+  @override
+  String get suppNotListedNote =>
+      'Nicht gelistet bedeutet nicht automatisch erlaubt.';
+
+  @override
+  String get suppInformation => 'Informationen';
+
+  @override
+  String get suppFuture => 'Zukünftig';
+
+  @override
+  String get suppExpired => 'Abgelaufen';
+
+  @override
+  String get suppCurrent => 'Aktuell';
+
+  @override
+  String get suppExplorerTitle => 'Supplement hinzufügen';
+
+  @override
+  String get suppSearch => 'Supplements suchen';
+
+  @override
+  String get suppFilters => 'Filter';
+
+  @override
+  String get suppCategory => 'Kategorie';
+
+  @override
+  String get suppAll => 'Alle';
+
+  @override
+  String get suppMyFilter => 'Meine Supplements';
+
+  @override
+  String get suppAdded => 'Hinzugefügt';
+
+  @override
+  String get suppNotAdded => 'Nicht hinzugefügt';
+
+  @override
+  String get suppAuthority => 'Sportorganisation';
+
+  @override
+  String get suppSportStatus => 'Sportstatus';
+
+  @override
+  String get suppUnknown => 'Unbekannt';
+
+  @override
+  String get suppApply => 'Anwenden';
+
+  @override
+  String get suppReset => 'Zurücksetzen';
+
+  @override
+  String get suppCreateCustom => 'Eigenes Supplement erstellen';
+
+  @override
+  String get suppMySupplement => 'Mein Supplement';
+
+  @override
+  String get suppAddMine => 'Hinzufügen';
+
+  @override
+  String get suppAbout => 'Überblick';
+
+  @override
+  String get suppEffects => 'Wirkung & Studienlage';
+
+  @override
+  String get suppMedicalUse => 'Medizinische Anwendung';
+
+  @override
+  String get suppAmounts => 'Untersuchte Mengen';
+
+  @override
+  String get suppSafety => 'Sicherheit';
+
+  @override
+  String get suppEvidence => 'Studienqualität & Quellen';
+
+  @override
+  String get suppLegal => 'Sportregeln & rechtlicher Status';
+
+  @override
+  String get suppRelated => 'Verwandte Wirkstoffe';
+
+  @override
+  String get suppEvidenceCertainty => 'Evidenzsicherheit';
+
+  @override
+  String get suppPopulation => 'Untersuchte Population';
+
+  @override
+  String get suppLastReviewed => 'Zuletzt geprüft';
+
+  @override
+  String get suppSourceList => 'Quellen';
+
+  @override
+  String get suppOpenSource => 'Quelle öffnen';
+
+  @override
+  String get suppReviewAi => 'KI-generiert · Nicht menschlich geprüft';
+
+  @override
+  String get suppNoMedicalAdvice =>
+      'Nur zur Information; keine medizinische Beratung.';
+
+  @override
+  String get suppLinkExisting => 'Vorhandenes Supplement verknüpfen';
+
+  @override
+  String get suppAlreadyLinked =>
+      'Dieser Katalogeintrag ist bereits verknüpft.';
+
+  @override
+  String get suppNoCandidates => 'Keine unverknüpften Supplements verfügbar.';
+
+  @override
+  String get suppLinked => 'Supplement verknüpft.';
+
+  @override
+  String get suppLinkError => 'Supplement konnte nicht verknüpft werden.';
+
+  @override
+  String get suppNoResults => 'Keine Ergebnisse';
+
+  @override
+  String get suppCatalogError => 'Der Katalog konnte nicht geöffnet werden.';
+
+  @override
+  String get suppNoValue => 'Nicht festgelegt';
+
+  @override
+  String get suppOn => 'An';
+
+  @override
+  String get suppOff => 'Aus';
+
+  @override
+  String get suppLastChecked => 'Zuletzt geprüft';
+
+  @override
+  String get suppEffective => 'Gültig';
+
+  @override
+  String get suppConditions => 'Bedingungen';
+
+  @override
+  String get suppContentLanguage => 'Sprache des Inhalts';
+
+  @override
+  String get suppAllSources => 'Alle Quellen';
+
+  @override
+  String get suppSourceUnavailable => 'Quellendetails nicht verfügbar';
+
+  @override
+  String get suppOther => 'Weitere Informationen';
+
+  @override
+  String get suppFormulations => 'Verwandte Wirkstoffe';
+
+  @override
+  String get suppAddedAction => 'Supplement hinzugefügt';
+
+  @override
   String get settingsWorkoutDisplay => 'Workout-Anzeige';
 
   @override

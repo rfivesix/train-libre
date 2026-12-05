@@ -29,6 +29,7 @@ class SupplementLocalDataSource {
             notes: row.notes,
             isBuiltin: row.isBuiltin,
             isTracked: row.isTracked,
+            isInOverview: row.isInOverview,
             code: row.code,
           ),
         )
@@ -49,6 +50,7 @@ class SupplementLocalDataSource {
               notes: row.notes,
               isBuiltin: row.isBuiltin,
               isTracked: row.isTracked,
+              isInOverview: row.isInOverview,
               code: row.code,
             ),
           )
@@ -69,6 +71,7 @@ class SupplementLocalDataSource {
             notes: drift.Value(s.notes),
             isBuiltin: drift.Value(s.isBuiltin),
             isTracked: drift.Value(s.isTracked),
+            isInOverview: drift.Value(s.isInOverview),
             code: drift.Value(s.code),
             createdAt: drift.Value(DateTime.now()),
             updatedAt: drift.Value(DateTime.now()),
@@ -90,6 +93,7 @@ class SupplementLocalDataSource {
         notes: drift.Value(s.notes),
         isBuiltin: drift.Value(s.isBuiltin),
         isTracked: drift.Value(s.isTracked),
+        isInOverview: drift.Value(s.isInOverview),
         code: drift.Value(s.code),
         updatedAt: drift.Value(DateTime.now()),
       ),
@@ -220,7 +224,8 @@ class SupplementLocalDataSource {
             dailyLimit: s.dailyLimit,
             notes: s.notes,
             isBuiltin: s.isBuiltin,
-            isTracked: s.isTracked,
+            isTracked: s.isTracked && s.isInOverview,
+            isInOverview: s.isInOverview,
             code: s.code,
           );
         }
@@ -238,7 +243,8 @@ class SupplementLocalDataSource {
             code: s.code,
             notes: s.notes,
             isBuiltin: s.isBuiltin,
-            isTracked: h.isTracked,
+            isTracked: h.isTracked && s.isInOverview,
+            isInOverview: s.isInOverview,
           );
         }
       } else {
@@ -252,7 +258,8 @@ class SupplementLocalDataSource {
             dailyLimit: s.dailyLimit,
             notes: s.notes,
             isBuiltin: s.isBuiltin,
-            isTracked: s.isTracked,
+            isTracked: s.isTracked && s.isInOverview,
+            isInOverview: s.isInOverview,
             code: s.code,
           );
         }
@@ -294,7 +301,8 @@ class SupplementLocalDataSource {
               dailyLimit: s.dailyLimit,
               notes: s.notes,
               isBuiltin: s.isBuiltin,
-              isTracked: s.isTracked,
+              isTracked: s.isTracked && s.isInOverview,
+              isInOverview: s.isInOverview,
               code: s.code,
             );
           }
@@ -312,7 +320,8 @@ class SupplementLocalDataSource {
               code: s.code,
               notes: s.notes,
               isBuiltin: s.isBuiltin,
-              isTracked: h.isTracked,
+              isTracked: h.isTracked && s.isInOverview,
+              isInOverview: s.isInOverview,
             );
           }
         } else {
@@ -326,7 +335,8 @@ class SupplementLocalDataSource {
               dailyLimit: s.dailyLimit,
               notes: s.notes,
               isBuiltin: s.isBuiltin,
-              isTracked: s.isTracked,
+              isTracked: s.isTracked && s.isInOverview,
+              isInOverview: s.isInOverview,
               code: s.code,
             );
           }

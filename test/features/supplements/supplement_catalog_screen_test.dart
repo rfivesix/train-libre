@@ -1,0 +1,382 @@
+import 'dart:io';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:train_libre/features/supplements/catalog/supplement_catalog.dart';
+import 'package:train_libre/features/supplements/catalog/supplement_catalog_screen.dart';
+import 'package:train_libre/features/supplements/domain/models/supplement.dart';
+import 'package:train_libre/features/supplements/domain/repositories/supplement_repository.dart';
+import 'package:train_libre/generated/app_localizations.dart';
+import 'package:train_libre/l10n/app_localization_delegates.dart';
+import 'package:train_libre/widgets/common/summary_card.dart';
+import 'package:train_libre/features/supplements/presentation/create_supplement_screen.dart';
+import 'package:train_libre/features/supplements/presentation/supplement_hub_screen.dart';
+
+class FakeRepository implements SupplementRepository {
+  final supplements = <Supplement>[];
+  @override
+  Future<List<Supplement>> getAllSupplements() async => supplements;
+  @override
+  Future<int> insertSupplement(Supplement value) async {
+    supplements.add(value);
+    return 1;
+  }
+
+  @override
+  Future<void> updateSupplement(Supplement value) async {
+    supplements[supplements.indexWhere((item) => item.id == value.id)] = value;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+void main() {
+  testWidgets('removes a custom supplement with swipe without deleting it', (
+    tester,
+  ) async {
+    final repository = FakeRepository();
+    repository.supplements.add(
+      Supplement(id: 13, name: 'Custom item', defaultDose: 3, unit: 'g'),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SupplementHubScreen(repository: repository),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.drag(find.text('Custom item'), const Offset(-600, 0));
+    await tester.pumpAndSettle();
+    expect(repository.supplements.single.isInOverview, isFalse);
+    expect(repository.supplements.single.id, 13);
+    expect(find.text('Removed supplements'), findsOneWidget);
+  });
+
+  testWidgets('restores a removed custom supplement from the overview', (
+    tester,
+  ) async {
+    final repository = FakeRepository();
+    repository.supplements.add(
+      Supplement(
+        id: 12,
+        name: 'Custom item',
+        defaultDose: 3,
+        unit: 'g',
+        isInOverview: false,
+      ),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SupplementHubScreen(repository: repository),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Removed supplements'));
+    await tester.pumpAndSettle();
+    expect(find.text('Custom item'), findsOneWidget);
+    await tester.tap(find.text('Add back'));
+    await tester.pumpAndSettle();
+    expect(repository.supplements.single.isInOverview, isTrue);
+    expect(repository.supplements.single.id, 12);
+    expect(find.text('Removed supplements'), findsNothing);
+  });
+
+  testWidgets('removes and restores the same catalog supplement', (
+    tester,
+  ) async {
+    final repository = FakeRepository();
+    repository.supplements.add(
+      Supplement(
+        id: 7,
+        code: 'caffeine',
+        name: 'Caffeine',
+        defaultDose: 80,
+        unit: 'mg',
+      ),
+    );
+    final catalog = SupplementCatalog(
+      fileProvider: () async => File('assets/db/opensupplementdb.sqlite'),
+      get: (_) async => http.Response('', 503),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SupplementHubScreen(repository: repository, catalog: catalog),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Caffeine'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Remove from My Supplements'));
+    await tester.pumpAndSettle();
+    expect(repository.supplements.single.isInOverview, isFalse);
+    expect(repository.supplements.single.id, 7);
+    expect(find.text('Add back'), findsOneWidget);
+    await tester.tap(find.text('Add back'));
+    await tester.pumpAndSettle();
+    expect(repository.supplements.single.isInOverview, isTrue);
+    expect(repository.supplements.single.id, 7);
+    expect(repository.supplements.single.defaultDose, 80);
+  });
+
+  testWidgets('short add action fits a narrow German screen', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(320, 640));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final catalog = SupplementCatalog(
+      fileProvider: () async => File('assets/db/opensupplementdb.sqlite'),
+      get: (_) async => http.Response('', 503),
+    );
+    final entry = (await tester.runAsync(() => catalog.entries()))!
+        .firstWhere((e) => e.id == 'testosterone');
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('de'),
+        localizationsDelegates: appLocalizationDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SupplementCatalogDetailScreen(
+          item: entry,
+          catalog: catalog,
+          repository: FakeRepository(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Hinzufügen'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('overview opens a unified detail and plus opens the explorer', (
+    tester,
+  ) async {
+    final repository = FakeRepository();
+    repository.supplements.add(
+      Supplement(
+        id: 1,
+        code: 'caffeine',
+        name: 'Caffeine',
+        defaultDose: 100,
+        unit: 'mg',
+      ),
+    );
+    final catalog = SupplementCatalog(
+      fileProvider: () async => File('assets/db/opensupplementdb.sqlite'),
+      get: (_) async => http.Response('', 503),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SupplementHubScreen(repository: repository, catalog: catalog),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Discover supplements'), findsNothing);
+    await tester.tap(find.text('Caffeine'));
+    await tester.pumpAndSettle();
+    expect(find.text('MY SUPPLEMENT'), findsOneWidget);
+    final neutralTheme = tester.widget<ExpansionTileTheme>(
+      find.byType(ExpansionTileTheme).last,
+    );
+    final colorScheme = Theme.of(
+      tester.element(find.byType(ExpansionTileTheme).last),
+    ).colorScheme;
+    expect(neutralTheme.data.textColor, colorScheme.onSurface);
+    expect(neutralTheme.data.iconColor, colorScheme.onSurfaceVariant);
+    expect(find.text('Caffeine'), findsOneWidget);
+    expect(find.text('Dietary Supplement'), findsOneWidget);
+    expect(find.text('100.0 mg'), findsOneWidget);
+    expect(
+      find.ancestor(
+        of: find.text('MY SUPPLEMENT'),
+        matching: find.byType(SummaryCard),
+      ),
+      findsNothing,
+    );
+    await tester.tap(find.text('MY SUPPLEMENT'));
+    await tester.pumpAndSettle();
+    expect(find.byType(CreateSupplementScreen), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Add Supplement'));
+    await tester.pumpAndSettle();
+    expect(find.text('Create Custom Supplement'), findsOneWidget);
+    expect(find.byType(TextField), findsOneWidget);
+  });
+
+  testWidgets('filters catalog categories and opens a referenced source', (
+    tester,
+  ) async {
+    final catalog = SupplementCatalog(
+      fileProvider: () async => File('assets/db/opensupplementdb.sqlite'),
+      get: (_) async => http.Response('', 503),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SupplementCatalogScreen(
+          repository: FakeRepository(),
+          catalog: catalog,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Filters'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Hormone').first);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Apply'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Apply'));
+    await tester.pumpAndSettle();
+    expect(find.text('Caffeine'), findsNothing);
+    expect(find.text('Testosterone'), findsOneWidget);
+    await tester.tap(find.text('Testosterone'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('[1]').first);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('PubChem').first, findsOneWidget);
+    expect(find.text('Open source'), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    final currentStatus = find.byKey(
+      const ValueKey('regulatory_status_wada-2026'),
+    );
+    await tester.scrollUntilVisible(
+      currentStatus,
+      500,
+      scrollable: find.byType(Scrollable).last,
+    );
+    final prohibited = find.descendant(
+      of: currentStatus,
+      matching: find.text('Prohibited'),
+    );
+    expect(prohibited, findsOneWidget);
+    final label = tester.widget<Text>(prohibited);
+    final scheme = Theme.of(tester.element(prohibited)).colorScheme;
+    if (DateTime.now().year == 2026) expect(label.style?.color, scheme.error);
+    await tester.tap(currentStatus);
+    await tester.pumpAndSettle();
+    final tile = find
+        .ancestor(of: currentStatus, matching: find.byType(ExpansionTile))
+        .first;
+    final references = find.descendant(
+      of: tile,
+      matching: find.byWidgetPredicate(
+        (w) => w is Text && RegExp(r'^\[\d+\]$').hasMatch(w.data ?? ''),
+      ),
+    );
+    expect(references, findsWidgets);
+    expect(
+      find.descendant(
+        of: tile,
+        matching: find.textContaining('The 2026 Prohibited List'),
+      ),
+      findsNothing,
+    );
+    await tester.ensureVisible(references.first);
+    await tester.tap(references.first);
+    await tester.pumpAndSettle();
+    expect(find.text('Open source'), findsOneWidget);
+  });
+
+  testWidgets('links an existing supplement without replacing its values', (
+    tester,
+  ) async {
+    final repository = FakeRepository();
+    repository.supplements.add(
+      Supplement(
+        id: 7,
+        name: 'Morning dose',
+        defaultDose: 80,
+        unit: 'mg',
+        dailyLimit: 200,
+        notes: 'Existing note',
+      ),
+    );
+    final file = File('assets/db/opensupplementdb.sqlite');
+    final catalog = SupplementCatalog(
+      fileProvider: () async => file,
+      get: (_) async => http.Response('', 503),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SupplementCatalogScreen(repository: repository, catalog: catalog),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'caffeine');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Caffeine'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Link an existing supplement'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Morning dose'));
+    await tester.pumpAndSettle();
+    final saved = repository.supplements.single;
+    expect(saved.code, 'caffeine');
+    expect(saved.id, 7);
+    expect(saved.defaultDose, 80);
+    expect(saved.dailyLimit, 200);
+    expect(saved.notes, 'Existing note');
+  });
+
+  testWidgets('searches and opens a catalog item and its add form', (
+    tester,
+  ) async {
+    final file = File('assets/db/opensupplementdb.sqlite');
+    final repository = FakeRepository();
+    final catalog = SupplementCatalog(
+      fileProvider: () async => file,
+      get: (_) async => http.Response('', 503),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SupplementCatalogScreen(repository: repository, catalog: catalog),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'testosterone');
+    await tester.pumpAndSettle();
+    expect(find.text('Caffeine'), findsNothing);
+    expect(find.text('Testosterone'), findsOneWidget);
+    await tester.tap(find.text('Testosterone'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.textContaining('Not human-reviewed'),
+      500,
+      scrollable: find.byType(Scrollable).last,
+    );
+    expect(find.textContaining('Not human-reviewed'), findsOneWidget);
+    expect(
+      find.ancestor(
+        of: find.textContaining('Not human-reviewed'),
+        matching: find.byType(SummaryCard),
+      ),
+      findsNothing,
+    );
+    expect(find.text('INFORMATION'), findsOneWidget);
+    await tester.tap(find.text('Add'));
+    await tester.pumpAndSettle();
+    expect(find.text('Testosterone'), findsWidgets);
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(repository.supplements.single.code, 'opensupplementdb:testosterone');
+    await tester.drag(find.byType(ListView).last, const Offset(0, 3000));
+    await tester.pumpAndSettle();
+    expect(find.text('MY SUPPLEMENT'), findsOneWidget);
+    expect(find.text('Add'), findsNothing);
+  });
+}
