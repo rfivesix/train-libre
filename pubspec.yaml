@@ -21,7 +21,7 @@ dependencies:
   path: ^1.9.1
 
   cupertino_icons: ^2.0.0
-  flutter_gen: ^5.15.0
+  flutter_gen: ^5.15.1
   shared_preferences: ^2.5.6
   dynamic_color: ^2.1.0
   url_launcher: ^6.3.3
@@ -51,7 +51,7 @@ dependencies:
   http: ^1.6.0
   # Version 11 removes the Android migration path for older encrypted data.
   # Users may skip releases, so retain v10 until a safe migration is possible.
-  flutter_secure_storage: ^10.3.4
+  flutter_secure_storage: ^11.2.0
   flutter_local_notifications: ^23.0.1
   timezone: ^0.11.2
   crypto: ^3.0.8
@@ -78,7 +78,7 @@ dependencies:
   icloud_storage: ^2.2.0
   skeletonizer: ^3.0.0
   workmanager: ^0.10.10
-  posthog_flutter: ^5.60.1
+  posthog_flutter: ^6.3.0
   audioplayers: ^6.8.1
   speech_to_text: ^7.5.0
   cupertino_ui: any
