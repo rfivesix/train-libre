@@ -1,3 +1,4 @@
+import '../../../util/util_convert.dart';
 import 'models/daily_goal.dart';
 import 'models/daily_nutrition.dart';
 import 'models/fluid_entry.dart';
@@ -188,12 +189,25 @@ class CalculateDailyNutritionUseCase {
 
     // Supplements
     final Map<int, double> todaysDoses = {};
+    final units = <int, String>{
+      for (final s in allSupplements)
+        if (s.id != null) s.id!: s.unit,
+      for (final s in supplementsForDate)
+        if (s.id != null) s.id!: s.unit,
+    };
     for (final log in todaysSupplementLogs) {
+      final targetUnit = units[log.supplementId] ?? log.unit;
+      if (!compatibleSupplementUnits(log.unit, targetUnit)) continue;
+      final amount = convert(
+        log.dose,
+        normalizeSupplementUnit(log.unit),
+        normalizeSupplementUnit(targetUnit),
+      );
       final currentDose = todaysDoses[log.supplementId];
       if (currentDose != null) {
-        todaysDoses[log.supplementId] = currentDose + log.dose;
+        todaysDoses[log.supplementId] = currentDose + amount;
       } else {
-        todaysDoses[log.supplementId] = log.dose;
+        todaysDoses[log.supplementId] = amount;
       }
     }
 

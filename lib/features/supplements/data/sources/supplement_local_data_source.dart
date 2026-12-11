@@ -1,3 +1,5 @@
+import '../../domain/models/supplement_schedule.dart';
+
 import 'dart:async';
 
 import 'package:drift/drift.dart' as drift;
@@ -29,6 +31,8 @@ class SupplementLocalDataSource {
             notes: row.notes,
             isBuiltin: row.isBuiltin,
             isTracked: row.isTracked,
+            isInOverview: row.isInOverview,
+            schedule: SupplementSchedule.fromJsonString(row.schedule),
             code: row.code,
           ),
         )
@@ -49,6 +53,8 @@ class SupplementLocalDataSource {
               notes: row.notes,
               isBuiltin: row.isBuiltin,
               isTracked: row.isTracked,
+              isInOverview: row.isInOverview,
+              schedule: SupplementSchedule.fromJsonString(row.schedule),
               code: row.code,
             ),
           )
@@ -69,6 +75,8 @@ class SupplementLocalDataSource {
             notes: drift.Value(s.notes),
             isBuiltin: drift.Value(s.isBuiltin),
             isTracked: drift.Value(s.isTracked),
+            isInOverview: drift.Value(s.isInOverview),
+            schedule: drift.Value(s.schedule.toJsonString()),
             code: drift.Value(s.code),
             createdAt: drift.Value(DateTime.now()),
             updatedAt: drift.Value(DateTime.now()),
@@ -78,22 +86,65 @@ class SupplementLocalDataSource {
 
   Future<void> updateSupplement(Supplement s) async {
     if (s.id == null) return;
-    await (dbInstance.update(
-      dbInstance.supplements,
-    )..where((tbl) => tbl.localId.equals(s.id!))).write(
-      db.SupplementsCompanion(
-        name: drift.Value(s.name),
-        dose: drift.Value(s.defaultDose),
-        unit: drift.Value(s.unit),
-        dailyGoal: drift.Value(s.dailyGoal),
-        dailyLimit: drift.Value(s.dailyLimit),
-        notes: drift.Value(s.notes),
-        isBuiltin: drift.Value(s.isBuiltin),
-        isTracked: drift.Value(s.isTracked),
-        code: drift.Value(s.code),
-        updatedAt: drift.Value(DateTime.now()),
-      ),
-    );
+    await dbInstance.transaction(() async {
+      final existing = await (dbInstance.select(
+        dbInstance.supplements,
+      )..where((tbl) => tbl.localId.equals(s.id!))).getSingleOrNull();
+      if (existing == null) return;
+      final history = await (dbInstance.select(
+        dbInstance.supplementSettingsHistory,
+      )..where((tbl) => tbl.supplementId.equals(existing.id))).get();
+      if (history.isEmpty) {
+        await dbInstance
+            .into(dbInstance.supplementSettingsHistory)
+            .insert(
+              db.SupplementSettingsHistoryCompanion.insert(
+                supplementId: existing.id,
+                dose: existing.dose,
+                unit: drift.Value(existing.unit),
+                isTracked: drift.Value(existing.isTracked),
+                isInOverview: drift.Value(existing.isInOverview),
+                dailyGoal: drift.Value(existing.dailyGoal),
+                dailyLimit: drift.Value(existing.dailyLimit),
+                schedule: drift.Value(existing.schedule),
+                createdAt: drift.Value(DateTime.fromMillisecondsSinceEpoch(0)),
+              ),
+            );
+      }
+      await (dbInstance.update(
+        dbInstance.supplements,
+      )..where((tbl) => tbl.localId.equals(s.id!))).write(
+        db.SupplementsCompanion(
+          name: drift.Value(s.name),
+          dose: drift.Value(s.defaultDose),
+          unit: drift.Value(s.unit),
+          dailyGoal: drift.Value(s.dailyGoal),
+          dailyLimit: drift.Value(s.dailyLimit),
+          notes: drift.Value(s.notes),
+          isBuiltin: drift.Value(s.isBuiltin),
+          isTracked: drift.Value(s.isTracked),
+          isInOverview: drift.Value(s.isInOverview),
+          schedule: drift.Value(s.schedule.toJsonString()),
+          code: drift.Value(s.code),
+          updatedAt: drift.Value(DateTime.now()),
+        ),
+      );
+      await dbInstance
+          .into(dbInstance.supplementSettingsHistory)
+          .insert(
+            db.SupplementSettingsHistoryCompanion.insert(
+              supplementId: existing.id,
+              dose: s.defaultDose,
+              unit: drift.Value(s.unit),
+              isTracked: drift.Value(s.isTracked),
+              isInOverview: drift.Value(s.isInOverview),
+              dailyGoal: drift.Value(s.dailyGoal),
+              dailyLimit: drift.Value(s.dailyLimit),
+              schedule: drift.Value(s.schedule.toJsonString()),
+              createdAt: drift.Value(DateTime.now()),
+            ),
+          );
+    });
   }
 
   Future<void> deleteSupplement(int id) async {
@@ -136,7 +187,7 @@ class SupplementLocalDataSource {
         id: log.localId,
         supplementId: s.localId,
         dose: log.amount,
-        unit: s.unit,
+        unit: log.unit ?? s.unit,
         timestamp: log.takenAt,
         sourceFoodEntryId: n?.localId,
         sourceFluidEntryId: f?.localId,
@@ -178,7 +229,7 @@ class SupplementLocalDataSource {
           id: log.localId,
           supplementId: s.localId,
           dose: log.amount,
-          unit: s.unit,
+          unit: log.unit ?? s.unit,
           timestamp: log.takenAt,
           sourceFoodEntryId: n?.localId,
           sourceFluidEntryId: f?.localId,
@@ -220,7 +271,9 @@ class SupplementLocalDataSource {
             dailyLimit: s.dailyLimit,
             notes: s.notes,
             isBuiltin: s.isBuiltin,
-            isTracked: s.isTracked,
+            isTracked: s.isTracked && s.isInOverview,
+            isInOverview: s.isInOverview,
+            schedule: SupplementSchedule.fromJsonString(s.schedule),
             code: s.code,
           );
         }
@@ -232,13 +285,15 @@ class SupplementLocalDataSource {
             id: s.localId,
             name: s.name,
             defaultDose: h.dose,
-            unit: s.unit,
+            unit: h.unit ?? s.unit,
             dailyGoal: h.dailyGoal,
             dailyLimit: h.dailyLimit,
             code: s.code,
             notes: s.notes,
             isBuiltin: s.isBuiltin,
-            isTracked: h.isTracked,
+            isTracked: h.isTracked && h.isInOverview,
+            isInOverview: h.isInOverview,
+            schedule: SupplementSchedule.fromJsonString(h.schedule),
           );
         }
       } else {
@@ -252,13 +307,15 @@ class SupplementLocalDataSource {
             dailyLimit: s.dailyLimit,
             notes: s.notes,
             isBuiltin: s.isBuiltin,
-            isTracked: s.isTracked,
+            isTracked: s.isTracked && s.isInOverview,
+            isInOverview: s.isInOverview,
+            schedule: SupplementSchedule.fromJsonString(s.schedule),
             code: s.code,
           );
         }
       }
     }
-    return latestMap.values.toList();
+    return latestMap.values.map((s) => s.forDate(date)).toList();
   }
 
   Stream<List<Supplement>> watchSupplementsForDate(DateTime date) {
@@ -294,7 +351,9 @@ class SupplementLocalDataSource {
               dailyLimit: s.dailyLimit,
               notes: s.notes,
               isBuiltin: s.isBuiltin,
-              isTracked: s.isTracked,
+              isTracked: s.isTracked && s.isInOverview,
+              isInOverview: s.isInOverview,
+              schedule: SupplementSchedule.fromJsonString(s.schedule),
               code: s.code,
             );
           }
@@ -306,13 +365,15 @@ class SupplementLocalDataSource {
               id: s.localId,
               name: s.name,
               defaultDose: h.dose,
-              unit: s.unit,
+              unit: h.unit ?? s.unit,
               dailyGoal: h.dailyGoal,
               dailyLimit: h.dailyLimit,
               code: s.code,
               notes: s.notes,
               isBuiltin: s.isBuiltin,
-              isTracked: h.isTracked,
+              isTracked: h.isTracked && h.isInOverview,
+              isInOverview: h.isInOverview,
+              schedule: SupplementSchedule.fromJsonString(h.schedule),
             );
           }
         } else {
@@ -326,13 +387,15 @@ class SupplementLocalDataSource {
               dailyLimit: s.dailyLimit,
               notes: s.notes,
               isBuiltin: s.isBuiltin,
-              isTracked: s.isTracked,
+              isTracked: s.isTracked && s.isInOverview,
+              isInOverview: s.isInOverview,
+              schedule: SupplementSchedule.fromJsonString(s.schedule),
               code: s.code,
             );
           }
         }
       }
-      return latestMap.values.toList();
+      return latestMap.values.map((s) => s.forDate(date)).toList();
     });
   }
 
@@ -341,6 +404,7 @@ class SupplementLocalDataSource {
     required double dose,
     DateTime? takenAt,
     String? sourceNutritionLogId,
+    String? unit,
   }) async {
     final s = await (dbInstance.select(
       dbInstance.supplements,
@@ -352,6 +416,7 @@ class SupplementLocalDataSource {
             db.SupplementLogsCompanion.insert(
               supplementId: s.id,
               amount: dose,
+              unit: drift.Value(unit ?? s.unit),
               takenAt: takenAt ?? DateTime.now(),
               sourceNutritionLogId: drift.Value(sourceNutritionLogId),
             ),
@@ -387,6 +452,7 @@ class SupplementLocalDataSource {
     await logSupplement(
       supplementId: log.supplementId,
       dose: log.dose,
+      unit: log.unit,
       takenAt: log.timestamp,
       sourceNutritionLogId: sourceNutritionLogUuid,
     );
@@ -526,7 +592,7 @@ class SupplementLocalDataSource {
         id: log.localId,
         supplementId: s.localId,
         dose: log.amount,
-        unit: s.unit,
+        unit: log.unit ?? s.unit,
         timestamp: log.takenAt,
       );
     }).toList();

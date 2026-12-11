@@ -110,6 +110,360 @@ abstract class AppLocalizations {
     Locale('sv'),
   ];
 
+  /// No description provided for @suppRemovedItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed supplements'**
+  String get suppRemovedItems;
+
+  /// No description provided for @suppRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from My Supplements'**
+  String get suppRemove;
+
+  /// No description provided for @suppRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from My Supplements'**
+  String get suppRemoved;
+
+  /// No description provided for @suppRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Add back'**
+  String get suppRestore;
+
+  /// No description provided for @suppNotListedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Not listed does not mean permitted.'**
+  String get suppNotListedNote;
+
+  /// No description provided for @suppInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Information'**
+  String get suppInformation;
+
+  /// No description provided for @suppFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'Future'**
+  String get suppFuture;
+
+  /// No description provided for @suppExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get suppExpired;
+
+  /// No description provided for @suppCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current'**
+  String get suppCurrent;
+
+  /// No description provided for @suppExplorerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Supplement'**
+  String get suppExplorerTitle;
+
+  /// No description provided for @suppSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search supplements'**
+  String get suppSearch;
+
+  /// No description provided for @suppFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get suppFilters;
+
+  /// No description provided for @suppCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get suppCategory;
+
+  /// No description provided for @suppAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get suppAll;
+
+  /// No description provided for @suppMyFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'My supplements'**
+  String get suppMyFilter;
+
+  /// No description provided for @suppAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get suppAdded;
+
+  /// No description provided for @suppNotAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not added'**
+  String get suppNotAdded;
+
+  /// No description provided for @suppAuthority.
+  ///
+  /// In en, this message translates to:
+  /// **'Sporting authority'**
+  String get suppAuthority;
+
+  /// No description provided for @suppSportStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Sporting status'**
+  String get suppSportStatus;
+
+  /// No description provided for @suppUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get suppUnknown;
+
+  /// No description provided for @suppApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get suppApply;
+
+  /// No description provided for @suppReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get suppReset;
+
+  /// No description provided for @suppCreateCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Custom Supplement'**
+  String get suppCreateCustom;
+
+  /// No description provided for @suppMySupplement.
+  ///
+  /// In en, this message translates to:
+  /// **'My Supplement'**
+  String get suppMySupplement;
+
+  /// No description provided for @suppAddMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get suppAddMine;
+
+  /// No description provided for @suppAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get suppAbout;
+
+  /// No description provided for @suppEffects.
+  ///
+  /// In en, this message translates to:
+  /// **'Effects & Evidence'**
+  String get suppEffects;
+
+  /// No description provided for @suppMedicalUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical Use'**
+  String get suppMedicalUse;
+
+  /// No description provided for @suppAmounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Studied Amounts'**
+  String get suppAmounts;
+
+  /// No description provided for @suppSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety'**
+  String get suppSafety;
+
+  /// No description provided for @suppEvidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Evidence Quality & Sources'**
+  String get suppEvidence;
+
+  /// No description provided for @suppLegal.
+  ///
+  /// In en, this message translates to:
+  /// **'Sporting Rules & Legal Status'**
+  String get suppLegal;
+
+  /// No description provided for @suppRelated.
+  ///
+  /// In en, this message translates to:
+  /// **'Related Substances'**
+  String get suppRelated;
+
+  /// No description provided for @suppEvidenceCertainty.
+  ///
+  /// In en, this message translates to:
+  /// **'Evidence certainty'**
+  String get suppEvidenceCertainty;
+
+  /// No description provided for @suppPopulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Population'**
+  String get suppPopulation;
+
+  /// No description provided for @suppLastReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Last reviewed'**
+  String get suppLastReviewed;
+
+  /// No description provided for @suppSourceList.
+  ///
+  /// In en, this message translates to:
+  /// **'Sources'**
+  String get suppSourceList;
+
+  /// No description provided for @suppOpenSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Open source'**
+  String get suppOpenSource;
+
+  /// No description provided for @suppReviewAi.
+  ///
+  /// In en, this message translates to:
+  /// **'AI-generated · Not human-reviewed'**
+  String get suppReviewAi;
+
+  /// No description provided for @suppNoMedicalAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'For information only; not medical advice.'**
+  String get suppNoMedicalAdvice;
+
+  /// No description provided for @suppLinkExisting.
+  ///
+  /// In en, this message translates to:
+  /// **'Link an existing supplement'**
+  String get suppLinkExisting;
+
+  /// No description provided for @suppAlreadyLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'This catalog entry is already linked.'**
+  String get suppAlreadyLinked;
+
+  /// No description provided for @suppNoCandidates.
+  ///
+  /// In en, this message translates to:
+  /// **'No unlinked supplements are available.'**
+  String get suppNoCandidates;
+
+  /// No description provided for @suppLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplement linked.'**
+  String get suppLinked;
+
+  /// No description provided for @suppLinkError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not link the supplement.'**
+  String get suppLinkError;
+
+  /// No description provided for @suppNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No results'**
+  String get suppNoResults;
+
+  /// No description provided for @suppCatalogError.
+  ///
+  /// In en, this message translates to:
+  /// **'The catalog could not be opened.'**
+  String get suppCatalogError;
+
+  /// No description provided for @suppNoValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get suppNoValue;
+
+  /// No description provided for @suppOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get suppOn;
+
+  /// No description provided for @suppOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get suppOff;
+
+  /// No description provided for @suppLastChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Last checked'**
+  String get suppLastChecked;
+
+  /// No description provided for @suppEffective.
+  ///
+  /// In en, this message translates to:
+  /// **'Effective'**
+  String get suppEffective;
+
+  /// No description provided for @suppConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Conditions'**
+  String get suppConditions;
+
+  /// No description provided for @suppContentLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Content language'**
+  String get suppContentLanguage;
+
+  /// No description provided for @suppAllSources.
+  ///
+  /// In en, this message translates to:
+  /// **'All sources'**
+  String get suppAllSources;
+
+  /// No description provided for @suppSourceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Source details unavailable'**
+  String get suppSourceUnavailable;
+
+  /// No description provided for @suppOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other information'**
+  String get suppOther;
+
+  /// No description provided for @suppFormulations.
+  ///
+  /// In en, this message translates to:
+  /// **'Related substances'**
+  String get suppFormulations;
+
+  /// No description provided for @suppAddedAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplement added'**
+  String get suppAddedAction;
+
   /// No description provided for @settingsWorkoutDisplay.
   ///
   /// In en, this message translates to:
@@ -18400,6 +18754,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Deleting this folder will move all routines to \"My Routines\".'**
   String get workoutDeleteFolderConfirmContent;
+
+  /// No description provided for @suppSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get suppSchedule;
+
+  /// No description provided for @suppScheduleDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get suppScheduleDaily;
+
+  /// No description provided for @suppScheduleWeekdays.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected weekdays'**
+  String get suppScheduleWeekdays;
+
+  /// No description provided for @suppScheduleInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Every N days'**
+  String get suppScheduleInterval;
+
+  /// No description provided for @suppScheduleAsNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'As needed'**
+  String get suppScheduleAsNeeded;
+
+  /// No description provided for @suppScheduleEveryDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat every (days)'**
+  String get suppScheduleEveryDays;
+
+  /// No description provided for @suppScheduleStartDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get suppScheduleStartDate;
+
+  /// No description provided for @suppScheduleSelectDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Select at least one weekday'**
+  String get suppScheduleSelectDay;
+
+  /// No description provided for @suppSchedulePositiveInteger.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number greater than zero'**
+  String get suppSchedulePositiveInteger;
+
+  /// No description provided for @suppRecommendationUnverified.
+  ///
+  /// In en, this message translates to:
+  /// **'The legal status or medical suitability has not been verified for your location. Do not take without medical advice. No automatic dosage recommendation is available.'**
+  String get suppRecommendationUnverified;
+
+  /// No description provided for @suppCreatineCalculate.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculate creatine dose (0.1 g/kg)'**
+  String get suppCreatineCalculate;
+
+  /// No description provided for @suppCreatineNoWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Please record your body weight in measurements first.'**
+  String get suppCreatineNoWeight;
+
+  /// No description provided for @suppMedicalAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this substance only with medical advice and supervision. No automatic dosage recommendation is available.'**
+  String get suppMedicalAdvice;
+
+  /// No description provided for @suppAdviceUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'There is not enough information to classify this substance. Consult a medical professional before use.'**
+  String get suppAdviceUnknown;
+
+  /// No description provided for @suppExtraSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional settings'**
+  String get suppExtraSettings;
+
+  /// No description provided for @suppOverviewGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal'**
+  String get suppOverviewGoal;
+
+  /// No description provided for @suppOverviewLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily limit'**
+  String get suppOverviewLimit;
+
+  /// No description provided for @suppRecommendationRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Select country'**
+  String get suppRecommendationRegion;
+
+  /// No description provided for @suppRecommendationRegionHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Which country should the recommendation apply to? Your location is not detected automatically.'**
+  String get suppRecommendationRegionHelp;
+
+  /// No description provided for @suppRecommendationAdult.
+  ///
+  /// In en, this message translates to:
+  /// **'I confirm that I am an adult.'**
+  String get suppRecommendationAdult;
+
+  /// No description provided for @suppBasisConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm quantity basis'**
+  String get suppBasisConfirmTitle;
+
+  /// No description provided for @suppBasisConfirmHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Were your existing amounts and goals recorded on the same basis? Existing values will not be converted. If not, cancel.'**
+  String get suppBasisConfirmHelp;
+
+  /// No description provided for @suppStack.
+  ///
+  /// In en, this message translates to:
+  /// **'My stack'**
+  String get suppStack;
+
+  /// No description provided for @suppAllCatalog.
+  ///
+  /// In en, this message translates to:
+  /// **'All supplements'**
+  String get suppAllCatalog;
+
+  /// No description provided for @suppAddStack.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to stack'**
+  String get suppAddStack;
+
+  /// No description provided for @suppRemoveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this supplement from your stack? Your previous entries will be kept.'**
+  String get suppRemoveConfirm;
 }
 
 class _AppLocalizationsDelegate

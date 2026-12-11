@@ -738,6 +738,8 @@ class Supplements extends Table with HybridId, MetaColumns {
   TextColumn get notes => text().nullable()();
   BoolColumn get isBuiltin => boolean().withDefault(const Constant(false))();
   BoolColumn get isTracked => boolean().withDefault(const Constant(true))();
+  BoolColumn get isInOverview => boolean().withDefault(const Constant(true))();
+  TextColumn get schedule => text().nullable()();
 }
 
 // 14. SupplementLogs
@@ -746,6 +748,7 @@ class SupplementLogs extends Table with HybridId, MetaColumns {
       text().references(Supplements, #id, onDelete: KeyAction.cascade)();
   DateTimeColumn get takenAt => dateTime()();
   RealColumn get amount => real()(); // Amount actually consumed
+  TextColumn get unit => text().nullable()();
 
   // Links (carried over from old code for auto logic for coffee, etc.)
   TextColumn get sourceNutritionLogId => text().nullable().references(
@@ -870,12 +873,15 @@ class DailyGoalsHistory extends Table with HybridId, MetaColumns {
 
 // 19. SupplementSettingsHistory
 class SupplementSettingsHistory extends Table with HybridId, MetaColumns {
+  TextColumn get unit => text().nullable()();
   TextColumn get supplementId =>
       text().references(Supplements, #id, onDelete: KeyAction.cascade)();
   BoolColumn get isTracked => boolean().withDefault(const Constant(true))();
   RealColumn get dose => real()();
   RealColumn get dailyGoal => real().nullable()();
   RealColumn get dailyLimit => real().nullable()();
+  TextColumn get schedule => text().nullable()();
+  BoolColumn get isInOverview => boolean().withDefault(const Constant(true))();
   // createdAt serves as the valid-from timestamp
 }
 
@@ -1164,7 +1170,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 54;
+  int get schemaVersion => 57;
 
   /// Adds whatever the file is missing compared to the generated tables.
   ///
@@ -2443,6 +2449,73 @@ class AppDatabase extends _$AppDatabase {
           )) {
             await m.addColumn(routines, routines.sortOrder);
           }
+        }
+        if (from < 55 &&
+            !await _columnExists(
+              this,
+              supplements.actualTableName,
+              supplements.isInOverview.name,
+            )) {
+          await m.addColumn(supplements, supplements.isInOverview);
+        }
+        if (from < 56) {
+          if (!await _columnExists(
+            this,
+            supplements.actualTableName,
+            supplements.schedule.name,
+          )) {
+            await m.addColumn(supplements, supplements.schedule);
+          }
+          if (!await _columnExists(
+            this,
+            supplementSettingsHistory.actualTableName,
+            supplementSettingsHistory.schedule.name,
+          )) {
+            await m.addColumn(
+              supplementSettingsHistory,
+              supplementSettingsHistory.schedule,
+            );
+          }
+          if (!await _columnExists(
+            this,
+            supplementSettingsHistory.actualTableName,
+            supplementSettingsHistory.isInOverview.name,
+          )) {
+            await m.addColumn(
+              supplementSettingsHistory,
+              supplementSettingsHistory.isInOverview,
+            );
+          }
+          await customStatement(
+            'UPDATE supplement_settings_history SET is_in_overview = '
+            '(SELECT is_in_overview FROM supplements WHERE supplements.id = supplement_settings_history.supplement_id) '
+            'WHERE EXISTS (SELECT 1 FROM supplements WHERE supplements.id = supplement_settings_history.supplement_id)',
+          );
+        }
+        if (from < 57) {
+          if (!await _columnExists(
+            this,
+            supplementLogs.actualTableName,
+            supplementLogs.unit.name,
+          )) {
+            await m.addColumn(supplementLogs, supplementLogs.unit);
+          }
+          if (!await _columnExists(
+            this,
+            supplementSettingsHistory.actualTableName,
+            supplementSettingsHistory.unit.name,
+          )) {
+            await m.addColumn(
+              supplementSettingsHistory,
+              supplementSettingsHistory.unit,
+            );
+          }
+          await customStatement(
+            'UPDATE supplement_logs SET unit = (SELECT unit FROM supplements WHERE supplements.id = supplement_logs.supplement_id) WHERE unit IS NULL',
+          );
+          await customStatement(
+            'UPDATE supplement_settings_history SET unit = (SELECT unit FROM supplements WHERE supplements.id = supplement_settings_history.supplement_id) WHERE unit IS NULL',
+          );
         }
         unawaited(
           TelemetryService.instance.trackDbMigrationStatus(

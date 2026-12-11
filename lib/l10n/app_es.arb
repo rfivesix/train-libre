@@ -2537,7 +2537,13 @@
   "healthSettingsStepUnavailable": "No hay datos de pasos disponibles",
   "healthSettingsSyncPulse": "Sincronizar pulso ahora",
   "healthSettingsPulseSyncResult": "Se han leído {count} mediciones de pulso del último año",
-  "@healthSettingsPulseSyncResult": {"placeholders": {"count": {"type": "int"}}},
+  "@healthSettingsPulseSyncResult": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "healthSettingsSyncSteps": "Sincronizar pasos ahora",
   "healthSettingsSyncExport": "Exportar ahora",
   "healthSettingsStepsSyncResult": "Se han actualizado {count} segmentos de pasos",
@@ -4425,7 +4431,13 @@
   "statisticsOverviewProtein": "Proteína / día",
   "statisticsOverviewTrackedDays": "30 días · días registrados",
   "statisticsOverviewSince": "Desde {date}",
-  "@statisticsOverviewSince": {"placeholders": {"date": {"type": "String"}}},
+  "@statisticsOverviewSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "statisticsEmptySteps": "No hay pasos registrados en los últimos 7 días.",
   "statisticsEmptySleep": "No hay sueño registrado en los últimos 7 días.",
   "statisticsEmptyPulse": "No hay datos de pulso en los últimos 7 días.",
@@ -4441,20 +4453,28 @@
   "analyticsSlopePerWeekUnit": "{value} {unit}/sem",
   "@analyticsSlopePerWeekUnit": {
     "placeholders": {
-      "value": {"type": "String"},
-      "unit": {"type": "String"}
+      "value": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
     }
   },
   "analyticsThisWeekSummary": "Esta semana: {count}",
   "@analyticsThisWeekSummary": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "analyticsTrainingDaysCompact": "Días activos: {days}/sem",
   "@analyticsTrainingDaysCompact": {
     "placeholders": {
-      "days": {"type": "String"}
+      "days": {
+        "type": "String"
+      }
     }
   },
   "analyticsAtLeast2PerWeekCompact": "≥ 2 entrenos / sem",
@@ -4471,21 +4491,29 @@
   "sleepHubNightsLogged": "{count, plural, =1{1 noche registrada} other{{count} noches registradas}}",
   "@sleepHubNightsLogged": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "statisticsMicronutrientsHubSummary": "{days} días · {count} nutrientes",
   "@statisticsMicronutrientsHubSummary": {
     "placeholders": {
-      "days": {"type": "int"},
-      "count": {"type": "int"}
+      "days": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
     }
   },
   "statisticsResetDefaults": "Restablecer predeterminados",
   "statisticsBestPerformancesCount": "{count, plural, =0{Sin récords nuevos} =1{1 récord nuevo} other{{count} récords nuevos}}",
   "@statisticsBestPerformancesCount": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "diaryNutritionDayOptions": "Opciones del día de nutrición",
@@ -4671,5 +4699,31 @@
   "workoutRenameFolder": "Renombrar carpeta",
   "workoutDeleteFolder": "Eliminar carpeta",
   "workoutDeleteFolderTitle": "Eliminar carpeta",
-  "workoutDeleteFolderConfirmContent": "Al eliminar esta carpeta, todas las rutinas se moverán a \"Mis rutinas\"."
+  "workoutDeleteFolderConfirmContent": "Al eliminar esta carpeta, todas las rutinas se moverán a \"Mis rutinas\".",
+  "suppSchedule": "Plan",
+  "suppScheduleDaily": "Todos los días",
+  "suppScheduleWeekdays": "Días seleccionados",
+  "suppScheduleInterval": "Cada N días",
+  "suppScheduleAsNeeded": "Según necesidad",
+  "suppScheduleEveryDays": "Repetir cada (días)",
+  "suppScheduleStartDate": "Fecha de inicio",
+  "suppScheduleSelectDay": "Selecciona al menos un día",
+  "suppSchedulePositiveInteger": "Introduce un entero mayor que cero",
+  "suppRecommendationUnverified": "No se ha verificado la situación legal o la idoneidad médica para tu ubicación. No lo tomes sin asesoramiento médico. No hay una dosis automática disponible.",
+  "suppCreatineCalculate": "Calculate creatine dose (0.1 g/kg)",
+  "suppCreatineNoWeight": "Please record your body weight in measurements first.",
+  "suppMedicalAdvice": "Utiliza esta sustancia solo con asesoramiento y supervisión médica. No hay una dosis automática.",
+  "suppAdviceUnknown": "No hay información suficiente para clasificar esta sustancia. Consulta a un profesional sanitario antes de usarla.",
+  "suppExtraSettings": "Opciones adicionales",
+  "suppOverviewGoal": "Objetivo diario",
+  "suppOverviewLimit": "Límite diario",
+  "suppRecommendationRegion": "Select country",
+  "suppRecommendationRegionHelp": "Which country should the recommendation apply to? Your location is not detected automatically.",
+  "suppRecommendationAdult": "I confirm that I am an adult.",
+  "suppBasisConfirmTitle": "Confirm quantity basis",
+  "suppBasisConfirmHelp": "Were your existing amounts and goals recorded on the same basis? Existing values will not be converted. If not, cancel.",
+  "suppStack": "Mi selección",
+  "suppAllCatalog": "Todos los suplementos",
+  "suppAddStack": "Añadir a mi selección",
+  "suppRemoveConfirm": "¿Quitar este suplemento de tu selección? Se conservarán tus registros anteriores."
 }

@@ -1,3 +1,5 @@
+import '../../../util/util_convert.dart';
+
 // lib/features/supplements/presentation/supplements_view_model.dart
 import 'dart:async';
 
@@ -132,12 +134,25 @@ class SupplementsViewModel extends ChangeNotifier {
 
     // BOLT OPTIMIZATION: Avoid closure allocations, redundant Map hash lookups, and O(N^2) `.any()` iterations.
     final doses = <int, double>{};
+    final units = <int, String>{
+      for (final s in byId.values)
+        if (s.id != null) s.id!: s.unit,
+      for (final s in _supplementsForDateList)
+        if (s.id != null) s.id!: s.unit,
+    };
     for (final log in _logsList) {
+      final targetUnit = units[log.supplementId] ?? log.unit;
+      if (!compatibleSupplementUnits(log.unit, targetUnit)) continue;
+      final amount = convert(
+        log.dose,
+        normalizeSupplementUnit(log.unit),
+        normalizeSupplementUnit(targetUnit),
+      );
       final currentDose = doses[log.supplementId];
       if (currentDose != null) {
-        doses[log.supplementId] = currentDose + log.dose;
+        doses[log.supplementId] = currentDose + amount;
       } else {
-        doses[log.supplementId] = log.dose;
+        doses[log.supplementId] = amount;
       }
     }
 

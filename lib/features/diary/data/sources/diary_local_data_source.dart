@@ -1,3 +1,5 @@
+import '../../../supplements/domain/models/supplement_schedule.dart';
+
 // lib/features/diary/data/sources/diary_local_data_source.dart
 import 'dart:async';
 
@@ -1059,6 +1061,8 @@ class DiaryLocalDataSource {
       notes: row.notes,
       isBuiltin: row.isBuiltin,
       isTracked: row.isTracked,
+      isInOverview: row.isInOverview,
+      schedule: SupplementSchedule.fromJsonString(row.schedule),
       code: row.code,
     );
   }

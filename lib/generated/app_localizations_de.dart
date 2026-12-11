@@ -10,6 +10,186 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
+  String get suppRemovedItems => 'Entfernte Supplements';
+
+  @override
+  String get suppRemove => 'Aus meinen Supplements entfernen';
+
+  @override
+  String get suppRemoved => 'Aus meinen Supplements entfernt';
+
+  @override
+  String get suppRestore => 'Wieder hinzufügen';
+
+  @override
+  String get suppNotListedNote =>
+      'Nicht gelistet bedeutet nicht automatisch erlaubt.';
+
+  @override
+  String get suppInformation => 'Informationen';
+
+  @override
+  String get suppFuture => 'Zukünftig';
+
+  @override
+  String get suppExpired => 'Abgelaufen';
+
+  @override
+  String get suppCurrent => 'Aktuell';
+
+  @override
+  String get suppExplorerTitle => 'Supplement hinzufügen';
+
+  @override
+  String get suppSearch => 'Supplements suchen';
+
+  @override
+  String get suppFilters => 'Filter';
+
+  @override
+  String get suppCategory => 'Kategorie';
+
+  @override
+  String get suppAll => 'Alle';
+
+  @override
+  String get suppMyFilter => 'Meine Supplements';
+
+  @override
+  String get suppAdded => 'Hinzugefügt';
+
+  @override
+  String get suppNotAdded => 'Nicht hinzugefügt';
+
+  @override
+  String get suppAuthority => 'Sportorganisation';
+
+  @override
+  String get suppSportStatus => 'Sportstatus';
+
+  @override
+  String get suppUnknown => 'Unbekannt';
+
+  @override
+  String get suppApply => 'Anwenden';
+
+  @override
+  String get suppReset => 'Zurücksetzen';
+
+  @override
+  String get suppCreateCustom => 'Eigenes Supplement erstellen';
+
+  @override
+  String get suppMySupplement => 'Mein Supplement';
+
+  @override
+  String get suppAddMine => 'Hinzufügen';
+
+  @override
+  String get suppAbout => 'Überblick';
+
+  @override
+  String get suppEffects => 'Wirkung & Studienlage';
+
+  @override
+  String get suppMedicalUse => 'Medizinische Anwendung';
+
+  @override
+  String get suppAmounts => 'Untersuchte Mengen';
+
+  @override
+  String get suppSafety => 'Sicherheit';
+
+  @override
+  String get suppEvidence => 'Studienqualität & Quellen';
+
+  @override
+  String get suppLegal => 'Sportregeln & rechtlicher Status';
+
+  @override
+  String get suppRelated => 'Verwandte Wirkstoffe';
+
+  @override
+  String get suppEvidenceCertainty => 'Evidenzsicherheit';
+
+  @override
+  String get suppPopulation => 'Untersuchte Population';
+
+  @override
+  String get suppLastReviewed => 'Zuletzt geprüft';
+
+  @override
+  String get suppSourceList => 'Quellen';
+
+  @override
+  String get suppOpenSource => 'Quelle öffnen';
+
+  @override
+  String get suppReviewAi => 'KI-generiert · Nicht menschlich geprüft';
+
+  @override
+  String get suppNoMedicalAdvice =>
+      'Nur zur Information; keine medizinische Beratung.';
+
+  @override
+  String get suppLinkExisting => 'Vorhandenes Supplement verknüpfen';
+
+  @override
+  String get suppAlreadyLinked =>
+      'Dieser Katalogeintrag ist bereits verknüpft.';
+
+  @override
+  String get suppNoCandidates => 'Keine unverknüpften Supplements verfügbar.';
+
+  @override
+  String get suppLinked => 'Supplement verknüpft.';
+
+  @override
+  String get suppLinkError => 'Supplement konnte nicht verknüpft werden.';
+
+  @override
+  String get suppNoResults => 'Keine Ergebnisse';
+
+  @override
+  String get suppCatalogError => 'Der Katalog konnte nicht geöffnet werden.';
+
+  @override
+  String get suppNoValue => 'Nicht festgelegt';
+
+  @override
+  String get suppOn => 'An';
+
+  @override
+  String get suppOff => 'Aus';
+
+  @override
+  String get suppLastChecked => 'Zuletzt geprüft';
+
+  @override
+  String get suppEffective => 'Gültig';
+
+  @override
+  String get suppConditions => 'Bedingungen';
+
+  @override
+  String get suppContentLanguage => 'Sprache des Inhalts';
+
+  @override
+  String get suppAllSources => 'Alle Quellen';
+
+  @override
+  String get suppSourceUnavailable => 'Quellendetails nicht verfügbar';
+
+  @override
+  String get suppOther => 'Weitere Informationen';
+
+  @override
+  String get suppFormulations => 'Verwandte Wirkstoffe';
+
+  @override
+  String get suppAddedAction => 'Supplement hinzugefügt';
+
+  @override
   String get settingsWorkoutDisplay => 'Workout-Anzeige';
 
   @override
@@ -10509,4 +10689,91 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get workoutDeleteFolderConfirmContent =>
       'Durch das Löschen dieses Ordners werden alle Routinen in den Ordner „Meine Routinen“ verschoben.';
+
+  @override
+  String get suppSchedule => 'Einnahmeplan';
+
+  @override
+  String get suppScheduleDaily => 'Täglich';
+
+  @override
+  String get suppScheduleWeekdays => 'Bestimmte Wochentage';
+
+  @override
+  String get suppScheduleInterval => 'Alle N Tage';
+
+  @override
+  String get suppScheduleAsNeeded => 'Nach Bedarf';
+
+  @override
+  String get suppScheduleEveryDays => 'Wiederholung alle (Tage)';
+
+  @override
+  String get suppScheduleStartDate => 'Startdatum';
+
+  @override
+  String get suppScheduleSelectDay => 'Mindestens einen Wochentag auswählen';
+
+  @override
+  String get suppSchedulePositiveInteger =>
+      'Eine ganze Zahl größer als null eingeben';
+
+  @override
+  String get suppRecommendationUnverified =>
+      'Die rechtliche Einordnung oder medizinische Eignung für deinen Standort ist nicht geprüft. Nicht ohne medizinische Beratung einnehmen. Es ist keine automatische Dosierungsempfehlung verfügbar.';
+
+  @override
+  String get suppCreatineCalculate => 'Kreatinmenge berechnen (0,1 g/kg)';
+
+  @override
+  String get suppCreatineNoWeight =>
+      'Bitte zuerst dein Körpergewicht in den Körpermaßen erfassen.';
+
+  @override
+  String get suppMedicalAdvice =>
+      'Dieses Mittel nur nach ärztlicher Beratung und unter ärztlicher Betreuung anwenden. Es gibt keine automatische Dosierungsempfehlung.';
+
+  @override
+  String get suppAdviceUnknown =>
+      'Für diesen Stoff liegt keine ausreichende Einordnung vor. Bitte vor der Einnahme ärztlich beraten lassen.';
+
+  @override
+  String get suppExtraSettings => 'Weitere Einstellungen';
+
+  @override
+  String get suppOverviewGoal => 'Tagesziel';
+
+  @override
+  String get suppOverviewLimit => 'Tageslimit';
+
+  @override
+  String get suppRecommendationRegion => 'Land auswählen';
+
+  @override
+  String get suppRecommendationRegionHelp =>
+      'Für welche Region soll die Empfehlung gelten? Es erfolgt keine automatische Standortbestimmung.';
+
+  @override
+  String get suppRecommendationAdult =>
+      'Ich bestätige, dass ich volljährig bin.';
+
+  @override
+  String get suppBasisConfirmTitle => 'Mengenbasis bestätigen';
+
+  @override
+  String get suppBasisConfirmHelp =>
+      'Sind deine bisherigen Mengen und Ziele auf derselben Grundlage erfasst? Die bestehenden Werte werden nicht umgerechnet. Wenn nicht, brich ab.';
+
+  @override
+  String get suppStack => 'Mein Stack';
+
+  @override
+  String get suppAllCatalog => 'Alle Supplemente';
+
+  @override
+  String get suppAddStack => 'Zum Stack hinzufügen';
+
+  @override
+  String get suppRemoveConfirm =>
+      'Dieses Supplement aus deinem Stack entfernen? Deine bisherigen Einträge bleiben erhalten.';
 }

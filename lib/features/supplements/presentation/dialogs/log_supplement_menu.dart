@@ -50,7 +50,7 @@ class _LogSupplementMenuState extends State<LogSupplementMenu> {
       final supplements = await _repo.getAllSupplements();
       if (mounted) {
         setState(() {
-          _supplements = supplements;
+          _supplements = supplements.where((s) => s.isInOverview).toList();
         });
       }
     } catch (e) {

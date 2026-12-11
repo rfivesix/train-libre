@@ -2,7 +2,7 @@ name: train_libre
 description: "Train Libre is a modern, privacy-first fitness and nutrition
   tracking app. Offline-first, no cloud dependency, built with Flutter."
 publish_to: "none"
-version: 1.8.0-beta.1+1008005
+version: 1.8.0-beta.1+1008006
 environment:
   sdk: ">=3.14.0 <4.0.0"
   flutter: ">=3.50.0"
@@ -116,6 +116,7 @@ flutter:
     - assets/icon/train-libre_icon_dark_green_no_bg.svg
     - assets/db/catalog_manifest.json
     - assets/db/train_libre_training.db
+    - assets/db/opensupplementdb.sqlite
     - assets/privacy/
     - assets/legal/
     - assets/sounds/

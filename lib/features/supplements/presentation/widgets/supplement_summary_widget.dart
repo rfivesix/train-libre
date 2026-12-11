@@ -86,10 +86,14 @@ class _CheckmarkCard extends StatelessWidget {
     final theme = Theme.of(context);
     final supplement = trackedSupplement.supplement;
     final doseTaken = trackedSupplement.totalDosedToday;
-    final isDone = doseTaken > 0;
+    final goal = supplement.dailyGoal;
+    final isDone = goal != null && goal > 0 ? doseTaken >= goal : doseTaken > 0;
 
     final String displayText;
-    if (isDone) {
+    if (goal != null && goal > 0) {
+      displayText =
+          '${doseTaken.toStringAsFixed(1).replaceAll('.0', '')} / ${goal.toStringAsFixed(1).replaceAll('.0', '')} ${supplement.unit}';
+    } else if (isDone) {
       displayText =
           '${doseTaken.toStringAsFixed(1).replaceAll('.0', '')} ${supplement.unit}';
     } else {

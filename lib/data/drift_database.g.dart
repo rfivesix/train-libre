@@ -16357,6 +16357,32 @@ class $SupplementsTable extends Supplements
     ),
     defaultValue: const Constant(true),
   );
+  static const VerificationMeta _isInOverviewMeta = const VerificationMeta(
+    'isInOverview',
+  );
+  @override
+  late final GeneratedColumn<bool> isInOverview = GeneratedColumn<bool>(
+    'is_in_overview',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_in_overview" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _scheduleMeta = const VerificationMeta(
+    'schedule',
+  );
+  @override
+  late final GeneratedColumn<String> schedule = GeneratedColumn<String>(
+    'schedule',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     localId,
@@ -16373,6 +16399,8 @@ class $SupplementsTable extends Supplements
     notes,
     isBuiltin,
     isTracked,
+    isInOverview,
+    schedule,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -16473,6 +16501,21 @@ class $SupplementsTable extends Supplements
         isTracked.isAcceptableOrUnknown(data['is_tracked']!, _isTrackedMeta),
       );
     }
+    if (data.containsKey('is_in_overview')) {
+      context.handle(
+        _isInOverviewMeta,
+        isInOverview.isAcceptableOrUnknown(
+          data['is_in_overview']!,
+          _isInOverviewMeta,
+        ),
+      );
+    }
+    if (data.containsKey('schedule')) {
+      context.handle(
+        _scheduleMeta,
+        schedule.isAcceptableOrUnknown(data['schedule']!, _scheduleMeta),
+      );
+    }
     return context;
   }
 
@@ -16538,6 +16581,14 @@ class $SupplementsTable extends Supplements
         DriftSqlType.bool,
         data['${effectivePrefix}is_tracked'],
       )!,
+      isInOverview: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_in_overview'],
+      )!,
+      schedule: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}schedule'],
+      ),
     );
   }
 
@@ -16562,6 +16613,8 @@ class Supplement extends DataClass implements Insertable<Supplement> {
   final String? notes;
   final bool isBuiltin;
   final bool isTracked;
+  final bool isInOverview;
+  final String? schedule;
   const Supplement({
     required this.localId,
     required this.id,
@@ -16577,6 +16630,8 @@ class Supplement extends DataClass implements Insertable<Supplement> {
     this.notes,
     required this.isBuiltin,
     required this.isTracked,
+    required this.isInOverview,
+    this.schedule,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -16605,6 +16660,10 @@ class Supplement extends DataClass implements Insertable<Supplement> {
     }
     map['is_builtin'] = Variable<bool>(isBuiltin);
     map['is_tracked'] = Variable<bool>(isTracked);
+    map['is_in_overview'] = Variable<bool>(isInOverview);
+    if (!nullToAbsent || schedule != null) {
+      map['schedule'] = Variable<String>(schedule);
+    }
     return map;
   }
 
@@ -16632,6 +16691,10 @@ class Supplement extends DataClass implements Insertable<Supplement> {
           : Value(notes),
       isBuiltin: Value(isBuiltin),
       isTracked: Value(isTracked),
+      isInOverview: Value(isInOverview),
+      schedule: schedule == null && nullToAbsent
+          ? const Value.absent()
+          : Value(schedule),
     );
   }
 
@@ -16655,6 +16718,8 @@ class Supplement extends DataClass implements Insertable<Supplement> {
       notes: serializer.fromJson<String?>(json['notes']),
       isBuiltin: serializer.fromJson<bool>(json['isBuiltin']),
       isTracked: serializer.fromJson<bool>(json['isTracked']),
+      isInOverview: serializer.fromJson<bool>(json['isInOverview']),
+      schedule: serializer.fromJson<String?>(json['schedule']),
     );
   }
   @override
@@ -16675,6 +16740,8 @@ class Supplement extends DataClass implements Insertable<Supplement> {
       'notes': serializer.toJson<String?>(notes),
       'isBuiltin': serializer.toJson<bool>(isBuiltin),
       'isTracked': serializer.toJson<bool>(isTracked),
+      'isInOverview': serializer.toJson<bool>(isInOverview),
+      'schedule': serializer.toJson<String?>(schedule),
     };
   }
 
@@ -16693,6 +16760,8 @@ class Supplement extends DataClass implements Insertable<Supplement> {
     Value<String?> notes = const Value.absent(),
     bool? isBuiltin,
     bool? isTracked,
+    bool? isInOverview,
+    Value<String?> schedule = const Value.absent(),
   }) => Supplement(
     localId: localId ?? this.localId,
     id: id ?? this.id,
@@ -16708,6 +16777,8 @@ class Supplement extends DataClass implements Insertable<Supplement> {
     notes: notes.present ? notes.value : this.notes,
     isBuiltin: isBuiltin ?? this.isBuiltin,
     isTracked: isTracked ?? this.isTracked,
+    isInOverview: isInOverview ?? this.isInOverview,
+    schedule: schedule.present ? schedule.value : this.schedule,
   );
   Supplement copyWithCompanion(SupplementsCompanion data) {
     return Supplement(
@@ -16727,6 +16798,10 @@ class Supplement extends DataClass implements Insertable<Supplement> {
       notes: data.notes.present ? data.notes.value : this.notes,
       isBuiltin: data.isBuiltin.present ? data.isBuiltin.value : this.isBuiltin,
       isTracked: data.isTracked.present ? data.isTracked.value : this.isTracked,
+      isInOverview: data.isInOverview.present
+          ? data.isInOverview.value
+          : this.isInOverview,
+      schedule: data.schedule.present ? data.schedule.value : this.schedule,
     );
   }
 
@@ -16746,7 +16821,9 @@ class Supplement extends DataClass implements Insertable<Supplement> {
           ..write('dailyLimit: $dailyLimit, ')
           ..write('notes: $notes, ')
           ..write('isBuiltin: $isBuiltin, ')
-          ..write('isTracked: $isTracked')
+          ..write('isTracked: $isTracked, ')
+          ..write('isInOverview: $isInOverview, ')
+          ..write('schedule: $schedule')
           ..write(')'))
         .toString();
   }
@@ -16767,6 +16844,8 @@ class Supplement extends DataClass implements Insertable<Supplement> {
     notes,
     isBuiltin,
     isTracked,
+    isInOverview,
+    schedule,
   );
   @override
   bool operator ==(Object other) =>
@@ -16785,7 +16864,9 @@ class Supplement extends DataClass implements Insertable<Supplement> {
           other.dailyLimit == this.dailyLimit &&
           other.notes == this.notes &&
           other.isBuiltin == this.isBuiltin &&
-          other.isTracked == this.isTracked);
+          other.isTracked == this.isTracked &&
+          other.isInOverview == this.isInOverview &&
+          other.schedule == this.schedule);
 }
 
 class SupplementsCompanion extends UpdateCompanion<Supplement> {
@@ -16803,6 +16884,8 @@ class SupplementsCompanion extends UpdateCompanion<Supplement> {
   final Value<String?> notes;
   final Value<bool> isBuiltin;
   final Value<bool> isTracked;
+  final Value<bool> isInOverview;
+  final Value<String?> schedule;
   const SupplementsCompanion({
     this.localId = const Value.absent(),
     this.id = const Value.absent(),
@@ -16818,6 +16901,8 @@ class SupplementsCompanion extends UpdateCompanion<Supplement> {
     this.notes = const Value.absent(),
     this.isBuiltin = const Value.absent(),
     this.isTracked = const Value.absent(),
+    this.isInOverview = const Value.absent(),
+    this.schedule = const Value.absent(),
   });
   SupplementsCompanion.insert({
     this.localId = const Value.absent(),
@@ -16834,6 +16919,8 @@ class SupplementsCompanion extends UpdateCompanion<Supplement> {
     this.notes = const Value.absent(),
     this.isBuiltin = const Value.absent(),
     this.isTracked = const Value.absent(),
+    this.isInOverview = const Value.absent(),
+    this.schedule = const Value.absent(),
   }) : name = Value(name),
        dose = Value(dose),
        unit = Value(unit);
@@ -16852,6 +16939,8 @@ class SupplementsCompanion extends UpdateCompanion<Supplement> {
     Expression<String>? notes,
     Expression<bool>? isBuiltin,
     Expression<bool>? isTracked,
+    Expression<bool>? isInOverview,
+    Expression<String>? schedule,
   }) {
     return RawValuesInsertable({
       if (localId != null) 'local_id': localId,
@@ -16868,6 +16957,8 @@ class SupplementsCompanion extends UpdateCompanion<Supplement> {
       if (notes != null) 'notes': notes,
       if (isBuiltin != null) 'is_builtin': isBuiltin,
       if (isTracked != null) 'is_tracked': isTracked,
+      if (isInOverview != null) 'is_in_overview': isInOverview,
+      if (schedule != null) 'schedule': schedule,
     });
   }
 
@@ -16886,6 +16977,8 @@ class SupplementsCompanion extends UpdateCompanion<Supplement> {
     Value<String?>? notes,
     Value<bool>? isBuiltin,
     Value<bool>? isTracked,
+    Value<bool>? isInOverview,
+    Value<String?>? schedule,
   }) {
     return SupplementsCompanion(
       localId: localId ?? this.localId,
@@ -16902,6 +16995,8 @@ class SupplementsCompanion extends UpdateCompanion<Supplement> {
       notes: notes ?? this.notes,
       isBuiltin: isBuiltin ?? this.isBuiltin,
       isTracked: isTracked ?? this.isTracked,
+      isInOverview: isInOverview ?? this.isInOverview,
+      schedule: schedule ?? this.schedule,
     );
   }
 
@@ -16950,6 +17045,12 @@ class SupplementsCompanion extends UpdateCompanion<Supplement> {
     if (isTracked.present) {
       map['is_tracked'] = Variable<bool>(isTracked.value);
     }
+    if (isInOverview.present) {
+      map['is_in_overview'] = Variable<bool>(isInOverview.value);
+    }
+    if (schedule.present) {
+      map['schedule'] = Variable<String>(schedule.value);
+    }
     return map;
   }
 
@@ -16969,7 +17070,9 @@ class SupplementsCompanion extends UpdateCompanion<Supplement> {
           ..write('dailyLimit: $dailyLimit, ')
           ..write('notes: $notes, ')
           ..write('isBuiltin: $isBuiltin, ')
-          ..write('isTracked: $isTracked')
+          ..write('isTracked: $isTracked, ')
+          ..write('isInOverview: $isInOverview, ')
+          ..write('schedule: $schedule')
           ..write(')'))
         .toString();
   }
@@ -17076,6 +17179,15 @@ class $SupplementLogsTable extends SupplementLogs
     type: DriftSqlType.double,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _unitMeta = const VerificationMeta('unit');
+  @override
+  late final GeneratedColumn<String> unit = GeneratedColumn<String>(
+    'unit',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _sourceNutritionLogIdMeta =
       const VerificationMeta('sourceNutritionLogId');
   @override
@@ -17100,6 +17212,7 @@ class $SupplementLogsTable extends SupplementLogs
     supplementId,
     takenAt,
     amount,
+    unit,
     sourceNutritionLogId,
   ];
   @override
@@ -17168,6 +17281,12 @@ class $SupplementLogsTable extends SupplementLogs
     } else if (isInserting) {
       context.missing(_amountMeta);
     }
+    if (data.containsKey('unit')) {
+      context.handle(
+        _unitMeta,
+        unit.isAcceptableOrUnknown(data['unit']!, _unitMeta),
+      );
+    }
     if (data.containsKey('source_nutrition_log_id')) {
       context.handle(
         _sourceNutritionLogIdMeta,
@@ -17218,6 +17337,10 @@ class $SupplementLogsTable extends SupplementLogs
         DriftSqlType.double,
         data['${effectivePrefix}amount'],
       )!,
+      unit: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}unit'],
+      ),
       sourceNutritionLogId: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}source_nutrition_log_id'],
@@ -17240,6 +17363,7 @@ class SupplementLog extends DataClass implements Insertable<SupplementLog> {
   final String supplementId;
   final DateTime takenAt;
   final double amount;
+  final String? unit;
   final String? sourceNutritionLogId;
   const SupplementLog({
     required this.localId,
@@ -17250,6 +17374,7 @@ class SupplementLog extends DataClass implements Insertable<SupplementLog> {
     required this.supplementId,
     required this.takenAt,
     required this.amount,
+    this.unit,
     this.sourceNutritionLogId,
   });
   @override
@@ -17265,6 +17390,9 @@ class SupplementLog extends DataClass implements Insertable<SupplementLog> {
     map['supplement_id'] = Variable<String>(supplementId);
     map['taken_at'] = Variable<DateTime>(takenAt);
     map['amount'] = Variable<double>(amount);
+    if (!nullToAbsent || unit != null) {
+      map['unit'] = Variable<String>(unit);
+    }
     if (!nullToAbsent || sourceNutritionLogId != null) {
       map['source_nutrition_log_id'] = Variable<String>(sourceNutritionLogId);
     }
@@ -17283,6 +17411,7 @@ class SupplementLog extends DataClass implements Insertable<SupplementLog> {
       supplementId: Value(supplementId),
       takenAt: Value(takenAt),
       amount: Value(amount),
+      unit: unit == null && nullToAbsent ? const Value.absent() : Value(unit),
       sourceNutritionLogId: sourceNutritionLogId == null && nullToAbsent
           ? const Value.absent()
           : Value(sourceNutritionLogId),
@@ -17303,6 +17432,7 @@ class SupplementLog extends DataClass implements Insertable<SupplementLog> {
       supplementId: serializer.fromJson<String>(json['supplementId']),
       takenAt: serializer.fromJson<DateTime>(json['takenAt']),
       amount: serializer.fromJson<double>(json['amount']),
+      unit: serializer.fromJson<String?>(json['unit']),
       sourceNutritionLogId: serializer.fromJson<String?>(
         json['sourceNutritionLogId'],
       ),
@@ -17320,6 +17450,7 @@ class SupplementLog extends DataClass implements Insertable<SupplementLog> {
       'supplementId': serializer.toJson<String>(supplementId),
       'takenAt': serializer.toJson<DateTime>(takenAt),
       'amount': serializer.toJson<double>(amount),
+      'unit': serializer.toJson<String?>(unit),
       'sourceNutritionLogId': serializer.toJson<String?>(sourceNutritionLogId),
     };
   }
@@ -17333,6 +17464,7 @@ class SupplementLog extends DataClass implements Insertable<SupplementLog> {
     String? supplementId,
     DateTime? takenAt,
     double? amount,
+    Value<String?> unit = const Value.absent(),
     Value<String?> sourceNutritionLogId = const Value.absent(),
   }) => SupplementLog(
     localId: localId ?? this.localId,
@@ -17343,6 +17475,7 @@ class SupplementLog extends DataClass implements Insertable<SupplementLog> {
     supplementId: supplementId ?? this.supplementId,
     takenAt: takenAt ?? this.takenAt,
     amount: amount ?? this.amount,
+    unit: unit.present ? unit.value : this.unit,
     sourceNutritionLogId: sourceNutritionLogId.present
         ? sourceNutritionLogId.value
         : this.sourceNutritionLogId,
@@ -17359,6 +17492,7 @@ class SupplementLog extends DataClass implements Insertable<SupplementLog> {
           : this.supplementId,
       takenAt: data.takenAt.present ? data.takenAt.value : this.takenAt,
       amount: data.amount.present ? data.amount.value : this.amount,
+      unit: data.unit.present ? data.unit.value : this.unit,
       sourceNutritionLogId: data.sourceNutritionLogId.present
           ? data.sourceNutritionLogId.value
           : this.sourceNutritionLogId,
@@ -17376,6 +17510,7 @@ class SupplementLog extends DataClass implements Insertable<SupplementLog> {
           ..write('supplementId: $supplementId, ')
           ..write('takenAt: $takenAt, ')
           ..write('amount: $amount, ')
+          ..write('unit: $unit, ')
           ..write('sourceNutritionLogId: $sourceNutritionLogId')
           ..write(')'))
         .toString();
@@ -17391,6 +17526,7 @@ class SupplementLog extends DataClass implements Insertable<SupplementLog> {
     supplementId,
     takenAt,
     amount,
+    unit,
     sourceNutritionLogId,
   );
   @override
@@ -17405,6 +17541,7 @@ class SupplementLog extends DataClass implements Insertable<SupplementLog> {
           other.supplementId == this.supplementId &&
           other.takenAt == this.takenAt &&
           other.amount == this.amount &&
+          other.unit == this.unit &&
           other.sourceNutritionLogId == this.sourceNutritionLogId);
 }
 
@@ -17417,6 +17554,7 @@ class SupplementLogsCompanion extends UpdateCompanion<SupplementLog> {
   final Value<String> supplementId;
   final Value<DateTime> takenAt;
   final Value<double> amount;
+  final Value<String?> unit;
   final Value<String?> sourceNutritionLogId;
   const SupplementLogsCompanion({
     this.localId = const Value.absent(),
@@ -17427,6 +17565,7 @@ class SupplementLogsCompanion extends UpdateCompanion<SupplementLog> {
     this.supplementId = const Value.absent(),
     this.takenAt = const Value.absent(),
     this.amount = const Value.absent(),
+    this.unit = const Value.absent(),
     this.sourceNutritionLogId = const Value.absent(),
   });
   SupplementLogsCompanion.insert({
@@ -17438,6 +17577,7 @@ class SupplementLogsCompanion extends UpdateCompanion<SupplementLog> {
     required String supplementId,
     required DateTime takenAt,
     required double amount,
+    this.unit = const Value.absent(),
     this.sourceNutritionLogId = const Value.absent(),
   }) : supplementId = Value(supplementId),
        takenAt = Value(takenAt),
@@ -17451,6 +17591,7 @@ class SupplementLogsCompanion extends UpdateCompanion<SupplementLog> {
     Expression<String>? supplementId,
     Expression<DateTime>? takenAt,
     Expression<double>? amount,
+    Expression<String>? unit,
     Expression<String>? sourceNutritionLogId,
   }) {
     return RawValuesInsertable({
@@ -17462,6 +17603,7 @@ class SupplementLogsCompanion extends UpdateCompanion<SupplementLog> {
       if (supplementId != null) 'supplement_id': supplementId,
       if (takenAt != null) 'taken_at': takenAt,
       if (amount != null) 'amount': amount,
+      if (unit != null) 'unit': unit,
       if (sourceNutritionLogId != null)
         'source_nutrition_log_id': sourceNutritionLogId,
     });
@@ -17476,6 +17618,7 @@ class SupplementLogsCompanion extends UpdateCompanion<SupplementLog> {
     Value<String>? supplementId,
     Value<DateTime>? takenAt,
     Value<double>? amount,
+    Value<String?>? unit,
     Value<String?>? sourceNutritionLogId,
   }) {
     return SupplementLogsCompanion(
@@ -17487,6 +17630,7 @@ class SupplementLogsCompanion extends UpdateCompanion<SupplementLog> {
       supplementId: supplementId ?? this.supplementId,
       takenAt: takenAt ?? this.takenAt,
       amount: amount ?? this.amount,
+      unit: unit ?? this.unit,
       sourceNutritionLogId: sourceNutritionLogId ?? this.sourceNutritionLogId,
     );
   }
@@ -17518,6 +17662,9 @@ class SupplementLogsCompanion extends UpdateCompanion<SupplementLog> {
     if (amount.present) {
       map['amount'] = Variable<double>(amount.value);
     }
+    if (unit.present) {
+      map['unit'] = Variable<String>(unit.value);
+    }
     if (sourceNutritionLogId.present) {
       map['source_nutrition_log_id'] = Variable<String>(
         sourceNutritionLogId.value,
@@ -17537,6 +17684,7 @@ class SupplementLogsCompanion extends UpdateCompanion<SupplementLog> {
           ..write('supplementId: $supplementId, ')
           ..write('takenAt: $takenAt, ')
           ..write('amount: $amount, ')
+          ..write('unit: $unit, ')
           ..write('sourceNutritionLogId: $sourceNutritionLogId')
           ..write(')'))
         .toString();
@@ -22989,6 +23137,15 @@ class $SupplementSettingsHistoryTable extends SupplementSettingsHistory
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _unitMeta = const VerificationMeta('unit');
+  @override
+  late final GeneratedColumn<String> unit = GeneratedColumn<String>(
+    'unit',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _supplementIdMeta = const VerificationMeta(
     'supplementId',
   );
@@ -23049,6 +23206,32 @@ class $SupplementSettingsHistoryTable extends SupplementSettingsHistory
     type: DriftSqlType.double,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _scheduleMeta = const VerificationMeta(
+    'schedule',
+  );
+  @override
+  late final GeneratedColumn<String> schedule = GeneratedColumn<String>(
+    'schedule',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _isInOverviewMeta = const VerificationMeta(
+    'isInOverview',
+  );
+  @override
+  late final GeneratedColumn<bool> isInOverview = GeneratedColumn<bool>(
+    'is_in_overview',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_in_overview" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     localId,
@@ -23056,11 +23239,14 @@ class $SupplementSettingsHistoryTable extends SupplementSettingsHistory
     createdAt,
     updatedAt,
     deletedAt,
+    unit,
     supplementId,
     isTracked,
     dose,
     dailyGoal,
     dailyLimit,
+    schedule,
+    isInOverview,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -23101,6 +23287,12 @@ class $SupplementSettingsHistoryTable extends SupplementSettingsHistory
         deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
       );
     }
+    if (data.containsKey('unit')) {
+      context.handle(
+        _unitMeta,
+        unit.isAcceptableOrUnknown(data['unit']!, _unitMeta),
+      );
+    }
     if (data.containsKey('supplement_id')) {
       context.handle(
         _supplementIdMeta,
@@ -23138,6 +23330,21 @@ class $SupplementSettingsHistoryTable extends SupplementSettingsHistory
         dailyLimit.isAcceptableOrUnknown(data['daily_limit']!, _dailyLimitMeta),
       );
     }
+    if (data.containsKey('schedule')) {
+      context.handle(
+        _scheduleMeta,
+        schedule.isAcceptableOrUnknown(data['schedule']!, _scheduleMeta),
+      );
+    }
+    if (data.containsKey('is_in_overview')) {
+      context.handle(
+        _isInOverviewMeta,
+        isInOverview.isAcceptableOrUnknown(
+          data['is_in_overview']!,
+          _isInOverviewMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -23170,6 +23377,10 @@ class $SupplementSettingsHistoryTable extends SupplementSettingsHistory
         DriftSqlType.dateTime,
         data['${effectivePrefix}deleted_at'],
       ),
+      unit: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}unit'],
+      ),
       supplementId: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}supplement_id'],
@@ -23190,6 +23401,14 @@ class $SupplementSettingsHistoryTable extends SupplementSettingsHistory
         DriftSqlType.double,
         data['${effectivePrefix}daily_limit'],
       ),
+      schedule: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}schedule'],
+      ),
+      isInOverview: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_in_overview'],
+      )!,
     );
   }
 
@@ -23206,22 +23425,28 @@ class SupplementSettingsHistoryData extends DataClass
   final DateTime createdAt;
   final DateTime updatedAt;
   final DateTime? deletedAt;
+  final String? unit;
   final String supplementId;
   final bool isTracked;
   final double dose;
   final double? dailyGoal;
   final double? dailyLimit;
+  final String? schedule;
+  final bool isInOverview;
   const SupplementSettingsHistoryData({
     required this.localId,
     required this.id,
     required this.createdAt,
     required this.updatedAt,
     this.deletedAt,
+    this.unit,
     required this.supplementId,
     required this.isTracked,
     required this.dose,
     this.dailyGoal,
     this.dailyLimit,
+    this.schedule,
+    required this.isInOverview,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -23233,6 +23458,9 @@ class SupplementSettingsHistoryData extends DataClass
     if (!nullToAbsent || deletedAt != null) {
       map['deleted_at'] = Variable<DateTime>(deletedAt);
     }
+    if (!nullToAbsent || unit != null) {
+      map['unit'] = Variable<String>(unit);
+    }
     map['supplement_id'] = Variable<String>(supplementId);
     map['is_tracked'] = Variable<bool>(isTracked);
     map['dose'] = Variable<double>(dose);
@@ -23242,6 +23470,10 @@ class SupplementSettingsHistoryData extends DataClass
     if (!nullToAbsent || dailyLimit != null) {
       map['daily_limit'] = Variable<double>(dailyLimit);
     }
+    if (!nullToAbsent || schedule != null) {
+      map['schedule'] = Variable<String>(schedule);
+    }
+    map['is_in_overview'] = Variable<bool>(isInOverview);
     return map;
   }
 
@@ -23254,6 +23486,7 @@ class SupplementSettingsHistoryData extends DataClass
       deletedAt: deletedAt == null && nullToAbsent
           ? const Value.absent()
           : Value(deletedAt),
+      unit: unit == null && nullToAbsent ? const Value.absent() : Value(unit),
       supplementId: Value(supplementId),
       isTracked: Value(isTracked),
       dose: Value(dose),
@@ -23263,6 +23496,10 @@ class SupplementSettingsHistoryData extends DataClass
       dailyLimit: dailyLimit == null && nullToAbsent
           ? const Value.absent()
           : Value(dailyLimit),
+      schedule: schedule == null && nullToAbsent
+          ? const Value.absent()
+          : Value(schedule),
+      isInOverview: Value(isInOverview),
     );
   }
 
@@ -23277,11 +23514,14 @@ class SupplementSettingsHistoryData extends DataClass
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
       deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      unit: serializer.fromJson<String?>(json['unit']),
       supplementId: serializer.fromJson<String>(json['supplementId']),
       isTracked: serializer.fromJson<bool>(json['isTracked']),
       dose: serializer.fromJson<double>(json['dose']),
       dailyGoal: serializer.fromJson<double?>(json['dailyGoal']),
       dailyLimit: serializer.fromJson<double?>(json['dailyLimit']),
+      schedule: serializer.fromJson<String?>(json['schedule']),
+      isInOverview: serializer.fromJson<bool>(json['isInOverview']),
     );
   }
   @override
@@ -23293,11 +23533,14 @@ class SupplementSettingsHistoryData extends DataClass
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
       'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'unit': serializer.toJson<String?>(unit),
       'supplementId': serializer.toJson<String>(supplementId),
       'isTracked': serializer.toJson<bool>(isTracked),
       'dose': serializer.toJson<double>(dose),
       'dailyGoal': serializer.toJson<double?>(dailyGoal),
       'dailyLimit': serializer.toJson<double?>(dailyLimit),
+      'schedule': serializer.toJson<String?>(schedule),
+      'isInOverview': serializer.toJson<bool>(isInOverview),
     };
   }
 
@@ -23307,22 +23550,28 @@ class SupplementSettingsHistoryData extends DataClass
     DateTime? createdAt,
     DateTime? updatedAt,
     Value<DateTime?> deletedAt = const Value.absent(),
+    Value<String?> unit = const Value.absent(),
     String? supplementId,
     bool? isTracked,
     double? dose,
     Value<double?> dailyGoal = const Value.absent(),
     Value<double?> dailyLimit = const Value.absent(),
+    Value<String?> schedule = const Value.absent(),
+    bool? isInOverview,
   }) => SupplementSettingsHistoryData(
     localId: localId ?? this.localId,
     id: id ?? this.id,
     createdAt: createdAt ?? this.createdAt,
     updatedAt: updatedAt ?? this.updatedAt,
     deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    unit: unit.present ? unit.value : this.unit,
     supplementId: supplementId ?? this.supplementId,
     isTracked: isTracked ?? this.isTracked,
     dose: dose ?? this.dose,
     dailyGoal: dailyGoal.present ? dailyGoal.value : this.dailyGoal,
     dailyLimit: dailyLimit.present ? dailyLimit.value : this.dailyLimit,
+    schedule: schedule.present ? schedule.value : this.schedule,
+    isInOverview: isInOverview ?? this.isInOverview,
   );
   SupplementSettingsHistoryData copyWithCompanion(
     SupplementSettingsHistoryCompanion data,
@@ -23333,6 +23582,7 @@ class SupplementSettingsHistoryData extends DataClass
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
       deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      unit: data.unit.present ? data.unit.value : this.unit,
       supplementId: data.supplementId.present
           ? data.supplementId.value
           : this.supplementId,
@@ -23342,6 +23592,10 @@ class SupplementSettingsHistoryData extends DataClass
       dailyLimit: data.dailyLimit.present
           ? data.dailyLimit.value
           : this.dailyLimit,
+      schedule: data.schedule.present ? data.schedule.value : this.schedule,
+      isInOverview: data.isInOverview.present
+          ? data.isInOverview.value
+          : this.isInOverview,
     );
   }
 
@@ -23353,11 +23607,14 @@ class SupplementSettingsHistoryData extends DataClass
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('deletedAt: $deletedAt, ')
+          ..write('unit: $unit, ')
           ..write('supplementId: $supplementId, ')
           ..write('isTracked: $isTracked, ')
           ..write('dose: $dose, ')
           ..write('dailyGoal: $dailyGoal, ')
-          ..write('dailyLimit: $dailyLimit')
+          ..write('dailyLimit: $dailyLimit, ')
+          ..write('schedule: $schedule, ')
+          ..write('isInOverview: $isInOverview')
           ..write(')'))
         .toString();
   }
@@ -23369,11 +23626,14 @@ class SupplementSettingsHistoryData extends DataClass
     createdAt,
     updatedAt,
     deletedAt,
+    unit,
     supplementId,
     isTracked,
     dose,
     dailyGoal,
     dailyLimit,
+    schedule,
+    isInOverview,
   );
   @override
   bool operator ==(Object other) =>
@@ -23384,11 +23644,14 @@ class SupplementSettingsHistoryData extends DataClass
           other.createdAt == this.createdAt &&
           other.updatedAt == this.updatedAt &&
           other.deletedAt == this.deletedAt &&
+          other.unit == this.unit &&
           other.supplementId == this.supplementId &&
           other.isTracked == this.isTracked &&
           other.dose == this.dose &&
           other.dailyGoal == this.dailyGoal &&
-          other.dailyLimit == this.dailyLimit);
+          other.dailyLimit == this.dailyLimit &&
+          other.schedule == this.schedule &&
+          other.isInOverview == this.isInOverview);
 }
 
 class SupplementSettingsHistoryCompanion
@@ -23398,22 +23661,28 @@ class SupplementSettingsHistoryCompanion
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
   final Value<DateTime?> deletedAt;
+  final Value<String?> unit;
   final Value<String> supplementId;
   final Value<bool> isTracked;
   final Value<double> dose;
   final Value<double?> dailyGoal;
   final Value<double?> dailyLimit;
+  final Value<String?> schedule;
+  final Value<bool> isInOverview;
   const SupplementSettingsHistoryCompanion({
     this.localId = const Value.absent(),
     this.id = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.deletedAt = const Value.absent(),
+    this.unit = const Value.absent(),
     this.supplementId = const Value.absent(),
     this.isTracked = const Value.absent(),
     this.dose = const Value.absent(),
     this.dailyGoal = const Value.absent(),
     this.dailyLimit = const Value.absent(),
+    this.schedule = const Value.absent(),
+    this.isInOverview = const Value.absent(),
   });
   SupplementSettingsHistoryCompanion.insert({
     this.localId = const Value.absent(),
@@ -23421,11 +23690,14 @@ class SupplementSettingsHistoryCompanion
     this.createdAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.deletedAt = const Value.absent(),
+    this.unit = const Value.absent(),
     required String supplementId,
     this.isTracked = const Value.absent(),
     required double dose,
     this.dailyGoal = const Value.absent(),
     this.dailyLimit = const Value.absent(),
+    this.schedule = const Value.absent(),
+    this.isInOverview = const Value.absent(),
   }) : supplementId = Value(supplementId),
        dose = Value(dose);
   static Insertable<SupplementSettingsHistoryData> custom({
@@ -23434,11 +23706,14 @@ class SupplementSettingsHistoryCompanion
     Expression<DateTime>? createdAt,
     Expression<DateTime>? updatedAt,
     Expression<DateTime>? deletedAt,
+    Expression<String>? unit,
     Expression<String>? supplementId,
     Expression<bool>? isTracked,
     Expression<double>? dose,
     Expression<double>? dailyGoal,
     Expression<double>? dailyLimit,
+    Expression<String>? schedule,
+    Expression<bool>? isInOverview,
   }) {
     return RawValuesInsertable({
       if (localId != null) 'local_id': localId,
@@ -23446,11 +23721,14 @@ class SupplementSettingsHistoryCompanion
       if (createdAt != null) 'created_at': createdAt,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (deletedAt != null) 'deleted_at': deletedAt,
+      if (unit != null) 'unit': unit,
       if (supplementId != null) 'supplement_id': supplementId,
       if (isTracked != null) 'is_tracked': isTracked,
       if (dose != null) 'dose': dose,
       if (dailyGoal != null) 'daily_goal': dailyGoal,
       if (dailyLimit != null) 'daily_limit': dailyLimit,
+      if (schedule != null) 'schedule': schedule,
+      if (isInOverview != null) 'is_in_overview': isInOverview,
     });
   }
 
@@ -23460,11 +23738,14 @@ class SupplementSettingsHistoryCompanion
     Value<DateTime>? createdAt,
     Value<DateTime>? updatedAt,
     Value<DateTime?>? deletedAt,
+    Value<String?>? unit,
     Value<String>? supplementId,
     Value<bool>? isTracked,
     Value<double>? dose,
     Value<double?>? dailyGoal,
     Value<double?>? dailyLimit,
+    Value<String?>? schedule,
+    Value<bool>? isInOverview,
   }) {
     return SupplementSettingsHistoryCompanion(
       localId: localId ?? this.localId,
@@ -23472,11 +23753,14 @@ class SupplementSettingsHistoryCompanion
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
       deletedAt: deletedAt ?? this.deletedAt,
+      unit: unit ?? this.unit,
       supplementId: supplementId ?? this.supplementId,
       isTracked: isTracked ?? this.isTracked,
       dose: dose ?? this.dose,
       dailyGoal: dailyGoal ?? this.dailyGoal,
       dailyLimit: dailyLimit ?? this.dailyLimit,
+      schedule: schedule ?? this.schedule,
+      isInOverview: isInOverview ?? this.isInOverview,
     );
   }
 
@@ -23498,6 +23782,9 @@ class SupplementSettingsHistoryCompanion
     if (deletedAt.present) {
       map['deleted_at'] = Variable<DateTime>(deletedAt.value);
     }
+    if (unit.present) {
+      map['unit'] = Variable<String>(unit.value);
+    }
     if (supplementId.present) {
       map['supplement_id'] = Variable<String>(supplementId.value);
     }
@@ -23513,6 +23800,12 @@ class SupplementSettingsHistoryCompanion
     if (dailyLimit.present) {
       map['daily_limit'] = Variable<double>(dailyLimit.value);
     }
+    if (schedule.present) {
+      map['schedule'] = Variable<String>(schedule.value);
+    }
+    if (isInOverview.present) {
+      map['is_in_overview'] = Variable<bool>(isInOverview.value);
+    }
     return map;
   }
 
@@ -23524,11 +23817,14 @@ class SupplementSettingsHistoryCompanion
           ..write('createdAt: $createdAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('deletedAt: $deletedAt, ')
+          ..write('unit: $unit, ')
           ..write('supplementId: $supplementId, ')
           ..write('isTracked: $isTracked, ')
           ..write('dose: $dose, ')
           ..write('dailyGoal: $dailyGoal, ')
-          ..write('dailyLimit: $dailyLimit')
+          ..write('dailyLimit: $dailyLimit, ')
+          ..write('schedule: $schedule, ')
+          ..write('isInOverview: $isInOverview')
           ..write(')'))
         .toString();
   }
@@ -49926,6 +50222,8 @@ typedef $$SupplementsTableCreateCompanionBuilder =
       Value<String?> notes,
       Value<bool> isBuiltin,
       Value<bool> isTracked,
+      Value<bool> isInOverview,
+      Value<String?> schedule,
     });
 typedef $$SupplementsTableUpdateCompanionBuilder =
     SupplementsCompanion Function({
@@ -49943,6 +50241,8 @@ typedef $$SupplementsTableUpdateCompanionBuilder =
       Value<String?> notes,
       Value<bool> isBuiltin,
       Value<bool> isTracked,
+      Value<bool> isInOverview,
+      Value<String?> schedule,
     });
 
 final class $$SupplementsTableReferences
@@ -50070,6 +50370,16 @@ class $$SupplementsTableFilterComposer
 
   ColumnFilters<bool> get isTracked => $composableBuilder(
     column: $table.isTracked,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isInOverview => $composableBuilder(
+    column: $table.isInOverview,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get schedule => $composableBuilder(
+    column: $table.schedule,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -50204,6 +50514,16 @@ class $$SupplementsTableOrderingComposer
     column: $table.isTracked,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<bool> get isInOverview => $composableBuilder(
+    column: $table.isInOverview,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get schedule => $composableBuilder(
+    column: $table.schedule,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$SupplementsTableAnnotationComposer
@@ -50258,6 +50578,14 @@ class $$SupplementsTableAnnotationComposer
 
   GeneratedColumn<bool> get isTracked =>
       $composableBuilder(column: $table.isTracked, builder: (column) => column);
+
+  GeneratedColumn<bool> get isInOverview => $composableBuilder(
+    column: $table.isInOverview,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get schedule =>
+      $composableBuilder(column: $table.schedule, builder: (column) => column);
 
   Expression<T> supplementLogsRefs<T extends Object>(
     Expression<T> Function($$SupplementLogsTableAnnotationComposer a) f,
@@ -50357,6 +50685,8 @@ class $$SupplementsTableTableManager
                 Value<String?> notes = const Value.absent(),
                 Value<bool> isBuiltin = const Value.absent(),
                 Value<bool> isTracked = const Value.absent(),
+                Value<bool> isInOverview = const Value.absent(),
+                Value<String?> schedule = const Value.absent(),
               }) => SupplementsCompanion(
                 localId: localId,
                 id: id,
@@ -50372,6 +50702,8 @@ class $$SupplementsTableTableManager
                 notes: notes,
                 isBuiltin: isBuiltin,
                 isTracked: isTracked,
+                isInOverview: isInOverview,
+                schedule: schedule,
               ),
           createCompanionCallback:
               ({
@@ -50389,6 +50721,8 @@ class $$SupplementsTableTableManager
                 Value<String?> notes = const Value.absent(),
                 Value<bool> isBuiltin = const Value.absent(),
                 Value<bool> isTracked = const Value.absent(),
+                Value<bool> isInOverview = const Value.absent(),
+                Value<String?> schedule = const Value.absent(),
               }) => SupplementsCompanion.insert(
                 localId: localId,
                 id: id,
@@ -50404,6 +50738,8 @@ class $$SupplementsTableTableManager
                 notes: notes,
                 isBuiltin: isBuiltin,
                 isTracked: isTracked,
+                isInOverview: isInOverview,
+                schedule: schedule,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -50503,6 +50839,7 @@ typedef $$SupplementLogsTableCreateCompanionBuilder =
       required String supplementId,
       required DateTime takenAt,
       required double amount,
+      Value<String?> unit,
       Value<String?> sourceNutritionLogId,
     });
 typedef $$SupplementLogsTableUpdateCompanionBuilder =
@@ -50515,6 +50852,7 @@ typedef $$SupplementLogsTableUpdateCompanionBuilder =
       Value<String> supplementId,
       Value<DateTime> takenAt,
       Value<double> amount,
+      Value<String?> unit,
       Value<String?> sourceNutritionLogId,
     });
 
@@ -50610,6 +50948,11 @@ class $$SupplementLogsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<String> get unit => $composableBuilder(
+    column: $table.unit,
+    builder: (column) => ColumnFilters(column),
+  );
+
   $$SupplementsTableFilterComposer get supplementId {
     final $$SupplementsTableFilterComposer composer = $composerBuilder(
       composer: this,
@@ -50701,6 +51044,11 @@ class $$SupplementLogsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get unit => $composableBuilder(
+    column: $table.unit,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$SupplementsTableOrderingComposer get supplementId {
     final $$SupplementsTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -50777,6 +51125,9 @@ class $$SupplementLogsTableAnnotationComposer
 
   GeneratedColumn<double> get amount =>
       $composableBuilder(column: $table.amount, builder: (column) => column);
+
+  GeneratedColumn<String> get unit =>
+      $composableBuilder(column: $table.unit, builder: (column) => column);
 
   $$SupplementsTableAnnotationComposer get supplementId {
     final $$SupplementsTableAnnotationComposer composer = $composerBuilder(
@@ -50863,6 +51214,7 @@ class $$SupplementLogsTableTableManager
                 Value<String> supplementId = const Value.absent(),
                 Value<DateTime> takenAt = const Value.absent(),
                 Value<double> amount = const Value.absent(),
+                Value<String?> unit = const Value.absent(),
                 Value<String?> sourceNutritionLogId = const Value.absent(),
               }) => SupplementLogsCompanion(
                 localId: localId,
@@ -50873,6 +51225,7 @@ class $$SupplementLogsTableTableManager
                 supplementId: supplementId,
                 takenAt: takenAt,
                 amount: amount,
+                unit: unit,
                 sourceNutritionLogId: sourceNutritionLogId,
               ),
           createCompanionCallback:
@@ -50885,6 +51238,7 @@ class $$SupplementLogsTableTableManager
                 required String supplementId,
                 required DateTime takenAt,
                 required double amount,
+                Value<String?> unit = const Value.absent(),
                 Value<String?> sourceNutritionLogId = const Value.absent(),
               }) => SupplementLogsCompanion.insert(
                 localId: localId,
@@ -50895,6 +51249,7 @@ class $$SupplementLogsTableTableManager
                 supplementId: supplementId,
                 takenAt: takenAt,
                 amount: amount,
+                unit: unit,
                 sourceNutritionLogId: sourceNutritionLogId,
               ),
           withReferenceMapper: (p0) => p0
@@ -54458,11 +54813,14 @@ typedef $$SupplementSettingsHistoryTableCreateCompanionBuilder =
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
       Value<DateTime?> deletedAt,
+      Value<String?> unit,
       required String supplementId,
       Value<bool> isTracked,
       required double dose,
       Value<double?> dailyGoal,
       Value<double?> dailyLimit,
+      Value<String?> schedule,
+      Value<bool> isInOverview,
     });
 typedef $$SupplementSettingsHistoryTableUpdateCompanionBuilder =
     SupplementSettingsHistoryCompanion Function({
@@ -54471,11 +54829,14 @@ typedef $$SupplementSettingsHistoryTableUpdateCompanionBuilder =
       Value<DateTime> createdAt,
       Value<DateTime> updatedAt,
       Value<DateTime?> deletedAt,
+      Value<String?> unit,
       Value<String> supplementId,
       Value<bool> isTracked,
       Value<double> dose,
       Value<double?> dailyGoal,
       Value<double?> dailyLimit,
+      Value<String?> schedule,
+      Value<bool> isInOverview,
     });
 
 final class $$SupplementSettingsHistoryTableReferences
@@ -54545,6 +54906,11 @@ class $$SupplementSettingsHistoryTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<String> get unit => $composableBuilder(
+    column: $table.unit,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<bool> get isTracked => $composableBuilder(
     column: $table.isTracked,
     builder: (column) => ColumnFilters(column),
@@ -54562,6 +54928,16 @@ class $$SupplementSettingsHistoryTableFilterComposer
 
   ColumnFilters<double> get dailyLimit => $composableBuilder(
     column: $table.dailyLimit,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get schedule => $composableBuilder(
+    column: $table.schedule,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isInOverview => $composableBuilder(
+    column: $table.isInOverview,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -54623,6 +54999,11 @@ class $$SupplementSettingsHistoryTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get unit => $composableBuilder(
+    column: $table.unit,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<bool> get isTracked => $composableBuilder(
     column: $table.isTracked,
     builder: (column) => ColumnOrderings(column),
@@ -54640,6 +55021,16 @@ class $$SupplementSettingsHistoryTableOrderingComposer
 
   ColumnOrderings<double> get dailyLimit => $composableBuilder(
     column: $table.dailyLimit,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get schedule => $composableBuilder(
+    column: $table.schedule,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isInOverview => $composableBuilder(
+    column: $table.isInOverview,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -54691,6 +55082,9 @@ class $$SupplementSettingsHistoryTableAnnotationComposer
   GeneratedColumn<DateTime> get deletedAt =>
       $composableBuilder(column: $table.deletedAt, builder: (column) => column);
 
+  GeneratedColumn<String> get unit =>
+      $composableBuilder(column: $table.unit, builder: (column) => column);
+
   GeneratedColumn<bool> get isTracked =>
       $composableBuilder(column: $table.isTracked, builder: (column) => column);
 
@@ -54702,6 +55096,14 @@ class $$SupplementSettingsHistoryTableAnnotationComposer
 
   GeneratedColumn<double> get dailyLimit => $composableBuilder(
     column: $table.dailyLimit,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get schedule =>
+      $composableBuilder(column: $table.schedule, builder: (column) => column);
+
+  GeneratedColumn<bool> get isInOverview => $composableBuilder(
+    column: $table.isInOverview,
     builder: (column) => column,
   );
 
@@ -54776,22 +55178,28 @@ class $$SupplementSettingsHistoryTableTableManager
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<DateTime?> deletedAt = const Value.absent(),
+                Value<String?> unit = const Value.absent(),
                 Value<String> supplementId = const Value.absent(),
                 Value<bool> isTracked = const Value.absent(),
                 Value<double> dose = const Value.absent(),
                 Value<double?> dailyGoal = const Value.absent(),
                 Value<double?> dailyLimit = const Value.absent(),
+                Value<String?> schedule = const Value.absent(),
+                Value<bool> isInOverview = const Value.absent(),
               }) => SupplementSettingsHistoryCompanion(
                 localId: localId,
                 id: id,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 deletedAt: deletedAt,
+                unit: unit,
                 supplementId: supplementId,
                 isTracked: isTracked,
                 dose: dose,
                 dailyGoal: dailyGoal,
                 dailyLimit: dailyLimit,
+                schedule: schedule,
+                isInOverview: isInOverview,
               ),
           createCompanionCallback:
               ({
@@ -54800,22 +55208,28 @@ class $$SupplementSettingsHistoryTableTableManager
                 Value<DateTime> createdAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<DateTime?> deletedAt = const Value.absent(),
+                Value<String?> unit = const Value.absent(),
                 required String supplementId,
                 Value<bool> isTracked = const Value.absent(),
                 required double dose,
                 Value<double?> dailyGoal = const Value.absent(),
                 Value<double?> dailyLimit = const Value.absent(),
+                Value<String?> schedule = const Value.absent(),
+                Value<bool> isInOverview = const Value.absent(),
               }) => SupplementSettingsHistoryCompanion.insert(
                 localId: localId,
                 id: id,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 deletedAt: deletedAt,
+                unit: unit,
                 supplementId: supplementId,
                 isTracked: isTracked,
                 dose: dose,
                 dailyGoal: dailyGoal,
                 dailyLimit: dailyLimit,
+                schedule: schedule,
+                isInOverview: isInOverview,
               ),
           withReferenceMapper: (p0) => p0
               .map(
