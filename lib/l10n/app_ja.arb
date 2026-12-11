@@ -4490,5 +4490,9 @@
   "suppRecommendationRegionHelp": "Which country should the recommendation apply to? Your location is not detected automatically.",
   "suppRecommendationAdult": "I confirm that I am an adult.",
   "suppBasisConfirmTitle": "Confirm quantity basis",
-  "suppBasisConfirmHelp": "Were your existing amounts and goals recorded on the same basis? Existing values will not be converted. If not, cancel."
+  "suppBasisConfirmHelp": "Were your existing amounts and goals recorded on the same basis? Existing values will not be converted. If not, cancel.",
+  "suppStack": "マイスタック",
+  "suppAllCatalog": "すべてのサプリメント",
+  "suppAddStack": "スタックに追加",
+  "suppRemoveConfirm": "このサプリメントをスタックから削除しますか？これまでの記録は保持されます。"
 }

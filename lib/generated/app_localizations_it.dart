@@ -10804,4 +10804,17 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get suppBasisConfirmHelp =>
       'Were your existing amounts and goals recorded on the same basis? Existing values will not be converted. If not, cancel.';
+
+  @override
+  String get suppStack => 'La mia selezione';
+
+  @override
+  String get suppAllCatalog => 'Tutti gli integratori';
+
+  @override
+  String get suppAddStack => 'Aggiungi alla selezione';
+
+  @override
+  String get suppRemoveConfirm =>
+      'Rimuovere questo integratore dalla tua selezione? Le registrazioni precedenti saranno conservate.';
 }

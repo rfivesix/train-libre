@@ -14,6 +14,8 @@ import '../../../util/design_constants.dart';
 import '../../../util/util_convert.dart';
 import '../../../widgets/common/global_app_bar.dart';
 import '../../../widgets/common/common.dart';
+import '../../../widgets/common/app_button.dart';
+import '../../app/presentation/widgets/glass_bottom_menu.dart';
 
 /// A screen for creating or editing a supplement definition.
 class CreateSupplementScreen extends StatefulWidget {
@@ -21,6 +23,7 @@ class CreateSupplementScreen extends StatefulWidget {
   final Supplement? supplementToEdit;
   final Supplement? initialSupplement;
   final String? trackingBasisNote;
+  final bool asSheet;
   final SupplementRepository? repository;
 
   const CreateSupplementScreen({
@@ -28,6 +31,7 @@ class CreateSupplementScreen extends StatefulWidget {
     this.supplementToEdit,
     this.initialSupplement,
     this.trackingBasisNote,
+    this.asSheet = false,
     this.repository,
   });
 
@@ -68,10 +72,7 @@ class _CreateSupplementScreenState extends State<CreateSupplementScreen> {
 
   String _initialDose = '';
   bool _doseFollowsGoal = true;
-  String _scheduleKind = 'daily';
-  int _weekdays = 1;
-  DateTime _startDate = DateTime.now();
-  final _intervalController = TextEditingController(text: '2');
+  int _weekdays = 127;
 
   @override
   void initState() {
@@ -89,12 +90,13 @@ class _CreateSupplementScreenState extends State<CreateSupplementScreen> {
       _notesController.text = s.notes ?? '';
       _unit = normalizeSupplementUnit(s.unit);
       _isTracked = s.isTracked;
-      _scheduleKind = s.schedule.kind;
-      _weekdays = s.schedule.weekdays == 0 ? 1 : s.schedule.weekdays;
-      _startDate = s.schedule.startDate ?? DateTime.now();
-      _intervalController.text =
-          (s.schedule.intervalDays > 1 ? s.schedule.intervalDays : 2)
-              .toString();
+      _weekdays = !_isEditing
+          ? 127
+          : !s.isTracked || s.schedule.kind == 'as_needed'
+          ? 0
+          : s.schedule.kind == 'weekdays'
+          ? s.schedule.weekdays
+          : 127;
       if (!_isEditing && s.isCreatine && s.defaultDose == 0) {
         _calculateCreatine(automatic: true);
       }
@@ -179,13 +181,14 @@ class _CreateSupplementScreenState extends State<CreateSupplementScreen> {
           ? null
           : _notesController.text.trim(),
       isBuiltin: editing?.isBuiltin ?? false,
-      isTracked: _isTracked,
-      schedule: SupplementSchedule(
-        kind: _scheduleKind,
-        weekdays: _weekdays,
-        intervalDays: int.tryParse(_intervalController.text) ?? 1,
-        startDate: DateTime(_startDate.year, _startDate.month, _startDate.day),
-      ),
+      isTracked: (editing ?? widget.initialSupplement)?.isCaffeine == true
+          ? _isTracked
+          : _weekdays != 0,
+      schedule: _weekdays == 127
+          ? const SupplementSchedule()
+          : _weekdays == 0
+          ? const SupplementSchedule(kind: 'as_needed')
+          : SupplementSchedule(kind: 'weekdays', weekdays: _weekdays),
       isInOverview: editing?.isInOverview ?? true,
     );
 
@@ -212,26 +215,61 @@ class _CreateSupplementScreenState extends State<CreateSupplementScreen> {
         MediaQuery.of(context).padding.top + kToolbarHeight;
 
     return Scaffold(
-      extendBodyBehindAppBar: true,
-      appBar: GlobalAppBar(
-        title: _isEditing ? l10n.edit : l10n.createSupplementTitle,
-        actions: [
-          TextButton(
-            onPressed: _saveSupplement,
-            child: Text(
-              l10n.save,
-              style: TextStyle(
-                color: Theme.of(context).colorScheme.primary,
-                fontWeight: FontWeight.bold,
-              ),
+      backgroundColor: widget.asSheet ? Colors.transparent : null,
+      extendBodyBehindAppBar: !widget.asSheet,
+      appBar: widget.asSheet
+          ? null
+          : GlobalAppBar(
+              title: _isEditing ? l10n.edit : l10n.createSupplementTitle,
+              actions: [
+                TextButton(
+                  onPressed: _saveSupplement,
+                  child: Text(
+                    l10n.save,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.primary,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
             ),
-          ),
-        ],
-      ),
+      bottomNavigationBar: widget.asSheet
+          ? Padding(
+              padding: const EdgeInsets.only(
+                top: DesignConstants.spacingM,
+                bottom: DesignConstants.spacingS,
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: AppButton.secondary(
+                      onPressed: () => Navigator.of(context).pop(),
+                      label: l10n.cancel,
+                      tooltip: l10n.cancel,
+                    ),
+                  ),
+                  const SizedBox(width: DesignConstants.spacingM),
+                  Expanded(
+                    child: AppButton.primary(
+                      onPressed: _saveSupplement,
+                      label: l10n.save,
+                      tooltip: l10n.save,
+                    ),
+                  ),
+                ],
+              ),
+            )
+          : null,
       body: SingleChildScrollView(
-        padding: DesignConstants.cardPadding.copyWith(
-          top: DesignConstants.cardPadding.top + topPadding,
-        ),
+        padding: widget.asSheet
+            ? const EdgeInsets.only(
+                top: DesignConstants.spacingS,
+                bottom: DesignConstants.spacingM,
+              )
+            : DesignConstants.cardPadding.copyWith(
+                top: DesignConstants.cardPadding.top + topPadding,
+              ),
         child: Form(
           key: _formKey,
           child: Column(
@@ -394,18 +432,6 @@ class _CreateSupplementScreenState extends State<CreateSupplementScreen> {
                 const SizedBox(height: DesignConstants.spacingL),
               ],
               _buildTextField(_notesController, l10n.notesLabel, maxLines: 3),
-              const SizedBox(height: DesignConstants.spacingXL),
-              PlatformAdaptiveSwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(l10n.currentlyTracking),
-                subtitle: Text(l10n.currentlyTrackingDesc),
-                value: _isTracked,
-                onChanged: (val) {
-                  setState(() {
-                    _isTracked = val;
-                  });
-                },
-              ),
             ],
           ),
         ),
@@ -421,7 +447,6 @@ class _CreateSupplementScreenState extends State<CreateSupplementScreen> {
     _goalController.dispose();
     _limitController.dispose();
     _notesController.dispose();
-    _intervalController.dispose();
     super.dispose();
   }
 
@@ -431,76 +456,50 @@ class _CreateSupplementScreenState extends State<CreateSupplementScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        PlatformAdaptiveDropdownFormField<String>(
-          initialValue: _scheduleKind,
-          decoration: InputDecoration(labelText: l.suppSchedule),
-          items: [
-            DropdownMenuItem(value: 'daily', child: Text(l.suppScheduleDaily)),
-            DropdownMenuItem(
-              value: 'weekdays',
-              child: Text(l.suppScheduleWeekdays),
+        Text(l.suppSchedule, style: Theme.of(context).textTheme.titleSmall),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 6,
+          runSpacing: 4,
+          children: [
+            ChoiceChip(
+              label: Text(l.suppScheduleDaily),
+              showCheckmark: false,
+              selectedColor: Theme.of(context).colorScheme.primary,
+              labelStyle: TextStyle(
+                color: _weekdays == 127
+                    ? Theme.of(context).colorScheme.onPrimary
+                    : Theme.of(context).colorScheme.onSurface,
+              ),
+              selected: _weekdays == 127,
+              onSelected: (selected) =>
+                  setState(() => _weekdays = selected ? 127 : 0),
             ),
-            DropdownMenuItem(
-              value: 'interval',
-              child: Text(l.suppScheduleInterval),
-            ),
-            DropdownMenuItem(
-              value: 'as_needed',
-              child: Text(l.suppScheduleAsNeeded),
-            ),
-          ],
-          onChanged: (value) =>
-              setState(() => _scheduleKind = value ?? 'daily'),
-        ),
-        if (_scheduleKind == 'weekdays') ...[
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 6,
-            children: List.generate(7, (i) {
-              final bit = 1 << i;
-              return FilterChip(
+            for (var i = 0; i < 7; i++)
+              ChoiceChip(
+                showCheckmark: false,
+                selectedColor: Theme.of(context).colorScheme.primary,
+                labelStyle: TextStyle(
+                  color: _weekdays != 127 && (_weekdays & (1 << i)) != 0
+                      ? Theme.of(context).colorScheme.onPrimary
+                      : Theme.of(context).colorScheme.onSurface,
+                ),
                 label: Text(
                   DateFormat.E(locale).format(DateTime(2024, 1, 1 + i)),
                 ),
-                selected: (_weekdays & bit) != 0,
+                selected: _weekdays != 127 && (_weekdays & (1 << i)) != 0,
                 onSelected: (selected) => setState(() {
-                  // Keep at least one day selected.
-                  if (selected) {
-                    _weekdays |= bit;
-                  } else if (_weekdays != bit) {
-                    _weekdays &= ~bit;
+                  if (_weekdays == 127) {
+                    _weekdays = 1 << i;
+                  } else if (selected) {
+                    _weekdays |= 1 << i;
+                  } else {
+                    _weekdays &= ~(1 << i);
                   }
                 }),
-              );
-            }),
-          ),
-        ],
-        if (_scheduleKind == 'interval') ...[
-          const SizedBox(height: 12),
-          TextFormField(
-            controller: _intervalController,
-            keyboardType: TextInputType.number,
-            decoration: InputDecoration(labelText: l.suppScheduleEveryDays),
-            validator: (value) {
-              final n = int.tryParse(value ?? '');
-              return n == null || n < 1 ? l.suppSchedulePositiveInteger : null;
-            },
-          ),
-          TextButton(
-            onPressed: () async {
-              final date = await showAdaptiveDatePicker(
-                context: context,
-                initialDate: _startDate,
-                firstDate: DateTime(1900),
-                lastDate: DateTime(2100),
-              );
-              if (date != null && mounted) setState(() => _startDate = date);
-            },
-            child: Text(
-              '${l.suppScheduleStartDate}: ${DateFormat.yMd(locale).format(_startDate)}',
-            ),
-          ),
-        ],
+              ),
+          ],
+        ),
       ],
     );
   }
@@ -534,3 +533,26 @@ class _CreateSupplementScreenState extends State<CreateSupplementScreen> {
     );
   }
 }
+
+Future<bool?> showSupplementEditor(
+  BuildContext context, {
+  Supplement? supplementToEdit,
+  Supplement? initialSupplement,
+  String? trackingBasisNote,
+  required SupplementRepository repository,
+}) => showGlassBottomMenu<bool>(
+  context: context,
+  title: supplementToEdit == null
+      ? AppLocalizations.of(context)!.suppAddStack
+      : AppLocalizations.of(context)!.edit,
+  contentBuilder: (context, close) => SizedBox(
+    height: MediaQuery.sizeOf(context).height * 0.7,
+    child: CreateSupplementScreen(
+      asSheet: true,
+      supplementToEdit: supplementToEdit,
+      initialSupplement: initialSupplement,
+      trackingBasisNote: trackingBasisNote,
+      repository: repository,
+    ),
+  ),
+);

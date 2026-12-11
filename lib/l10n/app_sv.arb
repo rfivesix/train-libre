@@ -4760,5 +4760,9 @@
   "suppRecommendationRegionHelp": "Which country should the recommendation apply to? Your location is not detected automatically.",
   "suppRecommendationAdult": "I confirm that I am an adult.",
   "suppBasisConfirmTitle": "Confirm quantity basis",
-  "suppBasisConfirmHelp": "Were your existing amounts and goals recorded on the same basis? Existing values will not be converted. If not, cancel."
+  "suppBasisConfirmHelp": "Were your existing amounts and goals recorded on the same basis? Existing values will not be converted. If not, cancel.",
+  "suppStack": "Min stack",
+  "suppAllCatalog": "Alla kosttillskott",
+  "suppAddStack": "Lägg till i stacken",
+  "suppRemoveConfirm": "Ta bort detta tillskott från din stack? Dina tidigare registreringar behålls."
 }

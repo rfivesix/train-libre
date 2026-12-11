@@ -10289,4 +10289,16 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get suppBasisConfirmHelp =>
       'Were your existing amounts and goals recorded on the same basis? Existing values will not be converted. If not, cancel.';
+
+  @override
+  String get suppStack => 'マイスタック';
+
+  @override
+  String get suppAllCatalog => 'すべてのサプリメント';
+
+  @override
+  String get suppAddStack => 'スタックに追加';
+
+  @override
+  String get suppRemoveConfirm => 'このサプリメントをスタックから削除しますか？これまでの記録は保持されます。';
 }

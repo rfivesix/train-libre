@@ -10,6 +10,8 @@ import 'package:train_libre/features/supplements/domain/repositories/supplement_
 import 'package:train_libre/generated/app_localizations.dart';
 import 'package:train_libre/l10n/app_localization_delegates.dart';
 import 'package:train_libre/widgets/common/summary_card.dart';
+import 'package:train_libre/widgets/common/app_scrollbar.dart';
+import 'package:train_libre/widgets/common/platform_adaptive_dropdown.dart';
 import 'package:train_libre/features/supplements/presentation/create_supplement_screen.dart';
 import 'package:train_libre/features/supplements/presentation/supplement_hub_screen.dart';
 
@@ -32,7 +34,248 @@ class FakeRepository implements SupplementRepository {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
+Future<void> showAllCategories(WidgetTester tester) async {
+  await tester.tap(find.byTooltip('Filters'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byType(PlatformAdaptiveMultiSelectField<String>).first);
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('All').hitTestable().last);
+  await tester.pumpAndSettle();
+  await tester.binding.handlePopRoute();
+  await tester.pumpAndSettle();
+}
+
 void main() {
+  testWidgets('empty sections are hidden and no results are centered', (
+    tester,
+  ) async {
+    final catalog = SupplementCatalog(
+      fileProvider: () async => File('assets/db/opensupplementdb.sqlite'),
+      get: (_) async => http.Response('', 503),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SupplementHubScreen(
+          repository: FakeRepository(),
+          catalog: catalog,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'ashwagandha');
+    await tester.pumpAndSettle();
+    expect(find.text('MY STACK'), findsNothing);
+    expect(find.text('ALL SUPPLEMENTS'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'no-such-supplement-xyz');
+    await tester.pumpAndSettle();
+    expect(find.text('MY STACK'), findsNothing);
+    expect(find.text('ALL SUPPLEMENTS'), findsNothing);
+    expect(
+      find.ancestor(of: find.text('No results'), matching: find.byType(Center)),
+      findsWidgets,
+    );
+    await tester.tap(find.byTooltip('Clear search'));
+    await tester.pumpAndSettle();
+    final search = tester.widget<TextField>(find.byType(TextField));
+    expect(search.controller!.text, isEmpty);
+    expect(search.focusNode!.hasFocus, isFalse);
+  });
+  testWidgets(
+    'stack and catalog cards use the same compact spacing and scrollbar',
+    (tester) async {
+      await tester.binding.setSurfaceSize(const Size(1200, 900));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final repository = FakeRepository();
+      repository.supplements.add(
+        Supplement(id: 19, name: 'Caffeine custom', defaultDose: 1, unit: 'mg'),
+      );
+      final catalog = SupplementCatalog(
+        fileProvider: () async => File('assets/db/opensupplementdb.sqlite'),
+        get: (_) async => http.Response('', 503),
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: SupplementHubScreen(repository: repository, catalog: catalog),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'caffeine');
+      await tester.pumpAndSettle();
+      final stackTile = find
+          .ancestor(
+            of: find.text('Caffeine custom'),
+            matching: find.byType(ListTile),
+          )
+          .first;
+      final catalogTile = find
+          .ancestor(of: find.text('Caffeine'), matching: find.byType(ListTile))
+          .first;
+      final stack = tester.widget<ListTile>(stackTile);
+      final catalogEntry = tester.widget<ListTile>(catalogTile);
+      expect(stack.contentPadding, catalogEntry.contentPadding);
+      expect(stack.minTileHeight, catalogEntry.minTileHeight);
+      expect(stack.minVerticalPadding, catalogEntry.minVerticalPadding);
+      expect(stack.visualDensity, catalogEntry.visualDensity);
+      expect(
+        tester.getSize(stackTile).height,
+        lessThanOrEqualTo(tester.getSize(catalogTile).height),
+      );
+      expect(find.byType(AppScrollbar), findsOneWidget);
+    },
+  );
+  testWidgets('catalog plus opens stack editor with weekday selection', (
+    tester,
+  ) async {
+    final repository = FakeRepository();
+    final catalog = SupplementCatalog(
+      fileProvider: () async => File('assets/db/opensupplementdb.sqlite'),
+      get: (_) async => http.Response('', 503),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SupplementHubScreen(repository: repository, catalog: catalog),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'bcaa');
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.descendant(
+        of: find.ancestor(
+          of: find.text('BCAA (Branched-Chain Amino Acids)'),
+          matching: find.byType(ListTile),
+        ),
+        matching: find.byTooltip('Add to stack'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(CreateSupplementScreen), findsOneWidget);
+    expect(find.text('Create Supplement'), findsNothing);
+    expect(
+      tester
+          .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Every day'))
+          .selected,
+      isTrue,
+    );
+    final dailyChip = tester.widget<ChoiceChip>(
+      find.widgetWithText(ChoiceChip, 'Every day'),
+    );
+    expect(dailyChip.showCheckmark, isFalse);
+    expect(
+      dailyChip.selectedColor,
+      Theme.of(tester.element(find.byType(CreateSupplementScreen)))
+          .colorScheme
+          .primary,
+    );
+    await tester.ensureVisible(find.widgetWithText(ChoiceChip, 'Mon'));
+    final widthBefore = tester
+        .getSize(find.widgetWithText(ChoiceChip, 'Mon'))
+        .width;
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Mon'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.getSize(find.widgetWithText(ChoiceChip, 'Mon')).width,
+      widthBefore,
+    );
+    expect(
+      tester
+          .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Every day'))
+          .selected,
+      isFalse,
+    );
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(repository.supplements.single.schedule.kind, 'weekdays');
+    expect(repository.supplements.single.schedule.weekdays, 1);
+    expect(repository.supplements.single.isTracked, isTrue);
+    expect(find.text('BCAA (Branched-Chain Amino Acids)'), findsOneWidget);
+  });
+  testWidgets('clearing every day makes the supplement available on demand', (
+    tester,
+  ) async {
+    final repository = FakeRepository();
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: CreateSupplementScreen(
+          initialSupplement: Supplement(
+            name: 'Test',
+            defaultDose: 1,
+            unit: 'g',
+          ),
+          repository: repository,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.widgetWithText(ChoiceChip, 'Every day'));
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Every day'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(repository.supplements.single.isTracked, isFalse);
+    expect(repository.supplements.single.schedule.kind, 'as_needed');
+  });
+  testWidgets(
+    'default filter hides medical items until all is selected and reset restores it',
+    (tester) async {
+      final catalog = SupplementCatalog(
+        fileProvider: () async => File('assets/db/opensupplementdb.sqlite'),
+        get: (_) async => http.Response('', 503),
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: SupplementCatalogScreen(
+            repository: FakeRepository(),
+            catalog: catalog,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(
+          of: find.byTooltip('Filters'),
+          matching: find.text('1'),
+        ),
+        findsNothing,
+      );
+      await tester.enterText(find.byType(TextField), 'testosterone');
+      await tester.pumpAndSettle();
+      expect(find.text('Testosterone'), findsNothing);
+      await showAllCategories(tester);
+      expect(
+        find.descendant(
+          of: find.byTooltip('Filters'),
+          matching: find.text('1'),
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Testosterone'), findsOneWidget);
+      await tester.tap(find.byTooltip('Filters'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Reset'));
+      await tester.pumpAndSettle();
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('Testosterone'), findsNothing);
+      expect(
+        find.descendant(
+          of: find.byTooltip('Filters'),
+          matching: find.text('1'),
+        ),
+        findsNothing,
+      );
+    },
+  );
   testWidgets('probiotics preserves serving units when added', (tester) async {
     final repository = FakeRepository();
     final catalog = SupplementCatalog(
@@ -93,15 +336,35 @@ void main() {
       MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: SupplementHubScreen(repository: repository),
+        home: SupplementHubScreen(
+          repository: repository,
+          catalog: SupplementCatalog(
+            fileProvider: () async => File('assets/db/opensupplementdb.sqlite'),
+            get: (_) async => http.Response('', 503),
+          ),
+        ),
       ),
     );
     await tester.pumpAndSettle();
     await tester.drag(find.text('Custom item'), const Offset(-600, 0));
     await tester.pumpAndSettle();
+    expect(
+      find.text(
+        'Remove this supplement from your stack? Your previous entries will be kept.',
+      ),
+      findsOneWidget,
+    );
+    expect(repository.supplements.single.isInOverview, isTrue);
+    await tester.tap(find.text('Cancel').last);
+    await tester.pumpAndSettle();
+    expect(repository.supplements.single.isInOverview, isTrue);
+    await tester.drag(find.text('Custom item'), const Offset(-600, 0));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Remove from My Supplements').last);
+    await tester.pumpAndSettle();
     expect(repository.supplements.single.isInOverview, isFalse);
     expect(repository.supplements.single.id, 13);
-    expect(find.text('Removed supplements'), findsOneWidget);
+    expect(find.text('MY STACK'), findsNothing);
   });
 
   testWidgets('restores a removed custom supplement from the overview', (
@@ -121,18 +384,24 @@ void main() {
       MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: SupplementHubScreen(repository: repository),
+        home: SupplementHubScreen(
+          repository: repository,
+          catalog: SupplementCatalog(
+            fileProvider: () async => File('assets/db/opensupplementdb.sqlite'),
+            get: (_) async => http.Response('', 503),
+          ),
+        ),
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Removed supplements'));
+    await tester.enterText(find.byType(TextField), 'Custom item');
     await tester.pumpAndSettle();
-    expect(find.text('Custom item'), findsOneWidget);
-    await tester.tap(find.text('Add back'));
+    expect(find.text('Custom item'), findsWidgets);
+    await tester.tap(find.byTooltip('Add to stack'));
     await tester.pumpAndSettle();
     expect(repository.supplements.single.isInOverview, isTrue);
     expect(repository.supplements.single.id, 12);
-    expect(find.text('Removed supplements'), findsNothing);
+    expect(find.text('MY STACK'), findsOneWidget);
   });
 
   testWidgets('removes and restores the same catalog supplement', (
@@ -250,13 +519,13 @@ void main() {
     await tester.tap(find.text('MY SUPPLEMENT'));
     await tester.pumpAndSettle();
     expect(find.byType(CreateSupplementScreen), findsOneWidget);
-    await tester.pageBack();
+    await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     await tester.pageBack();
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Add Supplement'));
     await tester.pumpAndSettle();
     expect(find.text('Create Custom Supplement'), findsOneWidget);
+    expect(find.text('MY STACK'), findsOneWidget);
+    expect(find.text('ALL SUPPLEMENTS'), findsOneWidget);
     expect(find.byType(TextField), findsOneWidget);
   });
 
@@ -278,15 +547,11 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Filters'));
+    expect(find.text('Testosterone'), findsNothing);
+    expect(find.text('Caffeine'), findsOneWidget);
+    await showAllCategories(tester);
+    await tester.enterText(find.byType(TextField), 'testosterone');
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Hormone').first);
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Apply'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Apply'));
-    await tester.pumpAndSettle();
-    expect(find.text('Caffeine'), findsNothing);
     expect(find.text('Testosterone'), findsOneWidget);
     await tester.tap(find.text('Testosterone'));
     await tester.pumpAndSettle();
@@ -397,6 +662,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    await showAllCategories(tester);
     await tester.enterText(find.byType(TextField), 'testosterone');
     await tester.pumpAndSettle();
     expect(find.text('Caffeine'), findsNothing);
@@ -492,7 +758,7 @@ void main() {
       expect(find.text('mcg'), findsOneWidget);
       expect(
         find.textContaining('1 mcg cholecalciferol equals 40 IU'),
-        findsOneWidget,
+        findsWidgets,
       );
       await tester.tap(find.text('Save'));
       await tester.pumpAndSettle();
@@ -558,7 +824,7 @@ void main() {
       await tester.tap(find.text('MY SUPPLEMENT'));
       await tester.pumpAndSettle();
       expect(find.byType(CreateSupplementScreen), findsOneWidget);
-      expect(find.textContaining('Elemental zinc:'), findsOneWidget);
+      expect(find.textContaining('Elemental zinc:'), findsWidgets);
     },
   );
 
@@ -637,6 +903,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      await showAllCategories(tester);
       await tester.enterText(find.byType(TextField), 'melatonin');
       await tester.pumpAndSettle();
       await tester.tap(find.text('Melatonin'));

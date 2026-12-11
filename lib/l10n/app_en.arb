@@ -4833,5 +4833,9 @@
   "suppRecommendationRegionHelp": "Which country should the recommendation apply to? Your location is not detected automatically.",
   "suppRecommendationAdult": "I confirm that I am an adult.",
   "suppBasisConfirmTitle": "Confirm quantity basis",
-  "suppBasisConfirmHelp": "Were your existing amounts and goals recorded on the same basis? Existing values will not be converted. If not, cancel."
+  "suppBasisConfirmHelp": "Were your existing amounts and goals recorded on the same basis? Existing values will not be converted. If not, cancel.",
+  "suppStack": "My stack",
+  "suppAllCatalog": "All supplements",
+  "suppAddStack": "Add to stack",
+  "suppRemoveConfirm": "Remove this supplement from your stack? Your previous entries will be kept."
 }

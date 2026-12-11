@@ -24,6 +24,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Added ongoing-symptom actions and a filterable wellbeing history, plus local backup and restore, database migration, translations and a user guide.
 
 ### Changed
+- Redesigned the Supplement Tracker as a searchable stack and catalog on one screen, with direct add and edit actions, glass setup sheets, weekday chips, optional on-demand tracking, and confirmation before removing an item from the stack.
+- Aligned supplement search and filters with the exercise catalog: dietary supplements are shown by default, other substance categories require an explicit filter change, and the search can be cleared while dismissing the keyboard.
+- Refined Supplement Tracker card spacing, empty search states, and the scroll indicator.
 - Show product and active-ingredient quantity guidance in supplement details and editing, and require confirmation of the quantity basis before linking an existing personal supplement.
 - Added microgram and serving units to supplement tracking and preserve unfamiliar existing units instead of silently interpreting them as milligrams.
 - Highlight applicable jurisdiction-specific prohibitions and expand relevant safety information in supplement details.
@@ -45,6 +48,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Updated Flutter dependency versions and generated documentation navigation.
 
 ### Fixed
+- Balanced the spacing around the pending weekly review card in the diary.
 - Preserve the original unit for supplement logs and historical settings across later unit changes, backups, and restores; convert compatible units when calculating daily totals and retain the original unit when editing a historical entry. Existing records migrate using their currently stored supplement unit.
 - Protect installed supplement catalogs from older updates and validate bundled replacements before installation.
 - Harden supplement database migrations against already-present columns and update history tests to preserve past tracking states.

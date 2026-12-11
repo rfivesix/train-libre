@@ -10675,4 +10675,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get suppBasisConfirmHelp =>
       'Were your existing amounts and goals recorded on the same basis? Existing values will not be converted. If not, cancel.';
+
+  @override
+  String get suppStack => 'My stack';
+
+  @override
+  String get suppAllCatalog => 'All supplements';
+
+  @override
+  String get suppAddStack => 'Add to stack';
+
+  @override
+  String get suppRemoveConfirm =>
+      'Remove this supplement from your stack? Your previous entries will be kept.';
 }

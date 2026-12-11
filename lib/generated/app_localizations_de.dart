@@ -10763,4 +10763,17 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get suppBasisConfirmHelp =>
       'Sind deine bisherigen Mengen und Ziele auf derselben Grundlage erfasst? Die bestehenden Werte werden nicht umgerechnet. Wenn nicht, brich ab.';
+
+  @override
+  String get suppStack => 'Mein Stack';
+
+  @override
+  String get suppAllCatalog => 'Alle Supplemente';
+
+  @override
+  String get suppAddStack => 'Zum Stack hinzufügen';
+
+  @override
+  String get suppRemoveConfirm =>
+      'Dieses Supplement aus deinem Stack entfernen? Deine bisherigen Einträge bleiben erhalten.';
 }

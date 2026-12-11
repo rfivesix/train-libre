@@ -4549,5 +4549,9 @@
   "suppRecommendationRegionHelp": "Für welche Region soll die Empfehlung gelten? Es erfolgt keine automatische Standortbestimmung.",
   "suppRecommendationAdult": "Ich bestätige, dass ich volljährig bin.",
   "suppBasisConfirmTitle": "Mengenbasis bestätigen",
-  "suppBasisConfirmHelp": "Sind deine bisherigen Mengen und Ziele auf derselben Grundlage erfasst? Die bestehenden Werte werden nicht umgerechnet. Wenn nicht, brich ab."
+  "suppBasisConfirmHelp": "Sind deine bisherigen Mengen und Ziele auf derselben Grundlage erfasst? Die bestehenden Werte werden nicht umgerechnet. Wenn nicht, brich ab.",
+  "suppStack": "Mein Stack",
+  "suppAllCatalog": "Alle Supplemente",
+  "suppAddStack": "Zum Stack hinzufügen",
+  "suppRemoveConfirm": "Dieses Supplement aus deinem Stack entfernen? Deine bisherigen Einträge bleiben erhalten."
 }

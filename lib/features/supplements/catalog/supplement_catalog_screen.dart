@@ -2,6 +2,8 @@ import 'supplement_advice.dart';
 
 import 'dart:async';
 
+import 'package:intl/intl.dart';
+
 import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -15,6 +17,10 @@ import '../../../widgets/common/glass_fab.dart';
 import '../../../widgets/common/global_app_bar.dart';
 import '../../../widgets/common/morph_source.dart';
 import '../../../widgets/common/summary_card.dart';
+import '../../../widgets/common/app_scrollbar.dart';
+import '../../../widgets/common/glass_actionable_card.dart';
+import '../../../util/supplement_l10n.dart';
+import '../../../widgets/common/platform_adaptive_dropdown.dart';
 import '../../app/presentation/widgets/glass_bottom_menu.dart';
 import '../../profile/data/sources/profile_local_data_source.dart';
 import '../domain/models/supplement.dart';
@@ -80,6 +86,77 @@ String _timeStatus(Map<String, dynamic> record, AppLocalizations l) {
   return start == null ? l.suppUnknown : l.suppCurrent;
 }
 
+Future<SupplementRecommendation?> _resolveRecommendation(
+  BuildContext context,
+  CatalogSubstance item,
+) async {
+  final jurisdictions = SupplementRecommendation.availableJurisdictions(
+    item.substance,
+  );
+  SupplementRecommendation? recommendation;
+  if (jurisdictions.isNotEmpty) {
+    final l = AppLocalizations.of(context)!;
+    String? country;
+    var adult = false;
+    final chosen = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (dialogContext, update) => AlertDialog(
+          title: Text(l.suppRecommendationRegion),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(l.suppRecommendationRegionHelp),
+              DropdownButton<String>(
+                value: country,
+                isExpanded: true,
+                hint: Text(l.suppRecommendationRegion),
+                items: jurisdictions
+                    .map(
+                      (code) =>
+                          DropdownMenuItem(value: code, child: Text(code)),
+                    )
+                    .toList(),
+                onChanged: (value) => update(() => country = value),
+              ),
+              CheckboxListTile(
+                value: adult,
+                title: Text(l.suppRecommendationAdult),
+                onChanged: (value) => update(() => adult = value ?? false),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext, false),
+              child: Text(l.cancel),
+            ),
+            TextButton(
+              onPressed: country == null
+                  ? null
+                  : () => Navigator.pop(dialogContext, true),
+              child: Text(l.confirm),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (!context.mounted) return null;
+    if (chosen == true) {
+      final weight = await ProfileLocalDataSource.instance
+          .getLatestWeightBefore(DateTime.now());
+      if (!context.mounted) return null;
+      recommendation = SupplementRecommendation.resolve(
+        substance: item.substance,
+        jurisdiction: country,
+        weightKg: weight,
+        confirmedAdult: adult,
+      );
+    }
+  }
+  return recommendation;
+}
+
 class SupplementCatalogScreen extends StatefulWidget {
   const SupplementCatalogScreen({
     super.key,
@@ -98,16 +175,32 @@ class _SupplementCatalogScreenState extends State<SupplementCatalogScreen> {
   late Future<List<CatalogSubstance>> entries;
   List<Supplement> personal = [];
   String query = '', language = 'en';
-  String? category, authority, status;
+  final _searchController = TextEditingController();
+  final _searchFocus = FocusNode();
+  String? category = 'dietary_supplement';
+  String? authority, status;
   bool? added;
   bool _fabHidden = false;
 
   @override
   void initState() {
     super.initState();
+    _searchFocus.addListener(_searchFocusChanged);
     entries = catalog.entries();
     unawaited(_loadPersonal());
     unawaited(_refresh());
+  }
+
+  void _searchFocusChanged() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    _searchFocus.removeListener(_searchFocusChanged);
+    _searchFocus.dispose();
+    _searchController.dispose();
+    super.dispose();
   }
 
   @override
@@ -155,7 +248,13 @@ class _SupplementCatalogScreenState extends State<SupplementCatalogScreen> {
       ...(e.substance['types'] as List? ?? []),
       ...(e.substance['classification_tags'] as List? ?? []),
     ];
-    if (category != null && !tags.contains(category)) return false;
+    if (category != null &&
+        (!tags.contains(category) ||
+            tags.contains('hormone') ||
+            tags.contains('peptide') ||
+            supplementAdvice(e.substance) == SupplementAdvice.medical)) {
+      return false;
+    }
     if (added != null && _isAdded(e) != added) return false;
     final sport = _sport(e)
         .where((r) => authority == null || r['authority'] == authority)
@@ -186,143 +285,121 @@ class _SupplementCatalogScreenState extends State<SupplementCatalogScreen> {
         for (final r in _sport(e))
           if (r['authority'] is String) r['authority'] as String,
     }.toList()..sort();
-    String? nextCategory = category,
-        nextAuthority = authority,
-        nextStatus = status;
-    bool? nextAdded = added;
+    const allValue = '__all__';
+    final safeCategories = categories
+        .where(
+          (c) => !{
+            'drug',
+            'hormone',
+            'peptide',
+            'prescription_drug',
+            'performance_enhancing_drug',
+            'anabolic_agent',
+          }.contains(c),
+        )
+        .toList();
     await showGlassBottomMenu<void>(
       context: context,
       title: l.suppFilters,
       contentBuilder: (ctx, close) => StatefulBuilder(
-        builder: (ctx, update) => SizedBox(
-          height: MediaQuery.sizeOf(ctx).height * 0.6,
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(l.suppCategory, style: Theme.of(ctx).textTheme.titleSmall),
-                Wrap(
-                  spacing: 8,
-                  children: [
-                    ChoiceChip(
-                      label: Text(l.suppAll),
-                      selected: nextCategory == null,
-                      onSelected: (_) => update(() => nextCategory = null),
-                    ),
-                    for (final c in categories)
-                      ChoiceChip(
-                        label: Text(_displayLabel(ctx, c)),
-                        selected: nextCategory == c,
-                        onSelected: (_) => update(() => nextCategory = c),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                Text(l.suppMyFilter, style: Theme.of(ctx).textTheme.titleSmall),
-                Wrap(
-                  spacing: 8,
-                  children: [
-                    for (final option in <(bool?, String)>[
-                      (null, l.suppAll),
-                      (true, l.suppAdded),
-                      (false, l.suppNotAdded),
-                    ])
-                      ChoiceChip(
-                        label: Text(option.$2),
-                        selected: nextAdded == option.$1,
-                        onSelected: (_) => update(() => nextAdded = option.$1),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  l.suppAuthority,
-                  style: Theme.of(ctx).textTheme.titleSmall,
-                ),
-                Wrap(
-                  spacing: 8,
-                  children: [
-                    ChoiceChip(
-                      label: Text(l.suppAll),
-                      selected: nextAuthority == null,
-                      onSelected: (_) => update(() => nextAuthority = null),
-                    ),
-                    for (final a in authorities)
-                      ChoiceChip(
-                        label: Text(a),
-                        selected: nextAuthority == a,
-                        onSelected: (_) => update(() => nextAuthority = a),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  l.suppSportStatus,
-                  style: Theme.of(ctx).textTheme.titleSmall,
-                ),
-                Wrap(
-                  spacing: 8,
-                  children: [
-                    ChoiceChip(
-                      label: Text(l.suppAll),
-                      selected: nextStatus == null,
-                      onSelected: (_) => update(() => nextStatus = null),
-                    ),
-                    for (final s in [
-                      'prohibited',
-                      'permitted',
-                      'restricted',
-                      'conditional',
-                      'not_listed',
-                      'unknown',
-                    ])
-                      ChoiceChip(
-                        label: Text(
-                          s == 'unknown'
-                              ? l.suppUnknown
-                              : _displayLabel(ctx, s),
-                        ),
-                        selected: nextStatus == s,
-                        onSelected: (_) => update(() => nextStatus = s),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                Row(
-                  children: [
-                    Expanded(
-                      child: TextButton(
-                        onPressed: () => update(() {
-                          nextCategory = null;
-                          nextAdded = null;
-                          nextAuthority = null;
-                          nextStatus = null;
-                        }),
-                        child: Text(l.suppReset),
-                      ),
-                    ),
-                    Expanded(
-                      child: TextButton(
-                        onPressed: () {
-                          setState(() {
-                            category = nextCategory;
-                            added = nextAdded;
-                            authority = nextAuthority;
-                            status = nextStatus;
-                          });
-                          close();
-                          Navigator.of(ctx).pop();
-                        },
-                        child: Text(l.suppApply),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
+        builder: (ctx, update) {
+          void change(VoidCallback action) {
+            update(action);
+            setState(() {});
+          }
+
+          Widget field(
+            String label,
+            String selected,
+            List<PlatformAdaptivePopupMenuItem<String>> options,
+            ValueChanged<String> onSelected,
+          ) => Padding(
+            padding: const EdgeInsets.only(bottom: DesignConstants.spacingS),
+            child: PlatformAdaptiveMultiSelectField<String>(
+              label: label,
+              selected: [selected],
+              items: options,
+              onToggled: (value) => change(() => onSelected(value)),
             ),
-          ),
-        ),
+          );
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              field(l.suppCategory, category ?? allValue, [
+                PlatformAdaptivePopupMenuItem(
+                  value: allValue,
+                  label: l.suppAll,
+                ),
+                for (final c in safeCategories)
+                  PlatformAdaptivePopupMenuItem(
+                    value: c,
+                    label: _displayLabel(ctx, c),
+                  ),
+              ], (value) => category = value == allValue ? null : value),
+              field(
+                l.suppMyFilter,
+                added == null ? allValue : (added! ? 'added' : 'not_added'),
+                [
+                  PlatformAdaptivePopupMenuItem(
+                    value: allValue,
+                    label: l.suppAll,
+                  ),
+                  PlatformAdaptivePopupMenuItem(
+                    value: 'added',
+                    label: l.suppAdded,
+                  ),
+                  PlatformAdaptivePopupMenuItem(
+                    value: 'not_added',
+                    label: l.suppNotAdded,
+                  ),
+                ],
+                (value) => added = value == allValue ? null : value == 'added',
+              ),
+              field(l.suppAuthority, authority ?? allValue, [
+                PlatformAdaptivePopupMenuItem(
+                  value: allValue,
+                  label: l.suppAll,
+                ),
+                for (final a in authorities)
+                  PlatformAdaptivePopupMenuItem(value: a, label: a),
+              ], (value) => authority = value == allValue ? null : value),
+              field(l.suppSportStatus, status ?? allValue, [
+                PlatformAdaptivePopupMenuItem(
+                  value: allValue,
+                  label: l.suppAll,
+                ),
+                for (final value in [
+                  'prohibited',
+                  'permitted',
+                  'restricted',
+                  'conditional',
+                  'not_listed',
+                  'unknown',
+                ])
+                  PlatformAdaptivePopupMenuItem(
+                    value: value,
+                    label: value == 'unknown'
+                        ? l.suppUnknown
+                        : _displayLabel(ctx, value),
+                  ),
+              ], (value) => status = value == allValue ? null : value),
+              const SizedBox(height: DesignConstants.spacingM),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton(
+                  onPressed: () => change(() {
+                    category = 'dietary_supplement';
+                    added = null;
+                    authority = null;
+                    status = null;
+                  }),
+                  child: Text(l.suppReset),
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
@@ -348,13 +425,61 @@ class _SupplementCatalogScreenState extends State<SupplementCatalogScreen> {
     await _loadPersonal();
   }
 
+  Future<void> _addFromList(CatalogSubstance item) async {
+    final all = await widget.repository.getAllSupplements();
+    if (!mounted) return;
+    final existing = all.where((s) => _matches(item, s)).firstOrNull;
+    final units =
+        (item.substance['tracking'] as Map<String, dynamic>?)?['units']
+            as List? ??
+        [];
+    final basis = item.trackingBasis;
+    final recommendation = existing == null
+        ? await _resolveRecommendation(context, item)
+        : null;
+    if (!mounted) return;
+    await showSupplementEditor(
+      context,
+      repository: widget.repository,
+      supplementToEdit: existing?.withOverview(true),
+      initialSupplement: existing == null
+          ? Supplement(
+              code: item.code,
+              name: item.name,
+              defaultDose: recommendation?.amount ?? 0,
+              dailyGoal: recommendation?.amount,
+              schedule: recommendation?.schedule ?? const SupplementSchedule(),
+              unit:
+                  recommendation?.unit ??
+                  (units.isEmpty
+                      ? 'mg'
+                      : normalizeSupplementUnit(units.first as String)),
+            )
+          : null,
+      trackingBasisNote: [
+        if (basis != null) '${basis['target']}: ${basis['note']}',
+        recommendation?.conditions,
+      ].whereType<String>().where((text) => text.isNotEmpty).join('\n\n'),
+    );
+    if (mounted) await _loadPersonal();
+  }
+
+  Future<void> _editStackItem(Supplement item) async {
+    await showSupplementEditor(
+      context,
+      repository: widget.repository,
+      supplementToEdit: item,
+    );
+    if (mounted) await _loadPersonal();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final top = MediaQuery.paddingOf(context).top + kToolbarHeight;
     return Scaffold(
       extendBodyBehindAppBar: true,
-      appBar: GlobalAppBar(title: l.suppExplorerTitle),
+      appBar: GlobalAppBar(title: l.supplementTrackerTitle),
       body: Stack(
         children: [
           Column(
@@ -369,9 +494,22 @@ class _SupplementCatalogScreenState extends State<SupplementCatalogScreen> {
                   children: [
                     Expanded(
                       child: TextField(
+                        controller: _searchController,
+                        focusNode: _searchFocus,
                         decoration: InputDecoration(
                           labelText: l.suppSearch,
                           prefixIcon: const Icon(LucideIcons.search),
+                          suffixIcon: _searchFocus.hasFocus || query.isNotEmpty
+                              ? IconButton(
+                                  tooltip: l.clearSearch,
+                                  icon: const Icon(LucideIcons.x),
+                                  onPressed: () {
+                                    _searchController.clear();
+                                    _searchFocus.unfocus();
+                                    setState(() => query = '');
+                                  },
+                                )
+                              : null,
                         ),
                         onChanged: (value) =>
                             setState(() => query = value.toLowerCase().trim()),
@@ -380,20 +518,62 @@ class _SupplementCatalogScreenState extends State<SupplementCatalogScreen> {
                     const SizedBox(width: 8),
                     FutureBuilder<List<CatalogSubstance>>(
                       future: entries,
-                      builder: (context, snap) => IconButton(
-                        tooltip: l.suppFilters,
-                        onPressed: snap.hasData
-                            ? () => _filters(snap.data!)
-                            : null,
-                        icon: Badge(
-                          isLabelVisible:
-                              category != null ||
-                              authority != null ||
-                              status != null ||
-                              added != null,
-                          child: const Icon(LucideIcons.sliders_horizontal),
-                        ),
-                      ),
+                      builder: (context, snap) {
+                        final count =
+                            (category != 'dietary_supplement' ? 1 : 0) +
+                            (authority != null ? 1 : 0) +
+                            (status != null ? 1 : 0) +
+                            (added != null ? 1 : 0);
+                        final theme = Theme.of(context);
+                        final active = count > 0;
+                        return Tooltip(
+                          message: l.suppFilters,
+                          child: Semantics(
+                            button: true,
+                            label: l.suppFilters,
+                            child: GestureDetector(
+                              onTap: snap.hasData
+                                  ? () => _filters(snap.data!)
+                                  : null,
+                              behavior: HitTestBehavior.opaque,
+                              child: Container(
+                                width: 48,
+                                height: 48,
+                                decoration: BoxDecoration(
+                                  color: active
+                                      ? theme.colorScheme.primary
+                                      : (theme.inputDecorationTheme.fillColor ??
+                                            (theme.brightness == Brightness.dark
+                                                ? const Color(0xFF2C2C2E)
+                                                : const Color(0xFFF3F3F3))),
+                                  borderRadius: BorderRadius.circular(
+                                    DesignConstants.borderRadiusM,
+                                  ),
+                                ),
+                                child: Center(
+                                  child: active
+                                      ? Text(
+                                          '$count',
+                                          style: theme.textTheme.titleMedium
+                                              ?.copyWith(
+                                                color:
+                                                    theme.colorScheme.onPrimary,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                        )
+                                      : Icon(
+                                          LucideIcons.list_filter,
+                                          color: theme
+                                              .colorScheme
+                                              .onSurfaceVariant,
+                                          size: 22,
+                                        ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        );
+                      },
                     ),
                   ],
                 ),
@@ -402,83 +582,239 @@ class _SupplementCatalogScreenState extends State<SupplementCatalogScreen> {
                 child: FutureBuilder<List<CatalogSubstance>>(
                   future: entries,
                   builder: (context, snap) {
-                    if (snap.hasError) {
+                    if (snap.hasError && personal.isEmpty) {
                       return Center(child: Text(l.suppCatalogError));
                     }
-                    if (!snap.hasData) {
+                    if (!snap.hasData && personal.isEmpty) {
                       return const Center(child: CircularProgressIndicator());
                     }
-                    final matches = snap.data!.where(_visible).toList();
-                    if (matches.isEmpty) {
-                      return Center(child: Text(l.suppNoResults));
+                    final catalogItems = snap.data ?? <CatalogSubstance>[];
+                    final matches = catalogItems
+                        .where((e) => _visible(e) && !_isAdded(e))
+                        .toList();
+                    final removedCustom = personal
+                        .where(
+                          (item) =>
+                              !item.isInOverview &&
+                              !catalogItems.any(
+                                (entry) => _matches(entry, item),
+                              ) &&
+                              item.name.toLowerCase().contains(query),
+                        )
+                        .toList();
+                    final stack =
+                        personal
+                            .where(
+                              (item) =>
+                                  item.isInOverview &&
+                                  (added != false) &&
+                                  (item.name.toLowerCase().contains(query) ||
+                                      localizeSupplementName(
+                                        item,
+                                        l,
+                                      ).toLowerCase().contains(query)),
+                            )
+                            .toList()
+                          ..sort(
+                            (a, b) => a.name.toLowerCase().compareTo(
+                              b.name.toLowerCase(),
+                            ),
+                          );
+                    final hasCatalogResults =
+                        added != true &&
+                        (matches.isNotEmpty || removedCustom.isNotEmpty);
+                    if (stack.isEmpty && !hasCatalogResults) {
+                      if (!snap.hasData && !snap.hasError) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
+                      return Center(
+                        child: Text(
+                          snap.hasError ? l.suppCatalogError : l.suppNoResults,
+                        ),
+                      );
                     }
-                    return ListView.builder(
-                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 100),
-                      itemCount: matches.length,
-                      itemBuilder: (context, i) {
-                        final item = matches[i];
-                        final tags =
-                            [
-                                  ...(item.substance['types'] as List? ?? []),
-                                  ...(item.substance['classification_tags']
-                                          as List? ??
-                                      []),
-                                ]
-                                .whereType<String>()
-                                .map((tag) => _displayLabel(context, tag))
-                                .join(' · ');
-                        return MorphSourceScope(
-                          builder: (context, hidden) => Builder(
-                            builder: (cardContext) {
-                              Widget card() => SummaryCard(
+                    return AppScrollbar(
+                      builder: (context, scrollController) => ListView(
+                        controller: scrollController,
+                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 100),
+                        children: [
+                          if (stack.isNotEmpty) ...[
+                            AppSectionHeader(title: l.suppStack),
+                            for (final item in stack)
+                              GlassActionableCard(
+                                dismissibleKey: Key('supp_${item.id}'),
+                                onDelete: () async {
+                                  await widget.repository.updateSupplement(
+                                    item.withOverview(false),
+                                  );
+                                  await _loadPersonal();
+                                },
+                                confirmDelete: () => showDeleteConfirmation(
+                                  context,
+                                  title: l.suppRemove,
+                                  content: l.suppRemoveConfirm,
+                                  confirmLabel: l.suppRemove,
+                                ),
+                                deleteLabel: l.suppRemove,
+                                child: SummaryCard(
+                                  padding: EdgeInsets.zero,
+                                  child: ListTile(
+                                    minTileHeight: 64,
+                                    minVerticalPadding:
+                                        DesignConstants.spacingS,
+                                    contentPadding:
+                                        const EdgeInsetsDirectional.only(
+                                          start: DesignConstants
+                                              .cardPaddingInternal,
+                                          end: DesignConstants.spacingS,
+                                        ),
+                                    title: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(localizeSupplementName(item, l)),
+                                        Text(
+                                          [
+                                            if (item.dailyGoal != null)
+                                              '${item.dailyGoal} ${item.unit}',
+                                            if (!item.isTracked ||
+                                                item.schedule.kind ==
+                                                    'as_needed')
+                                              l.suppScheduleAsNeeded
+                                            else if (item.schedule.kind ==
+                                                'daily')
+                                              l.suppScheduleDaily
+                                            else if (item.schedule.kind ==
+                                                'weekdays')
+                                              [
+                                                for (var i = 0; i < 7; i++)
+                                                  if ((item.schedule.weekdays &
+                                                          (1 << i)) !=
+                                                      0)
+                                                    DateFormat.E(
+                                                      Localizations.localeOf(
+                                                        context,
+                                                      ).toString(),
+                                                    ).format(
+                                                      DateTime(2024, 1, i + 1),
+                                                    ),
+                                              ].join(', '),
+                                          ].join(' · '),
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodyMedium
+                                              ?.copyWith(
+                                                color: Theme.of(context)
+                                                    .colorScheme
+                                                    .onSurfaceVariant,
+                                              ),
+                                        ),
+                                      ],
+                                    ),
+                                    trailing: IconButton(
+                                      icon: const Icon(LucideIcons.pencil),
+                                      tooltip: l.edit,
+                                      onPressed: () => _editStackItem(item),
+                                    ),
+                                    onTap: () async {
+                                      final match = catalogItems
+                                          .where((e) => _matches(e, item))
+                                          .firstOrNull;
+                                      if (match != null) {
+                                        await _open(match);
+                                      } else {
+                                        await _editStackItem(item);
+                                      }
+                                    },
+                                  ),
+                                ),
+                              ),
+                          ],
+                          if (hasCatalogResults ||
+                              (snap.hasError && added != true)) ...[
+                            if (stack.isNotEmpty)
+                              const SizedBox(height: DesignConstants.spacingM),
+                            AppSectionHeader(title: l.suppAllCatalog),
+                            if (snap.hasError)
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 12,
+                                ),
+                                child: Text(
+                                  snap.hasError
+                                      ? l.suppCatalogError
+                                      : l.suppNoResults,
+                                ),
+                              ),
+                            for (final item in removedCustom)
+                              SummaryCard(
                                 padding: EdgeInsets.zero,
                                 child: ListTile(
-                                  contentPadding: const EdgeInsets.symmetric(
-                                    horizontal: 16,
-                                    vertical: 6,
+                                  minTileHeight: 64,
+                                  minVerticalPadding: DesignConstants.spacingS,
+                                  title: Text(localizeSupplementName(item, l)),
+                                  trailing: IconButton(
+                                    icon: const Icon(LucideIcons.plus),
+                                    tooltip: l.suppAddStack,
+                                    onPressed: () async {
+                                      await widget.repository.updateSupplement(
+                                        item.withOverview(true),
+                                      );
+                                      await _loadPersonal();
+                                    },
                                   ),
-                                  title: Text(
-                                    item.name,
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                  subtitle: Column(
+                                ),
+                              ),
+                            for (final item in matches)
+                              SummaryCard(
+                                padding: EdgeInsets.zero,
+                                child: ListTile(
+                                  minTileHeight: 64,
+                                  minVerticalPadding: DesignConstants.spacingS,
+                                  contentPadding:
+                                      const EdgeInsetsDirectional.only(
+                                        start:
+                                            DesignConstants.cardPaddingInternal,
+                                        end: DesignConstants.spacingS,
+                                      ),
+                                  title: Column(
+                                    mainAxisSize: MainAxisSize.min,
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      if (tags.isNotEmpty)
-                                        Text(
-                                          tags,
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .bodySmall,
+                                      Text(
+                                        item.name,
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.w700,
                                         ),
+                                      ),
                                       Text(
                                         item.description,
                                         maxLines: 2,
                                         overflow: TextOverflow.ellipsis,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodyMedium
+                                            ?.copyWith(
+                                              color: Theme.of(context)
+                                                  .colorScheme
+                                                  .onSurfaceVariant,
+                                            ),
                                       ),
                                     ],
                                   ),
-                                  trailing: Icon(
-                                    _isAdded(item)
-                                        ? LucideIcons.circle_check
-                                        : LucideIcons.chevron_right,
+                                  trailing: IconButton(
+                                    icon: const Icon(LucideIcons.plus),
+                                    tooltip: l.suppAddStack,
+                                    onPressed: () => _addFromList(item),
                                   ),
-                                  onTap: () => _open(
-                                    item,
-                                    source: cardContext,
-                                    sourceBuilder: (_) => card(),
-                                    visibility: hidden,
-                                  ),
+                                  onTap: () => _open(item),
                                 ),
-                              );
-                              return card();
-                            },
-                          ),
-                        );
-                      },
+                              ),
+                          ],
+                        ],
+                      ),
                     );
                   },
                 ),
@@ -617,70 +953,8 @@ class _DetailState extends State<SupplementCatalogDetailScreen> {
           widget.item.substance['tracking'] as Map<String, dynamic>?;
       final units = tracking?['units'] as List? ?? [];
       final basisNote = _basisNote();
-      final jurisdictions = SupplementRecommendation.availableJurisdictions(
-        widget.item.substance,
-      );
-      SupplementRecommendation? recommendation;
-      if (jurisdictions.isNotEmpty) {
-        final l = AppLocalizations.of(context)!;
-        String? country;
-        var adult = false;
-        final chosen = await showDialog<bool>(
-          context: context,
-          builder: (dialogContext) => StatefulBuilder(
-            builder: (dialogContext, update) => AlertDialog(
-              title: Text(l.suppRecommendationRegion),
-              content: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(l.suppRecommendationRegionHelp),
-                  DropdownButton<String>(
-                    value: country,
-                    isExpanded: true,
-                    hint: Text(l.suppRecommendationRegion),
-                    items: jurisdictions
-                        .map(
-                          (code) =>
-                              DropdownMenuItem(value: code, child: Text(code)),
-                        )
-                        .toList(),
-                    onChanged: (value) => update(() => country = value),
-                  ),
-                  CheckboxListTile(
-                    value: adult,
-                    title: Text(l.suppRecommendationAdult),
-                    onChanged: (value) => update(() => adult = value ?? false),
-                  ),
-                ],
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.pop(dialogContext, false),
-                  child: Text(l.cancel),
-                ),
-                TextButton(
-                  onPressed: country == null
-                      ? null
-                      : () => Navigator.pop(dialogContext, true),
-                  child: Text(l.confirm),
-                ),
-              ],
-            ),
-          ),
-        );
-        if (!mounted) return;
-        if (chosen == true) {
-          final weight = await ProfileLocalDataSource.instance
-              .getLatestWeightBefore(DateTime.now());
-          if (!mounted) return;
-          recommendation = SupplementRecommendation.resolve(
-            substance: widget.item.substance,
-            jurisdiction: country,
-            weightKg: weight,
-            confirmedAdult: adult,
-          );
-        }
-      }
+      final recommendation = await _resolveRecommendation(context, widget.item);
+      if (!mounted) return;
       final initial = Supplement(
         code: widget.item.code,
         name: widget.item.name,
@@ -693,17 +967,14 @@ class _DetailState extends State<SupplementCatalogDetailScreen> {
         dailyGoal: recommendation?.amount,
         schedule: recommendation?.schedule ?? const SupplementSchedule(),
       );
-      await Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (_) => CreateSupplementScreen(
-            initialSupplement: initial,
-            trackingBasisNote: [
-              basisNote,
-              recommendation?.conditions,
-            ].whereType<String>().where((text) => text.isNotEmpty).join('\n\n'),
-            repository: widget.repository,
-          ),
-        ),
+      await showSupplementEditor(
+        context,
+        initialSupplement: initial,
+        trackingBasisNote: [
+          basisNote,
+          recommendation?.conditions,
+        ].whereType<String>().where((text) => text.isNotEmpty).join('\n\n'),
+        repository: widget.repository,
       );
       await _load();
     } finally {
@@ -744,14 +1015,11 @@ class _DetailState extends State<SupplementCatalogDetailScreen> {
   Future<void> _edit() async {
     final current = personal;
     if (current == null) return;
-    await Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => CreateSupplementScreen(
-          supplementToEdit: current,
-          trackingBasisNote: _basisNote(),
-          repository: widget.repository,
-        ),
-      ),
+    await showSupplementEditor(
+      context,
+      supplementToEdit: current,
+      trackingBasisNote: _basisNote(),
+      repository: widget.repository,
     );
     await _load();
   }
@@ -789,11 +1057,13 @@ class _DetailState extends State<SupplementCatalogDetailScreen> {
               icon: LucideIcons.link,
               label: item.name,
               subtitle: (() {
-                final doseNumber = item.defaultDose == item.defaultDose.roundToDouble()
+                final doseNumber =
+                    item.defaultDose == item.defaultDose.roundToDouble()
                     ? item.defaultDose.toInt().toString()
                     : item.defaultDose.toString();
-                final doseText =
-                    item.defaultDose > 0 ? '$doseNumber ${item.unit}' : item.unit;
+                final doseText = item.defaultDose > 0
+                    ? '$doseNumber ${item.unit}'
+                    : item.unit;
                 return basis == null
                     ? doseText
                     : '$doseText • ${basis['target']}';
@@ -1199,9 +1469,8 @@ class _DetailState extends State<SupplementCatalogDetailScreen> {
                                     '${r['jurisdiction'] ?? l.suppUnknown}: ${_displayLabel(context, 'prohibited')} (${r['authority'] ?? l.suppUnknown})',
                               )
                               .join('\n'),
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: colors.onErrorContainer,
-                          ),
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(color: colors.onErrorContainer),
                         ),
                       ),
                     ],

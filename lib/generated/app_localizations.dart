@@ -18886,6 +18886,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Were your existing amounts and goals recorded on the same basis? Existing values will not be converted. If not, cancel.'**
   String get suppBasisConfirmHelp;
+
+  /// No description provided for @suppStack.
+  ///
+  /// In en, this message translates to:
+  /// **'My stack'**
+  String get suppStack;
+
+  /// No description provided for @suppAllCatalog.
+  ///
+  /// In en, this message translates to:
+  /// **'All supplements'**
+  String get suppAllCatalog;
+
+  /// No description provided for @suppAddStack.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to stack'**
+  String get suppAddStack;
+
+  /// No description provided for @suppRemoveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this supplement from your stack? Your previous entries will be kept.'**
+  String get suppRemoveConfirm;
 }
 
 class _AppLocalizationsDelegate
