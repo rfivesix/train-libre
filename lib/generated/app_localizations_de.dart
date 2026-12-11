@@ -10689,4 +10689,60 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get workoutDeleteFolderConfirmContent =>
       'Durch das Löschen dieses Ordners werden alle Routinen in den Ordner „Meine Routinen“ verschoben.';
+
+  @override
+  String get suppSchedule => 'Einnahmeplan';
+
+  @override
+  String get suppScheduleDaily => 'Täglich';
+
+  @override
+  String get suppScheduleWeekdays => 'Bestimmte Wochentage';
+
+  @override
+  String get suppScheduleInterval => 'Alle N Tage';
+
+  @override
+  String get suppScheduleAsNeeded => 'Nach Bedarf';
+
+  @override
+  String get suppScheduleEveryDays => 'Wiederholung alle (Tage)';
+
+  @override
+  String get suppScheduleStartDate => 'Startdatum';
+
+  @override
+  String get suppScheduleSelectDay => 'Mindestens einen Wochentag auswählen';
+
+  @override
+  String get suppSchedulePositiveInteger =>
+      'Eine ganze Zahl größer als null eingeben';
+
+  @override
+  String get suppRecommendationUnverified =>
+      'Die rechtliche Einordnung oder medizinische Eignung für deinen Standort ist nicht geprüft. Nicht ohne medizinische Beratung einnehmen. Es ist keine automatische Dosierungsempfehlung verfügbar.';
+
+  @override
+  String get suppCreatineCalculate => 'Kreatinmenge berechnen (0,1 g/kg)';
+
+  @override
+  String get suppCreatineNoWeight =>
+      'Bitte zuerst dein Körpergewicht in den Körpermaßen erfassen.';
+
+  @override
+  String get suppMedicalAdvice =>
+      'Dieses Mittel nur nach ärztlicher Beratung und unter ärztlicher Betreuung anwenden. Es gibt keine automatische Dosierungsempfehlung.';
+
+  @override
+  String get suppAdviceUnknown =>
+      'Für diesen Stoff liegt keine ausreichende Einordnung vor. Bitte vor der Einnahme ärztlich beraten lassen.';
+
+  @override
+  String get suppExtraSettings => 'Weitere Einstellungen';
+
+  @override
+  String get suppOverviewGoal => 'Tagesziel';
+
+  @override
+  String get suppOverviewLimit => 'Tageslimit';
 }

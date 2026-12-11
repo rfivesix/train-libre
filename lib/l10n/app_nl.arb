@@ -2537,7 +2537,13 @@
   "healthSettingsStepUnavailable": "Stappengegevens zijn niet beschikbaar",
   "healthSettingsSyncPulse": "Hartslag nu synchroniseren",
   "healthSettingsPulseSyncResult": "{count} hartslagmetingen van het afgelopen jaar opgehaald",
-  "@healthSettingsPulseSyncResult": {"placeholders": {"count": {"type": "int"}}},
+  "@healthSettingsPulseSyncResult": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "healthSettingsSyncSteps": "Stappen nu synchroniseren",
   "healthSettingsSyncExport": "Nu exporteren",
   "healthSettingsStepsSyncResult": "{count} stapsegmenten bijgewerkt",
@@ -4425,7 +4431,13 @@
   "statisticsOverviewProtein": "Eiwit / dag",
   "statisticsOverviewTrackedDays": "30 dagen · geregistreerde dagen",
   "statisticsOverviewSince": "Sinds {date}",
-  "@statisticsOverviewSince": {"placeholders": {"date": {"type": "String"}}},
+  "@statisticsOverviewSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "statisticsEmptySteps": "Geen stappen geregistreerd in de afgelopen 7 dagen.",
   "statisticsEmptySleep": "Geen slaap geregistreerd in de afgelopen 7 dagen.",
   "statisticsEmptyPulse": "Geen hartslaggegevens in de afgelopen 7 dagen.",
@@ -4441,20 +4453,28 @@
   "analyticsSlopePerWeekUnit": "{value} {unit}/wk",
   "@analyticsSlopePerWeekUnit": {
     "placeholders": {
-      "value": {"type": "String"},
-      "unit": {"type": "String"}
+      "value": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
     }
   },
   "analyticsThisWeekSummary": "Deze week: {count}",
   "@analyticsThisWeekSummary": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "analyticsTrainingDaysCompact": "Actieve dagen: {days}/wk",
   "@analyticsTrainingDaysCompact": {
     "placeholders": {
-      "days": {"type": "String"}
+      "days": {
+        "type": "String"
+      }
     }
   },
   "analyticsAtLeast2PerWeekCompact": "≥ 2 trainingen / wk",
@@ -4471,21 +4491,29 @@
   "sleepHubNightsLogged": "{count, plural, =1{1 nacht gelogd} other{{count} nachten gelogd}}",
   "@sleepHubNightsLogged": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "statisticsMicronutrientsHubSummary": "{days} gelogde dagen · {count} voedingsstoffen",
   "@statisticsMicronutrientsHubSummary": {
     "placeholders": {
-      "days": {"type": "int"},
-      "count": {"type": "int"}
+      "days": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
     }
   },
   "statisticsResetDefaults": "Standaard herstellen",
   "statisticsBestPerformancesCount": "{count, plural, =0{Geen nieuwe records} =1{1 nieuw record} other{{count} nieuwe records}}",
   "@statisticsBestPerformancesCount": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "diaryNutritionDayOptions": "Opties voor deze voedingsdag",
@@ -4671,5 +4699,22 @@
   "workoutRenameFolder": "Map hernoemen",
   "workoutDeleteFolder": "Map verwijderen",
   "workoutDeleteFolderTitle": "Map verwijderen",
-  "workoutDeleteFolderConfirmContent": "Door deze map te verwijderen worden alle schema's verplaatst naar 'Mijn schema's'."
+  "workoutDeleteFolderConfirmContent": "Door deze map te verwijderen worden alle schema's verplaatst naar 'Mijn schema's'.",
+  "suppSchedule": "Schema",
+  "suppScheduleDaily": "Elke dag",
+  "suppScheduleWeekdays": "Geselecteerde weekdagen",
+  "suppScheduleInterval": "Elke N dagen",
+  "suppScheduleAsNeeded": "Naar behoefte",
+  "suppScheduleEveryDays": "Herhaal elke (dagen)",
+  "suppScheduleStartDate": "Startdatum",
+  "suppScheduleSelectDay": "Selecteer minstens één weekdag",
+  "suppSchedulePositiveInteger": "Voer een geheel getal groter dan nul in",
+  "suppRecommendationUnverified": "De juridische status of medische geschiktheid voor jouw locatie is niet gecontroleerd. Neem dit niet zonder medisch advies. Er is geen automatische dosering beschikbaar.",
+  "suppCreatineCalculate": "Calculate creatine dose (0.1 g/kg)",
+  "suppCreatineNoWeight": "Please record your body weight in measurements first.",
+  "suppMedicalAdvice": "Gebruik deze stof alleen op medisch advies en onder medisch toezicht. Er is geen automatische dosering beschikbaar.",
+  "suppAdviceUnknown": "Er is onvoldoende informatie om deze stof in te delen. Raadpleeg een arts vóór gebruik.",
+  "suppExtraSettings": "Aanvullende instellingen",
+  "suppOverviewGoal": "Dagdoel",
+  "suppOverviewLimit": "Daglimiet"
 }

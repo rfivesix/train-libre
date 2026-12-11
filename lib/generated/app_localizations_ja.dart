@@ -10218,4 +10218,58 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get workoutDeleteFolderConfirmContent =>
       'このフォルダを削除すると、すべてのルーチンが「マイルーチン」に移動されます。';
+
+  @override
+  String get suppSchedule => '摂取スケジュール';
+
+  @override
+  String get suppScheduleDaily => '毎日';
+
+  @override
+  String get suppScheduleWeekdays => '指定した曜日';
+
+  @override
+  String get suppScheduleInterval => 'N日ごと';
+
+  @override
+  String get suppScheduleAsNeeded => '必要に応じて';
+
+  @override
+  String get suppScheduleEveryDays => '繰り返す間隔（日）';
+
+  @override
+  String get suppScheduleStartDate => '開始日';
+
+  @override
+  String get suppScheduleSelectDay => '曜日を1つ以上選択してください';
+
+  @override
+  String get suppSchedulePositiveInteger => '1以上の整数を入力してください';
+
+  @override
+  String get suppRecommendationUnverified =>
+      'お住まいの地域での法的状況または医学的な適合性は確認されていません。医療専門家に相談せずに摂取しないでください。自動的な用量の推奨はありません。';
+
+  @override
+  String get suppCreatineCalculate => 'Calculate creatine dose (0.1 g/kg)';
+
+  @override
+  String get suppCreatineNoWeight =>
+      'Please record your body weight in measurements first.';
+
+  @override
+  String get suppMedicalAdvice =>
+      'この物質は医師に相談し、医学的管理のもとでのみ使用してください。自動的な用量の推奨はありません。';
+
+  @override
+  String get suppAdviceUnknown => 'この物質を分類するための情報が不足しています。使用前に医療専門家に相談してください。';
+
+  @override
+  String get suppExtraSettings => '追加設定';
+
+  @override
+  String get suppOverviewGoal => '1日の目標';
+
+  @override
+  String get suppOverviewLimit => '1日の上限';
 }

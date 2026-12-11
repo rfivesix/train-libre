@@ -226,12 +226,30 @@
   "workoutImportTitle": "外部ワークアウトのインポート",
   "workoutImportDescription": "CSV または Excel エクスポート ファイルからトレーニング履歴をインポートします。",
   "workoutImportPreviewSummary": "{workouts} 件のワークアウト、{sets} セットを読み込みます。既存の {duplicates} 件はスキップします。",
-  "@workoutImportPreviewSummary": { "placeholders": { "workouts": { "type": "int" }, "sets": { "type": "int" }, "duplicates": { "type": "int" } } },
+  "@workoutImportPreviewSummary": {
+    "placeholders": {
+      "workouts": {
+        "type": "int"
+      },
+      "sets": {
+        "type": "int"
+      },
+      "duplicates": {
+        "type": "int"
+      }
+    }
+  },
   "workoutImportHevyInstructions": "Hevy のエクスポートを検出しました。プロフィール > 設定 > Export & Import Data > Export Data > Export Workouts から書き出してください。",
   "workoutImportStrongInstructions": "Strong のエクスポートを検出しました。設定から iOS は Export Strong Data、Android は Export Data を選択してください。",
   "workoutImportGenericInstructions": "CSV または Excel ファイルを検出しました。インポート前に重量単位を確認してください。",
   "workoutImportPreviewInvalidRows": "日付がない、または無効な {count} 行をスキップします。",
-  "@workoutImportPreviewInvalidRows": { "placeholders": { "count": { "type": "int" } } },
+  "@workoutImportPreviewInvalidRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "onboardingWorkoutImportHint": "別のアプリで記録した履歴は、次のステップまたは後から設定 > データとバックアップでインポートできます。",
   "onboardingWorkoutImportTitle": "ワークアウト履歴を引き継ぎますか？",
   "onboardingWorkoutImportDescription": "Hevy、Strong、または CSV ファイルから履歴をインポートできます。追加する前にプレビューを確認できます。",
@@ -999,20 +1017,44 @@
   "mealPreviewBasisLabel": "プレビューの基準",
   "mealTotalNutrientsLabel": "合計",
   "mealTotalAmountHint": "レシピ全体: {grams} g。材料は比例して調整されます。",
-  "@mealTotalAmountHint": {"placeholders": {"grams": {"type": "int"}}},
+  "@mealTotalAmountHint": {
+    "placeholders": {
+      "grams": {
+        "type": "int"
+      }
+    }
+  },
   "mealServingCountLabel": "レシピの分量数",
   "mealServingCountHint": "レシピ全体で何人分できるかを入力します。",
   "mealCookedWeightLabel": "調理後の完成重量",
   "mealCookedWeightHint": "任意: 完成したレシピを量ると、グラム単位の分量を正確に調整できます。",
   "mealServingsSummary": "{count}人分",
-  "@mealServingsSummary": {"placeholders": {"count": {"type": "String"}}},
+  "@mealServingsSummary": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "mealCookedWeightSummary": "調理後 {weight} g",
-  "@mealCookedWeightSummary": {"placeholders": {"weight": {"type": "String"}}},
+  "@mealCookedWeightSummary": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
   "mealPortionAmountLabel": "食べた分量",
   "mealDecreasePortion": "0.5人前減らす",
   "mealIncreasePortion": "0.5人前増やす",
   "mealPortionAmountHint": "保存したレシピ: {count}人分",
-  "@mealPortionAmountHint": {"placeholders": {"count": {"type": "int"}}},
+  "@mealPortionAmountHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "mealDuplicate": "レシピを複製",
   "mealCopySuffix": "(コピー)",
   "mealDeleteConfirmTitle": "レシピを削除する",
@@ -1224,7 +1266,13 @@
   "aiReviewReplaceItem": "アイテムを交換する",
   "aiReviewSaveToDiary": "日記に保存",
   "aiReviewTokensUsed": "{count}トークン",
-  "@aiReviewTokensUsed": {"placeholders": {"count": {"type": "int"}}},
+  "@aiReviewTokensUsed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "aiReviewTokensPending": "更新中…",
   "aiReviewTokensUnknown": "AI使用量: 取得できません",
   "aiReviewPreliminaryNutrition": "栄養値は暫定です。確認を続けています。",
@@ -1449,9 +1497,21 @@
   "recoveryStateFresh": "新鮮な",
   "recoveryStateUnknown": "未知",
   "recoveryReadyInHours": "あと約{hours}時間でトレーニング可能",
-  "@recoveryReadyInHours": {"placeholders": {"hours": {"type": "int"}}},
+  "@recoveryReadyInHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
   "recoveryFreshInHours": "あと約{hours}時間でフレッシュな状態",
-  "@recoveryFreshInHours": {"placeholders": {"hours": {"type": "int"}}},
+  "@recoveryFreshInHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
   "recoveryStillRecovering": "回復中",
   "recoveryReadyForNormalTraining": "通常のトレーニングが可能",
   "recoveryFreshForFullTraining": "フレッシュ・十分な負荷でトレーニング可能",
@@ -1469,13 +1529,46 @@
   "recoveryDetailForecast": "見通し",
   "recoveryDetailRirData": "RPEデータ",
   "recoveryCompactHours": "約{hours}時間",
-  "@recoveryCompactHours": {"placeholders": {"hours": {"type": "int"}}},
+  "@recoveryCompactHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
   "recoverySessionLoadAndAge": "負荷 {load} 単位・{hours}時間前",
-  "@recoverySessionLoadAndAge": {"placeholders": {"load": {"type": "String"}, "hours": {"type": "int"}}},
+  "@recoverySessionLoadAndAge": {
+    "placeholders": {
+      "load": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
   "recoveryLastSessionDetails": "直近のセッション: 負荷 {load} 単位・{hours}時間前",
-  "@recoveryLastSessionDetails": {"placeholders": {"load": {"type": "String"}, "hours": {"type": "int"}}},
+  "@recoveryLastSessionDetails": {
+    "placeholders": {
+      "load": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
   "recoveryRirCoverage": "RPEを記録したセット: {covered}/{total}",
-  "@recoveryRirCoverage": {"placeholders": {"covered": {"type": "int"}, "total": {"type": "int"}}},
+  "@recoveryRirCoverage": {
+    "placeholders": {
+      "covered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "recoveryLastLoadedHours": "最後に大幅に読み込まれた: {hours} 時間前",
   "@recoveryLastLoadedHours": {
     "placeholders": {
@@ -1567,12 +1660,24 @@
   "statisticsAveragePerLoggedDay": "記録日の平均",
   "statisticsMicronutrientsLoggedDays": "記録日",
   "statisticsMicronutrientsNutrientCoverage": "{count}日分のデータ",
-  "@statisticsMicronutrientsNutrientCoverage": {"placeholders": {"count": {"type": "int"}}},
+  "@statisticsMicronutrientsNutrientCoverage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "diaryMicronutrientsAction": "この日の微量栄養素を見る",
   "statisticsWaterDailyAverage": "1日平均",
   "statisticsWaterNoData": "飲み物の記録はまだありません",
   "statisticsWaterGoalProgress": "1日の目標の{percent}%",
-  "@statisticsWaterGoalProgress": {"placeholders": {"percent": {"type": "int"}}},
+  "@statisticsWaterGoalProgress": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "statisticsActivityCategory": "アクティビティ",
   "statisticsPinnedEmptyHint": "ここに表示する統計を下から追加してください。",
   "statisticsAllDataTitle": "すべてのデータ",
@@ -1634,7 +1739,9 @@
   "analyticsLastWeeks": "直近{weeks}週間",
   "@analyticsLastWeeks": {
     "placeholders": {
-      "weeks": { "type": "int" }
+      "weeks": {
+        "type": "int"
+      }
     }
   },
   "analyticsMuscleGroups": "筋肉グループ",
@@ -1742,12 +1849,30 @@
   "analyticsUnclassified": "未分類",
   "analyticsPatternOther": "その他",
   "analyticsAverageWorkingSetsPerWeek": "週平均 {value} ワーキングセット",
-  "@analyticsAverageWorkingSetsPerWeek": {"placeholders": {"value": {"type": "String"}}},
+  "@analyticsAverageWorkingSetsPerWeek": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "analyticsFrequencyWorkingSetFooter": "頻度は、その筋肉に対して少なくとも1つのワーキングセットを行った日を数えます。",
   "analyticsAverageFrequencyPerWeek": "平均頻度: 週 {value} 回",
-  "@analyticsAverageFrequencyPerWeek": {"placeholders": {"value": {"type": "String"}}},
+  "@analyticsAverageFrequencyPerWeek": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "analyticsTotalWorkingSets": "{value} ワーキングセット",
-  "@analyticsTotalWorkingSets": {"placeholders": {"value": {"type": "String"}}},
+  "@analyticsTotalWorkingSets": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "analyticsEquivalentSetsExplainer": "同等のハード セットでは、プライマリ x1.0 とセカンダリ x0.3 の重み付けが使用されます。頻度は、同等のセットが 1.0 以上に達した日のみをカウントします。",
   "analyticsWeeklySetsByMuscle": "Ø 筋肉別週次セット",
   "analyticsFrequencyByMuscle": "筋肉別の頻度",
@@ -2399,13 +2524,31 @@
   "healthSettingsStepUnavailable": "歩数データを利用できません",
   "healthSettingsSyncPulse": "心拍数を今すぐ同期",
   "healthSettingsPulseSyncResult": "過去1年間の心拍数データを{count}件読み込みました",
-  "@healthSettingsPulseSyncResult": {"placeholders": {"count": {"type": "int"}}},
+  "@healthSettingsPulseSyncResult": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "healthSettingsSyncSteps": "歩数を今すぐ同期",
   "healthSettingsSyncExport": "今すぐエクスポート",
   "healthSettingsStepsSyncResult": "歩数データを{count}件更新しました",
-  "@healthSettingsStepsSyncResult": {"placeholders": {"count": {"type": "int"}}},
+  "@healthSettingsStepsSyncResult": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "healthSettingsSleepSyncResult": "睡眠セッションを{count}件読み込みました",
-  "@healthSettingsSleepSyncResult": {"placeholders": {"count": {"type": "int"}}},
+  "@healthSettingsSleepSyncResult": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "settingsStepsSubtitle": "追跡、ソースポリシー、およびプロバイダー",
   "settingsSleepSubtitle": "インポート、権限、スリープ状態",
   "settingsPulseSubtitle": "オプトインの脈拍分析と心拍数へのアクセス",
@@ -2488,7 +2631,16 @@
   "healthConnectWeightImportUnavailable": "Health Connect を利用できません",
   "healthConnectWeightImportNow": "今すぐ読み込む",
   "healthConnectWeightImportResult": "{imported} 件を読み込み、{updated} 件を更新しました",
-  "@healthConnectWeightImportResult": {"placeholders": {"imported": {"type": "int"}, "updated": {"type": "int"}}},
+  "@healthConnectWeightImportResult": {
+    "placeholders": {
+      "imported": {
+        "type": "int"
+      },
+      "updated": {
+        "type": "int"
+      }
+    }
+  },
   "settingsBaseFoodLanguageTitle": "食品表示言語",
   "settingsBaseFoodLanguageSubtitle": "基本食品名に使用する言語を選択します。",
   "settingsBaseFoodLanguageFollowApp": "アプリの言語に合わせる",
@@ -3387,7 +3539,16 @@
   "reviewStatusTargetReached": "目標達成",
   "reviewStatusTargetDateNeedsReview": "目標日の見直しが必要です",
   "reviewOverallSummary": "全体の推移：{overall}。直近7日間：{momentum}。",
-  "@reviewOverallSummary": {"placeholders": {"overall": {"type": "String"}, "momentum": {"type": "String"}}},
+  "@reviewOverallSummary": {
+    "placeholders": {
+      "overall": {
+        "type": "String"
+      },
+      "momentum": {
+        "type": "String"
+      }
+    }
+  },
   "reviewMomentumMatchingPlan": "計画どおり",
   "reviewMomentumCatchingUp": "遅れを取り戻しています",
   "reviewMomentumFallingBehind": "さらに遅れています",
@@ -3411,9 +3572,27 @@
   "weeklyReviewCaloriesCurrent": "現在",
   "weeklyReviewCaloriesRecommended": "おすすめ",
   "weeklyReviewCaloriesChange": "1日あたり {change} kcal",
-  "@weeklyReviewCaloriesChange": {"placeholders": {"change": {"type": "String"}}},
+  "@weeklyReviewCaloriesChange": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
   "weeklyReviewCaloriesComparison": "1日 {current} → {recommended} kcal（{change}）",
-  "@weeklyReviewCaloriesComparison": {"placeholders": {"current": {"type": "String"}, "recommended": {"type": "String"}, "change": {"type": "String"}}},
+  "@weeklyReviewCaloriesComparison": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "recommended": {
+        "type": "String"
+      },
+      "change": {
+        "type": "String"
+      }
+    }
+  },
   "weeklyReviewWeightProgressTitle": "体重目標の進捗",
   "weeklyReviewWeightPlannedLabel": "現在の予定値",
   "weeklyReviewWeightTrendLabel": "最近の傾向",
@@ -3450,13 +3629,28 @@
   "weeklyReviewApplyTargetsAction": "目標値を適用",
   "weeklyReviewDateExtensionTitle": "目標期日を調整",
   "weeklyReviewDateExtensionContent": "現在の期日を守るために必要なペースは生理学的に過度な負担となります。安全のため、週間ペースを{rate}に制限し、目標期日を{date}へ変更しました。",
-  "@weeklyReviewDateExtensionContent": {"placeholders": {"rate": {"type": "String"}, "date": {"type": "String"}}},
+  "@weeklyReviewDateExtensionContent": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "weeklyReviewRateTitle": "週のペース",
   "weeklyReviewDateTitle": "目標日",
   "weeklyReviewRateNoChange": "変更なし",
   "weeklyReviewDateOnTrack": "予定通り",
   "weeklyReviewDateDaysChange": "{days}日",
-  "@weeklyReviewDateDaysChange": {"placeholders": {"days": {"type": "String"}}},
+  "@weeklyReviewDateDaysChange": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
   "weeklyReviewPlanUpdatedSnack": "目標値および目標の軌跡を正常に更新しました。",
   "reviewActionAdjustTrajectory": "目標と軌跡を調整する",
   "reviewActionKeepCurrent": "目標を維持して1日の目標値を更新",
@@ -3474,9 +3668,27 @@
   "adjustGoalAcceptRecommendationAndUpdatePlan": "推奨案を受け入れて計画を更新",
   "adjustGoalRecommendedTitle": "推奨される調整",
   "adjustGoalRecommendedPlan": "現実的なペースを維持し、目標日を{date}に変更します（{rate}）。",
-  "@adjustGoalRecommendedPlan": {"placeholders": {"date": {"type": "String"}, "rate": {"type": "String"}}},
+  "@adjustGoalRecommendedPlan": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
   "adjustGoalRecommendedKeepDatePlan": "目標日{date}を維持し、ペースを{rate}に調整します。",
-  "@adjustGoalRecommendedKeepDatePlan": {"placeholders": {"date": {"type": "String"}, "rate": {"type": "String"}}},
+  "@adjustGoalRecommendedKeepDatePlan": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
   "adjustGoalSelectRecommendedPlan": "推奨案を選択",
   "adjustGoalConfirmButton": "適用",
   "adjustGoalTargetWeightLabel": "目標体重",
@@ -3583,11 +3795,29 @@
   "notificationPrivacyBody": "これらの通知は端末内で予定されます。ロック画面のプレビューと通知を控える時間帯はOSの設定で管理できます。",
   "workoutPlanReminderTitle": "ワークアウトの予定があります",
   "workoutPlanReminderBody": "{planName}の次の予定は{routineName}です。",
-  "@workoutPlanReminderBody": {"placeholders": {"routineName": {"type": "String"}, "planName": {"type": "String"}}},
+  "@workoutPlanReminderBody": {
+    "placeholders": {
+      "routineName": {
+        "type": "String"
+      },
+      "planName": {
+        "type": "String"
+      }
+    }
+  },
   "weeklyGoalReviewNotificationTitle": "週間レビューの準備完了",
   "weeklyGoalReviewNotificationBody": "新しい7日間の分析が栄養ハブで確認できます。",
   "weeklyGoalReviewNotificationDetailedBody": "{goalTitle}：更新後の推奨は1日{calories} kcalです。詳しい根拠はレビューで確認できます。",
-  "@weeklyGoalReviewNotificationDetailedBody": {"placeholders": {"goalTitle": {"type": "String"}, "calories": {"type": "int"}}},
+  "@weeklyGoalReviewNotificationDetailedBody": {
+    "placeholders": {
+      "goalTitle": {
+        "type": "String"
+      },
+      "calories": {
+        "type": "int"
+      }
+    }
+  },
   "goalTargetDateReminderTitle": "目標期日のお知らせ",
   "goalTargetDateReachedBody": "「{goalTitle}」の目標期日は本日です。",
   "@goalTargetDateReachedBody": {
@@ -3641,20 +3871,44 @@
   "goalTrackingModeTargetWeight": "目標体重",
   "goalTrackingModeTargetWeightDescription": "目標体重と、必要に応じて期日を設定します。",
   "goalTrackingModeDefaultRateInfo": "推奨では安全な標準値 {rate} が使用され、明示されます。",
-  "@goalTrackingModeDefaultRateInfo": {"placeholders": {"rate": {"type": "String"}}},
+  "@goalTrackingModeDefaultRateInfo": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
   "goalTrackingOpenReady": "オープン目標を設定できます。推奨には、この方向に応じた安全な標準値が使われます。",
   "goalTargetDateOptional": "目標日（任意）",
   "goalReplaceActiveTitle": "有効な栄養目標を置き換えますか？",
   "goalReplaceActiveBody": "現在の栄養目標を完了して置き換えます。推奨を適用するまで1日の目標値は変わりません。",
   "goalReplaceActiveConfirm": "目標を置き換える",
   "goalCreateError": "目標を保存できませんでした：{error}",
-  "@goalCreateError": {"placeholders": {"error": {"type": "String"}}},
+  "@goalCreateError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "goalAdjustError": "目標を調整できませんでした：{error}",
-  "@goalAdjustError": {"placeholders": {"error": {"type": "String"}}},
+  "@goalAdjustError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "reviewKeepAndApplyTitle": "目標を維持して1日の目標値を更新しますか？",
   "reviewKeepAndApplyBody": "目標は変更しません。推奨を再計算し、その結果のカロリーと栄養素の目標値をすぐに適用します。",
   "reviewActionError": "レビュー操作に失敗しました：{error}",
-  "@reviewActionError": {"placeholders": {"error": {"type": "String"}}},
+  "@reviewActionError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "calculationBasisTitle": "計算の基準",
   "calculationBasisSubtitle": "日常活動と追加の有酸素運動",
   "estimatedOneRepMaxInfoTitle": "推定1RM（Brzycki式）",
@@ -3669,7 +3923,13 @@
   "aiScanLogsPrivacy": "この端末にのみ保存。食事の文章・写真・キーは含みません。最大20件。",
   "aiScanLogsEmpty": "まだ食事スキャンのログはありません。",
   "aiScanLogsCount": "{count}件のスキャン",
-  "@aiScanLogsCount": {"placeholders": {"count": {"type": "int"}}},
+  "@aiScanLogsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "aiScanLogsCopyAll": "すべてコピー",
   "aiScanLogsClear": "ログを消去",
   "aiScanLogsCopy": "ログをコピー",
@@ -3788,7 +4048,13 @@
   "appleFoundationEnableTitle": "iOSの設定で有効にする",
   "appleFoundationNoTransferSubtitle": "データ転送もAPI費用もありません。",
   "telemetryDeleteSuccess": "テレメトリーのリセットを試みました。サーバー上の削除は確認されていません。",
-  "@blsNutrientCount": {"placeholders": {"count": {"type": "int"}}},
+  "@blsNutrientCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "aiAssistantAskModelHint": "{model}に質問",
   "aiStarterCheckNutritionTitle": "今日の栄養バランスを確認",
   "aiStarterCheckNutritionPrompt": "今日の栄養とマクロバランスはどうなっていますか？ 1日の目標と比較して、すでに摂取したカロリー、タンパク質、炭水化物、脂質と、あとどれくらい不足しているかを教えてください。",
@@ -3934,7 +4200,13 @@
   "statisticsOverviewProtein": "たんぱく質 / 日",
   "statisticsOverviewTrackedDays": "30日間・記録した日",
   "statisticsOverviewSince": "{date}から",
-  "@statisticsOverviewSince": {"placeholders": {"date": {"type": "String"}}},
+  "@statisticsOverviewSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "statisticsEmptySteps": "過去7日間の歩数の記録はありません。",
   "statisticsEmptySleep": "過去7日間の睡眠の記録はありません。",
   "statisticsEmptyPulse": "過去7日間の脈拍データはありません。",
@@ -3950,20 +4222,28 @@
   "analyticsSlopePerWeekUnit": "{value} {unit}/週",
   "@analyticsSlopePerWeekUnit": {
     "placeholders": {
-      "value": {"type": "String"},
-      "unit": {"type": "String"}
+      "value": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
     }
   },
   "analyticsThisWeekSummary": "今週: {count}",
   "@analyticsThisWeekSummary": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "analyticsTrainingDaysCompact": "活動日: {days}日/週",
   "@analyticsTrainingDaysCompact": {
     "placeholders": {
-      "days": {"type": "String"}
+      "days": {
+        "type": "String"
+      }
     }
   },
   "analyticsAtLeast2PerWeekCompact": "週2回以上",
@@ -3980,21 +4260,29 @@
   "sleepHubNightsLogged": "{count}晩記録済み",
   "@sleepHubNightsLogged": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "statisticsMicronutrientsHubSummary": "{days}日記録 · {count}栄養素",
   "@statisticsMicronutrientsHubSummary": {
     "placeholders": {
-      "days": {"type": "int"},
-      "count": {"type": "int"}
+      "days": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
     }
   },
   "statisticsResetDefaults": "デフォルトに戻す",
   "statisticsBestPerformancesCount": "{count}件の新記録",
   "@statisticsBestPerformancesCount": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "diaryNutritionDayOptions": "この日の食事記録のオプション",
@@ -4180,5 +4468,22 @@
   "workoutRenameFolder": "フォルダ名を変更",
   "workoutDeleteFolder": "フォルダを削除",
   "workoutDeleteFolderTitle": "フォルダを削除",
-  "workoutDeleteFolderConfirmContent": "このフォルダを削除すると、すべてのルーチンが「マイルーチン」に移動されます。"
+  "workoutDeleteFolderConfirmContent": "このフォルダを削除すると、すべてのルーチンが「マイルーチン」に移動されます。",
+  "suppSchedule": "摂取スケジュール",
+  "suppScheduleDaily": "毎日",
+  "suppScheduleWeekdays": "指定した曜日",
+  "suppScheduleInterval": "N日ごと",
+  "suppScheduleAsNeeded": "必要に応じて",
+  "suppScheduleEveryDays": "繰り返す間隔（日）",
+  "suppScheduleStartDate": "開始日",
+  "suppScheduleSelectDay": "曜日を1つ以上選択してください",
+  "suppSchedulePositiveInteger": "1以上の整数を入力してください",
+  "suppRecommendationUnverified": "お住まいの地域での法的状況または医学的な適合性は確認されていません。医療専門家に相談せずに摂取しないでください。自動的な用量の推奨はありません。",
+  "suppCreatineCalculate": "Calculate creatine dose (0.1 g/kg)",
+  "suppCreatineNoWeight": "Please record your body weight in measurements first.",
+  "suppMedicalAdvice": "この物質は医師に相談し、医学的管理のもとでのみ使用してください。自動的な用量の推奨はありません。",
+  "suppAdviceUnknown": "この物質を分類するための情報が不足しています。使用前に医療専門家に相談してください。",
+  "suppExtraSettings": "追加設定",
+  "suppOverviewGoal": "1日の目標",
+  "suppOverviewLimit": "1日の上限"
 }

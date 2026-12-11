@@ -18754,6 +18754,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Deleting this folder will move all routines to \"My Routines\".'**
   String get workoutDeleteFolderConfirmContent;
+
+  /// No description provided for @suppSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get suppSchedule;
+
+  /// No description provided for @suppScheduleDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get suppScheduleDaily;
+
+  /// No description provided for @suppScheduleWeekdays.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected weekdays'**
+  String get suppScheduleWeekdays;
+
+  /// No description provided for @suppScheduleInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Every N days'**
+  String get suppScheduleInterval;
+
+  /// No description provided for @suppScheduleAsNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'As needed'**
+  String get suppScheduleAsNeeded;
+
+  /// No description provided for @suppScheduleEveryDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat every (days)'**
+  String get suppScheduleEveryDays;
+
+  /// No description provided for @suppScheduleStartDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get suppScheduleStartDate;
+
+  /// No description provided for @suppScheduleSelectDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Select at least one weekday'**
+  String get suppScheduleSelectDay;
+
+  /// No description provided for @suppSchedulePositiveInteger.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number greater than zero'**
+  String get suppSchedulePositiveInteger;
+
+  /// No description provided for @suppRecommendationUnverified.
+  ///
+  /// In en, this message translates to:
+  /// **'The legal status or medical suitability has not been verified for your location. Do not take without medical advice. No automatic dosage recommendation is available.'**
+  String get suppRecommendationUnverified;
+
+  /// No description provided for @suppCreatineCalculate.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculate creatine dose (0.1 g/kg)'**
+  String get suppCreatineCalculate;
+
+  /// No description provided for @suppCreatineNoWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Please record your body weight in measurements first.'**
+  String get suppCreatineNoWeight;
+
+  /// No description provided for @suppMedicalAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this substance only with medical advice and supervision. No automatic dosage recommendation is available.'**
+  String get suppMedicalAdvice;
+
+  /// No description provided for @suppAdviceUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'There is not enough information to classify this substance. Consult a medical professional before use.'**
+  String get suppAdviceUnknown;
+
+  /// No description provided for @suppExtraSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional settings'**
+  String get suppExtraSettings;
+
+  /// No description provided for @suppOverviewGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal'**
+  String get suppOverviewGoal;
+
+  /// No description provided for @suppOverviewLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily limit'**
+  String get suppOverviewLimit;
 }
 
 class _AppLocalizationsDelegate

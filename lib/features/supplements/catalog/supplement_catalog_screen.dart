@@ -1,3 +1,5 @@
+import 'supplement_advice.dart';
+
 import 'dart:async';
 
 import 'package:flutter_lucide/flutter_lucide.dart';
@@ -17,6 +19,7 @@ import '../domain/models/supplement.dart';
 import '../domain/repositories/supplement_repository.dart';
 import '../presentation/create_supplement_screen.dart';
 import 'supplement_catalog.dart';
+import 'supplement_recommendation.dart';
 
 bool _matches(CatalogSubstance item, Supplement s) =>
     s.code == item.code ||
@@ -603,11 +606,18 @@ class _DetailState extends State<SupplementCatalogDetailScreen> {
       final tracking =
           widget.item.substance['tracking'] as Map<String, dynamic>?;
       final units = tracking?['units'] as List? ?? [];
+      // No automatic recommendation until applicability can be verified.
+      final recommendation = SupplementRecommendation.resolve(
+        substance: widget.item.substance,
+        jurisdiction: null,
+      );
       final initial = Supplement(
         code: widget.item.code,
         name: widget.item.name,
-        defaultDose: 0,
-        unit: units.isEmpty ? 'mg' : units.first as String,
+        defaultDose: recommendation?.amount ?? 0,
+        unit:
+            recommendation?.unit ??
+            (units.isEmpty ? 'mg' : units.first as String),
       );
       await Navigator.of(context).push(
         MaterialPageRoute(
@@ -712,6 +722,7 @@ class _DetailState extends State<SupplementCatalogDetailScreen> {
           isBuiltin: selected.isBuiltin,
           isTracked: selected.isTracked,
           isInOverview: true,
+          schedule: selected.schedule,
         ),
       );
       await _load();
@@ -997,6 +1008,18 @@ class _DetailState extends State<SupplementCatalogDetailScreen> {
                       widget.item.description,
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
+                    if (supplementAdvice(widget.item.substance) !=
+                        SupplementAdvice.none) ...[
+                      const SizedBox(height: DesignConstants.spacingM),
+                      Text(
+                        supplementAdvice(widget.item.substance) ==
+                                SupplementAdvice.medical
+                            ? l.suppMedicalAdvice
+                            : l.suppAdviceUnknown,
+                        style: Theme.of(context).textTheme.bodyMedium
+                            ?.copyWith(color: colors.error),
+                      ),
+                    ],
                   ],
                 ),
                 if (personal case final s?) ...[
@@ -1020,23 +1043,21 @@ class _DetailState extends State<SupplementCatalogDetailScreen> {
                                   .onSurfaceVariant,
                             ),
                           ),
-                          _ValueRow(l.unitLabel, s.unit),
-                          _ValueRow(
-                            l.defaultDoseLabel,
-                            '${s.defaultDose} ${s.unit}',
-                          ),
-                          _ValueRow(
-                            l.dailyGoalLabel,
-                            s.dailyGoal == null
-                                ? l.suppNoValue
-                                : '${s.dailyGoal} ${s.unit}',
-                          ),
-                          _ValueRow(
-                            l.dailyLimitLabel,
-                            s.dailyLimit == null
-                                ? l.suppNoValue
-                                : '${s.dailyLimit} ${s.unit}',
-                          ),
+                          if (s.dailyGoal != null)
+                            _ValueRow(
+                              l.dailyGoalLabel,
+                              '${s.dailyGoal} ${s.unit}',
+                            ),
+                          if (s.dailyLimit != null)
+                            _ValueRow(
+                              l.dailyLimitLabel,
+                              '${s.dailyLimit} ${s.unit}',
+                            ),
+                          if (s.defaultDose > 0 && s.defaultDose != s.dailyGoal)
+                            _ValueRow(
+                              l.defaultDoseLabel,
+                              '${s.defaultDose} ${s.unit}',
+                            ),
                           _ValueRow(
                             l.currentlyTracking,
                             s.isTracked ? l.suppOn : l.suppOff,

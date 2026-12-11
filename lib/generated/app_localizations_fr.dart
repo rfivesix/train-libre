@@ -10760,4 +10760,60 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get workoutDeleteFolderConfirmContent =>
       'La suppression de ce dossier déplacera toutes les routines dans « Mes routines ».';
+
+  @override
+  String get suppSchedule => 'Programme';
+
+  @override
+  String get suppScheduleDaily => 'Tous les jours';
+
+  @override
+  String get suppScheduleWeekdays => 'Jours sélectionnés';
+
+  @override
+  String get suppScheduleInterval => 'Tous les N jours';
+
+  @override
+  String get suppScheduleAsNeeded => 'Selon les besoins';
+
+  @override
+  String get suppScheduleEveryDays => 'Répéter tous les (jours)';
+
+  @override
+  String get suppScheduleStartDate => 'Date de début';
+
+  @override
+  String get suppScheduleSelectDay => 'Sélectionnez au moins un jour';
+
+  @override
+  String get suppSchedulePositiveInteger =>
+      'Saisissez un entier supérieur à zéro';
+
+  @override
+  String get suppRecommendationUnverified =>
+      'Le statut légal ou l’adéquation médicale n’a pas été vérifié pour votre lieu de résidence. Ne prenez pas ce produit sans avis médical. Aucune dose automatique n’est proposée.';
+
+  @override
+  String get suppCreatineCalculate => 'Calculate creatine dose (0.1 g/kg)';
+
+  @override
+  String get suppCreatineNoWeight =>
+      'Please record your body weight in measurements first.';
+
+  @override
+  String get suppMedicalAdvice =>
+      'Utilisez cette substance uniquement sur avis et sous suivi médical. Aucune dose automatique n’est proposée.';
+
+  @override
+  String get suppAdviceUnknown =>
+      'Les informations disponibles ne permettent pas de classer cette substance. Demandez un avis médical avant utilisation.';
+
+  @override
+  String get suppExtraSettings => 'Paramètres supplémentaires';
+
+  @override
+  String get suppOverviewGoal => 'Objectif quotidien';
+
+  @override
+  String get suppOverviewLimit => 'Limite quotidienne';
 }

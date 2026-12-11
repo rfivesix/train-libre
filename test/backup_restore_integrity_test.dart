@@ -1272,9 +1272,11 @@ void main() {
             'supplementId': 'legacy-uuid-not-present-anymore',
             'supplementLegacyLocalId': '1',
             'isTracked': 'true',
+            'isInOverview': false,
             'dose': '5.5',
             'dailyGoal': '4.0',
             'dailyLimit': '9.5',
+            'schedule': '{"kind":"daily"}',
             'createdAt': '2026-03-06T10:00:00.000Z',
           },
         ],
@@ -1302,9 +1304,11 @@ void main() {
       expect(rows.length, 1);
       expect(rows.first.supplementId, '1');
       expect(rows.first.isTracked, isTrue);
+      expect(rows.first.isInOverview, isFalse);
       expect(rows.first.dose, closeTo(5.5, 0.0001));
       expect(rows.first.dailyGoal, closeTo(4.0, 0.0001));
       expect(rows.first.dailyLimit, closeTo(9.5, 0.0001));
+      expect(rows.first.schedule, '{"kind":"daily"}');
     });
 
     test('malformed health segments are skipped during restore', () async {

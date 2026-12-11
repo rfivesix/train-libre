@@ -739,6 +739,7 @@ class Supplements extends Table with HybridId, MetaColumns {
   BoolColumn get isBuiltin => boolean().withDefault(const Constant(false))();
   BoolColumn get isTracked => boolean().withDefault(const Constant(true))();
   BoolColumn get isInOverview => boolean().withDefault(const Constant(true))();
+  TextColumn get schedule => text().nullable()();
 }
 
 // 14. SupplementLogs
@@ -877,6 +878,8 @@ class SupplementSettingsHistory extends Table with HybridId, MetaColumns {
   RealColumn get dose => real()();
   RealColumn get dailyGoal => real().nullable()();
   RealColumn get dailyLimit => real().nullable()();
+  TextColumn get schedule => text().nullable()();
+  BoolColumn get isInOverview => boolean().withDefault(const Constant(true))();
   // createdAt serves as the valid-from timestamp
 }
 
@@ -1165,7 +1168,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 55;
+  int get schemaVersion => 56;
 
   /// Adds whatever the file is missing compared to the generated tables.
   ///
@@ -2452,6 +2455,22 @@ class AppDatabase extends _$AppDatabase {
               supplements.isInOverview.name,
             )) {
           await m.addColumn(supplements, supplements.isInOverview);
+        }
+        if (from < 56) {
+          await m.addColumn(supplements, supplements.schedule);
+          await m.addColumn(
+            supplementSettingsHistory,
+            supplementSettingsHistory.schedule,
+          );
+          await m.addColumn(
+            supplementSettingsHistory,
+            supplementSettingsHistory.isInOverview,
+          );
+          await customStatement(
+            'UPDATE supplement_settings_history SET is_in_overview = '
+            '(SELECT is_in_overview FROM supplements WHERE supplements.id = supplement_settings_history.supplement_id) '
+            'WHERE EXISTS (SELECT 1 FROM supplements WHERE supplements.id = supplement_settings_history.supplement_id)',
+          );
         }
         unawaited(
           TelemetryService.instance.trackDbMigrationStatus(

@@ -162,6 +162,7 @@ class DatabaseHelper {
             unit: drift.Value(s.unit),
             dailyGoal: drift.Value(s.dailyGoal),
             dailyLimit: drift.Value(s.dailyLimit),
+            schedule: drift.Value(s.schedule.toJsonString()),
             isTracked: drift.Value(s.isTracked),
             isInOverview: drift.Value(s.isInOverview),
             code: drift.Value(s.code),

@@ -10631,4 +10631,59 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get workoutDeleteFolderConfirmContent =>
       'Om du tar bort den här mappen flyttas alla rutiner till \"Mina rutiner\".';
+
+  @override
+  String get suppSchedule => 'Schema';
+
+  @override
+  String get suppScheduleDaily => 'Varje dag';
+
+  @override
+  String get suppScheduleWeekdays => 'Valda veckodagar';
+
+  @override
+  String get suppScheduleInterval => 'Var N:e dag';
+
+  @override
+  String get suppScheduleAsNeeded => 'Vid behov';
+
+  @override
+  String get suppScheduleEveryDays => 'Upprepa var (dagar)';
+
+  @override
+  String get suppScheduleStartDate => 'Startdatum';
+
+  @override
+  String get suppScheduleSelectDay => 'Välj minst en veckodag';
+
+  @override
+  String get suppSchedulePositiveInteger => 'Ange ett heltal större än noll';
+
+  @override
+  String get suppRecommendationUnverified =>
+      'Den juridiska statusen eller medicinska lämpligheten har inte kontrollerats för din plats. Ta inte utan medicinsk rådgivning. Ingen automatisk dosrekommendation finns.';
+
+  @override
+  String get suppCreatineCalculate => 'Calculate creatine dose (0.1 g/kg)';
+
+  @override
+  String get suppCreatineNoWeight =>
+      'Please record your body weight in measurements first.';
+
+  @override
+  String get suppMedicalAdvice =>
+      'Använd ämnet endast efter medicinsk rådgivning och under medicinsk uppföljning. Ingen automatisk dosering finns.';
+
+  @override
+  String get suppAdviceUnknown =>
+      'Det finns inte tillräcklig information för att klassificera ämnet. Rådgör med vården före användning.';
+
+  @override
+  String get suppExtraSettings => 'Ytterligare inställningar';
+
+  @override
+  String get suppOverviewGoal => 'Dagsmål';
+
+  @override
+  String get suppOverviewLimit => 'Dagsgräns';
 }

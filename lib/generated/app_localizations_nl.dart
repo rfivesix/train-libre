@@ -10701,4 +10701,60 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get workoutDeleteFolderConfirmContent =>
       'Door deze map te verwijderen worden alle schema\'s verplaatst naar \'Mijn schema\'s\'.';
+
+  @override
+  String get suppSchedule => 'Schema';
+
+  @override
+  String get suppScheduleDaily => 'Elke dag';
+
+  @override
+  String get suppScheduleWeekdays => 'Geselecteerde weekdagen';
+
+  @override
+  String get suppScheduleInterval => 'Elke N dagen';
+
+  @override
+  String get suppScheduleAsNeeded => 'Naar behoefte';
+
+  @override
+  String get suppScheduleEveryDays => 'Herhaal elke (dagen)';
+
+  @override
+  String get suppScheduleStartDate => 'Startdatum';
+
+  @override
+  String get suppScheduleSelectDay => 'Selecteer minstens één weekdag';
+
+  @override
+  String get suppSchedulePositiveInteger =>
+      'Voer een geheel getal groter dan nul in';
+
+  @override
+  String get suppRecommendationUnverified =>
+      'De juridische status of medische geschiktheid voor jouw locatie is niet gecontroleerd. Neem dit niet zonder medisch advies. Er is geen automatische dosering beschikbaar.';
+
+  @override
+  String get suppCreatineCalculate => 'Calculate creatine dose (0.1 g/kg)';
+
+  @override
+  String get suppCreatineNoWeight =>
+      'Please record your body weight in measurements first.';
+
+  @override
+  String get suppMedicalAdvice =>
+      'Gebruik deze stof alleen op medisch advies en onder medisch toezicht. Er is geen automatische dosering beschikbaar.';
+
+  @override
+  String get suppAdviceUnknown =>
+      'Er is onvoldoende informatie om deze stof in te delen. Raadpleeg een arts vóór gebruik.';
+
+  @override
+  String get suppExtraSettings => 'Aanvullende instellingen';
+
+  @override
+  String get suppOverviewGoal => 'Dagdoel';
+
+  @override
+  String get suppOverviewLimit => 'Daglimiet';
 }

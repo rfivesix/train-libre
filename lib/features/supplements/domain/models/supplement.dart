@@ -2,6 +2,8 @@
 
 import 'package:flutter/widgets.dart';
 
+import 'supplement_schedule.dart';
+
 import '../../../../generated/app_localizations.dart';
 
 /// Represents a supplement that can be tracked by the user.
@@ -41,6 +43,8 @@ class Supplement {
 
   /// Whether this supplement is shown in the personal overview.
   final bool isInOverview;
+
+  final SupplementSchedule schedule;
 
   /// Canonical code of the built-in caffeine row.
   ///
@@ -117,6 +121,7 @@ class Supplement {
     this.isBuiltin = false,
     this.isTracked = true,
     this.isInOverview = true,
+    this.schedule = const SupplementSchedule(),
   });
 
   Supplement withOverview(bool visible) => Supplement(
@@ -131,6 +136,23 @@ class Supplement {
     isBuiltin: isBuiltin,
     isTracked: isTracked,
     isInOverview: visible,
+    schedule: schedule,
+  );
+
+  /// Applies the plan to the selected diary date without hiding logged doses.
+  Supplement forDate(DateTime date) => Supplement(
+    id: id,
+    code: code,
+    name: name,
+    defaultDose: defaultDose,
+    unit: unit,
+    dailyGoal: dailyGoal,
+    dailyLimit: dailyLimit,
+    notes: notes,
+    isBuiltin: isBuiltin,
+    isTracked: isTracked && (isCaffeine || schedule.isDue(date)),
+    isInOverview: isInOverview,
+    schedule: schedule,
   );
 
   /// Returns the name of the supplement localized to the user's language.
@@ -171,6 +193,7 @@ class Supplement {
       notes: map['notes'] as String?,
       isBuiltin: (map['is_builtin'] as int? ?? 0) == 1,
       isTracked: isTracked,
+      schedule: SupplementSchedule.fromJsonString(map['schedule'] as String?),
       isInOverview:
           map['is_in_overview'] == null ||
           map['is_in_overview'] == true ||
@@ -192,6 +215,7 @@ class Supplement {
       'is_builtin': isBuiltin ? 1 : 0,
       'is_tracked': isTracked ? 1 : 0,
       'is_in_overview': isInOverview ? 1 : 0,
+      'schedule': schedule.toJsonString(),
     };
   }
 }

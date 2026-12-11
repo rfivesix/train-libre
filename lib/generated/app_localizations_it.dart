@@ -10731,4 +10731,60 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get workoutDeleteFolderConfirmContent =>
       'Eliminando questa cartella, tutte le routine verranno spostate in \"Le mie routine\".';
+
+  @override
+  String get suppSchedule => 'Programma';
+
+  @override
+  String get suppScheduleDaily => 'Ogni giorno';
+
+  @override
+  String get suppScheduleWeekdays => 'Giorni selezionati';
+
+  @override
+  String get suppScheduleInterval => 'Ogni N giorni';
+
+  @override
+  String get suppScheduleAsNeeded => 'Al bisogno';
+
+  @override
+  String get suppScheduleEveryDays => 'Ripeti ogni (giorni)';
+
+  @override
+  String get suppScheduleStartDate => 'Data di inizio';
+
+  @override
+  String get suppScheduleSelectDay => 'Seleziona almeno un giorno';
+
+  @override
+  String get suppSchedulePositiveInteger =>
+      'Inserisci un numero intero maggiore di zero';
+
+  @override
+  String get suppRecommendationUnverified =>
+      'Lo stato legale o l’idoneità medica non è stato verificato per il tuo luogo di residenza. Non assumere senza consultare un medico. Non è disponibile una dose automatica.';
+
+  @override
+  String get suppCreatineCalculate => 'Calculate creatine dose (0.1 g/kg)';
+
+  @override
+  String get suppCreatineNoWeight =>
+      'Please record your body weight in measurements first.';
+
+  @override
+  String get suppMedicalAdvice =>
+      'Usa questa sostanza solo su consiglio e sotto controllo medico. Non è disponibile una dose automatica.';
+
+  @override
+  String get suppAdviceUnknown =>
+      'Le informazioni non consentono di classificare questa sostanza. Consulta un medico prima dell’uso.';
+
+  @override
+  String get suppExtraSettings => 'Impostazioni aggiuntive';
+
+  @override
+  String get suppOverviewGoal => 'Obiettivo giornaliero';
+
+  @override
+  String get suppOverviewLimit => 'Limite giornaliero';
 }

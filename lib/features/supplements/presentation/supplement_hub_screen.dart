@@ -1,5 +1,6 @@
 // lib/features/supplements/presentation/supplement_hub_screen.dart
 import 'package:material_ui/material_ui.dart';
+import 'package:intl/intl.dart';
 
 import '../domain/repositories/supplement_repository.dart';
 import '../data/supplement_repository_impl.dart';
@@ -184,6 +185,27 @@ class _SupplementHubScreenState extends State<SupplementHubScreen> {
     }
   }
 
+  String _scheduleSummary(Supplement s, AppLocalizations l) {
+    final schedule = s.schedule;
+    switch (schedule.kind) {
+      case 'weekdays':
+        final locale = Localizations.localeOf(context).toString();
+        return List.generate(7, (i) => i)
+            .where((i) => (schedule.weekdays & (1 << i)) != 0)
+            .map((i) => DateFormat.E(locale).format(DateTime(2024, 1, 1 + i)))
+            .join(', ');
+      case 'interval':
+        final start = schedule.startDate;
+        final locale = Localizations.localeOf(context).toString();
+        return '${l.suppScheduleEveryDays}: ${schedule.intervalDays}'
+            '${start == null ? '' : ' · ${l.suppScheduleStartDate}: ${DateFormat.yMd(locale).format(start)}'}';
+      case 'as_needed':
+        return l.suppScheduleAsNeeded;
+      default:
+        return l.suppScheduleDaily;
+    }
+  }
+
   Widget _tile(Supplement s, AppLocalizations l10n) {
     final isBuiltin = s.isBuiltin || s.isCaffeine;
     final title = localizeSupplementName(s, l10n);
@@ -218,13 +240,20 @@ class _SupplementHubScreenState extends State<SupplementHubScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(title),
-                  if (s.dailyGoal != null || s.dailyLimit != null)
+                  if (!s.isCaffeine ||
+                      s.dailyGoal != null ||
+                      s.dailyLimit != null)
                     Text(
                       [
+                        if (!s.isCaffeine) _scheduleSummary(s, l10n),
+                        if (!s.isCaffeine &&
+                            s.dailyGoal == null &&
+                            s.defaultDose > 0)
+                          '${s.defaultDose} ${s.unit}',
                         if (s.dailyGoal != null)
-                          '${l10n.dailyGoalLabel}: ${s.dailyGoal} ${s.unit}',
+                          '${l10n.suppOverviewGoal}: ${s.dailyGoal} ${s.unit}',
                         if (s.dailyLimit != null)
-                          '${l10n.dailyLimitLabel}: ${s.dailyLimit} ${s.unit}',
+                          '${l10n.suppOverviewLimit}: ${s.dailyLimit} ${s.unit}',
                       ].join('  •  '),
                       style:
                           ListTileTheme.of(context).subtitleTextStyle ??

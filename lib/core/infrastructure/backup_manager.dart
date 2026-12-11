@@ -248,9 +248,11 @@ class BackupManager {
         'supplementId': sHistory.supplementId,
         'supplementLegacyLocalId': supplement?.localId,
         'isTracked': sHistory.isTracked,
+        'isInOverview': sHistory.isInOverview,
         'dose': sHistory.dose,
         'dailyGoal': sHistory.dailyGoal,
         'dailyLimit': sHistory.dailyLimit,
+        'schedule': sHistory.schedule,
         'createdAt': sHistory.createdAt.toIso8601String(),
       };
     }).toList();
@@ -1210,9 +1212,11 @@ class BackupManager {
                   db.SupplementSettingsHistoryCompanion(
                     supplementId: drift.Value(mappedId),
                     isTracked: drift.Value(isTracked),
+                    isInOverview: drift.Value(_asBool(row['isInOverview']) ?? true),
                     dose: drift.Value(dose),
                     dailyGoal: drift.Value(_asDouble(row['dailyGoal'])),
                     dailyLimit: drift.Value(_asDouble(row['dailyLimit'])),
+                    schedule: drift.Value(row['schedule'] as String?),
                     createdAt: drift.Value(createdAt),
                   ),
                   mode: drift.InsertMode.insertOrReplace,
