@@ -250,6 +250,7 @@ class BackupManager {
         'isTracked': sHistory.isTracked,
         'isInOverview': sHistory.isInOverview,
         'dose': sHistory.dose,
+        'unit': sHistory.unit,
         'dailyGoal': sHistory.dailyGoal,
         'dailyLimit': sHistory.dailyLimit,
         'schedule': sHistory.schedule,
@@ -1212,8 +1213,11 @@ class BackupManager {
                   db.SupplementSettingsHistoryCompanion(
                     supplementId: drift.Value(mappedId),
                     isTracked: drift.Value(isTracked),
-                    isInOverview: drift.Value(_asBool(row['isInOverview']) ?? true),
+                    isInOverview: drift.Value(
+                      _asBool(row['isInOverview']) ?? true,
+                    ),
                     dose: drift.Value(dose),
+                    unit: drift.Value(row['unit'] as String?),
                     dailyGoal: drift.Value(_asDouble(row['dailyGoal'])),
                     dailyLimit: drift.Value(_asDouble(row['dailyLimit'])),
                     schedule: drift.Value(row['schedule'] as String?),

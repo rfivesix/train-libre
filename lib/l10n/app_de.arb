@@ -4544,5 +4544,10 @@
   "suppAdviceUnknown": "Für diesen Stoff liegt keine ausreichende Einordnung vor. Bitte vor der Einnahme ärztlich beraten lassen.",
   "suppExtraSettings": "Weitere Einstellungen",
   "suppOverviewGoal": "Tagesziel",
-  "suppOverviewLimit": "Tageslimit"
+  "suppOverviewLimit": "Tageslimit",
+  "suppRecommendationRegion": "Land auswählen",
+  "suppRecommendationRegionHelp": "Für welche Region soll die Empfehlung gelten? Es erfolgt keine automatische Standortbestimmung.",
+  "suppRecommendationAdult": "Ich bestätige, dass ich volljährig bin.",
+  "suppBasisConfirmTitle": "Mengenbasis bestätigen",
+  "suppBasisConfirmHelp": "Sind deine bisherigen Mengen und Ziele auf derselben Grundlage erfasst? Die bestehenden Werte werden nicht umgerechnet. Wenn nicht, brich ab."
 }

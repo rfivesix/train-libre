@@ -20,12 +20,14 @@ class CreateSupplementScreen extends StatefulWidget {
   /// The supplement to edit, or null if creating a new one.
   final Supplement? supplementToEdit;
   final Supplement? initialSupplement;
+  final String? trackingBasisNote;
   final SupplementRepository? repository;
 
   const CreateSupplementScreen({
     super.key,
     this.supplementToEdit,
     this.initialSupplement,
+    this.trackingBasisNote,
     this.repository,
   });
 
@@ -85,7 +87,7 @@ class _CreateSupplementScreenState extends State<CreateSupplementScreen> {
       _goalController.text = s.dailyGoal?.toString() ?? '';
       _limitController.text = s.dailyLimit?.toString() ?? '';
       _notesController.text = s.notes ?? '';
-      _unit = s.unit;
+      _unit = normalizeSupplementUnit(s.unit);
       _isTracked = s.isTracked;
       _scheduleKind = s.schedule.kind;
       _weekdays = s.schedule.weekdays == 0 ? 1 : s.schedule.weekdays;
@@ -262,6 +264,28 @@ class _CreateSupplementScreenState extends State<CreateSupplementScreen> {
                   ),
                 ),
               const SizedBox(height: DesignConstants.spacingL),
+              if (widget.trackingBasisNote != null &&
+                  widget.trackingBasisNote!.isNotEmpty) ...[
+                Container(
+                  padding: const EdgeInsets.all(DesignConstants.spacingM),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.surfaceContainerHighest
+                        .withValues(alpha: 0.45),
+                    borderRadius: BorderRadius.circular(
+                      DesignConstants.borderRadiusM,
+                    ),
+                    border: Border.all(
+                      color: Theme.of(context).colorScheme.outlineVariant
+                          .withValues(alpha: 0.6),
+                    ),
+                  ),
+                  child: Text(
+                    widget.trackingBasisNote!,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ),
+                const SizedBox(height: DesignConstants.spacingM),
+              ],
               Row(
                 children: [
                   Expanded(
@@ -277,19 +301,43 @@ class _CreateSupplementScreenState extends State<CreateSupplementScreen> {
                   Expanded(
                     child: PlatformAdaptiveDropdownFormField<String>(
                       initialValue: _unit,
-                      items: allowedUnits
-                          .map(
-                            (u) => DropdownMenuItem<String>(
-                              value: u,
-                              child: Text(u),
-                            ),
-                          )
-                          .toList(),
+                      items:
+                          [
+                                ...allowedUnits,
+                                if (!allowedUnits.contains(_unit)) _unit,
+                              ]
+                              .map(
+                                (u) => DropdownMenuItem<String>(
+                                  value: u,
+                                  child: Text(u),
+                                ),
+                              )
+                              .toList(),
                       onChanged: isBuiltinCaffeine
                           ? null
                           : (val) {
                               if (val == null) return;
-                              setState(() => _unit = val);
+                              setState(() {
+                                if (compatibleSupplementUnits(_unit, val)) {
+                                  for (final controller in [
+                                    _doseController,
+                                    _goalController,
+                                    _limitController,
+                                  ]) {
+                                    final value = double.tryParse(
+                                      controller.text.replaceAll(',', '.'),
+                                    );
+                                    if (value != null) {
+                                      controller.text = convert(
+                                        value,
+                                        normalizeSupplementUnit(_unit),
+                                        normalizeSupplementUnit(val),
+                                      ).toString();
+                                    }
+                                  }
+                                }
+                                _unit = val;
+                              });
                             },
                       decoration: InputDecoration(
                         labelText: l10n.unitLabel,
@@ -301,9 +349,6 @@ class _CreateSupplementScreenState extends State<CreateSupplementScreen> {
                       validator: (val) {
                         if (val == null || val.isEmpty) {
                           return l10n.fieldRequired;
-                        }
-                        if (!allowedUnits.contains(val)) {
-                          return l10n.unitNotSupported;
                         }
                         return null;
                       },

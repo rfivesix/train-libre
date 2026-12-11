@@ -8,6 +8,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../generated/app_localizations.dart';
 import '../../../util/design_constants.dart';
+import '../../../util/util_convert.dart';
 import '../../../widgets/common/app_section_header.dart';
 import '../../../widgets/common/card_morph_route.dart';
 import '../../../widgets/common/glass_fab.dart';
@@ -15,7 +16,9 @@ import '../../../widgets/common/global_app_bar.dart';
 import '../../../widgets/common/morph_source.dart';
 import '../../../widgets/common/summary_card.dart';
 import '../../app/presentation/widgets/glass_bottom_menu.dart';
+import '../../profile/data/sources/profile_local_data_source.dart';
 import '../domain/models/supplement.dart';
+import '../domain/models/supplement_schedule.dart';
 import '../domain/repositories/supplement_repository.dart';
 import '../presentation/create_supplement_screen.dart';
 import 'supplement_catalog.dart';
@@ -37,6 +40,13 @@ String _label(String text) => text
 String _displayLabel(BuildContext context, String value) {
   const german = <String, String>{
     'dietary_supplement': 'Nahrungsergänzung',
+    'nutrient': 'Nährstoff',
+    'amino_acid': 'Aminosäure',
+    'vitamin': 'Vitamin',
+    'mineral': 'Mineralstoff',
+    'botanical': 'Pflanzenstoff',
+    'investigational': 'Prüfsubstanz',
+    'other': 'Sonstiges',
     'drug': 'Arzneimittel',
     'hormone': 'Hormon',
     'peptide': 'Peptid',
@@ -606,23 +616,91 @@ class _DetailState extends State<SupplementCatalogDetailScreen> {
       final tracking =
           widget.item.substance['tracking'] as Map<String, dynamic>?;
       final units = tracking?['units'] as List? ?? [];
-      // No automatic recommendation until applicability can be verified.
-      final recommendation = SupplementRecommendation.resolve(
-        substance: widget.item.substance,
-        jurisdiction: null,
+      final basisNote = _basisNote();
+      final jurisdictions = SupplementRecommendation.availableJurisdictions(
+        widget.item.substance,
       );
+      SupplementRecommendation? recommendation;
+      if (jurisdictions.isNotEmpty) {
+        final l = AppLocalizations.of(context)!;
+        String? country;
+        var adult = false;
+        final chosen = await showDialog<bool>(
+          context: context,
+          builder: (dialogContext) => StatefulBuilder(
+            builder: (dialogContext, update) => AlertDialog(
+              title: Text(l.suppRecommendationRegion),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(l.suppRecommendationRegionHelp),
+                  DropdownButton<String>(
+                    value: country,
+                    isExpanded: true,
+                    hint: Text(l.suppRecommendationRegion),
+                    items: jurisdictions
+                        .map(
+                          (code) =>
+                              DropdownMenuItem(value: code, child: Text(code)),
+                        )
+                        .toList(),
+                    onChanged: (value) => update(() => country = value),
+                  ),
+                  CheckboxListTile(
+                    value: adult,
+                    title: Text(l.suppRecommendationAdult),
+                    onChanged: (value) => update(() => adult = value ?? false),
+                  ),
+                ],
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(dialogContext, false),
+                  child: Text(l.cancel),
+                ),
+                TextButton(
+                  onPressed: country == null
+                      ? null
+                      : () => Navigator.pop(dialogContext, true),
+                  child: Text(l.confirm),
+                ),
+              ],
+            ),
+          ),
+        );
+        if (!mounted) return;
+        if (chosen == true) {
+          final weight = await ProfileLocalDataSource.instance
+              .getLatestWeightBefore(DateTime.now());
+          if (!mounted) return;
+          recommendation = SupplementRecommendation.resolve(
+            substance: widget.item.substance,
+            jurisdiction: country,
+            weightKg: weight,
+            confirmedAdult: adult,
+          );
+        }
+      }
       final initial = Supplement(
         code: widget.item.code,
         name: widget.item.name,
         defaultDose: recommendation?.amount ?? 0,
         unit:
             recommendation?.unit ??
-            (units.isEmpty ? 'mg' : units.first as String),
+            (units.isEmpty
+                ? 'mg'
+                : normalizeSupplementUnit(units.first as String)),
+        dailyGoal: recommendation?.amount,
+        schedule: recommendation?.schedule ?? const SupplementSchedule(),
       );
       await Navigator.of(context).push(
         MaterialPageRoute(
           builder: (_) => CreateSupplementScreen(
             initialSupplement: initial,
+            trackingBasisNote: [
+              basisNote,
+              recommendation?.conditions,
+            ].whereType<String>().where((text) => text.isNotEmpty).join('\n\n'),
             repository: widget.repository,
           ),
         ),
@@ -658,6 +736,11 @@ class _DetailState extends State<SupplementCatalogDetailScreen> {
     }
   }
 
+  String? _basisNote() {
+    final basis = widget.item.trackingBasis;
+    return basis == null ? null : '${basis['target']}: ${basis['note']}';
+  }
+
   Future<void> _edit() async {
     final current = personal;
     if (current == null) return;
@@ -665,6 +748,7 @@ class _DetailState extends State<SupplementCatalogDetailScreen> {
       MaterialPageRoute(
         builder: (_) => CreateSupplementScreen(
           supplementToEdit: current,
+          trackingBasisNote: _basisNote(),
           repository: widget.repository,
         ),
       ),
@@ -695,6 +779,7 @@ class _DetailState extends State<SupplementCatalogDetailScreen> {
             .showSnackBar(SnackBar(content: Text(l.suppNoCandidates)));
         return;
       }
+      final basis = widget.item.trackingBasis;
       final selected = await showGlassBottomMenu<Supplement>(
         context: context,
         title: l.suppLinkExisting,
@@ -703,12 +788,44 @@ class _DetailState extends State<SupplementCatalogDetailScreen> {
             GlassMenuAction(
               icon: LucideIcons.link,
               label: item.name,
+              subtitle: (() {
+                final doseNumber = item.defaultDose == item.defaultDose.roundToDouble()
+                    ? item.defaultDose.toInt().toString()
+                    : item.defaultDose.toString();
+                final doseText =
+                    item.defaultDose > 0 ? '$doseNumber ${item.unit}' : item.unit;
+                return basis == null
+                    ? doseText
+                    : '$doseText • ${basis['target']}';
+              })(),
               onTap: () {},
               result: item,
             ),
         ],
       );
       if (selected == null || !mounted) return;
+      if (basis != null) {
+        final accepted = await showDialog<bool>(
+          context: context,
+          builder: (dialogContext) => AlertDialog(
+            title: Text(l.suppBasisConfirmTitle),
+            content: Text(
+              '${l.suppBasisConfirmHelp}\n\n${basis['target']}: ${basis['note']}',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext, false),
+                child: Text(l.cancel),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext, true),
+                child: Text(l.confirm),
+              ),
+            ],
+          ),
+        );
+        if (accepted != true || !mounted) return;
+      }
       await widget.repository.updateSupplement(
         Supplement(
           id: selected.id,
@@ -922,6 +1039,20 @@ class _DetailState extends State<SupplementCatalogDetailScreen> {
       const SizedBox(height: 12),
     ],
   );
+  List<Map<String, dynamic>> _lawProhibitions(
+    List<Map<String, dynamic>> regulatory,
+  ) {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    return regulatory.where((r) {
+      if (r['domain'] != 'law' || r['status'] != 'prohibited') return false;
+      final from = DateTime.tryParse(r['effective_date']?.toString() ?? '');
+      final to = DateTime.tryParse(r['expires_at']?.toString() ?? '');
+      return (from == null || !from.isAfter(today)) &&
+          (to == null || !to.isBefore(today));
+    }).toList();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
@@ -931,6 +1062,10 @@ class _DetailState extends State<SupplementCatalogDetailScreen> {
     final regulatory = (widget.item.substance['regulatory'] as List? ?? [])
         .whereType<Map<String, dynamic>>()
         .toList();
+    final lawProhibitions = _lawProhibitions(regulatory);
+    final hasHighSafetyNotice =
+        supplementAdvice(widget.item.substance) != SupplementAdvice.none ||
+        lawProhibitions.isNotEmpty;
     final types = [
       ...(widget.item.substance['types'] as List? ?? []),
       ...(widget.item.substance['classification_tags'] as List? ?? []),
@@ -1008,6 +1143,28 @@ class _DetailState extends State<SupplementCatalogDetailScreen> {
                       widget.item.description,
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
+                    if (widget.item.trackingBasis case final basis?) ...[
+                      const SizedBox(height: DesignConstants.spacingM),
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(DesignConstants.spacingM),
+                        decoration: BoxDecoration(
+                          color: colors.surfaceContainerHighest.withValues(
+                            alpha: 0.45,
+                          ),
+                          borderRadius: BorderRadius.circular(
+                            DesignConstants.borderRadiusM,
+                          ),
+                          border: Border.all(
+                            color: colors.outlineVariant.withValues(alpha: 0.6),
+                          ),
+                        ),
+                        child: Text(
+                          '${basis['target']}: ${basis['note']}',
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ),
+                    ],
                     if (supplementAdvice(widget.item.substance) !=
                         SupplementAdvice.none) ...[
                       const SizedBox(height: DesignConstants.spacingM),
@@ -1018,6 +1175,34 @@ class _DetailState extends State<SupplementCatalogDetailScreen> {
                             : l.suppAdviceUnknown,
                         style: Theme.of(context).textTheme.bodyMedium
                             ?.copyWith(color: colors.error),
+                      ),
+                    ],
+                    if (lawProhibitions.isNotEmpty) ...[
+                      const SizedBox(height: DesignConstants.spacingM),
+                      Container(
+                        key: const ValueKey('law_prohibition_notice'),
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(DesignConstants.spacingM),
+                        decoration: BoxDecoration(
+                          color: colors.errorContainer.withValues(alpha: 0.45),
+                          borderRadius: BorderRadius.circular(
+                            DesignConstants.borderRadiusM,
+                          ),
+                          border: Border.all(
+                            color: colors.error.withValues(alpha: 0.6),
+                          ),
+                        ),
+                        child: Text(
+                          lawProhibitions
+                              .map(
+                                (r) =>
+                                    '${r['jurisdiction'] ?? l.suppUnknown}: ${_displayLabel(context, 'prohibited')} (${r['authority'] ?? l.suppUnknown})',
+                              )
+                              .join('\n'),
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: colors.onErrorContainer,
+                          ),
+                        ),
                       ),
                     ],
                   ],
@@ -1088,7 +1273,9 @@ class _DetailState extends State<SupplementCatalogDetailScreen> {
                           .where((s) => group.$2.contains(s['kind']))
                           .toList(),
                       refs,
-                      openFirst: group.$1 == l.suppAbout,
+                      openFirst:
+                          group.$1 == l.suppAbout ||
+                          (group.$1 == l.suppSafety && hasHighSafetyNotice),
                     ),
                   if (group.$1 == l.suppLegal && regulatory.isNotEmpty) ...[
                     if (!sections.any((s) => s['kind'] == 'regulatory_status'))

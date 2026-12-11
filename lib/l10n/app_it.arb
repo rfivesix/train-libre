@@ -4485,5 +4485,10 @@
   "suppAdviceUnknown": "Le informazioni non consentono di classificare questa sostanza. Consulta un medico prima dell’uso.",
   "suppExtraSettings": "Impostazioni aggiuntive",
   "suppOverviewGoal": "Obiettivo giornaliero",
-  "suppOverviewLimit": "Limite giornaliero"
+  "suppOverviewLimit": "Limite giornaliero",
+  "suppRecommendationRegion": "Select country",
+  "suppRecommendationRegionHelp": "Which country should the recommendation apply to? Your location is not detected automatically.",
+  "suppRecommendationAdult": "I confirm that I am an adult.",
+  "suppBasisConfirmTitle": "Confirm quantity basis",
+  "suppBasisConfirmHelp": "Were your existing amounts and goals recorded on the same basis? Existing values will not be converted. If not, cancel."
 }

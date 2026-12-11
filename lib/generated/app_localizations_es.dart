@@ -10818,4 +10818,21 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get suppOverviewLimit => 'Límite diario';
+
+  @override
+  String get suppRecommendationRegion => 'Select country';
+
+  @override
+  String get suppRecommendationRegionHelp =>
+      'Which country should the recommendation apply to? Your location is not detected automatically.';
+
+  @override
+  String get suppRecommendationAdult => 'I confirm that I am an adult.';
+
+  @override
+  String get suppBasisConfirmTitle => 'Confirm quantity basis';
+
+  @override
+  String get suppBasisConfirmHelp =>
+      'Were your existing amounts and goals recorded on the same basis? Existing values will not be converted. If not, cancel.';
 }

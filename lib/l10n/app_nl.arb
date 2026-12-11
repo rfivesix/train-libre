@@ -4716,5 +4716,10 @@
   "suppAdviceUnknown": "Er is onvoldoende informatie om deze stof in te delen. Raadpleeg een arts vóór gebruik.",
   "suppExtraSettings": "Aanvullende instellingen",
   "suppOverviewGoal": "Dagdoel",
-  "suppOverviewLimit": "Daglimiet"
+  "suppOverviewLimit": "Daglimiet",
+  "suppRecommendationRegion": "Select country",
+  "suppRecommendationRegionHelp": "Which country should the recommendation apply to? Your location is not detected automatically.",
+  "suppRecommendationAdult": "I confirm that I am an adult.",
+  "suppBasisConfirmTitle": "Confirm quantity basis",
+  "suppBasisConfirmHelp": "Were your existing amounts and goals recorded on the same basis? Existing values will not be converted. If not, cancel."
 }

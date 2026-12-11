@@ -10745,4 +10745,22 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get suppOverviewLimit => 'Tageslimit';
+
+  @override
+  String get suppRecommendationRegion => 'Land auswählen';
+
+  @override
+  String get suppRecommendationRegionHelp =>
+      'Für welche Region soll die Empfehlung gelten? Es erfolgt keine automatische Standortbestimmung.';
+
+  @override
+  String get suppRecommendationAdult =>
+      'Ich bestätige, dass ich volljährig bin.';
+
+  @override
+  String get suppBasisConfirmTitle => 'Mengenbasis bestätigen';
+
+  @override
+  String get suppBasisConfirmHelp =>
+      'Sind deine bisherigen Mengen und Ziele auf derselben Grundlage erfasst? Die bestehenden Werte werden nicht umgerechnet. Wenn nicht, brich ab.';
 }

@@ -101,6 +101,7 @@ class SupplementLocalDataSource {
               db.SupplementSettingsHistoryCompanion.insert(
                 supplementId: existing.id,
                 dose: existing.dose,
+                unit: drift.Value(existing.unit),
                 isTracked: drift.Value(existing.isTracked),
                 isInOverview: drift.Value(existing.isInOverview),
                 dailyGoal: drift.Value(existing.dailyGoal),
@@ -134,6 +135,7 @@ class SupplementLocalDataSource {
             db.SupplementSettingsHistoryCompanion.insert(
               supplementId: existing.id,
               dose: s.defaultDose,
+              unit: drift.Value(s.unit),
               isTracked: drift.Value(s.isTracked),
               isInOverview: drift.Value(s.isInOverview),
               dailyGoal: drift.Value(s.dailyGoal),
@@ -185,7 +187,7 @@ class SupplementLocalDataSource {
         id: log.localId,
         supplementId: s.localId,
         dose: log.amount,
-        unit: s.unit,
+        unit: log.unit ?? s.unit,
         timestamp: log.takenAt,
         sourceFoodEntryId: n?.localId,
         sourceFluidEntryId: f?.localId,
@@ -227,7 +229,7 @@ class SupplementLocalDataSource {
           id: log.localId,
           supplementId: s.localId,
           dose: log.amount,
-          unit: s.unit,
+          unit: log.unit ?? s.unit,
           timestamp: log.takenAt,
           sourceFoodEntryId: n?.localId,
           sourceFluidEntryId: f?.localId,
@@ -283,7 +285,7 @@ class SupplementLocalDataSource {
             id: s.localId,
             name: s.name,
             defaultDose: h.dose,
-            unit: s.unit,
+            unit: h.unit ?? s.unit,
             dailyGoal: h.dailyGoal,
             dailyLimit: h.dailyLimit,
             code: s.code,
@@ -363,7 +365,7 @@ class SupplementLocalDataSource {
               id: s.localId,
               name: s.name,
               defaultDose: h.dose,
-              unit: s.unit,
+              unit: h.unit ?? s.unit,
               dailyGoal: h.dailyGoal,
               dailyLimit: h.dailyLimit,
               code: s.code,
@@ -402,6 +404,7 @@ class SupplementLocalDataSource {
     required double dose,
     DateTime? takenAt,
     String? sourceNutritionLogId,
+    String? unit,
   }) async {
     final s = await (dbInstance.select(
       dbInstance.supplements,
@@ -413,6 +416,7 @@ class SupplementLocalDataSource {
             db.SupplementLogsCompanion.insert(
               supplementId: s.id,
               amount: dose,
+              unit: drift.Value(unit ?? s.unit),
               takenAt: takenAt ?? DateTime.now(),
               sourceNutritionLogId: drift.Value(sourceNutritionLogId),
             ),
@@ -448,6 +452,7 @@ class SupplementLocalDataSource {
     await logSupplement(
       supplementId: log.supplementId,
       dose: log.dose,
+      unit: log.unit,
       takenAt: log.timestamp,
       sourceNutritionLogId: sourceNutritionLogUuid,
     );
@@ -587,7 +592,7 @@ class SupplementLocalDataSource {
         id: log.localId,
         supplementId: s.localId,
         dose: log.amount,
-        unit: s.unit,
+        unit: log.unit ?? s.unit,
         timestamp: log.takenAt,
       );
     }).toList();

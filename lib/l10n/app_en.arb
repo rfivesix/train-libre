@@ -4828,5 +4828,10 @@
   "suppAdviceUnknown": "There is not enough information to classify this substance. Consult a medical professional before use.",
   "suppExtraSettings": "Additional settings",
   "suppOverviewGoal": "Daily goal",
-  "suppOverviewLimit": "Daily limit"
+  "suppOverviewLimit": "Daily limit",
+  "suppRecommendationRegion": "Select country",
+  "suppRecommendationRegionHelp": "Which country should the recommendation apply to? Your location is not detected automatically.",
+  "suppRecommendationAdult": "I confirm that I am an adult.",
+  "suppBasisConfirmTitle": "Confirm quantity basis",
+  "suppBasisConfirmHelp": "Were your existing amounts and goals recorded on the same basis? Existing values will not be converted. If not, cancel."
 }

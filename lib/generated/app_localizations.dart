@@ -18856,6 +18856,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Daily limit'**
   String get suppOverviewLimit;
+
+  /// No description provided for @suppRecommendationRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Select country'**
+  String get suppRecommendationRegion;
+
+  /// No description provided for @suppRecommendationRegionHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Which country should the recommendation apply to? Your location is not detected automatically.'**
+  String get suppRecommendationRegionHelp;
+
+  /// No description provided for @suppRecommendationAdult.
+  ///
+  /// In en, this message translates to:
+  /// **'I confirm that I am an adult.'**
+  String get suppRecommendationAdult;
+
+  /// No description provided for @suppBasisConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm quantity basis'**
+  String get suppBasisConfirmTitle;
+
+  /// No description provided for @suppBasisConfirmHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Were your existing amounts and goals recorded on the same basis? Existing values will not be converted. If not, cancel.'**
+  String get suppBasisConfirmHelp;
 }
 
 class _AppLocalizationsDelegate

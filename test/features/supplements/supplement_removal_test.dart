@@ -49,7 +49,9 @@ void main() {
       expect(historical.single.supplementId, id);
       expect(historical.single.dose, 80);
       final day = await source.getSupplementsForDate(time);
-      expect(day.firstWhere((s) => s.id == id).isTracked, isFalse);
+      expect(day.firstWhere((s) => s.id == id).isTracked, isTrue);
+      final currentDay = await source.getSupplementsForDate(DateTime.now());
+      expect(currentDay.firstWhere((s) => s.id == id).isTracked, isFalse);
       final state = CalculateDailyNutritionUseCase().execute(
         goals: null,
         targetSugar: 0,
@@ -106,5 +108,42 @@ void main() {
     ).getAllSupplements()).single;
     expect(migrated.id, id);
     expect(migrated.isInOverview, isTrue);
+  });
+
+  test('version 56 migration preserves the existing log unit', () async {
+    final directory = await Directory.systemTemp.createTemp(
+      'supplement-unit-migration-',
+    );
+    addTearDown(() => directory.delete(recursive: true));
+    final file = File('${directory.path}/db.sqlite');
+    final before = AppDatabase(NativeDatabase(file));
+    final source = SupplementLocalDataSource(before);
+    final id = await source.insertSupplement(
+      model.Supplement(name: 'Test', defaultDose: 2, unit: 'g'),
+    );
+    final time = DateTime.now();
+    await source.insertSupplementLog(
+      model.SupplementLog(
+        supplementId: id,
+        dose: 2,
+        unit: 'g',
+        timestamp: time,
+      ),
+    );
+    await before.customStatement(
+      'ALTER TABLE supplement_logs DROP COLUMN unit',
+    );
+    await before.customStatement(
+      'ALTER TABLE supplement_settings_history DROP COLUMN unit',
+    );
+    await before.customStatement('PRAGMA user_version = 56');
+    await before.close();
+    final after = AppDatabase(NativeDatabase(file));
+    addTearDown(after.close);
+    final log = (await SupplementLocalDataSource(
+      after,
+    ).getSupplementLogsForDate(time)).single;
+    expect(log.dose, 2);
+    expect(log.unit, 'g');
   });
 }

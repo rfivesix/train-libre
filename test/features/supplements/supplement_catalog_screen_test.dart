@@ -33,6 +33,55 @@ class FakeRepository implements SupplementRepository {
 }
 
 void main() {
+  testWidgets('probiotics preserves serving units when added', (tester) async {
+    final repository = FakeRepository();
+    final catalog = SupplementCatalog(
+      fileProvider: () async => File('assets/db/opensupplementdb.sqlite'),
+      get: (_) async => http.Response('', 503),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SupplementCatalogScreen(repository: repository, catalog: catalog),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'probiotics');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Probiotics'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Add'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(repository.supplements.single.unit, 'unit');
+  });
+  testWidgets('editing preserves an unfamiliar existing unit', (tester) async {
+    final repository = FakeRepository();
+    final supplement = Supplement(
+      id: 3,
+      name: 'Existing',
+      defaultDose: 2,
+      unit: 'capsule',
+    );
+    repository.supplements.add(supplement);
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: CreateSupplementScreen(
+          supplementToEdit: supplement,
+          repository: repository,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(repository.supplements.single.unit, 'capsule');
+    expect(repository.supplements.single.defaultDose, 2);
+  });
   testWidgets('removes a custom supplement with swipe without deleting it', (
     tester,
   ) async {
@@ -379,4 +428,265 @@ void main() {
     expect(find.text('MY SUPPLEMENT'), findsOneWidget);
     expect(find.text('Add'), findsNothing);
   });
+
+  testWidgets('fish oil displays product-vs-active guidance and parent link', (
+    tester,
+  ) async {
+    final catalog = SupplementCatalog(
+      fileProvider: () async => File('assets/db/opensupplementdb.sqlite'),
+      get: (_) async => http.Response('', 503),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: SupplementCatalogScreen(
+          repository: FakeRepository(),
+          catalog: catalog,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'fish oil');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Fish Oil'));
+    await tester.pumpAndSettle();
+    expect(
+      find.textContaining('1,000 mg of fish oil is not 1,000 mg of EPA + DHA'),
+      findsOneWidget,
+    );
+    await tester.scrollUntilVisible(
+      find.text('Omega-3 Fatty Acids (EPA & DHA)'),
+      500,
+      scrollable: find.byType(Scrollable).last,
+    );
+    expect(find.text('Omega-3 Fatty Acids (EPA & DHA)'), findsOneWidget);
+  });
+
+  testWidgets(
+    'vitamin D3 opens add form with mcg unit and zero unreviewed default',
+    (tester) async {
+      final repository = FakeRepository();
+      final catalog = SupplementCatalog(
+        fileProvider: () async => File('assets/db/opensupplementdb.sqlite'),
+        get: (_) async => http.Response('', 503),
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: SupplementCatalogScreen(
+            repository: repository,
+            catalog: catalog,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'cholecalciferol');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Vitamin D3 (Cholecalciferol)'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Add'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.text('mcg'), findsOneWidget);
+      expect(
+        find.textContaining('1 mcg cholecalciferol equals 40 IU'),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+      expect(repository.supplements.single.code, 'opensupplementdb:vitamin-d3');
+      expect(repository.supplements.single.unit, 'mcg');
+      expect(repository.supplements.single.defaultDose, 0.0);
+    },
+  );
+
+  testWidgets(
+    'linking zinc surfaces confirmed quantity basis and preserves saved values',
+    (tester) async {
+      final repository = FakeRepository();
+      repository.supplements.add(
+        Supplement(
+          id: 11,
+          name: 'My Zinc Bisglycinate',
+          defaultDose: 15,
+          unit: 'mg',
+          dailyGoal: 15,
+          dailyLimit: 25,
+          notes: 'With dinner',
+        ),
+      );
+      final catalog = SupplementCatalog(
+        fileProvider: () async => File('assets/db/opensupplementdb.sqlite'),
+        get: (_) async => http.Response('', 503),
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: SupplementCatalogScreen(
+            repository: repository,
+            catalog: catalog,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'zinc');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Zinc'));
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining('Always log elemental zinc (mg)'),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Link an existing supplement'));
+      await tester.pumpAndSettle();
+      expect(find.text('15 mg • Elemental zinc'), findsOneWidget);
+      await tester.tap(find.text('My Zinc Bisglycinate'));
+      await tester.pumpAndSettle();
+      expect(find.text('Confirm quantity basis'), findsOneWidget);
+      await tester.tap(find.text('Confirm'));
+      await tester.pumpAndSettle();
+      final saved = repository.supplements.single;
+      expect(saved.code, 'opensupplementdb:zinc');
+      expect(saved.defaultDose, 15);
+      expect(saved.dailyGoal, 15);
+      expect(saved.dailyLimit, 25);
+      expect(saved.notes, 'With dinner');
+      // Editing a linked supplement also passes trackingBasisNote.
+      await tester.tap(find.text('MY SUPPLEMENT'));
+      await tester.pumpAndSettle();
+      expect(find.byType(CreateSupplementScreen), findsOneWidget);
+      expect(find.textContaining('Elemental zinc:'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'batch 2 entries ashwagandha and bcaa render basis and regulatory context',
+    (tester) async {
+      final catalog = SupplementCatalog(
+        fileProvider: () async => File('assets/db/opensupplementdb.sqlite'),
+        get: (_) async => http.Response('', 503),
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: SupplementCatalogScreen(
+            repository: FakeRepository(),
+            catalog: catalog,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'ashwagandha');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Ashwagandha'));
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('law_prohibition_notice')),
+        findsOneWidget,
+      );
+      expect(find.textContaining('Denmark: Prohibited'), findsOneWidget);
+      expect(
+        find.textContaining('raw root powder mass is NOT equivalent'),
+        findsOneWidget,
+      );
+      await tester.scrollUntilVisible(
+        find.textContaining('2–12 weeks after starting use'),
+        400,
+        scrollable: find.byType(Scrollable).last,
+      );
+      expect(
+        find.text(
+          'Idiosyncratic liver injury (DILI/HILI), thyrotoxicosis, and contraindicated groups',
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining('2–12 weeks after starting use'),
+        findsOneWidget,
+      );
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'bcaa');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('BCAA (Branched-Chain Amino Acids)'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Log active BCAA weight'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'batch 3 entries melatonin, iron, and probiotics preserve safety boundaries and tracking basis',
+    (tester) async {
+      final repository = FakeRepository();
+      final catalog = SupplementCatalog(
+        fileProvider: () async => File('assets/db/opensupplementdb.sqlite'),
+        get: (_) async => http.Response('', 503),
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: SupplementCatalogScreen(
+            repository: repository,
+            catalog: catalog,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'melatonin');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Melatonin'));
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('law_prohibition_notice')),
+        findsNothing,
+      );
+      await tester.scrollUntilVisible(
+        find.textContaining('+530% from 2012–2021'),
+        400,
+        scrollable: find.byType(Scrollable).last,
+      );
+      expect(
+        find.text(
+          'Next-day impairment, pediatric poisonings, hypothermia, and glycemic impairment',
+        ),
+        findsOneWidget,
+      );
+      expect(find.textContaining('+530% from 2012–2021'), findsOneWidget);
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'probiotics');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Probiotics'));
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining('NOT one interchangeable substance'),
+        findsOneWidget,
+      );
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'iron');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Iron'));
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining('ALWAYS log elemental iron (mg Fe)'),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Add'));
+      await tester.pumpAndSettle();
+      expect(find.byType(CreateSupplementScreen), findsOneWidget);
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+      expect(repository.supplements.single.code, 'opensupplementdb:iron');
+      expect(repository.supplements.single.unit, 'mg');
+      expect(repository.supplements.single.defaultDose, 0.0);
+    },
+  );
 }

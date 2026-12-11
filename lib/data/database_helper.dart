@@ -255,6 +255,7 @@ class DatabaseHelper {
           db.SupplementLogsCompanion.insert(
             supplementId: l.supplementId.toString(),
             amount: l.dose,
+            unit: drift.Value(l.unit),
             takenAt: l.timestamp,
           ),
           mode: drift.InsertMode.insertOrReplace,

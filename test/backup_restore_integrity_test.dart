@@ -322,36 +322,50 @@ void main() {
       },
     );
 
-    test('deleted plan and its linked workout survive backup restore', () async {
-      final plans = ManualTrainingPlanRepository(database: db);
-      final planId = await plans.createPlan(
-        name: 'Archived plan',
-        kind: TrainingPlanKind.sequence,
-        days: const [
-          TrainingPlanDay(routineSnapshot: {'name': 'Push', 'exercises': <Object>[]}),
-        ],
-      );
-      final today = DateTime.now();
-      final plan = (await plans.activePlan())!;
-      final day = (await plans.calendar(planId, today, today)).single;
-      final started = await plans.start(plan, day);
-      await (db.update(db.workoutLogs)..where((t) => t.id.equals(started.log.id))).write(
-        WorkoutLogsCompanion(status: const drift.Value('completed'), endTime: drift.Value(today)),
-      );
-      await plans.reconcileWorkout(started.log.localId);
-      await plans.deletePlan(planId);
-      final payload = await backupManager.generateBackupPayloadForTesting();
-      expect(await backupManager.importBackupPayloadForTesting(payload), isTrue);
-      expect(await plans.allPlans(), isEmpty);
-      final restored = (await plans.diaryDay(today))!;
-      expect(restored.$3, isTrue);
-      expect(restored.$2.status, PlannedDayStatus.partial);
-      expect(restored.$2.workoutLogId, isNotNull);
-      final log = await (db.select(db.workoutLogs)
-            ..where((t) => t.localId.equals(restored.$2.workoutLogId!)))
-          .getSingle();
-      expect(log.routineNameSnapshot, 'Push');
-    });
+    test(
+      'deleted plan and its linked workout survive backup restore',
+      () async {
+        final plans = ManualTrainingPlanRepository(database: db);
+        final planId = await plans.createPlan(
+          name: 'Archived plan',
+          kind: TrainingPlanKind.sequence,
+          days: const [
+            TrainingPlanDay(
+              routineSnapshot: {'name': 'Push', 'exercises': <Object>[]},
+            ),
+          ],
+        );
+        final today = DateTime.now();
+        final plan = (await plans.activePlan())!;
+        final day = (await plans.calendar(planId, today, today)).single;
+        final started = await plans.start(plan, day);
+        await (db.update(
+          db.workoutLogs,
+        )..where((t) => t.id.equals(started.log.id))).write(
+          WorkoutLogsCompanion(
+            status: const drift.Value('completed'),
+            endTime: drift.Value(today),
+          ),
+        );
+        await plans.reconcileWorkout(started.log.localId);
+        await plans.deletePlan(planId);
+        final payload = await backupManager.generateBackupPayloadForTesting();
+        expect(
+          await backupManager.importBackupPayloadForTesting(payload),
+          isTrue,
+        );
+        expect(await plans.allPlans(), isEmpty);
+        final restored = (await plans.diaryDay(today))!;
+        expect(restored.$3, isTrue);
+        expect(restored.$2.status, PlannedDayStatus.partial);
+        expect(restored.$2.workoutLogId, isNotNull);
+        final log =
+            await (db.select(db.workoutLogs)
+                  ..where((t) => t.localId.equals(restored.$2.workoutLogId!)))
+                .getSingle();
+        expect(log.routineNameSnapshot, 'Push');
+      },
+    );
 
     test('meal templates, nutrition entries and incomplete days survive backup restore', () async {
       final day = DateTime(2026, 4, 1);
@@ -1277,6 +1291,7 @@ void main() {
             'dailyGoal': '4.0',
             'dailyLimit': '9.5',
             'schedule': '{"kind":"daily"}',
+            'unit': 'g',
             'createdAt': '2026-03-06T10:00:00.000Z',
           },
         ],
@@ -1309,6 +1324,7 @@ void main() {
       expect(rows.first.dailyGoal, closeTo(4.0, 0.0001));
       expect(rows.first.dailyLimit, closeTo(9.5, 0.0001));
       expect(rows.first.schedule, '{"kind":"daily"}');
+      expect(rows.first.unit, 'g');
     });
 
     test('malformed health segments are skipped during restore', () async {

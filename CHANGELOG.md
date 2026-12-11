@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [1.8.0-beta.1] - 2026-12-02
 
 ### Added
+- Expanded the bundled OpenSupplementDB catalog to 40 entries, including vitamins and minerals, amino acids, botanical supplements, melatonin, and probiotics, with source-linked evidence, safety information, and substance-specific tracking bases. Catalog text remains AI-generated and unreviewed.
+- Added data-driven supplement recommendation templates with clinical and legal review gates, explicit country and adult confirmation where applicable, and support for daily, weekday, interval, and as-needed schedules. Unreviewed templates remain inactive.
 - Added rfivesix's five-day Arnold / Upper Lower plan to the Discover library, including its set targets, rest periods, and five-minute rowing warm-ups at intensity 5.
 - Added a routine folder system in the Workout Hub: a 2x2 Start grid with a `New Folder` action, a glass bottom sheet for creating and renaming folders with empty/duplicate name validation, smoothly animated collapsible folder sections with vertical menus above `My Routines`, dashed `Add Routine` slots inside empty folders, cross-folder and intra-folder drag-and-drop reordering, safe folder deletion moving routines back to `My Routines`, and full backup/restore persistence (Drift schema v54).
 - Added privacy-limited telemetry for curated training library views and saves, training plan deletion, and AI assistant data-access requests and draft outcomes.
@@ -22,6 +24,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Added ongoing-symptom actions and a filterable wellbeing history, plus local backup and restore, database migration, translations and a user guide.
 
 ### Changed
+- Show product and active-ingredient quantity guidance in supplement details and editing, and require confirmation of the quantity basis before linking an existing personal supplement.
+- Added microgram and serving units to supplement tracking and preserve unfamiliar existing units instead of silently interpreting them as milligrams.
+- Highlight applicable jurisdiction-specific prohibitions and expand relevant safety information in supplement details.
 - Refined hub and diary UI polish: switched Diary protocol meal/fluid add icons to `LucideIcons.plus`, aligned the Workout Hub Start 2x2 grid with the Statistics Hub `AppCardGrid` spacing and compact card padding with updated Lucide icons (`plus`, `notepad_text`, `notepad_text_dashed`, `folder_plus_corner`), and aligned the Nutrition Hub Supplement Tracker navigation card and recipe cards' spacing, padding, and menu icon styling with the Workout Hub routine cards.
 - Updated the feedback screen with an expanding note, settings-style section switches, a live optional preview and immediately available sharing actions; direct sending is shown only when telemetry is enabled. Updated the privacy policy version to 1.10.
 - Overhauled the offline curated training library (`curated_programs.dart` and `CuratedRoutinePreview`) with 6 evidence-based training plans (2-day Minimalist Full Body, 3-day Full Body Foundations, 3-day Dumbbell Home, 4-day Upper/Lower, 5-day Upper/Lower/PPL hybrid, and 6-day Push/Pull/Legs) and 23 descriptively named routines (`Full Body · Squat & Bench`, `Upper · Bench & Rows`, `Push · Chest & Triceps`, etc.) featuring non-redundant exercise selection, realistic warm-ups, differentiated RIR targets (1–2 RIR), stretched-position coverage, and concise per-exercise coaching cues displayed in both previews and saved routines.
@@ -40,6 +45,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Updated Flutter dependency versions and generated documentation navigation.
 
 ### Fixed
+- Preserve the original unit for supplement logs and historical settings across later unit changes, backups, and restores; convert compatible units when calculating daily totals and retain the original unit when editing a historical entry. Existing records migrate using their currently stored supplement unit.
+- Protect installed supplement catalogs from older updates and validate bundled replacements before installation.
+- Harden supplement database migrations against already-present columns and update history tests to preserve past tracking states.
 - Removed personal weight targets from the Discover training plan, while keeping 0 kg of added weight for pull-ups.
 - Restored structured PostHog feedback fields, including the selected user note, complete diagnostics and performance metrics from the reviewed preview.
 - Fixed direct feedback submissions rejected by PostHog because the request omitted its required creation timestamp.

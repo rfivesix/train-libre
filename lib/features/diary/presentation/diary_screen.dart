@@ -514,7 +514,20 @@ class DiaryScreenState extends State<_DiaryScreenContent> {
       title: l10n.editSupplementLogTitle,
       contentBuilder: (ctx, close) {
         return LogSupplementDoseBody(
-          supplement: supplement,
+          supplement: Supplement(
+            id: supplement.id,
+            code: supplement.code,
+            name: supplement.name,
+            defaultDose: supplement.defaultDose,
+            unit: log.unit,
+            dailyGoal: supplement.dailyGoal,
+            dailyLimit: supplement.dailyLimit,
+            notes: supplement.notes,
+            isBuiltin: supplement.isBuiltin,
+            isTracked: supplement.isTracked,
+            isInOverview: supplement.isInOverview,
+            schedule: supplement.schedule,
+          ),
           initialDose: log.dose,
           initialTimestamp: log.timestamp,
           primaryLabel: l10n.save,
