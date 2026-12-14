@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [1.8.0-beta.1] - 2026-12-02
 
 ### Added
+- Adaptive drink logging glass bottom menu with 11 beverage presets plus custom drinks, pill-shaped serving chips (including 20/40 ml shots for spirits), integrated full-width +/- volume steppers, colorful `NutritionMetricGrid` calorie/sugar/caffeine/alcohol previews, BLS catalog linking, and a dynamic submit button showing the selected drink icon and volume.
+- Local diary reminders (water behind-pace nudges, evening missing-food reminder, morning weigh-in, evening protein check) with global quiet hours, schedule conflict hints, Android boot/scheduled notification receivers, and automatic rescheduling on diary or goal updates.
+- In-place exercise replacement (`Replace exercise`) in the live workout exercise menu, preserving existing sets, entered values, rest settings, and workout notes while recording `substitutedForExerciseId`.
+- Confirmation prompt before saving a manually entered body weight that differs by more than 15% from a measurement within the past 30 days.
+- Local "Often paired with" snackbar shortcut after logging foods based on co-occurrence history.
 - Expanded the bundled OpenSupplementDB catalog to 40 entries, including vitamins and minerals, amino acids, botanical supplements, melatonin, and probiotics, with source-linked evidence, safety information, and substance-specific tracking bases. Catalog text remains AI-generated and unreviewed.
 - Added data-driven supplement recommendation templates with clinical and legal review gates, explicit country and adult confirmation where applicable, and support for daily, weekday, interval, and as-needed schedules. Unreviewed templates remain inactive.
 - Added rfivesix's five-day Arnold / Upper Lower plan to the Discover library, including its set targets, rest periods, and five-minute rowing warm-ups at intensity 5.
@@ -24,6 +29,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Added ongoing-symptom actions and a filterable wellbeing history, plus local backup and restore, database migration, translations and a user guide.
 
 ### Changed
+- Renamed the `AddFoodScreen` "Recent" tab to "Relevance" and ranked foods locally using meal type, time of day, weekday, frequency, and co-occurrence patterns with recency fallback.
+- Unified food quantity logging across the diary, global quick-add, barcode scanner, and AI capture flows with last-logged portion defaults, quick-amount pill chips for both grams and liquids, integrated full-width +/- steppers, live 4-macro previews (`NutritionMetricGrid`), live calories on the submit button, and closed keyboard on open.
+- Updated the AI Settings API key field to keep saved keys out of the text field and display a persistent saved hint ("Saved. Leave blank to keep.") while keeping new input obscured.
 - Redesigned the Supplement Tracker as a searchable stack and catalog on one screen, with direct add and edit actions, glass setup sheets, weekday chips, optional on-demand tracking, and confirmation before removing an item from the stack.
 - Aligned supplement search and filters with the exercise catalog: dietary supplements are shown by default, other substance categories require an explicit filter change, and the search can be cleared while dismissing the keyboard.
 - Refined Supplement Tracker card spacing, empty search states, and the scroll indicator.
@@ -48,6 +56,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Updated Flutter dependency versions and generated documentation navigation.
 
 ### Fixed
+- Fixed `DiaryLocalDataSource.hasWeightMeasurementForDate` to query the Drift `measurements` table columns (`type`, `date`).
 - Balanced the spacing around the pending weekly review card in the diary.
 - Preserve the original unit for supplement logs and historical settings across later unit changes, backups, and restores; convert compatible units when calculating daily totals and retain the original unit when editing a historical entry. Existing records migrate using their currently stored supplement unit.
 - Protect installed supplement catalogs from older updates and validate bundled replacements before installation.

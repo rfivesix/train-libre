@@ -17,11 +17,8 @@ import '../../../data/database_helper.dart';
 import '../../workout/data/sources/workout_local_data_source.dart';
 import '../../diary/presentation/dialogs/fluid_dialog_content.dart';
 import '../../supplements/presentation/dialogs/log_supplement_menu.dart';
-import '../../diary/presentation/dialogs/quantity_dialog_content.dart';
+import '../../diary/presentation/dialogs/quantity_log_flow.dart';
 import '../../../generated/app_localizations.dart';
-import '../../diary/domain/models/food_entry.dart';
-import '../../diary/domain/models/fluid_entry.dart';
-import '../../diary/domain/models/food_item.dart';
 import '../../workout/domain/models/routine.dart';
 import '../../supplements/domain/models/supplement.dart';
 import '../../supplements/domain/models/supplement_log.dart';
@@ -48,7 +45,6 @@ import '../../../services/profile_service.dart';
 import '../../steps/data/steps_aggregation_repository.dart';
 import '../../../services/haptic_feedback_service.dart';
 import '../../../services/theme_service.dart';
-import '../../../services/base_food_language_service.dart';
 import '../../workout/presentation/live_workout_view_model.dart';
 import '../../whats_new/data/whats_new_service.dart';
 import '../../whats_new/data/ai_assistant_update_intro_service.dart';
@@ -242,6 +238,9 @@ class _MainScreenState extends State<MainScreen>
         .resolve(payload);
     if (!mounted) return;
     switch (destination) {
+      case DiaryNotificationDestination():
+        _onNavigationTapped(0);
+        return;
       case WorkoutPlanNotificationDestination():
         _onNavigationTapped(1);
         await Navigator.of(context)
@@ -536,47 +535,18 @@ class _MainScreenState extends State<MainScreen>
         final fallbackMealType =
             MealTypeTimeExtension.fromCurrentTime().toMealTypeKey;
 
-        final result = await _showQuantityMenu(
-          foodItem,
-          initialDate: targetDate,
-          initialMealType: fallbackMealType,
-        );
-
-        if (result == null || !mounted) return;
-
-        final int quantity = result.quantity;
-        final DateTime timestamp = result.timestamp;
-        final String mealType = result.mealType;
-        final bool isLiquid = result.isLiquid;
-
-        final newFoodEntry = FoodEntry(
-          barcode: foodItem.barcode,
-          timestamp: timestamp,
-          quantityInGrams: quantity,
-          mealType: mealType,
-        );
-
         try {
-          final newFoodEntryId = await DatabaseHelper.instance.insertFoodEntry(
-            newFoodEntry,
-            telemetrySource: 'barcode_scanner',
+          final saved = await logFoodItemWithQuantity(
+            context,
+            foodItem,
+            initialDate: targetDate,
+            initialMealType: fallbackMealType,
+            telemetrySource: FoodLogSource.barcodeScan,
+            onCompanionLogged: () {
+              if (mounted) unawaited(_refreshHomeScreen());
+            },
           );
-          HapticFeedbackService.instance.confirmationFeedback();
-
-          if (isLiquid) {
-            final newFluidEntry = FluidEntry(
-              timestamp: timestamp,
-              quantityInMl: quantity,
-              name: foodItem.name,
-              kcal: (foodItem.calories / 100 * quantity).round(),
-              sugarPer100ml: result.sugarPer100ml,
-              carbsPer100ml: result.sugarPer100ml,
-              caffeinePer100ml: result.caffeinePer100ml,
-              linkedFoodEntryId: newFoodEntryId,
-            );
-            await DatabaseHelper.instance.insertFluidEntry(newFluidEntry);
-          }
-          _refreshHomeScreen();
+          if (saved && mounted) await _refreshHomeScreen();
         } catch (e, stack) {
           // The bare word "Error" gave no way to tell a failed write from a
           // failed lookup; the message is what makes a report actionable.
@@ -964,64 +934,18 @@ class _MainScreenState extends State<MainScreen>
     final selectedFoodItem = addFoodResult.selectedFoodItem;
     if (selectedFoodItem == null) return;
 
-    // FIX: Pass date and dynamic meal type.
-    final result = await _showQuantityMenu(
-      selectedFoodItem,
-      initialDate: targetDate,
-      initialMealType: fallbackMealType,
-    );
-
-    if (result == null || !mounted) return;
-
-    final int quantity = result.quantity;
-    final DateTime timestamp =
-        result.timestamp; // This now comes correctly from the dialog.
-    final String mealType = result.mealType;
-    final bool isLiquid = result.isLiquid;
-    final double? caffeinePer100 = result.caffeinePer100ml;
-
-    // ... (remaining logic: insertFoodEntry, insertFluidEntry, etc. stays the same) ...
-    // The timestamp here is already correct because it comes from the dialog,
-    // initialized with targetDate.
-
-    final newFoodEntry = FoodEntry(
-      barcode: selectedFoodItem.barcode,
-      timestamp: timestamp,
-      quantityInGrams: quantity,
-      mealType: mealType,
-    );
-
     try {
-      final newFoodEntryId = await DatabaseHelper.instance.insertFoodEntry(
-        newFoodEntry,
+      final saved = await logFoodItemWithQuantity(
+        context,
+        selectedFoodItem,
+        initialDate: targetDate,
+        initialMealType: fallbackMealType,
         telemetrySource: addFoodResult.source,
+        onCompanionLogged: () {
+          if (mounted) unawaited(_refreshHomeScreen());
+        },
       );
-      HapticFeedbackService.instance.confirmationFeedback();
-
-      if (isLiquid) {
-        // ... insertFluidEntry with timestamp ...
-        final newFluidEntry = FluidEntry(
-          timestamp: timestamp,
-          quantityInMl: quantity,
-          name: selectedFoodItem.name,
-          kcal: (selectedFoodItem.calories / 100 * quantity).round(),
-          sugarPer100ml: result.sugarPer100ml,
-          carbsPer100ml: result.sugarPer100ml,
-          caffeinePer100ml: result.caffeinePer100ml,
-          linkedFoodEntryId: newFoodEntryId,
-        );
-        await DatabaseHelper.instance.insertFluidEntry(newFluidEntry);
-      }
-
-      if (isLiquid && caffeinePer100 != null && caffeinePer100 > 0) {
-        // ... logCaffeineDose ...
-        final totalCaffeine = (caffeinePer100 / 100.0) * quantity;
-        await _logCaffeineDose(
-          totalCaffeine,
-          timestamp,
-          foodEntryId: newFoodEntryId,
-        );
-      }
+      if (saved && mounted) await _refreshHomeScreen();
     } catch (e, stack) {
       debugPrint('[Diary] food log failed: $e\n$stack');
       if (mounted) {
@@ -1032,224 +956,17 @@ class _MainScreenState extends State<MainScreen>
           ),
         );
       }
-    } finally {
-      _refreshHomeScreen();
     }
   }
 
   Future<void> _showAddFluidMenu() async {
-    final l10n = AppLocalizations.of(context)!;
-    final key = GlobalKey<FluidDialogContentState>();
-    final targetDate = _currentActiveDate; // <--- FIX
-
-    await showGlassBottomMenu(
-      context: context,
-      title: l10n.add_liquid_title,
-      contentBuilder: (ctx, close) {
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            FluidDialogContent(
-              key: key,
-              initialTimestamp: targetDate.withCurrentTime,
-            ),
-            const SizedBox(height: DesignConstants.spacingM),
-            Row(
-              children: [
-                Expanded(
-                  child: AppButton.secondary(
-                    onPressed: close,
-                    label: l10n.cancel,
-                    tooltip: l10n.cancel,
-                  ),
-                ),
-                const SizedBox(width: DesignConstants.spacingM),
-                Expanded(
-                  child: AppButton.primary(
-                    onPressed: () async {
-                      final state = key.currentState;
-                      if (state == null) return;
-                      final quantity = state.quantityInMl;
-                      if (quantity == null || quantity <= 0) return;
-
-                      final name = state.nameText;
-                      final sugarPer100ml = double.tryParse(
-                        state.sugarText.replaceAll(',', '.'),
-                      );
-                      final caffeinePer100ml = double.tryParse(
-                        state.caffeineText.replaceAll(',', '.'),
-                      );
-                      final kcal = (sugarPer100ml != null)
-                          ? ((sugarPer100ml / 100) * quantity * 4).round()
-                          : null;
-
-                      final newEntry = FluidEntry(
-                        timestamp: state.selectedDateTime,
-                        quantityInMl: quantity,
-                        name: name,
-                        kcal: kcal,
-                        sugarPer100ml: sugarPer100ml,
-                        carbsPer100ml: sugarPer100ml,
-                        caffeinePer100ml: caffeinePer100ml,
-                      );
-
-                      try {
-                        final newId = await DatabaseHelper.instance
-                            .insertFluidEntry(newEntry);
-                        HapticFeedbackService.instance.confirmationFeedback();
-
-                        if (caffeinePer100ml != null && caffeinePer100ml > 0) {
-                          final totalCaffeine =
-                              (caffeinePer100ml / 100.0) * quantity;
-                          await _logCaffeineDose(
-                            totalCaffeine,
-                            state.selectedDateTime,
-                            fluidEntryId: newId,
-                          );
-                        }
-                      } catch (e) {
-                        if (mounted) {
-                          ScaffoldMessenger.of(
-                            context,
-                          ).showSnackBar(SnackBar(content: Text(l10n.error)));
-                        }
-                      } finally {
-                        close();
-                        await _refreshDiaryForActiveDate(queueIfInFlight: true);
-                      }
-                    },
-                    label: l10n.add_button,
-                    tooltip: l10n.add_button,
-                  ),
-                ),
-              ],
-            ),
-          ],
-        );
-      },
+    final logged = await showDrinkMenu(
+      context,
+      timestamp: _currentActiveDate.withCurrentTime,
     );
-  }
-
-  Future<void> _logCaffeineDose(
-    double doseMg,
-    DateTime timestamp, {
-    int? foodEntryId,
-    int? fluidEntryId,
-  }) async {
-    if (doseMg <= 0) return;
-
-    final supplements = await DatabaseHelper.instance.getAllSupplements();
-    Supplement? caffeineSupplement;
-    for (final s in supplements) {
-      if (s.isCaffeine) {
-        caffeineSupplement = s;
-        break;
-      }
+    if (mounted && logged) {
+      await _refreshDiaryForActiveDate(queueIfInFlight: true);
     }
-
-    if (caffeineSupplement?.id == null) return;
-
-    await DatabaseHelper.instance.insertSupplementLog(
-      SupplementLog(
-        supplementId: caffeineSupplement!.id!,
-        dose: doseMg,
-        unit: 'mg',
-        timestamp: timestamp,
-        sourceFoodEntryId: foodEntryId,
-        sourceFluidEntryId: fluidEntryId,
-      ),
-    );
-  }
-
-  Future<
-    ({
-      int quantity,
-      DateTime timestamp,
-      String mealType,
-      bool isLiquid,
-      double? sugarPer100ml,
-      double? caffeinePer100ml,
-    })?
-  >
-  _showQuantityMenu(
-    FoodItem item, {
-    DateTime? initialDate, // <--- New parameter
-    String? initialMealType,
-  }) async {
-    final l10n = AppLocalizations.of(context)!;
-    final GlobalKey<QuantityDialogContentState> dialogStateKey = GlobalKey();
-
-    return showGlassBottomMenu(
-      context: context,
-      title: () {
-        final themeService = Provider.of<ThemeService>(context, listen: false);
-        final baseFoodLang = BaseFoodLanguageService.resolveLanguageCode(
-          choice: themeService.baseFoodLanguage,
-          context: context,
-        );
-        return item.source == FoodItemSource.base
-            ? item.getLocalizedName(context, languageCode: baseFoodLang)
-            : item.getLocalizedName(context);
-      }(),
-      contentBuilder: (ctx, close) {
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            QuantityDialogContent(
-              key: dialogStateKey,
-              item: item,
-              initialMealType: initialMealType,
-              initialTimestamp: (initialDate ?? DateTime.now()).withCurrentTime,
-            ),
-            const SizedBox(height: DesignConstants.spacingM),
-            Row(
-              children: [
-                Expanded(
-                  child: AppButton.secondary(
-                    onPressed: () {
-                      close();
-                      Navigator.of(ctx).pop(null);
-                    },
-                    label: l10n.cancel,
-                    tooltip: l10n.cancel,
-                  ),
-                ),
-                const SizedBox(width: DesignConstants.spacingM),
-                Expanded(
-                  child: AppButton.primary(
-                    onPressed: () {
-                      final state = dialogStateKey.currentState;
-                      if (state != null) {
-                        final quantity = int.tryParse(state.quantityText);
-                        final sugar = double.tryParse(
-                          state.sugarText.replaceAll(',', '.'),
-                        );
-                        final caffeine = double.tryParse(
-                          state.caffeineText.replaceAll(',', '.'),
-                        );
-                        if (quantity != null && quantity > 0) {
-                          close();
-                          Navigator.of(ctx).pop((
-                            quantity: quantity,
-                            timestamp: state.selectedDateTime,
-                            mealType: state.selectedMealType,
-                            isLiquid: state.isLiquid,
-                            sugarPer100ml: sugar,
-                            caffeinePer100ml: caffeine,
-                          ));
-                        }
-                      }
-                    },
-                    label: l10n.add_button,
-                    tooltip: l10n.add_button,
-                  ),
-                ),
-              ],
-            ),
-          ],
-        );
-      },
-    );
   }
 
   String localizeSupplementName(Supplement s, AppLocalizations l10n) {

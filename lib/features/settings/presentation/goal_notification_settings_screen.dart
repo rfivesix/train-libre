@@ -3,6 +3,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:permission_handler/permission_handler.dart'
+    show openAppSettings;
+import 'package:provider/provider.dart';
+
+import '../../../services/diary_reminder_plan.dart';
+import '../../../services/diary_reminder_service.dart';
 
 import '../../../generated/app_localizations.dart';
 import '../../../util/design_constants.dart';
@@ -42,6 +48,8 @@ class _GoalNotificationSettingsScreenState
   bool? _systemNotificationsEnabled;
   bool? _exactAlarmsAllowed;
   bool _isLoading = true;
+  late SharedPreferences _prefs;
+  late DiaryReminderPlan _plan;
 
   @override
   void initState() {
@@ -64,7 +72,14 @@ class _GoalNotificationSettingsScreenState
   Future<void> _refreshExactAlarmAccess() async {
     final allowed = await LocalNotificationService.instance
         .canScheduleExactRestAlarms();
-    if (mounted) setState(() => _exactAlarmsAllowed = allowed);
+    final enabled = await LocalNotificationService.instance
+        .areNotificationsEnabled();
+    if (mounted) {
+      setState(() {
+        _exactAlarmsAllowed = allowed;
+        _systemNotificationsEnabled = enabled;
+      });
+    }
   }
 
   Future<void> _loadSettings() async {
@@ -76,6 +91,8 @@ class _GoalNotificationSettingsScreenState
         .canScheduleExactRestAlarms();
     if (!mounted) return;
     setState(() {
+      _prefs = prefs;
+      _plan = DiaryReminderPlan.read(prefs);
       _restNotificationsEnabled =
           prefs.getBool(
             LiveWorkoutNotificationPreferences.restNotificationsKey,
@@ -112,8 +129,7 @@ class _GoalNotificationSettingsScreenState
   Future<void> _setRestNotifications(bool value) async {
     var enabled = value;
     if (enabled) {
-      enabled = await LocalNotificationService.instance
-          .requestNotificationPermissions();
+      enabled = await _askPermission();
     }
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(
@@ -154,8 +170,7 @@ class _GoalNotificationSettingsScreenState
   Future<void> _setWorkoutPlanReminder(bool value) async {
     var enabled = value;
     if (enabled) {
-      enabled = await LocalNotificationService.instance
-          .requestNotificationPermissions();
+      enabled = await _askPermission();
     }
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(
@@ -228,6 +243,206 @@ class _GoalNotificationSettingsScreenState
     }
   }
 
+  Future<bool> _askPermission() async {
+    final granted = await LocalNotificationService.instance
+        .requestNotificationPermissions();
+    if (mounted) setState(() => _systemNotificationsEnabled = granted);
+    return granted;
+  }
+
+  Future<void> _testReminder() async {
+    final l10n = AppLocalizations.of(context)!;
+    try {
+      if (!await _askPermission()) return;
+      await LocalNotificationService.instance.testDiaryReminder(l10n);
+    } catch (_) {
+      if (mounted) _message(l10n.error);
+    }
+  }
+
+  void _message(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message), behavior: SnackBarBehavior.floating),
+    );
+  }
+
+  Future<void> _saveDiaryPreference(
+    String key,
+    Object value, {
+    bool quiet = false,
+  }) async {
+    final service = context.read<DiaryReminderService?>();
+    if (value is bool) {
+      if (!quiet && value && !await _askPermission()) {
+        if (mounted) {
+          _message(AppLocalizations.of(context)!.notificationPermissionDenied);
+        }
+        return;
+      }
+      await _prefs.setBool(key, value);
+    } else {
+      await _prefs.setInt(key, value as int);
+    }
+    if (mounted) setState(() => _plan = DiaryReminderPlan.read(_prefs));
+    await service?.synchronize();
+    if (quiet) {
+      await WorkoutPlanNotificationOrchestrator().synchronize();
+      await GoalNotificationOrchestrator(goalRepository: GoalRepositoryImpl())
+          .synchronize();
+    }
+  }
+
+  Future<void> _chooseMinute(
+    String key,
+    int minute, {
+    bool quiet = false,
+  }) async {
+    final picked = await showAdaptiveTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: minute ~/ 60, minute: minute % 60),
+    );
+    if (picked == null || !mounted) return;
+    final value = picked.hour * 60 + picked.minute;
+    final invalid = switch (key) {
+      QuietHours.startKey => value == _plan.quiet.end,
+      QuietHours.endKey => value == _plan.quiet.start,
+      DiaryReminderPlan.waterEndKey =>
+        value <= _plan.times[DiaryReminder.water]!,
+      _ => key == DiaryReminder.water.timeKey && value >= _plan.waterEnd,
+    };
+    if (invalid) {
+      _message(AppLocalizations.of(context)!.reminderWindowError);
+      return;
+    }
+    await _saveDiaryPreference(key, value, quiet: quiet);
+  }
+
+  String _formattedTime(int minute, {bool checkQuiet = true}) {
+    final time = TimeOfDay(
+      hour: minute ~/ 60,
+      minute: minute % 60,
+    ).format(context);
+    return checkQuiet && _plan.quiet.includes(minute)
+        ? '$time · ${AppLocalizations.of(context)!.reminderQuietConflict}'
+        : time;
+  }
+
+  Widget _timeRow(
+    String label,
+    String key,
+    int minute, {
+    bool quiet = false,
+    bool checkQuiet = true,
+  }) => AppLinkRow(
+    title: label,
+    subtitle: _formattedTime(minute, checkQuiet: checkQuiet && !quiet),
+    leading: Icon(
+      LucideIcons.clock_3,
+      color: Theme.of(context).colorScheme.primary,
+    ),
+    onTap: () => _chooseMinute(key, minute, quiet: quiet),
+  );
+
+  Widget _diaryRow(DiaryReminder rule, AppLocalizations l10n) {
+    final (label, hint, icon) = switch (rule) {
+      DiaryReminder.water => (
+        l10n.reminderWater,
+        l10n.reminderWaterHint,
+        LucideIcons.glass_water,
+      ),
+      DiaryReminder.food => (
+        l10n.reminderFood,
+        l10n.reminderFoodHint,
+        LucideIcons.utensils,
+      ),
+      DiaryReminder.protein => (
+        l10n.reminderProtein,
+        l10n.reminderProteinHint,
+        LucideIcons.chart_pie,
+      ),
+      DiaryReminder.weight => (
+        l10n.reminderWeight,
+        l10n.reminderWeightHint,
+        LucideIcons.scale,
+      ),
+    };
+    final minute = _plan.times[rule];
+    return Column(
+      children: [
+        AppSettingsRow.switchTile(
+          title: label,
+          subtitle: hint,
+          leading: Icon(icon, color: Theme.of(context).colorScheme.primary),
+          value: minute != null,
+          onChanged: (v) => _saveDiaryPreference(rule.enabledKey, v),
+        ),
+        AnimatedSize(
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeOutCubic,
+          child: minute == null
+              ? const SizedBox.shrink()
+              : Column(
+                  children: [
+                    if (rule == DiaryReminder.water) ...[
+                      _timeRow(
+                        l10n.reminderFrom,
+                        rule.timeKey,
+                        minute,
+                        checkQuiet: false,
+                      ),
+                      _timeRow(
+                        l10n.reminderUntil,
+                        DiaryReminderPlan.waterEndKey,
+                        _plan.waterEnd,
+                        checkQuiet: false,
+                      ),
+                      AppSettingsRow(
+                        title: l10n.reminderSpacing,
+                        leading: Icon(
+                          LucideIcons.timer,
+                          color: Theme.of(context).colorScheme.primary,
+                        ),
+                        trailing: PlatformAdaptivePopupMenu<int>(
+                          selectedValue: _plan.interval,
+                          icon: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(l10n.reminderMinutes(_plan.interval)),
+                                const Icon(
+                                  LucideIcons.chevrons_up_down,
+                                  size: 16,
+                                ),
+                              ],
+                            ),
+                          ),
+                          items: [
+                            for (final n in DiaryReminderPlan.intervals)
+                              PlatformAdaptivePopupMenuItem(
+                                value: n,
+                                label: l10n.reminderMinutes(n),
+                              ),
+                          ],
+                          onSelected: (n) => _saveDiaryPreference(
+                            DiaryReminderPlan.intervalKey,
+                            n,
+                          ),
+                        ),
+                      ),
+                    ] else
+                      _timeRow(
+                        l10n.workoutPlanNotifyTimeTitle,
+                        rule.timeKey,
+                        minute,
+                      ),
+                  ],
+                ),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -240,9 +455,62 @@ class _GoalNotificationSettingsScreenState
           : ListView(
               padding: DesignConstants.screenPadding,
               children: [
+                if (_systemNotificationsEnabled == false)
+                  AppLinkRow(
+                    title: l10n.settingsTitle,
+                    subtitle: l10n.notificationPermissionDenied,
+                    leading: Icon(
+                      LucideIcons.settings,
+                      color: theme.colorScheme.error,
+                    ),
+                    onTap: openAppSettings,
+                  )
+                else
+                  AppLinkRow(
+                    title: l10n.reminderTest,
+                    subtitle: _systemNotificationsEnabled == true
+                        ? l10n.reminderTestBody
+                        : null,
+                    leading: Icon(
+                      LucideIcons.bell_ring,
+                      color: theme.colorScheme.primary,
+                    ),
+                    onTap: _testReminder,
+                  ),
+                AppSettingsRow.switchTile(
+                  title: l10n.reminderQuiet,
+                  subtitle: l10n.reminderQuietHint,
+                  leading: Icon(
+                    LucideIcons.moon,
+                    color: theme.colorScheme.primary,
+                  ),
+                  value: _plan.quiet.enabled,
+                  onChanged: (v) => _saveDiaryPreference(
+                    QuietHours.enabledKey,
+                    v,
+                    quiet: true,
+                  ),
+                ),
+                if (_plan.quiet.enabled) ...[
+                  _timeRow(
+                    l10n.reminderFrom,
+                    QuietHours.startKey,
+                    _plan.quiet.start,
+                    quiet: true,
+                  ),
+                  _timeRow(
+                    l10n.reminderUntil,
+                    QuietHours.endKey,
+                    _plan.quiet.end,
+                    quiet: true,
+                  ),
+                ],
+                const SizedBox(height: DesignConstants.spacingL),
+                AppSectionHeader(title: l10n.diary),
+                for (final rule in DiaryReminder.values) _diaryRow(rule, l10n),
+                const SizedBox(height: DesignConstants.spacingL),
                 AppSectionHeader(
                   title: l10n.notificationLiveWorkoutSectionTitle,
-                  isFirst: true,
                 ),
                 AppSettingsRow.switchTile(
                   title: l10n.notificationRestTimerTitle,
@@ -307,17 +575,10 @@ class _GoalNotificationSettingsScreenState
                               children: [
                                 AppLinkRow(
                                   title: l10n.workoutPlanNotifyTimeTitle,
-                                  subtitle: MaterialLocalizations.of(context)
-                                      .formatTimeOfDay(
-                                        TimeOfDay(
-                                          hour: _workoutPlanReminderHour,
-                                          minute: _workoutPlanReminderMinute,
-                                        ),
-                                        alwaysUse24HourFormat:
-                                            MediaQuery.alwaysUse24HourFormatOf(
-                                              context,
-                                            ),
-                                      ),
+                                  subtitle: _formattedTime(
+                                    _workoutPlanReminderHour * 60 +
+                                        _workoutPlanReminderMinute,
+                                  ),
                                   leading: Icon(
                                     LucideIcons.clock_3,
                                     size: 24,
@@ -332,22 +593,6 @@ class _GoalNotificationSettingsScreenState
                     ),
                   ],
                 ),
-                if (_systemNotificationsEnabled == false &&
-                    _workoutPlanReminderEnabled)
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      DesignConstants.spacingM,
-                      DesignConstants.spacingS,
-                      DesignConstants.spacingM,
-                      0,
-                    ),
-                    child: Text(
-                      l10n.notificationPermissionDenied,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.error,
-                      ),
-                    ),
-                  ),
                 const SizedBox(height: DesignConstants.spacingL),
                 AppSectionHeader(title: l10n.notificationGoalsSectionTitle),
                 Column(

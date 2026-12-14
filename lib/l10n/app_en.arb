@@ -102,11 +102,11 @@
   "mealtypeSnack": "Snack",
   "waterHeader": "Water & Drinks",
   "openFoodFactsSource": "Data from Open Food Facts",
-  "tabRecent": "Recent",
+  "tabRecent": "Relevance",
   "tabSearch": "Search",
   "tabFavorites": "Favorites",
   "fabCreateOwnFood": "Custom Food",
-  "recentEmptyState": "Your recently used food items\nwill appear here.",
+  "recentEmptyState": "Matching foods from your diary will appear here.",
   "favoritesEmptyState": "You don't have any favorites yet.\nMark a food with the heart icon to see it here.",
   "searchInitialHint": "Please enter a search term.",
   "searchNoResults": "No results found.",
@@ -639,7 +639,7 @@
   "unit_kcal": "kcal",
   "delete_profile_picture_button": "Delete profile picture",
   "attribution_title": "Attribution",
-  "add_liquid_title": "Add fluid",
+  "add_liquid_title": "Log a drink",
   "add_button": "Add",
   "discard_button": "Discard",
   "continue_workout_button": "Continue",
@@ -1295,6 +1295,9 @@
   "aiSaveKey": "Save Key",
   "aiTestConnection": "Test",
   "aiTestSuccess": "Connection successful!",
+  "aiStoredKeyHint": "Saved. Leave blank to keep.",
+  "foodOftenPaired": "Often paired with",
+  "foodViewSuggestion": "View",
   "aiKeySaved": "API key saved securely.",
   "aiPrivacySection": "Privacy",
   "aiPrivacyDisclosure": "AI features can send text, images and context to the model handling the request. Chat may fall back to another configured provider. Stored app records require an access request unless automatic approval is enabled. Check the provider's terms; API keys use platform secure storage.",
@@ -4087,7 +4090,7 @@
   "goalNotifyPrivacyBody": "Goal and review notifications are handled locally and may include useful goal, weight, or calorie details. Use your operating system settings to control lock-screen previews and quiet hours.",
   "goalNotificationSettingsSubtitle": "Local notifications for reviews and target dates",
   "notificationSettingsTitle": "Notifications",
-  "notificationSettingsSubtitle": "Workout, goal, and review reminders",
+  "notificationSettingsSubtitle": "Workouts, diary and goals",
   "notificationExactAlarmTitle": "Allow precise timers",
   "notificationExactAlarmSubtitle": "Allow alarms and reminders in Android settings so rest sounds can play on time in the background.",
   "notificationLiveWorkoutSectionTitle": "Live workout",
@@ -4103,7 +4106,7 @@
   "workoutPlanNotifyNoActivePlan": "Reminders become active when a training plan is active.",
   "notificationPermissionDenied": "Notifications are disabled in system settings.",
   "notificationPrivacyTitle": "Local and in your control",
-  "notificationPrivacyBody": "These reminders are scheduled locally. Manage lock-screen previews and quiet hours in your operating system settings.",
+  "notificationPrivacyBody": "Reminders are scheduled locally and updated when you open the app or change your diary.",
   "workoutPlanReminderTitle": "Your workout is planned",
   "workoutPlanReminderBody": "{routineName} is up next in {planName}.",
   "@workoutPlanReminderBody": {
@@ -4837,5 +4840,77 @@
   "suppStack": "My stack",
   "suppAllCatalog": "All supplements",
   "suppAddStack": "Add to stack",
-  "suppRemoveConfirm": "Remove this supplement from your stack? Your previous entries will be kept."
+  "suppRemoveConfirm": "Remove this supplement from your stack? Your previous entries will be kept.",
+  "liveReplaceExercise": "Replace exercise",
+  "checkWeightTitle": "Check weight",
+  "checkWeightMessage": "Last weight {previous}, new weight {current}. Save this value?",
+  "@checkWeightMessage": {
+    "placeholders": {
+      "previous": {
+        "type": "String"
+      },
+      "current": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderTest": "Send test notification",
+  "reminderTestBody": "Notifications are enabled.",
+  "reminderQuiet": "Quiet hours",
+  "reminderQuietHint": "Skip reminders during these hours. Rest timers stay active.",
+  "reminderQuietConflict": "Falls within quiet hours",
+  "reminderFrom": "From",
+  "reminderUntil": "Until",
+  "reminderSpacing": "Minimum interval",
+  "reminderMinutes": "{count} min",
+  "reminderWindowError": "Check the start and end times.",
+  "reminderWater": "Water reminders",
+  "reminderWaterHint": "Only when you are at least one glass behind your goal for this time of day.",
+  "reminderWaterBody": "Time for a glass of water?",
+  "reminderFood": "Evening reminder",
+  "reminderFoodHint": "Only on days without food entries.",
+  "reminderFoodBody": "Want to log today’s food?",
+  "reminderWeight": "Morning weigh-in",
+  "reminderWeightHint": "Only if you haven’t logged your weight today.",
+  "reminderWeightBody": "Want to log your weight?",
+  "reminderProtein": "Evening protein check",
+  "reminderProteinHint": "Only if you logged food and are still well below your protein goal.",
+  "reminderProteinBody": "Check your protein total for today.",
+  "@reminderMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "drinkSparkling": "Sparkling",
+  "drinkTea": "Tea",
+  "drinkCoffee": "Coffee",
+  "drinkSoda": "Soda",
+  "drinkZero": "Zero",
+  "drinkJuice": "Juice",
+  "drinkEnergy": "Energy",
+  "drinkBeer": "Beer",
+  "drinkWine": "Wine",
+  "drinkSpirits": "Spirits",
+  "drinkCustom": "Custom",
+  "drinkAlcohol": "Alcohol",
+  "drinkEstimate": "Estimated values",
+  "drinkLogAmount": "Log {amount}",
+  "drinkEdit": "Edit drink",
+  "drinkInvalidVolume": "Enter an amount up to {amount}.",
+  "@drinkLogAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@drinkInvalidVolume": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

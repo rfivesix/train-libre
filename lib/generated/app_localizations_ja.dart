@@ -297,7 +297,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get openFoodFactsSource => 'オープンな食品事実から得たデータ';
 
   @override
-  String get tabRecent => '最近の';
+  String get tabRecent => '関連度';
 
   @override
   String get tabSearch => '検索';
@@ -309,7 +309,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get fabCreateOwnFood => 'カスタムフード';
 
   @override
-  String get recentEmptyState => '最近使用した食品\nここに表示されます。';
+  String get recentEmptyState => '日記に基づいた食品がここに表示されます。';
 
   @override
   String get favoritesEmptyState =>
@@ -1608,7 +1608,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get attribution_title => '帰属';
 
   @override
-  String get add_liquid_title => '液体を追加する';
+  String get add_liquid_title => '飲み物を記録';
 
   @override
   String get add_button => '追加';
@@ -3185,6 +3185,15 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get aiTestSuccess => '接続成功！';
+
+  @override
+  String get aiStoredKeyHint => '保存済み。空欄で変更なし。';
+
+  @override
+  String get foodOftenPaired => 'よく一緒に食べる食品';
+
+  @override
+  String get foodViewSuggestion => '見る';
 
   @override
   String get aiKeySaved => 'API キーは安全に保存されています。';
@@ -8547,7 +8556,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get notificationSettingsTitle => '通知';
 
   @override
-  String get notificationSettingsSubtitle => 'ワークアウト、目標、レビューのリマインダー';
+  String get notificationSettingsSubtitle => 'トレーニング、日記、目標';
 
   @override
   String get notificationExactAlarmTitle => '正確なタイマーを許可';
@@ -8597,8 +8606,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get notificationPrivacyTitle => '端末内で管理';
 
   @override
-  String get notificationPrivacyBody =>
-      'これらの通知は端末内で予定されます。ロック画面のプレビューと通知を控える時間帯はOSの設定で管理できます。';
+  String get notificationPrivacyBody => '通知は端末内で予約され、アプリの起動時や日記の変更時に更新されます。';
 
   @override
   String get workoutPlanReminderTitle => 'ワークアウトの予定があります';
@@ -10301,4 +10309,135 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get suppRemoveConfirm => 'このサプリメントをスタックから削除しますか？これまでの記録は保持されます。';
+
+  @override
+  String get liveReplaceExercise => '種目を変更';
+
+  @override
+  String get checkWeightTitle => '体重を確認';
+
+  @override
+  String checkWeightMessage(String previous, String current) {
+    return '前回は$previous、今回は$currentです。この値を保存しますか？';
+  }
+
+  @override
+  String get reminderTest => 'テスト通知を送信';
+
+  @override
+  String get reminderTestBody => '通知は有効です。';
+
+  @override
+  String get reminderQuiet => '通知の休止時間';
+
+  @override
+  String get reminderQuietHint => 'この時間帯は通知を休止します。休憩タイマーは動作します。';
+
+  @override
+  String get reminderQuietConflict => '通知の休止時間内です';
+
+  @override
+  String get reminderFrom => '開始';
+
+  @override
+  String get reminderUntil => '終了';
+
+  @override
+  String get reminderSpacing => '最短間隔';
+
+  @override
+  String reminderMinutes(int count) {
+    return '$count 分';
+  }
+
+  @override
+  String get reminderWindowError => '開始時刻と終了時刻を確認してください。';
+
+  @override
+  String get reminderWater => '水分補給';
+
+  @override
+  String get reminderWaterHint => 'その時点の目標よりコップ1杯分以上少ない場合のみ。';
+
+  @override
+  String get reminderWaterBody => '水を一杯飲みませんか？';
+
+  @override
+  String get reminderFood => '夜のリマインダー';
+
+  @override
+  String get reminderFoodHint => '食事の記録がない日のみ。';
+
+  @override
+  String get reminderFoodBody => '今日の食事を記録しませんか？';
+
+  @override
+  String get reminderWeight => '朝の体重測定';
+
+  @override
+  String get reminderWeightHint => '今日の体重が未記録の場合のみ。';
+
+  @override
+  String get reminderWeightBody => '体重を記録しませんか？';
+
+  @override
+  String get reminderProtein => '夜のたんぱく質チェック';
+
+  @override
+  String get reminderProteinHint => '食事の記録があり、たんぱく質の目標を大きく下回る場合のみ。';
+
+  @override
+  String get reminderProteinBody => '今日のたんぱく質の記録を確認しましょう。';
+
+  @override
+  String get drinkSparkling => '炭酸水';
+
+  @override
+  String get drinkTea => 'お茶';
+
+  @override
+  String get drinkCoffee => 'コーヒー';
+
+  @override
+  String get drinkSoda => 'ソーダ';
+
+  @override
+  String get drinkZero => 'ゼロ';
+
+  @override
+  String get drinkJuice => 'ジュース';
+
+  @override
+  String get drinkEnergy => 'エナジー';
+
+  @override
+  String get drinkBeer => 'ビール';
+
+  @override
+  String get drinkWine => 'ワイン';
+
+  @override
+  String get drinkSpirits => '蒸留酒';
+
+  @override
+  String get drinkCustom => 'その他';
+
+  @override
+  String get drinkAlcohol => 'アルコール';
+
+  @override
+  String get drinkEstimate => '推定値';
+
+  @override
+  String drinkLogAmount(String amount) {
+    return '$amountを記録';
+  }
+
+  @override
+  String get drinkEdit => '飲み物を編集';
+
+  @override
+  String drinkInvalidVolume(String amount) {
+    return '$amount以下の量を入力してください。';
+  }
 }

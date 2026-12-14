@@ -683,7 +683,7 @@ abstract class AppLocalizations {
   /// No description provided for @tabRecent.
   ///
   /// In en, this message translates to:
-  /// **'Recent'**
+  /// **'Relevance'**
   String get tabRecent;
 
   /// No description provided for @tabSearch.
@@ -707,7 +707,7 @@ abstract class AppLocalizations {
   /// No description provided for @recentEmptyState.
   ///
   /// In en, this message translates to:
-  /// **'Your recently used food items\nwill appear here.'**
+  /// **'Matching foods from your diary will appear here.'**
   String get recentEmptyState;
 
   /// No description provided for @favoritesEmptyState.
@@ -2933,7 +2933,7 @@ abstract class AppLocalizations {
   /// No description provided for @add_liquid_title.
   ///
   /// In en, this message translates to:
-  /// **'Add fluid'**
+  /// **'Log a drink'**
   String get add_liquid_title;
 
   /// No description provided for @add_button.
@@ -5947,6 +5947,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Connection successful!'**
   String get aiTestSuccess;
+
+  /// No description provided for @aiStoredKeyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. Leave blank to keep.'**
+  String get aiStoredKeyHint;
+
+  /// No description provided for @foodOftenPaired.
+  ///
+  /// In en, this message translates to:
+  /// **'Often paired with'**
+  String get foodOftenPaired;
+
+  /// No description provided for @foodViewSuggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get foodViewSuggestion;
 
   /// No description provided for @aiKeySaved.
   ///
@@ -15593,7 +15611,7 @@ abstract class AppLocalizations {
   /// No description provided for @notificationSettingsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Workout, goal, and review reminders'**
+  /// **'Workouts, diary and goals'**
   String get notificationSettingsSubtitle;
 
   /// No description provided for @notificationExactAlarmTitle.
@@ -15689,7 +15707,7 @@ abstract class AppLocalizations {
   /// No description provided for @notificationPrivacyBody.
   ///
   /// In en, this message translates to:
-  /// **'These reminders are scheduled locally. Manage lock-screen previews and quiet hours in your operating system settings.'**
+  /// **'Reminders are scheduled locally and updated when you open the app or change your diary.'**
   String get notificationPrivacyBody;
 
   /// No description provided for @workoutPlanReminderTitle.
@@ -18910,6 +18928,252 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove this supplement from your stack? Your previous entries will be kept.'**
   String get suppRemoveConfirm;
+
+  /// No description provided for @liveReplaceExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace exercise'**
+  String get liveReplaceExercise;
+
+  /// No description provided for @checkWeightTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check weight'**
+  String get checkWeightTitle;
+
+  /// No description provided for @checkWeightMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Last weight {previous}, new weight {current}. Save this value?'**
+  String checkWeightMessage(String previous, String current);
+
+  /// No description provided for @reminderTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send test notification'**
+  String get reminderTest;
+
+  /// No description provided for @reminderTestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are enabled.'**
+  String get reminderTestBody;
+
+  /// No description provided for @reminderQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet hours'**
+  String get reminderQuiet;
+
+  /// No description provided for @reminderQuietHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip reminders during these hours. Rest timers stay active.'**
+  String get reminderQuietHint;
+
+  /// No description provided for @reminderQuietConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Falls within quiet hours'**
+  String get reminderQuietConflict;
+
+  /// No description provided for @reminderFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get reminderFrom;
+
+  /// No description provided for @reminderUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Until'**
+  String get reminderUntil;
+
+  /// No description provided for @reminderSpacing.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum interval'**
+  String get reminderSpacing;
+
+  /// No description provided for @reminderMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min'**
+  String reminderMinutes(int count);
+
+  /// No description provided for @reminderWindowError.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the start and end times.'**
+  String get reminderWindowError;
+
+  /// No description provided for @reminderWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water reminders'**
+  String get reminderWater;
+
+  /// No description provided for @reminderWaterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only when you are at least one glass behind your goal for this time of day.'**
+  String get reminderWaterHint;
+
+  /// No description provided for @reminderWaterBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Time for a glass of water?'**
+  String get reminderWaterBody;
+
+  /// No description provided for @reminderFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening reminder'**
+  String get reminderFood;
+
+  /// No description provided for @reminderFoodHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only on days without food entries.'**
+  String get reminderFoodHint;
+
+  /// No description provided for @reminderFoodBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Want to log today’s food?'**
+  String get reminderFoodBody;
+
+  /// No description provided for @reminderWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning weigh-in'**
+  String get reminderWeight;
+
+  /// No description provided for @reminderWeightHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only if you haven’t logged your weight today.'**
+  String get reminderWeightHint;
+
+  /// No description provided for @reminderWeightBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Want to log your weight?'**
+  String get reminderWeightBody;
+
+  /// No description provided for @reminderProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening protein check'**
+  String get reminderProtein;
+
+  /// No description provided for @reminderProteinHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only if you logged food and are still well below your protein goal.'**
+  String get reminderProteinHint;
+
+  /// No description provided for @reminderProteinBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your protein total for today.'**
+  String get reminderProteinBody;
+
+  /// No description provided for @drinkSparkling.
+  ///
+  /// In en, this message translates to:
+  /// **'Sparkling'**
+  String get drinkSparkling;
+
+  /// No description provided for @drinkTea.
+  ///
+  /// In en, this message translates to:
+  /// **'Tea'**
+  String get drinkTea;
+
+  /// No description provided for @drinkCoffee.
+  ///
+  /// In en, this message translates to:
+  /// **'Coffee'**
+  String get drinkCoffee;
+
+  /// No description provided for @drinkSoda.
+  ///
+  /// In en, this message translates to:
+  /// **'Soda'**
+  String get drinkSoda;
+
+  /// No description provided for @drinkZero.
+  ///
+  /// In en, this message translates to:
+  /// **'Zero'**
+  String get drinkZero;
+
+  /// No description provided for @drinkJuice.
+  ///
+  /// In en, this message translates to:
+  /// **'Juice'**
+  String get drinkJuice;
+
+  /// No description provided for @drinkEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy'**
+  String get drinkEnergy;
+
+  /// No description provided for @drinkBeer.
+  ///
+  /// In en, this message translates to:
+  /// **'Beer'**
+  String get drinkBeer;
+
+  /// No description provided for @drinkWine.
+  ///
+  /// In en, this message translates to:
+  /// **'Wine'**
+  String get drinkWine;
+
+  /// No description provided for @drinkSpirits.
+  ///
+  /// In en, this message translates to:
+  /// **'Spirits'**
+  String get drinkSpirits;
+
+  /// No description provided for @drinkCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get drinkCustom;
+
+  /// No description provided for @drinkAlcohol.
+  ///
+  /// In en, this message translates to:
+  /// **'Alcohol'**
+  String get drinkAlcohol;
+
+  /// No description provided for @drinkEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated values'**
+  String get drinkEstimate;
+
+  /// No description provided for @drinkLogAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Log {amount}'**
+  String drinkLogAmount(String amount);
+
+  /// No description provided for @drinkEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit drink'**
+  String get drinkEdit;
+
+  /// No description provided for @drinkInvalidVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount up to {amount}.'**
+  String drinkInvalidVolume(String amount);
 }
 
 class _AppLocalizationsDelegate

@@ -1,5 +1,7 @@
 // lib/features/diary/presentation/dialogs/quantity_log_flow.dart
 
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -8,6 +10,8 @@ import '../../../../generated/app_localizations.dart';
 import '../../../../services/base_food_language_service.dart';
 import '../../../../services/haptic_feedback_service.dart';
 import '../../../../services/theme_service.dart';
+import '../../../../services/telemetry/telemetry_service.dart';
+import '../../data/sources/product_local_data_source.dart';
 import '../../../../util/date_util.dart';
 import '../../../../util/design_constants.dart';
 import '../../../../widgets/common/app_button.dart';
@@ -39,75 +43,83 @@ Future<QuantitySelection?> showQuantityMenu(
   FoodItem item, {
   DateTime? initialDate,
   String? initialMealType,
+  int? initialQuantity,
+  bool? initialIsLiquid,
+  double? initialSugar,
+  double? initialCaffeine,
+  bool editing = false,
+  bool preserveTimestamp = false,
 }) async {
+  final portion =
+      initialQuantity ??
+      await ProductLocalDataSource.instance.lastPortion(item.barcode);
+  if (!context.mounted) return null;
   final l10n = AppLocalizations.of(context)!;
-  final GlobalKey<QuantityDialogContentState> dialogStateKey = GlobalKey();
-
+  final action = editing ? l10n.save : l10n.add_button;
+  final time = (editing || preserveTimestamp)
+      ? initialDate
+      : (initialDate ?? DateTime.now()).withCurrentTime;
   return showGlassBottomMenu<QuantitySelection>(
     context: context,
-    title: () {
-      final themeService = Provider.of<ThemeService>(context, listen: false);
-      final baseFoodLang = BaseFoodLanguageService.resolveLanguageCode(
-        choice: themeService.baseFoodLanguage,
-        context: context,
-      );
-      return item.source == FoodItemSource.base
-          ? item.getLocalizedName(context, languageCode: baseFoodLang)
-          : item.getLocalizedName(context);
-    }(),
-    contentBuilder: (ctx, _) {
-      return Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          QuantityDialogContent(
-            key: dialogStateKey,
-            item: item,
-            initialMealType: initialMealType,
-            initialTimestamp: (initialDate ?? DateTime.now()).withCurrentTime,
-          ),
-          const SizedBox(height: DesignConstants.spacingM),
-          Row(
-            children: [
-              Expanded(
-                child: AppButton.secondary(
-                  onPressed: () => Navigator.of(ctx).pop(null),
-                  label: l10n.cancel,
-                  tooltip: l10n.cancel,
-                ),
+    title: _foodName(context, item),
+    contentBuilder: (ctx, _) => QuantityDialogContent(
+      item: item,
+      initialTimestamp: time,
+      initialQuantity: portion,
+      initialMealType: initialMealType,
+      initialIsLiquid: initialIsLiquid,
+      initialSugar: initialSugar,
+      initialCaffeine: initialCaffeine,
+      actions: (state, kcal) {
+        final label = kcal == null
+            ? action
+            : '$action · $kcal ${l10n.unit_kcal}';
+        return Row(
+          children: [
+            AppButton.secondary(
+              onPressed: () => Navigator.of(ctx).pop(),
+              label: l10n.cancel,
+              tooltip: l10n.cancel,
+            ),
+            const SizedBox(width: DesignConstants.spacingS),
+            Expanded(
+              child: AppButton.primary(
+                label: label,
+                tooltip: label,
+                onPressed: kcal == null
+                    ? null
+                    : () {
+                        final quantity = int.tryParse(state.quantityText);
+                        if (quantity == null || quantity <= 0) return;
+                        Navigator.of(ctx).pop((
+                          quantity: quantity,
+                          timestamp: state.selectedDateTime,
+                          mealType: state.selectedMealType,
+                          isLiquid: state.isLiquid,
+                          sugarPer100ml: double.tryParse(
+                            state.sugarText.replaceAll(',', '.'),
+                          ),
+                          caffeinePer100ml: double.tryParse(
+                            state.caffeineText.replaceAll(',', '.'),
+                          ),
+                        ));
+                      },
               ),
-              const SizedBox(width: DesignConstants.spacingM),
-              Expanded(
-                child: AppButton.primary(
-                  onPressed: () {
-                    final state = dialogStateKey.currentState;
-                    if (state == null) return;
-                    final quantity = int.tryParse(state.quantityText);
-                    if (quantity == null || quantity <= 0) return;
-                    final sugar = double.tryParse(
-                      state.sugarText.replaceAll(',', '.'),
-                    );
-                    final caffeine = double.tryParse(
-                      state.caffeineText.replaceAll(',', '.'),
-                    );
-                    Navigator.of(ctx).pop((
-                      quantity: quantity,
-                      timestamp: state.selectedDateTime,
-                      mealType: state.selectedMealType,
-                      isLiquid: state.isLiquid,
-                      sugarPer100ml: sugar,
-                      caffeinePer100ml: caffeine,
-                    ));
-                  },
-                  label: l10n.add_button,
-                  tooltip: l10n.add_button,
-                ),
-              ),
-            ],
-          ),
-        ],
-      );
-    },
+            ),
+          ],
+        );
+      },
+    ),
   );
+}
+
+String _foodName(BuildContext context, FoodItem item) {
+  if (item.source != FoodItemSource.base) return item.getLocalizedName(context);
+  final language = BaseFoodLanguageService.resolveLanguageCode(
+    choice: context.read<ThemeService>().baseFoodLanguage,
+    context: context,
+  );
+  return item.getLocalizedName(context, languageCode: language);
 }
 
 /// Asks for the amount and writes the entry. Returns true when something was
@@ -118,12 +130,18 @@ Future<bool> logFoodItemWithQuantity(
   DateTime? initialDate,
   String? initialMealType,
   required String telemetrySource,
+  bool? initialIsLiquid,
+  bool preserveTimestamp = false,
+  bool suggestCompanion = true,
+  VoidCallback? onCompanionLogged,
 }) async {
   final selection = await showQuantityMenu(
     context,
     item,
     initialDate: initialDate,
+    initialIsLiquid: initialIsLiquid,
     initialMealType: initialMealType,
+    preserveTimestamp: preserveTimestamp,
   );
   if (selection == null || !context.mounted) return false;
 
@@ -134,46 +152,122 @@ Future<bool> logFoodItemWithQuantity(
     mealType: selection.mealType,
   );
 
-  final entryId = await DatabaseHelper.instance.insertFoodEntry(
-    entry,
-    telemetrySource: telemetrySource,
-  );
-
-  if (selection.isLiquid) {
-    final fluidEntryId = await DatabaseHelper.instance.insertFluidEntry(
-      FluidEntry(
-        timestamp: selection.timestamp,
-        quantityInMl: selection.quantity,
-        name: item.name,
-        kcal: (item.calories / 100 * selection.quantity).round(),
-        sugarPer100ml: selection.sugarPer100ml,
-        carbsPer100ml: selection.sugarPer100ml,
-        caffeinePer100ml: selection.caffeinePer100ml,
-        linkedFoodEntryId: entryId,
-      ),
+  await DatabaseHelper.instance.dbInstance.transaction(() async {
+    final entryId = await DatabaseHelper.instance.insertFoodEntry(
+      entry,
+      telemetrySource: telemetrySource,
     );
 
-    final caffeinePer100ml = selection.caffeinePer100ml;
-    if (caffeinePer100ml != null && caffeinePer100ml > 0) {
-      await _logCaffeineDose(
-        doseMg: caffeinePer100ml * selection.quantity / 100,
-        timestamp: selection.timestamp,
-        foodEntryId: entryId,
-        fluidEntryId: fluidEntryId,
+    if (selection.isLiquid) {
+      final fluidEntryId = await DatabaseHelper.instance.insertFluidEntry(
+        FluidEntry(
+          timestamp: selection.timestamp,
+          quantityInMl: selection.quantity,
+          name: item.name,
+          kcal: (item.calories / 100 * selection.quantity).round(),
+          sugarPer100ml: selection.sugarPer100ml,
+          carbsPer100ml: item.carbs,
+          caffeinePer100ml: selection.caffeinePer100ml,
+          linkedFoodEntryId: entryId,
+        ),
       );
-    }
-  }
 
+      final caffeinePer100ml = selection.caffeinePer100ml;
+      if (caffeinePer100ml != null && caffeinePer100ml > 0) {
+        await logDrinkCaffeineDose(
+          doseMg: caffeinePer100ml * selection.quantity / 100,
+          timestamp: selection.timestamp,
+          foodEntryId: entryId,
+          fluidEntryId: fluidEntryId,
+        );
+      }
+    }
+  });
   HapticFeedbackService.instance.confirmationFeedback();
+  if (context.mounted && suggestCompanion && !selection.isLiquid) {
+    unawaited(
+      _suggestCompanion(
+        context,
+        item,
+        selection,
+        onCompanionLogged: onCompanionLogged,
+      ),
+    );
+  }
   return true;
+}
+
+/// A pairing is only a shortcut to the regular sheet. It never writes
+/// anything without confirmation and never triggers a chain of suggestions.
+Future<void> _suggestCompanion(
+  BuildContext context,
+  FoodItem item,
+  QuantitySelection selection, {
+  VoidCallback? onCompanionLogged,
+}) async {
+  try {
+    final results = await ProductLocalDataSource.instance.getRelevantProducts(
+      target: selection.timestamp,
+      meal: selection.mealType,
+      pairedWith: item.barcode,
+    );
+    if (!context.mounted ||
+        results.isEmpty ||
+        ModalRoute.of(context)?.isCurrent == false) {
+      return;
+    }
+    final next = results.first;
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    messenger?.showSnackBar(
+      SnackBar(
+        behavior: SnackBarBehavior.floating,
+        content: Text(
+          '${l10n.foodOftenPaired} · ${_foodName(context, next)}',
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
+        action: SnackBarAction(
+          label: l10n.foodViewSuggestion,
+          onPressed: () async {
+            if (!context.mounted ||
+                ModalRoute.of(context)?.isCurrent == false) {
+              return;
+            }
+            try {
+              final logged = await logFoodItemWithQuantity(
+                context,
+                next,
+                initialDate: selection.timestamp,
+                initialMealType: selection.mealType,
+                telemetrySource: FoodLogSource.manualSearch,
+                preserveTimestamp: true,
+                suggestCompanion: false,
+              );
+              if (logged) {
+                onCompanionLogged?.call();
+              }
+            } catch (_) {
+              if (context.mounted) {
+                messenger.showSnackBar(SnackBar(content: Text(l10n.error)));
+              }
+            }
+          },
+        ),
+      ),
+    );
+  } catch (_) {
+    // Optional suggestions must not turn a successful write into an error.
+    debugPrint('Food pairing unavailable');
+  }
 }
 
 /// Records the caffeine represented by a logged liquid and links it to the
 /// food/fluid entries so edits and deletions keep the diary total in sync.
-Future<void> _logCaffeineDose({
+Future<void> logDrinkCaffeineDose({
   required double doseMg,
   required DateTime timestamp,
-  required int foodEntryId,
+  required int? foodEntryId,
   required int fluidEntryId,
 }) async {
   final supplements = await DatabaseHelper.instance.getAllSupplements();

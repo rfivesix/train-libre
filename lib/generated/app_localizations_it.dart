@@ -298,7 +298,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get openFoodFactsSource => 'Dati da Open Food Facts';
 
   @override
-  String get tabRecent => 'Recente';
+  String get tabRecent => 'Rilevanza';
 
   @override
   String get tabSearch => 'Ricerca';
@@ -311,7 +311,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get recentEmptyState =>
-      'I tuoi prodotti alimentari usati di recente\napparirà qui.';
+      'Qui vedrai gli alimenti pertinenti del diario.';
 
   @override
   String get favoritesEmptyState =>
@@ -1630,7 +1630,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get attribution_title => 'Attribuzione';
 
   @override
-  String get add_liquid_title => 'Aggiungi fluido';
+  String get add_liquid_title => 'Registra bevanda';
 
   @override
   String get add_button => 'Aggiungere';
@@ -3274,6 +3274,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get aiTestSuccess => 'Connessione riuscita!';
+
+  @override
+  String get aiStoredKeyHint => 'Salvata. Lascia vuoto per mantenerla.';
+
+  @override
+  String get foodOftenPaired => 'Spesso con';
+
+  @override
+  String get foodViewSuggestion => 'Vedi';
 
   @override
   String get aiKeySaved => 'Chiave API salvata in modo sicuro.';
@@ -8959,8 +8968,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get notificationSettingsTitle => 'Notifiche';
 
   @override
-  String get notificationSettingsSubtitle =>
-      'Promemoria per allenamenti, obiettivi e revisioni';
+  String get notificationSettingsSubtitle => 'Allenamenti, diario e obiettivi';
 
   @override
   String get notificationExactAlarmTitle => 'Consenti timer precisi';
@@ -9015,7 +9023,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get notificationPrivacyBody =>
-      'Questi promemoria sono programmati localmente. Gestisci anteprime e orari silenziosi nelle impostazioni del sistema operativo.';
+      'I promemoria sono programmati sul dispositivo e aggiornati quando apri l’app o modifichi il diario.';
 
   @override
   String get workoutPlanReminderTitle => 'Il tuo allenamento è pianificato';
@@ -10817,4 +10825,139 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get suppRemoveConfirm =>
       'Rimuovere questo integratore dalla tua selezione? Le registrazioni precedenti saranno conservate.';
+
+  @override
+  String get liveReplaceExercise => 'Sostituisci esercizio';
+
+  @override
+  String get checkWeightTitle => 'Verifica il peso';
+
+  @override
+  String checkWeightMessage(String previous, String current) {
+    return 'Peso precedente $previous, nuovo peso $current. Salvare questo valore?';
+  }
+
+  @override
+  String get reminderTest => 'Invia notifica di prova';
+
+  @override
+  String get reminderTestBody => 'Le notifiche sono attive.';
+
+  @override
+  String get reminderQuiet => 'Orario di silenzio';
+
+  @override
+  String get reminderQuietHint =>
+      'Salta i promemoria in queste ore. Il timer di recupero resta attivo.';
+
+  @override
+  String get reminderQuietConflict => 'Durante l’orario di silenzio';
+
+  @override
+  String get reminderFrom => 'Dalle';
+
+  @override
+  String get reminderUntil => 'Alle';
+
+  @override
+  String get reminderSpacing => 'Intervallo minimo';
+
+  @override
+  String reminderMinutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String get reminderWindowError => 'Controlla gli orari di inizio e fine.';
+
+  @override
+  String get reminderWater => 'Promemoria per bere';
+
+  @override
+  String get reminderWaterHint =>
+      'Solo se ti manca almeno un bicchiere rispetto all’obiettivo per questa ora.';
+
+  @override
+  String get reminderWaterBody => 'Ti va un bicchiere d’acqua?';
+
+  @override
+  String get reminderFood => 'Promemoria serale';
+
+  @override
+  String get reminderFoodHint => 'Solo nei giorni senza cibi registrati.';
+
+  @override
+  String get reminderFoodBody => 'Vuoi registrare i pasti di oggi?';
+
+  @override
+  String get reminderWeight => 'Peso del mattino';
+
+  @override
+  String get reminderWeightHint =>
+      'Solo se oggi non hai ancora registrato il peso.';
+
+  @override
+  String get reminderWeightBody => 'Vuoi registrare il tuo peso?';
+
+  @override
+  String get reminderProtein => 'Controllo serale delle proteine';
+
+  @override
+  String get reminderProteinHint =>
+      'Solo se hai registrato cibo e sei ancora lontano dall’obiettivo proteico.';
+
+  @override
+  String get reminderProteinBody => 'Controlla le proteine registrate oggi.';
+
+  @override
+  String get drinkSparkling => 'Frizzante';
+
+  @override
+  String get drinkTea => 'Tè';
+
+  @override
+  String get drinkCoffee => 'Caffè';
+
+  @override
+  String get drinkSoda => 'Bibita';
+
+  @override
+  String get drinkZero => 'Zero';
+
+  @override
+  String get drinkJuice => 'Succo';
+
+  @override
+  String get drinkEnergy => 'Energy';
+
+  @override
+  String get drinkBeer => 'Birra';
+
+  @override
+  String get drinkWine => 'Vino';
+
+  @override
+  String get drinkSpirits => 'Liquore';
+
+  @override
+  String get drinkCustom => 'Altro';
+
+  @override
+  String get drinkAlcohol => 'Alcol';
+
+  @override
+  String get drinkEstimate => 'Valori stimati';
+
+  @override
+  String drinkLogAmount(String amount) {
+    return 'Registra $amount';
+  }
+
+  @override
+  String get drinkEdit => 'Modifica bevanda';
+
+  @override
+  String drinkInvalidVolume(String amount) {
+    return 'Inserisci una quantità fino a $amount.';
+  }
 }

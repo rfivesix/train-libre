@@ -12,6 +12,7 @@ import '../domain/classification/set_load.dart';
 class WorkoutRepository
     implements
         IWorkoutRepository,
+        WorkoutExerciseReplacementRepository,
         WorkoutExerciseBlockNotesRepository,
         WorkoutPinnedExerciseNotesRepository,
         ProgressionHistoryRepository,
@@ -67,6 +68,10 @@ class WorkoutRepository
     altName: altName,
     exerciseUuid: exerciseUuid,
   );
+
+  @override
+  Future<void> replaceExerciseBlock(List<SetLog> sets) =>
+      _localDataSource.replaceExerciseBlock(sets);
 
   @override
   Future<void> updateSetLogs(List<SetLog> logs) =>

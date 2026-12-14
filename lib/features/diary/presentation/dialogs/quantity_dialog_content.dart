@@ -12,6 +12,9 @@ import 'package:flutter_lucide/flutter_lucide.dart';
 
 import '../../../../core/infrastructure/caffeine_catalog_resolver.dart';
 import '../meal_editor_screen.dart';
+import '../../../../theme/app_colors.dart';
+import '../widgets/nutrition_metric_grid.dart';
+import 'amount_selector_widgets.dart';
 
 /// A dialog content widget for logging food and liquid quantities.
 ///
@@ -19,6 +22,7 @@ import '../meal_editor_screen.dart';
 /// and optional nutrient overrides for liquids.
 class QuantityDialogContent extends StatefulWidget {
   final FoodItem item;
+  final Widget Function(QuantityDialogContentState state, int? kcal)? actions;
   final int? initialQuantity;
   final DateTime? initialTimestamp;
   final String? initialMealType;
@@ -29,6 +33,7 @@ class QuantityDialogContent extends StatefulWidget {
   const QuantityDialogContent({
     super.key,
     required this.item,
+    this.actions,
     this.initialQuantity,
     this.initialTimestamp,
     this.initialMealType,
@@ -86,16 +91,12 @@ class QuantityDialogContentState extends State<QuantityDialogContent> {
           widget.item.nameDe.isNotEmpty ? widget.item.nameDe : widget.item.name,
         );
     final String caffeineText;
-    if (widget.initialCaffeine != null && widget.initialCaffeine! > 0) {
+    if (widget.initialCaffeine != null) {
       caffeineText = widget.initialCaffeine!
           .toStringAsFixed(1)
           .replaceAll('.0', '');
     } else if (defaultCaffeine != null && defaultCaffeine > 0) {
       caffeineText = defaultCaffeine.toStringAsFixed(1).replaceAll('.0', '');
-    } else if (widget.initialCaffeine != null) {
-      caffeineText = widget.initialCaffeine!
-          .toStringAsFixed(1)
-          .replaceAll('.0', '');
     } else {
       caffeineText = '';
     }
@@ -103,7 +104,7 @@ class QuantityDialogContentState extends State<QuantityDialogContent> {
     _selectedDateTime = widget.initialTimestamp ?? DateTime.now();
     _selectedMealType =
         widget.initialMealType ??
-        MealTypeTimeExtension.fromCurrentTime().toMealTypeKey;
+        MealTypeTimeExtension.fromDateTime(_selectedDateTime).toMealTypeKey;
     _isLiquid =
         widget.initialIsLiquid ??
         (widget.item.isFluidOrLiquid ||
@@ -118,6 +119,11 @@ class QuantityDialogContentState extends State<QuantityDialogContent> {
     _caffeineController.dispose();
     _sugarController.dispose();
     super.dispose();
+  }
+
+  void _setQuantity(int value) {
+    _quantityController.text = '$value';
+    FocusManager.instance.primaryFocus?.unfocus();
   }
 
   Future<void> _selectDate() async {
@@ -183,21 +189,88 @@ class QuantityDialogContentState extends State<QuantityDialogContent> {
       }
     }
 
+    final quantity = int.tryParse(quantityText);
+    final factor = quantity != null && quantity > 0 ? quantity / 100 : null;
+    final item = widget.item;
+    final colors = Theme.of(context).extension<MacroColors>();
+    final energy = factor == null ? null : item.calories * factor;
+    final pack = item.productQuantity?.round();
+    final sizes = _isLiquid
+        ? (<int>{if (pack != null && pack > 0) pack, 250, 330, 500}.toList()
+            ..sort())
+        : (<int>{
+            if (pack != null && pack > 0 && pack <= 1000) pack,
+            50,
+            100,
+            150,
+            200,
+            250,
+          }.toList()..sort());
+    final step = _isLiquid ? 50 : 10;
+    final current = quantity ?? 0;
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        TextField(
+        AmountPresetChips(
+          options: [
+            for (final size in sizes) (value: size, label: '$size $unit'),
+          ],
+          selectedValue: quantity,
+          onSelected: (size) => setState(() => _setQuantity(size)),
+        ),
+        const SizedBox(height: DesignConstants.spacingS),
+        AmountStepperField(
           controller: _quantityController,
+          labelText: _isLiquid
+              ? '${l10n.amount_in_milliliters} ($unit)'
+              : l10n.amount_in_grams,
           keyboardType: TextInputType.number,
-          decoration: InputDecoration(
-            labelText: _isLiquid
-                ? l10n.amount_in_milliliters
-                : l10n.amount_in_grams,
-            suffixText: unit,
-          ),
-          autofocus: true,
-          textInputAction: TextInputAction.next,
+          onChanged: (_) => setState(() {}),
+          decrementTooltip: '− $step $unit',
+          incrementTooltip: '+ $step $unit',
+          onDecrement: current > step
+              ? () => setState(() => _setQuantity(current - step))
+              : null,
+          onIncrement: current < 5000
+              ? () => setState(
+                  () => _setQuantity((current + step).clamp(1, 5000)),
+                )
+              : null,
+        ),
+        const SizedBox(height: DesignConstants.spacingS),
+        NutritionMetricGrid(
+          metrics: [
+            NutritionMetric(
+              l10n.calories,
+              energy,
+              null,
+              l10n.unit_kcal,
+              colors?.calories ?? Colors.orange,
+              decimals: 0,
+            ),
+            NutritionMetric(
+              l10n.protein,
+              factor == null ? null : item.protein * factor,
+              null,
+              l10n.unit_grams,
+              colors?.protein ?? Colors.red,
+            ),
+            NutritionMetric(
+              l10n.carbs,
+              factor == null ? null : item.carbs * factor,
+              null,
+              l10n.unit_grams,
+              colors?.carbs ?? Colors.green,
+            ),
+            NutritionMetric(
+              l10n.fat,
+              factor == null ? null : item.fat * factor,
+              null,
+              l10n.unit_grams,
+              colors?.fat ?? Colors.purple,
+            ),
+          ],
         ),
         const SizedBox(height: DesignConstants.spacingL),
         PlatformAdaptiveDropdownFormField<String>(
@@ -229,7 +302,7 @@ class QuantityDialogContentState extends State<QuantityDialogContent> {
             ),
           ],
         ),
-        const Divider(height: 24),
+        const Divider(height: 12),
         PlatformAdaptiveSwitchListTile(
           title: Text(l10n.add_to_water_intake),
           value: _isLiquid,
@@ -259,6 +332,10 @@ class QuantityDialogContentState extends State<QuantityDialogContent> {
             onFieldSubmitted: (_) =>
                 FocusManager.instance.primaryFocus?.unfocus(),
           ),
+        ],
+        if (widget.actions != null) ...[
+          const SizedBox(height: DesignConstants.spacingM),
+          widget.actions!(this, energy?.round()),
         ],
       ],
     );

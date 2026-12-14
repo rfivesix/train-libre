@@ -13,6 +13,7 @@ import '../../../core/infrastructure/basis_data_manager.dart';
 import '../../../data/database_helper.dart';
 import '../../../generated/app_localizations.dart';
 import '../../../services/local_notification_service.dart';
+import '../../../services/diary_reminder_service.dart';
 import '../../workout/presentation/live_workout_view_model.dart';
 import 'main_screen.dart';
 import '../../onboarding/presentation/onboarding_screen.dart';
@@ -385,6 +386,7 @@ class _AppInitializerScreenState extends State<AppInitializerScreen> {
       workoutSessionManager = null;
     }
 
+    final reminders = context.read<DiaryReminderService?>();
     final tasks = <Future<void>>[
       StartupTrace.instance
           .measure(
@@ -408,6 +410,10 @@ class _AppInitializerScreenState extends State<AppInitializerScreen> {
       StartupTrace.instance
           .measure('notifications_init', () async {
             await LocalNotificationService.instance.initialize();
+            if (reminders != null) {
+              reminders.start();
+              unawaited(reminders.synchronize());
+            }
             try {
               await LegacyGoalMigration().run();
               await AdaptiveNutritionRecommendationService()

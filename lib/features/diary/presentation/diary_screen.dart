@@ -16,14 +16,13 @@ import 'wellbeing_diary.dart';
 import '../domain/models/daily_nutrition.dart';
 import 'dialogs/fluid_dialog_content.dart';
 import 'dialogs/macro_entry_form.dart';
-import 'dialogs/quantity_dialog_content.dart';
+import 'dialogs/quantity_log_flow.dart';
 import '../../../generated/app_localizations.dart';
 import '../domain/repositories/diary_repository.dart';
 import '../../supplements/domain/repositories/supplement_repository.dart';
 import '../../workout/domain/repositories/workout_repository.dart';
 import '../domain/models/fluid_entry.dart';
 import '../domain/models/food_entry.dart';
-import '../domain/models/food_item.dart';
 import '../domain/models/macro_entry.dart';
 import '../domain/models/tracked_food_item.dart';
 import '../../supplements/domain/models/tracked_supplement.dart';
@@ -45,7 +44,6 @@ import '../../supplements/presentation/widgets/supplement_summary_widget.dart';
 import '../../../widgets/common/macro_badge_row.dart';
 import 'diary_view_model.dart';
 import '../../../services/theme_service.dart';
-import '../../../services/base_food_language_service.dart';
 import '../../../services/haptic_feedback_service.dart';
 import '../../workout/presentation/workout_history_screen.dart';
 import '../../workout/presentation/workout_log_detail_screen.dart';
@@ -584,182 +582,39 @@ class DiaryScreenState extends State<_DiaryScreenContent> {
       }
     }
 
-    // Standalone fluid entry edit (e.g. water added via FAB)
-    final l10n = AppLocalizations.of(context)!;
-    final key = GlobalKey<FluidDialogContentState>();
-
-    await showGlassBottomMenu(
-      context: context,
-      title: l10n.add_liquid_title, // Reuse the same title or similar
-      contentBuilder: (ctx, close) {
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            FluidDialogContent(
-              key: key,
-              initialQuantity: entry.quantityInMl,
-              initialTimestamp: entry.timestamp,
-              initialName: entry.name,
-              initialSugar: entry.sugarPer100ml,
-              initialCaffeine: entry.caffeinePer100ml,
-            ),
-            const SizedBox(height: DesignConstants.spacingM),
-            Row(
-              children: [
-                Expanded(
-                  child: AppButton.secondary(
-                    onPressed: close,
-                    label: l10n.cancel,
-                    tooltip: l10n.cancel,
-                  ),
-                ),
-                const SizedBox(width: DesignConstants.spacingM),
-                Expanded(
-                  child: AppButton.primary(
-                    onPressed: () async {
-                      final vm = viewModel;
-                      final state = key.currentState;
-                      if (state == null) return;
-                      final quantity = state.quantityInMl;
-                      if (quantity == null || quantity <= 0) return;
-
-                      final name = state.nameText;
-                      final sugar = double.tryParse(
-                        state.sugarText.replaceAll(',', '.'),
-                      );
-                      final caffeine = double.tryParse(
-                        state.caffeineText.replaceAll(',', '.'),
-                      );
-                      final kcal = (sugar != null)
-                          ? ((sugar / 100) * quantity * 4).round()
-                          : null;
-
-                      final updated = FluidEntry(
-                        id: entry.id,
-                        timestamp: state.selectedDateTime,
-                        quantityInMl: quantity,
-                        name: name,
-                        kcal: kcal,
-                        sugarPer100ml: sugar,
-                        carbsPer100ml: sugar,
-                        caffeinePer100ml: caffeine,
-                        linkedFoodEntryId: entry.linkedFoodEntryId,
-                      );
-
-                      try {
-                        await vm.updateFluidEntry(updated);
-
-                        // Update caffeine dose
-                        await vm.logCaffeineDose(
-                          (caffeine ?? 0) * (quantity / 100.0),
-                          state.selectedDateTime,
-                          fluidEntryId: entry.id,
-                        );
-
-                        close();
-                      } catch (e) {
-                        if (!mounted) return;
-                        ScaffoldMessenger.of(context)
-                            .showSnackBar(SnackBar(content: Text(l10n.error)));
-                      }
-                    },
-                    label: l10n.save,
-                    tooltip: l10n.save,
-                  ),
-                ),
-              ],
-            ),
-          ],
-        );
-      },
+    // Never detach a product or macro while the linked record is loading.
+    if (entry.linkedFoodEntryId != null || entry.linkedMacroEntryId != null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context)!.error)),
+      );
+      return;
+    }
+    final updated = await showDrinkMenu(
+      context,
+      timestamp: entry.timestamp,
+      editing: entry,
     );
+    if (mounted && updated) {
+      viewModel.loadDataForDate(viewModel.selectedDate, queueIfInFlight: true);
+    }
   }
 
   Future<void> _editFoodEntry(TrackedFoodItem trackedItem) async {
-    final l10n = AppLocalizations.of(context)!;
-    final GlobalKey<QuantityDialogContentState> dialogStateKey = GlobalKey();
     final vm = viewModel;
-
-    final result =
-        await showGlassBottomMenu<
-          ({
-            int quantity,
-            DateTime timestamp,
-            String mealType,
-            bool isLiquid,
-            double? sugarPer100ml,
-            double? caffeinePer100ml,
-          })?
-        >(
-          context: context,
-          title: trackedItem.item.getLocalizedName(context),
-          contentBuilder: (ctx, close) {
-            final linkedFluid = vm.fluidEntries
-                .where((f) => f.linkedFoodEntryId == trackedItem.entry.id)
-                .firstOrNull;
-            return Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // Dialog content, now used as bottom-sheet content
-                QuantityDialogContent(
-                  key: dialogStateKey,
-                  item: trackedItem.item,
-                  initialQuantity: trackedItem.entry.quantityInGrams,
-                  initialTimestamp: trackedItem.entry.timestamp,
-                  initialMealType: trackedItem.entry.mealType,
-                  initialIsLiquid: linkedFluid != null ? true : null,
-                  initialSugar: linkedFluid?.sugarPer100ml,
-                  initialCaffeine: linkedFluid?.caffeinePer100ml,
-                ),
-                const SizedBox(height: DesignConstants.spacingM),
-                Row(
-                  children: [
-                    Expanded(
-                      child: AppButton.secondary(
-                        onPressed: close,
-                        label: l10n.cancel,
-                        tooltip: l10n.cancel,
-                      ),
-                    ),
-                    const SizedBox(width: DesignConstants.spacingM),
-                    Expanded(
-                      child: AppButton.primary(
-                        onPressed: () {
-                          final state = dialogStateKey.currentState;
-                          if (state != null) {
-                            final quantity = int.tryParse(state.quantityText);
-                            final caffeine = double.tryParse(
-                              state.caffeineText.replaceAll(',', '.'),
-                            );
-                            final sugar = double.tryParse(
-                              state.sugarText.replaceAll(',', '.'),
-                            );
-
-                            if (quantity != null && quantity > 0) {
-                              close();
-                              // Return the correct anonymous tuple here.
-                              Navigator.of(ctx).pop((
-                                quantity: quantity,
-                                timestamp: state.selectedDateTime,
-                                mealType: state.selectedMealType,
-                                isLiquid: state.isLiquid,
-                                sugarPer100ml: sugar,
-                                caffeinePer100ml: caffeine,
-                              ));
-                            }
-                          }
-                        },
-                        label: l10n.save,
-                        tooltip: l10n.save,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            );
-          },
-        );
-
+    final linkedFluid = vm.fluidEntries
+        .where((f) => f.linkedFoodEntryId == trackedItem.entry.id)
+        .firstOrNull;
+    final result = await showQuantityMenu(
+      context,
+      trackedItem.item,
+      editing: true,
+      initialQuantity: trackedItem.entry.quantityInGrams,
+      initialDate: trackedItem.entry.timestamp,
+      initialMealType: trackedItem.entry.mealType,
+      initialIsLiquid: linkedFluid != null,
+      initialSugar: linkedFluid?.sugarPer100ml,
+      initialCaffeine: linkedFluid?.caffeinePer100ml,
+    );
     // Continue processing the result data.
     if (result != null) {
       if (!mounted) return;
@@ -784,7 +639,7 @@ class DiaryScreenState extends State<_DiaryScreenContent> {
           name: trackedItem.item.name,
           kcal: (trackedItem.item.calories / 100 * result.quantity).round(),
           sugarPer100ml: result.sugarPer100ml,
-          carbsPer100ml: result.sugarPer100ml, // Spiegeln
+          carbsPer100ml: trackedItem.item.carbs,
           caffeinePer100ml: result.caffeinePer100ml,
           linkedFoodEntryId: trackedItem.entry.id, // Preserve the link
         );
@@ -793,7 +648,9 @@ class DiaryScreenState extends State<_DiaryScreenContent> {
 
       // 3. Update/delete caffeine log in every case.
       await vm.logCaffeineDose(
-        (result.caffeinePer100ml ?? 0) * (result.quantity / 100.0),
+        result.isLiquid
+            ? (result.caffeinePer100ml ?? 0) * (result.quantity / 100.0)
+            : 0,
         result.timestamp,
         foodEntryId: trackedItem.entry.id,
       );
@@ -875,154 +732,12 @@ class DiaryScreenState extends State<_DiaryScreenContent> {
     final selectedFoodItem = addFoodResult.selectedFoodItem;
     if (selectedFoodItem == null) return;
 
-    // FIX: Pass the date to the helper menu.
-    final result = await _showQuantityMenu(
+    await logFoodItemWithQuantity(
+      context,
       selectedFoodItem,
-      mealType,
-      initialDate: vm.selectedDate, // <--- Add parameter (see point C)
-    );
-
-    if (result == null || !mounted) return;
-
-    // ... (rest of the logic stays the same, uses result.timestamp) ...
-    final int quantity = result.quantity;
-    final DateTime timestamp = result.timestamp;
-    final String resultMealType = result.mealType;
-    final bool isLiquid = result.isLiquid;
-    final double? caffeinePer100 = result.caffeinePer100ml;
-
-    final newFoodEntry = FoodEntry(
-      barcode: selectedFoodItem.barcode,
-      timestamp: timestamp,
-      quantityInGrams: quantity,
-      mealType: resultMealType,
-    );
-    final newFoodEntryId = await vm.insertFoodEntry(
-      newFoodEntry,
+      initialMealType: mealType,
+      initialDate: vm.selectedDate,
       telemetrySource: addFoodResult.source,
-    );
-
-    if (!mounted) return;
-
-    if (isLiquid) {
-      final newFluidEntry = FluidEntry(
-        timestamp: timestamp,
-        quantityInMl: quantity,
-        name: selectedFoodItem.name,
-        kcal: (selectedFoodItem.calories / 100 * quantity).round(),
-        sugarPer100ml: result.sugarPer100ml,
-        carbsPer100ml: result.sugarPer100ml,
-        caffeinePer100ml: result.caffeinePer100ml,
-        linkedFoodEntryId: newFoodEntryId,
-      );
-      await vm.insertFluidEntry(newFluidEntry);
-    }
-
-    if (isLiquid && caffeinePer100 != null && caffeinePer100 > 0) {
-      final totalCaffeine = (caffeinePer100 / 100.0) * quantity;
-      await vm.logCaffeineDose(
-        totalCaffeine,
-        timestamp,
-        foodEntryId: newFoodEntryId,
-      );
-    }
-  }
-
-  // Add these two new methods to the class.
-  // In lib/screens/diary_screen.dart
-
-  Future<
-    ({
-      int quantity,
-      DateTime timestamp,
-      String mealType,
-      bool isLiquid,
-      double? sugarPer100ml,
-      double? caffeinePer100ml,
-    })?
-  >
-  _showQuantityMenu(
-    FoodItem item,
-    String mealType, {
-    DateTime? initialDate, // <--- New parameter
-  }) async {
-    final l10n = AppLocalizations.of(context)!;
-    final GlobalKey<QuantityDialogContentState> dialogStateKey = GlobalKey();
-
-    return showGlassBottomMenu(
-      context: context,
-      title: () {
-        final themeService = Provider.of<ThemeService>(context, listen: false);
-        final baseFoodLang = BaseFoodLanguageService.resolveLanguageCode(
-          choice: themeService.baseFoodLanguage,
-          context: context,
-        );
-        return item.source == FoodItemSource.base
-            ? item.getLocalizedName(context, languageCode: baseFoodLang)
-            : item.getLocalizedName(context);
-      }(),
-      contentBuilder: (ctx, close) {
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            QuantityDialogContent(
-              key: dialogStateKey,
-              item: item,
-              initialMealType: mealType,
-              initialTimestamp:
-                  (initialDate ?? viewModel.selectedDate).withCurrentTime,
-            ),
-            // ... (rest of the method: buttons, etc. stays the same) ...
-            const SizedBox(height: DesignConstants.spacingM),
-            Row(
-              children: [
-                Expanded(
-                  child: AppButton.secondary(
-                    onPressed: () {
-                      close();
-                      Navigator.of(ctx).pop(null);
-                    },
-                    label: l10n.cancel,
-                    tooltip: l10n.cancel,
-                  ),
-                ),
-                const SizedBox(width: DesignConstants.spacingM),
-                Expanded(
-                  child: AppButton.primary(
-                    onPressed: () {
-                      final state = dialogStateKey.currentState;
-                      if (state != null) {
-                        final quantity = int.tryParse(state.quantityText);
-                        // ... parsing ...
-                        final sugar = double.tryParse(
-                          state.sugarText.replaceAll(',', '.'),
-                        );
-                        final caffeine = double.tryParse(
-                          state.caffeineText.replaceAll(',', '.'),
-                        );
-
-                        if (quantity != null && quantity > 0) {
-                          close();
-                          Navigator.of(ctx).pop((
-                            quantity: quantity,
-                            timestamp: state.selectedDateTime,
-                            mealType: state.selectedMealType,
-                            isLiquid: state.isLiquid,
-                            sugarPer100ml: sugar,
-                            caffeinePer100ml: caffeine,
-                          ));
-                        }
-                      }
-                    },
-                    label: l10n.add_button,
-                    tooltip: l10n.add_button,
-                  ),
-                ),
-              ],
-            ),
-          ],
-        );
-      },
     );
   }
 
@@ -1499,99 +1214,13 @@ class DiaryScreenState extends State<_DiaryScreenContent> {
   // In lib/screens/diary_screen.dart
 
   Future<void> _showAddFluidMenu() async {
-    final l10n = AppLocalizations.of(context)!;
-    final key = GlobalKey<FluidDialogContentState>();
-
-    await showGlassBottomMenu(
-      context: context,
-      title: l10n.add_liquid_title,
-      contentBuilder: (ctx, close) {
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            FluidDialogContent(
-              key: key,
-              initialTimestamp: viewModel.selectedDate.withCurrentTime,
-            ),
-            const SizedBox(height: DesignConstants.spacingM),
-            // ... (rest of the method stays the same: buttons row, etc.)
-            Row(
-              children: [
-                Expanded(
-                  child: AppButton.secondary(
-                    onPressed: close,
-                    label: l10n.cancel,
-                    tooltip: l10n.cancel,
-                  ),
-                ),
-                const SizedBox(width: DesignConstants.spacingM),
-                Expanded(
-                  child: AppButton.primary(
-                    onPressed: () async {
-                      final vm = viewModel;
-                      final state = key.currentState;
-                      if (state == null) return;
-                      final diaryDate = vm.selectedDate;
-                      final quantity = state.quantityInMl;
-                      if (quantity == null || quantity <= 0) return;
-
-                      final name = state.nameText;
-                      final sugarPer100ml = double.tryParse(
-                        state.sugarText.replaceAll(',', '.'),
-                      );
-                      final caffeinePer100ml = double.tryParse(
-                        state.caffeineText.replaceAll(',', '.'),
-                      );
-                      final kcal = (sugarPer100ml != null)
-                          ? ((sugarPer100ml / 100) * quantity * 4).round()
-                          : null;
-
-                      final newEntry = FluidEntry(
-                        timestamp: state.selectedDateTime, // This is now initialized correctly.
-                        quantityInMl: quantity,
-                        name: name,
-                        kcal: kcal,
-                        sugarPer100ml: sugarPer100ml,
-                        carbsPer100ml: sugarPer100ml,
-                        caffeinePer100ml: caffeinePer100ml,
-                      );
-
-                      try {
-                        final newId = await DatabaseHelper.instance
-                            .insertFluidEntry(newEntry);
-
-                        if (!mounted) return;
-
-                        if (caffeinePer100ml != null && caffeinePer100ml > 0) {
-                          final totalCaffeine =
-                              (caffeinePer100ml / 100.0) * quantity;
-                          await vm.logCaffeineDose(
-                            totalCaffeine,
-                            state.selectedDateTime,
-                            fluidEntryId: newId,
-                          );
-                        }
-                      } catch (_) {
-                        if (!mounted) return;
-                        ScaffoldMessenger.of(context)
-                            .showSnackBar(SnackBar(content: Text(l10n.error)));
-                        return;
-                      }
-
-                      close();
-                      if (!mounted) return;
-                      vm.loadDataForDate(diaryDate, queueIfInFlight: true);
-                    },
-                    label: l10n.add_button,
-                    tooltip: l10n.add_button,
-                  ),
-                ),
-              ],
-            ),
-          ],
-        );
-      },
+    final logged = await showDrinkMenu(
+      context,
+      timestamp: viewModel.selectedDate.withCurrentTime,
     );
+    if (mounted && logged) {
+      viewModel.loadDataForDate(viewModel.selectedDate, queueIfInFlight: true);
+    }
   }
 
   Widget _buildTodaysLog(AppLocalizations l10n) {

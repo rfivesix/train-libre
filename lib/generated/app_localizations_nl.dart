@@ -299,7 +299,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get openFoodFactsSource => 'Gegevens van Open Food Facts';
 
   @override
-  String get tabRecent => 'Recent';
+  String get tabRecent => 'Relevantie';
 
   @override
   String get tabSearch => 'Zoeken';
@@ -312,7 +312,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get recentEmptyState =>
-      'Voedingsmiddelen die je onlangs hebt gebruikt, verschijnen hier.';
+      'Hier zie je relevante producten uit je dagboek.';
 
   @override
   String get favoritesEmptyState =>
@@ -3271,6 +3271,15 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get aiTestSuccess => 'Verbinding geslaagd!';
+
+  @override
+  String get aiStoredKeyHint => 'Opgeslagen. Laat leeg om te behouden.';
+
+  @override
+  String get foodOftenPaired => 'Vaak samen met';
+
+  @override
+  String get foodViewSuggestion => 'Bekijk';
 
   @override
   String get aiKeySaved =>
@@ -8932,8 +8941,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get notificationSettingsTitle => 'Meldingen';
 
   @override
-  String get notificationSettingsSubtitle =>
-      'Herinneringen voor trainingen, doelen en evaluaties';
+  String get notificationSettingsSubtitle => 'Trainingen, dagboek en doelen';
 
   @override
   String get notificationExactAlarmTitle => 'Nauwkeurige timers toestaan';
@@ -8988,7 +8996,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get notificationPrivacyBody =>
-      'Deze herinneringen worden lokaal ingepland. Beheer voorbeelden op het vergrendelscherm en stille uren via de instellingen van je besturingssysteem.';
+      'Herinneringen worden lokaal gepland en bijgewerkt als je de app opent of je dagboek wijzigt.';
 
   @override
   String get workoutPlanReminderTitle => 'Je training staat gepland';
@@ -10787,4 +10795,139 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get suppRemoveConfirm =>
       'Dit supplement uit je stack verwijderen? Je eerdere registraties blijven behouden.';
+
+  @override
+  String get liveReplaceExercise => 'Oefening vervangen';
+
+  @override
+  String get checkWeightTitle => 'Controleer je gewicht';
+
+  @override
+  String checkWeightMessage(String previous, String current) {
+    return 'Vorig gewicht $previous, nieuw gewicht $current. Deze waarde opslaan?';
+  }
+
+  @override
+  String get reminderTest => 'Testmelding sturen';
+
+  @override
+  String get reminderTestBody => 'Meldingen staan aan.';
+
+  @override
+  String get reminderQuiet => 'Stille uren';
+
+  @override
+  String get reminderQuietHint =>
+      'Sla herinneringen in deze periode over. Rusttimers blijven actief.';
+
+  @override
+  String get reminderQuietConflict => 'Valt binnen stille uren';
+
+  @override
+  String get reminderFrom => 'Van';
+
+  @override
+  String get reminderUntil => 'Tot';
+
+  @override
+  String get reminderSpacing => 'Minimale tussenpoos';
+
+  @override
+  String reminderMinutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String get reminderWindowError => 'Controleer de begin- en eindtijd.';
+
+  @override
+  String get reminderWater => 'Waterherinneringen';
+
+  @override
+  String get reminderWaterHint =>
+      'Alleen als je minstens één glas achterloopt op je doel voor dit tijdstip.';
+
+  @override
+  String get reminderWaterBody => 'Tijd voor een glas water?';
+
+  @override
+  String get reminderFood => 'Avondherinnering';
+
+  @override
+  String get reminderFoodHint => 'Alleen op dagen zonder ingevoerd eten.';
+
+  @override
+  String get reminderFoodBody => 'Wil je je eten van vandaag invoeren?';
+
+  @override
+  String get reminderWeight => 'Wegen in de ochtend';
+
+  @override
+  String get reminderWeightHint =>
+      'Alleen als je vandaag nog geen gewicht hebt ingevoerd.';
+
+  @override
+  String get reminderWeightBody => 'Wil je je gewicht invoeren?';
+
+  @override
+  String get reminderProtein => 'Eiwitcontrole in de avond';
+
+  @override
+  String get reminderProteinHint =>
+      'Alleen als je eten hebt ingevoerd en nog ver onder je eiwitdoel zit.';
+
+  @override
+  String get reminderProteinBody => 'Bekijk je eiwittotaal van vandaag.';
+
+  @override
+  String get drinkSparkling => 'Bruisend';
+
+  @override
+  String get drinkTea => 'Thee';
+
+  @override
+  String get drinkCoffee => 'Koffie';
+
+  @override
+  String get drinkSoda => 'Frisdrank';
+
+  @override
+  String get drinkZero => 'Zero';
+
+  @override
+  String get drinkJuice => 'Sap';
+
+  @override
+  String get drinkEnergy => 'Energy';
+
+  @override
+  String get drinkBeer => 'Bier';
+
+  @override
+  String get drinkWine => 'Wijn';
+
+  @override
+  String get drinkSpirits => 'Sterk';
+
+  @override
+  String get drinkCustom => 'Anders';
+
+  @override
+  String get drinkAlcohol => 'Alcohol';
+
+  @override
+  String get drinkEstimate => 'Geschatte waarden';
+
+  @override
+  String drinkLogAmount(String amount) {
+    return '$amount toevoegen';
+  }
+
+  @override
+  String get drinkEdit => 'Drank bewerken';
+
+  @override
+  String drinkInvalidVolume(String amount) {
+    return 'Voer een hoeveelheid tot $amount in.';
+  }
 }

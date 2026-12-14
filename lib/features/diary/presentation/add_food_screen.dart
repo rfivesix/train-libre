@@ -1,3 +1,5 @@
+import 'meal_editor_screen.dart';
+import '../../../util/date_util.dart';
 import '../../../widgets/common/app_scrollbar.dart';
 import 'widgets/food_search_sections.dart';
 // lib/screens/add_food_screen.dart (Final & De-Materialisiert)
@@ -535,7 +537,12 @@ class _AddFoodScreenState extends State<AddFoodScreen>
     setState(() {
       _isLoadingRecent = true;
     });
-    final results = await ProductLocalDataSource.instance.getRecentProducts();
+    final results = await ProductLocalDataSource.instance.getRelevantProducts(
+      target: (widget.initialDate ?? DateTime.now()).withCurrentTime,
+      meal:
+          widget.initialMealType ??
+          MealTypeTimeExtension.fromCurrentTime().toMealTypeKey,
+    );
     if (mounted) {
       setState(() {
         _recentFoodItems = results;
@@ -795,7 +802,7 @@ class _AddFoodScreenState extends State<AddFoodScreen>
     }
     if (_recentFoodItems.isEmpty) {
       return ColdStartEmptyState(
-        icon: LucideIcons.rotate_ccw_clock,
+        icon: LucideIcons.sparkles,
         title: l10n.nothingTrackedYet,
         subtitle: l10n.recentEmptyState,
         callToAction: '',

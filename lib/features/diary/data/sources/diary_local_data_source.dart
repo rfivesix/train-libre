@@ -346,22 +346,17 @@ class DiaryLocalDataSource {
   }
 
   Future<bool> hasWeightMeasurementForDate(DateTime date) async {
-    final startOfDay = DateTime(date.year, date.month, date.day);
-    final endOfDay = DateTime(date.year, date.month, date.day, 23, 59, 59, 999);
-    try {
-      final res = await _db
-          .customSelect(
-            "SELECT 1 FROM measurements WHERE chart_type = 'weight' AND timestamp >= ? AND timestamp <= ? LIMIT 1",
-            variables: [
-              drift.Variable.withDateTime(startOfDay),
-              drift.Variable.withDateTime(endOfDay),
-            ],
-          )
-          .getSingleOrNull();
-      return res != null;
-    } catch (_) {
-      return false;
-    }
+    final start = DateTime(date.year, date.month, date.day);
+    final end = DateTime(date.year, date.month, date.day + 1);
+    final query = _db.select(_db.measurements)
+      ..where(
+        (row) =>
+            row.type.equals('weight') &
+            row.date.isBiggerOrEqualValue(start) &
+            row.date.isSmallerThanValue(end),
+      )
+      ..limit(1);
+    return await query.getSingleOrNull() != null;
   }
 
   Future<void> updateFluidEntry(FluidEntry entry) async {

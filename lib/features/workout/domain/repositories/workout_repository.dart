@@ -66,6 +66,11 @@ abstract class IWorkoutRepository {
   Future<void> updateWorkoutLogPhotos(int logId, List<String> paths);
 }
 
+/// Reassigns a live block, including its note, without touching the routine.
+abstract interface class WorkoutExerciseReplacementRepository {
+  Future<void> replaceExerciseBlock(List<SetLog> sets);
+}
+
 /// Optional capability used by the live-workout screen when it commits a
 /// session. Keeping it separate from [IWorkoutRepository] avoids forcing
 /// unrelated read-only test doubles to implement a write-heavy transaction.

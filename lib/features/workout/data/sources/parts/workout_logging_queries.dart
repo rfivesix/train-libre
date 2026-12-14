@@ -374,6 +374,59 @@ extension WorkoutLoggingQueries on WorkoutLocalDataSource {
     return _mapWorkoutLogWithSets(logRow, setRows, notesByBlock);
   }
 
+  /// Keep set IDs, user-entered values and block membership intact. The
+  /// exercise reference on the note must change in the same transaction.
+  Future<void> replaceExerciseBlock(List<SetLog> sets) async {
+    if (sets.isEmpty) return;
+    final d = await database;
+    final first = sets.first;
+    final block = first.exerciseBlock!;
+    await d.transaction(() async {
+      final workout =
+          await (d.select(d.workoutLogs)..where(
+                (row) =>
+                    row.localId.equals(first.workoutLogId) &
+                    row.status.equals('ongoing'),
+              ))
+              .getSingle();
+      for (final set in sets) {
+        final count =
+            await (d.update(d.setLogs)..where(
+                  (row) =>
+                      row.localId.equals(set.id!) &
+                      row.workoutLogId.equals(workout.id) &
+                      row.exerciseBlock.equals(block),
+                ))
+                .write(
+                  db.SetLogsCompanion(
+                    exerciseId: drift.Value(first.exerciseId),
+                    exerciseNameSnapshot: drift.Value(first.exerciseName),
+                    substitutedForExerciseId: drift.Value(
+                      set.substitutedForExerciseId,
+                    ),
+                    progressionData: drift.Value(set.progressionData),
+                    updatedAt: drift.Value(DateTime.now()),
+                  ),
+                );
+        if (count != 1) {
+          throw StateError('Workout set changed while replacing exercise');
+        }
+      }
+      await (d.update(d.workoutExerciseLogs)..where(
+            (row) =>
+                row.workoutLogId.equals(workout.id) &
+                row.exerciseBlock.equals(block),
+          ))
+          .write(
+            db.WorkoutExerciseLogsCompanion(
+              exerciseId: drift.Value(first.exerciseId),
+              exerciseNameSnapshot: drift.Value(first.exerciseName),
+              updatedAt: drift.Value(DateTime.now()),
+            ),
+          );
+    });
+  }
+
   Future<void> updateSetLogs(List<SetLog> updatedSets) async {
     if (updatedSets.isEmpty) return;
     final dbInstance = await database;
@@ -693,7 +746,9 @@ extension WorkoutLoggingQueries on WorkoutLocalDataSource {
   }) async {
     final dbInstance = await database;
     await dbInstance.transaction(() async {
-      final folderRows = await dbInstance.select(dbInstance.routineFolders).get();
+      final folderRows = await dbInstance
+          .select(dbInstance.routineFolders)
+          .get();
       final existingFolderIds = {for (final f in folderRows) f.id};
 
       // Routines

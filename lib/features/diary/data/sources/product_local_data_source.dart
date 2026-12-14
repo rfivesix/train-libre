@@ -13,6 +13,7 @@ import '../../../../data/food_search_index.dart';
 import '../../../../config/app_data_sources.dart';
 import '../../domain/models/food_item.dart';
 import '../../domain/food_name_matching.dart';
+import '../../domain/food_relevance.dart';
 import '../../../../services/catalog_file_migration.dart';
 import '../../../../util/perf_debug_timer.dart';
 import '../../domain/use_cases/evaluate_food_source_use_case.dart';
@@ -521,12 +522,86 @@ class ProductLocalDataSource {
   }
 
   /// Retrieves recently used products based on the user's consumption history.
+  Future<List<FoodItem>> getRelevantProducts({
+    required DateTime target,
+    required String meal,
+    String? pairedWith,
+  }) async {
+    final dbInstance = await database;
+    final logs = dbInstance.nutritionLogs;
+    final today = DateTime.now();
+    final selected = DateTime(target.year, target.month, target.day);
+    final start = today.subtract(const Duration(days: 90));
+    final end = DateTime(today.year, today.month, today.day + 1);
+    final query = dbInstance.selectOnly(logs)
+      ..addColumns([logs.legacyBarcode, logs.consumedAt, logs.mealType])
+      ..where(
+        logs.deletedAt.isNull() &
+            logs.legacyBarcode.isNotNull() &
+            ((logs.consumedAt.isBiggerOrEqualValue(start) &
+                    logs.consumedAt.isSmallerThanValue(end)) |
+                (logs.consumedAt.isBiggerOrEqualValue(selected) &
+                    logs.consumedAt.isSmallerThanValue(
+                      DateTime(target.year, target.month, target.day + 1),
+                    ))),
+      )
+      ..orderBy([
+        OrderingTerm.desc(logs.consumedAt),
+        OrderingTerm.desc(logs.localId),
+      ]);
+    final history = await query
+        .map(
+          (row) => (
+            barcode: row.read(logs.legacyBarcode)!,
+            time: row.read(logs.consumedAt)!,
+            meal: row.read(logs.mealType)!,
+          ),
+        )
+        .get();
+    final ranked = rankFoods(
+      history,
+      target: target,
+      meal: meal,
+      pairedWith: pairedWith,
+    );
+    final keys = ranked
+        .where((r) => pairedWith == null || r.companion)
+        .map((r) => r.barcode)
+        .take(pairedWith == null ? 100 : 5)
+        .toList();
+    if (pairedWith == null && keys.isEmpty) return getRecentProducts();
+    final products = await getProductsByBarcodes(keys);
+    final byCode = {for (final p in products) p.barcode: p};
+    return [for (final key in keys) ?byCode[key]];
+  }
+
+  Future<int?> lastPortion(String barcode) async {
+    final dbInstance = await database;
+    final logs = dbInstance.nutritionLogs;
+    final query = dbInstance.selectOnly(logs)
+      ..addColumns([logs.amount])
+      ..where(
+        logs.legacyBarcode.equals(barcode) &
+            logs.deletedAt.isNull() &
+            logs.amount.isBiggerThanValue(0),
+      )
+      ..orderBy([
+        OrderingTerm.desc(logs.consumedAt),
+        OrderingTerm.desc(logs.localId),
+      ])
+      ..limit(1);
+    final value = (await query.getSingleOrNull())?.read(logs.amount)?.round();
+    return value != null && value > 0 ? value : null;
+  }
+
+  /// Retrieves recently used products based on the user's consumption history.
   Future<List<FoodItem>> getRecentProducts() async {
     final dbInstance = await database;
 
     final maxDate = dbInstance.nutritionLogs.consumedAt.max();
     final query = dbInstance.selectOnly(dbInstance.nutritionLogs)
       ..addColumns([dbInstance.nutritionLogs.legacyBarcode, maxDate])
+      ..where(dbInstance.nutritionLogs.deletedAt.isNull())
       ..groupBy([dbInstance.nutritionLogs.legacyBarcode])
       ..orderBy([OrderingTerm(expression: maxDate, mode: OrderingMode.desc)])
       ..limit(100);

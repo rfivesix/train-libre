@@ -124,6 +124,94 @@ void main() {
     return log;
   }
 
+  test('replacement keeps sets, identity, superset, pause and notes across restart', () async {
+    final original = await workoutDb.insertExercise(
+      exerciseNamed('Bench Press', 1),
+    );
+    final alternative = await workoutDb.insertExercise(
+      exerciseNamed('Chest Press', 2),
+    );
+    final log = await workoutDb.startWorkout(routineName: 'Push A');
+    await manager.startWorkout(log, [
+      for (final i in [1, 2])
+        RoutineExercise(
+          id: i,
+          exercise: original,
+          pauseSeconds: 45,
+          supersetGroup: 3,
+          setTemplates: [
+            SetTemplate(id: 10 * i, setType: 'warmup', targetReps: '6'),
+            SetTemplate(
+              id: 10 * i + 1,
+              setType: 'normal',
+              targetReps: '8-12',
+              targetWeight: 60,
+              targetRpe: 8,
+            ),
+          ],
+        ),
+    ]);
+    await manager.updateWorkoutExerciseNote(manager.exercises.first, 'Grip');
+    await manager.updateSet(10, weight: 30, reps: 6, isCompleted: true);
+    await manager.updateSet(11, weight: 55, reps: 9, rir: 2);
+    final ids = setsOf(manager, 0).map((s) => s.id).toList();
+    await manager.replaceExercise(1, alternative);
+    expect(manager.exercises.first.setTemplates.last.targetWeight, 60);
+    expect(manager.exercises.first.exercise.uuid, alternative.uuid);
+    await manager.addSetToExercise(1);
+    final restored = await restartApp();
+    final sets = setsOf(restored, 0);
+    expect(sets, hasLength(3));
+    expect(sets.take(2).map((s) => s.id), ids);
+    expect(sets.map((s) => s.exerciseId), everyElement(alternative.uuid));
+    expect(
+      sets.map((s) => s.substitutedForExerciseId),
+      everyElement(original.uuid),
+    );
+    expect(sets.first.setType, 'warmup');
+    expect(sets.first.isCompleted, isTrue);
+    expect(sets.first.weightKg, 30);
+    expect(sets[1].reps, 9);
+    expect(sets[1].rir, 2);
+    expect(sets[1].weightKg, 55);
+    expect(sets[1].prescribedWeight, 60);
+    expect(restored.exercises.first.setTemplates[1].targetRpe, 8);
+    expect(sets[1].prescribedRepMin, 8);
+    expect(sets[1].prescribedRepMax, 12);
+    expect(restored.workoutNoteFor(restored.exercises.first), 'Grip');
+    expect(restored.exercises.first.supersetGroup, 3);
+    expect(restored.exercises.first.pauseSeconds, 45);
+    expect(restored.exercises.last.exercise.uuid, original.uuid);
+    await restored.replaceExercise(restored.exercises.first.id!, original);
+    await restartApp();
+    expect(manager.exercises, hasLength(2));
+    expect(
+      setsOf(manager, 0).map((s) => s.substitutedForExerciseId),
+      everyElement(isNull),
+    );
+    expect(
+      setsOf(manager, 0).map((s) => s.exerciseId),
+      everyElement(original.uuid),
+    );
+  });
+
+  test('switching tracking types never reinterprets kg as distance or reps as time', () async {
+    await startSession();
+    await manager.updateSet(1001, weight: 45, reps: 9, isCompleted: true);
+    manager.syncControllers();
+    final original = manager.exercises.first.exercise;
+    final run = exerciseNamed('Run', 6).copyWith(trackingType: 'distance_time');
+    await manager.replaceExercise(100, run);
+    expect(manager.weightControllers[1001]!.text, isEmpty);
+    expect(manager.repsControllers[1001]!.text, isEmpty);
+    await manager.replaceExercise(100, original);
+    expect(
+      manager.weightControllers[1001]!.text,
+      manager.unitService.formatDisplayWeight(45, fractionDigits: 2),
+    );
+    expect(manager.repsControllers[1001]!.text, '9');
+  });
+
   test(
     'multiple exercise notes survive restart and delete independently',
     () async {

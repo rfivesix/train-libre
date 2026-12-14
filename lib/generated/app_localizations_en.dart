@@ -298,7 +298,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get openFoodFactsSource => 'Data from Open Food Facts';
 
   @override
-  String get tabRecent => 'Recent';
+  String get tabRecent => 'Relevance';
 
   @override
   String get tabSearch => 'Search';
@@ -311,7 +311,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get recentEmptyState =>
-      'Your recently used food items\nwill appear here.';
+      'Matching foods from your diary will appear here.';
 
   @override
   String get favoritesEmptyState =>
@@ -1623,7 +1623,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get attribution_title => 'Attribution';
 
   @override
-  String get add_liquid_title => 'Add fluid';
+  String get add_liquid_title => 'Log a drink';
 
   @override
   String get add_button => 'Add';
@@ -3248,6 +3248,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiTestSuccess => 'Connection successful!';
+
+  @override
+  String get aiStoredKeyHint => 'Saved. Leave blank to keep.';
+
+  @override
+  String get foodOftenPaired => 'Often paired with';
+
+  @override
+  String get foodViewSuggestion => 'View';
 
   @override
   String get aiKeySaved => 'API key saved securely.';
@@ -8847,8 +8856,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationSettingsTitle => 'Notifications';
 
   @override
-  String get notificationSettingsSubtitle =>
-      'Workout, goal, and review reminders';
+  String get notificationSettingsSubtitle => 'Workouts, diary and goals';
 
   @override
   String get notificationExactAlarmTitle => 'Allow precise timers';
@@ -8903,7 +8911,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationPrivacyBody =>
-      'These reminders are scheduled locally. Manage lock-screen previews and quiet hours in your operating system settings.';
+      'Reminders are scheduled locally and updated when you open the app or change your diary.';
 
   @override
   String get workoutPlanReminderTitle => 'Your workout is planned';
@@ -10688,4 +10696,139 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get suppRemoveConfirm =>
       'Remove this supplement from your stack? Your previous entries will be kept.';
+
+  @override
+  String get liveReplaceExercise => 'Replace exercise';
+
+  @override
+  String get checkWeightTitle => 'Check weight';
+
+  @override
+  String checkWeightMessage(String previous, String current) {
+    return 'Last weight $previous, new weight $current. Save this value?';
+  }
+
+  @override
+  String get reminderTest => 'Send test notification';
+
+  @override
+  String get reminderTestBody => 'Notifications are enabled.';
+
+  @override
+  String get reminderQuiet => 'Quiet hours';
+
+  @override
+  String get reminderQuietHint =>
+      'Skip reminders during these hours. Rest timers stay active.';
+
+  @override
+  String get reminderQuietConflict => 'Falls within quiet hours';
+
+  @override
+  String get reminderFrom => 'From';
+
+  @override
+  String get reminderUntil => 'Until';
+
+  @override
+  String get reminderSpacing => 'Minimum interval';
+
+  @override
+  String reminderMinutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String get reminderWindowError => 'Check the start and end times.';
+
+  @override
+  String get reminderWater => 'Water reminders';
+
+  @override
+  String get reminderWaterHint =>
+      'Only when you are at least one glass behind your goal for this time of day.';
+
+  @override
+  String get reminderWaterBody => 'Time for a glass of water?';
+
+  @override
+  String get reminderFood => 'Evening reminder';
+
+  @override
+  String get reminderFoodHint => 'Only on days without food entries.';
+
+  @override
+  String get reminderFoodBody => 'Want to log today’s food?';
+
+  @override
+  String get reminderWeight => 'Morning weigh-in';
+
+  @override
+  String get reminderWeightHint =>
+      'Only if you haven’t logged your weight today.';
+
+  @override
+  String get reminderWeightBody => 'Want to log your weight?';
+
+  @override
+  String get reminderProtein => 'Evening protein check';
+
+  @override
+  String get reminderProteinHint =>
+      'Only if you logged food and are still well below your protein goal.';
+
+  @override
+  String get reminderProteinBody => 'Check your protein total for today.';
+
+  @override
+  String get drinkSparkling => 'Sparkling';
+
+  @override
+  String get drinkTea => 'Tea';
+
+  @override
+  String get drinkCoffee => 'Coffee';
+
+  @override
+  String get drinkSoda => 'Soda';
+
+  @override
+  String get drinkZero => 'Zero';
+
+  @override
+  String get drinkJuice => 'Juice';
+
+  @override
+  String get drinkEnergy => 'Energy';
+
+  @override
+  String get drinkBeer => 'Beer';
+
+  @override
+  String get drinkWine => 'Wine';
+
+  @override
+  String get drinkSpirits => 'Spirits';
+
+  @override
+  String get drinkCustom => 'Custom';
+
+  @override
+  String get drinkAlcohol => 'Alcohol';
+
+  @override
+  String get drinkEstimate => 'Estimated values';
+
+  @override
+  String drinkLogAmount(String amount) {
+    return 'Log $amount';
+  }
+
+  @override
+  String get drinkEdit => 'Edit drink';
+
+  @override
+  String drinkInvalidVolume(String amount) {
+    return 'Enter an amount up to $amount.';
+  }
 }

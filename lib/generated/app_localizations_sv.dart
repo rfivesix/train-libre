@@ -298,7 +298,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get openFoodFactsSource => 'Data från Open Food Facts';
 
   @override
-  String get tabRecent => 'Senaste';
+  String get tabRecent => 'Relevans';
 
   @override
   String get tabSearch => 'Sök';
@@ -310,7 +310,8 @@ class AppLocalizationsSv extends AppLocalizations {
   String get fabCreateOwnFood => 'Eget livsmedel';
 
   @override
-  String get recentEmptyState => 'Dina senast använda livsmedel\nvisas här.';
+  String get recentEmptyState =>
+      'Här visas relevanta livsmedel från din dagbok.';
 
   @override
   String get favoritesEmptyState =>
@@ -1623,7 +1624,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get attribution_title => 'Erkännanden';
 
   @override
-  String get add_liquid_title => 'Lägg till dryck';
+  String get add_liquid_title => 'Logga dryck';
 
   @override
   String get add_button => 'Lägg till';
@@ -3255,6 +3256,15 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get aiTestSuccess => 'Anslutningen lyckades!';
+
+  @override
+  String get aiStoredKeyHint => 'Sparad. Lämna tomt för att behålla.';
+
+  @override
+  String get foodOftenPaired => 'Ofta tillsammans med';
+
+  @override
+  String get foodViewSuggestion => 'Visa';
 
   @override
   String get aiKeySaved => 'API-nyckeln har sparats säkert.';
@@ -8870,8 +8880,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get notificationSettingsTitle => 'Aviseringar';
 
   @override
-  String get notificationSettingsSubtitle =>
-      'Påminnelser för träning, mål och genomgångar';
+  String get notificationSettingsSubtitle => 'Träning, dagbok och mål';
 
   @override
   String get notificationExactAlarmTitle => 'Tillåt exakta timers';
@@ -8926,7 +8935,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get notificationPrivacyBody =>
-      'Dessa påminnelser schemaläggs lokalt. Hantera förhandsvisningar på låsskärmen och tysta timmar i operativsystemets inställningar.';
+      'Påminnelser schemaläggs lokalt och uppdateras när du öppnar appen eller ändrar dagboken.';
 
   @override
   String get workoutPlanReminderTitle => 'Ditt träningspass är planerat';
@@ -10716,4 +10725,140 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get suppRemoveConfirm =>
       'Ta bort detta tillskott från din stack? Dina tidigare registreringar behålls.';
+
+  @override
+  String get liveReplaceExercise => 'Byt övning';
+
+  @override
+  String get checkWeightTitle => 'Kontrollera vikten';
+
+  @override
+  String checkWeightMessage(String previous, String current) {
+    return 'Tidigare vikt $previous, ny vikt $current. Vill du spara det här värdet?';
+  }
+
+  @override
+  String get reminderTest => 'Skicka testnotis';
+
+  @override
+  String get reminderTestBody => 'Notiser är aktiverade.';
+
+  @override
+  String get reminderQuiet => 'Tysta timmar';
+
+  @override
+  String get reminderQuietHint =>
+      'Hoppa över påminnelser under dessa timmar. Vilotimern är fortfarande aktiv.';
+
+  @override
+  String get reminderQuietConflict => 'Infaller under tysta timmar';
+
+  @override
+  String get reminderFrom => 'Från';
+
+  @override
+  String get reminderUntil => 'Till';
+
+  @override
+  String get reminderSpacing => 'Minsta intervall';
+
+  @override
+  String reminderMinutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String get reminderWindowError => 'Kontrollera start- och sluttiden.';
+
+  @override
+  String get reminderWater => 'Vattenpåminnelser';
+
+  @override
+  String get reminderWaterHint =>
+      'Bara om du ligger minst ett glas efter målet för den här tiden.';
+
+  @override
+  String get reminderWaterBody => 'Dags för ett glas vatten?';
+
+  @override
+  String get reminderFood => 'Kvällspåminnelse';
+
+  @override
+  String get reminderFoodHint => 'Bara dagar utan registrerad mat.';
+
+  @override
+  String get reminderFoodBody => 'Vill du registrera dagens mat?';
+
+  @override
+  String get reminderWeight => 'Morgonvägning';
+
+  @override
+  String get reminderWeightHint =>
+      'Bara om du inte har registrerat dagens vikt än.';
+
+  @override
+  String get reminderWeightBody => 'Vill du registrera din vikt?';
+
+  @override
+  String get reminderProtein => 'Proteinkoll på kvällen';
+
+  @override
+  String get reminderProteinHint =>
+      'Bara om du registrerat mat och ligger långt under ditt proteinmål.';
+
+  @override
+  String get reminderProteinBody =>
+      'Se hur mycket protein du registrerat i dag.';
+
+  @override
+  String get drinkSparkling => 'Kolsyrat';
+
+  @override
+  String get drinkTea => 'Te';
+
+  @override
+  String get drinkCoffee => 'Kaffe';
+
+  @override
+  String get drinkSoda => 'Läsk';
+
+  @override
+  String get drinkZero => 'Zero';
+
+  @override
+  String get drinkJuice => 'Juice';
+
+  @override
+  String get drinkEnergy => 'Energi';
+
+  @override
+  String get drinkBeer => 'Öl';
+
+  @override
+  String get drinkWine => 'Vin';
+
+  @override
+  String get drinkSpirits => 'Sprit';
+
+  @override
+  String get drinkCustom => 'Egen';
+
+  @override
+  String get drinkAlcohol => 'Alkohol';
+
+  @override
+  String get drinkEstimate => 'Uppskattade värden';
+
+  @override
+  String drinkLogAmount(String amount) {
+    return 'Logga $amount';
+  }
+
+  @override
+  String get drinkEdit => 'Redigera dryck';
+
+  @override
+  String drinkInvalidVolume(String amount) {
+    return 'Ange en mängd upp till $amount.';
+  }
 }

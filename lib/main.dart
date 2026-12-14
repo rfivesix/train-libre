@@ -91,6 +91,7 @@ import 'package:workmanager/workmanager.dart';
 import 'features/nutrition_recommendation/data/recommendation_service.dart';
 import 'services/ai_service.dart';
 import 'services/local_notification_service.dart';
+import 'services/diary_reminder_service.dart';
 import 'features/profile/domain/services/goal_notification_orchestrator.dart';
 import 'features/workout/domain/services/workout_plan_notification_orchestrator.dart';
 import 'services/telemetry/telemetry_service.dart';
@@ -123,6 +124,7 @@ void callbackDispatcher() {
         repository: ManualTrainingPlanRepository(database: database),
       ).synchronize();
 
+      await DiaryReminderService(database).synchronize();
       return true;
     } catch (e) {
       debugPrint("Background task error: $e");
@@ -278,6 +280,10 @@ void main() async {
       ),
       child: MultiProvider(
         providers: [
+          Provider<DiaryReminderService>(
+            create: (_) => DiaryReminderService(database),
+            dispose: (_, service) => service.dispose(),
+          ),
           Provider<IDiaryRepository>(
             create: (_) =>
                 NutritionRepository(localDataSource: diaryLocalDataSource),
@@ -400,6 +406,8 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
       onHide: _onAppPause,
       onResume: () {
         _hasHandledCurrentBackground = false;
+        final reminders = context.read<DiaryReminderService?>();
+        if (reminders != null) unawaited(reminders.synchronize());
         final coordinator = widget.healthExportCoordinator;
         if (coordinator != null) unawaited(coordinator.syncNow());
       },
@@ -552,6 +560,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
     // the same telemetry flush and iCloud eligibility checks raced twice.
     if (_hasHandledCurrentBackground || _isRunningBackgroundWork) return;
     _hasHandledCurrentBackground = true;
+    context.read<DiaryReminderService?>()?.flush();
     _isRunningBackgroundWork = true;
 
     // Flush the aggregated food-log counter here rather than only from
