@@ -51,16 +51,16 @@ dependencies:
   http: ^1.6.0
   # Version 11 removes the Android migration path for older encrypted data.
   # Users may skip releases, so retain v10 until a safe migration is possible.
-  flutter_secure_storage: ^10.3.4
+  flutter_secure_storage: ^11.2.0
   flutter_local_notifications: ^23.0.1
   timezone: ^0.11.2
   crypto: ^3.0.8
 
   figma_squircle: ^0.6.3
 
-  drift: ^2.35.4
+  drift: ^2.36.0
   sqlite3: ^3.9.1
-  sqlparser: ^0.45.1
+  sqlparser: ^0.46.0
   sqlite3_flutter_libs: ^0.6.0+eol
   uuid: ^4.6.0
   json_annotation: ^4.12.0
@@ -78,7 +78,7 @@ dependencies:
   icloud_storage: ^2.2.0
   skeletonizer: ^3.0.0
   workmanager: ^0.10.10
-  posthog_flutter: ^5.60.1
+  posthog_flutter: ^6.4.1
   audioplayers: ^6.8.1
   speech_to_text: ^7.5.0
   cupertino_ui: any
@@ -89,7 +89,7 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   flutter_launcher_icons: ^0.14.4
   build_runner: ^2.17.1
-  drift_dev: ^2.35.3
+  drift_dev: ^2.36.0
   # Imported directly by the camera/permission widget tests, which mock the
   # platform interfaces rather than the plugin facades.
   permission_handler_platform_interface: ^4.4.1
