@@ -72,7 +72,9 @@ class _CreateSupplementScreenState extends State<CreateSupplementScreen> {
 
   String _initialDose = '';
   bool _doseFollowsGoal = true;
+  bool _saving = false;
   int _weekdays = 127;
+  SupplementSchedule? _originalSchedule;
 
   @override
   void initState() {
@@ -90,12 +92,13 @@ class _CreateSupplementScreenState extends State<CreateSupplementScreen> {
       _notesController.text = s.notes ?? '';
       _unit = normalizeSupplementUnit(s.unit);
       _isTracked = s.isTracked;
-      _weekdays = !_isEditing
-          ? 127
-          : !s.isTracked || s.schedule.kind == 'as_needed'
+      _originalSchedule = s.schedule;
+      _weekdays = !s.isTracked || s.schedule.kind == 'as_needed'
           ? 0
           : s.schedule.kind == 'weekdays'
           ? s.schedule.weekdays
+          : s.schedule.kind == 'interval'
+          ? 0
           : 127;
       if (!_isEditing && s.isCreatine && s.defaultDose == 0) {
         _calculateCreatine(automatic: true);
@@ -112,15 +115,17 @@ class _CreateSupplementScreenState extends State<CreateSupplementScreen> {
     }
   }
 
+  // App-specific calculator reviewed by the project owner on 2026-12-14.
+  // Catalog templates have a separate approval process.
+  static double _creatineAmount(double weightKg) =>
+      double.parse((weightKg * 0.1).toStringAsFixed(2));
+
   Future<void> _loadCreatineAmount() async {
     final weight = await ProfileLocalDataSource.instance.getLatestWeightBefore(
       DateTime.now(),
     );
     if (!mounted || weight == null || !weight.isFinite || weight <= 0) return;
-    setState(
-      () =>
-          _calculatedCreatine = double.parse((weight * 0.1).toStringAsFixed(2)),
-    );
+    setState(() => _calculatedCreatine = _creatineAmount(weight));
   }
 
   Future<void> _calculateCreatine({bool automatic = false}) async {
@@ -136,10 +141,11 @@ class _CreateSupplementScreenState extends State<CreateSupplementScreen> {
       return;
     }
     if (automatic &&
-        (_doseController.text != '0.0' && _doseController.text != '0')) {
+        (_goalController.text.isNotEmpty ||
+            _doseController.text != _initialDose)) {
       return;
     }
-    final amount = double.parse((weight * 0.1).toStringAsFixed(2));
+    final amount = _creatineAmount(weight);
     setState(() {
       _unit = 'g';
       _calculatedCreatine = amount;
@@ -149,15 +155,9 @@ class _CreateSupplementScreenState extends State<CreateSupplementScreen> {
   }
 
   Future<void> _saveSupplement() async {
-    if (!_formKey.currentState!.validate()) return;
+    if (_saving || !_formKey.currentState!.validate()) return;
 
     final editing = _isEditing ? widget.supplementToEdit : null;
-    final bool isBuiltinCaffeine =
-        (editing?.isBuiltin == true) && (editing?.code == 'caffeine');
-
-    // Einheit festlegen/absichern
-    String unitToSave = isBuiltinCaffeine ? 'mg' : _unit;
-
     final goal = double.tryParse(_goalController.text.replaceAll(',', '.'));
     final enteredDose =
         double.tryParse(_doseController.text.replaceAll(',', '.')) ?? 0;
@@ -170,7 +170,7 @@ class _CreateSupplementScreenState extends State<CreateSupplementScreen> {
       code: editing?.code ?? widget.initialSupplement?.code,
       name: _nameController.text.trim(),
       defaultDose: dose,
-      unit: unitToSave,
+      unit: _unit,
       dailyGoal: _goalController.text.trim().isEmpty
           ? null
           : double.tryParse(_goalController.text.replaceAll(',', '.')),
@@ -181,36 +181,46 @@ class _CreateSupplementScreenState extends State<CreateSupplementScreen> {
           ? null
           : _notesController.text.trim(),
       isBuiltin: editing?.isBuiltin ?? false,
-      isTracked: (editing ?? widget.initialSupplement)?.isCaffeine == true
+      isTracked:
+          (editing ?? widget.initialSupplement)?.isCaffeine == true ||
+              _originalSchedule?.kind == 'interval'
           ? _isTracked
           : _weekdays != 0,
-      schedule: _weekdays == 127
-          ? const SupplementSchedule()
-          : _weekdays == 0
-          ? const SupplementSchedule(kind: 'as_needed')
-          : SupplementSchedule(kind: 'weekdays', weekdays: _weekdays),
+      schedule:
+          _originalSchedule ??
+          (_weekdays == 127
+              ? const SupplementSchedule()
+              : _weekdays == 0
+              ? const SupplementSchedule(kind: 'as_needed')
+              : SupplementSchedule(kind: 'weekdays', weekdays: _weekdays)),
       isInOverview: editing?.isInOverview ?? true,
     );
 
-    if (_isEditing) {
-      await _repository.updateSupplement(newSupplement);
-    } else {
-      await _repository.insertSupplement(newSupplement);
+    _saving = true;
+    try {
+      if (_isEditing) {
+        await _repository.updateSupplement(newSupplement);
+      } else {
+        await _repository.insertSupplement(newSupplement);
+      }
+      if (mounted) Navigator.of(context).pop(true);
+    } catch (error) {
+      debugPrint('Supplement save failed: $error');
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l10n.operationNotAllowed)));
+      }
+    } finally {
+      _saving = false;
     }
-
-    if (!mounted) return;
-    Navigator.of(context).pop(true);
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    // New: determine caffeine lock
     final s = widget.supplementToEdit;
     final isCaffeine = (s ?? widget.initialSupplement)?.isCaffeine ?? false;
-    final bool isBuiltinCaffeine =
-        (s?.isBuiltin == true) && (s?.code == 'caffeine');
     final double topPadding =
         MediaQuery.of(context).padding.top + kToolbarHeight;
 
@@ -351,12 +361,14 @@ class _CreateSupplementScreenState extends State<CreateSupplementScreen> {
                                 ),
                               )
                               .toList(),
-                      onChanged: isBuiltinCaffeine
+                      onChanged: isCaffeine
                           ? null
                           : (val) {
                               if (val == null) return;
                               setState(() {
                                 if (compatibleSupplementUnits(_unit, val)) {
+                                  final unchangedDose =
+                                      _doseController.text == _initialDose;
                                   for (final controller in [
                                     _doseController,
                                     _goalController,
@@ -373,6 +385,9 @@ class _CreateSupplementScreenState extends State<CreateSupplementScreen> {
                                       ).toString();
                                     }
                                   }
+                                  if (unchangedDose) {
+                                    _initialDose = _doseController.text;
+                                  }
                                 }
                                 _unit = val;
                               });
@@ -380,9 +395,7 @@ class _CreateSupplementScreenState extends State<CreateSupplementScreen> {
                       decoration: InputDecoration(
                         labelText: l10n.unitLabel,
                         isDense: true, // optional, macht's kompakter
-                        helperText: isBuiltinCaffeine
-                            ? l10n.caffeineUnitLocked
-                            : null,
+                        helperText: isCaffeine ? l10n.caffeineUnitLocked : null,
                       ),
                       validator: (val) {
                         if (val == null || val.isEmpty) {
@@ -457,6 +470,8 @@ class _CreateSupplementScreenState extends State<CreateSupplementScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(l.suppSchedule, style: Theme.of(context).textTheme.titleSmall),
+        if (_originalSchedule?.kind == 'interval')
+          Text('${l.suppScheduleEveryDays} ${_originalSchedule!.intervalDays}'),
         const SizedBox(height: 8),
         Wrap(
           spacing: 6,
@@ -472,8 +487,10 @@ class _CreateSupplementScreenState extends State<CreateSupplementScreen> {
                     : Theme.of(context).colorScheme.onSurface,
               ),
               selected: _weekdays == 127,
-              onSelected: (selected) =>
-                  setState(() => _weekdays = selected ? 127 : 0),
+              onSelected: (selected) => setState(() {
+                _originalSchedule = null;
+                _weekdays = selected ? 127 : 0;
+              }),
             ),
             for (var i = 0; i < 7; i++)
               ChoiceChip(
@@ -489,6 +506,7 @@ class _CreateSupplementScreenState extends State<CreateSupplementScreen> {
                 ),
                 selected: _weekdays != 127 && (_weekdays & (1 << i)) != 0,
                 onSelected: (selected) => setState(() {
+                  _originalSchedule = null;
                   if (_weekdays == 127) {
                     _weekdays = 1 << i;
                   } else if (selected) {
@@ -522,11 +540,11 @@ class _CreateSupplementScreenState extends State<CreateSupplementScreen> {
         if (isRequired && (value == null || value.trim().isEmpty)) {
           return l10n.validatorPleaseEnterName;
         }
-        if (isNumeric &&
-            value != null &&
-            value.isNotEmpty &&
-            double.tryParse(value.replaceAll(',', '.')) == null) {
-          return l10n.validatorPleaseEnterNumber;
+        if (isNumeric && value != null && value.isNotEmpty) {
+          final number = double.tryParse(value.replaceAll(',', '.'));
+          if (number == null || !number.isFinite || number < 0) {
+            return l10n.validatorPleaseEnterNumber;
+          }
         }
         return null;
       },

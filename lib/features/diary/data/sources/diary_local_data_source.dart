@@ -398,9 +398,7 @@ class DiaryLocalDataSource {
     );
 
     if (old != null && old.consumedAt != entry.timestamp) {
-      await (_db.delete(
-        _db.supplementLogs,
-      )..where((t) => t.takenAt.equals(old.consumedAt))).go();
+      await _supplementDbHelper.deleteCaffeineLogByFluidEntryId(old.localId);
     }
   }
 
@@ -816,17 +814,19 @@ class DiaryLocalDataSource {
     )..where((t) => t.localId.equals(id))).getSingleOrNull();
     if (fluidLog == null) return;
 
-    if (fluidLog.linkedNutritionLogId != null) {
+    await _db.transaction(() async {
+      if (fluidLog.linkedNutritionLogId != null) {
+        // Nutrition references use SET NULL. Remove the derived dose first.
+        await _supplementDbHelper.deleteCaffeineLogByFluidEntryId(id);
+        await (_db.delete(
+          _db.nutritionLogs,
+        )..where((t) => t.id.equals(fluidLog.linkedNutritionLogId!))).go();
+      }
+      // Standalone drinks cascade only to their own supplement logs.
       await (_db.delete(
-        _db.nutritionLogs,
-      )..where((t) => t.id.equals(fluidLog.linkedNutritionLogId!))).go();
-    }
-    await (_db.delete(
-      _db.supplementLogs,
-    )..where((t) => t.takenAt.equals(fluidLog.consumedAt))).go();
-    await (_db.delete(
-      _db.fluidLogs,
-    )..where((tbl) => tbl.localId.equals(id))).go();
+        _db.fluidLogs,
+      )..where((tbl) => tbl.localId.equals(id))).go();
+    });
   }
 
   Future<void> deleteFoodEntry(int id) async {

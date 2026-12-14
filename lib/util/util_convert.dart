@@ -26,6 +26,7 @@ String normalizeSupplementUnit(String? unit) {
       return 'g';
     case 'mcg':
     case 'µg':
+    case 'μg':
     case 'ug':
       return 'mcg';
     case 'iu':
@@ -49,3 +50,7 @@ bool compatibleSupplementUnits(String a, String b) {
   return ({'g', 'mg', 'mcg'}.contains(a) && {'g', 'mg', 'mcg'}.contains(b)) ||
       ({'l', 'ml'}.contains(a) && {'l', 'ml'}.contains(b));
 }
+
+/// Keep small doses intact when reopening a log for editing.
+String formatSupplementDose(double value) =>
+    value.toString().replaceFirst(RegExp(r'\.0$'), '');

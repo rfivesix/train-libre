@@ -10,6 +10,65 @@ import 'package:train_libre/features/diary/domain/calculate_daily_nutrition_use_
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test(
+    'same-second changes use the last edit in queries and streams',
+    () async {
+      final db = AppDatabase(NativeDatabase.memory());
+      addTearDown(db.close);
+      final source = SupplementLocalDataSource(db);
+      final id = await source.insertSupplement(
+        Supplement(name: 'Test', defaultDose: 1, unit: 'g'),
+      );
+      for (final dose in [2.0, 3.0]) {
+        await source.updateSupplement(
+          Supplement(id: id, name: 'Test', defaultDose: dose, unit: 'g'),
+        );
+      }
+      await db.customStatement(
+        'UPDATE supplement_settings_history SET created_at = 100000 WHERE created_at > 0',
+      );
+      final date = DateTime(2026);
+      expect((await source.getSupplementsForDate(date)).single.defaultDose, 3);
+      expect(
+        (await source.watchSupplementsForDate(date).first).single.defaultDose,
+        3,
+      );
+    },
+  );
+  test('incompatible units keep unscheduled log details accessible', () {
+    final item = Supplement(
+      id: 1,
+      name: 'Sample',
+      unit: 'IU',
+      defaultDose: 1,
+      isTracked: false,
+    );
+    final state = CalculateDailyNutritionUseCase().execute(
+      goals: null,
+      targetSugar: 0,
+      targetFiber: 0,
+      targetSalt: 0,
+      targetCaffeine: 400,
+      foodEntries: [],
+      fluidEntries: [],
+      foodProductsByBarcode: {},
+      foodProductsByArchiveLocalId: {},
+      workoutLogs: [],
+      supplementsForDate: [item],
+      allSupplements: [item],
+      todaysSupplementLogs: [
+        SupplementLog(
+          supplementId: 1,
+          dose: 10,
+          unit: 'mcg',
+          timestamp: DateTime(2026),
+        ),
+      ],
+    );
+    expect(state.trackedSupplements.single.supplement.id, 1);
+    expect(state.trackedSupplements.single.totalDosedToday, 0);
+  });
+
   test('plan and overview changes do not rewrite previous days', () async {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);

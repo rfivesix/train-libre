@@ -73,7 +73,7 @@ void main() {
           .get();
       final tableNames = tables.map((row) => row.read<String>('name')).toSet();
 
-      expect(database.schemaVersion, 55);
+      expect(database.schemaVersion, 58);
       expect(
         productColumns.map((row) => row.read<String>('name')),
         containsAll(['name_sv', 'category_sv']),

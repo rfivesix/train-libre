@@ -45,7 +45,8 @@ class SupplementCatalog {
           "SELECT value FROM catalog_metadata WHERE key = 'generated_at' LIMIT 1",
         );
         if (rows.isEmpty) return null;
-        return DateTime.tryParse(rows.first['value']?.toString() ?? '')?.toUtc();
+        return DateTime.tryParse(rows.first['value']?.toString() ?? '')
+            ?.toUtc();
       } finally {
         db.close();
       }
@@ -63,19 +64,46 @@ class SupplementCatalog {
           return false;
         }
         if (db.select('PRAGMA foreign_key_check').isNotEmpty) return false;
-        final rows = db.select('SELECT id, record_json FROM substances');
+        final version = db
+            .select(
+              "SELECT value FROM catalog_metadata WHERE key = 'schema_version'",
+            )
+            .single['value'];
+        if (version.toString() != schemaVersion.toString()) return false;
+        final rows = db.select(
+          "SELECT id, record_json FROM substances WHERE status = 'published'",
+        );
         if (rows.isEmpty) return false;
+        final missingEnglish = <String>{};
+        final codes = <String>{};
         for (final row in rows) {
-          jsonDecode(row['record_json'] as String);
+          final id = row['id'] as String;
+          final record =
+              jsonDecode(row['record_json'] as String) as Map<String, dynamic>;
+          final code = CatalogSubstance(id, record, const {}).code;
+          if (code.trim().isEmpty || !codes.add(code)) return false;
+          missingEnglish.add(id);
         }
         final translations = db.select(
-          'SELECT substance_id, language, record_json FROM translations',
+          'SELECT substance_id, language, name, status, record_json FROM translations',
         );
-        if (translations.isEmpty) return false;
         for (final row in translations) {
-          jsonDecode(row['record_json'] as String);
+          final record =
+              jsonDecode(row['record_json'] as String) as Map<String, dynamic>;
+          if ((record['name'] as String).trim().isEmpty) return false;
+          if (row['language'] == 'en') {
+            missingEnglish.remove(row['substance_id']);
+          }
         }
-        db.select('SELECT id, title, url FROM sources LIMIT 1');
+        if (missingEnglish.isNotEmpty) return false;
+        for (final row in db.select(
+          'SELECT id, title, url, record_json FROM sources',
+        )) {
+          if (jsonDecode(row['record_json'] as String)
+              is! Map<String, dynamic>) {
+            return false;
+          }
+        }
         return true;
       } finally {
         db.close();
@@ -168,8 +196,8 @@ class SupplementCatalog {
       await temp.writeAsBytes(result.bodyBytes, flush: true);
       if (!_validateCandidateDb(temp)) return;
       final candidateGeneratedAt = _readGeneratedAt(temp);
-      if (installedGeneratedAt != null &&
-          (candidateGeneratedAt == null ||
+      if (candidateGeneratedAt == null ||
+          (installedGeneratedAt != null &&
               !candidateGeneratedAt.isAfter(installedGeneratedAt))) {
         return;
       }

@@ -3,6 +3,9 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
+
+import '../../util/util_convert.dart';
+
 import 'package:flutter/rendering.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -192,7 +195,8 @@ class ShareService {
     final labelSleepEfficiency =
         l10n?.shareSleepEfficiency ?? '[l10n:shareSleepEfficiency]';
     final labelSleepHeartRate =
-        l10n?.sleepDashboardNightHeartRate ?? '[l10n:sleepDashboardNightHeartRate]';
+        l10n?.sleepDashboardNightHeartRate ??
+        '[l10n:sleepDashboardNightHeartRate]';
 
     final labelDailyGoal = l10n?.dailyGoalLabel ?? '[l10n:dailyGoalLabel]';
     final labelDailyLimit = l10n?.dailyLimitLabel ?? '[l10n:dailyLimitLabel]';
@@ -433,25 +437,40 @@ class ShareService {
         final logs = logsBySupplement[supplementId]!
           ..sort((a, b) => a.timestamp.compareTo(b.timestamp));
         final supplement = supplementsById[supplementId];
-        final unit = logs.first.unit;
-        final total = logs.fold<double>(0, (sum, log) => sum + log.dose);
+        final unit = normalizeSupplementUnit(
+          supplement?.unit ?? logs.first.unit,
+        );
+        if (logs.any((log) => !compatibleSupplementUnits(log.unit, unit))) {
+          buffer.writeln('- ${nameFor(supplementId)}');
+          for (final log in logs) {
+            buffer.writeln(
+              '  - ${_formatTime(log.timestamp)}: ${formatSupplementDose(log.dose)} ${log.unit}',
+            );
+          }
+          continue;
+        }
+        final total = logs.fold<double>(
+          0,
+          (sum, log) =>
+              sum + convert(log.dose, normalizeSupplementUnit(log.unit), unit),
+        );
 
         final goal = supplement?.dailyGoal;
         final limit = supplement?.dailyLimit;
         final targetStr = goal != null
-            ? ' / ${_formatDose(goal)}'
-            : (limit != null ? ' / ${_formatDose(limit)}' : '');
+            ? ' / ${formatSupplementDose(goal)}'
+            : (limit != null ? ' / ${formatSupplementDose(limit)}' : '');
         final targetLabel = goal != null
             ? ' ($labelDailyGoal)'
             : (limit != null ? ' ($labelDailyLimit)' : '');
 
         buffer.writeln(
-          '- ${nameFor(supplementId)}: ${_formatDose(total)}$targetStr $unit$targetLabel',
+          '- ${nameFor(supplementId)}: ${formatSupplementDose(total)}$targetStr $unit$targetLabel',
         );
         if (logs.length > 1) {
           for (final log in logs) {
             buffer.writeln(
-              '  - ${_formatTime(log.timestamp)}: ${_formatDose(log.dose)} ${log.unit}',
+              '  - ${_formatTime(log.timestamp)}: ${formatSupplementDose(log.dose)} ${log.unit}',
             );
           }
         }
@@ -706,10 +725,6 @@ class ShareService {
         if (key.isEmpty) return key;
         return key[0].toUpperCase() + key.substring(1).replaceAll('_', ' ');
     }
-  }
-
-  String _formatDose(double value) {
-    return value.toStringAsFixed(2).replaceAll(RegExp(r'\.?0+$'), '');
   }
 
   String _formatTime(DateTime dt) {

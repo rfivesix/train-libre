@@ -72,7 +72,7 @@ void main() {
       "UPDATE catalog_metadata SET value = '2099-01-01T00:00:00+00:00' WHERE key = 'generated_at'",
     );
     db.close();
-    final update = await candidate.readAsBytes();
+    var update = await candidate.readAsBytes();
     final catalog = SupplementCatalog(
       fileProvider: () async => installed,
       get: (uri) async {
@@ -93,6 +93,17 @@ void main() {
     );
     await catalog.refresh();
     expect(await installed.readAsBytes(), update);
+
+    // Even a checksummed release must remain usable by the app.
+    final accepted = update;
+    await installed.writeAsBytes(bytes);
+    final broken = sqlite3.open(candidate.path);
+    broken.execute("UPDATE sources SET record_json = '[]'");
+    broken.close();
+    update = await candidate.readAsBytes();
+    expect(update, isNot(accepted));
+    await catalog.refresh();
+    expect(await installed.readAsBytes(), bytes);
   });
 
   test(

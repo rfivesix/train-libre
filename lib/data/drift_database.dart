@@ -756,7 +756,12 @@ class SupplementLogs extends Table with HybridId, MetaColumns {
     #id,
     onDelete: KeyAction.setNull,
   )();
-  // Reference to FluidLogs defined below
+  // Standalone drinks have no nutrition log. A timestamp is not an identity.
+  TextColumn get sourceFluidLogId => text().nullable().references(
+    FluidLogs,
+    #id,
+    onDelete: KeyAction.cascade,
+  )();
 }
 
 // --- Addition: FluidLogs (missing from target schema, but essential for FluidEntry) ---
@@ -1170,7 +1175,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 57;
+  int get schemaVersion => 58;
 
   /// Adds whatever the file is missing compared to the generated tables.
   ///
@@ -1296,6 +1301,16 @@ class AppDatabase extends _$AppDatabase {
       );
       await customStatement(
         'CREATE INDEX IF NOT EXISTS bls_alias_normalized_lookup_idx ON bls_food_alias_index(normalized_alias, language_code)',
+      );
+      await customStatement(
+        'CREATE INDEX IF NOT EXISTS idx_supplement_history_latest '
+        'ON supplement_settings_history (supplement_id, created_at DESC, local_id DESC)',
+      );
+      await customStatement(
+        'CREATE INDEX IF NOT EXISTS idx_supplement_logs_taken_at ON supplement_logs (taken_at)',
+      );
+      await customStatement(
+        'CREATE INDEX IF NOT EXISTS idx_supplement_logs_fluid ON supplement_logs (source_fluid_log_id)',
       );
       await FoodSearchIndex.ensure(this);
     },
@@ -2516,6 +2531,36 @@ class AppDatabase extends _$AppDatabase {
           await customStatement(
             'UPDATE supplement_settings_history SET unit = (SELECT unit FROM supplements WHERE supplements.id = supplement_settings_history.supplement_id) WHERE unit IS NULL',
           );
+        }
+        if (from < 58 &&
+            !await _columnExists(
+              this,
+              supplementLogs.actualTableName,
+              supplementLogs.sourceFluidLogId.name,
+            )) {
+          await m.addColumn(supplementLogs, supplementLogs.sourceFluidLogId);
+          // Older standalone drinks had no source key. Only infer one-to-one
+          // matches with the same timestamp and calculated caffeine amount.
+          await customStatement('''
+            WITH candidates AS (
+              SELECT l.id AS log_id, f.id AS fluid_id,
+                     COUNT(*) OVER (PARTITION BY l.id) AS drinks,
+                     COUNT(*) OVER (PARTITION BY f.id) AS doses
+              FROM supplement_logs l
+              JOIN supplements s ON s.id = l.supplement_id
+              JOIN fluid_logs f ON f.consumed_at = l.taken_at
+              WHERE s.code = 'caffeine' AND l.unit = 'mg'
+                AND l.source_nutrition_log_id IS NULL
+                AND f.linked_nutrition_log_id IS NULL
+                AND f.linked_macro_entry_id IS NULL
+                AND f.caffeine_per100ml > 0 AND l.amount > 0
+                AND ABS(l.amount - f.caffeine_per100ml * f.amount_ml / 100.0) < 0.000001
+            )
+            UPDATE supplement_logs SET source_fluid_log_id = (
+              SELECT fluid_id FROM candidates
+              WHERE log_id = supplement_logs.id AND drinks = 1 AND doses = 1
+            ) WHERE id IN (SELECT log_id FROM candidates WHERE drinks = 1 AND doses = 1)
+          ''');
         }
         unawaited(
           TelemetryService.instance.trackDbMigrationStatus(

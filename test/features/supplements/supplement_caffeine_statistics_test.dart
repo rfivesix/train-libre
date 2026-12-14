@@ -5,6 +5,39 @@ import 'package:train_libre/features/supplements/domain/models/supplement.dart';
 import 'package:train_libre/features/supplements/domain/models/supplement_log.dart';
 
 void main() {
+  test('legacy caffeine in grams contributes milligrams to nutrition', () {
+    final caffeine = Supplement(
+      id: 5,
+      code: 'caffeine',
+      name: 'Caffeine',
+      defaultDose: 0.1,
+      unit: 'g',
+    );
+    final state = CalculateDailyNutritionUseCase().execute(
+      goals: null,
+      targetSugar: 0,
+      targetFiber: 0,
+      targetSalt: 0,
+      targetCaffeine: 400,
+      foodEntries: [],
+      fluidEntries: [],
+      foodProductsByBarcode: {},
+      foodProductsByArchiveLocalId: {},
+      workoutLogs: [],
+      supplementsForDate: [caffeine],
+      allSupplements: [caffeine],
+      todaysSupplementLogs: [
+        SupplementLog(
+          supplementId: 5,
+          dose: 0.125,
+          unit: 'g',
+          timestamp: DateTime(2026),
+        ),
+      ],
+    );
+    expect(state.summary.caffeine, 125);
+    expect(state.trackedSupplements.single.supplement.dailyLimit, 0.4);
+  });
   test(
     'catalog-linked caffeine and food-linked logs count once in nutrition',
     () {

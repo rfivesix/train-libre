@@ -17078,619 +17078,6 @@ class SupplementsCompanion extends UpdateCompanion<Supplement> {
   }
 }
 
-class $SupplementLogsTable extends SupplementLogs
-    with TableInfo<$SupplementLogsTable, SupplementLog> {
-  @override
-  final GeneratedDatabase attachedDatabase;
-  final String? _alias;
-  $SupplementLogsTable(this.attachedDatabase, [this._alias]);
-  static const VerificationMeta _localIdMeta = const VerificationMeta(
-    'localId',
-  );
-  @override
-  late final GeneratedColumn<int> localId = GeneratedColumn<int>(
-    'local_id',
-    aliasedName,
-    false,
-    hasAutoIncrement: true,
-    type: DriftSqlType.int,
-    requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
-  );
-  static const VerificationMeta _idMeta = const VerificationMeta('id');
-  @override
-  late final GeneratedColumn<String> id = GeneratedColumn<String>(
-    'id',
-    aliasedName,
-    false,
-    type: DriftSqlType.string,
-    requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
-    clientDefault: () => const Uuid().v4(),
-  );
-  static const VerificationMeta _createdAtMeta = const VerificationMeta(
-    'createdAt',
-  );
-  @override
-  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
-    'created_at',
-    aliasedName,
-    false,
-    type: DriftSqlType.dateTime,
-    requiredDuringInsert: false,
-    defaultValue: currentDateAndTime,
-  );
-  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
-    'updatedAt',
-  );
-  @override
-  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
-    'updated_at',
-    aliasedName,
-    false,
-    type: DriftSqlType.dateTime,
-    requiredDuringInsert: false,
-    defaultValue: currentDateAndTime,
-  );
-  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
-    'deletedAt',
-  );
-  @override
-  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
-    'deleted_at',
-    aliasedName,
-    true,
-    type: DriftSqlType.dateTime,
-    requiredDuringInsert: false,
-  );
-  static const VerificationMeta _supplementIdMeta = const VerificationMeta(
-    'supplementId',
-  );
-  @override
-  late final GeneratedColumn<String> supplementId = GeneratedColumn<String>(
-    'supplement_id',
-    aliasedName,
-    false,
-    type: DriftSqlType.string,
-    requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'REFERENCES supplements (id) ON DELETE CASCADE',
-    ),
-  );
-  static const VerificationMeta _takenAtMeta = const VerificationMeta(
-    'takenAt',
-  );
-  @override
-  late final GeneratedColumn<DateTime> takenAt = GeneratedColumn<DateTime>(
-    'taken_at',
-    aliasedName,
-    false,
-    type: DriftSqlType.dateTime,
-    requiredDuringInsert: true,
-  );
-  static const VerificationMeta _amountMeta = const VerificationMeta('amount');
-  @override
-  late final GeneratedColumn<double> amount = GeneratedColumn<double>(
-    'amount',
-    aliasedName,
-    false,
-    type: DriftSqlType.double,
-    requiredDuringInsert: true,
-  );
-  static const VerificationMeta _unitMeta = const VerificationMeta('unit');
-  @override
-  late final GeneratedColumn<String> unit = GeneratedColumn<String>(
-    'unit',
-    aliasedName,
-    true,
-    type: DriftSqlType.string,
-    requiredDuringInsert: false,
-  );
-  static const VerificationMeta _sourceNutritionLogIdMeta =
-      const VerificationMeta('sourceNutritionLogId');
-  @override
-  late final GeneratedColumn<String> sourceNutritionLogId =
-      GeneratedColumn<String>(
-        'source_nutrition_log_id',
-        aliasedName,
-        true,
-        type: DriftSqlType.string,
-        requiredDuringInsert: false,
-        defaultConstraints: GeneratedColumn.constraintIsAlways(
-          'REFERENCES nutrition_logs (id) ON DELETE SET NULL',
-        ),
-      );
-  @override
-  List<GeneratedColumn> get $columns => [
-    localId,
-    id,
-    createdAt,
-    updatedAt,
-    deletedAt,
-    supplementId,
-    takenAt,
-    amount,
-    unit,
-    sourceNutritionLogId,
-  ];
-  @override
-  String get aliasedName => _alias ?? actualTableName;
-  @override
-  String get actualTableName => $name;
-  static const String $name = 'supplement_logs';
-  @override
-  VerificationContext validateIntegrity(
-    Insertable<SupplementLog> instance, {
-    bool isInserting = false,
-  }) {
-    final context = VerificationContext();
-    final data = instance.toColumns(true);
-    if (data.containsKey('local_id')) {
-      context.handle(
-        _localIdMeta,
-        localId.isAcceptableOrUnknown(data['local_id']!, _localIdMeta),
-      );
-    }
-    if (data.containsKey('id')) {
-      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
-    }
-    if (data.containsKey('created_at')) {
-      context.handle(
-        _createdAtMeta,
-        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
-      );
-    }
-    if (data.containsKey('updated_at')) {
-      context.handle(
-        _updatedAtMeta,
-        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
-      );
-    }
-    if (data.containsKey('deleted_at')) {
-      context.handle(
-        _deletedAtMeta,
-        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
-      );
-    }
-    if (data.containsKey('supplement_id')) {
-      context.handle(
-        _supplementIdMeta,
-        supplementId.isAcceptableOrUnknown(
-          data['supplement_id']!,
-          _supplementIdMeta,
-        ),
-      );
-    } else if (isInserting) {
-      context.missing(_supplementIdMeta);
-    }
-    if (data.containsKey('taken_at')) {
-      context.handle(
-        _takenAtMeta,
-        takenAt.isAcceptableOrUnknown(data['taken_at']!, _takenAtMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_takenAtMeta);
-    }
-    if (data.containsKey('amount')) {
-      context.handle(
-        _amountMeta,
-        amount.isAcceptableOrUnknown(data['amount']!, _amountMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_amountMeta);
-    }
-    if (data.containsKey('unit')) {
-      context.handle(
-        _unitMeta,
-        unit.isAcceptableOrUnknown(data['unit']!, _unitMeta),
-      );
-    }
-    if (data.containsKey('source_nutrition_log_id')) {
-      context.handle(
-        _sourceNutritionLogIdMeta,
-        sourceNutritionLogId.isAcceptableOrUnknown(
-          data['source_nutrition_log_id']!,
-          _sourceNutritionLogIdMeta,
-        ),
-      );
-    }
-    return context;
-  }
-
-  @override
-  Set<GeneratedColumn> get $primaryKey => {localId};
-  @override
-  SupplementLog map(Map<String, dynamic> data, {String? tablePrefix}) {
-    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return SupplementLog(
-      localId: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}local_id'],
-      )!,
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}id'],
-      )!,
-      createdAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}created_at'],
-      )!,
-      updatedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}updated_at'],
-      )!,
-      deletedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}deleted_at'],
-      ),
-      supplementId: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}supplement_id'],
-      )!,
-      takenAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}taken_at'],
-      )!,
-      amount: attachedDatabase.typeMapping.read(
-        DriftSqlType.double,
-        data['${effectivePrefix}amount'],
-      )!,
-      unit: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}unit'],
-      ),
-      sourceNutritionLogId: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}source_nutrition_log_id'],
-      ),
-    );
-  }
-
-  @override
-  $SupplementLogsTable createAlias(String alias) {
-    return $SupplementLogsTable(attachedDatabase, alias);
-  }
-}
-
-class SupplementLog extends DataClass implements Insertable<SupplementLog> {
-  final int localId;
-  final String id;
-  final DateTime createdAt;
-  final DateTime updatedAt;
-  final DateTime? deletedAt;
-  final String supplementId;
-  final DateTime takenAt;
-  final double amount;
-  final String? unit;
-  final String? sourceNutritionLogId;
-  const SupplementLog({
-    required this.localId,
-    required this.id,
-    required this.createdAt,
-    required this.updatedAt,
-    this.deletedAt,
-    required this.supplementId,
-    required this.takenAt,
-    required this.amount,
-    this.unit,
-    this.sourceNutritionLogId,
-  });
-  @override
-  Map<String, Expression> toColumns(bool nullToAbsent) {
-    final map = <String, Expression>{};
-    map['local_id'] = Variable<int>(localId);
-    map['id'] = Variable<String>(id);
-    map['created_at'] = Variable<DateTime>(createdAt);
-    map['updated_at'] = Variable<DateTime>(updatedAt);
-    if (!nullToAbsent || deletedAt != null) {
-      map['deleted_at'] = Variable<DateTime>(deletedAt);
-    }
-    map['supplement_id'] = Variable<String>(supplementId);
-    map['taken_at'] = Variable<DateTime>(takenAt);
-    map['amount'] = Variable<double>(amount);
-    if (!nullToAbsent || unit != null) {
-      map['unit'] = Variable<String>(unit);
-    }
-    if (!nullToAbsent || sourceNutritionLogId != null) {
-      map['source_nutrition_log_id'] = Variable<String>(sourceNutritionLogId);
-    }
-    return map;
-  }
-
-  SupplementLogsCompanion toCompanion(bool nullToAbsent) {
-    return SupplementLogsCompanion(
-      localId: Value(localId),
-      id: Value(id),
-      createdAt: Value(createdAt),
-      updatedAt: Value(updatedAt),
-      deletedAt: deletedAt == null && nullToAbsent
-          ? const Value.absent()
-          : Value(deletedAt),
-      supplementId: Value(supplementId),
-      takenAt: Value(takenAt),
-      amount: Value(amount),
-      unit: unit == null && nullToAbsent ? const Value.absent() : Value(unit),
-      sourceNutritionLogId: sourceNutritionLogId == null && nullToAbsent
-          ? const Value.absent()
-          : Value(sourceNutritionLogId),
-    );
-  }
-
-  factory SupplementLog.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
-    serializer ??= driftRuntimeOptions.defaultSerializer;
-    return SupplementLog(
-      localId: serializer.fromJson<int>(json['localId']),
-      id: serializer.fromJson<String>(json['id']),
-      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
-      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
-      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
-      supplementId: serializer.fromJson<String>(json['supplementId']),
-      takenAt: serializer.fromJson<DateTime>(json['takenAt']),
-      amount: serializer.fromJson<double>(json['amount']),
-      unit: serializer.fromJson<String?>(json['unit']),
-      sourceNutritionLogId: serializer.fromJson<String?>(
-        json['sourceNutritionLogId'],
-      ),
-    );
-  }
-  @override
-  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
-    serializer ??= driftRuntimeOptions.defaultSerializer;
-    return <String, dynamic>{
-      'localId': serializer.toJson<int>(localId),
-      'id': serializer.toJson<String>(id),
-      'createdAt': serializer.toJson<DateTime>(createdAt),
-      'updatedAt': serializer.toJson<DateTime>(updatedAt),
-      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
-      'supplementId': serializer.toJson<String>(supplementId),
-      'takenAt': serializer.toJson<DateTime>(takenAt),
-      'amount': serializer.toJson<double>(amount),
-      'unit': serializer.toJson<String?>(unit),
-      'sourceNutritionLogId': serializer.toJson<String?>(sourceNutritionLogId),
-    };
-  }
-
-  SupplementLog copyWith({
-    int? localId,
-    String? id,
-    DateTime? createdAt,
-    DateTime? updatedAt,
-    Value<DateTime?> deletedAt = const Value.absent(),
-    String? supplementId,
-    DateTime? takenAt,
-    double? amount,
-    Value<String?> unit = const Value.absent(),
-    Value<String?> sourceNutritionLogId = const Value.absent(),
-  }) => SupplementLog(
-    localId: localId ?? this.localId,
-    id: id ?? this.id,
-    createdAt: createdAt ?? this.createdAt,
-    updatedAt: updatedAt ?? this.updatedAt,
-    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
-    supplementId: supplementId ?? this.supplementId,
-    takenAt: takenAt ?? this.takenAt,
-    amount: amount ?? this.amount,
-    unit: unit.present ? unit.value : this.unit,
-    sourceNutritionLogId: sourceNutritionLogId.present
-        ? sourceNutritionLogId.value
-        : this.sourceNutritionLogId,
-  );
-  SupplementLog copyWithCompanion(SupplementLogsCompanion data) {
-    return SupplementLog(
-      localId: data.localId.present ? data.localId.value : this.localId,
-      id: data.id.present ? data.id.value : this.id,
-      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
-      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
-      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
-      supplementId: data.supplementId.present
-          ? data.supplementId.value
-          : this.supplementId,
-      takenAt: data.takenAt.present ? data.takenAt.value : this.takenAt,
-      amount: data.amount.present ? data.amount.value : this.amount,
-      unit: data.unit.present ? data.unit.value : this.unit,
-      sourceNutritionLogId: data.sourceNutritionLogId.present
-          ? data.sourceNutritionLogId.value
-          : this.sourceNutritionLogId,
-    );
-  }
-
-  @override
-  String toString() {
-    return (StringBuffer('SupplementLog(')
-          ..write('localId: $localId, ')
-          ..write('id: $id, ')
-          ..write('createdAt: $createdAt, ')
-          ..write('updatedAt: $updatedAt, ')
-          ..write('deletedAt: $deletedAt, ')
-          ..write('supplementId: $supplementId, ')
-          ..write('takenAt: $takenAt, ')
-          ..write('amount: $amount, ')
-          ..write('unit: $unit, ')
-          ..write('sourceNutritionLogId: $sourceNutritionLogId')
-          ..write(')'))
-        .toString();
-  }
-
-  @override
-  int get hashCode => Object.hash(
-    localId,
-    id,
-    createdAt,
-    updatedAt,
-    deletedAt,
-    supplementId,
-    takenAt,
-    amount,
-    unit,
-    sourceNutritionLogId,
-  );
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      (other is SupplementLog &&
-          other.localId == this.localId &&
-          other.id == this.id &&
-          other.createdAt == this.createdAt &&
-          other.updatedAt == this.updatedAt &&
-          other.deletedAt == this.deletedAt &&
-          other.supplementId == this.supplementId &&
-          other.takenAt == this.takenAt &&
-          other.amount == this.amount &&
-          other.unit == this.unit &&
-          other.sourceNutritionLogId == this.sourceNutritionLogId);
-}
-
-class SupplementLogsCompanion extends UpdateCompanion<SupplementLog> {
-  final Value<int> localId;
-  final Value<String> id;
-  final Value<DateTime> createdAt;
-  final Value<DateTime> updatedAt;
-  final Value<DateTime?> deletedAt;
-  final Value<String> supplementId;
-  final Value<DateTime> takenAt;
-  final Value<double> amount;
-  final Value<String?> unit;
-  final Value<String?> sourceNutritionLogId;
-  const SupplementLogsCompanion({
-    this.localId = const Value.absent(),
-    this.id = const Value.absent(),
-    this.createdAt = const Value.absent(),
-    this.updatedAt = const Value.absent(),
-    this.deletedAt = const Value.absent(),
-    this.supplementId = const Value.absent(),
-    this.takenAt = const Value.absent(),
-    this.amount = const Value.absent(),
-    this.unit = const Value.absent(),
-    this.sourceNutritionLogId = const Value.absent(),
-  });
-  SupplementLogsCompanion.insert({
-    this.localId = const Value.absent(),
-    this.id = const Value.absent(),
-    this.createdAt = const Value.absent(),
-    this.updatedAt = const Value.absent(),
-    this.deletedAt = const Value.absent(),
-    required String supplementId,
-    required DateTime takenAt,
-    required double amount,
-    this.unit = const Value.absent(),
-    this.sourceNutritionLogId = const Value.absent(),
-  }) : supplementId = Value(supplementId),
-       takenAt = Value(takenAt),
-       amount = Value(amount);
-  static Insertable<SupplementLog> custom({
-    Expression<int>? localId,
-    Expression<String>? id,
-    Expression<DateTime>? createdAt,
-    Expression<DateTime>? updatedAt,
-    Expression<DateTime>? deletedAt,
-    Expression<String>? supplementId,
-    Expression<DateTime>? takenAt,
-    Expression<double>? amount,
-    Expression<String>? unit,
-    Expression<String>? sourceNutritionLogId,
-  }) {
-    return RawValuesInsertable({
-      if (localId != null) 'local_id': localId,
-      if (id != null) 'id': id,
-      if (createdAt != null) 'created_at': createdAt,
-      if (updatedAt != null) 'updated_at': updatedAt,
-      if (deletedAt != null) 'deleted_at': deletedAt,
-      if (supplementId != null) 'supplement_id': supplementId,
-      if (takenAt != null) 'taken_at': takenAt,
-      if (amount != null) 'amount': amount,
-      if (unit != null) 'unit': unit,
-      if (sourceNutritionLogId != null)
-        'source_nutrition_log_id': sourceNutritionLogId,
-    });
-  }
-
-  SupplementLogsCompanion copyWith({
-    Value<int>? localId,
-    Value<String>? id,
-    Value<DateTime>? createdAt,
-    Value<DateTime>? updatedAt,
-    Value<DateTime?>? deletedAt,
-    Value<String>? supplementId,
-    Value<DateTime>? takenAt,
-    Value<double>? amount,
-    Value<String?>? unit,
-    Value<String?>? sourceNutritionLogId,
-  }) {
-    return SupplementLogsCompanion(
-      localId: localId ?? this.localId,
-      id: id ?? this.id,
-      createdAt: createdAt ?? this.createdAt,
-      updatedAt: updatedAt ?? this.updatedAt,
-      deletedAt: deletedAt ?? this.deletedAt,
-      supplementId: supplementId ?? this.supplementId,
-      takenAt: takenAt ?? this.takenAt,
-      amount: amount ?? this.amount,
-      unit: unit ?? this.unit,
-      sourceNutritionLogId: sourceNutritionLogId ?? this.sourceNutritionLogId,
-    );
-  }
-
-  @override
-  Map<String, Expression> toColumns(bool nullToAbsent) {
-    final map = <String, Expression>{};
-    if (localId.present) {
-      map['local_id'] = Variable<int>(localId.value);
-    }
-    if (id.present) {
-      map['id'] = Variable<String>(id.value);
-    }
-    if (createdAt.present) {
-      map['created_at'] = Variable<DateTime>(createdAt.value);
-    }
-    if (updatedAt.present) {
-      map['updated_at'] = Variable<DateTime>(updatedAt.value);
-    }
-    if (deletedAt.present) {
-      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
-    }
-    if (supplementId.present) {
-      map['supplement_id'] = Variable<String>(supplementId.value);
-    }
-    if (takenAt.present) {
-      map['taken_at'] = Variable<DateTime>(takenAt.value);
-    }
-    if (amount.present) {
-      map['amount'] = Variable<double>(amount.value);
-    }
-    if (unit.present) {
-      map['unit'] = Variable<String>(unit.value);
-    }
-    if (sourceNutritionLogId.present) {
-      map['source_nutrition_log_id'] = Variable<String>(
-        sourceNutritionLogId.value,
-      );
-    }
-    return map;
-  }
-
-  @override
-  String toString() {
-    return (StringBuffer('SupplementLogsCompanion(')
-          ..write('localId: $localId, ')
-          ..write('id: $id, ')
-          ..write('createdAt: $createdAt, ')
-          ..write('updatedAt: $updatedAt, ')
-          ..write('deletedAt: $deletedAt, ')
-          ..write('supplementId: $supplementId, ')
-          ..write('takenAt: $takenAt, ')
-          ..write('amount: $amount, ')
-          ..write('unit: $unit, ')
-          ..write('sourceNutritionLogId: $sourceNutritionLogId')
-          ..write(')'))
-        .toString();
-  }
-}
-
 class $FluidLogsTable extends FluidLogs
     with TableInfo<$FluidLogsTable, FluidLog> {
   @override
@@ -18523,6 +17910,678 @@ class FluidLogsCompanion extends UpdateCompanion<FluidLog> {
           ..write('caffeinePer100ml: $caffeinePer100ml, ')
           ..write('linkedNutritionLogId: $linkedNutritionLogId, ')
           ..write('linkedMacroEntryId: $linkedMacroEntryId')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SupplementLogsTable extends SupplementLogs
+    with TableInfo<$SupplementLogsTable, SupplementLog> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SupplementLogsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _localIdMeta = const VerificationMeta(
+    'localId',
+  );
+  @override
+  late final GeneratedColumn<int> localId = GeneratedColumn<int>(
+    'local_id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+    clientDefault: () => const Uuid().v4(),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _supplementIdMeta = const VerificationMeta(
+    'supplementId',
+  );
+  @override
+  late final GeneratedColumn<String> supplementId = GeneratedColumn<String>(
+    'supplement_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES supplements (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _takenAtMeta = const VerificationMeta(
+    'takenAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> takenAt = GeneratedColumn<DateTime>(
+    'taken_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _amountMeta = const VerificationMeta('amount');
+  @override
+  late final GeneratedColumn<double> amount = GeneratedColumn<double>(
+    'amount',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _unitMeta = const VerificationMeta('unit');
+  @override
+  late final GeneratedColumn<String> unit = GeneratedColumn<String>(
+    'unit',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sourceNutritionLogIdMeta =
+      const VerificationMeta('sourceNutritionLogId');
+  @override
+  late final GeneratedColumn<String> sourceNutritionLogId =
+      GeneratedColumn<String>(
+        'source_nutrition_log_id',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'REFERENCES nutrition_logs (id) ON DELETE SET NULL',
+        ),
+      );
+  static const VerificationMeta _sourceFluidLogIdMeta = const VerificationMeta(
+    'sourceFluidLogId',
+  );
+  @override
+  late final GeneratedColumn<String> sourceFluidLogId = GeneratedColumn<String>(
+    'source_fluid_log_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES fluid_logs (id) ON DELETE CASCADE',
+    ),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    localId,
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    supplementId,
+    takenAt,
+    amount,
+    unit,
+    sourceNutritionLogId,
+    sourceFluidLogId,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'supplement_logs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SupplementLog> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('local_id')) {
+      context.handle(
+        _localIdMeta,
+        localId.isAcceptableOrUnknown(data['local_id']!, _localIdMeta),
+      );
+    }
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('supplement_id')) {
+      context.handle(
+        _supplementIdMeta,
+        supplementId.isAcceptableOrUnknown(
+          data['supplement_id']!,
+          _supplementIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_supplementIdMeta);
+    }
+    if (data.containsKey('taken_at')) {
+      context.handle(
+        _takenAtMeta,
+        takenAt.isAcceptableOrUnknown(data['taken_at']!, _takenAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_takenAtMeta);
+    }
+    if (data.containsKey('amount')) {
+      context.handle(
+        _amountMeta,
+        amount.isAcceptableOrUnknown(data['amount']!, _amountMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_amountMeta);
+    }
+    if (data.containsKey('unit')) {
+      context.handle(
+        _unitMeta,
+        unit.isAcceptableOrUnknown(data['unit']!, _unitMeta),
+      );
+    }
+    if (data.containsKey('source_nutrition_log_id')) {
+      context.handle(
+        _sourceNutritionLogIdMeta,
+        sourceNutritionLogId.isAcceptableOrUnknown(
+          data['source_nutrition_log_id']!,
+          _sourceNutritionLogIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('source_fluid_log_id')) {
+      context.handle(
+        _sourceFluidLogIdMeta,
+        sourceFluidLogId.isAcceptableOrUnknown(
+          data['source_fluid_log_id']!,
+          _sourceFluidLogIdMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {localId};
+  @override
+  SupplementLog map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SupplementLog(
+      localId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}local_id'],
+      )!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      supplementId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}supplement_id'],
+      )!,
+      takenAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}taken_at'],
+      )!,
+      amount: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}amount'],
+      )!,
+      unit: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}unit'],
+      ),
+      sourceNutritionLogId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_nutrition_log_id'],
+      ),
+      sourceFluidLogId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_fluid_log_id'],
+      ),
+    );
+  }
+
+  @override
+  $SupplementLogsTable createAlias(String alias) {
+    return $SupplementLogsTable(attachedDatabase, alias);
+  }
+}
+
+class SupplementLog extends DataClass implements Insertable<SupplementLog> {
+  final int localId;
+  final String id;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  final String supplementId;
+  final DateTime takenAt;
+  final double amount;
+  final String? unit;
+  final String? sourceNutritionLogId;
+  final String? sourceFluidLogId;
+  const SupplementLog({
+    required this.localId,
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.supplementId,
+    required this.takenAt,
+    required this.amount,
+    this.unit,
+    this.sourceNutritionLogId,
+    this.sourceFluidLogId,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['local_id'] = Variable<int>(localId);
+    map['id'] = Variable<String>(id);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    map['supplement_id'] = Variable<String>(supplementId);
+    map['taken_at'] = Variable<DateTime>(takenAt);
+    map['amount'] = Variable<double>(amount);
+    if (!nullToAbsent || unit != null) {
+      map['unit'] = Variable<String>(unit);
+    }
+    if (!nullToAbsent || sourceNutritionLogId != null) {
+      map['source_nutrition_log_id'] = Variable<String>(sourceNutritionLogId);
+    }
+    if (!nullToAbsent || sourceFluidLogId != null) {
+      map['source_fluid_log_id'] = Variable<String>(sourceFluidLogId);
+    }
+    return map;
+  }
+
+  SupplementLogsCompanion toCompanion(bool nullToAbsent) {
+    return SupplementLogsCompanion(
+      localId: Value(localId),
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      supplementId: Value(supplementId),
+      takenAt: Value(takenAt),
+      amount: Value(amount),
+      unit: unit == null && nullToAbsent ? const Value.absent() : Value(unit),
+      sourceNutritionLogId: sourceNutritionLogId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sourceNutritionLogId),
+      sourceFluidLogId: sourceFluidLogId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sourceFluidLogId),
+    );
+  }
+
+  factory SupplementLog.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SupplementLog(
+      localId: serializer.fromJson<int>(json['localId']),
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      supplementId: serializer.fromJson<String>(json['supplementId']),
+      takenAt: serializer.fromJson<DateTime>(json['takenAt']),
+      amount: serializer.fromJson<double>(json['amount']),
+      unit: serializer.fromJson<String?>(json['unit']),
+      sourceNutritionLogId: serializer.fromJson<String?>(
+        json['sourceNutritionLogId'],
+      ),
+      sourceFluidLogId: serializer.fromJson<String?>(json['sourceFluidLogId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'localId': serializer.toJson<int>(localId),
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'supplementId': serializer.toJson<String>(supplementId),
+      'takenAt': serializer.toJson<DateTime>(takenAt),
+      'amount': serializer.toJson<double>(amount),
+      'unit': serializer.toJson<String?>(unit),
+      'sourceNutritionLogId': serializer.toJson<String?>(sourceNutritionLogId),
+      'sourceFluidLogId': serializer.toJson<String?>(sourceFluidLogId),
+    };
+  }
+
+  SupplementLog copyWith({
+    int? localId,
+    String? id,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+    String? supplementId,
+    DateTime? takenAt,
+    double? amount,
+    Value<String?> unit = const Value.absent(),
+    Value<String?> sourceNutritionLogId = const Value.absent(),
+    Value<String?> sourceFluidLogId = const Value.absent(),
+  }) => SupplementLog(
+    localId: localId ?? this.localId,
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    supplementId: supplementId ?? this.supplementId,
+    takenAt: takenAt ?? this.takenAt,
+    amount: amount ?? this.amount,
+    unit: unit.present ? unit.value : this.unit,
+    sourceNutritionLogId: sourceNutritionLogId.present
+        ? sourceNutritionLogId.value
+        : this.sourceNutritionLogId,
+    sourceFluidLogId: sourceFluidLogId.present
+        ? sourceFluidLogId.value
+        : this.sourceFluidLogId,
+  );
+  SupplementLog copyWithCompanion(SupplementLogsCompanion data) {
+    return SupplementLog(
+      localId: data.localId.present ? data.localId.value : this.localId,
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      supplementId: data.supplementId.present
+          ? data.supplementId.value
+          : this.supplementId,
+      takenAt: data.takenAt.present ? data.takenAt.value : this.takenAt,
+      amount: data.amount.present ? data.amount.value : this.amount,
+      unit: data.unit.present ? data.unit.value : this.unit,
+      sourceNutritionLogId: data.sourceNutritionLogId.present
+          ? data.sourceNutritionLogId.value
+          : this.sourceNutritionLogId,
+      sourceFluidLogId: data.sourceFluidLogId.present
+          ? data.sourceFluidLogId.value
+          : this.sourceFluidLogId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SupplementLog(')
+          ..write('localId: $localId, ')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('supplementId: $supplementId, ')
+          ..write('takenAt: $takenAt, ')
+          ..write('amount: $amount, ')
+          ..write('unit: $unit, ')
+          ..write('sourceNutritionLogId: $sourceNutritionLogId, ')
+          ..write('sourceFluidLogId: $sourceFluidLogId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    localId,
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    supplementId,
+    takenAt,
+    amount,
+    unit,
+    sourceNutritionLogId,
+    sourceFluidLogId,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SupplementLog &&
+          other.localId == this.localId &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.supplementId == this.supplementId &&
+          other.takenAt == this.takenAt &&
+          other.amount == this.amount &&
+          other.unit == this.unit &&
+          other.sourceNutritionLogId == this.sourceNutritionLogId &&
+          other.sourceFluidLogId == this.sourceFluidLogId);
+}
+
+class SupplementLogsCompanion extends UpdateCompanion<SupplementLog> {
+  final Value<int> localId;
+  final Value<String> id;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<String> supplementId;
+  final Value<DateTime> takenAt;
+  final Value<double> amount;
+  final Value<String?> unit;
+  final Value<String?> sourceNutritionLogId;
+  final Value<String?> sourceFluidLogId;
+  const SupplementLogsCompanion({
+    this.localId = const Value.absent(),
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.supplementId = const Value.absent(),
+    this.takenAt = const Value.absent(),
+    this.amount = const Value.absent(),
+    this.unit = const Value.absent(),
+    this.sourceNutritionLogId = const Value.absent(),
+    this.sourceFluidLogId = const Value.absent(),
+  });
+  SupplementLogsCompanion.insert({
+    this.localId = const Value.absent(),
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    required String supplementId,
+    required DateTime takenAt,
+    required double amount,
+    this.unit = const Value.absent(),
+    this.sourceNutritionLogId = const Value.absent(),
+    this.sourceFluidLogId = const Value.absent(),
+  }) : supplementId = Value(supplementId),
+       takenAt = Value(takenAt),
+       amount = Value(amount);
+  static Insertable<SupplementLog> custom({
+    Expression<int>? localId,
+    Expression<String>? id,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<String>? supplementId,
+    Expression<DateTime>? takenAt,
+    Expression<double>? amount,
+    Expression<String>? unit,
+    Expression<String>? sourceNutritionLogId,
+    Expression<String>? sourceFluidLogId,
+  }) {
+    return RawValuesInsertable({
+      if (localId != null) 'local_id': localId,
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (supplementId != null) 'supplement_id': supplementId,
+      if (takenAt != null) 'taken_at': takenAt,
+      if (amount != null) 'amount': amount,
+      if (unit != null) 'unit': unit,
+      if (sourceNutritionLogId != null)
+        'source_nutrition_log_id': sourceNutritionLogId,
+      if (sourceFluidLogId != null) 'source_fluid_log_id': sourceFluidLogId,
+    });
+  }
+
+  SupplementLogsCompanion copyWith({
+    Value<int>? localId,
+    Value<String>? id,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<String>? supplementId,
+    Value<DateTime>? takenAt,
+    Value<double>? amount,
+    Value<String?>? unit,
+    Value<String?>? sourceNutritionLogId,
+    Value<String?>? sourceFluidLogId,
+  }) {
+    return SupplementLogsCompanion(
+      localId: localId ?? this.localId,
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      supplementId: supplementId ?? this.supplementId,
+      takenAt: takenAt ?? this.takenAt,
+      amount: amount ?? this.amount,
+      unit: unit ?? this.unit,
+      sourceNutritionLogId: sourceNutritionLogId ?? this.sourceNutritionLogId,
+      sourceFluidLogId: sourceFluidLogId ?? this.sourceFluidLogId,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (localId.present) {
+      map['local_id'] = Variable<int>(localId.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (supplementId.present) {
+      map['supplement_id'] = Variable<String>(supplementId.value);
+    }
+    if (takenAt.present) {
+      map['taken_at'] = Variable<DateTime>(takenAt.value);
+    }
+    if (amount.present) {
+      map['amount'] = Variable<double>(amount.value);
+    }
+    if (unit.present) {
+      map['unit'] = Variable<String>(unit.value);
+    }
+    if (sourceNutritionLogId.present) {
+      map['source_nutrition_log_id'] = Variable<String>(
+        sourceNutritionLogId.value,
+      );
+    }
+    if (sourceFluidLogId.present) {
+      map['source_fluid_log_id'] = Variable<String>(sourceFluidLogId.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SupplementLogsCompanion(')
+          ..write('localId: $localId, ')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('supplementId: $supplementId, ')
+          ..write('takenAt: $takenAt, ')
+          ..write('amount: $amount, ')
+          ..write('unit: $unit, ')
+          ..write('sourceNutritionLogId: $sourceNutritionLogId, ')
+          ..write('sourceFluidLogId: $sourceFluidLogId')
           ..write(')'))
         .toString();
   }
@@ -38684,8 +38743,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $NutritionLogsTable nutritionLogs = $NutritionLogsTable(this);
   late final $MacroEntriesTable macroEntries = $MacroEntriesTable(this);
   late final $SupplementsTable supplements = $SupplementsTable(this);
-  late final $SupplementLogsTable supplementLogs = $SupplementLogsTable(this);
   late final $FluidLogsTable fluidLogs = $FluidLogsTable(this);
+  late final $SupplementLogsTable supplementLogs = $SupplementLogsTable(this);
   late final $MeasurementsTable measurements = $MeasurementsTable(this);
   late final $PostsTable posts = $PostsTable(this);
   late final $SocialInteractionsTable socialInteractions =
@@ -38786,8 +38845,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     nutritionLogs,
     macroEntries,
     supplements,
-    supplementLogs,
     fluidLogs,
+    supplementLogs,
     measurements,
     posts,
     socialInteractions,
@@ -38887,6 +38946,20 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     ),
     WritePropagation(
       on: TableUpdateQuery.onTableName(
+        'nutrition_logs',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('fluid_logs', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'macro_entries',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('fluid_logs', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
         'supplements',
         limitUpdateKind: UpdateKind.delete,
       ),
@@ -38901,17 +38974,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     ),
     WritePropagation(
       on: TableUpdateQuery.onTableName(
-        'nutrition_logs',
+        'fluid_logs',
         limitUpdateKind: UpdateKind.delete,
       ),
-      result: [TableUpdate('fluid_logs', kind: UpdateKind.delete)],
-    ),
-    WritePropagation(
-      on: TableUpdateQuery.onTableName(
-        'macro_entries',
-        limitUpdateKind: UpdateKind.delete,
-      ),
-      result: [TableUpdate('fluid_logs', kind: UpdateKind.delete)],
+      result: [TableUpdate('supplement_logs', kind: UpdateKind.delete)],
     ),
     WritePropagation(
       on: TableUpdateQuery.onTableName(
@@ -48734,6 +48800,23 @@ final class $$NutritionLogsTableReferences
     );
   }
 
+  static MultiTypedResultKey<$FluidLogsTable, List<FluidLog>>
+  _fluidLogsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.fluidLogs,
+    aliasName: 'nutrition_logs__id__fluid_logs__linked_nutrition_log_id',
+  );
+
+  $$FluidLogsTableProcessedTableManager get fluidLogsRefs {
+    final manager = $$FluidLogsTableTableManager($_db, $_db.fluidLogs).filter(
+      (f) => f.linkedNutritionLogId.id.sqlEquals($_itemColumn<String>('id')!),
+    );
+
+    final cache = $_typedResult.readTableOrNull(_fluidLogsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
   static MultiTypedResultKey<$SupplementLogsTable, List<SupplementLog>>
   _supplementLogsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
     db.supplementLogs,
@@ -48748,23 +48831,6 @@ final class $$NutritionLogsTableReferences
         );
 
     final cache = $_typedResult.readTableOrNull(_supplementLogsRefsTable($_db));
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: cache),
-    );
-  }
-
-  static MultiTypedResultKey<$FluidLogsTable, List<FluidLog>>
-  _fluidLogsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
-    db.fluidLogs,
-    aliasName: 'nutrition_logs__id__fluid_logs__linked_nutrition_log_id',
-  );
-
-  $$FluidLogsTableProcessedTableManager get fluidLogsRefs {
-    final manager = $$FluidLogsTableTableManager($_db, $_db.fluidLogs).filter(
-      (f) => f.linkedNutritionLogId.id.sqlEquals($_itemColumn<String>('id')!),
-    );
-
-    final cache = $_typedResult.readTableOrNull(_fluidLogsRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -48899,31 +48965,6 @@ class $$NutritionLogsTableFilterComposer
     return composer;
   }
 
-  Expression<bool> supplementLogsRefs(
-    Expression<bool> Function($$SupplementLogsTableFilterComposer f) f,
-  ) {
-    final $$SupplementLogsTableFilterComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.id,
-      referencedTable: $db.supplementLogs,
-      getReferencedColumn: (t) => t.sourceNutritionLogId,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$SupplementLogsTableFilterComposer(
-            $db: $db,
-            $table: $db.supplementLogs,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return f(composer);
-  }
-
   Expression<bool> fluidLogsRefs(
     Expression<bool> Function($$FluidLogsTableFilterComposer f) f,
   ) {
@@ -48940,6 +48981,31 @@ class $$NutritionLogsTableFilterComposer
           }) => $$FluidLogsTableFilterComposer(
             $db: $db,
             $table: $db.fluidLogs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> supplementLogsRefs(
+    Expression<bool> Function($$SupplementLogsTableFilterComposer f) f,
+  ) {
+    final $$SupplementLogsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.supplementLogs,
+      getReferencedColumn: (t) => t.sourceNutritionLogId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SupplementLogsTableFilterComposer(
+            $db: $db,
+            $table: $db.supplementLogs,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -49192,31 +49258,6 @@ class $$NutritionLogsTableAnnotationComposer
     return composer;
   }
 
-  Expression<T> supplementLogsRefs<T extends Object>(
-    Expression<T> Function($$SupplementLogsTableAnnotationComposer a) f,
-  ) {
-    final $$SupplementLogsTableAnnotationComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.id,
-      referencedTable: $db.supplementLogs,
-      getReferencedColumn: (t) => t.sourceNutritionLogId,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$SupplementLogsTableAnnotationComposer(
-            $db: $db,
-            $table: $db.supplementLogs,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return f(composer);
-  }
-
   Expression<T> fluidLogsRefs<T extends Object>(
     Expression<T> Function($$FluidLogsTableAnnotationComposer a) f,
   ) {
@@ -49233,6 +49274,31 @@ class $$NutritionLogsTableAnnotationComposer
           }) => $$FluidLogsTableAnnotationComposer(
             $db: $db,
             $table: $db.fluidLogs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> supplementLogsRefs<T extends Object>(
+    Expression<T> Function($$SupplementLogsTableAnnotationComposer a) f,
+  ) {
+    final $$SupplementLogsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.supplementLogs,
+      getReferencedColumn: (t) => t.sourceNutritionLogId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SupplementLogsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.supplementLogs,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -49260,8 +49326,8 @@ class $$NutritionLogsTableTableManager
             bool productId,
             bool archiveLocalId,
             bool mealEntryId,
-            bool supplementLogsRefs,
             bool fluidLogsRefs,
+            bool supplementLogsRefs,
           })
         > {
   $$NutritionLogsTableTableManager(_$AppDatabase db, $NutritionLogsTable table)
@@ -49348,14 +49414,14 @@ class $$NutritionLogsTableTableManager
                 productId = false,
                 archiveLocalId = false,
                 mealEntryId = false,
-                supplementLogsRefs = false,
                 fluidLogsRefs = false,
+                supplementLogsRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
-                    if (supplementLogsRefs) db.supplementLogs,
                     if (fluidLogsRefs) db.fluidLogs,
+                    if (supplementLogsRefs) db.supplementLogs,
                   ],
                   addJoins:
                       <
@@ -49411,26 +49477,6 @@ class $$NutritionLogsTableTableManager
                       },
                   getPrefetchedDataCallback: (items) async {
                     return [
-                      if (supplementLogsRefs)
-                        await $_getPrefetchedDataByColumns<
-                          NutritionLog,
-                          $NutritionLogsTable,
-                          SupplementLog,
-                          $SupplementLogsTable
-                        >(
-                          currentTable: table,
-                          referencedTable: $$NutritionLogsTableReferences
-                              ._supplementLogsRefsTable(db),
-                          managerFromTypedResult: (p0) =>
-                              $$NutritionLogsTableReferences(
-                                db,
-                                table,
-                                p0,
-                              ).supplementLogsRefs,
-                          currentColumn: 'id',
-                          referencedColumn: 'source_nutrition_log_id',
-                          typedResults: items,
-                        ),
                       if (fluidLogsRefs)
                         await $_getPrefetchedDataByColumns<
                           NutritionLog,
@@ -49449,6 +49495,26 @@ class $$NutritionLogsTableTableManager
                               ).fluidLogsRefs,
                           currentColumn: 'id',
                           referencedColumn: 'linked_nutrition_log_id',
+                          typedResults: items,
+                        ),
+                      if (supplementLogsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          NutritionLog,
+                          $NutritionLogsTable,
+                          SupplementLog,
+                          $SupplementLogsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$NutritionLogsTableReferences
+                              ._supplementLogsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$NutritionLogsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).supplementLogsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'source_nutrition_log_id',
                           typedResults: items,
                         ),
                     ];
@@ -49475,8 +49541,8 @@ typedef $$NutritionLogsTableProcessedTableManager =
         bool productId,
         bool archiveLocalId,
         bool mealEntryId,
-        bool supplementLogsRefs,
         bool fluidLogsRefs,
+        bool supplementLogsRefs,
       })
     >;
 typedef $$MacroEntriesTableCreateCompanionBuilder =
@@ -50829,506 +50895,6 @@ typedef $$SupplementsTableProcessedTableManager =
         bool supplementSettingsHistoryRefs,
       })
     >;
-typedef $$SupplementLogsTableCreateCompanionBuilder =
-    SupplementLogsCompanion Function({
-      Value<int> localId,
-      Value<String> id,
-      Value<DateTime> createdAt,
-      Value<DateTime> updatedAt,
-      Value<DateTime?> deletedAt,
-      required String supplementId,
-      required DateTime takenAt,
-      required double amount,
-      Value<String?> unit,
-      Value<String?> sourceNutritionLogId,
-    });
-typedef $$SupplementLogsTableUpdateCompanionBuilder =
-    SupplementLogsCompanion Function({
-      Value<int> localId,
-      Value<String> id,
-      Value<DateTime> createdAt,
-      Value<DateTime> updatedAt,
-      Value<DateTime?> deletedAt,
-      Value<String> supplementId,
-      Value<DateTime> takenAt,
-      Value<double> amount,
-      Value<String?> unit,
-      Value<String?> sourceNutritionLogId,
-    });
-
-final class $$SupplementLogsTableReferences
-    extends BaseReferences<_$AppDatabase, $SupplementLogsTable, SupplementLog> {
-  $$SupplementLogsTableReferences(
-    super.$_db,
-    super.$_table,
-    super.$_typedResult,
-  );
-
-  static $SupplementsTable _supplementIdTable(_$AppDatabase db) => db
-      .supplements
-      .createAlias('supplement_logs__supplement_id__supplements__id');
-
-  $$SupplementsTableProcessedTableManager get supplementId {
-    final $_column = $_itemColumn<String>('supplement_id')!;
-
-    final manager = $$SupplementsTableTableManager(
-      $_db,
-      $_db.supplements,
-    ).filter((f) => f.id.sqlEquals($_column));
-    final item = $_typedResult.readTableOrNull(_supplementIdTable($_db));
-    if (item == null) return manager;
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: [item]),
-    );
-  }
-
-  static $NutritionLogsTable _sourceNutritionLogIdTable(_$AppDatabase db) =>
-      db.nutritionLogs.createAlias(
-        'supplement_logs__source_nutrition_log_id__nutrition_logs__id',
-      );
-
-  $$NutritionLogsTableProcessedTableManager? get sourceNutritionLogId {
-    final $_column = $_itemColumn<String>('source_nutrition_log_id');
-    if ($_column == null) return null;
-    final manager = $$NutritionLogsTableTableManager(
-      $_db,
-      $_db.nutritionLogs,
-    ).filter((f) => f.id.sqlEquals($_column));
-    final item = $_typedResult.readTableOrNull(
-      _sourceNutritionLogIdTable($_db),
-    );
-    if (item == null) return manager;
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: [item]),
-    );
-  }
-}
-
-class $$SupplementLogsTableFilterComposer
-    extends Composer<_$AppDatabase, $SupplementLogsTable> {
-  $$SupplementLogsTableFilterComposer({
-    required super.$db,
-    required super.$table,
-    super.joinBuilder,
-    super.$addJoinBuilderToRootComposer,
-    super.$removeJoinBuilderFromRootComposer,
-  });
-  ColumnFilters<int> get localId => $composableBuilder(
-    column: $table.localId,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<String> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<DateTime> get createdAt => $composableBuilder(
-    column: $table.createdAt,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
-    column: $table.updatedAt,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
-    column: $table.deletedAt,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<DateTime> get takenAt => $composableBuilder(
-    column: $table.takenAt,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<double> get amount => $composableBuilder(
-    column: $table.amount,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<String> get unit => $composableBuilder(
-    column: $table.unit,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  $$SupplementsTableFilterComposer get supplementId {
-    final $$SupplementsTableFilterComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.supplementId,
-      referencedTable: $db.supplements,
-      getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$SupplementsTableFilterComposer(
-            $db: $db,
-            $table: $db.supplements,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return composer;
-  }
-
-  $$NutritionLogsTableFilterComposer get sourceNutritionLogId {
-    final $$NutritionLogsTableFilterComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.sourceNutritionLogId,
-      referencedTable: $db.nutritionLogs,
-      getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$NutritionLogsTableFilterComposer(
-            $db: $db,
-            $table: $db.nutritionLogs,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return composer;
-  }
-}
-
-class $$SupplementLogsTableOrderingComposer
-    extends Composer<_$AppDatabase, $SupplementLogsTable> {
-  $$SupplementLogsTableOrderingComposer({
-    required super.$db,
-    required super.$table,
-    super.joinBuilder,
-    super.$addJoinBuilderToRootComposer,
-    super.$removeJoinBuilderFromRootComposer,
-  });
-  ColumnOrderings<int> get localId => $composableBuilder(
-    column: $table.localId,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<String> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
-    column: $table.createdAt,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
-    column: $table.updatedAt,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
-    column: $table.deletedAt,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<DateTime> get takenAt => $composableBuilder(
-    column: $table.takenAt,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<double> get amount => $composableBuilder(
-    column: $table.amount,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<String> get unit => $composableBuilder(
-    column: $table.unit,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  $$SupplementsTableOrderingComposer get supplementId {
-    final $$SupplementsTableOrderingComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.supplementId,
-      referencedTable: $db.supplements,
-      getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$SupplementsTableOrderingComposer(
-            $db: $db,
-            $table: $db.supplements,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return composer;
-  }
-
-  $$NutritionLogsTableOrderingComposer get sourceNutritionLogId {
-    final $$NutritionLogsTableOrderingComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.sourceNutritionLogId,
-      referencedTable: $db.nutritionLogs,
-      getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$NutritionLogsTableOrderingComposer(
-            $db: $db,
-            $table: $db.nutritionLogs,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return composer;
-  }
-}
-
-class $$SupplementLogsTableAnnotationComposer
-    extends Composer<_$AppDatabase, $SupplementLogsTable> {
-  $$SupplementLogsTableAnnotationComposer({
-    required super.$db,
-    required super.$table,
-    super.joinBuilder,
-    super.$addJoinBuilderToRootComposer,
-    super.$removeJoinBuilderFromRootComposer,
-  });
-  GeneratedColumn<int> get localId =>
-      $composableBuilder(column: $table.localId, builder: (column) => column);
-
-  GeneratedColumn<String> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
-
-  GeneratedColumn<DateTime> get createdAt =>
-      $composableBuilder(column: $table.createdAt, builder: (column) => column);
-
-  GeneratedColumn<DateTime> get updatedAt =>
-      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
-
-  GeneratedColumn<DateTime> get deletedAt =>
-      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
-
-  GeneratedColumn<DateTime> get takenAt =>
-      $composableBuilder(column: $table.takenAt, builder: (column) => column);
-
-  GeneratedColumn<double> get amount =>
-      $composableBuilder(column: $table.amount, builder: (column) => column);
-
-  GeneratedColumn<String> get unit =>
-      $composableBuilder(column: $table.unit, builder: (column) => column);
-
-  $$SupplementsTableAnnotationComposer get supplementId {
-    final $$SupplementsTableAnnotationComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.supplementId,
-      referencedTable: $db.supplements,
-      getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$SupplementsTableAnnotationComposer(
-            $db: $db,
-            $table: $db.supplements,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return composer;
-  }
-
-  $$NutritionLogsTableAnnotationComposer get sourceNutritionLogId {
-    final $$NutritionLogsTableAnnotationComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.sourceNutritionLogId,
-      referencedTable: $db.nutritionLogs,
-      getReferencedColumn: (t) => t.id,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$NutritionLogsTableAnnotationComposer(
-            $db: $db,
-            $table: $db.nutritionLogs,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return composer;
-  }
-}
-
-class $$SupplementLogsTableTableManager
-    extends
-        RootTableManager<
-          _$AppDatabase,
-          $SupplementLogsTable,
-          SupplementLog,
-          $$SupplementLogsTableFilterComposer,
-          $$SupplementLogsTableOrderingComposer,
-          $$SupplementLogsTableAnnotationComposer,
-          $$SupplementLogsTableCreateCompanionBuilder,
-          $$SupplementLogsTableUpdateCompanionBuilder,
-          (SupplementLog, $$SupplementLogsTableReferences),
-          SupplementLog,
-          PrefetchHooks Function({bool supplementId, bool sourceNutritionLogId})
-        > {
-  $$SupplementLogsTableTableManager(
-    _$AppDatabase db,
-    $SupplementLogsTable table,
-  ) : super(
-        TableManagerState(
-          db: db,
-          table: table,
-          createFilteringComposer: () =>
-              $$SupplementLogsTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$SupplementLogsTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$SupplementLogsTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback:
-              ({
-                Value<int> localId = const Value.absent(),
-                Value<String> id = const Value.absent(),
-                Value<DateTime> createdAt = const Value.absent(),
-                Value<DateTime> updatedAt = const Value.absent(),
-                Value<DateTime?> deletedAt = const Value.absent(),
-                Value<String> supplementId = const Value.absent(),
-                Value<DateTime> takenAt = const Value.absent(),
-                Value<double> amount = const Value.absent(),
-                Value<String?> unit = const Value.absent(),
-                Value<String?> sourceNutritionLogId = const Value.absent(),
-              }) => SupplementLogsCompanion(
-                localId: localId,
-                id: id,
-                createdAt: createdAt,
-                updatedAt: updatedAt,
-                deletedAt: deletedAt,
-                supplementId: supplementId,
-                takenAt: takenAt,
-                amount: amount,
-                unit: unit,
-                sourceNutritionLogId: sourceNutritionLogId,
-              ),
-          createCompanionCallback:
-              ({
-                Value<int> localId = const Value.absent(),
-                Value<String> id = const Value.absent(),
-                Value<DateTime> createdAt = const Value.absent(),
-                Value<DateTime> updatedAt = const Value.absent(),
-                Value<DateTime?> deletedAt = const Value.absent(),
-                required String supplementId,
-                required DateTime takenAt,
-                required double amount,
-                Value<String?> unit = const Value.absent(),
-                Value<String?> sourceNutritionLogId = const Value.absent(),
-              }) => SupplementLogsCompanion.insert(
-                localId: localId,
-                id: id,
-                createdAt: createdAt,
-                updatedAt: updatedAt,
-                deletedAt: deletedAt,
-                supplementId: supplementId,
-                takenAt: takenAt,
-                amount: amount,
-                unit: unit,
-                sourceNutritionLogId: sourceNutritionLogId,
-              ),
-          withReferenceMapper: (p0) => p0
-              .map(
-                (e) => (
-                  e.readTable<$SupplementLogsTable, SupplementLog>(table),
-                  $$SupplementLogsTableReferences(db, table, e),
-                ),
-              )
-              .toList(),
-          prefetchHooksCallback:
-              ({supplementId = false, sourceNutritionLogId = false}) {
-                return PrefetchHooks(
-                  db: db,
-                  explicitlyWatchedTables: [],
-                  addJoins:
-                      <
-                        T extends TableManagerState<
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic,
-                          dynamic
-                        >
-                      >(state) {
-                        if (supplementId) {
-                          state = state.withJoin(
-                            currentTable: table,
-                            currentColumn: table.supplementId,
-                            referencedTable: $$SupplementLogsTableReferences
-                                ._supplementIdTable(db),
-                            referencedColumn: $$SupplementLogsTableReferences
-                                ._supplementIdTable(db)
-                                .id,
-                          ) as T;
-                        }
-                        if (sourceNutritionLogId) {
-                          state = state.withJoin(
-                            currentTable: table,
-                            currentColumn: table.sourceNutritionLogId,
-                            referencedTable: $$SupplementLogsTableReferences
-                                ._sourceNutritionLogIdTable(db),
-                            referencedColumn: $$SupplementLogsTableReferences
-                                ._sourceNutritionLogIdTable(db)
-                                .id,
-                          ) as T;
-                        }
-
-                        return state;
-                      },
-                  getPrefetchedDataCallback: (items) async {
-                    return [];
-                  },
-                );
-              },
-        ),
-      );
-}
-
-typedef $$SupplementLogsTableProcessedTableManager =
-    ProcessedTableManager<
-      _$AppDatabase,
-      $SupplementLogsTable,
-      SupplementLog,
-      $$SupplementLogsTableFilterComposer,
-      $$SupplementLogsTableOrderingComposer,
-      $$SupplementLogsTableAnnotationComposer,
-      $$SupplementLogsTableCreateCompanionBuilder,
-      $$SupplementLogsTableUpdateCompanionBuilder,
-      (SupplementLog, $$SupplementLogsTableReferences),
-      SupplementLog,
-      PrefetchHooks Function({bool supplementId, bool sourceNutritionLogId})
-    >;
 typedef $$FluidLogsTableCreateCompanionBuilder = FluidLogsCompanion Function({
   Value<int> localId,
   Value<String> id,
@@ -51401,6 +50967,24 @@ final class $$FluidLogsTableReferences
     if (item == null) return manager;
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<$SupplementLogsTable, List<SupplementLog>>
+  _supplementLogsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.supplementLogs,
+    aliasName: 'fluid_logs__id__supplement_logs__source_fluid_log_id',
+  );
+
+  $$SupplementLogsTableProcessedTableManager get supplementLogsRefs {
+    final manager = $$SupplementLogsTableTableManager($_db, $_db.supplementLogs)
+        .filter(
+          (f) => f.sourceFluidLogId.id.sqlEquals($_itemColumn<String>('id')!),
+        );
+
+    final cache = $_typedResult.readTableOrNull(_supplementLogsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
     );
   }
 }
@@ -51518,6 +51102,31 @@ class $$FluidLogsTableFilterComposer
           ),
     );
     return composer;
+  }
+
+  Expression<bool> supplementLogsRefs(
+    Expression<bool> Function($$SupplementLogsTableFilterComposer f) f,
+  ) {
+    final $$SupplementLogsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.supplementLogs,
+      getReferencedColumn: (t) => t.sourceFluidLogId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SupplementLogsTableFilterComposer(
+            $db: $db,
+            $table: $db.supplementLogs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
   }
 }
 
@@ -51735,6 +51344,31 @@ class $$FluidLogsTableAnnotationComposer
     );
     return composer;
   }
+
+  Expression<T> supplementLogsRefs<T extends Object>(
+    Expression<T> Function($$SupplementLogsTableAnnotationComposer a) f,
+  ) {
+    final $$SupplementLogsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.supplementLogs,
+      getReferencedColumn: (t) => t.sourceFluidLogId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SupplementLogsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.supplementLogs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$FluidLogsTableTableManager
@@ -51753,6 +51387,7 @@ class $$FluidLogsTableTableManager
           PrefetchHooks Function({
             bool linkedNutritionLogId,
             bool linkedMacroEntryId,
+            bool supplementLogsRefs,
           })
         > {
   $$FluidLogsTableTableManager(_$AppDatabase db, $FluidLogsTable table)
@@ -51839,10 +51474,16 @@ class $$FluidLogsTableTableManager
               )
               .toList(),
           prefetchHooksCallback:
-              ({linkedNutritionLogId = false, linkedMacroEntryId = false}) {
+              ({
+                linkedNutritionLogId = false,
+                linkedMacroEntryId = false,
+                supplementLogsRefs = false,
+              }) {
                 return PrefetchHooks(
                   db: db,
-                  explicitlyWatchedTables: [],
+                  explicitlyWatchedTables: [
+                    if (supplementLogsRefs) db.supplementLogs,
+                  ],
                   addJoins:
                       <
                         T extends TableManagerState<
@@ -51885,7 +51526,28 @@ class $$FluidLogsTableTableManager
                         return state;
                       },
                   getPrefetchedDataCallback: (items) async {
-                    return [];
+                    return [
+                      if (supplementLogsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          FluidLog,
+                          $FluidLogsTable,
+                          SupplementLog,
+                          $SupplementLogsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$FluidLogsTableReferences
+                              ._supplementLogsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$FluidLogsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).supplementLogsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'source_fluid_log_id',
+                          typedResults: items,
+                        ),
+                    ];
                   },
                 );
               },
@@ -51908,6 +51570,623 @@ typedef $$FluidLogsTableProcessedTableManager =
       PrefetchHooks Function({
         bool linkedNutritionLogId,
         bool linkedMacroEntryId,
+        bool supplementLogsRefs,
+      })
+    >;
+typedef $$SupplementLogsTableCreateCompanionBuilder =
+    SupplementLogsCompanion Function({
+      Value<int> localId,
+      Value<String> id,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      required String supplementId,
+      required DateTime takenAt,
+      required double amount,
+      Value<String?> unit,
+      Value<String?> sourceNutritionLogId,
+      Value<String?> sourceFluidLogId,
+    });
+typedef $$SupplementLogsTableUpdateCompanionBuilder =
+    SupplementLogsCompanion Function({
+      Value<int> localId,
+      Value<String> id,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<String> supplementId,
+      Value<DateTime> takenAt,
+      Value<double> amount,
+      Value<String?> unit,
+      Value<String?> sourceNutritionLogId,
+      Value<String?> sourceFluidLogId,
+    });
+
+final class $$SupplementLogsTableReferences
+    extends BaseReferences<_$AppDatabase, $SupplementLogsTable, SupplementLog> {
+  $$SupplementLogsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $SupplementsTable _supplementIdTable(_$AppDatabase db) => db
+      .supplements
+      .createAlias('supplement_logs__supplement_id__supplements__id');
+
+  $$SupplementsTableProcessedTableManager get supplementId {
+    final $_column = $_itemColumn<String>('supplement_id')!;
+
+    final manager = $$SupplementsTableTableManager(
+      $_db,
+      $_db.supplements,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_supplementIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $NutritionLogsTable _sourceNutritionLogIdTable(_$AppDatabase db) =>
+      db.nutritionLogs.createAlias(
+        'supplement_logs__source_nutrition_log_id__nutrition_logs__id',
+      );
+
+  $$NutritionLogsTableProcessedTableManager? get sourceNutritionLogId {
+    final $_column = $_itemColumn<String>('source_nutrition_log_id');
+    if ($_column == null) return null;
+    final manager = $$NutritionLogsTableTableManager(
+      $_db,
+      $_db.nutritionLogs,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(
+      _sourceNutritionLogIdTable($_db),
+    );
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $FluidLogsTable _sourceFluidLogIdTable(_$AppDatabase db) => db
+      .fluidLogs
+      .createAlias('supplement_logs__source_fluid_log_id__fluid_logs__id');
+
+  $$FluidLogsTableProcessedTableManager? get sourceFluidLogId {
+    final $_column = $_itemColumn<String>('source_fluid_log_id');
+    if ($_column == null) return null;
+    final manager = $$FluidLogsTableTableManager(
+      $_db,
+      $_db.fluidLogs,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_sourceFluidLogIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$SupplementLogsTableFilterComposer
+    extends Composer<_$AppDatabase, $SupplementLogsTable> {
+  $$SupplementLogsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get localId => $composableBuilder(
+    column: $table.localId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get takenAt => $composableBuilder(
+    column: $table.takenAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get amount => $composableBuilder(
+    column: $table.amount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get unit => $composableBuilder(
+    column: $table.unit,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$SupplementsTableFilterComposer get supplementId {
+    final $$SupplementsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.supplementId,
+      referencedTable: $db.supplements,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SupplementsTableFilterComposer(
+            $db: $db,
+            $table: $db.supplements,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$NutritionLogsTableFilterComposer get sourceNutritionLogId {
+    final $$NutritionLogsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.sourceNutritionLogId,
+      referencedTable: $db.nutritionLogs,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NutritionLogsTableFilterComposer(
+            $db: $db,
+            $table: $db.nutritionLogs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$FluidLogsTableFilterComposer get sourceFluidLogId {
+    final $$FluidLogsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.sourceFluidLogId,
+      referencedTable: $db.fluidLogs,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$FluidLogsTableFilterComposer(
+            $db: $db,
+            $table: $db.fluidLogs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SupplementLogsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SupplementLogsTable> {
+  $$SupplementLogsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get localId => $composableBuilder(
+    column: $table.localId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get takenAt => $composableBuilder(
+    column: $table.takenAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get amount => $composableBuilder(
+    column: $table.amount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get unit => $composableBuilder(
+    column: $table.unit,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$SupplementsTableOrderingComposer get supplementId {
+    final $$SupplementsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.supplementId,
+      referencedTable: $db.supplements,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SupplementsTableOrderingComposer(
+            $db: $db,
+            $table: $db.supplements,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$NutritionLogsTableOrderingComposer get sourceNutritionLogId {
+    final $$NutritionLogsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.sourceNutritionLogId,
+      referencedTable: $db.nutritionLogs,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NutritionLogsTableOrderingComposer(
+            $db: $db,
+            $table: $db.nutritionLogs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$FluidLogsTableOrderingComposer get sourceFluidLogId {
+    final $$FluidLogsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.sourceFluidLogId,
+      referencedTable: $db.fluidLogs,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$FluidLogsTableOrderingComposer(
+            $db: $db,
+            $table: $db.fluidLogs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SupplementLogsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SupplementLogsTable> {
+  $$SupplementLogsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get localId =>
+      $composableBuilder(column: $table.localId, builder: (column) => column);
+
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get takenAt =>
+      $composableBuilder(column: $table.takenAt, builder: (column) => column);
+
+  GeneratedColumn<double> get amount =>
+      $composableBuilder(column: $table.amount, builder: (column) => column);
+
+  GeneratedColumn<String> get unit =>
+      $composableBuilder(column: $table.unit, builder: (column) => column);
+
+  $$SupplementsTableAnnotationComposer get supplementId {
+    final $$SupplementsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.supplementId,
+      referencedTable: $db.supplements,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SupplementsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.supplements,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$NutritionLogsTableAnnotationComposer get sourceNutritionLogId {
+    final $$NutritionLogsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.sourceNutritionLogId,
+      referencedTable: $db.nutritionLogs,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NutritionLogsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.nutritionLogs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$FluidLogsTableAnnotationComposer get sourceFluidLogId {
+    final $$FluidLogsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.sourceFluidLogId,
+      referencedTable: $db.fluidLogs,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$FluidLogsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.fluidLogs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SupplementLogsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SupplementLogsTable,
+          SupplementLog,
+          $$SupplementLogsTableFilterComposer,
+          $$SupplementLogsTableOrderingComposer,
+          $$SupplementLogsTableAnnotationComposer,
+          $$SupplementLogsTableCreateCompanionBuilder,
+          $$SupplementLogsTableUpdateCompanionBuilder,
+          (SupplementLog, $$SupplementLogsTableReferences),
+          SupplementLog,
+          PrefetchHooks Function({
+            bool supplementId,
+            bool sourceNutritionLogId,
+            bool sourceFluidLogId,
+          })
+        > {
+  $$SupplementLogsTableTableManager(
+    _$AppDatabase db,
+    $SupplementLogsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SupplementLogsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SupplementLogsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SupplementLogsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> localId = const Value.absent(),
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<String> supplementId = const Value.absent(),
+                Value<DateTime> takenAt = const Value.absent(),
+                Value<double> amount = const Value.absent(),
+                Value<String?> unit = const Value.absent(),
+                Value<String?> sourceNutritionLogId = const Value.absent(),
+                Value<String?> sourceFluidLogId = const Value.absent(),
+              }) => SupplementLogsCompanion(
+                localId: localId,
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                supplementId: supplementId,
+                takenAt: takenAt,
+                amount: amount,
+                unit: unit,
+                sourceNutritionLogId: sourceNutritionLogId,
+                sourceFluidLogId: sourceFluidLogId,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> localId = const Value.absent(),
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                required String supplementId,
+                required DateTime takenAt,
+                required double amount,
+                Value<String?> unit = const Value.absent(),
+                Value<String?> sourceNutritionLogId = const Value.absent(),
+                Value<String?> sourceFluidLogId = const Value.absent(),
+              }) => SupplementLogsCompanion.insert(
+                localId: localId,
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                supplementId: supplementId,
+                takenAt: takenAt,
+                amount: amount,
+                unit: unit,
+                sourceNutritionLogId: sourceNutritionLogId,
+                sourceFluidLogId: sourceFluidLogId,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SupplementLogsTable, SupplementLog>(table),
+                  $$SupplementLogsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({
+                supplementId = false,
+                sourceNutritionLogId = false,
+                sourceFluidLogId = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (supplementId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.supplementId,
+                            referencedTable: $$SupplementLogsTableReferences
+                                ._supplementIdTable(db),
+                            referencedColumn: $$SupplementLogsTableReferences
+                                ._supplementIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (sourceNutritionLogId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.sourceNutritionLogId,
+                            referencedTable: $$SupplementLogsTableReferences
+                                ._sourceNutritionLogIdTable(db),
+                            referencedColumn: $$SupplementLogsTableReferences
+                                ._sourceNutritionLogIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (sourceFluidLogId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.sourceFluidLogId,
+                            referencedTable: $$SupplementLogsTableReferences
+                                ._sourceFluidLogIdTable(db),
+                            referencedColumn: $$SupplementLogsTableReferences
+                                ._sourceFluidLogIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$SupplementLogsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SupplementLogsTable,
+      SupplementLog,
+      $$SupplementLogsTableFilterComposer,
+      $$SupplementLogsTableOrderingComposer,
+      $$SupplementLogsTableAnnotationComposer,
+      $$SupplementLogsTableCreateCompanionBuilder,
+      $$SupplementLogsTableUpdateCompanionBuilder,
+      (SupplementLog, $$SupplementLogsTableReferences),
+      SupplementLog,
+      PrefetchHooks Function({
+        bool supplementId,
+        bool sourceNutritionLogId,
+        bool sourceFluidLogId,
       })
     >;
 typedef $$MeasurementsTableCreateCompanionBuilder =
@@ -65297,10 +65576,10 @@ class $AppDatabaseManager {
       $$MacroEntriesTableTableManager(_db, _db.macroEntries);
   $$SupplementsTableTableManager get supplements =>
       $$SupplementsTableTableManager(_db, _db.supplements);
-  $$SupplementLogsTableTableManager get supplementLogs =>
-      $$SupplementLogsTableTableManager(_db, _db.supplementLogs);
   $$FluidLogsTableTableManager get fluidLogs =>
       $$FluidLogsTableTableManager(_db, _db.fluidLogs);
+  $$SupplementLogsTableTableManager get supplementLogs =>
+      $$SupplementLogsTableTableManager(_db, _db.supplementLogs);
   $$MeasurementsTableTableManager get measurements =>
       $$MeasurementsTableTableManager(_db, _db.measurements);
   $$PostsTableTableManager get posts =>

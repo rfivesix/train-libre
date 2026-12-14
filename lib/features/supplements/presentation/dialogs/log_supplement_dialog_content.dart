@@ -1,5 +1,8 @@
 // lib/features/supplements/presentation/dialogs/log_supplement_dialog_content.dart
 import 'package:material_ui/material_ui.dart';
+
+import '../../../../util/util_convert.dart';
+
 import 'package:intl/intl.dart';
 
 import '../../../../generated/app_localizations.dart';
@@ -44,9 +47,9 @@ class LogSupplementDialogContentState
   void initState() {
     super.initState();
     _doseController = TextEditingController(
-      text:
-          widget.initialDose?.toStringAsFixed(1).replaceAll('.0', '') ??
-          widget.supplement.defaultDose.toStringAsFixed(1).replaceAll('.0', ''),
+      text: formatSupplementDose(
+        widget.initialDose ?? widget.supplement.defaultDose,
+      ),
     );
     _selectedDateTime = widget.initialTimestamp ?? DateTime.now();
   }

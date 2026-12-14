@@ -1,5 +1,3 @@
-import '../../domain/models/supplement_schedule.dart';
-
 import 'dart:async';
 
 import 'package:drift/drift.dart' as drift;
@@ -9,6 +7,7 @@ import '../../../../data/drift_database.dart' as db;
 import '../../../../data/database_helper.dart';
 import '../../domain/models/supplement.dart';
 import '../../domain/models/supplement_log.dart';
+import '../../domain/models/supplement_schedule.dart';
 
 class SupplementLocalDataSource {
   final db.AppDatabase _dbInstance;
@@ -153,250 +152,105 @@ class SupplementLocalDataSource {
     )..where((tbl) => tbl.localId.equals(id))).go();
   }
 
-  Future<List<SupplementLog>> getSupplementLogsForDate(DateTime date) async {
-    final start = DateTime(date.year, date.month, date.day),
-        end = DateTime(date.year, date.month, date.day, 23, 59, 59);
-    final query = dbInstance.select(dbInstance.supplementLogs).join([
-      drift.innerJoin(
-        dbInstance.supplements,
-        dbInstance.supplements.id.equalsExp(
-          dbInstance.supplementLogs.supplementId,
-        ),
-      ),
-      drift.leftOuterJoin(
-        dbInstance.nutritionLogs,
-        dbInstance.nutritionLogs.id.equalsExp(
-          dbInstance.supplementLogs.sourceNutritionLogId,
-        ),
-      ),
-      drift.leftOuterJoin(
-        dbInstance.fluidLogs,
-        dbInstance.fluidLogs.linkedNutritionLogId.equalsExp(
-          dbInstance.supplementLogs.sourceNutritionLogId,
-        ),
-      ),
-    ])..where(dbInstance.supplementLogs.takenAt.isBetweenValues(start, end));
+  Future<List<SupplementLog>> getSupplementLogsForDate(DateTime date) =>
+      _logs(date).get();
 
-    final rows = await query.get();
-    return rows.map((row) {
-      final log = row.readTable(dbInstance.supplementLogs);
-      final s = row.readTable(dbInstance.supplements);
-      final n = row.readTableOrNull(dbInstance.nutritionLogs);
-      final f = row.readTableOrNull(dbInstance.fluidLogs);
+  Stream<List<SupplementLog>> watchSupplementLogsForDate(DateTime date) =>
+      _logs(date).watch();
+
+  Future<List<SupplementLog>> getAllSupplementLogsForBackup() => _logs().get();
+
+  drift.Selectable<SupplementLog> _logs([DateTime? date]) {
+    final logs = dbInstance.supplementLogs;
+    final supplements = dbInstance.supplements;
+    final nutrition = dbInstance.nutritionLogs;
+    final fluids = dbInstance.fluidLogs;
+    final query = dbInstance.select(logs).join([
+      drift.innerJoin(supplements, supplements.id.equalsExp(logs.supplementId)),
+      drift.leftOuterJoin(
+        nutrition,
+        nutrition.id.equalsExp(logs.sourceNutritionLogId),
+      ),
+      // A food can have several linked fluids. Join only the actual source
+      // so each dose occurs exactly once in totals and backups.
+      drift.leftOuterJoin(fluids, fluids.id.equalsExp(logs.sourceFluidLogId)),
+    ]);
+    if (date != null) {
+      query.where(
+        logs.takenAt.isBiggerOrEqualValue(
+              DateTime(date.year, date.month, date.day),
+            ) &
+            logs.takenAt.isSmallerThanValue(
+              DateTime(date.year, date.month, date.day + 1),
+            ),
+      );
+    }
+    return query.map((row) {
+      final log = row.readTable(logs);
+      final supplement = row.readTable(supplements);
       return SupplementLog(
         id: log.localId,
-        supplementId: s.localId,
+        supplementId: supplement.localId,
         dose: log.amount,
-        unit: log.unit ?? s.unit,
+        unit: log.unit ?? supplement.unit,
         timestamp: log.takenAt,
-        sourceFoodEntryId: n?.localId,
-        sourceFluidEntryId: f?.localId,
+        sourceFoodEntryId: row.readTableOrNull(nutrition)?.localId,
+        sourceFluidEntryId: row.readTableOrNull(fluids)?.localId,
       );
-    }).toList();
-  }
-
-  Stream<List<SupplementLog>> watchSupplementLogsForDate(DateTime date) {
-    final start = DateTime(date.year, date.month, date.day),
-        end = DateTime(date.year, date.month, date.day, 23, 59, 59);
-    final query = dbInstance.select(dbInstance.supplementLogs).join([
-      drift.innerJoin(
-        dbInstance.supplements,
-        dbInstance.supplements.id.equalsExp(
-          dbInstance.supplementLogs.supplementId,
-        ),
-      ),
-      drift.leftOuterJoin(
-        dbInstance.nutritionLogs,
-        dbInstance.nutritionLogs.id.equalsExp(
-          dbInstance.supplementLogs.sourceNutritionLogId,
-        ),
-      ),
-      drift.leftOuterJoin(
-        dbInstance.fluidLogs,
-        dbInstance.fluidLogs.linkedNutritionLogId.equalsExp(
-          dbInstance.supplementLogs.sourceNutritionLogId,
-        ),
-      ),
-    ])..where(dbInstance.supplementLogs.takenAt.isBetweenValues(start, end));
-
-    return query.watch().map((rows) {
-      return rows.map((row) {
-        final log = row.readTable(dbInstance.supplementLogs);
-        final s = row.readTable(dbInstance.supplements);
-        final n = row.readTableOrNull(dbInstance.nutritionLogs);
-        final f = row.readTableOrNull(dbInstance.fluidLogs);
-        return SupplementLog(
-          id: log.localId,
-          supplementId: s.localId,
-          dose: log.amount,
-          unit: log.unit ?? s.unit,
-          timestamp: log.takenAt,
-          sourceFoodEntryId: n?.localId,
-          sourceFluidEntryId: f?.localId,
-        );
-      }).toList();
     });
   }
 
-  Future<List<Supplement>> getSupplementsForDate(DateTime date) async {
-    final end = DateTime(date.year, date.month, date.day, 23, 59, 59);
+  Future<List<Supplement>> getSupplementsForDate(DateTime date) =>
+      _supplementsForDate(date).get();
 
-    final query = dbInstance.select(dbInstance.supplements).join([
-      drift.leftOuterJoin(
-        dbInstance.supplementSettingsHistory,
-        dbInstance.supplementSettingsHistory.supplementId.equalsExp(
-          dbInstance.supplements.id,
-        ),
-      ),
-    ]);
+  Stream<List<Supplement>> watchSupplementsForDate(DateTime date) =>
+      _supplementsForDate(date).watch();
 
-    final rows = await query.get();
-    final Map<String, Supplement> latestMap = {};
-    final Map<String, DateTime?> latestDateMap = {};
-
-    for (final row in rows) {
-      final s = row.readTable(dbInstance.supplements);
-      final h = row.readTableOrNull(dbInstance.supplementSettingsHistory);
-
-      final currentBestDate = latestDateMap[s.id];
-
-      if (h == null) {
-        if (!latestMap.containsKey(s.id)) {
-          latestMap[s.id] = Supplement(
+  drift.Selectable<Supplement> _supplementsForDate(DateTime date) {
+    final nextDay = DateTime(date.year, date.month, date.day + 1);
+    final supplements = dbInstance.supplements;
+    final history = dbInstance.supplementSettingsHistory;
+    // Drift stores timestamps in seconds. Break ties by insertion order.
+    final latest = dbInstance.selectOnly(history)
+      ..addColumns([history.localId])
+      ..where(
+        history.supplementId.equalsExp(supplements.id) &
+            history.createdAt.isSmallerThanValue(nextDay),
+      )
+      ..orderBy([
+        drift.OrderingTerm.desc(history.createdAt),
+        drift.OrderingTerm.desc(history.localId),
+      ])
+      ..limit(1);
+    return dbInstance
+        .select(supplements)
+        .join([
+          drift.leftOuterJoin(
+            history,
+            history.localId.equalsExp(drift.subqueryExpression<int>(latest)),
+          ),
+        ])
+        .map((row) {
+          final s = row.readTable(supplements);
+          final h = row.readTableOrNull(history);
+          final visible = h?.isInOverview ?? s.isInOverview;
+          return Supplement(
             id: s.localId,
             name: s.name,
-            defaultDose: s.dose,
-            unit: s.unit,
-            dailyGoal: s.dailyGoal,
-            dailyLimit: s.dailyLimit,
-            notes: s.notes,
-            isBuiltin: s.isBuiltin,
-            isTracked: s.isTracked && s.isInOverview,
-            isInOverview: s.isInOverview,
-            schedule: SupplementSchedule.fromJsonString(s.schedule),
-            code: s.code,
-          );
-        }
-      } else if (h.createdAt.isBefore(end) ||
-          h.createdAt.isAtSameMomentAs(end)) {
-        if (currentBestDate == null || h.createdAt.isAfter(currentBestDate)) {
-          latestDateMap[s.id] = h.createdAt;
-          latestMap[s.id] = Supplement(
-            id: s.localId,
-            name: s.name,
-            defaultDose: h.dose,
-            unit: h.unit ?? s.unit,
-            dailyGoal: h.dailyGoal,
-            dailyLimit: h.dailyLimit,
+            defaultDose: h?.dose ?? s.dose,
+            unit: h?.unit ?? s.unit,
+            dailyGoal: h == null ? s.dailyGoal : h.dailyGoal,
+            dailyLimit: h == null ? s.dailyLimit : h.dailyLimit,
             code: s.code,
             notes: s.notes,
             isBuiltin: s.isBuiltin,
-            isTracked: h.isTracked && h.isInOverview,
-            isInOverview: h.isInOverview,
-            schedule: SupplementSchedule.fromJsonString(h.schedule),
-          );
-        }
-      } else {
-        if (!latestMap.containsKey(s.id)) {
-          latestMap[s.id] = Supplement(
-            id: s.localId,
-            name: s.name,
-            defaultDose: s.dose,
-            unit: s.unit,
-            dailyGoal: s.dailyGoal,
-            dailyLimit: s.dailyLimit,
-            notes: s.notes,
-            isBuiltin: s.isBuiltin,
-            isTracked: s.isTracked && s.isInOverview,
-            isInOverview: s.isInOverview,
-            schedule: SupplementSchedule.fromJsonString(s.schedule),
-            code: s.code,
-          );
-        }
-      }
-    }
-    return latestMap.values.map((s) => s.forDate(date)).toList();
-  }
-
-  Stream<List<Supplement>> watchSupplementsForDate(DateTime date) {
-    final end = DateTime(date.year, date.month, date.day, 23, 59, 59);
-
-    final query = dbInstance.select(dbInstance.supplements).join([
-      drift.leftOuterJoin(
-        dbInstance.supplementSettingsHistory,
-        dbInstance.supplementSettingsHistory.supplementId.equalsExp(
-          dbInstance.supplements.id,
-        ),
-      ),
-    ]);
-
-    return query.watch().map((rows) {
-      final Map<String, Supplement> latestMap = {};
-      final Map<String, DateTime?> latestDateMap = {};
-
-      for (final row in rows) {
-        final s = row.readTable(dbInstance.supplements);
-        final h = row.readTableOrNull(dbInstance.supplementSettingsHistory);
-
-        final currentBestDate = latestDateMap[s.id];
-
-        if (h == null) {
-          if (!latestMap.containsKey(s.id)) {
-            latestMap[s.id] = Supplement(
-              id: s.localId,
-              name: s.name,
-              defaultDose: s.dose,
-              unit: s.unit,
-              dailyGoal: s.dailyGoal,
-              dailyLimit: s.dailyLimit,
-              notes: s.notes,
-              isBuiltin: s.isBuiltin,
-              isTracked: s.isTracked && s.isInOverview,
-              isInOverview: s.isInOverview,
-              schedule: SupplementSchedule.fromJsonString(s.schedule),
-              code: s.code,
-            );
-          }
-        } else if (h.createdAt.isBefore(end) ||
-            h.createdAt.isAtSameMomentAs(end)) {
-          if (currentBestDate == null || h.createdAt.isAfter(currentBestDate)) {
-            latestDateMap[s.id] = h.createdAt;
-            latestMap[s.id] = Supplement(
-              id: s.localId,
-              name: s.name,
-              defaultDose: h.dose,
-              unit: h.unit ?? s.unit,
-              dailyGoal: h.dailyGoal,
-              dailyLimit: h.dailyLimit,
-              code: s.code,
-              notes: s.notes,
-              isBuiltin: s.isBuiltin,
-              isTracked: h.isTracked && h.isInOverview,
-              isInOverview: h.isInOverview,
-              schedule: SupplementSchedule.fromJsonString(h.schedule),
-            );
-          }
-        } else {
-          if (!latestMap.containsKey(s.id)) {
-            latestMap[s.id] = Supplement(
-              id: s.localId,
-              name: s.name,
-              defaultDose: s.dose,
-              unit: s.unit,
-              dailyGoal: s.dailyGoal,
-              dailyLimit: s.dailyLimit,
-              notes: s.notes,
-              isBuiltin: s.isBuiltin,
-              isTracked: s.isTracked && s.isInOverview,
-              isInOverview: s.isInOverview,
-              schedule: SupplementSchedule.fromJsonString(s.schedule),
-              code: s.code,
-            );
-          }
-        }
-      }
-      return latestMap.values.map((s) => s.forDate(date)).toList();
-    });
+            isTracked: (h?.isTracked ?? s.isTracked) && visible,
+            isInOverview: visible,
+            schedule: SupplementSchedule.fromJsonString(
+              h == null ? s.schedule : h.schedule,
+            ),
+          ).forDate(date);
+        });
   }
 
   Future<void> logSupplement({
@@ -404,6 +258,7 @@ class SupplementLocalDataSource {
     required double dose,
     DateTime? takenAt,
     String? sourceNutritionLogId,
+    String? sourceFluidLogId,
     String? unit,
   }) async {
     final s = await (dbInstance.select(
@@ -419,6 +274,7 @@ class SupplementLocalDataSource {
               unit: drift.Value(unit ?? s.unit),
               takenAt: takenAt ?? DateTime.now(),
               sourceNutritionLogId: drift.Value(sourceNutritionLogId),
+              sourceFluidLogId: drift.Value(sourceFluidLogId),
             ),
           );
     }
@@ -431,6 +287,7 @@ class SupplementLocalDataSource {
       ),
     );
     String? sourceNutritionLogUuid;
+    String? sourceFluidLogUuid;
     if (log.sourceFoodEntryId != null) {
       final nutritionRow =
           await (dbInstance.select(dbInstance.nutritionLogs)
@@ -444,9 +301,8 @@ class SupplementLocalDataSource {
           await (dbInstance.select(dbInstance.fluidLogs)
                 ..where((tbl) => tbl.localId.equals(log.sourceFluidEntryId!)))
               .getSingleOrNull();
-      if (fluidRow != null && fluidRow.linkedNutritionLogId != null) {
-        sourceNutritionLogUuid = fluidRow.linkedNutritionLogId;
-      }
+      sourceNutritionLogUuid = fluidRow?.linkedNutritionLogId;
+      if (sourceNutritionLogUuid == null) sourceFluidLogUuid = fluidRow?.id;
     }
 
     await logSupplement(
@@ -455,6 +311,7 @@ class SupplementLocalDataSource {
       unit: log.unit,
       takenAt: log.timestamp,
       sourceNutritionLogId: sourceNutritionLogUuid,
+      sourceFluidLogId: sourceFluidLogUuid,
     );
   }
 
@@ -484,7 +341,7 @@ class SupplementLocalDataSource {
       } else {
         await (dbInstance.delete(
           dbInstance.supplementLogs,
-        )..where((tbl) => tbl.takenAt.equals(fluidLog.consumedAt))).go();
+        )..where((tbl) => tbl.sourceFluidLogId.equals(fluidLog.id))).go();
       }
     }
   }
@@ -573,28 +430,5 @@ class SupplementLocalDataSource {
       dose: 100.0,
       unit: 'mg',
     );
-  }
-
-  Future<List<SupplementLog>> getAllSupplementLogsForBackup() async {
-    final query = dbInstance.select(dbInstance.supplementLogs).join([
-      drift.innerJoin(
-        dbInstance.supplements,
-        dbInstance.supplements.id.equalsExp(
-          dbInstance.supplementLogs.supplementId,
-        ),
-      ),
-    ]);
-    final rows = await query.get();
-    return rows.map((row) {
-      final log = row.readTable(dbInstance.supplementLogs);
-      final s = row.readTable(dbInstance.supplements);
-      return SupplementLog(
-        id: log.localId,
-        supplementId: s.localId,
-        dose: log.amount,
-        unit: log.unit ?? s.unit,
-        timestamp: log.takenAt,
-      );
-    }).toList();
   }
 }

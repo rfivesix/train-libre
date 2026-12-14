@@ -1178,7 +1178,7 @@ class BackupManager {
             final supplementRows = await dbInst
                 .select(dbInst.supplements)
                 .get();
-            final validSupplementIds = supplementRows.map((s) => s.id).toSet();
+            final supplementsById = {for (final s in supplementRows) s.id: s};
             final supplementIdByLegacyLocalId = <String, String>{
               for (final row in supplementRows) row.localId.toString(): row.id,
             };
@@ -1191,7 +1191,7 @@ class BackupManager {
                     legacyLocalIdRaw?.toString().trim();
                 final mappedId =
                     (supplementIdRaw != null &&
-                        validSupplementIds.contains(supplementIdRaw))
+                        supplementsById.containsKey(supplementIdRaw))
                     ? supplementIdRaw
                     : (legacyLocalId != null
                           ? supplementIdByLegacyLocalId[legacyLocalId]
@@ -1214,10 +1214,13 @@ class BackupManager {
                     supplementId: drift.Value(mappedId),
                     isTracked: drift.Value(isTracked),
                     isInOverview: drift.Value(
-                      _asBool(row['isInOverview']) ?? true,
+                      _asBool(row['isInOverview']) ??
+                          supplementsById[mappedId]!.isInOverview,
                     ),
                     dose: drift.Value(dose),
-                    unit: drift.Value(row['unit'] as String?),
+                    unit: drift.Value(
+                      row['unit'] as String? ?? supplementsById[mappedId]!.unit,
+                    ),
                     dailyGoal: drift.Value(_asDouble(row['dailyGoal'])),
                     dailyLimit: drift.Value(_asDouble(row['dailyLimit'])),
                     schedule: drift.Value(row['schedule'] as String?),

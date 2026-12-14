@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../util/util_convert.dart';
 import '../../domain/models/tracked_supplement.dart';
 import '../../../../widgets/common/glass_progress_bar.dart';
 import '../../../../widgets/common/summary_card.dart';
@@ -92,13 +93,12 @@ class _CheckmarkCard extends StatelessWidget {
     final String displayText;
     if (goal != null && goal > 0) {
       displayText =
-          '${doseTaken.toStringAsFixed(1).replaceAll('.0', '')} / ${goal.toStringAsFixed(1).replaceAll('.0', '')} ${supplement.unit}';
+          '${formatSupplementDose(doseTaken)} / ${formatSupplementDose(goal)} ${supplement.unit}';
     } else if (isDone) {
-      displayText =
-          '${doseTaken.toStringAsFixed(1).replaceAll('.0', '')} ${supplement.unit}';
+      displayText = '${formatSupplementDose(doseTaken)} ${supplement.unit}';
     } else {
       displayText =
-          '${supplement.dailyGoal?.toStringAsFixed(1).replaceAll('.0', '') ?? ''} ${supplement.unit}';
+          '${goal == null ? '' : formatSupplementDose(goal)} ${supplement.unit}';
     }
     return SummaryCard(
       margin: const EdgeInsets.symmetric(vertical: DesignConstants.spacingXS),

@@ -142,7 +142,11 @@ class SupplementsViewModel extends ChangeNotifier {
     };
     for (final log in _logsList) {
       final targetUnit = units[log.supplementId] ?? log.unit;
-      if (!compatibleSupplementUnits(log.unit, targetUnit)) continue;
+      if (!compatibleSupplementUnits(log.unit, targetUnit)) {
+        // Keep the detail sheet accessible even on unscheduled days.
+        doses[log.supplementId] ??= 0.0;
+        continue;
+      }
       final amount = convert(
         log.dose,
         normalizeSupplementUnit(log.unit),

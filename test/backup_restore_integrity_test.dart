@@ -29,6 +29,8 @@ import 'package:train_libre/features/profile/domain/models/measurement_session.d
 import 'package:train_libre/features/workout/domain/models/set_log.dart';
 import 'package:train_libre/features/workout/domain/models/workout_log.dart';
 import 'package:train_libre/features/supplements/domain/models/supplement.dart';
+import 'package:train_libre/features/supplements/domain/models/supplement_log.dart';
+import 'package:train_libre/features/diary/domain/models/fluid_entry.dart';
 import 'package:train_libre/features/profile/data/goal_repository_impl.dart';
 import 'package:train_libre/features/profile/domain/models/goal_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -1250,6 +1252,29 @@ void main() {
       expect(historyRows.first.targetCalories, 2400);
       expect(historyRows.first.targetProtein, 175);
       expect(historyRows.first.targetSteps, 9500);
+    });
+
+    test('restored drinks retain their own supplement log references', () async {
+      await dbHelper.ensureStandardSupplements();
+      final caffeine = (await dbHelper.getAllSupplements()).firstWhere((s) => s.isCaffeine);
+      final timestamp = DateTime(2026, 12, 12, 12);
+      final drink = await dbHelper.insertFluidEntry(FluidEntry(
+        timestamp: timestamp, quantityInMl: 250, name: 'Coffee',
+        kcal: null, sugarPer100ml: null, carbsPer100ml: null, caffeinePer100ml: 32,
+      ));
+      for (final source in [drink, null]) {
+        await dbHelper.insertSupplementLog(SupplementLog(
+          supplementId: caffeine.id!, dose: 80, unit: 'mg',
+          timestamp: timestamp, sourceFluidEntryId: source,
+        ));
+      }
+      final payload = await backupManager.generateBackupPayloadForTesting();
+      expect(await backupManager.importBackupPayloadForTesting(payload), isTrue);
+      final restored = await db.select(db.fluidLogs).getSingle();
+      final logs = await dbHelper.supplementLocalDataSource.getSupplementLogsForDate(timestamp);
+      expect(logs.map((log) => log.sourceFluidEntryId), unorderedEquals([restored.localId, null]));
+      await dbHelper.deleteFluidEntry(restored.localId);
+      expect((await db.select(db.supplementLogs).getSingle()).sourceFluidLogId, isNull);
     });
 
     test('restore maps supplement settings history via legacy local id and tolerates string-typed values', () async {

@@ -2,6 +2,7 @@ import 'package:drift/drift.dart' as drift;
 
 import '../../../core/infrastructure/user_preferences_repository.dart';
 import '../../../data/drift_database.dart';
+import '../../../util/util_convert.dart';
 import '../../diary/domain/calculate_daily_nutrition_use_case.dart';
 import '../../diary/domain/repositories/diary_repository.dart';
 import '../domain/assistant_data_action.dart';
@@ -230,7 +231,7 @@ class AssistantDiaryActions implements AssistantDataAction {
       final rows = await db
           .customSelect(
             '''
-            SELECT sl.taken_at, sl.amount
+            SELECT sl.taken_at, sl.amount, COALESCE(sl.unit, s.unit) AS unit
             FROM supplement_logs sl
             JOIN supplements s ON s.id = sl.supplement_id
             WHERE sl.deleted_at IS NULL
@@ -250,7 +251,9 @@ class AssistantDiaryActions implements AssistantDataAction {
         final rawTs = row.read<int>('taken_at');
         final ms = rawTs.abs() < 100000000000 ? rawTs * 1000 : rawTs;
         final dayKey = _day(DateTime.fromMillisecondsSinceEpoch(ms).toLocal());
-        final amount = row.read<double>('amount');
+        final unit = normalizeSupplementUnit(row.read<String>('unit'));
+        if (!compatibleSupplementUnits(unit, 'mg')) continue;
+        final amount = convert(row.read<double>('amount'), unit, 'mg');
         byDay.update(dayKey, (v) => v + amount, ifAbsent: () => amount);
       }
       return byDay;

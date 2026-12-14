@@ -1,5 +1,8 @@
 import 'dart:io';
 
+import 'package:train_libre/features/supplements/domain/models/supplement_schedule.dart';
+import 'package:train_libre/features/supplements/presentation/dialogs/log_supplement_dialog_content.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -46,6 +49,59 @@ Future<void> showAllCategories(WidgetTester tester) async {
 }
 
 void main() {
+  testWidgets('editing a fractional dose retains its precision', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        home: Scaffold(
+          body: LogSupplementDialogContent(
+            supplement: Supplement(name: 'Sample', defaultDose: 1, unit: 'g'),
+            initialDose: 0.0125,
+          ),
+        ),
+      ),
+    );
+    expect(
+      tester.widget<TextFormField>(find.byType(TextFormField)).controller!.text,
+      '0.0125',
+    );
+  });
+
+  testWidgets('saving an interval template retains its start and cadence', (
+    tester,
+  ) async {
+    final repository = FakeRepository();
+    final plan = SupplementSchedule(
+      kind: 'interval',
+      intervalDays: 3,
+      startDate: DateTime(2026, 1, 1),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        home: CreateSupplementScreen(
+          repository: repository,
+          initialSupplement: Supplement(
+            name: 'Sample',
+            defaultDose: 1,
+            unit: 'g',
+            schedule: plan,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(
+      repository.supplements.single.schedule.toJsonString(),
+      plan.toJsonString(),
+    );
+    expect(repository.supplements.single.isTracked, isTrue);
+  });
+
   testWidgets('empty sections are hidden and no results are centered', (
     tester,
   ) async {

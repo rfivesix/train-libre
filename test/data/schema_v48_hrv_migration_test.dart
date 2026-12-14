@@ -36,7 +36,7 @@ void main() {
           .read<String>('value'),
       'kept',
     );
-    expect(database.schemaVersion, 55);
+    expect(database.schemaVersion, 58);
     await database.close();
   });
 }
