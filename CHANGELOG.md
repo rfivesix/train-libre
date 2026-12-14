@@ -29,6 +29,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Added ongoing-symptom actions and a filterable wellbeing history, plus local backup and restore, database migration, translations and a user guide.
 
 ### Changed
+- Refined Liquid Glass in light and dark modes. The tint slider now fades background text more smoothly while preserving colors behind the navigation bar. Adjusted the selected tab’s contrast and shortened the fade at the bottom of the screen.
 - Matched diary wellbeing cards to workout summaries with the same typography, spacing and right chevron.
 - Renamed the `AddFoodScreen` "Recent" tab to "Relevance" and ranked foods locally using meal type, time of day, weekday, frequency, and co-occurrence patterns with recency fallback.
 - Unified food quantity logging across the diary, global quick-add, barcode scanner, and AI capture flows with last-logged portion defaults, quick-amount pill chips for both grams and liquids, integrated full-width +/- steppers with inline units, live 4-macro previews (`NutritionMetricGrid`), live calories on the submit button, and closed keyboard on open.

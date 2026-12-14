@@ -1587,12 +1587,15 @@ class _MainScreenState extends State<MainScreen>
             ),
           ),
         ),
-        // Soft bottom fade-out vignette shadow underneath bottom navigation & running workout overlay
+        // Keep the edge fade below most of the frosted bar. A tall scrim
+        // darkens the backdrop before the shader can refract its colours.
         Positioned(
           bottom: 0,
           left: 0,
           right: 0,
-          height: DesignConstants.bottomVignetteHeight,
+          height: GlassPreferences.platformSupportsFrost
+              ? DesignConstants.bottomNavigationBarHeight * 0.6
+              : DesignConstants.bottomVignetteHeight,
           child: IgnorePointer(
             child: Container(
               decoration: BoxDecoration(
