@@ -1,3 +1,4 @@
+import '../../../util/util_convert.dart';
 import 'models/daily_goal.dart';
 import 'models/daily_nutrition.dart';
 import 'models/fluid_entry.dart';
@@ -188,12 +189,29 @@ class CalculateDailyNutritionUseCase {
 
     // Supplements
     final Map<int, double> todaysDoses = {};
+    final units = <int, String>{
+      for (final s in allSupplements)
+        if (s.id != null) s.id!: s.unit,
+      for (final s in supplementsForDate)
+        if (s.id != null) s.id!: s.unit,
+    };
     for (final log in todaysSupplementLogs) {
+      final targetUnit = units[log.supplementId] ?? log.unit;
+      if (!compatibleSupplementUnits(log.unit, targetUnit)) {
+        // Keep the detail sheet accessible even on unscheduled days.
+        todaysDoses[log.supplementId] ??= 0.0;
+        continue;
+      }
+      final amount = convert(
+        log.dose,
+        normalizeSupplementUnit(log.unit),
+        normalizeSupplementUnit(targetUnit),
+      );
       final currentDose = todaysDoses[log.supplementId];
       if (currentDose != null) {
-        todaysDoses[log.supplementId] = currentDose + log.dose;
+        todaysDoses[log.supplementId] = currentDose + amount;
       } else {
-        todaysDoses[log.supplementId] = log.dose;
+        todaysDoses[log.supplementId] = amount;
       }
     }
 
@@ -212,7 +230,11 @@ class CalculateDailyNutritionUseCase {
             name: s.name,
             defaultDose: s.defaultDose,
             unit: s.unit,
-            dailyLimit: targetCaffeineDouble,
+            dailyLimit: convert(
+              targetCaffeineDouble,
+              'mg',
+              normalizeSupplementUnit(s.unit),
+            ),
             notes: s.notes,
             isBuiltin: s.isBuiltin,
             isTracked: s.isTracked,
@@ -261,7 +283,11 @@ class CalculateDailyNutritionUseCase {
             name: s.name,
             defaultDose: s.defaultDose,
             unit: s.unit,
-            dailyLimit: targetCaffeineDouble,
+            dailyLimit: convert(
+              targetCaffeineDouble,
+              'mg',
+              normalizeSupplementUnit(s.unit),
+            ),
             notes: s.notes,
             isBuiltin: s.isBuiltin,
             isTracked: s.isTracked,
@@ -279,7 +305,14 @@ class CalculateDailyNutritionUseCase {
     }
 
     if (caffeineSupplement != null && caffeineSupplement.id != null) {
-      summary.caffeine += todaysDoses[caffeineSupplement.id] ?? 0.0;
+      final unit = normalizeSupplementUnit(units[caffeineSupplement.id]);
+      if (compatibleSupplementUnits(unit, 'mg')) {
+        summary.caffeine += convert(
+          todaysDoses[caffeineSupplement.id] ?? 0.0,
+          unit,
+          'mg',
+        );
+      }
     }
 
     return DailyNutritionState(

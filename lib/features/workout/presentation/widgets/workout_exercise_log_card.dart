@@ -361,7 +361,7 @@ class WorkoutExerciseLogCard extends StatelessWidget {
                                 ? l10n.disconnectSuperset
                                 : l10n.connectSuperset,
                             icon: isConnectedBelow
-                                ? LucideIcons.unlink
+                                ? LucideIcons.link_off
                                 : LucideIcons.link,
                           ),
                         PlatformAdaptivePopupMenuItem(

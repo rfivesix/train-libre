@@ -80,12 +80,15 @@ class _PendingReviewDiaryCardState extends State<PendingReviewDiaryCard> {
       return const SizedBox.shrink();
     }
 
-    return AdaptiveReviewCard(
-      activeGoal: _activeGoal,
-      pendingReview: _pendingReview,
-      isRecommendationDue: _isRecommendationDue,
-      nextDueAt: _nextDueAt,
-      onRefresh: _load,
+    return Transform.translate(
+      offset: const Offset(0, 12),
+      child: AdaptiveReviewCard(
+        activeGoal: _activeGoal,
+        pendingReview: _pendingReview,
+        isRecommendationDue: _isRecommendationDue,
+        nextDueAt: _nextDueAt,
+        onRefresh: _load,
+      ),
     );
   }
 }

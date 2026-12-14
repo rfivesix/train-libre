@@ -15,11 +15,13 @@ The dose must be greater than zero. To correct or remove a saved dose, tap that 
 ## Create or manage supplements
 
 1. Open **Nutrition** from the bottom navigation and tap **Supplement Tracker**. You can also tap a tracked supplement card in **Diary** and choose **Manage supplements**.
-2. In **Supplement Tracker**, tap **Create Supplement**.
-3. Enter a **Supplement Name**, **Default Dose**, and **Unit**. Units available for a custom supplement are **mg**, **g**, **IU**, **ml**, and **l**. You can also set an optional **Daily Goal**, **Daily Limit**, and notes.
-4. Leave **Currently** enabled to show the supplement in the Diary’s daily tracker, or turn it off to keep it available for logging without showing it there. Tap **Save**.
+2. Search the catalog and tap **Add to stack**, or choose **Create Custom Supplement**.
+3. Enter a name and select a unit. You can set a daily goal or limit, a default dose and notes.
+4. Choose **Every day** or select weekdays. Clear all days to log only as needed. Tap **Save**.
 
-The built-in **Caffeine** supplement always uses **mg**. In **Supplement Tracker**, tap a custom supplement to edit it; delete it with its card’s delete action. Deleting a supplement also deletes its history. Turning off **Currently** hides it from the daily tracker without deleting its logs.
+You can log a dose on an unscheduled day. The diary shows the recorded intake. Existing supplements keep their daily schedule after the update. Caffeine uses **mg** and is independent of the weekday schedule.
+
+Removing a supplement from your stack keeps its settings and logs. Restore it from the catalog or the removed supplements list to use it again.
 
 ## Log caffeine from a drink or food
 

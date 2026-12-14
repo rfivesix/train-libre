@@ -609,7 +609,7 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
                             ? l10n.disconnectSuperset
                             : l10n.connectSuperset,
                         icon: isConnectedBelow
-                            ? LucideIcons.unlink
+                            ? LucideIcons.link_off
                             : LucideIcons.link,
                       ),
                     PlatformAdaptivePopupMenuItem(

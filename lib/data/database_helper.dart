@@ -2,6 +2,7 @@
 
 import 'package:drift/drift.dart' as drift;
 import 'package:flutter/foundation.dart';
+import 'package:uuid/uuid.dart';
 
 import 'drift_database.dart' as db;
 import '../features/diary/domain/models/fluid_entry.dart';
@@ -142,6 +143,9 @@ class DatabaseHelper {
     required List<SupplementLog> supplementLogs,
   }) async {
     final dbInst = dbInstance;
+    // Remap backup-local IDs before inserting dependent rows in this batch.
+    final foodIds = <int, String>{};
+    final fluidIds = <int, String>{};
     await dbInst.batch((batch) {
       for (final b in favoriteBarcodes) {
         batch.insert(
@@ -162,7 +166,12 @@ class DatabaseHelper {
             unit: drift.Value(s.unit),
             dailyGoal: drift.Value(s.dailyGoal),
             dailyLimit: drift.Value(s.dailyLimit),
+            schedule: drift.Value(s.schedule.toJsonString()),
             isTracked: drift.Value(s.isTracked),
+            isInOverview: drift.Value(s.isInOverview),
+            code: drift.Value(s.code),
+            notes: drift.Value(s.notes),
+            isBuiltin: drift.Value(s.isBuiltin),
             createdAt: drift.Value(DateTime.now()),
             updatedAt: drift.Value(DateTime.now()),
             id: s.id != null
@@ -176,9 +185,12 @@ class DatabaseHelper {
         );
       }
       for (final e in foodEntries) {
+        final uuid = const Uuid().v4();
+        if (e.id != null) foodIds[e.id!] = uuid;
         batch.insert(
           dbInst.nutritionLogs,
           db.NutritionLogsCompanion(
+            id: drift.Value(uuid),
             legacyBarcode: drift.Value(e.barcode),
             consumedAt: drift.Value(e.timestamp),
             amount: drift.Value(e.quantityInGrams.toDouble()),
@@ -215,9 +227,13 @@ class DatabaseHelper {
         );
       }
       for (final e in fluidEntries) {
+        final uuid = const Uuid().v4();
+        if (e.id != null) fluidIds[e.id!] = uuid;
         batch.insert(
           dbInst.fluidLogs,
           db.FluidLogsCompanion.insert(
+            id: drift.Value(uuid),
+            linkedNutritionLogId: drift.Value(foodIds[e.linkedFoodEntryId]),
             consumedAt: e.timestamp,
             amountMl: e.quantityInMl,
             name: e.name,
@@ -250,7 +266,14 @@ class DatabaseHelper {
           db.SupplementLogsCompanion.insert(
             supplementId: l.supplementId.toString(),
             amount: l.dose,
+            unit: drift.Value(l.unit),
             takenAt: l.timestamp,
+            sourceNutritionLogId: drift.Value(foodIds[l.sourceFoodEntryId]),
+            sourceFluidLogId: drift.Value(
+              foodIds[l.sourceFoodEntryId] == null
+                  ? fluidIds[l.sourceFluidEntryId]
+                  : null,
+            ),
           ),
           mode: drift.InsertMode.insertOrReplace,
         );
@@ -395,6 +418,7 @@ class DatabaseHelper {
             .get();
     return rows.map((row) => DateTime.parse(row.day)).toSet();
   }
+
   Future<DateTime?> getEarliestFoodEntryDate() async {
     final logs = await getAllFoodEntries();
     if (logs.isEmpty) return null;

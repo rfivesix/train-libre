@@ -491,7 +491,10 @@ void main() {
       await tester.tap(find.text('Unwiderruflich löschen'));
       await tester.pumpAndSettle();
 
-      expect(await db.select(db.trainingPlans).get(), isEmpty);
+      final removed = await db.select(db.trainingPlans).getSingle();
+      expect(removed.id, planId);
+      expect(removed.deletedAt, isNotNull);
+      expect(removed.isActive, isFalse);
       expect(await db.select(db.routines).get(), isEmpty);
       expect(find.text('Noch kein Trainingsplan'), findsOneWidget);
       expect(tester.takeException(), isNull);

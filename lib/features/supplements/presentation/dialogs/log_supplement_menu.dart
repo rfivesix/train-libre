@@ -50,7 +50,7 @@ class _LogSupplementMenuState extends State<LogSupplementMenu> {
       final supplements = await _repo.getAllSupplements();
       if (mounted) {
         setState(() {
-          _supplements = supplements;
+          _supplements = supplements.where((s) => s.isInOverview).toList();
         });
       }
     } catch (e) {
@@ -189,7 +189,7 @@ class _LogSupplementDoseBodyState extends State<LogSupplementDoseBody> {
                   final dose = double.tryParse(
                     st.doseText.replaceAll(',', '.'),
                   );
-                  if (dose == null || dose <= 0) return;
+                  if (dose == null || !dose.isFinite || dose <= 0) return;
                   widget.onSubmit(dose, st.selectedDateTime);
                 },
                 label: widget.primaryLabel,

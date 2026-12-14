@@ -248,9 +248,12 @@ class BackupManager {
         'supplementId': sHistory.supplementId,
         'supplementLegacyLocalId': supplement?.localId,
         'isTracked': sHistory.isTracked,
+        'isInOverview': sHistory.isInOverview,
         'dose': sHistory.dose,
+        'unit': sHistory.unit,
         'dailyGoal': sHistory.dailyGoal,
         'dailyLimit': sHistory.dailyLimit,
+        'schedule': sHistory.schedule,
         'createdAt': sHistory.createdAt.toIso8601String(),
       };
     }).toList();
@@ -1175,7 +1178,7 @@ class BackupManager {
             final supplementRows = await dbInst
                 .select(dbInst.supplements)
                 .get();
-            final validSupplementIds = supplementRows.map((s) => s.id).toSet();
+            final supplementsById = {for (final s in supplementRows) s.id: s};
             final supplementIdByLegacyLocalId = <String, String>{
               for (final row in supplementRows) row.localId.toString(): row.id,
             };
@@ -1188,7 +1191,7 @@ class BackupManager {
                     legacyLocalIdRaw?.toString().trim();
                 final mappedId =
                     (supplementIdRaw != null &&
-                        validSupplementIds.contains(supplementIdRaw))
+                        supplementsById.containsKey(supplementIdRaw))
                     ? supplementIdRaw
                     : (legacyLocalId != null
                           ? supplementIdByLegacyLocalId[legacyLocalId]
@@ -1210,9 +1213,17 @@ class BackupManager {
                   db.SupplementSettingsHistoryCompanion(
                     supplementId: drift.Value(mappedId),
                     isTracked: drift.Value(isTracked),
+                    isInOverview: drift.Value(
+                      _asBool(row['isInOverview']) ??
+                          supplementsById[mappedId]!.isInOverview,
+                    ),
                     dose: drift.Value(dose),
+                    unit: drift.Value(
+                      row['unit'] as String? ?? supplementsById[mappedId]!.unit,
+                    ),
                     dailyGoal: drift.Value(_asDouble(row['dailyGoal'])),
                     dailyLimit: drift.Value(_asDouble(row['dailyLimit'])),
+                    schedule: drift.Value(row['schedule'] as String?),
                     createdAt: drift.Value(createdAt),
                   ),
                   mode: drift.InsertMode.insertOrReplace,

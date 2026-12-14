@@ -231,3 +231,9 @@ the [ODbL](https://opendatacommons.org/licenses/odbl/).
 
 
 The BLS catalog is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Train Libre distributes the converted catalog with translated names, search aliases, and app categories. Attribution is also available in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and in the app About screen. The compressed catalog is downloaded from [the catalog release repository](https://github.com/rfivesix/train-libre-bls-catalog/releases); it is not bundled in the app binary.
+
+### OpenSupplementDB
+
+The Supplement Hub includes a searchable offline catalog from [OpenSupplementDB](https://github.com/rfivesix/OpenSupplementDB). The bundled database is the initial `0.0.1` release (schema 2). The catalog is separate from personal supplements, logs, notes, and settings. Opening Discover checks the [latest manifest](https://github.com/rfivesix/OpenSupplementDB/releases/latest/download/manifest.json) for a compatible catalog; a failed check leaves the installed catalog in place. The application verifies the SHA-256 digest and SQLite integrity before replacement. The app uses an available translation for the current language and otherwise falls back to English; current English entries are AI-generated and not human-reviewed.
+
+Catalog content is © OpenSupplementDB contributors and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The compiled database is distributed unchanged. Research sources are linked by the catalog; those links do not grant rights to reproduce the source publications. User tracking remains in Train Libre. Caffeine and creatine use existing Train Libre supplement codes; other catalog-backed entries use `opensupplementdb:<id>`. A catalog entry can also be linked to an existing personal supplement without replacing its logs.

@@ -3,6 +3,9 @@ import '../../../services/unit_service.dart';
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+
+import '../../../util/util_convert.dart';
+
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
 
@@ -343,7 +346,7 @@ class DiaryScreenState extends State<_DiaryScreenContent> {
                       Positioned(
                         right: 0,
                         child: Text(
-                          '${currentTracked.totalDosedToday.toStringAsFixed(1).replaceAll('.0', '')} ${supplement.unit}',
+                          '${formatSupplementDose(currentTracked.totalDosedToday)} ${supplement.unit}',
                           style: Theme.of(context).textTheme.titleMedium
                               ?.copyWith(
                                 fontWeight: FontWeight.bold,
@@ -384,7 +387,7 @@ class DiaryScreenState extends State<_DiaryScreenContent> {
                               DateFormat.Hm().format(log.timestamp) +
                               timeSuffix;
                           final doseStr =
-                              '${log.dose.toStringAsFixed(1).replaceAll('.0', '')} ${log.unit}';
+                              '${formatSupplementDose(log.dose)} ${log.unit}';
 
                           return Padding(
                             padding: const EdgeInsets.symmetric(
@@ -514,7 +517,20 @@ class DiaryScreenState extends State<_DiaryScreenContent> {
       title: l10n.editSupplementLogTitle,
       contentBuilder: (ctx, close) {
         return LogSupplementDoseBody(
-          supplement: supplement,
+          supplement: Supplement(
+            id: supplement.id,
+            code: supplement.code,
+            name: supplement.name,
+            defaultDose: supplement.defaultDose,
+            unit: log.unit,
+            dailyGoal: supplement.dailyGoal,
+            dailyLimit: supplement.dailyLimit,
+            notes: supplement.notes,
+            isBuiltin: supplement.isBuiltin,
+            isTracked: supplement.isTracked,
+            isInOverview: supplement.isInOverview,
+            schedule: supplement.schedule,
+          ),
           initialDose: log.dose,
           initialTimestamp: log.timestamp,
           primaryLabel: l10n.save,

@@ -10,6 +10,183 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
+  String get suppRemovedItems => 'Removed supplements';
+
+  @override
+  String get suppRemove => 'Remove from My Supplements';
+
+  @override
+  String get suppRemoved => 'Removed from My Supplements';
+
+  @override
+  String get suppRestore => 'Add back';
+
+  @override
+  String get suppNotListedNote => 'Not listed does not mean permitted.';
+
+  @override
+  String get suppInformation => 'Information';
+
+  @override
+  String get suppFuture => 'Future';
+
+  @override
+  String get suppExpired => 'Expired';
+
+  @override
+  String get suppCurrent => 'Current';
+
+  @override
+  String get suppExplorerTitle => 'Add Supplement';
+
+  @override
+  String get suppSearch => 'Search supplements';
+
+  @override
+  String get suppFilters => 'Filters';
+
+  @override
+  String get suppCategory => 'Category';
+
+  @override
+  String get suppAll => 'All';
+
+  @override
+  String get suppMyFilter => 'My supplements';
+
+  @override
+  String get suppAdded => 'Added';
+
+  @override
+  String get suppNotAdded => 'Not added';
+
+  @override
+  String get suppAuthority => 'Sporting authority';
+
+  @override
+  String get suppSportStatus => 'Sporting status';
+
+  @override
+  String get suppUnknown => 'Unknown';
+
+  @override
+  String get suppApply => 'Apply';
+
+  @override
+  String get suppReset => 'Reset';
+
+  @override
+  String get suppCreateCustom => 'Create Custom Supplement';
+
+  @override
+  String get suppMySupplement => 'My Supplement';
+
+  @override
+  String get suppAddMine => 'Add';
+
+  @override
+  String get suppAbout => 'About';
+
+  @override
+  String get suppEffects => 'Effects & Evidence';
+
+  @override
+  String get suppMedicalUse => 'Medical Use';
+
+  @override
+  String get suppAmounts => 'Studied Amounts';
+
+  @override
+  String get suppSafety => 'Safety';
+
+  @override
+  String get suppEvidence => 'Evidence Quality & Sources';
+
+  @override
+  String get suppLegal => 'Sporting Rules & Legal Status';
+
+  @override
+  String get suppRelated => 'Related Substances';
+
+  @override
+  String get suppEvidenceCertainty => 'Evidence certainty';
+
+  @override
+  String get suppPopulation => 'Population';
+
+  @override
+  String get suppLastReviewed => 'Last reviewed';
+
+  @override
+  String get suppSourceList => 'Sources';
+
+  @override
+  String get suppOpenSource => 'Open source';
+
+  @override
+  String get suppReviewAi => 'AI-generated · Not human-reviewed';
+
+  @override
+  String get suppNoMedicalAdvice => 'For information only; not medical advice.';
+
+  @override
+  String get suppLinkExisting => 'Link an existing supplement';
+
+  @override
+  String get suppAlreadyLinked => 'This catalog entry is already linked.';
+
+  @override
+  String get suppNoCandidates => 'No unlinked supplements are available.';
+
+  @override
+  String get suppLinked => 'Supplement linked.';
+
+  @override
+  String get suppLinkError => 'Could not link the supplement.';
+
+  @override
+  String get suppNoResults => 'No results';
+
+  @override
+  String get suppCatalogError => 'The catalog could not be opened.';
+
+  @override
+  String get suppNoValue => 'Not set';
+
+  @override
+  String get suppOn => 'On';
+
+  @override
+  String get suppOff => 'Off';
+
+  @override
+  String get suppLastChecked => 'Last checked';
+
+  @override
+  String get suppEffective => 'Effective';
+
+  @override
+  String get suppConditions => 'Conditions';
+
+  @override
+  String get suppContentLanguage => 'Content language';
+
+  @override
+  String get suppAllSources => 'All sources';
+
+  @override
+  String get suppSourceUnavailable => 'Source details unavailable';
+
+  @override
+  String get suppOther => 'Other information';
+
+  @override
+  String get suppFormulations => 'Related substances';
+
+  @override
+  String get suppAddedAction => 'Supplement added';
+
+  @override
   String get settingsWorkoutDisplay => 'Affichage des entraînements';
 
   @override
@@ -10583,4 +10760,90 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get workoutDeleteFolderConfirmContent =>
       'La suppression de ce dossier déplacera toutes les routines dans « Mes routines ».';
+
+  @override
+  String get suppSchedule => 'Programme';
+
+  @override
+  String get suppScheduleDaily => 'Tous les jours';
+
+  @override
+  String get suppScheduleWeekdays => 'Jours sélectionnés';
+
+  @override
+  String get suppScheduleInterval => 'Tous les N jours';
+
+  @override
+  String get suppScheduleAsNeeded => 'Selon les besoins';
+
+  @override
+  String get suppScheduleEveryDays => 'Répéter tous les (jours)';
+
+  @override
+  String get suppScheduleStartDate => 'Date de début';
+
+  @override
+  String get suppScheduleSelectDay => 'Sélectionnez au moins un jour';
+
+  @override
+  String get suppSchedulePositiveInteger =>
+      'Saisissez un entier supérieur à zéro';
+
+  @override
+  String get suppRecommendationUnverified =>
+      'Le statut légal ou l’adéquation médicale n’a pas été vérifié pour votre lieu de résidence. Ne prenez pas ce produit sans avis médical. Aucune dose automatique n’est proposée.';
+
+  @override
+  String get suppCreatineCalculate => 'Calculate creatine dose (0.1 g/kg)';
+
+  @override
+  String get suppCreatineNoWeight =>
+      'Please record your body weight in measurements first.';
+
+  @override
+  String get suppMedicalAdvice =>
+      'Utilisez cette substance uniquement sur avis et sous suivi médical. Aucune dose automatique n’est proposée.';
+
+  @override
+  String get suppAdviceUnknown =>
+      'Les informations disponibles ne permettent pas de classer cette substance. Demandez un avis médical avant utilisation.';
+
+  @override
+  String get suppExtraSettings => 'Paramètres supplémentaires';
+
+  @override
+  String get suppOverviewGoal => 'Objectif quotidien';
+
+  @override
+  String get suppOverviewLimit => 'Limite quotidienne';
+
+  @override
+  String get suppRecommendationRegion => 'Select country';
+
+  @override
+  String get suppRecommendationRegionHelp =>
+      'Which country should the recommendation apply to? Your location is not detected automatically.';
+
+  @override
+  String get suppRecommendationAdult => 'I confirm that I am an adult.';
+
+  @override
+  String get suppBasisConfirmTitle => 'Confirm quantity basis';
+
+  @override
+  String get suppBasisConfirmHelp =>
+      'Were your existing amounts and goals recorded on the same basis? Existing values will not be converted. If not, cancel.';
+
+  @override
+  String get suppStack => 'Ma sélection';
+
+  @override
+  String get suppAllCatalog => 'Tous les compléments';
+
+  @override
+  String get suppAddStack => 'Ajouter à ma sélection';
+
+  @override
+  String get suppRemoveConfirm =>
+      'Retirer ce complément de votre sélection ? Vos entrées précédentes seront conservées.';
 }
