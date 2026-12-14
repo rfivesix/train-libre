@@ -1,9 +1,9 @@
-Statistics and progress analysis: The overview shows your key metrics and training days at a glance. Redesigned views help you track nutrition, progress and personal records in detail.
+Wellbeing in your diary: Log symptoms, digestion, hunger, energy and sleep quality. Mark when a symptom ends and look back at your history.
 
-Live workouts and set management: See which sets are complete and which are still planned for each muscle group. Drag to reorder sets, display your estimated one-rep max if you like, and celebrate new records with animation and haptic feedback.
+Supplement Tracker: Build your own list, choose days or intervals and log each intake in your diary.
 
-Sleep analysis and heart rate: The new sleep overview shows sleep duration, sleep stages and heart rate. Your resting heart rate from Apple Health or Health Connect appears in the Diary and Statistics. Apple Health also provides heart rate variability.
+Faster food and drink logging: Start with your last portion or pick a drink size. Check the calories before you save.
 
-Customisable Liquid Glass appearance: Use the slider to adjust the glass appearance and see the result in the preview. Refined transitions make switching between views smoother.
+More flexible workouts: Save a training template, organise routines in folders and swap exercises mid-workout without losing your sets.
 
-Improved performance and reliability: The Statistics overview scrolls more smoothly, workout days display correctly around daylight saving time changes, and step counting and rest timers have been improved.
+Diary reminders: Choose reminders for water, missing food entries, weigh-ins and protein. Set quiet hours to pause them.

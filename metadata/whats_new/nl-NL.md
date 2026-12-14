@@ -8,15 +8,15 @@
 
 ## 1.8.0
 
-{heart} Welzijnsdagboek: Leg klachten, stoelgang, honger, energie en slaapkwaliteit vast en bekijk je geschiedenis.
+{heart} Welzijn in je dagboek: Noteer klachten, spijsvertering, honger, energie en slaapkwaliteit. Geef aan wanneer een klacht over is en bekijk het verloop.
 
-{utensils} Hej, Zweden: Gebruik Train Libre in het Zweeds en ontdek Zweedse namen in de voedingscatalogus.
+{circle_check} Supplementen bijhouden: Maak je eigen lijst, kies vaste dagen of intervallen en noteer elke inname in je dagboek.
 
-{chart_line} Veeg tussen perioden: Wissel met een veeg tussen perioden in statistieken en de welzijnsgeschiedenis.
+{utensils} Sneller eten en drinken invoeren: Gebruik je vorige portie of kies hoeveel je hebt gedronken. Je ziet de calorieën voordat je opslaat.
 
-{dumbbell} Trainingsnotities: Voeg meerdere notities toe aan een oefening, wijzig het type en verwijder notities met een veeg.
+{dumbbell} Flexibel trainen: Sla trainingssjablonen op, orden routines in mappen en wissel tijdens je training van oefening zonder je sets kwijt te raken.
 
-{moon} Verbeterde slaap- en rusttimer: Slaapcontinuïteit houdt rekening met volledig geregistreerde nachten zonder waakfasen. Ook het rustgeluid en de liveactiviteit op iOS zijn verbeterd.
+{bell} Herinneringen voor je dagboek: Kies herinneringen voor water, maaltijden, wegen en eiwitten. Stel zelf in wanneer je geen meldingen wilt.
 
 ## 1.7.1
 

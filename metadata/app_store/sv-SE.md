@@ -10,7 +10,7 @@ Träning och kost offline
 träning,kost,kalorier,styrketräning,träningsdagbok,matdagbok,offline,hälsa
 
 ## Promotional Text (Promotional Text (max 170 chars))
-Följ träning, måltider och näring offline. Ingen reklam och inget konto krävs. Valfri användningsstatistik är avstängd som standard.
+Nu finns Train Libre på svenska med svenska livsmedelsnamn. Logga träning, måltider och symtom offline och planera dina kosttillskott.
 
 ## Description (Full App Store Description)
 Train Libre är en app med öppen källkod för träning och kost, byggd för dig som vill ha kontroll över dina egna data. Registrera träningspass och måltider utan konto eller internetanslutning. Dina data lagras på din enhet.
@@ -22,6 +22,7 @@ TRÄNING OCH FRAMSTEG
 
 KOST OCH NÄRING
 • Registrera måltider, kalorier, makronäringsämnen, vätska och kosttillskott.
+• Logga symtom och sömnkvalitet i dagboken. Planera när du tar dina kosttillskott och registrera varje intag.
 • Sök efter livsmedel och skanna streckkoder med hjälp av öppna livsmedelskataloger.
 • Sätt egna mål och följ vikt och näring över tid.
 
@@ -32,20 +33,20 @@ VALFRIA AI-FUNKTIONER
 
 INTEGRITET OCH HÄLSA
 • Ingen reklam och inget konto krävs. Valfri användningsstatistik är avstängd som standard.
-• Synkronisera näringsdata med Apple Health eller Health Connect om du vill. Steg, sömn och puls kan användas med ditt samtycke.
+• Synkronisera näringsdata med Apple Health om du vill. Steg, sömn och puls kan användas med ditt samtycke.
 
 Train Libre är inte en medicinsk app. Information om återhämtning, sömn och hälsovärden är avsedd för personlig träningsöversikt och ersätter inte medicinsk rådgivning.
 
 ## Release Notes (What's New / Release Notes in this version)
-Välmåendedagbok: Registrera besvär, tarmtömningar, hunger, energi och sömnkvalitet och se din historik.
+Välbefinnande i dagboken: Logga symtom, matsmältning, hunger, energi och sömnkvalitet. Ange när ett besvär går över och följ utvecklingen över tid.
 
-Hej, Sverige: Använd Train Libre på svenska och upptäck svenska namn i livsmedelskatalogen.
+Kosttillskott: Skapa en egen lista, välj veckodagar eller intervall och registrera varje intag i dagboken.
 
-Svep mellan perioder: Byt period i statistiken och välmåendets historik med ett svep.
+Snabbare matloggning: Utgå från din senaste portion eller välj mängden dryck. Se kalorierna innan du sparar.
 
-Träningsanteckningar: Lägg till flera anteckningar till en övning, ändra typ och ta bort enskilda anteckningar med ett svep.
+Flexiblare träning: Spara träningsmallar, ordna rutiner i mappar och byt övning under passet utan att förlora dina registrerade set.
 
-Bättre sömn- och vilotimer: Sömnkontinuiteten tar hänsyn till fullständigt registrerade nätter utan vakna perioder. Viloljudet och Live Activity på iOS har också förbättrats.
+Påminnelser i dagboken: Välj påminnelser om vatten, måltider, vägning och protein. Ställ in när du vill ha det tyst.
 
 ## Support URL (Support Web Page URL)
 https://trainlibre.com/support

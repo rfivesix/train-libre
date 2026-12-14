@@ -10,12 +10,12 @@ Suivi muscu, macros et poids
 musculation,calories,tdee,macros,suivi,sport,fitness,offline,sante,sommeil,recovery,cardio,regime
 
 ## Promotional Text (Promotional Text (max 170 chars))
-Suivez entraînements, calories et macros hors ligne. Sans publicité, sans compte, sans traçage commercial. Statistiques optionnelles, désactivées par défaut.
+Notez vos séances, repas et symptômes hors ligne. Planifiez vos prises de suppléments et découvrez les modèles d’entraînement. Disponible aussi en suédois.
 
 ## Description (Full App Store Description)
 Train Libre est un journal d’entraînement et de nutrition privé et open source, conçu pour vous laisser le contrôle de vos données. L’application fonctionne d’abord hors ligne : vous pouvez enregistrer vos séances et vos repas sans compte ni connexion Internet. Vos données sont stockées en sécurité sur votre appareil.
 
-Suivez vos entraînements, vos repas, vos calories, votre poids et votre récupération dans une seule application, avec une synchronisation facultative avec Apple Santé ou Health Connect.
+Suivez vos entraînements, vos repas, vos calories, votre poids et votre récupération dans une seule application, avec une synchronisation facultative avec Apple Santé.
 
 CE QUI DISTINGUE TRAIN LIBRE :
 • Hors ligne : enregistrez vos entraînements et vos repas sans compte ni Internet. Vos données restent sur votre appareil.
@@ -40,6 +40,7 @@ FONCTIONNALITÉS PRINCIPALES :
 
 2. NUTRITION ET OBJECTIFS ADAPTATIFS
 • Suivez repas, calories, macronutriments, hydratation, caféine, créatine et compléments personnalisés.
+• Notez vos symptômes et votre sommeil. Planifiez et consignez vos prises de suppléments.
 • Suivez votre poids et votre alimentation. Les estimations adaptatives vous aident à mieux comprendre vos besoins énergétiques approximatifs.
 • Définissez vos objectifs quotidiens. Les recommandations ne modifient vos objectifs actifs que si vous choisissez de les appliquer.
 
@@ -48,7 +49,7 @@ FONCTIONNALITÉS PRINCIPALES :
 • Suivez vos records personnels, votre volume total, votre régularité, vos mensurations et d’autres statistiques.
 
 4. SYNCHRONISATION SANTÉ
-• Synchronisez facultativement calories et macronutriments avec Apple Santé ou Health Connect.
+• Synchronisez facultativement calories et macronutriments avec Apple Santé.
 • Avec votre accord, pas, sommeil et fréquence cardiaque peuvent contribuer à votre suivi local de la récupération.
 
 AVERTISSEMENT :
@@ -58,15 +59,15 @@ OPEN SOURCE ET DONNÉES OUVERTES :
 Train Libre s’appuie sur les catalogues communautaires Open Food Facts et OpenExerciseDB. Le code source complet est public pour vous permettre de vérifier nos engagements en matière de confidentialité.
 
 ## Release Notes (What's New / Release Notes in this version)
-Journal de bien-être: Notez vos symptômes, votre transit, votre faim, votre énergie et la qualité de votre sommeil, puis consultez votre historique.
+Bien-être au quotidien: Notez vos symptômes, votre digestion, votre faim, votre énergie et la qualité de votre sommeil. Indiquez la fin d’un symptôme et consultez son historique.
 
-Hej, Suède: Utilisez Train Libre en suédois et découvrez les noms suédois du catalogue alimentaire.
+Suivi des suppléments: Créez votre liste, choisissez les jours ou les intervalles et consignez chaque prise dans le journal.
 
-Parcourez les périodes: Balayez les statistiques et l’historique de bien-être pour changer de période.
+Repas et boissons: Reprenez votre dernière portion ou choisissez le volume de votre boisson. Vérifiez les calories avant d’enregistrer.
 
-Notes d’entraînement: Ajoutez plusieurs notes à un exercice, changez leur type et supprimez-les par balayage.
+Entraînements plus flexibles: Enregistrez un modèle, classez vos routines par dossier et remplacez un exercice en cours de séance sans perdre vos séries.
 
-Sommeil et minuteur de repos: La continuité du sommeil tient compte des nuits entièrement enregistrées sans phase d’éveil. Le son du repos et l’activité en direct sur iOS ont été améliorés.
+Rappels du journal: Choisissez des rappels pour l’hydratation, les repas, la pesée et les protéines. Définissez vos heures de tranquillité.
 
 ## Support URL (Support Web Page URL)
 https://trainlibre.com/support

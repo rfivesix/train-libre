@@ -1,9 +1,9 @@
-Statistiques et analyse des progrès: Retrouve en un coup d’œil tes indicateurs clés et tes jours d’entraînement. Les vues repensées facilitent le suivi détaillé de ton alimentation, de tes progrès et de tes records personnels.
+Bien-être au quotidien: Notez vos symptômes, votre digestion, votre faim, votre énergie et la qualité de votre sommeil. Indiquez la fin d’un symptôme et consultez son historique.
 
-Entraînement en direct et gestion des séries: Vois les séries terminées et celles qui restent à faire pour chaque groupe musculaire. Réorganise les séries en les faisant glisser, affiche si tu le souhaites ta charge maximale estimée sur une répétition et célèbre tes nouveaux records avec une animation et un retour haptique.
+Suivi des suppléments: Créez votre liste, choisissez les jours ou les intervalles et consignez chaque prise dans le journal.
 
-Analyse du sommeil et fréquence cardiaque: Le nouvel aperçu du sommeil affiche la durée, les phases et la fréquence cardiaque. Ta fréquence cardiaque au repos issue d’Apple Santé ou de Health Connect apparaît dans le journal et les statistiques. Apple Santé te permet aussi de consulter la variabilité de ta fréquence cardiaque.
+Repas et boissons: Reprenez votre dernière portion ou choisissez le volume de votre boisson. Vérifiez les calories avant d’enregistrer.
 
-Apparence Liquid Glass personnalisable: Ajuste l’effet de verre à l’aide d’un curseur et vois le résultat dans l’aperçu. Les transitions retravaillées fluidifient le passage d’un écran à l’autre.
+Entraînements plus flexibles: Enregistrez un modèle, classez vos routines par dossier et remplacez un exercice en cours de séance sans perdre vos séries.
 
-Performances et fiabilité améliorées: Le défilement de l’aperçu des statistiques est plus fluide, les jours d’entraînement s’affichent correctement lors des changements d’heure, et le comptage des pas ainsi que le minuteur de repos ont été améliorés.
+Rappels du journal: Choisissez des rappels pour l’hydratation, les repas, la pesée et les protéines. Définissez vos heures de tranquillité.

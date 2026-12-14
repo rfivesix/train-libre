@@ -1,9 +1,9 @@
-Statistiche e analisi dei progressi: La panoramica mostra a colpo d’occhio i dati principali e i giorni di allenamento. Le schermate rinnovate ti aiutano a seguire nel dettaglio alimentazione, progressi e record personali.
+Benessere nel diario: Annota sintomi, digestione, fame, energia e qualità del sonno. Indica quando termina un sintomo e consultane la cronologia.
 
-Allenamento in corso e gestione delle serie: Vedi quali serie hai completato e quali restano da fare per ogni gruppo muscolare. Trascina le serie per riordinarle, mostra il massimale stimato per una ripetizione se vuoi e festeggia i nuovi record con un’animazione e un feedback aptico.
+Monitoraggio degli integratori: Crea la tua lista, scegli i giorni o gli intervalli e registra ogni assunzione nel diario.
 
-Analisi del sonno e frequenza cardiaca: La nuova panoramica mostra durata e fasi del sonno e frequenza cardiaca. La frequenza cardiaca a riposo da Apple Salute o Health Connect compare nel diario e nelle statistiche. Con Apple Salute puoi vedere anche la variabilità della frequenza cardiaca.
+Pasti e bevande: Riparti dall’ultima porzione o scegli la quantità della bevanda. Controlla le calorie prima di salvare.
 
-Aspetto di Liquid Glass personalizzabile: Regola l’effetto vetro con il cursore e guarda subito il risultato nell’anteprima. Le transizioni rinnovate rendono più fluido il passaggio da una schermata all’altra.
+Allenamenti più flessibili: Salva i modelli, organizza le routine in cartelle e sostituisci gli esercizi durante l’allenamento senza perdere le serie registrate.
 
-Prestazioni e affidabilità migliorate: La panoramica delle statistiche scorre più fluidamente, i giorni di allenamento vengono mostrati correttamente durante i cambi d’ora e sono stati migliorati il conteggio dei passi e il timer di recupero.
+Promemoria del diario: Scegli i promemoria per acqua, pasti, peso e proteine. Imposta gli orari in cui non vuoi riceverli.

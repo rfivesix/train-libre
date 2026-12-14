@@ -38,7 +38,7 @@ class PostHogTelemetryService implements TelemetryService {
   /// Reported as `$lib_version` on the direct-HTTP `app_launched` payload so it
   /// lines up with what the SDK stamps on its own events. Keep in sync with the
   /// `posthog_flutter` constraint in pubspec.yaml.
-  static const String _libVersion = '5.36.0';
+  static const String _libVersion = '6.4.1';
 
   /// Events that must never leave the device. All of these are emitted by the
   /// native iOS/Android SDKs or by PostHog's own subsystems and would carry
@@ -90,6 +90,25 @@ class PostHogTelemetryService implements TelemetryService {
         'country_code': meta.countryCode,
       },
     };
+  }
+
+  @visibleForTesting
+  PostHogEvent? filterSdkEvent(PostHogEvent event) {
+    if (_deniedEvents.contains(event.event) ||
+        event.event.startsWith(r'$rage') ||
+        event.event.startsWith(r'$auto') ||
+        event.event.startsWith('survey ')) {
+      return null;
+    }
+    // SDK 6 supplies merged properties and separate processing options.
+    // Direct HTTP requests still use the legacy property.
+    event.properties = {...?event.properties, ..._privacyProperties}
+      ..remove(r'$process_person_profile');
+    event.options = {
+      ...?event.options,
+      'process_person_profile': event.event == r'$delete_person',
+    };
+    return event;
   }
 
   @override
@@ -150,24 +169,7 @@ class PostHogTelemetryService implements TelemetryService {
         ..capturePushNotificationSubscriptions = false
         ..capturePushNotificationOpened = false
         ..debug = kDebugMode
-        ..beforeSend = [
-          (event) {
-            if (_deniedEvents.contains(event.event) ||
-                event.event.startsWith(r'$rage') ||
-                event.event.startsWith(r'$auto') ||
-                event.event.startsWith('survey ')) {
-              return null;
-            }
-            final props = _privacyProperties;
-            if (event.event == r'$delete_person') {
-              // Person processing is what performs the deletion — suppressing
-              // it here would make the deletion request a no-op.
-              props.remove(r'$process_person_profile');
-            }
-            (event.properties ??= <String, Object>{}).addAll(props);
-            return event;
-          },
-        ];
+        ..beforeSend = [filterSdkEvent];
 
       // iOS/macCatalyst rage-click autocapture is ON by default in the native
       // SDK and emits `$rageclick` with raw touch coordinates through a channel

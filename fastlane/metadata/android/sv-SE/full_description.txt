@@ -2,11 +2,13 @@ Train Libre är en app med öppen källkod för träning och kost, byggd för di
 
 TRÄNING OCH FRAMSTEG
 • Logga set, repetitioner, vikt och ansträngning. Skapa egna rutiner och träningsplaner och följ dina framsteg över tid.
+• Spara träningsmallar, ordna rutiner i mappar och byt övning under passet.
 • Utforska övningar från OpenExerciseDB och lägg till egna övningar.
 • Följ personliga rekord, träningsvolym och återhämtning med tydliga översikter.
 
 KOST OCH NÄRING
 • Registrera måltider, kalorier, makronäringsämnen, vätska och kosttillskott.
+• Logga symtom och sömnkvalitet i dagboken. Planera när du tar dina kosttillskott och registrera varje intag.
 • Sök efter livsmedel och skanna streckkoder med hjälp av öppna livsmedelskataloger.
 • Sätt egna mål och följ vikt och näring över tid.
 

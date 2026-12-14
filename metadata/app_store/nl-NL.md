@@ -10,12 +10,12 @@ Training, calorieën en macro's
 calorieën,calorieteller,macro's,voeding,krachttraining,maaltijdscanner,gewicht,offline,privacy
 
 ## Promotional Text (Promotional Text (max 170 chars))
-Registreer workouts, calorieën en macro's, ook offline. Geen advertenties of account. Optionele gebruiksstatistieken staan standaard uit. Open source.
+Houd trainingen, maaltijden en klachten offline bij. Plan je supplementen en ontdek trainingssjablonen. Nu ook in het Zweeds.
 
 ## Description (Full App Store Description)
 Train Libre is een privé en open-source trainings- en voedingsdagboek voor iedereen die zelf de controle over zijn gegevens wil houden. De app werkt offline als uitgangspunt: je kunt workouts en maaltijden registreren zonder account of internetverbinding. Je gegevens worden veilig op je apparaat opgeslagen.
 
-Houd workouts, maaltijden, calorieën, lichaamsgewicht en herstel bij in één app, met optionele synchronisatie met Apple Gezondheid of Health Connect.
+Houd workouts, maaltijden, calorieën, lichaamsgewicht en herstel bij in één app, met optionele synchronisatie met Apple Gezondheid.
 
 WAAROM TRAIN LIBRE ANDERS IS:
 • Offline als uitgangspunt: registreer workouts en maaltijden zonder account of internet. Je gegevens blijven op je apparaat.
@@ -40,6 +40,7 @@ BELANGRIJKSTE FUNCTIES:
 
 2. VOEDING EN ADAPTIEVE DOELEN
 • Registreer maaltijden, calorieën, macronutriënten, vocht, cafeïne, creatine en eigen supplementen.
+• Noteer klachten en slaapkwaliteit in je dagboek. Plan per supplement wanneer je het neemt en houd elke inname bij.
 • Volg je gewicht en voeding. Adaptieve schattingen helpen je je geschatte energiebehoefte beter te begrijpen.
 • Stel je eigen dagelijkse doelen in. Aanbevelingen veranderen je actieve doelen pas wanneer jij ervoor kiest ze toe te passen.
 
@@ -48,7 +49,7 @@ BELANGRIJKSTE FUNCTIES:
 • Houd persoonlijke records, totaal trainingsvolume, regelmaat, lichaamsmetingen en andere statistieken bij.
 
 4. GEZONDHEIDSSYNCHRONISATIE
-• Synchroniseer calorieën en macronutriënten optioneel met Apple Gezondheid of Health Connect.
+• Synchroniseer calorieën en macronutriënten optioneel met Apple Gezondheid.
 • Met jouw toestemming kunnen stappen, slaap en hartslag worden meegenomen in je lokale hersteloverzicht.
 
 DISCLAIMER:
@@ -67,13 +68,13 @@ https://trainlibre.com
 https://trainlibre.com/privacy-policy/
 
 ## Release Notes (What's New / Release Notes in this version)
-Welzijnsdagboek: Leg klachten, stoelgang, honger, energie en slaapkwaliteit vast en bekijk je geschiedenis.
+Welzijn in je dagboek: Noteer klachten, spijsvertering, honger, energie en slaapkwaliteit. Geef aan wanneer een klacht over is en bekijk het verloop.
 
-Hej, Zweden: Gebruik Train Libre in het Zweeds en ontdek Zweedse namen in de voedingscatalogus.
+Supplementen bijhouden: Maak je eigen lijst, kies vaste dagen of intervallen en noteer elke inname in je dagboek.
 
-Veeg tussen perioden: Wissel met een veeg tussen perioden in statistieken en de welzijnsgeschiedenis.
+Sneller eten en drinken invoeren: Gebruik je vorige portie of kies hoeveel je hebt gedronken. Je ziet de calorieën voordat je opslaat.
 
-Trainingsnotities: Voeg meerdere notities toe aan een oefening, wijzig het type en verwijder notities met een veeg.
+Flexibel trainen: Sla trainingssjablonen op, orden routines in mappen en wissel tijdens je training van oefening zonder je sets kwijt te raken.
 
-Verbeterde slaap- en rusttimer: Slaapcontinuïteit houdt rekening met volledig geregistreerde nachten zonder waakfasen. Ook het rustgeluid en de liveactiviteit op iOS zijn verbeterd.
+Herinneringen voor je dagboek: Kies herinneringen voor water, maaltijden, wegen en eiwitten. Stel zelf in wanneer je geen meldingen wilt.
 

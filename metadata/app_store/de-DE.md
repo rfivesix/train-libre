@@ -10,12 +10,12 @@ Abnehmen & Training, offline
 kalorienzähler,kalorientracker,abnehm app,ernährungstracker,trainingstagebuch,offline,datenschutz
 
 ## Promotional Text (Promotional Text (max 170 chars))
-Workouts, Kalorien und Makros offline tracken. Ohne Werbung, ohne Konto, ohne kommerzielles Tracking. Nutzungsstatistiken sind optional und standardmäßig aus.
+Erfasse Training, Mahlzeiten und Beschwerden offline. Plane deine Supplement-Einnahme und entdecke Trainingsvorlagen. Jetzt auch auf Schwedisch.
 
 ## Description (Full App Store Description)
 Train Libre ist ein privater, quelloffener Trainings- und Ernährungstracker für alle, die ihre Daten selbst unter Kontrolle behalten wollen. Die App ist offline-first: Workouts und Mahlzeiten kannst du ohne Konto und ohne Internetverbindung erfassen. Deine Daten werden sicher auf deinem Gerät gespeichert.
 
-Tracke Workouts, Mahlzeiten, Kalorien, Körpergewicht und Regeneration in einer App – mit optionaler Synchronisierung mit Apple Health oder Health Connect.
+Tracke Workouts, Mahlzeiten, Kalorien, Körpergewicht und Regeneration in einer App – mit optionaler Synchronisierung mit Apple Health.
 
 WARUM TRAIN LIBRE ANDERS IST:
 • Offline-first: Erfasse Training und Mahlzeiten ohne Konto und Internetverbindung. Deine Daten bleiben auf deinem Gerät.
@@ -40,6 +40,7 @@ KERN-FEATURES:
 
 2. ERNÄHRUNG UND ADAPTIVE ZIELE
 • Tracke Mahlzeiten, Kalorien, Makronährstoffe, Flüssigkeit, Koffein, Kreatin und eigene Supplemente.
+• Halte Beschwerden und Schlafqualität im Tagebuch fest. Plane für jedes Supplement die Einnahme und dokumentiere sie.
 • Verfolge Körpergewicht und Ernährung. Adaptive Schätzungen helfen dir, deinen ungefähren Energiebedarf besser einzuordnen.
 • Lege deine Tagesziele selbst fest. Empfehlungen ändern deine aktiven Ziele erst, wenn du sie übernimmst.
 
@@ -48,7 +49,7 @@ KERN-FEATURES:
 • Verfolge Bestleistungen, Gesamtvolumen, Trainingskontinuität, Körpermaße und weitere Statistiken.
 
 4. HEALTH-SYNCHRONISIERUNG
-• Synchronisiere Kalorien und Makronährstoffe optional mit Apple Health oder Health Connect.
+• Synchronisiere Kalorien und Makronährstoffe optional mit Apple Health.
 • Schritte, Schlaf und Puls können mit deiner Zustimmung in dein lokales Regenerations-Tracking einfließen.
 
 RECHTLICHER HINWEIS:
@@ -58,15 +59,15 @@ OPEN SOURCE UND OFFENE DATEN:
 Train Libre nutzt die Community-Kataloge Open Food Facts und OpenExerciseDB. Der vollständige Quellcode ist öffentlich einsehbar – so kannst du unsere Datenschutzversprechen selbst überprüfen.
 
 ## Release Notes (What's New / Release Notes in this version)
-Wohlbefinden im Tagebuch: Erfasse Beschwerden, Stuhlgang, Hunger, Energie und Schlafqualität und sieh dir deinen Verlauf an.
+Befinden im Tagebuch: Halte Beschwerden, Verdauung, Hunger, Energie und Schlafqualität fest. Trag ein, wann eine Beschwerde endet, und sieh dir den Verlauf an.
 
-Hej, Schweden: Nutze Train Libre auf Schwedisch und entdecke schwedische Namen im Lebensmittelkatalog.
+Supplement-Tracker: Stell deine Liste zusammen, wähle Wochentage oder feste Intervalle und protokolliere jede Einnahme im Tagebuch.
 
-Zeiträume durchwischen: Wechsle in der Statistik und im Wohlbefindensverlauf per Wischen zwischen Zeiträumen.
+Essen und Getränke schneller erfassen: Übernimm die letzte Portion oder wähle eine Getränkemenge. Die Kalorien siehst du schon vor dem Speichern.
 
-Workout-Notizen: Füge einer Übung mehrere Notizen hinzu, ändere ihren Typ und entferne einzelne Notizen per Wisch.
+Flexibler trainieren: Speichere Trainingsvorlagen, sortiere Routinen in Ordner und tausche im Training Übungen aus. Deine Sätze bleiben erhalten.
 
-Schlaf und Pausentimer verbessert: Die Schlafkontinuität berücksichtigt vollständig erfasste Nächte ohne Wachphasen. Der iOS-Pausenton und die Live-Aktivität wurden überarbeitet.
+Erinnerungen fürs Tagebuch: Wähle Erinnerungen für Wasser, fehlende Essenseinträge, Gewicht und Proteinziel. Lege selbst fest, wann du Ruhe haben möchtest.
 
 ## Support URL (Support Web Page URL)
 https://trainlibre.com/support

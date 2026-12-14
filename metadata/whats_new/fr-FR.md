@@ -8,15 +8,15 @@
 
 ## 1.8.0
 
-{heart} Journal de bien-être: Notez vos symptômes, votre transit, votre faim, votre énergie et la qualité de votre sommeil, puis consultez votre historique.
+{heart} Bien-être au quotidien: Notez vos symptômes, votre digestion, votre faim, votre énergie et la qualité de votre sommeil. Indiquez la fin d’un symptôme et consultez son historique.
 
-{utensils} Hej, Suède: Utilisez Train Libre en suédois et découvrez les noms suédois du catalogue alimentaire.
+{circle_check} Suivi des suppléments: Créez votre liste, choisissez les jours ou les intervalles et consignez chaque prise dans le journal.
 
-{chart_line} Parcourez les périodes: Balayez les statistiques et l’historique de bien-être pour changer de période.
+{utensils} Repas et boissons: Reprenez votre dernière portion ou choisissez le volume de votre boisson. Vérifiez les calories avant d’enregistrer.
 
-{dumbbell} Notes d’entraînement: Ajoutez plusieurs notes à un exercice, changez leur type et supprimez-les par balayage.
+{dumbbell} Entraînements plus flexibles: Enregistrez un modèle, classez vos routines par dossier et remplacez un exercice en cours de séance sans perdre vos séries.
 
-{moon} Sommeil et minuteur de repos: La continuité du sommeil tient compte des nuits entièrement enregistrées sans phase d’éveil. Le son du repos et l’activité en direct sur iOS ont été améliorés.
+{bell} Rappels du journal: Choisissez des rappels pour l’hydratation, les repas, la pesée et les protéines. Définissez vos heures de tranquillité.
 
 ## 1.7.1
 

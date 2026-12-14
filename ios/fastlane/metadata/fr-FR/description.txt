@@ -1,6 +1,6 @@
 Train Libre est un journal d’entraînement et de nutrition privé et open source, conçu pour vous laisser le contrôle de vos données. L’application fonctionne d’abord hors ligne : vous pouvez enregistrer vos séances et vos repas sans compte ni connexion Internet. Vos données sont stockées en sécurité sur votre appareil.
 
-Suivez vos entraînements, vos repas, vos calories, votre poids et votre récupération dans une seule application, avec une synchronisation facultative avec Apple Santé ou Health Connect.
+Suivez vos entraînements, vos repas, vos calories, votre poids et votre récupération dans une seule application, avec une synchronisation facultative avec Apple Santé.
 
 CE QUI DISTINGUE TRAIN LIBRE :
 • Hors ligne : enregistrez vos entraînements et vos repas sans compte ni Internet. Vos données restent sur votre appareil.
@@ -25,6 +25,7 @@ FONCTIONNALITÉS PRINCIPALES :
 
 2. NUTRITION ET OBJECTIFS ADAPTATIFS
 • Suivez repas, calories, macronutriments, hydratation, caféine, créatine et compléments personnalisés.
+• Notez vos symptômes et votre sommeil. Planifiez et consignez vos prises de suppléments.
 • Suivez votre poids et votre alimentation. Les estimations adaptatives vous aident à mieux comprendre vos besoins énergétiques approximatifs.
 • Définissez vos objectifs quotidiens. Les recommandations ne modifient vos objectifs actifs que si vous choisissez de les appliquer.
 
@@ -33,7 +34,7 @@ FONCTIONNALITÉS PRINCIPALES :
 • Suivez vos records personnels, votre volume total, votre régularité, vos mensurations et d’autres statistiques.
 
 4. SYNCHRONISATION SANTÉ
-• Synchronisez facultativement calories et macronutriments avec Apple Santé ou Health Connect.
+• Synchronisez facultativement calories et macronutriments avec Apple Santé.
 • Avec votre accord, pas, sommeil et fréquence cardiaque peuvent contribuer à votre suivi local de la récupération.
 
 AVERTISSEMENT :

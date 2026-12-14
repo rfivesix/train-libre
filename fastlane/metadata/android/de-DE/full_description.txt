@@ -2,8 +2,10 @@ Train Libre ist ein quelloffener Offline-first-Tracker für Training und Ernähr
 
 FUNKTIONEN
 - Protokolliere Workouts Satz für Satz, erstelle Routinen und Trainingspläne und verfolge Fortschritte und persönliche Bestleistungen.
+- Speichere Trainingsvorlagen, sortiere Routinen in Ordner und tausche Übungen während des Trainings aus.
 - Sieh während des Trainings abgeschlossene und geplante Sätze nach Muskelgruppe sowie dein Trainingsvolumen.
 - Erfasse Mahlzeiten, Kalorien, Makros, Flüssigkeit, Koffein, Supplements, Körpergewicht und Körpermaße. Gib Makros manuell ein oder durchsuche Lebensmittelkataloge.
+- Halte Beschwerden und Schlafqualität im Tagebuch fest. Plane für jedes Supplement die Einnahme und dokumentiere sie.
 - Entdecke Statistiken zu Training, Ernährung, Schlaf, Schritten, Puls und Erholung, sofern Daten verfügbar sind.
 - Synchronisiere unterstützte Gesundheitsdaten einschließlich Ernährung optional mit Health Connect.
 - Nutze optional KI-Mahlzeitenanalyse und Chat mit eigenen Zugangsdaten. Prüfe Vorschläge vor dem Speichern und stimme Anfragen nach persönlichen App-Daten zu.

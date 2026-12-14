@@ -8,15 +8,15 @@
 
 ## 1.8.0
 
-{heart} Wellbeing diary: Record symptoms, bowel movements, hunger, energy and sleep quality, and review your history.
+{heart} Wellbeing in your diary: Log symptoms, digestion, hunger, energy and sleep quality. Mark when a symptom ends and look back at your history.
 
-{utensils} Hej, Sweden: Use Train Libre in Swedish and explore Swedish food catalogue names.
+{circle_check} Supplement Tracker: Build your own list, choose days or intervals and log each intake in your diary.
 
-{chart_line} Swipe through periods: Move between time periods in statistics and wellbeing history with a swipe.
+{utensils} Faster food and drink logging: Start with your last portion or pick a drink size. Check the calories before you save.
 
-{dumbbell} Workout notes: Add multiple notes to an exercise, choose their type and remove them with a swipe.
+{dumbbell} More flexible workouts: Save a training template, organise routines in folders and swap exercises mid-workout without losing your sets.
 
-{moon} Sleep and rest timer improvements: Sleep continuity handles fully recorded nights without wake segments, and iOS rest timer audio and Live Activity controls have been refined.
+{bell} Diary reminders: Choose reminders for water, missing food entries, weigh-ins and protein. Set quiet hours to pause them.
 
 ## 1.7.1
 

@@ -8,15 +8,15 @@
 
 ## 1.8.0
 
-{heart} Wohlbefinden im Tagebuch: Erfasse Beschwerden, Stuhlgang, Hunger, Energie und Schlafqualität und sieh dir deinen Verlauf an.
+{heart} Befinden im Tagebuch: Halte Beschwerden, Verdauung, Hunger, Energie und Schlafqualität fest. Trag ein, wann eine Beschwerde endet, und sieh dir den Verlauf an.
 
-{utensils} Hej, Schweden: Nutze Train Libre auf Schwedisch und entdecke schwedische Namen im Lebensmittelkatalog.
+{circle_check} Supplement-Tracker: Stell deine Liste zusammen, wähle Wochentage oder feste Intervalle und protokolliere jede Einnahme im Tagebuch.
 
-{chart_line} Zeiträume durchwischen: Wechsle in der Statistik und im Wohlbefindensverlauf per Wischen zwischen Zeiträumen.
+{utensils} Essen und Getränke schneller erfassen: Übernimm die letzte Portion oder wähle eine Getränkemenge. Die Kalorien siehst du schon vor dem Speichern.
 
-{dumbbell} Workout-Notizen: Füge einer Übung mehrere Notizen hinzu, ändere ihren Typ und entferne einzelne Notizen per Wisch.
+{dumbbell} Flexibler trainieren: Speichere Trainingsvorlagen, sortiere Routinen in Ordner und tausche im Training Übungen aus. Deine Sätze bleiben erhalten.
 
-{moon} Schlaf und Pausentimer verbessert: Die Schlafkontinuität berücksichtigt vollständig erfasste Nächte ohne Wachphasen. Der iOS-Pausenton und die Live-Aktivität wurden überarbeitet.
+{bell} Erinnerungen fürs Tagebuch: Wähle Erinnerungen für Wasser, fehlende Essenseinträge, Gewicht und Proteinziel. Lege selbst fest, wann du Ruhe haben möchtest.
 
 ## 1.7.1
 

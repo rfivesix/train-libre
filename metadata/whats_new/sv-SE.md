@@ -2,15 +2,15 @@
 
 ## 1.8.0
 
-{heart} Välmåendedagbok: Registrera besvär, tarmtömningar, hunger, energi och sömnkvalitet och se din historik.
+{heart} Välbefinnande i dagboken: Logga symtom, matsmältning, hunger, energi och sömnkvalitet. Ange när ett besvär går över och följ utvecklingen över tid.
 
-{utensils} Hej, Sverige: Använd Train Libre på svenska och upptäck svenska namn i livsmedelskatalogen.
+{circle_check} Kosttillskott: Skapa en egen lista, välj veckodagar eller intervall och registrera varje intag i dagboken.
 
-{chart_line} Svep mellan perioder: Byt period i statistiken och välmåendets historik med ett svep.
+{utensils} Snabbare matloggning: Utgå från din senaste portion eller välj mängden dryck. Se kalorierna innan du sparar.
 
-{dumbbell} Träningsanteckningar: Lägg till flera anteckningar till en övning, ändra typ och ta bort enskilda anteckningar med ett svep.
+{dumbbell} Flexiblare träning: Spara träningsmallar, ordna rutiner i mappar och byt övning under passet utan att förlora dina registrerade set.
 
-{moon} Bättre sömn- och vilotimer: Sömnkontinuiteten tar hänsyn till fullständigt registrerade nätter utan vakna perioder. Viloljudet och Live Activity på iOS har också förbättrats.
+{bell} Påminnelser i dagboken: Välj påminnelser om vatten, måltider, vägning och protein. Ställ in när du vill ha det tyst.
 
 ## 1.7.1
 

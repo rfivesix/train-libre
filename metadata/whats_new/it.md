@@ -8,15 +8,15 @@
 
 ## 1.8.0
 
-{heart} Diario del benessere: Registra sintomi, evacuazioni, fame, energia e qualità del sonno e consulta la cronologia.
+{heart} Benessere nel diario: Annota sintomi, digestione, fame, energia e qualità del sonno. Indica quando termina un sintomo e consultane la cronologia.
 
-{utensils} Hej, Svezia: Usa Train Libre in svedese e scopri i nomi svedesi nel catalogo alimentare.
+{circle_check} Monitoraggio degli integratori: Crea la tua lista, scegli i giorni o gli intervalli e registra ogni assunzione nel diario.
 
-{chart_line} Scorri i periodi: Passa da un periodo all’altro nelle statistiche e nella cronologia del benessere con uno scorrimento.
+{utensils} Pasti e bevande: Riparti dall’ultima porzione o scegli la quantità della bevanda. Controlla le calorie prima di salvare.
 
-{dumbbell} Note di allenamento: Aggiungi più note a un esercizio, cambia il tipo e rimuovile con uno scorrimento.
+{dumbbell} Allenamenti più flessibili: Salva i modelli, organizza le routine in cartelle e sostituisci gli esercizi durante l’allenamento senza perdere le serie registrate.
 
-{moon} Sonno e timer di pausa: La continuità del sonno considera le notti completamente registrate senza fasi di veglia. Audio della pausa e attività in tempo reale su iOS sono migliorati.
+{bell} Promemoria del diario: Scegli i promemoria per acqua, pasti, peso e proteine. Imposta gli orari in cui non vuoi riceverli.
 
 ## 1.7.1
 

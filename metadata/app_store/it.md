@@ -10,12 +10,12 @@ Allenamenti, macro e peso
 palestra,calorie,tdee,macros,fitness,allenamento,muscoli,offline,privato,salute,recupero,scheda
 
 ## Promotional Text (Promotional Text (max 170 chars))
-Traccia allenamenti, calorie e macro offline. Senza pubblicità, senza account, senza tracciamento commerciale. Statistiche opzionali, disattivate di default.
+Registra allenamenti, pasti e sintomi offline. Pianifica l’assunzione di integratori e scopri i modelli di allenamento. Ora anche in svedese.
 
 ## Description (Full App Store Description)
 Train Libre è un diario privato e open source per allenamento e alimentazione, pensato per lasciarti il controllo dei tuoi dati. Funziona prima di tutto offline: puoi registrare allenamenti e pasti senza account né connessione Internet. I tuoi dati vengono salvati in modo sicuro sul dispositivo.
 
-Tieni traccia di allenamenti, pasti, calorie, peso e recupero in un’unica app, con sincronizzazione facoltativa con Apple Salute o Health Connect.
+Tieni traccia di allenamenti, pasti, calorie, peso e recupero in un’unica app, con sincronizzazione facoltativa con Apple Salute.
 
 PERCHÉ TRAIN LIBRE È DIVERSO:
 • Offline: registra allenamenti e pasti senza account né Internet. I tuoi dati restano sul dispositivo.
@@ -40,6 +40,7 @@ FUNZIONALITÀ PRINCIPALI:
 
 2. ALIMENTAZIONE E OBIETTIVI ADATTIVI
 • Registra pasti, calorie, macronutrienti, liquidi, caffeina, creatina e integratori personalizzati.
+• Annota i sintomi e la qualità del sonno nel diario. Pianifica e registra l’assunzione di ogni integratore.
 • Segui peso e alimentazione. Le stime adattive ti aiutano a comprendere meglio il tuo fabbisogno energetico approssimativo.
 • Imposta i tuoi obiettivi giornalieri. Le raccomandazioni modificano gli obiettivi attivi solo se scegli di applicarle.
 
@@ -48,7 +49,7 @@ FUNZIONALITÀ PRINCIPALI:
 • Tieni traccia di record personali, volume totale, costanza, misure corporee e altre statistiche.
 
 4. SINCRONIZZAZIONE SALUTE
-• Sincronizza facoltativamente calorie e macronutrienti con Apple Salute o Health Connect.
+• Sincronizza facoltativamente calorie e macronutrienti con Apple Salute.
 • Con il tuo consenso, passi, sonno e frequenza cardiaca possono contribuire al monitoraggio locale del recupero.
 
 AVVERTENZA:
@@ -58,15 +59,15 @@ OPEN SOURCE E DATI APERTI:
 Train Libre utilizza i cataloghi comunitari Open Food Facts e OpenExerciseDB. Il codice sorgente completo è pubblico, così puoi verificare direttamente i nostri impegni sulla privacy.
 
 ## Release Notes (What's New / Release Notes in this version)
-Diario del benessere: Registra sintomi, evacuazioni, fame, energia e qualità del sonno e consulta la cronologia.
+Benessere nel diario: Annota sintomi, digestione, fame, energia e qualità del sonno. Indica quando termina un sintomo e consultane la cronologia.
 
-Hej, Svezia: Usa Train Libre in svedese e scopri i nomi svedesi nel catalogo alimentare.
+Monitoraggio degli integratori: Crea la tua lista, scegli i giorni o gli intervalli e registra ogni assunzione nel diario.
 
-Scorri i periodi: Passa da un periodo all’altro nelle statistiche e nella cronologia del benessere con uno scorrimento.
+Pasti e bevande: Riparti dall’ultima porzione o scegli la quantità della bevanda. Controlla le calorie prima di salvare.
 
-Note di allenamento: Aggiungi più note a un esercizio, cambia il tipo e rimuovile con uno scorrimento.
+Allenamenti più flessibili: Salva i modelli, organizza le routine in cartelle e sostituisci gli esercizi durante l’allenamento senza perdere le serie registrate.
 
-Sonno e timer di pausa: La continuità del sonno considera le notti completamente registrate senza fasi di veglia. Audio della pausa e attività in tempo reale su iOS sono migliorati.
+Promemoria del diario: Scegli i promemoria per acqua, pasti, peso e proteine. Imposta gli orari in cui non vuoi riceverli.
 
 ## Support URL (Support Web Page URL)
 https://trainlibre.com/support
