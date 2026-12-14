@@ -64,9 +64,7 @@ extension AppColorChoiceColors on AppColorChoice {
       case AppColorChoice.rose:
         return _seededPrimary(const Color(0xFFE11D48), brightness);
       case AppColorChoice.custom:
-        // Treat the chosen color as a seed to create distinct, legible accents
-        // for light and dark themes. The settings cards preview these values.
-        return _seededPrimary(customColor, brightness);
+        return customColor;
       case AppColorChoice.system:
         return systemColor ??
             (brightness == Brightness.light

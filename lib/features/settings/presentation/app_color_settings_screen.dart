@@ -674,8 +674,10 @@ class _AppColorChoiceCard extends StatelessWidget {
               Row(
                 children: [
                   _ColorDot(color: lightColor),
-                  const SizedBox(width: 5),
-                  _ColorDot(color: darkColor),
+                  if (choice != AppColorChoice.custom) ...[
+                    const SizedBox(width: 5),
+                    _ColorDot(color: darkColor),
+                  ],
                   const Spacer(),
                   if (selected)
                     Icon(
