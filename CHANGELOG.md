@@ -7,7 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [1.8.0-beta.1] - 2026-12-02
 
 ### Added
-- Adaptive drink logging glass bottom menu with 11 beverage presets plus custom drinks, pill-shaped serving chips (including 20/40 ml shots for spirits), integrated full-width +/- volume steppers, colorful `NutritionMetricGrid` calorie/sugar/caffeine/alcohol previews, BLS catalog linking, and a dynamic submit button showing the selected drink icon and volume.
+- Adaptive drink logging glass bottom menu with 11 beverage presets plus custom drinks (and optional caffeine on Zero), pill-shaped serving chips (including 20/40 ml shots for spirits), integrated full-width +/- volume steppers with inline units, colorful `NutritionMetricGrid` calorie/sugar/caffeine/alcohol previews, BLS catalog linking, and a dynamic submit button showing the selected drink icon and volume.
 - Local diary reminders (water behind-pace nudges, evening missing-food reminder, morning weigh-in, evening protein check) with global quiet hours, schedule conflict hints, Android boot/scheduled notification receivers, and automatic rescheduling on diary or goal updates.
 - In-place exercise replacement (`Replace exercise`) in the live workout exercise menu, preserving existing sets, entered values, rest settings, and workout notes while recording `substitutedForExerciseId`.
 - Confirmation prompt before saving a manually entered body weight that differs by more than 15% from a measurement within the past 30 days.
@@ -30,7 +30,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 - Renamed the `AddFoodScreen` "Recent" tab to "Relevance" and ranked foods locally using meal type, time of day, weekday, frequency, and co-occurrence patterns with recency fallback.
-- Unified food quantity logging across the diary, global quick-add, barcode scanner, and AI capture flows with last-logged portion defaults, quick-amount pill chips for both grams and liquids, integrated full-width +/- steppers, live 4-macro previews (`NutritionMetricGrid`), live calories on the submit button, and closed keyboard on open.
+- Unified food quantity logging across the diary, global quick-add, barcode scanner, and AI capture flows with last-logged portion defaults, quick-amount pill chips for both grams and liquids, integrated full-width +/- steppers with inline units, live 4-macro previews (`NutritionMetricGrid`), live calories on the submit button, and closed keyboard on open.
+- Updated `AddFoodScreen` base-food category search chips to toggle an inline colored category filter directly inside the search view instead of opening a separate bottom sheet.
+- Added `useSecondarySurface` contrast styling to supplement log cards inside the diary supplement detail glass bottom sheet.
+- Improved `AiMealReviewScreen` and `AiMealReviewRevealRoute` rendering performance by caching photo decode widths, avoiding synchronous file existence checks in `build`, replacing per-frame `ShaderMask`/`MaskFilter.blur` passes with gradient layers/shaders, and isolating repaints with `RepaintBoundary`.
 - Updated the AI Settings API key field to keep saved keys out of the text field and display a persistent saved hint ("Saved. Leave blank to keep.") while keeping new input obscured.
 - Redesigned the Supplement Tracker as a searchable stack and catalog on one screen, with direct add and edit actions, glass setup sheets, weekday chips, optional on-demand tracking, and confirmation before removing an item from the stack.
 - Aligned supplement search and filters with the exercise catalog: dietary supplements are shown by default, other substance categories require an explicit filter change, and the search can be cleared while dismissing the keyboard.

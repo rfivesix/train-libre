@@ -100,7 +100,12 @@ class _MealPhotoWidgetState extends State<MealPhotoWidget> {
   }
 
   Future<void> _loadPhotoAspectRatio() async {
-    final files = _allFiles.where((file) => file.existsSync()).toList();
+    final files = <File>[];
+    for (final file in _allFiles) {
+      if (await file.exists()) {
+        files.add(file);
+      }
+    }
     _loadedPhotoPaths = files.map((file) => file.path).join('|');
     if (!widget.matchSmallestPhotoAspectRatio || files.isEmpty) {
       if (_smallestPhotoAspectRatio != null && mounted) {
@@ -139,9 +144,13 @@ class _MealPhotoWidgetState extends State<MealPhotoWidget> {
     final files = _allFiles;
     final hasMultiple = files.length > 1;
     final referenceAspectRatio = _smallestPhotoAspectRatio;
+    final media = MediaQuery.of(context);
+    final cacheWidth = (media.size.width * media.devicePixelRatio)
+        .round()
+        .clamp(1, 2048);
     final frameHeight =
         widget.matchSmallestPhotoAspectRatio && referenceAspectRatio != null
-        ? MediaQuery.sizeOf(context).width / referenceAspectRatio
+        ? media.size.width / referenceAspectRatio
         : widget.height;
     final effectiveFit =
         widget.matchSmallestPhotoAspectRatio && referenceAspectRatio != null
@@ -177,7 +186,13 @@ class _MealPhotoWidgetState extends State<MealPhotoWidget> {
                   height: double.infinity,
                 );
               }
-              return Image.file(files[idx], fit: effectiveFit);
+              return Image.file(
+                files[idx],
+                fit: effectiveFit,
+                cacheWidth: cacheWidth,
+                gaplessPlayback: true,
+                errorBuilder: (_, _, _) => _buildPlaceholderBackground(context),
+              );
             },
           )
         else if (widget.depthImage != null)
@@ -187,8 +202,14 @@ class _MealPhotoWidgetState extends State<MealPhotoWidget> {
             width: double.infinity,
             height: double.infinity,
           )
-        else if (files.isNotEmpty && files.first.existsSync())
-          Image.file(files.first, fit: effectiveFit)
+        else if (files.isNotEmpty)
+          Image.file(
+            files.first,
+            fit: effectiveFit,
+            cacheWidth: cacheWidth,
+            gaplessPlayback: true,
+            errorBuilder: (_, _, _) => _buildPlaceholderBackground(context),
+          )
         else if (widget.photoUrl != null && widget.photoUrl!.isNotEmpty)
           Image.network(
             widget.photoUrl!,
@@ -201,18 +222,23 @@ class _MealPhotoWidgetState extends State<MealPhotoWidget> {
     );
 
     final parallaxLayer = widget.scrollOffset == null
-        ? _withBottomFade(imageLayer, widget.fadeBottom ? 1 : 0)
+        ? _withBottomFade(context, imageLayer, widget.fadeBottom ? 1 : 0)
         : ValueListenableBuilder<double>(
             valueListenable: widget.scrollOffset!,
-            child: imageLayer,
+            child: RepaintBoundary(child: imageLayer),
             builder: (context, offset, child) {
-              final progress = (offset / (frameHeight * 0.7)).clamp(0.0, 1.0);
+              final clampedOffset = offset.clamp(0.0, frameHeight);
+              final progress = (clampedOffset / (frameHeight * 0.7)).clamp(
+                0.0,
+                1.0,
+              );
               return Transform.translate(
-                offset: Offset(0, offset * 0.45),
+                offset: Offset(0, clampedOffset * 0.45),
                 child: SizedBox(
                   height: frameHeight,
                   width: double.infinity,
                   child: _withBottomFade(
+                    context,
                     child!,
                     widget.fadeBottom ? progress : 0,
                   ),
@@ -282,23 +308,34 @@ class _MealPhotoWidgetState extends State<MealPhotoWidget> {
     );
   }
 
-  Widget _withBottomFade(Widget child, double progress) {
+  Widget _withBottomFade(BuildContext context, Widget child, double progress) {
     if (progress <= 0) return child;
     final fade = progress.clamp(0.0, 1.0);
-    return ShaderMask(
-      shaderCallback: (rect) => LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: [
-          Colors.black,
-          Colors.black,
-          Color.lerp(Colors.black, Colors.black87, fade)!,
-          Color.lerp(Colors.black, Colors.transparent, fade)!,
-        ],
-        stops: const [0.0, 0.42, 0.64, 1.0],
-      ).createShader(rect),
-      blendMode: BlendMode.dstIn,
-      child: child,
+    final bg = Theme.of(context).scaffoldBackgroundColor;
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        child,
+        Positioned.fill(
+          child: IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    bg.withValues(alpha: 0.0),
+                    bg.withValues(alpha: 0.0),
+                    bg.withValues(alpha: 0.13 * fade),
+                    bg.withValues(alpha: fade),
+                  ],
+                  stops: const [0.0, 0.42, 0.64, 1.0],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

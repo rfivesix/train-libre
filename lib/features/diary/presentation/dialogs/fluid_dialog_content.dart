@@ -106,7 +106,14 @@ class _FluidDialogContentState extends State<FluidDialogContent> {
     text: widget.editing?.sugarPer100ml?.toString(),
   );
   late final _caffeine = TextEditingController(
-    text: widget.editing?.caffeinePer100ml?.toString(),
+    text:
+        widget.editing?.caffeinePer100ml != null &&
+            widget.editing!.caffeinePer100ml! > 0
+        ? widget.editing!.caffeinePer100ml!.toString().replaceFirst(
+            RegExp(r'\.0$'),
+            '',
+          )
+        : '',
   );
   final _quantity = TextEditingController();
   late DateTime _selectedDateTime = widget.timestamp;
@@ -170,6 +177,9 @@ class _FluidDialogContentState extends State<FluidDialogContent> {
     setState(() {
       _preset = preset;
       _preserveOriginal = false;
+      if (!_custom && _preset != DrinkPreset.zero) {
+        _caffeine.clear();
+      }
       _setMl(_custom ? _ml ?? 250 : preset.initialMl(_ml));
     });
   }
@@ -197,16 +207,26 @@ class _FluidDialogContentState extends State<FluidDialogContent> {
     if (ml == null || ml <= 0 || ml > 5000) return null;
     final original = widget.editing;
     final values = _preset.nutrition(_product);
+    final hasCaffeineField = _custom || _preset == DrinkPreset.zero;
     final sugar = _custom ? _number(_sugar.text) : values.sugar;
-    final caffeine = _custom ? _number(_caffeine.text) : values.caffeine;
+    final parsedCaffeine = hasCaffeineField
+        ? _number(_caffeine.text)
+        : values.caffeine;
     final name = _custom ? _name.text.trim() : _preset.label(l);
     if (_custom &&
         (name.isEmpty ||
-            (_sugar.text.trim().isNotEmpty && (sugar == null || sugar > 100)) ||
-            (_caffeine.text.trim().isNotEmpty &&
-                (caffeine == null || caffeine > 100000)))) {
+            (_sugar.text.trim().isNotEmpty &&
+                (sugar == null || sugar > 100)))) {
       return null;
     }
+    if (hasCaffeineField &&
+        _caffeine.text.trim().isNotEmpty &&
+        (parsedCaffeine == null || parsedCaffeine > 100000)) {
+      return null;
+    }
+    final caffeine = _preset == DrinkPreset.zero
+        ? (parsedCaffeine ?? values.caffeine)
+        : parsedCaffeine;
     final keepCustomNutrition =
         original != null && _custom && original.sugarPer100ml == sugar;
     final kcal = !_custom
@@ -333,7 +353,7 @@ class _FluidDialogContentState extends State<FluidDialogContent> {
         const SizedBox(height: DesignConstants.spacingS),
         AmountStepperField(
           controller: _quantity,
-          labelText: '${l.amount_in_milliliters} ($unit)',
+          unit: unit,
           onChanged: _readQuantity,
           decrementTooltip:
               '− ${_units == UnitSystem.imperial ? 1 : step} $unit',
@@ -357,6 +377,17 @@ class _FluidDialogContentState extends State<FluidDialogContent> {
             decoration: InputDecoration(labelText: l.sugarPer100mlLabel),
             onChanged: (_) => setState(() {}),
           ),
+          const SizedBox(height: DesignConstants.spacingM),
+          TextField(
+            controller: _caffeine,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            decoration: InputDecoration(
+              labelText: l.caffeinePrompt,
+              suffixText: l.caffeineUnit,
+            ),
+            onChanged: (_) => setState(() {}),
+          ),
+        ] else if (_preset == DrinkPreset.zero) ...[
           const SizedBox(height: DesignConstants.spacingM),
           TextField(
             controller: _caffeine,

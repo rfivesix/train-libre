@@ -176,12 +176,13 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
         return;
       }
       final position = _reviewScrollController.position;
-      final target = (_resolvedReviewPhotoHeight! +
-              DesignConstants.spacingL +
-              88 -
-              position.viewportDimension)
-          .clamp(0.0, position.maxScrollExtent)
-          .toDouble();
+      final target =
+          (_resolvedReviewPhotoHeight! +
+                  DesignConstants.spacingL +
+                  88 -
+                  position.viewportDimension)
+              .clamp(0.0, position.maxScrollExtent)
+              .toDouble();
       if ((position.pixels - target).abs() > 1) {
         _reviewScrollController.jumpTo(target);
       }
@@ -228,10 +229,10 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
           result: !saved
               ? AiMealScanLogResult.discarded
               : _aiCorrectionRounds > 0
-                  ? AiMealScanLogResult.savedAfterAiCorrection
-                  : _manualEdited
-                      ? AiMealScanLogResult.savedAfterManualEdit
-                      : AiMealScanLogResult.savedUnchanged,
+              ? AiMealScanLogResult.savedAfterAiCorrection
+              : _manualEdited
+              ? AiMealScanLogResult.savedAfterManualEdit
+              : AiMealScanLogResult.savedUnchanged,
           correctionRounds: _aiCorrectionRounds,
         ),
       );
@@ -294,7 +295,8 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
 
   String _getDerivedMealTitle(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final dish = _validation?.candidate.context?.dishType ??
+    final dish =
+        _validation?.candidate.context?.dishType ??
         widget.mealContext?.dishType;
     if (dish != null && dish.trim().isNotEmpty) return dish;
     final mealName = _validation?.candidate.mealName;
@@ -353,9 +355,11 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
         screenName: ScreenName.aiMealReview,
       ),
     );
-    _selectedMealType = widget.initialMealType ??
+    _selectedMealType =
+        widget.initialMealType ??
         MealTypeTimeExtension.fromCurrentTime().toMealTypeKey;
-    _selectedTimestamp = widget.timestampOverride ??
+    _selectedTimestamp =
+        widget.timestampOverride ??
         (widget.initialDate ?? DateTime.now()).withCurrentTime;
     final initialValidation = widget.initialValidation;
     if (initialValidation != null) {
@@ -374,25 +378,27 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
       widget.progressiveValidation?.addListener(_onProgressiveValidation);
       final preliminary = widget.progressiveValidation?.value;
       if (preliminary != null) _applyValidationResult(preliminary);
-      widget.validationFuture!.then((result) {
-        if (!mounted) return;
-        setState(() {
-          _applyValidationResult(result);
-          _isMatching = false;
-        });
-      }).catchError((Object error) {
-        if (!mounted) return;
-        setState(() {
-          _scanFailed = true;
-          _scanError = error;
-          _scanTimedOut =
-              error is AiTimeoutException || error is TimeoutException;
-          _isMatching = false;
-        });
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted) unawaited(_showScanError(error));
-        });
-      });
+      widget.validationFuture!
+          .then((result) {
+            if (!mounted) return;
+            setState(() {
+              _applyValidationResult(result);
+              _isMatching = false;
+            });
+          })
+          .catchError((Object error) {
+            if (!mounted) return;
+            setState(() {
+              _scanFailed = true;
+              _scanError = error;
+              _scanTimedOut =
+                  error is AiTimeoutException || error is TimeoutException;
+              _isMatching = false;
+            });
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (mounted) unawaited(_showScanError(error));
+            });
+          });
     } else {
       _items = widget.suggestions
           .map(
@@ -464,13 +470,16 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
         fat: fat * factor,
       );
     } else if (food != null) {
-      final factor = AiMealValidationEngine.catalogGrams(
-              AiMealCandidateItem(
-                  name: item.suggestion.name,
-                  grams: item.suggestion.estimatedGrams,
-                  servedGrams: item.suggestion.servedGrams,
-                  stateHint: item.suggestion.stateHint),
-              food) /
+      final factor =
+          AiMealValidationEngine.catalogGrams(
+            AiMealCandidateItem(
+              name: item.suggestion.name,
+              grams: item.suggestion.estimatedGrams,
+              servedGrams: item.suggestion.servedGrams,
+              stateHint: item.suggestion.stateHint,
+            ),
+            food,
+          ) /
           100.0;
       item.nutrition = AiNutritionTotals(
         kcal: food.calories * factor,
@@ -609,11 +618,11 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
   }
 
   AiMealValidationEngine _validationEngine() => AiMealValidationEngine(
-        matchLoader: widget.directNutritionMode
-            ? (item) async =>
-                item.selectedFood == null ? const [] : [item.selectedFood!]
-            : null,
-      );
+    matchLoader: widget.directNutritionMode
+        ? (item) async =>
+              item.selectedFood == null ? const [] : [item.selectedFood!]
+        : null,
+  );
 
   Map<String, double?>? _estimateForReviewItem(_ReviewItem item) {
     if (item.nutritionPer100g != null) return item.nutritionPer100g;
@@ -673,7 +682,7 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
               matchedBarcode: widget.directNutritionMode
                   ? null
                   : item.match.bestMatch?.barcode ??
-                      item.candidate.matchedBarcode,
+                        item.candidate.matchedBarcode,
               stateHint: item.candidate.stateHint,
               catalogSearchTerm: item.candidate.catalogSearchTerm,
               packagedProductEvidence: item.candidate.packagedProductEvidence,
@@ -740,8 +749,8 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
   void _scaleServedQuantity(AiSuggestedItem suggestion, int newGrams) {
     final served = suggestion.servedGrams;
     if (served != null && suggestion.estimatedGrams > 0) {
-      suggestion.servedGrams =
-          (served * newGrams / suggestion.estimatedGrams).round();
+      suggestion.servedGrams = (served * newGrams / suggestion.estimatedGrams)
+          .round();
     }
   }
 
@@ -863,9 +872,9 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
                 );
                 final baseFoodLang =
                     BaseFoodLanguageService.resolveLanguageCode(
-                  choice: themeService.baseFoodLanguage,
-                  context: context,
-                );
+                      choice: themeService.baseFoodLanguage,
+                      context: context,
+                    );
                 return selectedItem.source == FoodItemSource.base
                     ? selectedItem.getLocalizedName(
                         context,
@@ -912,10 +921,16 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
   }
 
   Future<void> _showCorrectionError(
-      Object error, bool apple, String? portionDirection) async {
+    Object error,
+    bool apple,
+    String? portionDirection,
+  ) async {
     while (mounted) {
       final action = await showAiMealErrorMenu(
-          context: context, error: error, apple: apple);
+        context: context,
+        error: error,
+        apple: apple,
+      );
       if (!mounted) return;
       if (action == AiMealErrorAction.settings) {
         await Navigator.of(context)
@@ -923,8 +938,11 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
         continue;
       }
       if (action == AiMealErrorAction.retry) {
-        unawaited(Future<void>(
-            () => _retryWithFeedback(portionDirection: portionDirection)));
+        unawaited(
+          Future<void>(
+            () => _retryWithFeedback(portionDirection: portionDirection),
+          ),
+        );
       }
       return;
     }
@@ -934,8 +952,9 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
     if (_isRetrying) return;
     final operation = AiCancellation();
     _activeCancellation = operation;
-    await operation
-        .run(() => _runCorrection(portionDirection: portionDirection));
+    await operation.run(
+      () => _runCorrection(portionDirection: portionDirection),
+    );
     if (identical(_activeCancellation, operation)) _activeCancellation = null;
   }
 
@@ -944,7 +963,8 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
     bool cancelled() =>
         operation.isCancelled || !identical(_activeCancellation, operation);
     Object? displayedError;
-    final apple = await AiService.instance.getSelectedProvider() ==
+    final apple =
+        await AiService.instance.getSelectedProvider() ==
         AiProvider.appleFoundation;
     if (!mounted || cancelled()) return;
 
@@ -953,10 +973,10 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
     final feedback = portionDirection == null
         ? _feedbackController.text.trim()
         : 'Reassess the visible portions: they may be $portionDirection. '
-            'Estimate each amount from the available evidence, not a fixed percentage. '
-            'Preserve explicitly stated quantities and their raw or served basis.'
-            '${originalDescription == null || originalDescription.isEmpty ? '' : '\nOriginal meal description: $originalDescription'}'
-            '${_manuallySetPortions.isEmpty ? '' : '\nPreserve these quantities manually set by the user: ${jsonEncode(_manuallySetPortions)}'}';
+              'Estimate each amount from the available evidence, not a fixed percentage. '
+              'Preserve explicitly stated quantities and their raw or served basis.'
+              '${originalDescription == null || originalDescription.isEmpty ? '' : '\nOriginal meal description: $originalDescription'}'
+              '${_manuallySetPortions.isEmpty ? '' : '\nPreserve these quantities manually set by the user: ${jsonEncode(_manuallySetPortions)}'}';
     if (feedback.isEmpty) return;
     _aiCorrectionRounds++;
     final scanId = widget.scanRequestId;
@@ -990,8 +1010,9 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
 
     _analysisRoute = MealAnalysisScreen.route(
       controller: controller,
-      previewImage:
-          widget.originalImages.isNotEmpty ? widget.originalImages.first : null,
+      previewImage: widget.originalImages.isNotEmpty
+          ? widget.originalImages.first
+          : null,
       onCancel: () {
         operation.cancel();
         if (!correctionCompleted) {
@@ -1031,8 +1052,8 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
     try {
       final matchingContext =
           await AiMatchingLanguageService.resolveMatchingContext(
-        context: context,
-      );
+            context: context,
+          );
       if (!mounted || cancelled()) return;
       final candidate = widget.directNutritionMode
           ? await AiService.instance.retryDirectNutrition(
@@ -1130,8 +1151,9 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
 
       if (mounted) {
         setState(() {
-          _portionUndoValidation =
-              portionDirection == null ? null : beforeCorrection;
+          _portionUndoValidation = portionDirection == null
+              ? null
+              : beforeCorrection;
           _applyValidationResult(outcome.validation);
           _feedbackController.clear();
           _showFeedback = false;
@@ -1220,7 +1242,8 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
   Future<void> _saveToDiary() async {
     final l10n = AppLocalizations.of(context)!;
     if (_isSaving || _items.isEmpty) return;
-    final validation = _validation ??
+    final validation =
+        _validation ??
         await _validationEngine().validateMealCandidate(
           candidate: _candidateFromReviewItems(),
           mode: AiValidationMode.capture,
@@ -1260,7 +1283,8 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
 
     try {
       final mealEntryId = const Uuid().v4();
-      final candidateDish = _validation?.candidate.context?.dishType ??
+      final candidateDish =
+          _validation?.candidate.context?.dishType ??
           _validation?.candidate.mealName ??
           (_items.isNotEmpty ? _items.first.suggestion.name : 'Mahlzeit');
 
@@ -1282,8 +1306,9 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
       final captureMeta = MealCaptureMeta(
         depthFacts: widget.depthFacts,
         extraPhotoPaths: extraPhotoPaths,
-        nutritionEngine:
-            widget.directNutritionMode ? 'directEstimate' : 'localCatalog',
+        nutritionEngine: widget.directNutritionMode
+            ? 'directEstimate'
+            : 'localCatalog',
       );
 
       final mealEntry = MealEntry(
@@ -1298,43 +1323,48 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
         source: widget.originalImages.isEmpty ? 'aiText' : 'aiPhoto',
       );
       if (widget.directNutritionMode) {
-        final macroEntries = savePlan.matchedItems.map((item) {
-          final food = item.match.bestMatch!;
-          final isFluid =
-              item.candidate.isFluid || food.isFluid || food.isLiquid == true;
-          final values = item.candidate.nutritionPer100g ??
-              {
-                'protein': food.protein,
-                'carbs': food.carbs,
-                'fat': food.fat,
-                'sugar': food.sugar,
-                'fiber': food.fiber,
-                'salt': food.salt,
-                'caffeine': food.effectiveCaffeinePer100ml,
-              };
-          final protein = values['protein'] ?? food.protein;
-          final carbs = values['carbs'] ?? food.carbs;
-          final fat = values['fat'] ?? food.fat;
-          return MacroEntry(
-            id: const Uuid().v4(),
-            mealEntryId: mealEntryId,
-            timestamp: _selectedTimestamp,
-            mealType: _selectedMealType,
-            name: item.candidate.name,
-            amount: item.candidate.grams.toDouble(),
-            amountUnit: isFluid ? 'ml' : 'g',
-            isFluid: isFluid,
-            calories: protein * 4 + carbs * 4 + fat * 9,
-            protein: protein,
-            carbs: carbs,
-            fat: fat,
-            sugar: values['sugar'],
-            fiber: values['fiber'],
-            salt: values['salt'],
-            caffeine: values['caffeine'],
-            calculatedNutrient: 'calories',
-          );
-        }).toList(growable: false);
+        final macroEntries = savePlan.matchedItems
+            .map((item) {
+              final food = item.match.bestMatch!;
+              final isFluid =
+                  item.candidate.isFluid ||
+                  food.isFluid ||
+                  food.isLiquid == true;
+              final values =
+                  item.candidate.nutritionPer100g ??
+                  {
+                    'protein': food.protein,
+                    'carbs': food.carbs,
+                    'fat': food.fat,
+                    'sugar': food.sugar,
+                    'fiber': food.fiber,
+                    'salt': food.salt,
+                    'caffeine': food.effectiveCaffeinePer100ml,
+                  };
+              final protein = values['protein'] ?? food.protein;
+              final carbs = values['carbs'] ?? food.carbs;
+              final fat = values['fat'] ?? food.fat;
+              return MacroEntry(
+                id: const Uuid().v4(),
+                mealEntryId: mealEntryId,
+                timestamp: _selectedTimestamp,
+                mealType: _selectedMealType,
+                name: item.candidate.name,
+                amount: item.candidate.grams.toDouble(),
+                amountUnit: isFluid ? 'ml' : 'g',
+                isFluid: isFluid,
+                calories: protein * 4 + carbs * 4 + fat * 9,
+                protein: protein,
+                carbs: carbs,
+                fat: fat,
+                sugar: values['sugar'],
+                fiber: values['fiber'],
+                salt: values['salt'],
+                caffeine: values['caffeine'],
+                calculatedNutrient: 'calories',
+              );
+            })
+            .toList(growable: false);
         await diaryRepo.insertMealEntryWithMacroEntries(
           mealEntry,
           macroEntries,
@@ -1376,8 +1406,10 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
 
           final entry = FoodEntry(
             barcode: food.barcode,
-            quantityInGrams:
-                AiMealValidationEngine.catalogGrams(item.candidate, food),
+            quantityInGrams: AiMealValidationEngine.catalogGrams(
+              item.candidate,
+              food,
+            ),
             timestamp: _selectedTimestamp,
             mealType: _selectedMealType,
             mealEntryId: mealEntryId,
@@ -1597,8 +1629,9 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
     );
     final isDark = theme.brightness == Brightness.dark;
     final titleColor = isDark ? Colors.white : const Color(0xFF12120F);
-    final subtitleColor =
-        isDark ? const Color(0xFF8A8A82) : const Color(0xFF6A6A62);
+    final subtitleColor = isDark
+        ? const Color(0xFF8A8A82)
+        : const Color(0xFF6A6A62);
     final timeStr = formatMealMoment(
       _selectedTimestamp,
       locale: Localizations.localeOf(context).toString(),
@@ -1608,39 +1641,58 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
     final photoHeight = (MediaQuery.sizeOf(context).height * 0.58)
         .clamp(300.0, 560.0)
         .toDouble();
-    final pinnedSummary = Material(
-      color: bg,
-      elevation: 3,
-      shadowColor: Colors.black.withValues(alpha: 0.16),
-      child: SizedBox(
-        height: 96,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 5, 20, 8),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                mealTitle,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontFamily: 'Inter',
-                  fontWeight: FontWeight.w800,
-                  fontSize: 17,
-                  color: titleColor,
+    final pinnedSummary = RepaintBoundary(
+      child: Material(
+        color: bg,
+        elevation: 3,
+        shadowColor: Colors.black.withValues(alpha: 0.16),
+        child: SizedBox(
+          height: 96,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 5, 20, 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  mealTitle,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: 'Inter',
+                    fontWeight: FontWeight.w800,
+                    fontSize: 17,
+                    color: titleColor,
+                  ),
                 ),
-              ),
-              Row(
-                children: [
-                  Flexible(
-                    child: InkWell(
-                      key: const ValueKey('ai_review_pinned_timestamp_button'),
-                      borderRadius: BorderRadius.circular(8),
-                      onTap: _pickTimestamp,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 1),
+                Row(
+                  children: [
+                    Flexible(
+                      child: InkWell(
+                        key: const ValueKey(
+                          'ai_review_pinned_timestamp_button',
+                        ),
+                        borderRadius: BorderRadius.circular(8),
+                        onTap: _pickTimestamp,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 1),
+                          child: Text(
+                            timeStr,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontFamily: 'Inter',
+                              fontWeight: FontWeight.w500,
+                              fontSize: 13,
+                              color: subtitleColor,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    if (tokenUsageText != null)
+                      Flexible(
                         child: Text(
-                          timeStr,
+                          ' · $tokenUsageText',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
@@ -1651,61 +1703,46 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
                           ),
                         ),
                       ),
-                    ),
-                  ),
-                  if (tokenUsageText != null)
-                    Flexible(
-                      child: Text(
-                        ' · $tokenUsageText',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontFamily: 'Inter',
-                          fontWeight: FontWeight.w500,
-                          fontSize: 13,
-                          color: subtitleColor,
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-              if (!_scanFailed)
-                Skeletonizer(
-                  enabled: _isMatching && _validation == null,
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Text(
-                        '${_isMatching && _validation == null && _totalKcal == 0 ? 550 : _totalKcal} kcal',
-                        style: TextStyle(
-                          fontFamily: 'Inter',
-                          fontWeight: FontWeight.w800,
-                          fontSize: 23,
-                          color: titleColor,
-                        ),
-                      ),
-                      const Spacer(),
-                      _buildMacroPill(
-                        'P',
-                        '${_isMatching && _validation == null && _totalProtein == 0 ? 35 : _totalProtein.round()}g',
-                        const Color(0xFFFF453A),
-                      ),
-                      const SizedBox(width: 8),
-                      _buildMacroPill(
-                        'C',
-                        '${_isMatching && _validation == null && _totalCarbs == 0 ? 50 : _totalCarbs.round()}g',
-                        const Color(0xFF30D158),
-                      ),
-                      const SizedBox(width: 8),
-                      _buildMacroPill(
-                        'F',
-                        '${_isMatching && _validation == null && _totalFat == 0 ? 15 : _totalFat.round()}g',
-                        const Color(0xFFBF5AF2),
-                      ),
-                    ],
-                  ),
+                  ],
                 ),
-            ],
+                if (!_scanFailed)
+                  Skeletonizer(
+                    enabled: _isMatching && _validation == null,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Text(
+                          '${_isMatching && _validation == null && _totalKcal == 0 ? 550 : _totalKcal} kcal',
+                          style: TextStyle(
+                            fontFamily: 'Inter',
+                            fontWeight: FontWeight.w800,
+                            fontSize: 23,
+                            color: titleColor,
+                          ),
+                        ),
+                        const Spacer(),
+                        _buildMacroPill(
+                          'P',
+                          '${_isMatching && _validation == null && _totalProtein == 0 ? 35 : _totalProtein.round()}g',
+                          const Color(0xFFFF453A),
+                        ),
+                        const SizedBox(width: 8),
+                        _buildMacroPill(
+                          'C',
+                          '${_isMatching && _validation == null && _totalCarbs == 0 ? 50 : _totalCarbs.round()}g',
+                          const Color(0xFF30D158),
+                        ),
+                        const SizedBox(width: 8),
+                        _buildMacroPill(
+                          'F',
+                          '${_isMatching && _validation == null && _totalFat == 0 ? 15 : _totalFat.round()}g',
+                          const Color(0xFFBF5AF2),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
       ),
@@ -1752,10 +1789,17 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
                       notification.metrics.axis == Axis.vertical &&
                       (notification is ScrollUpdateNotification ||
                           notification is ScrollMetricsNotification)) {
-                    _mealPhotoScrollOffset.value = notification.metrics.pixels
-                        .clamp(0.0, double.infinity)
+                    final maxOffset =
+                        (_resolvedReviewPhotoHeight ?? photoHeight) * 1.1;
+                    final nextOffset = notification.metrics.pixels
+                        .clamp(0.0, maxOffset)
                         .toDouble();
-                    _scheduleInitialSummaryPosition();
+                    if (nextOffset != _mealPhotoScrollOffset.value) {
+                      _mealPhotoScrollOffset.value = nextOffset;
+                    }
+                    if (!_userHasScrolledReview) {
+                      _scheduleInitialSummaryPosition();
+                    }
                   }
                   return false;
                 },
@@ -1876,7 +1920,8 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
                                 horizontal: 20,
                               ),
                               child: DepthLegend(
-                                render: _depthRenders[_currentPhotoIndex] ??
+                                render:
+                                    _depthRenders[_currentPhotoIndex] ??
                                     (_currentPhotoIndex == 0
                                         ? _depthRender!
                                         : _depthRenders[_currentPhotoIndex]!),
@@ -1969,7 +2014,8 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
                                               ),
                                               name: item.suggestion.name,
                                               estimatedGrams: item
-                                                  .suggestion.estimatedGrams,
+                                                  .suggestion
+                                                  .estimatedGrams,
                                               servedGrams:
                                                   item.suggestion.servedGrams,
                                               isFluid: item.suggestion.isFluid,
@@ -1986,22 +2032,21 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
                                                   !widget.directNutritionMode,
                                               onTap: widget.directNutritionMode
                                                   ? () => _editDirectNutrition(
-                                                        index,
-                                                      )
+                                                      index,
+                                                    )
                                                   : item.matchedFood != null
-                                                      ? () =>
-                                                          _inspectFood(index)
-                                                      : () => _replaceWithFood(
-                                                          index),
+                                                  ? () => _inspectFood(index)
+                                                  : () =>
+                                                        _replaceWithFood(index),
                                               onReplace: () =>
                                                   _replaceWithFood(index),
                                               onEditQuantity: () =>
                                                   _editQuantity(index),
                                               onQuickAdjustQuantity: (delta) =>
                                                   _adjustQuantityBy(
-                                                index,
-                                                delta,
-                                              ),
+                                                    index,
+                                                    delta,
+                                                  ),
                                             );
                                           }),
 
@@ -2024,49 +2069,52 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
                                       child: MealIngredientsSummary(
                                         ingredients: _items.isNotEmpty
                                             ? _items
-                                                .map(
-                                                  (
-                                                    item,
-                                                  ) =>
-                                                      MealIngredientSummaryItem(
-                                                    name: (item.matchedFood !=
-                                                                null
-                                                            ? (item.matchedFood!
-                                                                        .source ==
-                                                                    FoodItemSource
-                                                                        .base
-                                                                ? item
-                                                                    .matchedFood!
-                                                                    .getLocalizedName(
-                                                                    context,
-                                                                    languageCode:
-                                                                        baseFoodLang,
-                                                                  )
-                                                                : item
-                                                                    .matchedFood!
-                                                                    .getLocalizedName(
-                                                                    context,
-                                                                  ))
-                                                            : null) ??
-                                                        item.suggestion.name,
-                                                    grams: item.suggestion
-                                                        .estimatedGrams,
-                                                    amountLabel: item
-                                                            .suggestion.isFluid
-                                                        ? '${item.suggestion.estimatedGrams} ml'
-                                                        : null,
-                                                    kcal: item.nutrition
-                                                                .kcalRounded >
-                                                            0
-                                                        ? item.nutrition
-                                                            .kcalRounded
-                                                        : _validation == null &&
+                                                  .map(
+                                                    (
+                                                      item,
+                                                    ) => MealIngredientSummaryItem(
+                                                      name:
+                                                          (item.matchedFood !=
+                                                                  null
+                                                              ? (item.matchedFood!.source ==
+                                                                        FoodItemSource
+                                                                            .base
+                                                                    ? item.matchedFood!.getLocalizedName(
+                                                                        context,
+                                                                        languageCode:
+                                                                            baseFoodLang,
+                                                                      )
+                                                                    : item.matchedFood!
+                                                                          .getLocalizedName(
+                                                                            context,
+                                                                          ))
+                                                              : null) ??
+                                                          item.suggestion.name,
+                                                      grams: item
+                                                          .suggestion
+                                                          .estimatedGrams,
+                                                      amountLabel:
+                                                          item
+                                                              .suggestion
+                                                              .isFluid
+                                                          ? '${item.suggestion.estimatedGrams} ml'
+                                                          : null,
+                                                      kcal:
+                                                          item
+                                                                  .nutrition
+                                                                  .kcalRounded >
+                                                              0
+                                                          ? item
+                                                                .nutrition
+                                                                .kcalRounded
+                                                          : _validation ==
+                                                                    null &&
                                                                 _isMatching
-                                                            ? 150
-                                                            : 0,
-                                                  ),
-                                                )
-                                                .toList(growable: false)
+                                                          ? 150
+                                                          : 0,
+                                                    ),
+                                                  )
+                                                  .toList(growable: false)
                                             : const [
                                                 MealIngredientSummaryItem(
                                                   name: 'Zutat',
@@ -2082,8 +2130,8 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
                                         onEdit: _isMatching
                                             ? () {}
                                             : () => setState(
-                                                  () => _isEditing = true,
-                                                ),
+                                                () => _isEditing = true,
+                                              ),
                                         onIngredientTap: _isMatching
                                             ? null
                                             : (index) {
@@ -2104,60 +2152,70 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(l10n.aiReviewAdjustPortions,
-                                      style: theme.textTheme.titleSmall
-                                          ?.copyWith(
-                                              fontWeight: FontWeight.w700)),
+                                  Text(
+                                    l10n.aiReviewAdjustPortions,
+                                    style: theme.textTheme.titleSmall?.copyWith(
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
                                   const SizedBox(
-                                      height: DesignConstants.spacingS),
+                                    height: DesignConstants.spacingS,
+                                  ),
                                   LayoutBuilder(
-                                      builder: (context, constraints) {
-                                    final larger = AppButton.secondary(
-                                      label: l10n.aiReviewPortionsLarger,
-                                      tooltip: l10n.aiReviewPortionsLarger,
-                                      icon: LucideIcons.plus,
-                                      size: AppButtonSize.medium,
-                                      onPressed: _isRetrying ||
-                                              _isMatching ||
-                                              _isSaving ||
-                                              _validation == null
-                                          ? null
-                                          : () => _retryWithFeedback(
-                                              portionDirection: 'larger'),
-                                    );
-                                    final smaller = AppButton.secondary(
-                                      label: l10n.aiReviewPortionsSmaller,
-                                      tooltip: l10n.aiReviewPortionsSmaller,
-                                      icon: LucideIcons.minus,
-                                      size: AppButtonSize.medium,
-                                      onPressed: _isRetrying ||
-                                              _isMatching ||
-                                              _isSaving ||
-                                              _validation == null
-                                          ? null
-                                          : () => _retryWithFeedback(
-                                              portionDirection: 'smaller'),
-                                    );
-                                    if (constraints.maxWidth < 310 ||
-                                        MediaQuery.textScalerOf(context)
-                                                .scale(1) >
-                                            1.2) {
-                                      return Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.stretch,
+                                    builder: (context, constraints) {
+                                      final larger = AppButton.secondary(
+                                        label: l10n.aiReviewPortionsLarger,
+                                        tooltip: l10n.aiReviewPortionsLarger,
+                                        icon: LucideIcons.plus,
+                                        size: AppButtonSize.medium,
+                                        onPressed:
+                                            _isRetrying ||
+                                                _isMatching ||
+                                                _isSaving ||
+                                                _validation == null
+                                            ? null
+                                            : () => _retryWithFeedback(
+                                                portionDirection: 'larger',
+                                              ),
+                                      );
+                                      final smaller = AppButton.secondary(
+                                        label: l10n.aiReviewPortionsSmaller,
+                                        tooltip: l10n.aiReviewPortionsSmaller,
+                                        icon: LucideIcons.minus,
+                                        size: AppButtonSize.medium,
+                                        onPressed:
+                                            _isRetrying ||
+                                                _isMatching ||
+                                                _isSaving ||
+                                                _validation == null
+                                            ? null
+                                            : () => _retryWithFeedback(
+                                                portionDirection: 'smaller',
+                                              ),
+                                      );
+                                      if (constraints.maxWidth < 310 ||
+                                          MediaQuery.textScalerOf(context)
+                                                  .scale(1) >
+                                              1.2) {
+                                        return Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.stretch,
+                                          children: [
+                                            larger,
+                                            const SizedBox(height: 8),
+                                            smaller,
+                                          ],
+                                        );
+                                      }
+                                      return Row(
                                         children: [
-                                          larger,
-                                          const SizedBox(height: 8),
-                                          smaller
+                                          Expanded(child: larger),
+                                          const SizedBox(width: 8),
+                                          Expanded(child: smaller),
                                         ],
                                       );
-                                    }
-                                    return Row(children: [
-                                      Expanded(child: larger),
-                                      const SizedBox(width: 8),
-                                      Expanded(child: smaller),
-                                    ]);
-                                  }),
+                                    },
+                                  ),
                                   if (_portionUndoValidation != null) ...[
                                     const SizedBox(height: 8),
                                     AppButton.secondary(
@@ -2165,14 +2223,16 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
                                       tooltip: l10n.undo,
                                       icon: LucideIcons.undo_2,
                                       size: AppButtonSize.small,
-                                      onPressed: _isRetrying ||
+                                      onPressed:
+                                          _isRetrying ||
                                               _isMatching ||
                                               _isSaving
                                           ? null
                                           : () {
                                               setState(() {
                                                 _applyValidationResult(
-                                                    _portionUndoValidation!);
+                                                  _portionUndoValidation!,
+                                                );
                                                 _portionUndoValidation = null;
                                               });
                                             },
@@ -2214,8 +2274,9 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
                                           l10n.aiReviewFeedbackSection,
                                           style: theme.textTheme.titleSmall
                                               ?.copyWith(
-                                            color: theme.colorScheme.primary,
-                                          ),
+                                                color:
+                                                    theme.colorScheme.primary,
+                                              ),
                                         ),
                                       ],
                                     ),
@@ -2253,7 +2314,8 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
                                       height: DesignConstants.spacingS,
                                     ),
                                     AppButton.secondary(
-                                      onPressed: _isRetrying ||
+                                      onPressed:
+                                          _isRetrying ||
                                               _isMatching ||
                                               _scanFailed
                                           ? null
@@ -2349,7 +2411,8 @@ class _AiMealReviewScreenState extends State<AiMealReviewScreen> {
                       child: Skeletonizer(
                         enabled: _isMatching,
                         child: AppButton.primary(
-                          onPressed: (_items.isNotEmpty &&
+                          onPressed:
+                              (_items.isNotEmpty &&
                                   !_isSaving &&
                                   !_isMatching &&
                                   !_scanFailed)
@@ -2431,8 +2494,7 @@ class _AiReviewSummaryDelegate extends SliverPersistentHeaderDelegate {
     BuildContext context,
     double shrinkOffset,
     bool overlapsContent,
-  ) =>
-      child;
+  ) => child;
 
   @override
   bool shouldRebuild(covariant _AiReviewSummaryDelegate oldDelegate) =>

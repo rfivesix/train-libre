@@ -156,7 +156,7 @@ class _CloudVaporRevealTransition extends StatelessWidget {
 
     return AnimatedBuilder(
       animation: animation,
-      child: child,
+      child: RepaintBoundary(child: child),
       builder: (context, page) {
         final double raw = animation.value.clamp(0.0, 1.0);
         if (raw >= 1.0) return page!;
@@ -192,17 +192,19 @@ class _CloudVaporRevealTransition extends StatelessWidget {
             if (vaporOpacity > 0.0)
               Positioned.fill(
                 child: IgnorePointer(
-                  child: CustomPaint(
-                    painter: _OrganicVaporDispersePainter(
-                      center: center,
-                      t: t,
-                      opacity: vaporOpacity,
-                      coreRadius: resolvedCoreRadius,
-                      primaryColor: theme.colorScheme.primary,
-                      baseColor: isDark
-                          ? Colors.white
-                          : const Color(0xFF09090B),
-                      isDark: isDark,
+                  child: RepaintBoundary(
+                    child: CustomPaint(
+                      painter: _OrganicVaporDispersePainter(
+                        center: center,
+                        t: t,
+                        opacity: vaporOpacity,
+                        coreRadius: resolvedCoreRadius,
+                        primaryColor: theme.colorScheme.primary,
+                        baseColor: isDark
+                            ? Colors.white
+                            : const Color(0xFF09090B),
+                        isDark: isDark,
+                      ),
                     ),
                   ),
                 ),
@@ -424,16 +426,35 @@ class _OrganicVaporDispersePainter extends CustomPainter {
       final puffColor = Color.lerp(baseColor, primaryColor, spec.accentBlend)!;
       final puffAlpha = (opacity * (1.0 - 0.55 * t)).clamp(0.0, 1.0);
 
-      final puffPaint = Paint()
-        ..color = puffColor.withValues(
+      final puffPaint = Paint();
+      if (blurSigma > 0.5) {
+        final outerRadius = puffRadius + blurSigma * 2.2;
+        final innerColor = puffColor.withValues(
           alpha: puffAlpha * (isDark ? 0.90 : 0.85),
         );
-
-      if (blurSigma > 0.5) {
-        puffPaint.maskFilter = MaskFilter.blur(BlurStyle.normal, blurSigma);
+        final coreStop =
+            ((puffRadius - blurSigma * 0.6).clamp(0.0, puffRadius)) /
+            outerRadius;
+        final midStop = (puffRadius / outerRadius).clamp(coreStop, 1.0);
+        puffPaint.shader =
+            RadialGradient(
+              colors: [
+                innerColor,
+                innerColor,
+                innerColor.withValues(alpha: innerColor.a * 0.5),
+                innerColor.withValues(alpha: 0.0),
+              ],
+              stops: [0.0, coreStop, midStop, 1.0],
+            ).createShader(
+              Rect.fromCircle(center: puffCenter, radius: outerRadius),
+            );
+        canvas.drawCircle(puffCenter, outerRadius, puffPaint);
+      } else {
+        puffPaint.color = puffColor.withValues(
+          alpha: puffAlpha * (isDark ? 0.90 : 0.85),
+        );
+        canvas.drawCircle(puffCenter, puffRadius, puffPaint);
       }
-
-      canvas.drawCircle(puffCenter, puffRadius, puffPaint);
     }
   }
 

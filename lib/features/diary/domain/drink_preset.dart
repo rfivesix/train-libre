@@ -75,6 +75,6 @@ enum DrinkPreset {
       this != custom &&
       entry.sugarPer100ml == estimate.sugar &&
       entry.carbsPer100ml == estimate.carbs &&
-      entry.caffeinePer100ml == estimate.caffeine &&
-      entry.kcal == (estimate.kcal * entry.quantityInMl / 100).round();
+      (this == zero || entry.caffeinePer100ml == estimate.caffeine) &&
+      (entry.kcal ?? 0) == (estimate.kcal * entry.quantityInMl / 100).round();
 }

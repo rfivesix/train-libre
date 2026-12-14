@@ -222,9 +222,7 @@ class QuantityDialogContentState extends State<QuantityDialogContent> {
         const SizedBox(height: DesignConstants.spacingS),
         AmountStepperField(
           controller: _quantityController,
-          labelText: _isLiquid
-              ? '${l10n.amount_in_milliliters} ($unit)'
-              : l10n.amount_in_grams,
+          unit: unit,
           keyboardType: TextInputType.number,
           onChanged: (_) => setState(() {}),
           decrementTooltip: '− $step $unit',

@@ -413,6 +413,9 @@ class DiaryScreenState extends State<_DiaryScreenContent> {
                               },
                               margin: EdgeInsets.zero,
                               child: SummaryCard(
+                                useSecondarySurface:
+                                    Theme.of(context).brightness ==
+                                    Brightness.dark,
                                 margin: EdgeInsets.zero,
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: DesignConstants.spacingM,

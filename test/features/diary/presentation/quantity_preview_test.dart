@@ -120,6 +120,8 @@ void main() {
       for (final chip in ['50 g', '100 g', '150 g', '200 g', '250 g']) {
         expect(find.text(chip), findsOneWidget);
       }
+      expect(find.text('Amount in grams'), findsNothing);
+      expect(find.text('g'), findsOneWidget);
       expect(find.text('212 kcal'), findsOneWidget);
       await tester.tap(find.text('200 g'));
       await tester.pumpAndSettle();

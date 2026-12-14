@@ -72,6 +72,8 @@ void main() {
       await pumpDrink(tester);
       expect(tester.testTextInput.isVisible, isFalse);
       expect(find.byIcon(LucideIcons.scan_barcode), findsNothing);
+      expect(find.text('Menge'), findsNothing);
+      expect(find.text('ml'), findsOneWidget);
       expect(find.text('250 ml eintragen'), findsOneWidget);
       expect(find.text('500 ml'), findsOneWidget);
       await tester.tap(find.text('Kaffee'));
@@ -130,8 +132,41 @@ void main() {
       await units.setUnitSystem(UnitSystem.imperial);
       await tester.pumpAndSettle();
       expect(find.text('10.14'), findsOneWidget);
+      expect(find.text('fl oz'), findsOneWidget);
       expect(find.text('45 mg'), findsOneWidget);
       expect(find.text('13.5 g'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'zero preset accepts optional caffeine and preserves it on edit',
+    (tester) async {
+      await pumpDrink(tester);
+      await tester.tap(find.text('Zero'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('330 ml'));
+      await tester.pumpAndSettle();
+      expect(find.text('Koffein (optional)'), findsOneWidget);
+      await tester.enterText(find.byType(TextField).last, '10');
+      await tester.pump();
+      expect(find.text('33 mg'), findsOneWidget);
+
+      await pumpDrink(
+        tester,
+        editing: FluidEntry(
+          id: 12,
+          timestamp: date,
+          name: 'Zero',
+          quantityInMl: 330,
+          kcal: 0,
+          sugarPer100ml: 0,
+          carbsPer100ml: 0,
+          caffeinePer100ml: 10,
+        ),
+      );
+      expect(find.byType(TextField), findsNWidgets(2));
+      expect(find.text('33 mg'), findsOneWidget);
+      expect(find.text('10'), findsOneWidget);
     },
   );
 
