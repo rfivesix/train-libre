@@ -61,6 +61,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Updated Flutter dependency versions and generated documentation navigation.
 
 ### Fixed
+- Apply the selected custom app color exactly in both light and dark modes, and show a single color swatch for it in the settings.
 - Supplement stack and catalog details now expand from the tapped card and collapse back into it. Wellbeing entries now animate the entire card when opening and closing the editor.
 - Fixed `DiaryLocalDataSource.hasWeightMeasurementForDate` to query the Drift `measurements` table columns (`type`, `date`).
 - Balanced the spacing around the pending weekly review card in the diary.
