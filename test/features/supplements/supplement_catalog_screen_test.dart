@@ -13,6 +13,7 @@ import 'package:train_libre/features/supplements/domain/repositories/supplement_
 import 'package:train_libre/generated/app_localizations.dart';
 import 'package:train_libre/l10n/app_localization_delegates.dart';
 import 'package:train_libre/widgets/common/summary_card.dart';
+import 'package:train_libre/widgets/common/morph_source.dart';
 import 'package:train_libre/widgets/common/app_scrollbar.dart';
 import 'package:train_libre/widgets/common/platform_adaptive_dropdown.dart';
 import 'package:train_libre/features/supplements/presentation/create_supplement_screen.dart';
@@ -332,6 +333,47 @@ void main() {
       );
     },
   );
+  for (final inStack in [false, true]) {
+    testWidgets(
+      'supplement details morph from the ${inStack ? "stack" : "catalog"} card and back',
+      (tester) async {
+        final repository = FakeRepository();
+        if (inStack) {
+          repository.supplements.add(
+            Supplement(id: 19, name: 'Caffeine', defaultDose: 1, unit: 'mg'),
+          );
+        }
+        final catalog = SupplementCatalog(
+          fileProvider: () async => File('assets/db/opensupplementdb.sqlite'),
+          get: (_) async => http.Response('', 503),
+        );
+        await tester.pumpWidget(
+          MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: SupplementHubScreen(repository: repository, catalog: catalog),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await tester.enterText(find.byType(TextField), 'caffeine');
+        await tester.pumpAndSettle();
+        final source = find.ancestor(
+          of: find.text('Caffeine'),
+          matching: find.byType(MorphSource),
+        );
+        expect(tester.widget<MorphSource>(source).hidden, isFalse);
+        await tester.tap(find.text('Caffeine'));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 80));
+        expect(tester.widget<MorphSource>(source).hidden, isTrue);
+        await tester.pumpAndSettle();
+        expect(find.byType(SupplementCatalogDetailScreen), findsOneWidget);
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+        expect(tester.widget<MorphSource>(source).hidden, isFalse);
+      },
+    );
+  }
   testWidgets('probiotics preserves serving units when added', (tester) async {
     final repository = FakeRepository();
     final catalog = SupplementCatalog(

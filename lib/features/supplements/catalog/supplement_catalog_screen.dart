@@ -404,25 +404,45 @@ class _SupplementCatalogScreenState extends State<SupplementCatalogScreen> {
     );
   }
 
-  Future<void> _open(
-    CatalogSubstance item, {
-    BuildContext? source,
-    WidgetBuilder? sourceBuilder,
-    MorphSourceVisibilityCallback? visibility,
-  }) async {
-    await Navigator.of(context).push(
-      CardMorphRoute(
-        sourceContext: source,
-        sourceBuilder: sourceBuilder,
-        onSourceVisibilityChanged: visibility,
-        builder: (_) => SupplementCatalogDetailScreen(
-          item: item,
-          catalog: catalog,
-          repository: widget.repository,
+  Widget _supplementCard({
+    required CatalogSubstance? substance,
+    required Widget title,
+    required Widget trailing,
+    VoidCallback? onCustomTap,
+  }) {
+    Widget card(VoidCallback? onTap) => SummaryCard(
+      padding: EdgeInsets.zero,
+      child: ListTile(
+        minTileHeight: 64,
+        minVerticalPadding: DesignConstants.spacingS,
+        contentPadding: const EdgeInsetsDirectional.only(
+          start: DesignConstants.cardPaddingInternal,
+          end: DesignConstants.spacingS,
         ),
+        title: title,
+        trailing: trailing,
+        onTap: onTap,
       ),
     );
-    await _loadPersonal();
+    if (substance == null) return card(onCustomTap);
+    return MorphSourceScope(
+      key: ValueKey(substance.id),
+      builder: (source, setHidden) => card(() async {
+        await Navigator.of(source).push(
+          CardMorphRoute<void>(
+            sourceContext: source,
+            sourceBuilder: (_) => card(null),
+            onSourceVisibilityChanged: setHidden,
+            builder: (_) => SupplementCatalogDetailScreen(
+              item: substance,
+              catalog: catalog,
+              repository: widget.repository,
+            ),
+          ),
+        );
+        if (mounted) await _loadPersonal();
+      }),
+    );
   }
 
   Future<void> _addFromList(CatalogSubstance item) async {
@@ -656,77 +676,59 @@ class _SupplementCatalogScreenState extends State<SupplementCatalogScreen> {
                                   confirmLabel: l.suppRemove,
                                 ),
                                 deleteLabel: l.suppRemove,
-                                child: SummaryCard(
-                                  padding: EdgeInsets.zero,
-                                  child: ListTile(
-                                    minTileHeight: 64,
-                                    minVerticalPadding:
-                                        DesignConstants.spacingS,
-                                    contentPadding:
-                                        const EdgeInsetsDirectional.only(
-                                          start: DesignConstants
-                                              .cardPaddingInternal,
-                                          end: DesignConstants.spacingS,
-                                        ),
-                                    title: Column(
-                                      mainAxisSize: MainAxisSize.min,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(localizeSupplementName(item, l)),
-                                        Text(
-                                          [
-                                            if (item.dailyGoal != null)
-                                              '${item.dailyGoal} ${item.unit}',
-                                            if (!item.isTracked ||
-                                                item.schedule.kind ==
-                                                    'as_needed')
-                                              l.suppScheduleAsNeeded
-                                            else if (item.schedule.kind ==
-                                                'daily')
-                                              l.suppScheduleDaily
-                                            else if (item.schedule.kind ==
-                                                'weekdays')
-                                              [
-                                                for (var i = 0; i < 7; i++)
-                                                  if ((item.schedule.weekdays &
-                                                          (1 << i)) !=
-                                                      0)
-                                                    DateFormat.E(
-                                                      Localizations.localeOf(
-                                                        context,
-                                                      ).toString(),
-                                                    ).format(
-                                                      DateTime(2024, 1, i + 1),
-                                                    ),
-                                              ].join(', '),
-                                          ].join(' · '),
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .bodyMedium
-                                              ?.copyWith(
-                                                color: Theme.of(context)
-                                                    .colorScheme
-                                                    .onSurfaceVariant,
-                                              ),
-                                        ),
-                                      ],
-                                    ),
-                                    trailing: IconButton(
-                                      icon: const Icon(LucideIcons.pencil),
-                                      tooltip: l.edit,
-                                      onPressed: () => _editStackItem(item),
-                                    ),
-                                    onTap: () async {
-                                      final match = catalogItems
-                                          .where((e) => _matches(e, item))
-                                          .firstOrNull;
-                                      if (match != null) {
-                                        await _open(match);
-                                      } else {
-                                        await _editStackItem(item);
-                                      }
-                                    },
+                                margin: const EdgeInsets.symmetric(vertical: 6),
+                                child: _supplementCard(
+                                  substance: catalogItems
+                                      .where((e) => _matches(e, item))
+                                      .firstOrNull,
+                                  onCustomTap: () => _editStackItem(item),
+                                  title: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(localizeSupplementName(item, l)),
+                                      Text(
+                                        [
+                                          if (item.dailyGoal != null)
+                                            '${item.dailyGoal} ${item.unit}',
+                                          if (!item.isTracked ||
+                                              item.schedule.kind == 'as_needed')
+                                            l.suppScheduleAsNeeded
+                                          else if (item.schedule.kind ==
+                                              'daily')
+                                            l.suppScheduleDaily
+                                          else if (item.schedule.kind ==
+                                              'weekdays')
+                                            [
+                                              for (var i = 0; i < 7; i++)
+                                                if ((item.schedule.weekdays &
+                                                        (1 << i)) !=
+                                                    0)
+                                                  DateFormat.E(
+                                                    Localizations.localeOf(
+                                                      context,
+                                                    ).toString(),
+                                                  ).format(
+                                                    DateTime(2024, 1, i + 1),
+                                                  ),
+                                            ].join(', '),
+                                        ].join(' · '),
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodyMedium
+                                            ?.copyWith(
+                                              color: Theme.of(context)
+                                                  .colorScheme
+                                                  .onSurfaceVariant,
+                                            ),
+                                      ),
+                                    ],
+                                  ),
+                                  trailing: IconButton(
+                                    icon: const Icon(LucideIcons.pencil),
+                                    tooltip: l.edit,
+                                    onPressed: () => _editStackItem(item),
                                   ),
                                 ),
                               ),
@@ -767,49 +769,37 @@ class _SupplementCatalogScreenState extends State<SupplementCatalogScreen> {
                                 ),
                               ),
                             for (final item in matches)
-                              SummaryCard(
-                                padding: EdgeInsets.zero,
-                                child: ListTile(
-                                  minTileHeight: 64,
-                                  minVerticalPadding: DesignConstants.spacingS,
-                                  contentPadding:
-                                      const EdgeInsetsDirectional.only(
-                                        start:
-                                            DesignConstants.cardPaddingInternal,
-                                        end: DesignConstants.spacingS,
+                              _supplementCard(
+                                substance: item,
+                                title: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      item.name,
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.w700,
                                       ),
-                                  title: Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        item.name,
-                                        style: const TextStyle(
-                                          fontWeight: FontWeight.w700,
-                                        ),
-                                      ),
-                                      Text(
-                                        item.description,
-                                        maxLines: 2,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .bodyMedium
-                                            ?.copyWith(
-                                              color: Theme.of(context)
-                                                  .colorScheme
-                                                  .onSurfaceVariant,
-                                            ),
-                                      ),
-                                    ],
-                                  ),
-                                  trailing: IconButton(
-                                    icon: const Icon(LucideIcons.plus),
-                                    tooltip: l.suppAddStack,
-                                    onPressed: () => _addFromList(item),
-                                  ),
-                                  onTap: () => _open(item),
+                                    ),
+                                    Text(
+                                      item.description,
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodyMedium
+                                          ?.copyWith(
+                                            color: Theme.of(context)
+                                                .colorScheme
+                                                .onSurfaceVariant,
+                                          ),
+                                    ),
+                                  ],
+                                ),
+                                trailing: IconButton(
+                                  icon: const Icon(LucideIcons.plus),
+                                  tooltip: l.suppAddStack,
+                                  onPressed: () => _addFromList(item),
                                 ),
                               ),
                           ],

@@ -1,3 +1,5 @@
+import 'package:flutter_lucide/flutter_lucide.dart';
+import 'package:train_libre/widgets/common/morph_source.dart';
 import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -100,13 +102,21 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    final source = find.ancestor(
+      of: find.byType(SummaryCard),
+      matching: find.byType(MorphSource),
+    );
+    expect(tester.widget<MorphSource>(source).hidden, isFalse);
     await tester.tap(find.text('Nausea'));
     await tester.pump();
     expect(observer.latest, isA<CardMorphRoute<bool>>());
+    await tester.pump(const Duration(milliseconds: 80));
+    expect(tester.widget<MorphSource>(source).hidden, isTrue);
     await tester.pumpAndSettle();
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.text('Nausea'), findsOneWidget);
+    expect(tester.widget<MorphSource>(source).hidden, isFalse);
     expect(tester.takeException(), isNull);
     await disposeApp(tester);
   });
@@ -310,12 +320,7 @@ void main() {
       expect(find.text('Nausea'), findsNothing);
       expect(find.text('Dizziness'), findsOneWidget);
       expect(find.byType(SummaryCard), findsNWidgets(3));
-      expect(
-        tester
-            .widgetList<ListTile>(find.byType(ListTile))
-            .every((tile) => tile.leading == null),
-        isTrue,
-      );
+      expect(find.byIcon(LucideIcons.chevron_right), findsNWidgets(3));
       await tester.tap(find.text('Show more details'));
       await tester.pumpAndSettle();
       expect(find.text('Nausea'), findsOneWidget);
@@ -659,7 +664,7 @@ void main() {
           ),
         ),
       );
-      expect(tester.widget<ListTile>(find.byType(ListTile)).trailing, isNull);
+      expect(find.byIcon(LucideIcons.chevron_right), findsOneWidget);
       await tester.drag(find.byType(Dismissible), const Offset(-700, 0));
       await tester.pumpAndSettle();
       expect(find.byType(GlassBottomMenuSheet), findsOneWidget);

@@ -29,6 +29,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Added ongoing-symptom actions and a filterable wellbeing history, plus local backup and restore, database migration, translations and a user guide.
 
 ### Changed
+- Matched diary wellbeing cards to workout summaries with the same typography, spacing and right chevron.
 - Renamed the `AddFoodScreen` "Recent" tab to "Relevance" and ranked foods locally using meal type, time of day, weekday, frequency, and co-occurrence patterns with recency fallback.
 - Unified food quantity logging across the diary, global quick-add, barcode scanner, and AI capture flows with last-logged portion defaults, quick-amount pill chips for both grams and liquids, integrated full-width +/- steppers with inline units, live 4-macro previews (`NutritionMetricGrid`), live calories on the submit button, and closed keyboard on open.
 - Updated `AddFoodScreen` base-food category search chips to toggle an inline colored category filter directly inside the search view instead of opening a separate bottom sheet.
@@ -59,6 +60,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Updated Flutter dependency versions and generated documentation navigation.
 
 ### Fixed
+- Supplement stack and catalog details now expand from the tapped card and collapse back into it. Wellbeing entries now animate the entire card when opening and closing the editor.
 - Fixed `DiaryLocalDataSource.hasWeightMeasurementForDate` to query the Drift `measurements` table columns (`type`, `date`).
 - Balanced the spacing around the pending weekly review card in the diary.
 - Preserve the original unit for supplement logs and historical settings across later unit changes, backups, and restores; convert compatible units when calculating daily totals and retain the original unit when editing a historical entry. Existing records migrate using their currently stored supplement unit.

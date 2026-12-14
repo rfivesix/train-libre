@@ -2,17 +2,13 @@
 
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../util/design_constants.dart';
-
 import '../../../../generated/app_localizations.dart';
 
 import 'package:provider/provider.dart';
 
 import '../../../../services/unit_service.dart';
 import '../../../../util/time_util.dart';
-import '../../../../widgets/common/summary_card.dart';
-
-import 'package:flutter_lucide/flutter_lucide.dart';
+import '../../../../widgets/common/diary_summary_card.dart';
 
 /// A summary card specifically for displaying today's workout activity.
 ///
@@ -49,7 +45,6 @@ class TodaysWorkoutSummaryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
 
     // Builds the subtitle text with all statistics.
     final unitService = Provider.of<UnitService>(context);
@@ -69,51 +64,6 @@ class TodaysWorkoutSummaryCard extends StatelessWidget {
         ? workoutNames.map(displayName).join(', ')
         : statsText;
 
-    return SummaryCard(
-      // Match the padding of the other diary summary cards.
-      padding: EdgeInsets.zero,
-      margin: const EdgeInsets.symmetric(vertical: DesignConstants.spacingXS),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(DesignConstants.borderRadiusL),
-        child: Padding(
-          padding: const EdgeInsets.all(DesignConstants.spacingM),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        color: theme.brightness == Brightness.dark
-                            ? Colors.white
-                            : Colors.black,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const SizedBox(height: DesignConstants.spacingXS),
-                    Text(
-                      subtitleText,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: theme.colorScheme.onSurface,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: DesignConstants.spacingM),
-              Icon(
-                LucideIcons.chevron_right,
-                color: theme.colorScheme.onSurface,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
+    return DiarySummaryCard(title: title, subtitle: subtitleText, onTap: onTap);
   }
 }

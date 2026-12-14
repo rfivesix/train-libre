@@ -21,6 +21,7 @@ import '../../../widgets/common/glass_actionable_card.dart';
 import '../../app/presentation/widgets/glass_bottom_menu.dart';
 import '../../../widgets/common/platform_adaptive_pickers.dart'
     as adaptive_pickers;
+import '../../../widgets/common/diary_summary_card.dart';
 import '../../../widgets/common/summary_card.dart';
 import '../../../widgets/common/time_range_filter.dart';
 import '../../statistics/domain/timeframe_block.dart';
@@ -419,18 +420,7 @@ class _WellbeingDiaryCardState extends State<WellbeingDiaryCard> {
             ),
             confirmDelete: () => _confirmAndDelete(entry),
             onDelete: () {},
-            child: SummaryCard(
-              margin: const EdgeInsets.symmetric(
-                vertical: DesignConstants.spacingXS,
-              ),
-              padding: EdgeInsets.zero,
-              child: _WellbeingRow(
-                entry: entry,
-                repository: widget.repository,
-                showIcon: false,
-                showChevron: false,
-              ),
-            ),
+            child: _WellbeingRow(entry: entry, repository: widget.repository),
           ),
         if (widget.entries.length > 3)
           Align(
@@ -499,92 +489,71 @@ class _WellbeingRow extends StatelessWidget {
   const _WellbeingRow({
     required this.entry,
     this.repository,
-    this.showIcon = true,
-    this.showChevron = true,
+    this.history = false,
   });
   final WellbeingEntry entry;
   final WellbeingRepository? repository;
-  final bool showIcon;
-  final bool showChevron;
+  final bool history;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final note = entry.note?.trim();
-    final title = Text(
-      wellbeingEntryLabel(l10n, entry),
-      style:
-          (showIcon ? theme.textTheme.titleSmall : theme.textTheme.titleMedium)
-              ?.copyWith(
-                fontWeight: showIcon ? FontWeight.w600 : FontWeight.w700,
+    final title = wellbeingEntryLabel(l10n, entry);
+    final subtitle = _description(context, entry);
+    Widget row(VoidCallback? onTap) {
+      if (!history) {
+        return DiarySummaryCard(
+          title: title,
+          subtitle: subtitle,
+          note: note,
+          onTap: onTap,
+        );
+      }
+      final style = theme.textTheme.bodySmall?.copyWith(
+        color: theme.colorScheme.onSurfaceVariant,
+      );
+      return SummaryCard(
+        margin: const EdgeInsets.symmetric(vertical: DesignConstants.spacingXS),
+        padding: EdgeInsets.zero,
+        child: ListTile(
+          contentPadding: const EdgeInsetsDirectional.only(
+            start: DesignConstants.cardPaddingInternal,
+            end: DesignConstants.spacingS,
+          ),
+          minTileHeight: 64,
+          minVerticalPadding: DesignConstants.spacingS,
+          title: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
               ),
-    );
-    final details = Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          _description(context, entry),
-          style: theme.textTheme.bodySmall?.copyWith(
+              Text(subtitle, style: style),
+              if (note != null && note.isNotEmpty)
+                Text(
+                  note,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: style,
+                ),
+            ],
+          ),
+          trailing: Icon(
+            LucideIcons.chevron_right,
+            size: 18,
             color: theme.colorScheme.onSurfaceVariant,
           ),
+          onTap: onTap,
         ),
-        if (note != null && note.isNotEmpty)
-          Text(
-            note,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-      ],
-    );
-    Widget row(VoidCallback? onTap) => ListTile(
-      contentPadding: showIcon
-          ? EdgeInsets.zero
-          : const EdgeInsetsDirectional.only(
-              start: DesignConstants.cardPaddingInternal,
-              end: DesignConstants.spacingS,
-            ),
-      minTileHeight: showIcon ? null : 64,
-      minVerticalPadding: showIcon ? null : DesignConstants.spacingS,
-      leading: showIcon
-          ? Container(
-              width: 36,
-              height: 36,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: wellbeingKindColor(
-                  theme,
-                  entry.kind,
-                ).withValues(alpha: 0.12),
-              ),
-              child: Icon(
-                wellbeingKindIcon(entry.kind),
-                size: 18,
-                color: wellbeingKindColor(theme, entry.kind),
-              ),
-            )
-          : null,
-      title: showIcon
-          ? title
-          : Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [title, details],
-            ),
-      subtitle: showIcon ? details : null,
-      trailing: showChevron
-          ? Icon(
-              LucideIcons.chevron_right,
-              size: 18,
-              color: theme.colorScheme.onSurfaceVariant,
-            )
-          : null,
-      onTap: onTap,
-    );
+      );
+    }
+
     return MorphSourceScope(
       builder: (context, setHidden) => Builder(
         builder: (sourceContext) => row(
@@ -911,16 +880,10 @@ class _WellbeingHistoryScreenState extends State<WellbeingHistoryScreen> {
                         autoUpperCase: false,
                       ),
                       for (final entry in group)
-                        SummaryCard(
-                          margin: const EdgeInsets.symmetric(
-                            vertical: DesignConstants.spacingXS,
-                          ),
-                          padding: EdgeInsets.zero,
-                          child: _WellbeingRow(
-                            entry: entry,
-                            repository: widget.repository,
-                            showIcon: false,
-                          ),
+                        _WellbeingRow(
+                          entry: entry,
+                          repository: widget.repository,
+                          history: true,
                         ),
                     ],
                     const BottomContentSpacer(),
