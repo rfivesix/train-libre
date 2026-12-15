@@ -2856,6 +2856,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appColorApply => 'Apply';
 
   @override
+  String get settingsAppIconSectionTitle => 'App icon';
+
+  @override
+  String get settingsAppIconSyncTitle => 'Sync with app color';
+
+  @override
+  String get settingsAppIconSyncSubtitle =>
+      'Automatically match the icon to your selected app color.';
+
+  @override
+  String get settingsAppIconChooseTitle => 'Choose app icon';
+
+  @override
+  String get settingsAppIconPickerTitle => 'Choose app icon';
+
+  @override
+  String get settingsAppIconDefaultBadge => 'Default';
+
+  @override
+  String get settingsAppIconSwitchFailed =>
+      'Could not update the app icon. Please try again.';
+
+  @override
+  String get appIconVariantWhite => 'White';
+
+  @override
+  String get appIconVariantRed => 'Red';
+
+  @override
+  String get appIconVariantGold => 'Gold';
+
+  @override
+  String get appIconVariantGray => 'Gray';
+
+  @override
   String get settingsFoodDbSectionTitle => 'Food database';
 
   @override

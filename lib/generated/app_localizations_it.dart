@@ -2880,6 +2880,41 @@ class AppLocalizationsIt extends AppLocalizations {
   String get appColorApply => 'Applica';
 
   @override
+  String get settingsAppIconSectionTitle => 'Icona dell\'app';
+
+  @override
+  String get settingsAppIconSyncTitle => 'Sincronizza con il colore dell\'app';
+
+  @override
+  String get settingsAppIconSyncSubtitle =>
+      'Abbina automaticamente l\'icona al colore selezionato.';
+
+  @override
+  String get settingsAppIconChooseTitle => 'Scegli icona dell\'app';
+
+  @override
+  String get settingsAppIconPickerTitle => 'Scegli icona dell\'app';
+
+  @override
+  String get settingsAppIconDefaultBadge => 'Predefinita';
+
+  @override
+  String get settingsAppIconSwitchFailed =>
+      'Impossibile aggiornare l\'icona dell\'app. Riprova.';
+
+  @override
+  String get appIconVariantWhite => 'Bianco';
+
+  @override
+  String get appIconVariantRed => 'Rosso';
+
+  @override
+  String get appIconVariantGold => 'Oro';
+
+  @override
+  String get appIconVariantGray => 'Grigio';
+
+  @override
   String get settingsFoodDbSectionTitle => 'Banca dati alimentare';
 
   @override

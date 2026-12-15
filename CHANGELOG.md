@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [1.8.0-beta.1] - 2026-12-02
 
 ### Added
+- Customizable app icon settings under Appearance → App color with a "Sync with app color" switch (matching presets including iOS Icon Composer light/dark appearances, plus closest bundled icon matching for custom and Android system colors), a vertical Glass Bottom Menu picker for manual icon selection when sync is off, and native icon switching on iOS (`UIApplication.setAlternateIconName`) and Android (adaptive launcher `<activity-alias>` components).
 - Adaptive drink logging glass bottom menu with 11 beverage presets plus custom drinks (and optional caffeine on Zero), pill-shaped serving chips (including 20/40 ml shots for spirits), integrated full-width +/- volume steppers with inline units, colorful `NutritionMetricGrid` calorie/sugar/caffeine/alcohol previews, BLS catalog linking, and a dynamic submit button showing the selected drink icon and volume.
 - Local diary reminders (water behind-pace nudges, evening missing-food reminder, morning weigh-in, evening protein check) with global quiet hours, schedule conflict hints, Android boot/scheduled notification receivers, and automatic rescheduling on diary or goal updates.
 - In-place exercise replacement (`Replace exercise`) in the live workout exercise menu, preserving existing sets, entered values, rest settings, and workout notes while recording `substitutedForExerciseId`.

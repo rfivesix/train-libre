@@ -327,6 +327,13 @@ class MainActivity : FlutterActivity() {
             WorkoutLiveActivityBridge.CHANNEL_NAME,
         ).setMethodCallHandler(liveActivityBridge::handle)
 
+        MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            AppIconManager.CHANNEL_NAME,
+        ).setMethodCallHandler { call, result ->
+            AppIconManager.handle(applicationContext, call, result)
+        }
+
         // The engine only exists now, so a widget tap that launched the app has
         // been waiting in the intent since onCreate.
         deliverIncomingLink(flutterEngine, intent)

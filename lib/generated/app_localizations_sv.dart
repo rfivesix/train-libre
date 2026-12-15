@@ -2862,6 +2862,41 @@ class AppLocalizationsSv extends AppLocalizations {
   String get appColorApply => 'Använd';
 
   @override
+  String get settingsAppIconSectionTitle => 'Appikon';
+
+  @override
+  String get settingsAppIconSyncTitle => 'Synka med appfärg';
+
+  @override
+  String get settingsAppIconSyncSubtitle =>
+      'Matchar automatiskt ikonen med din valda appfärg.';
+
+  @override
+  String get settingsAppIconChooseTitle => 'Välj appikon';
+
+  @override
+  String get settingsAppIconPickerTitle => 'Välj appikon';
+
+  @override
+  String get settingsAppIconDefaultBadge => 'Standard';
+
+  @override
+  String get settingsAppIconSwitchFailed =>
+      'Det gick inte att uppdatera appikonen. Försök igen.';
+
+  @override
+  String get appIconVariantWhite => 'Vit';
+
+  @override
+  String get appIconVariantRed => 'Röd';
+
+  @override
+  String get appIconVariantGold => 'Guld';
+
+  @override
+  String get appIconVariantGray => 'Grå';
+
+  @override
   String get settingsFoodDbSectionTitle => 'Livsmedelsdatabas';
 
   @override

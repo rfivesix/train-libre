@@ -250,6 +250,14 @@ import UserNotifications
       result(true)
     }
 
+    let appIconChannel = FlutterMethodChannel(
+      name: AppIconBridge.channelName,
+      binaryMessenger: messenger
+    )
+    appIconChannel.setMethodCallHandler { call, result in
+      AppIconBridge.handle(call: call, result: result)
+    }
+
     let liveActivityChannel = FlutterMethodChannel(
       name: WorkoutLiveActivityBridge.channelName,
       binaryMessenger: messenger
@@ -1436,4 +1444,102 @@ import UserNotifications
     return aStart < bEnd && aEnd > bStart
   }
 
+}
+
+enum AppIconBridge {
+  static let channelName = "trainlibre.app/icon"
+
+  static let allowedAlternateIconNames: Set<String> = [
+    "trainlibre_blue",
+    "trainlibre_gold",
+    "trainlibre_gray",
+    "trainlibre_orange",
+    "trainlibre_purple",
+    "trainlibre_red",
+    "trainlibre_rose",
+    "trainlibre_teal",
+    "trainlibre_white",
+  ]
+
+  static func isValidIconName(_ iconName: String?) -> Bool {
+    guard let iconName else { return true }
+    return allowedAlternateIconNames.contains(iconName)
+  }
+
+  static func shouldSkipChange(current: String?, requested: String?) -> Bool {
+    return current == requested
+  }
+
+  static func handle(call: FlutterMethodCall, result: @escaping FlutterResult) {
+    switch call.method {
+    case "isSupported":
+      DispatchQueue.main.async {
+        result(UIApplication.shared.supportsAlternateIcons)
+      }
+    case "getCurrentIcon":
+      DispatchQueue.main.async {
+        result(UIApplication.shared.alternateIconName)
+      }
+    case "setIcon":
+      let args = call.arguments as? [String: Any]
+      let rawIconName = args?["iconName"]
+      if let rawIconName, !(rawIconName is NSNull), !(rawIconName is String) {
+        result(
+          FlutterError(
+            code: "invalid_icon",
+            message: "Expected a string or null iconName.",
+            details: nil
+          )
+        )
+        return
+      }
+      let requestedName = rawIconName as? String
+      guard isValidIconName(requestedName) else {
+        result(
+          FlutterError(
+            code: "invalid_icon",
+            message: "Unknown alternate app icon: \(requestedName ?? "nil")",
+            details: nil
+          )
+        )
+        return
+      }
+      DispatchQueue.main.async {
+        guard UIApplication.shared.supportsAlternateIcons else {
+          result(
+            FlutterError(
+              code: "unsupported",
+              message: "Alternate app icons are not supported on this device.",
+              details: nil
+            )
+          )
+          return
+        }
+        if shouldSkipChange(
+          current: UIApplication.shared.alternateIconName,
+          requested: requestedName
+        ) {
+          result(true)
+          return
+        }
+        UIApplication.shared.setAlternateIconName(requestedName) { error in
+          DispatchQueue.main.async {
+            if let error {
+              result(
+                FlutterError(
+                  code: "set_icon_failed",
+                  message: error.localizedDescription,
+                  details: nil
+                )
+              )
+            } else {
+              result(true)
+            }
+          }
+        }
+      }
+    default:
+      result(FlutterMethodNotImplemented)
+    }
+  }
 }

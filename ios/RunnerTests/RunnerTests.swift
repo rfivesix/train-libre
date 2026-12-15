@@ -85,4 +85,44 @@ class RunnerTests: XCTestCase {
     )
     XCTAssertEqual(player.duration, 1.0, accuracy: 0.01)
   }
+
+  func testAppIconBridgeValidatesAllowedAlternateNames() {
+    XCTAssertEqual(AppIconBridge.allowedAlternateIconNames.count, 9)
+    XCTAssertTrue(AppIconBridge.isValidIconName(nil))
+    for name in [
+      "trainlibre_blue",
+      "trainlibre_gold",
+      "trainlibre_gray",
+      "trainlibre_orange",
+      "trainlibre_purple",
+      "trainlibre_red",
+      "trainlibre_rose",
+      "trainlibre_teal",
+      "trainlibre_white",
+    ] {
+      XCTAssertTrue(AppIconBridge.isValidIconName(name))
+    }
+    XCTAssertFalse(AppIconBridge.isValidIconName(""))
+    XCTAssertFalse(AppIconBridge.isValidIconName("trainlibre_icon_v2"))
+    XCTAssertFalse(AppIconBridge.isValidIconName("trainlibre_unknown"))
+  }
+
+  func testAppIconBridgeDetectsIdempotentIconSelection() {
+    XCTAssertTrue(AppIconBridge.shouldSkipChange(current: nil, requested: nil))
+    XCTAssertTrue(
+      AppIconBridge.shouldSkipChange(
+        current: "trainlibre_blue",
+        requested: "trainlibre_blue"
+      )
+    )
+    XCTAssertFalse(
+      AppIconBridge.shouldSkipChange(current: nil, requested: "trainlibre_blue")
+    )
+    XCTAssertFalse(
+      AppIconBridge.shouldSkipChange(
+        current: "trainlibre_blue",
+        requested: "trainlibre_red"
+      )
+    )
+  }
 }

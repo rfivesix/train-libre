@@ -39,6 +39,15 @@
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
 		9C73A1FE5B964329339358F6 /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9FC4BFE160D9772A134FA789 /* Pods_Runner.framework */; };
 		A4A89A3E64F461E73EDAE93A /* Pods_RunnerTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FE788EDA9E8EC5BCAC8A6D07 /* Pods_RunnerTests.framework */; };
+		AA55AA550000000000000200 /* trainlibre_blue.icon in Resources */ = {isa = PBXBuildFile; fileRef = AA55AA550000000000000100 /* trainlibre_blue.icon */; };
+		AA55AA550000000000000201 /* trainlibre_gold.icon in Resources */ = {isa = PBXBuildFile; fileRef = AA55AA550000000000000101 /* trainlibre_gold.icon */; };
+		AA55AA550000000000000202 /* trainlibre_gray.icon in Resources */ = {isa = PBXBuildFile; fileRef = AA55AA550000000000000102 /* trainlibre_gray.icon */; };
+		AA55AA550000000000000203 /* trainlibre_orange.icon in Resources */ = {isa = PBXBuildFile; fileRef = AA55AA550000000000000103 /* trainlibre_orange.icon */; };
+		AA55AA550000000000000204 /* trainlibre_purple.icon in Resources */ = {isa = PBXBuildFile; fileRef = AA55AA550000000000000104 /* trainlibre_purple.icon */; };
+		AA55AA550000000000000205 /* trainlibre_red.icon in Resources */ = {isa = PBXBuildFile; fileRef = AA55AA550000000000000105 /* trainlibre_red.icon */; };
+		AA55AA550000000000000206 /* trainlibre_rose.icon in Resources */ = {isa = PBXBuildFile; fileRef = AA55AA550000000000000106 /* trainlibre_rose.icon */; };
+		AA55AA550000000000000207 /* trainlibre_teal.icon in Resources */ = {isa = PBXBuildFile; fileRef = AA55AA550000000000000107 /* trainlibre_teal.icon */; };
+		AA55AA550000000000000208 /* trainlibre_white.icon in Resources */ = {isa = PBXBuildFile; fileRef = AA55AA550000000000000108 /* trainlibre_white.icon */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -133,6 +142,15 @@
 		B1B77FCE468A0D1AFBEB65CE /* Pods-Runner.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"; sourceTree = "<group>"; };
 		E9983476A364D5D6CF2ED754 /* Pods-RunnerTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debug.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debug.xcconfig"; sourceTree = "<group>"; };
 		FE788EDA9E8EC5BCAC8A6D07 /* Pods_RunnerTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_RunnerTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA55AA550000000000000100 /* trainlibre_blue.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = trainlibre_blue.icon; sourceTree = "<group>"; };
+		AA55AA550000000000000101 /* trainlibre_gold.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = trainlibre_gold.icon; sourceTree = "<group>"; };
+		AA55AA550000000000000102 /* trainlibre_gray.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = trainlibre_gray.icon; sourceTree = "<group>"; };
+		AA55AA550000000000000103 /* trainlibre_orange.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = trainlibre_orange.icon; sourceTree = "<group>"; };
+		AA55AA550000000000000104 /* trainlibre_purple.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = trainlibre_purple.icon; sourceTree = "<group>"; };
+		AA55AA550000000000000105 /* trainlibre_red.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = trainlibre_red.icon; sourceTree = "<group>"; };
+		AA55AA550000000000000106 /* trainlibre_rose.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = trainlibre_rose.icon; sourceTree = "<group>"; };
+		AA55AA550000000000000107 /* trainlibre_teal.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = trainlibre_teal.icon; sourceTree = "<group>"; };
+		AA55AA550000000000000108 /* trainlibre_white.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = trainlibre_white.icon; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -315,6 +333,15 @@
 				4B2C710A2F9A00010000000A /* AppleFoundationPlugin.swift */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
 				3E64C4AB2F8EF3E3004782FB /* trainlibre_icon_v2.icon */,
+				AA55AA550000000000000108 /* trainlibre_white.icon */,
+				AA55AA550000000000000107 /* trainlibre_teal.icon */,
+				AA55AA550000000000000106 /* trainlibre_rose.icon */,
+				AA55AA550000000000000105 /* trainlibre_red.icon */,
+				AA55AA550000000000000104 /* trainlibre_purple.icon */,
+				AA55AA550000000000000103 /* trainlibre_orange.icon */,
+				AA55AA550000000000000102 /* trainlibre_gray.icon */,
+				AA55AA550000000000000101 /* trainlibre_gold.icon */,
+				AA55AA550000000000000100 /* trainlibre_blue.icon */,
 			);
 			path = Runner;
 			sourceTree = "<group>";
@@ -470,6 +497,15 @@
 				4B2C70002F9A000100000001 /* InfoPlist.strings in Resources */,
 				97C146FC1CF9000F007C117D /* Main.storyboard in Resources */,
 				3E64C4AC2F8EF3E3004782FB /* trainlibre_icon_v2.icon in Resources */,
+				AA55AA550000000000000208 /* trainlibre_white.icon in Resources */,
+				AA55AA550000000000000207 /* trainlibre_teal.icon in Resources */,
+				AA55AA550000000000000206 /* trainlibre_rose.icon in Resources */,
+				AA55AA550000000000000205 /* trainlibre_red.icon in Resources */,
+				AA55AA550000000000000204 /* trainlibre_purple.icon in Resources */,
+				AA55AA550000000000000203 /* trainlibre_orange.icon in Resources */,
+				AA55AA550000000000000202 /* trainlibre_gray.icon in Resources */,
+				AA55AA550000000000000201 /* trainlibre_gold.icon in Resources */,
+				AA55AA550000000000000200 /* trainlibre_blue.icon in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -717,6 +753,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 8DB0A1C02F97E9B400AA0001 /* Profile.xcconfig */;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "trainlibre_blue trainlibre_gold trainlibre_gray trainlibre_orange trainlibre_purple trainlibre_red trainlibre_rose trainlibre_teal trainlibre_white";
 				ASSETCATALOG_COMPILER_APPICON_NAME = trainlibre_icon_v2;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CLANG_ENABLE_MODULES = YES;
@@ -1052,6 +1089,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 9740EEB21CF90195004384FC /* Debug.xcconfig */;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "trainlibre_blue trainlibre_gold trainlibre_gray trainlibre_orange trainlibre_purple trainlibre_red trainlibre_rose trainlibre_teal trainlibre_white";
 				ASSETCATALOG_COMPILER_APPICON_NAME = trainlibre_icon_v2;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CLANG_ENABLE_MODULES = YES;
@@ -1089,6 +1127,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 7AFA3C8E1D35360C0083082E /* Release.xcconfig */;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "trainlibre_blue trainlibre_gold trainlibre_gray trainlibre_orange trainlibre_purple trainlibre_red trainlibre_rose trainlibre_teal trainlibre_white";
 				ASSETCATALOG_COMPILER_APPICON_NAME = trainlibre_icon_v2;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CLANG_ENABLE_MODULES = YES;

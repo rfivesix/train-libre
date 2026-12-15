@@ -5234,6 +5234,72 @@ abstract class AppLocalizations {
   /// **'Apply'**
   String get appColorApply;
 
+  /// No description provided for @settingsAppIconSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App icon'**
+  String get settingsAppIconSectionTitle;
+
+  /// No description provided for @settingsAppIconSyncTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync with app color'**
+  String get settingsAppIconSyncTitle;
+
+  /// No description provided for @settingsAppIconSyncSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatically match the icon to your selected app color.'**
+  String get settingsAppIconSyncSubtitle;
+
+  /// No description provided for @settingsAppIconChooseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose app icon'**
+  String get settingsAppIconChooseTitle;
+
+  /// No description provided for @settingsAppIconPickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose app icon'**
+  String get settingsAppIconPickerTitle;
+
+  /// No description provided for @settingsAppIconDefaultBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get settingsAppIconDefaultBadge;
+
+  /// No description provided for @settingsAppIconSwitchFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update the app icon. Please try again.'**
+  String get settingsAppIconSwitchFailed;
+
+  /// No description provided for @appIconVariantWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'White'**
+  String get appIconVariantWhite;
+
+  /// No description provided for @appIconVariantRed.
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get appIconVariantRed;
+
+  /// No description provided for @appIconVariantGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold'**
+  String get appIconVariantGold;
+
+  /// No description provided for @appIconVariantGray.
+  ///
+  /// In en, this message translates to:
+  /// **'Gray'**
+  String get appIconVariantGray;
+
   /// No description provided for @settingsFoodDbSectionTitle.
   ///
   /// In en, this message translates to:

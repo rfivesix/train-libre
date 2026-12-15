@@ -2808,6 +2808,39 @@ class AppLocalizationsJa extends AppLocalizations {
   String get appColorApply => '適用';
 
   @override
+  String get settingsAppIconSectionTitle => 'アプリアイコン';
+
+  @override
+  String get settingsAppIconSyncTitle => 'アプリカラーと同期';
+
+  @override
+  String get settingsAppIconSyncSubtitle => '選択したアプリカラーにアイコンを自動で合わせます。';
+
+  @override
+  String get settingsAppIconChooseTitle => 'アプリアイコンを選択';
+
+  @override
+  String get settingsAppIconPickerTitle => 'アプリアイコンを選択';
+
+  @override
+  String get settingsAppIconDefaultBadge => 'デフォルト';
+
+  @override
+  String get settingsAppIconSwitchFailed => 'アプリアイコンを更新できませんでした。もう一度お試しください。';
+
+  @override
+  String get appIconVariantWhite => 'ホワイト';
+
+  @override
+  String get appIconVariantRed => 'レッド';
+
+  @override
+  String get appIconVariantGold => 'ゴールド';
+
+  @override
+  String get appIconVariantGray => 'グレー';
+
+  @override
   String get settingsFoodDbSectionTitle => '食品データベース';
 
   @override

@@ -2873,6 +2873,41 @@ class AppLocalizationsDe extends AppLocalizations {
   String get appColorApply => 'Übernehmen';
 
   @override
+  String get settingsAppIconSectionTitle => 'App-Symbol';
+
+  @override
+  String get settingsAppIconSyncTitle => 'Mit App-Farbe synchronisieren';
+
+  @override
+  String get settingsAppIconSyncSubtitle =>
+      'Passt das Symbol automatisch an die gewählte App-Farbe an.';
+
+  @override
+  String get settingsAppIconChooseTitle => 'App-Symbol auswählen';
+
+  @override
+  String get settingsAppIconPickerTitle => 'App-Symbol wählen';
+
+  @override
+  String get settingsAppIconDefaultBadge => 'Standard';
+
+  @override
+  String get settingsAppIconSwitchFailed =>
+      'App-Symbol konnte nicht aktualisiert werden. Bitte erneut versuchen.';
+
+  @override
+  String get appIconVariantWhite => 'Weiß';
+
+  @override
+  String get appIconVariantRed => 'Rot';
+
+  @override
+  String get appIconVariantGold => 'Gold';
+
+  @override
+  String get appIconVariantGray => 'Grau';
+
+  @override
   String get settingsFoodDbSectionTitle => 'Lebensmittel-Datenbank';
 
   @override

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_fg_blue">#B4C5FF</color>
+    <color name="ic_launcher_fg_teal">#82D5C7</color>
+    <color name="ic_launcher_fg_purple">#D4BBFC</color>
+    <color name="ic_launcher_fg_orange">#FFA726</color>
+    <color name="ic_launcher_fg_rose">#FFB3B6</color>
+    <color name="ic_launcher_fg_white">#FFFFFF</color>
+    <color name="ic_launcher_fg_red">#FFB4AB</color>
+    <color name="ic_launcher_fg_gold">#FFDF92</color>
+    <color name="ic_launcher_fg_gray">#BBBBBB</color>
+</resources>

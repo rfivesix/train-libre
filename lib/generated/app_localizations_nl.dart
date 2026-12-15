@@ -2878,6 +2878,41 @@ class AppLocalizationsNl extends AppLocalizations {
   String get appColorApply => 'Toepassen';
 
   @override
+  String get settingsAppIconSectionTitle => 'App-icoon';
+
+  @override
+  String get settingsAppIconSyncTitle => 'Synchroniseren met app-kleur';
+
+  @override
+  String get settingsAppIconSyncSubtitle =>
+      'Stem het icoon automatisch af op je gekozen app-kleur.';
+
+  @override
+  String get settingsAppIconChooseTitle => 'App-icoon kiezen';
+
+  @override
+  String get settingsAppIconPickerTitle => 'App-icoon kiezen';
+
+  @override
+  String get settingsAppIconDefaultBadge => 'Standaard';
+
+  @override
+  String get settingsAppIconSwitchFailed =>
+      'Kon het app-icoon niet bijwerken. Probeer het opnieuw.';
+
+  @override
+  String get appIconVariantWhite => 'Wit';
+
+  @override
+  String get appIconVariantRed => 'Rood';
+
+  @override
+  String get appIconVariantGold => 'Goud';
+
+  @override
+  String get appIconVariantGray => 'Grijs';
+
+  @override
   String get settingsFoodDbSectionTitle => 'Voedingsmiddelendatabase';
 
   @override

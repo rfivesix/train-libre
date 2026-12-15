@@ -593,6 +593,11 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
         final themeService = context.watch<ThemeService>();
         final isAndroid =
             !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+        if (isAndroid) {
+          themeService.updateDetectedSystemColor(
+            darkDynamic?.primary ?? lightDynamic?.primary,
+          );
+        }
         final colorChoice = themeService.appColorChoice;
         final useSystemColors =
             isAndroid && colorChoice == AppColorChoice.system;
