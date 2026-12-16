@@ -11,6 +11,58 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('MealAnalysisScreen', () {
+    testWidgets(
+      'button lands at the measured orb and fast results cannot reopen it',
+      (tester) async {
+        final navigator = GlobalKey<NavigatorState>();
+        final controller = MealAnalysisController();
+        addTearDown(controller.dispose);
+        await tester.pumpWidget(
+          MaterialApp(
+            navigatorKey: navigator,
+            locale: const Locale('en'),
+            localizationsDelegates: appLocalizationDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const Scaffold(),
+          ),
+        );
+        navigator.currentState!.push(
+          MealAnalysisScreen.route(
+            controller: controller,
+            sourceLabel: 'Analyze photo',
+            activeModelName: 'Demo',
+            sourceRect: const Rect.fromLTWH(20, 480, 300, 46),
+          ),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 16));
+        expect(find.text('Analyze photo'), findsOneWidget);
+        await tester.pump(const Duration(milliseconds: 454));
+        final target = controller.orbBounds!;
+        final flying = find.byWidgetPredicate(
+          (w) =>
+              w is Positioned &&
+              w.width != null &&
+              w.height != null &&
+              w.width! > 100 &&
+              w.width! < 170,
+        );
+        expect(tester.getCenter(flying).dx, closeTo(target.center.dx, 1));
+        expect(tester.getCenter(flying).dy, closeTo(target.center.dy, 1));
+        await tester.pump(const Duration(milliseconds: 20));
+        expect(
+          tester.getCenter(find.byType(AiNeuralCloudOrbWidget)),
+          target.center,
+        );
+        final completion = controller.contractToCircle();
+        await tester.pump(const Duration(milliseconds: 700));
+        await completion;
+        expect(controller.isCloudMorphed.value, isFalse);
+        navigator.currentState!.pop();
+        await tester.pumpAndSettle();
+      },
+    );
+
     testWidgets('renders all visual elements and transitions through phases', (
       tester,
     ) async {

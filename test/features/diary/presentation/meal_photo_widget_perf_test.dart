@@ -4,6 +4,39 @@ import 'package:train_libre/features/diary/presentation/ai_meal_review_reveal_ro
 import 'package:train_libre/features/diary/presentation/widgets/meal_photo_widget.dart';
 
 void main() {
+  for (final duration in [Duration.zero, const Duration(milliseconds: 500)]) {
+    testWidgets('reveal completes once even when entry lasts $duration', (
+      tester,
+    ) async {
+      final navigator = GlobalKey<NavigatorState>();
+      var completed = 0;
+      await tester.pumpWidget(
+        MaterialApp(navigatorKey: navigator, home: const Scaffold()),
+      );
+      navigator.currentState!.pushReplacement(
+        AiMealReviewRevealRoute<void>(
+          builder: (_) => const Scaffold(body: Text('Review')),
+          duration: duration,
+          onEnterComplete: () => completed++,
+        ),
+      );
+      await tester.pump();
+      if (duration > Duration.zero) {
+        expect(completed, 0);
+      }
+      await tester.pumpAndSettle();
+      expect(find.text('Review'), findsOneWidget);
+      expect(completed, 1);
+      navigator.currentState!.push(
+        MaterialPageRoute<void>(builder: (_) => const Scaffold()),
+      );
+      await tester.pumpAndSettle();
+      navigator.currentState!.pop();
+      await tester.pumpAndSettle();
+      expect(completed, 1);
+    });
+  }
+
   testWidgets(
     'MealPhotoWidget fades without ShaderMask and updates smoothly on scroll',
     (tester) async {

@@ -20,9 +20,6 @@ class AiMealReviewRevealRoute<T> extends PageRoute<T> {
   final double? vaporCoreRadius;
   final Duration _duration;
   final VoidCallback? onEnterComplete;
-  Animation<double>? _entryAnimation;
-  AnimationStatusListener? _entryStatusListener;
-  bool _entryTransitionStarted = false;
 
   AiMealReviewRevealRoute({
     required this.builder,
@@ -37,39 +34,24 @@ class AiMealReviewRevealRoute<T> extends PageRoute<T> {
              milliseconds: (500 * kAiMealReviewRevealDebugSlowdown).round(),
            );
 
-  void _listenForEntryCompletion(Animation<double> routeAnimation) {
-    if (onEnterComplete == null) return;
-    if (_entryAnimation == routeAnimation) return;
-    _entryAnimation = routeAnimation;
-    late final AnimationStatusListener listener;
-    listener = (status) {
-      if (status == AnimationStatus.forward) {
-        _entryTransitionStarted = true;
-        return;
-      }
-      if (status != AnimationStatus.completed || !_entryTransitionStarted) {
-        return;
-      }
-      routeAnimation.removeStatusListener(listener);
-      _entryAnimation = null;
-      _entryStatusListener = null;
-      onEnterComplete?.call();
-    };
-    _entryStatusListener = listener;
-    routeAnimation.addStatusListener(listener);
-    if (routeAnimation.status == AnimationStatus.completed &&
-        _entryTransitionStarted) {
-      listener(AnimationStatus.completed);
-    }
+  // The route's public animation temporarily reports "completed" while
+  // Flutter lays it out offstage. Observe the actual controller before push
+  // so even a zero-duration entry completes once, at the right time.
+  @override
+  void install() {
+    super.install();
+    if (onEnterComplete != null) controller!.addStatusListener(_onStatus);
+  }
+
+  void _onStatus(AnimationStatus status) {
+    if (status != AnimationStatus.completed) return;
+    controller!.removeStatusListener(_onStatus);
+    onEnterComplete?.call();
   }
 
   @override
   void dispose() {
-    final animation = _entryAnimation;
-    final listener = _entryStatusListener;
-    if (animation != null && listener != null) {
-      animation.removeStatusListener(listener);
-    }
+    if (onEnterComplete != null) controller?.removeStatusListener(_onStatus);
     super.dispose();
   }
 
@@ -92,7 +74,9 @@ class AiMealReviewRevealRoute<T> extends PageRoute<T> {
   Duration get transitionDuration => _duration;
 
   @override
-  Duration get reverseTransitionDuration => const Duration(milliseconds: 260);
+  Duration get reverseTransitionDuration => _duration == Duration.zero
+      ? Duration.zero
+      : const Duration(milliseconds: 260);
 
   @override
   Widget buildPage(
@@ -110,11 +94,11 @@ class AiMealReviewRevealRoute<T> extends PageRoute<T> {
     Animation<double> secondaryAnimation,
     Widget child,
   ) {
-    _listenForEntryCompletion(animation);
+    if (MediaQuery.disableAnimationsOf(context)) return child;
     // When popping / saving / dismissing: clean standard soft fade out!
     if (animation.status == AnimationStatus.reverse) {
       return FadeTransition(
-        opacity: CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
+        opacity: animation.drive(CurveTween(curve: Curves.easeOutCubic)),
         child: child,
       );
     }
@@ -394,6 +378,8 @@ class _OrganicVaporDispersePainter extends CustomPainter {
     if (opacity <= 0.0) return;
 
     final maxDistance = size.width * 0.50;
+    // The first frame must match the uncoloured circle it replaces.
+    final disperse = Curves.easeOut.transform((t / 0.25).clamp(0.0, 1.0));
 
     // Blur starts strictly at 0.0 (crisp, hard, solid edge on first frame) and softens rapidly
     final double blurSigma = t <= 0.001
@@ -422,8 +408,15 @@ class _OrganicVaporDispersePainter extends CustomPainter {
             (1.0 - 0.80 * Curves.easeInQuad.transform(localT));
       }
 
-      final puffRadius = coreRadius * spec.baseRadiusFraction * sizeFactor;
-      final puffColor = Color.lerp(baseColor, primaryColor, spec.accentBlend)!;
+      final puffRadius =
+          coreRadius *
+          (1 + (spec.baseRadiusFraction - 1) * disperse) *
+          sizeFactor;
+      final puffColor = Color.lerp(
+        baseColor,
+        primaryColor,
+        spec.accentBlend * disperse,
+      )!;
       final puffAlpha = (opacity * (1.0 - 0.55 * t)).clamp(0.0, 1.0);
 
       final puffPaint = Paint();

@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## [1.8.0-beta.1] - 2026-12-02
+## [1.8.0-beta.2] - 2026-12-02
 
 ### Added
 - Customizable app icon settings under Appearance → App color with a "Sync with app color" switch (matching presets including iOS Icon Composer light/dark appearances, plus closest bundled icon matching for custom and Android system colors), a vertical Glass Bottom Menu picker for manual icon selection when sync is off, and native icon switching on iOS (`UIApplication.setAlternateIconName`) and Android (adaptive launcher `<activity-alias>` components).
@@ -60,6 +60,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Decoupled iOS rest timer sound playback from notification banners by playing the timer chime via an active-rest background audio session (`AVAudioSession` playback with `.mixWithOthers`) when silent-mode bypass is enabled, syncing Live Activity adjustments via Darwin notifications and falling back to notification sound on audio interruptions.
 - Made empty diary days editable and refreshed the diary card layout and quick-action menu.
 - Updated Flutter dependency versions and generated documentation navigation.
+- Reduced animation work in the quick-action menu, AI cloud, generated workout values and progress indicators, and stopped unused camera and hidden status animations.
+- Improved support for the system's reduced-motion setting across the AI cloud, quick actions, workout suggestions, buttons and decorative loading states.
 
 ### Fixed
 - Apply the selected custom app color exactly in both light and dark modes, and show a single color swatch for it in the settings.
@@ -91,6 +93,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Updated glass preset handling and iOS slider keyboard focus for the current dependencies.
 - Dismissed the wellbeing completion message automatically and made its undo action visible against the snackbar background.
 - Aligned the empty wellbeing diary card with the other diary cards, placing its entry action inside the card.
+- Aligned the startup and meal-analysis cloud transitions with the displayed cloud position and corrected the reveal transition's completion callback.
+- Prevented interrupted AI loading animations from leaving waiting operations unfinished.
+- Restored button scale after an interrupted press and kept larger glass menus' staggered animations within their timeline.
+- Removed the blank phase when a generated workout value first appears and preserved input focus while values change.
 
 ## [1.7.1] - 2026-11-27
 

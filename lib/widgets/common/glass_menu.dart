@@ -53,7 +53,17 @@ class _GlassMenuState extends State<GlassMenu>
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 400),
-    )..forward();
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _controller.value = 1;
+    } else if (_controller.isDismissed) {
+      _controller.forward();
+    }
   }
 
   @override
@@ -103,22 +113,23 @@ class _GlassMenuState extends State<GlassMenu>
                   alignment: WrapAlignment.center,
                   children: List.generate(widget.items.length, (index) {
                     final item = widget.items[index];
-                    final intervalStart = index * 0.1;
-                    final intervalEnd = intervalStart + 0.5;
-
-                    final animation = CurvedAnimation(
-                      parent: _controller,
-                      curve: Interval(
-                        intervalStart,
-                        intervalEnd,
-                        curve: Curves.easeOutBack,
-                      ),
+                    // Reserve the last half of the timeline for the last
+                    // item, even if the menu contains more than six entries.
+                    final start =
+                        index *
+                        0.5 /
+                        (widget.items.length - 1).clamp(5, double.infinity);
+                    final progress = _controller.drive(
+                      CurveTween(curve: Interval(start, start + 0.5)),
                     );
-
                     return ScaleTransition(
-                      scale: animation,
+                      scale: progress.drive(
+                        CurveTween(curve: Curves.easeOutBack),
+                      ),
                       child: FadeTransition(
-                        opacity: animation,
+                        opacity: progress.drive(
+                          CurveTween(curve: Curves.easeOut),
+                        ),
                         child: Semantics(
                           button: true,
                           label: item.label,

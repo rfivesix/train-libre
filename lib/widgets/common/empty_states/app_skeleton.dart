@@ -23,12 +23,17 @@ class _AppSkeletonState extends State<AppSkeleton>
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1500),
-    )..repeat(reverse: true);
+    );
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _controller.value = 0.5;
+    } else if (!_controller.isAnimating) {
+      _controller.repeat(reverse: true);
+    }
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
@@ -42,7 +47,7 @@ class _AppSkeletonState extends State<AppSkeleton>
     _colorAnimation = ColorTween(
       begin: baseColor,
       end: highlightColor,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+    ).animate(_controller.drive(CurveTween(curve: Curves.easeInOut)));
   }
 
   @override

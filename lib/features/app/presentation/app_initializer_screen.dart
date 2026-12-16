@@ -69,6 +69,7 @@ class _AppInitializerScreenState extends State<AppInitializerScreen> {
   double _progress = 0.0;
   bool _canSkipRemoteCatalog = false;
   bool _skipRemoteCatalogRequested = false;
+  final _startupOrbKey = GlobalKey();
   bool _isContractingForExit = false;
   bool _isCloudHiddenForVaporExit = false;
   bool _isDownloading = false;
@@ -236,15 +237,20 @@ class _AppInitializerScreenState extends State<AppInitializerScreen> {
       _progress = 1.0;
       _isContractingForExit = true;
     });
-    await Future<void>.delayed(const Duration(milliseconds: 620));
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    if (!reduceMotion) {
+      await Future<void>.delayed(const Duration(milliseconds: 620));
+    }
     if (!mounted) return;
 
     // The route below is transparent while its vapor starts. Hide the source
     // cloud before the next frame so its contracted core cannot show through
     // behind the first dispersing puffs.
+    final orb = _startupOrbKey.currentContext?.findRenderObject();
+    final center = orb is RenderBox && orb.hasSize
+        ? orb.localToGlobal(orb.size.center(Offset.zero))
+        : null;
     setState(() => _isCloudHiddenForVaporExit = true);
-    await WidgetsBinding.instance.endOfFrame;
-    if (!mounted) return;
 
     final targetScreen = hasSeenOnboarding
         ? const MainScreen()
@@ -254,12 +260,11 @@ class _AppInitializerScreenState extends State<AppInitializerScreen> {
     // second startup-specific implementation of the vapor transition.
     Navigator.of(context).pushReplacement(
       AiMealReviewRevealRoute<void>(
-        originCenter: Offset(
-          MediaQuery.sizeOf(context).width / 2,
-          MediaQuery.sizeOf(context).height * 0.455,
-        ),
-        vaporCoreRadius: 42,
-        duration: const Duration(milliseconds: 760),
+        originCenter: center,
+        vaporCoreRadius: 172 * 62 / 280,
+        duration: reduceMotion
+            ? Duration.zero
+            : const Duration(milliseconds: 760),
         onEnterComplete: _cloudVisibilityLease.dispose,
         builder: (_) => targetScreen,
       ),
@@ -760,6 +765,7 @@ class _AppInitializerScreenState extends State<AppInitializerScreen> {
     }
 
     final cloud = RepaintBoundary(
+      key: _startupOrbKey,
       child: AiNeuralCloudOrbWidget(
         size: 172,
         // Stage 1 is already the living, uncoloured cloud. The startup

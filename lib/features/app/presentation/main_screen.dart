@@ -122,6 +122,7 @@ class _MainScreenState extends State<MainScreen>
   bool _isRouteObserverAttached = false;
   int _tourStepIndex = 0;
   Rect? _tourTargetRect;
+  static const _menuDuration = Duration(milliseconds: 400);
   late final AnimationController _menuController;
   ThemeService? _observedThemeService;
   bool? _lastAiChatActionAvailable;
@@ -168,10 +169,7 @@ class _MainScreenState extends State<MainScreen>
     WidgetsBinding.instance.addObserver(this);
     _currentIndex = widget.initialTabIndex ?? 0;
     _pageController = PageController(initialPage: _currentIndex);
-    _menuController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 400),
-    );
+    _menuController = AnimationController(vsync: this, duration: _menuDuration);
     _menuController.addListener(_syncAiChatActionCenter);
     AiGlobalCloudPresentation.onQuickChatTap = _handleQuickChatTap;
     MainScreen.drainPendingWidgetAction = _drainPendingWidgetAction;
@@ -311,6 +309,9 @@ class _MainScreenState extends State<MainScreen>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _menuController.duration = MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : _menuDuration;
     final nextThemeService = Provider.of<ThemeService>(context, listen: false);
     if (!identical(_observedThemeService, nextThemeService)) {
       _observedThemeService?.removeListener(_handleAiChatAvailabilityChanged);
@@ -438,7 +439,7 @@ class _MainScreenState extends State<MainScreen>
       AiGlobalCloudPresentation.quickChatActionCenter.value = null;
     }
     _pendingQuickChatOpen?.cancel();
-    _pendingQuickChatOpen = Timer(const Duration(milliseconds: 400), () {
+    _pendingQuickChatOpen = Timer(_menuController.duration!, () {
       _pendingQuickChatOpen = null;
       if (mounted && _isAiChatActionAvailable) {
         AiGlobalCloudPresentation.requestOpenChat();

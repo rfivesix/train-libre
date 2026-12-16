@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import '../../util/glass_preferences.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
@@ -10,7 +13,7 @@ import 'summary_card.dart';
 ///
 /// Designed to provide a consistent visual presentation across operations such as
 /// database downloads, backup imports/exports, and sync tasks.
-class OperationProgressWidget extends StatefulWidget {
+class OperationProgressWidget extends StatelessWidget {
   final IconData icon;
   final Color? iconColor;
   final double iconSize;
@@ -35,47 +38,17 @@ class OperationProgressWidget extends StatefulWidget {
   });
 
   @override
-  State<OperationProgressWidget> createState() =>
-      _OperationProgressWidgetState();
-}
-
-class _OperationProgressWidgetState extends State<OperationProgressWidget>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _dotsController;
-
-  @override
-  void initState() {
-    super.initState();
-    _dotsController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1200),
-    )..repeat();
-  }
-
-  @override
-  void dispose() {
-    _dotsController.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final widget = this.widget;
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final isDeterminate =
-        widget.progress != null &&
-        widget.progress! >= 0.0 &&
-        widget.progress! <= 1.0;
-    final normalizedProgress = isDeterminate
-        ? widget.progress!.clamp(0.0, 1.0)
-        : null;
+        progress != null && progress! >= 0.0 && progress! <= 1.0;
+    final normalizedProgress = isDeterminate ? progress!.clamp(0.0, 1.0) : null;
     final percentageText = isDeterminate
         ? '${(normalizedProgress! * 100).round()}%'
         : null;
-    final statusText =
-        (widget.detail != null && widget.detail!.trim().isNotEmpty)
-        ? widget.detail!.trim().replaceFirst(RegExp(r'(\.{1,3}|…)\s*$'), '')
+    final statusText = (detail != null && detail!.trim().isNotEmpty)
+        ? detail!.trim().replaceFirst(RegExp(r'(\.{1,3}|…)\s*$'), '')
         : null;
     final hasStatusRow = statusText != null || percentageText != null;
 
@@ -123,9 +96,9 @@ class _OperationProgressWidgetState extends State<OperationProgressWidget>
                         ],
                 ),
                 child: Icon(
-                  widget.icon,
-                  size: widget.iconSize,
-                  color: widget.iconColor ?? theme.colorScheme.primary,
+                  icon,
+                  size: iconSize,
+                  color: iconColor ?? theme.colorScheme.primary,
                 ),
               ),
             ),
@@ -134,7 +107,6 @@ class _OperationProgressWidgetState extends State<OperationProgressWidget>
           _buildProgressContent(
             context,
             theme,
-            widget,
             statusText,
             percentageText,
             normalizedProgress,
@@ -149,7 +121,6 @@ class _OperationProgressWidgetState extends State<OperationProgressWidget>
   Widget _buildProgressContent(
     BuildContext context,
     ThemeData theme,
-    OperationProgressWidget widget,
     String? statusText,
     String? percentageText,
     double? normalizedProgress,
@@ -161,7 +132,7 @@ class _OperationProgressWidgetState extends State<OperationProgressWidget>
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          widget.title,
+          title,
           textAlign: TextAlign.center,
           style: theme.textTheme.titleMedium?.copyWith(
             fontWeight: FontWeight.bold,
@@ -176,32 +147,7 @@ class _OperationProgressWidgetState extends State<OperationProgressWidget>
             textBaseline: TextBaseline.alphabetic,
             children: [
               if (statusText != null)
-                Expanded(
-                  child: AnimatedBuilder(
-                    animation: _dotsController,
-                    builder: (context, _) => Text.rich(
-                      TextSpan(
-                        text: statusText,
-                        children: [
-                          TextSpan(
-                            text:
-                                '.' *
-                                ((_dotsController.value * 4).floor().clamp(
-                                  0,
-                                  3,
-                                )),
-                          ),
-                        ],
-                      ),
-                      textAlign: TextAlign.left,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                )
+                Expanded(child: _ProgressDetail(statusText))
               else
                 const Spacer(),
               if (percentageText != null) ...[
@@ -234,14 +180,66 @@ class _OperationProgressWidgetState extends State<OperationProgressWidget>
             ),
           ),
         ),
-        if (widget.action != null) ...[
+        if (action != null) ...[
           const SizedBox(height: DesignConstants.spacingL),
-          Center(child: widget.action!),
+          Center(child: action!),
         ],
       ],
     );
-    return widget.showCard
-        ? SummaryCard(padding: widget.padding, child: content)
-        : Padding(padding: widget.padding, child: content);
+    return showCard
+        ? SummaryCard(padding: padding, child: content)
+        : Padding(padding: padding, child: content);
+  }
+}
+
+/// Only four distinct frames per cycle. Avoid a display-rate ticker and
+/// avoid scheduling anything when the status line is hidden.
+class _ProgressDetail extends StatefulWidget {
+  const _ProgressDetail(this.text);
+
+  final String text;
+
+  @override
+  State<_ProgressDetail> createState() => _ProgressDetailState();
+}
+
+class _ProgressDetailState extends State<_ProgressDetail> {
+  Timer? _timer;
+  int _dots = 0;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context) ||
+        !TickerMode.valuesOf(context).enabled) {
+      _timer?.cancel();
+      _timer = null;
+      _dots = 0;
+      return;
+    }
+    _timer ??= Timer.periodic(const Duration(milliseconds: 300), (timer) {
+      setState(() => _dots = timer.tick % 4);
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Text(
+      "${widget.text}${'.' * _dots}",
+      semanticsLabel: widget.text,
+      textAlign: TextAlign.left,
+      style: theme.textTheme.bodySmall?.copyWith(
+        color: theme.colorScheme.onSurfaceVariant,
+      ),
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+    );
   }
 }

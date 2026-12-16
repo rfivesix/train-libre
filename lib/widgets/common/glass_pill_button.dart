@@ -60,6 +60,21 @@ class _GlassPillButtonState extends State<GlassPillButton>
     );
   }
 
+  bool _reduceMotion = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _reduceMotion = MediaQuery.disableAnimationsOf(context);
+    if (_reduceMotion) _controller.reset();
+  }
+
+  @override
+  void didUpdateWidget(GlassPillButton oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!_hasTap) _controller.reset();
+  }
+
   @override
   void dispose() {
     _controller.dispose();
@@ -67,7 +82,7 @@ class _GlassPillButtonState extends State<GlassPillButton>
   }
 
   void _onTapDown(TapDownDetails details) {
-    if (_hasTap) _controller.forward();
+    if (_hasTap && !_reduceMotion) _controller.forward();
   }
 
   void _onTapCancel() {
