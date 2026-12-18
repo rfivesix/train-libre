@@ -62,6 +62,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Updated Flutter dependency versions and generated documentation navigation.
 - Reduced animation work in the quick-action menu, AI cloud, generated workout values and progress indicators, and stopped unused camera and hidden status animations.
 - Improved support for the system's reduced-motion setting across the AI cloud, quick actions, workout suggestions, buttons and decorative loading states.
+- Refreshed the German and English iOS screenshots and website images in light and dark modes, adding views of the AI assistant, sleep analysis, training plans, exercise details, statistics, and AI meal capture.
+- Expanded the German and English App Store screenshot sets from eight to ten images across four iPhone sizes. Training plans, sleep analysis, an AI coaching conversation, and the statistics dashboard replace the Data Hub and measurements screens.
 
 ### Fixed
 - Apply the selected custom app color exactly in both light and dark modes, and show a single color swatch for it in the settings.

@@ -21,8 +21,8 @@
           "de": "TAGEBUCH"
         },
         "headline": {
-          "en": "All-in-One Diary: Macros, Water & More",
-          "de": "Alles im Blick: Kalorien, Makros & Wasser"
+          "en": "Your nutrition at a glance",
+          "de": "Deine Ernährung auf einen Blick"
         },
         "screenshot": "/screenshots/{locale}/iOS_dark_diary.png",
         "transforms": {
@@ -36,7 +36,7 @@
           },
           "device": {
             "x": 90,
-            "y": 885.36,
+            "y": 786,
             "width": 1140,
             "height": 2322.53,
             "rotation": 0,
@@ -48,12 +48,12 @@
         "id": "s_iphone_3",
         "layout": "device-bottom",
         "label": {
-          "en": "AI CAPTURE",
+          "en": "AI FOOD LOGGING",
           "de": "KI-ERKENNUNG"
         },
         "headline": {
-          "en": "Snap a Photo to Log Your Meals Instantly",
-          "de": "Mahlzeiten einfach per Foto loggen"
+          "en": "Log meals with a photo",
+          "de": "Mahlzeiten einfach per Foto erfassen"
         },
         "screenshot": "/screenshots/{locale}/iOS_dark_ai.png",
         "transforms": {
@@ -66,8 +66,8 @@
             "zIndex": 4
           },
           "device": {
-            "x": -49.07331378299273,
-            "y": 869.5366568914955,
+            "x": 65,
+            "y": 806,
             "width": 1140,
             "height": 2322.53,
             "rotation": 7,
@@ -83,7 +83,7 @@
           "de": "WORKOUT"
         },
         "headline": {
-          "en": "Intuitive Workout Tracking (Sets, Reps, RIR)",
+          "en": "Intuitive workout tracking",
           "de": "Intuitives Workout-Tracking"
         },
         "screenshot": "/screenshots/{locale}/iOS_dark_running_workout.png",
@@ -98,69 +98,7 @@
           },
           "device": {
             "x": 90,
-            "y": 1040.75,
-            "width": 1140,
-            "height": 2322.53,
-            "rotation": 0,
-            "zIndex": 3
-          }
-        }
-      },
-      {
-        "id": "s_iphone_4",
-        "layout": "device-bottom",
-        "label": {
-          "en": "METABOLISM / TDEE",
-          "de": "STOFFWECHSEL / TDEE"
-        },
-        "headline": {
-          "en": "Adaptive TDEE & Smart Calorie Recommendations",
-          "de": "Errechne deinen echten Kalorienverbrauch (TDEE)"
-        },
-        "screenshot": "/screenshots/{locale}/iOS_dark_nutrition.png",
-        "transforms": {
-          "caption": {
-            "x": 105.6,
-            "y": 200,
-            "width": 1108.8,
-            "height": 900,
-            "rotation": 0,
-            "zIndex": 4
-          },
-          "device": {
-            "x": 400,
-            "y": 900,
-            "width": 1140,
-            "height": 2322.53,
-            "rotation": -7,
-            "zIndex": 2
-          }
-        }
-      },
-      {
-        "id": "s_iphone_8",
-        "layout": "device-bottom",
-        "label": {
-          "en": "GOAL REVIEW",
-          "de": "ZIEL-REVIEW"
-        },
-        "headline": {
-          "en": "Goals That Evolve With You: Weekly Reviews",
-          "de": "Ziele, die sich anpassen: Wöchentliche Reviews"
-        },
-        "screenshot": "/screenshots/{locale}/iOS_dark_weekly_goal_review.png",
-        "transforms": {
-          "caption": {
-            "x": 105.60000000000036,
-            "y": 200,
-            "width": 1108.8,
-            "height": 900,
-            "rotation": 0,
-            "zIndex": 4
-          },
-          "device": {
-            "x": 122.754982415006,
-            "y": 948.5977491207503,
+            "y": 796,
             "width": 1140,
             "height": 2322.53,
             "rotation": 0,
@@ -176,8 +114,8 @@
           "de": "ERHOLUNG"
         },
         "headline": {
-          "en": "Know Exactly When Your Muscles Are Recovered",
-          "de": "Sehe genau, wann deine Muskeln bereit sind"
+          "en": "See when your muscles are ready",
+          "de": "Wann sind deine Muskeln bereit?"
         },
         "screenshot": "/screenshots/{locale}/iOS_dark_recovery.png",
         "transforms": {
@@ -191,7 +129,7 @@
           },
           "device": {
             "x": 90,
-            "y": -413.16,
+            "y": -413,
             "width": 1140,
             "height": 2322.53,
             "rotation": 0,
@@ -200,17 +138,17 @@
         }
       },
       {
-        "id": "s_iphone_6",
+        "id": "s_iphone_9",
         "layout": "device-bottom",
         "label": {
-          "en": "PROGRESS",
-          "de": "FORTSCHRITT"
+          "en": "TRAINING PLAN",
+          "de": "TRAININGSPLAN"
         },
         "headline": {
-          "en": "Track Body Weight & Measurements Over Time",
-          "de": "Verfolge Gewicht & Maße über die Zeit"
+          "en": "Plan your training week",
+          "de": "Plane deine Trainingswoche"
         },
-        "screenshot": "/screenshots/{locale}/iOS_dark_measurements.png",
+        "screenshot": "/screenshots/{locale}/iOS_dark_training_plan.png",
         "transforms": {
           "caption": {
             "x": 105.60000000000036,
@@ -221,27 +159,58 @@
             "zIndex": 4
           },
           "device": {
-            "x": 400,
-            "y": 974.16,
+            "x": 90,
+            "y": 789,
             "width": 1140,
             "height": 2322.53,
-            "rotation": 6,
+            "rotation": 0,
             "zIndex": 2
           }
         }
       },
       {
-        "id": "s_iphone_7",
+        "id": "s_iphone_4",
         "layout": "device-bottom",
         "label": {
-          "en": "PRIVACY / DATA",
-          "de": "PRIVATSPHÄRE / DATEN"
+          "en": "METABOLISM / TDEE",
+          "de": "STOFFWECHSEL / TDEE"
         },
         "headline": {
-          "en": "Your Data Belongs to You: 100% Offline & Secure",
-          "de": "Deine Daten gehören dir: 100% offline & sicher"
+          "en": "See how many calories you burn",
+          "de": "Entdecke deinen tatsächlichen Kalorienverbrauch"
         },
-        "screenshot": "/screenshots/{locale}/iOS_dark_data.png",
+        "screenshot": "/screenshots/{locale}/iOS_dark_nutrition.png",
+        "transforms": {
+          "caption": {
+            "x": 105.6,
+            "y": 200,
+            "width": 1108.8,
+            "height": 900,
+            "rotation": 0,
+            "zIndex": 4
+          },
+          "device": {
+            "x": 270,
+            "y": 900,
+            "width": 1140,
+            "height": 2322.53,
+            "rotation": -7,
+            "zIndex": 2
+          }
+        }
+      },
+      {
+        "id": "s_iphone_8",
+        "layout": "device-bottom",
+        "label": {
+          "en": "WEEKLY REVIEW",
+          "de": "ZIEL-REVIEW"
+        },
+        "headline": {
+          "en": "Goals that adapt to your progress",
+          "de": "Ziele, die sich deinem Fortschritt anpassen"
+        },
+        "screenshot": "/screenshots/{locale}/iOS_dark_weekly_goal_review.png",
         "transforms": {
           "caption": {
             "x": 105.60000000000036,
@@ -252,8 +221,101 @@
             "zIndex": 4
           },
           "device": {
-            "x": 119.39273153575778,
-            "y": 1107.0274912075024,
+            "x": 90,
+            "y": 838,
+            "width": 1140,
+            "height": 2322.53,
+            "rotation": 0,
+            "zIndex": 3
+          }
+        }
+      },
+      {
+        "id": "s_iphone_10",
+        "layout": "device-bottom",
+        "label": {
+          "en": "SLEEP ANALYSIS",
+          "de": "SCHLAFANALYSE"
+        },
+        "headline": {
+          "en": "Understand your sleep",
+          "de": "Verstehe deinen Schlaf"
+        },
+        "screenshot": "/screenshots/{locale}/iOS_dark_sleep_analysis.png",
+        "transforms": {
+          "caption": {
+            "x": 105.60000000000036,
+            "y": 200,
+            "width": 1108.8,
+            "height": 900,
+            "rotation": 0,
+            "zIndex": 4
+          },
+          "device": {
+            "x": 90,
+            "y": 771,
+            "width": 1140,
+            "height": 2322.53,
+            "rotation": 5,
+            "zIndex": 2
+          }
+        }
+      },
+      {
+        "id": "s_iphone_11",
+        "layout": "device-bottom",
+        "label": {
+          "en": "AI ASSISTANT",
+          "de": "KI-ASSISTENT"
+        },
+        "headline": {
+          "en": "Your personal AI fitness assistant",
+          "de": "Dein KI-Coach fürs Training"
+        },
+        "screenshot": "/screenshots/{locale}/iOS_dark_ai_assistant.png",
+        "transforms": {
+          "caption": {
+            "x": 105.60000000000036,
+            "y": 200,
+            "width": 1108.8,
+            "height": 900,
+            "rotation": 0,
+            "zIndex": 4
+          },
+          "device": {
+            "x": 90,
+            "y": 776,
+            "width": 1140,
+            "height": 2322.53,
+            "rotation": 0,
+            "zIndex": 3
+          }
+        }
+      },
+      {
+        "id": "s_iphone_12",
+        "layout": "device-bottom",
+        "label": {
+          "en": "STATISTICS",
+          "de": "STATISTIKEN"
+        },
+        "headline": {
+          "en": "All your progress at a glance",
+          "de": "Dein gesamter Fortschritt auf einen Blick"
+        },
+        "screenshot": "/screenshots/{locale}/iOS_dark_statistics_dashboard.png",
+        "transforms": {
+          "caption": {
+            "x": 105.6,
+            "y": 200,
+            "width": 1108.8,
+            "height": 900,
+            "rotation": 0,
+            "zIndex": 4
+          },
+          "device": {
+            "x": 90,
+            "y": 850,
             "width": 1140,
             "height": 2322.53,
             "rotation": 0,
