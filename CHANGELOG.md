@@ -30,6 +30,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Added ongoing-symptom actions and a filterable wellbeing history, plus local backup and restore, database migration, translations and a user guide.
 
 ### Changed
+- On iOS, onboarding now requests Apple Health access once for the selected features, including after a backup restore. Individual permissions can still be managed later in Settings.
 - Refined Liquid Glass in light and dark modes. The tint slider now fades background text more smoothly while preserving colors behind the navigation bar. Adjusted the selected tab’s contrast and shortened the fade at the bottom of the screen.
 - Matched diary wellbeing cards to workout summaries with the same typography, spacing and right chevron.
 - Renamed the `AddFoodScreen` "Recent" tab to "Relevance" and ranked foods locally using meal type, time of day, weekday, frequency, and co-occurrence patterns with recency fallback.
@@ -66,6 +67,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Expanded the German and English App Store screenshot sets from eight to ten images across four iPhone sizes. Training plans, sleep analysis, an AI coaching conversation, and the statistics dashboard replace the Data Hub and measurements screens.
 
 ### Fixed
+- Restricted the one-time AI assistant introduction to upgrades from earlier versions to 1.7.0 so later updates no longer prompt users to enable AI.
 - Apply the selected custom app color exactly in both light and dark modes, and show a single color swatch for it in the settings.
 - Supplement stack and catalog details now expand from the tapped card and collapse back into it. Wellbeing entries now animate the entire card when opening and closing the editor.
 - Fixed `DiaryLocalDataSource.hasWeightMeasurementForDate` to query the Drift `measurements` table columns (`type`, `date`).

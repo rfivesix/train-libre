@@ -593,7 +593,13 @@ import UserNotifications
     case "getAvailability":
       result(HKHealthStore.isHealthDataAvailable())
     case "requestPermissions":
-      requestExportPermissions(result: result)
+      requestAppleHealthAccess(features: ["export"], result: result)
+    case "requestOnboardingPermissions":
+      guard let features = call.arguments as? [String], !features.isEmpty else {
+        result(false)
+        return
+      }
+      requestAppleHealthAccess(features: Set(features), result: result)
     case "writeMeasurement":
       writeMeasurement(call: call, result: result)
     case "writeNutrition":
@@ -857,11 +863,7 @@ import UserNotifications
     }
   }
 
-  private func requestExportPermissions(result: @escaping FlutterResult) {
-    guard HKHealthStore.isHealthDataAvailable() else {
-      result(false)
-      return
-    }
+  private func exportAuthorizationTypes() -> (share: Set<HKSampleType>, read: Set<HKObjectType>)? {
     guard
       let bodyMass = HKObjectType.quantityType(forIdentifier: .bodyMass),
       let bodyFat = HKObjectType.quantityType(forIdentifier: .bodyFatPercentage),
@@ -876,8 +878,7 @@ import UserNotifications
       let dietarySodium = HKObjectType.quantityType(forIdentifier: .dietarySodium),
       let hydration = HKObjectType.quantityType(forIdentifier: .dietaryWater)
     else {
-      result(false)
-      return
+      return nil
     }
     let workout = HKObjectType.workoutType()
 
@@ -894,6 +895,57 @@ import UserNotifications
 
     // Recovery queries need read access to find and validate this app's
     // previously written revisions before older objects can be removed.
+    return (shareTypes, readTypes)
+  }
+
+  private func requestAppleHealthAccess(features: Set<String>, result: @escaping FlutterResult) {
+    guard HKHealthStore.isHealthDataAvailable() else {
+      result(false)
+      return
+    }
+    var readTypes = Set<HKObjectType>()
+    var shareTypes = Set<HKSampleType>()
+    var quantities = Set<HKQuantityTypeIdentifier>()
+    for feature in features {
+      switch feature {
+      case "steps":
+        quantities.insert(.stepCount)
+      case "sleep":
+        guard let sleep = HKObjectType.categoryType(forIdentifier: .sleepAnalysis) else {
+          result(false)
+          return
+        }
+        readTypes.insert(sleep)
+        quantities.insert(.heartRate)
+      case "pulse":
+        quantities.formUnion([.heartRate, .restingHeartRate, .heartRateVariabilitySDNN])
+      case "measurements":
+        quantities.formUnion([.bodyMass, .bodyFatPercentage, .waistCircumference])
+      case "nutrition":
+        guard let types = appleHealthNutritionTypes() else {
+          result(false)
+          return
+        }
+        readTypes.formUnion(types.map { $0.0 as HKObjectType })
+      case "export":
+        guard let types = exportAuthorizationTypes() else {
+          result(false)
+          return
+        }
+        shareTypes = types.share
+        readTypes.formUnion(types.read)
+      default:
+        result(false)
+        return
+      }
+    }
+    for identifier in quantities {
+      guard let type = HKObjectType.quantityType(forIdentifier: identifier) else {
+        result(false)
+        return
+      }
+      readTypes.insert(type)
+    }
     healthStore.requestAuthorization(toShare: shareTypes, read: readTypes) { success, error in
       DispatchQueue.main.async {
         if let error {

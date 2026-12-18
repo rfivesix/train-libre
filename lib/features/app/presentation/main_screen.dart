@@ -1254,11 +1254,13 @@ class _MainScreenState extends State<MainScreen>
     await _handlePendingAppTourEntry();
     if (!mounted || _isTourActive || _isTourOfferVisible) return;
 
+    // Read the previous version before the release notes advance it.
+    final introDue = await AiAssistantUpdateIntroService.instance.isDue();
+    if (!mounted) return;
     final showedWhatsNew = await _showWhatsNewIfPending();
     if (!mounted) return;
 
-    if (await AiAssistantUpdateIntroService.instance.isDue()) {
-      if (!mounted) return;
+    if (introDue) {
       await showAiAssistantUpdateIntroSheet(context);
       return;
     }

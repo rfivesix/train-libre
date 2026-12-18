@@ -28,6 +28,12 @@ class HealthHrvRepository {
   static const _requestedKey = 'pulse_hrv_authorization_requested_v1';
   static Future<void>? _authorizationInFlight;
 
+  /// HealthKit completed the request, regardless of which reads were allowed.
+  static Future<void> markAuthorizationRequested() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_requestedKey, true);
+  }
+
   Future<void> _ensureAuthorization() async {
     final prefs = await SharedPreferences.getInstance();
     if (prefs.getBool(_requestedKey) == true) return;
@@ -35,7 +41,7 @@ class HealthHrvRepository {
       try {
         // This requests only types that have not previously been requested.
         if (await _tracking.requestPermissions()) {
-          await prefs.setBool(_requestedKey, true);
+          await markAuthorizationRequested();
         }
       } finally {
         _authorizationInFlight = null;

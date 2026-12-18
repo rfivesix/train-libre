@@ -2778,6 +2778,7 @@
   "licensing_info": "Licentie-informatie",
   "project_website": "Projectwebsite",
   "github_repository": "GitHub-opslagplaats",
+  "appleHealthOnboardingPermissions": "Kies de gewenste functies. Apple Gezondheid vraagt daarna in één keer om de benodigde toegang. Geïmporteerde gegevens kunnen in back-ups staan of met AI worden gedeeld als je die gebruikt. Je kunt de toegang wijzigen in de apparaatinstellingen.",
   "health_permission_dialog_title": "Gezondheidsgegevens en privacy",
   "health_permission_dialog_body": "Train Libre gebruikt stappen voor dag- en weekstatistieken. Geïmporteerde gegevens kunnen ook in back-ups terechtkomen of met AI worden gedeeld wanneer je die functie gebruikt. Beheer gezondheidstoegang in de instellingen van je apparaat.",
   "health_permission_continue": "Doorgaan",

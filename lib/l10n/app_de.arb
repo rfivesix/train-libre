@@ -2825,6 +2825,7 @@
   "licensing_info": "Lizenz-Informationen",
   "project_website": "Projekt-Website",
   "github_repository": "GitHub Repository",
+  "appleHealthOnboardingPermissions": "Wähle die Funktionen aus. Apple Health fragt anschließend gemeinsam nach den nötigen Berechtigungen. Importierte Daten können in Backups enthalten sein oder bei Nutzung der KI mit ihr geteilt werden. Du kannst den Zugriff in den Geräteeinstellungen ändern.",
   "health_permission_dialog_title": "Gesundheitsdaten & Privatsphäre",
   "health_permission_dialog_body": "Train Libre nutzt Schrittdaten für Tages- und Wochenstatistiken. Importierte Daten können auch in Sicherungen enthalten sein oder bei Nutzung der KI-Funktion an diese weitergegeben werden. Verwalte den Gesundheitszugriff in den Geräteeinstellungen.",
   "health_permission_continue": "Fortfahren",

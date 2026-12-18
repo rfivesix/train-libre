@@ -6208,6 +6208,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get github_repository => 'GitHub Repository';
 
   @override
+  String get appleHealthOnboardingPermissions =>
+      'Choose the features you want. Apple Health will ask for the relevant permissions together. Imported data may be included in backups or shared with AI when you use it. You can change access in device settings.';
+
+  @override
   String get health_permission_dialog_title => 'Health Data & Privacy';
 
   @override

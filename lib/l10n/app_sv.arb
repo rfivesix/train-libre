@@ -2778,6 +2778,7 @@
   "licensing_info": "Licensinformation",
   "project_website": "Projektets webbplats",
   "github_repository": "GitHub-repository",
+  "appleHealthOnboardingPermissions": "Välj de funktioner du vill använda. Apple Hälsa ber sedan om alla behörigheter samtidigt. Importerade data kan ingå i säkerhetskopior eller delas med AI när du använder den. Du kan ändra åtkomsten i enhetens inställningar.",
   "health_permission_dialog_title": "Hälsodata och integritet",
   "health_permission_dialog_body": "Train Libre använder stegdata för daglig och veckovis statistik. Importerad data kan också ingå i säkerhetskopior eller delas med AI när du använder den funktionen. Hantera hälsoåtkomst i enhetens inställningar.",
   "health_permission_continue": "Fortsätt",

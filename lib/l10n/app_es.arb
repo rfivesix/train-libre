@@ -2778,6 +2778,7 @@
   "licensing_info": "Información sobre licencias",
   "project_website": "Sitio web del proyecto",
   "github_repository": "Repositorio de GitHub",
+  "appleHealthOnboardingPermissions": "Elige las funciones que quieras. Salud de Apple te pedirá los permisos necesarios de una sola vez. Los datos importados pueden incluirse en copias de seguridad o compartirse con la IA cuando la uses. Puedes cambiar el acceso en los ajustes del dispositivo.",
   "health_permission_dialog_title": "Datos de salud y privacidad",
   "health_permission_dialog_body": "Train Libre usa los pasos para estadísticas diarias y semanales. Los datos importados también pueden incluirse en copias de seguridad o compartirse con la IA al usar esa función. Gestiona el acceso a Salud en los ajustes del dispositivo.",
   "health_permission_continue": "Continuar",

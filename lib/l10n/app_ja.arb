@@ -2766,6 +2766,7 @@
   "licensing_info": "ライセンス情報",
   "project_website": "プロジェクトのウェブサイト",
   "github_repository": "GitHub リポジトリ",
+  "appleHealthOnboardingPermissions": "使いたい機能を選択してください。Appleのヘルスケアで必要なアクセス権をまとめて確認できます。読み込んだデータはバックアップに含まれたり、AIの使用時にAIと共有されたりする場合があります。アクセス権はデバイスの設定で変更できます。",
   "health_permission_dialog_title": "健康データとプライバシー",
   "health_permission_dialog_body": "Train Libreは歩数を日別・週別の統計に使用します。取り込んだデータはバックアップに含まれたり、AI機能を使う際に共有されたりすることがあります。ヘルスデータへのアクセスは端末の設定で管理できます。",
   "health_permission_continue": "続く",

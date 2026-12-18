@@ -6275,6 +6275,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get github_repository => 'GitHub-opslagplaats';
 
   @override
+  String get appleHealthOnboardingPermissions =>
+      'Kies de gewenste functies. Apple Gezondheid vraagt daarna in één keer om de benodigde toegang. Geïmporteerde gegevens kunnen in back-ups staan of met AI worden gedeeld als je die gebruikt. Je kunt de toegang wijzigen in de apparaatinstellingen.';
+
+  @override
   String get health_permission_dialog_title => 'Gezondheidsgegevens en privacy';
 
   @override

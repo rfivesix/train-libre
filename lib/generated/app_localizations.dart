@@ -10979,6 +10979,12 @@ abstract class AppLocalizations {
   /// **'GitHub Repository'**
   String get github_repository;
 
+  /// No description provided for @appleHealthOnboardingPermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the features you want. Apple Health will ask for the relevant permissions together. Imported data may be included in backups or shared with AI when you use it. You can change access in device settings.'**
+  String get appleHealthOnboardingPermissions;
+
   /// No description provided for @health_permission_dialog_title.
   ///
   /// In en, this message translates to:

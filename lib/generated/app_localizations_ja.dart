@@ -6017,6 +6017,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get github_repository => 'GitHub リポジトリ';
 
   @override
+  String get appleHealthOnboardingPermissions =>
+      '使いたい機能を選択してください。Appleのヘルスケアで必要なアクセス権をまとめて確認できます。読み込んだデータはバックアップに含まれたり、AIの使用時にAIと共有されたりする場合があります。アクセス権はデバイスの設定で変更できます。';
+
+  @override
   String get health_permission_dialog_title => '健康データとプライバシー';
 
   @override

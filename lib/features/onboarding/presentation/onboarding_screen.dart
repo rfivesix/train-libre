@@ -63,11 +63,10 @@ import '../../../util/permission_dialogs.dart';
 import '../../../services/health/health_platform_steps.dart';
 import '../../pulse/application/pulse_tracking_service.dart';
 import '../../sleep/platform/permissions/sleep_permission_controller.dart';
-import '../../sleep/platform/permissions/healthkit_sleep_permissions_service.dart';
+import 'apple_health_onboarding.dart';
 import '../../sleep/platform/permissions/health_connect_sleep_permissions_service.dart';
 import '../../sleep/platform/sleep_platform_channel.dart';
 import '../../health_export/export_service.dart';
-import '../../health_export/adapters/apple_health/apple_health_export_adapter.dart';
 import '../../health_export/adapters/health_connect/health_connect_export_adapter.dart';
 import '../../health_export/models/export_models.dart';
 
@@ -125,6 +124,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   static const int _lastPageIndex = _permissionsPageIndex;
 
   bool _isImportedMode = false;
+  bool _appleHealthVisited = false;
+  bool _openingAppleHealth = false;
   bool _requiresHardRestart = false;
   bool _hasICloudBackup = false;
 
@@ -1184,46 +1185,28 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     }
   }
 
-  Future<void> _runAutomatedPermissionSequence() async {
-    final l10n = AppLocalizations.of(context)!;
-    final prefs = await SharedPreferences.getInstance();
-
-    if (!mounted) return;
-
-    // 1. Apple Health / Health Connect Export
-    final appleExportEnabled =
-        prefs.getBool('health_export_apple_enabled') ?? false;
-    final googleExportEnabled =
-        prefs.getBool('health_export_health_connect_enabled') ?? false;
-    if (appleExportEnabled || googleExportEnabled) {
-      final title = Platform.isIOS
-          ? l10n.healthExportAppleHealthTitle
-          : l10n.healthExportHealthConnectTitle;
-      final body = Platform.isIOS
-          ? l10n.healthExportAppleHealthSubtitle
-          : l10n.healthExportHealthConnectSubtitle;
+  Future<void> _requestHealthConnectPermissions(
+    SharedPreferences prefs,
+    AppLocalizations l10n,
+  ) async {
+    if (prefs.getBool('health_export_health_connect_enabled') ?? false) {
       final confirmed = await showPrePermissionDialog(
         context: context,
-        title: title,
-        body: body,
+        title: l10n.healthExportHealthConnectTitle,
+        body: l10n.healthExportHealthConnectSubtitle,
         continueLabel: l10n.health_permission_continue,
         cancelLabel: l10n.health_permission_not_now,
       );
       if (confirmed && mounted) {
         final service = HealthExportService(
-          adapters: [AppleHealthExportAdapter(), HealthConnectExportAdapter()],
+          adapters: [HealthConnectExportAdapter()],
         );
-        await service.requestPermissions(
-          Platform.isIOS
-              ? HealthExportPlatform.appleHealth
-              : HealthExportPlatform.healthConnect,
-        );
+        await service.requestPermissions(HealthExportPlatform.healthConnect);
       }
     }
 
     if (!mounted) return;
 
-    // 2. Steps Tracking
     final stepsEnabled = prefs.getBool('steps_tracking_enabled') ?? false;
     if (stepsEnabled) {
       final confirmed = await showPrePermissionDialog(
@@ -1241,7 +1224,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
     if (!mounted) return;
 
-    // 3. Pulse Tracking
     final pulseEnabled = prefs.getBool('pulse_tracking_enabled') ?? false;
     if (pulseEnabled) {
       final confirmed = await showPrePermissionDialog(
@@ -1259,21 +1241,33 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
     if (!mounted) return;
 
-    // 4. Sleep Tracking
     final sleepEnabled = prefs.getBool('sleep_tracking_enabled') ?? false;
     if (sleepEnabled) {
       final controller = SleepPermissionController(
-        Platform.isIOS
-            ? const HealthKitSleepPermissionsService(
-                HealthKitSleepMethodChannelBridge(),
-              )
-            : const HealthConnectSleepPermissionsService(
-                HealthConnectSleepMethodChannelBridge(),
-              ),
+        const HealthConnectSleepPermissionsService(
+          HealthConnectSleepMethodChannelBridge(),
+        ),
       );
-      await controller.requestAccess(context);
+      try {
+        await controller.requestAccess(context);
+      } finally {
+        controller.state.dispose();
+      }
     }
+  }
 
+  Future<void> _runAutomatedPermissionSequence() async {
+    final l10n = AppLocalizations.of(context)!;
+    final prefs = await SharedPreferences.getInstance();
+
+    if (!mounted) return;
+
+    if (Platform.isIOS) {
+      if (_openingAppleHealth) return;
+      if (!_appleHealthVisited) await _openAppleHealth(onlyIfEnabled: true);
+    } else {
+      await _requestHealthConnectPermissions(prefs, l10n);
+    }
     if (!mounted) return;
 
     await prefs.setBool('hasSeenOnboarding', true);
@@ -1571,7 +1565,30 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     ).push<void>(MaterialPageRoute(builder: (_) => const AiSettingsScreen()));
   }
 
+  Future<void> _openAppleHealth({bool onlyIfEnabled = false}) async {
+    if (_openingAppleHealth) return;
+    _openingAppleHealth = true;
+    final session = AppleHealthOnboarding();
+    try {
+      final initial = await session.load();
+      if (!mounted || (onlyIfEnabled && initial.isEmpty)) return;
+      _appleHealthVisited = true;
+      await Navigator.of(context).push<void>(
+        MaterialPageRoute(
+          builder: (_) => AppleHealthOnboardingScreen(
+            initial: initial,
+            onApply: (selected) => session.apply(initial, selected),
+          ),
+        ),
+      );
+    } finally {
+      _openingAppleHealth = false;
+      await session.dispose();
+    }
+  }
+
   Future<void> _openHealthSettings() async {
+    if (Platform.isIOS) return _openAppleHealth();
     final sleepSyncService = SleepSyncService();
     final sleepPermissionController = sleepSyncService
         .buildPermissionController();
