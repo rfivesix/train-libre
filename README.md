@@ -42,43 +42,80 @@ Designed for lifters and health-conscious users who want serious tracking withou
 <div align="center">
   <table>
     <tr>
-      <td width="24%" align="center">
-        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_diary.png" alt="Diary Log" width="100%"><br>
-        <sub><b>Diary</b></sub>
+      <td width="25%" align="center">
+        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_diary.png" alt="Daily Diary" width="100%"><br>
+        <sub><b>Daily Diary</b></sub>
       </td>
-      <td width="24%" align="center">
-        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_ai.png" alt="AI Meal Capture" width="100%"><br>
-        <sub><b>AI Meal Capture</b></sub>
+      <td width="25%" align="center">
+        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_training_plan.png" alt="Training Plan" width="100%"><br>
+        <sub><b>Training Plan</b></sub>
       </td>
-      <td width="24%" align="center">
-        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_running_workout.png" alt="Workout Tracking" width="100%"><br>
-        <sub><b>Workout</b></sub>
+      <td width="25%" align="center">
+        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_running_workout.png" alt="Live Workout Tracking" width="100%"><br>
+        <sub><b>Live Workout</b></sub>
       </td>
-      <td width="24%" align="center">
-        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_nutrition.png" alt="Nutrition Tracking" width="100%"><br>
+      <td width="25%" align="center">
+        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_exercise_details.png" alt="Exercise Details & Personal Records" width="100%"><br>
+        <sub><b>Exercise Details</b></sub>
+      </td>
+    </tr>
+    <tr>
+      <td width="25%" align="center">
+        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_ai_meal_capture.png" alt="AI Meal Scanner" width="100%"><br>
+        <sub><b>AI Meal Scanner</b></sub>
+      </td>
+      <td width="25%" align="center">
+        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_ai.png" alt="AI Meal Review" width="100%"><br>
+        <sub><b>AI Meal Review</b></sub>
+      </td>
+      <td width="25%" align="center">
+        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_ai_assistant.png" alt="AI Assistant" width="100%"><br>
+        <sub><b>AI Assistant</b></sub>
+      </td>
+      <td width="25%" align="center">
+        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_nutrition.png" alt="Nutrition & Weight Goal" width="100%"><br>
         <sub><b>Nutrition</b></sub>
       </td>
     </tr>
     <tr>
-      <td width="24%" align="center">
-        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_weekly_goal_review.png" alt="Goal Review" width="100%"><br>
-        <sub><b>Goal Review</b></sub>
+      <td width="25%" align="center">
+        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_weekly_goal_review.png" alt="Weekly Goal Review" width="100%"><br>
+        <sub><b>Weekly Goal Review</b></sub>
       </td>
-      <td width="24%" align="center">
-        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_recovery.png" alt="Recovery Trends" width="100%"><br>
+      <td width="25%" align="center">
+        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_statistics_dashboard.png" alt="Statistics Dashboard" width="100%"><br>
+        <sub><b>Statistics</b></sub>
+      </td>
+      <td width="25%" align="center">
+        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_recovery.png" alt="Muscle Recovery Tracker" width="100%"><br>
         <sub><b>Recovery</b></sub>
       </td>
-      <td width="24%" align="center">
-        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_measurements.png" alt="Body Measurements" width="100%"><br>
-        <sub><b>Measurements</b></sub>
-      </td>
-      <td width="24%" align="center">
-        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_data.png" alt="Data Insights" width="100%"><br>
-        <sub><b>Data Insights</b></sub>
+      <td width="25%" align="center">
+        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_sleep_analysis.png" alt="Sleep Analysis" width="100%"><br>
+        <sub><b>Sleep Analysis</b></sub>
       </td>
     </tr>
   </table>
 </div>
+
+<details>
+  <summary>More screenshots (Measurements &amp; Data Hub)</summary>
+  <br />
+  <div align="center">
+    <table>
+      <tr>
+        <td width="25%" align="center">
+          <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_measurements.png" alt="Body Measurements" width="100%"><br>
+          <sub><b>Measurements</b></sub>
+        </td>
+        <td width="25%" align="center">
+          <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_data.png" alt="Data Hub & Backups" width="100%"><br>
+          <sub><b>Data Hub</b></sub>
+        </td>
+      </tr>
+    </table>
+  </div>
+</details>
 
 ## Download & Install
 

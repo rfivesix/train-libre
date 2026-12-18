@@ -95,7 +95,6 @@
       intel_c1_p4: "Review before saving",
       intel_c2_label: "Nutrition estimates and goals",
       intel_c2_title: "A trend-informed estimate. Targets stay yours.",
-      intel_c2_copy: "Train Libre estimates maintenance from logged intake and a smoothed weight trend. A separate weekly goal review can propose a change when its data and compatibility checks pass.",
       "intel_c2_copy": "The nutrition overview keeps daily intake in view. A separate weekly review shows goal progress and lets you decide whether to apply a suggested target change.",
       "nutrition_hub_caption": "Nutrition overview",
       "nutrition_review_caption": "Weekly goal review",
@@ -338,7 +337,6 @@
       intel_c1_p4: "Vor dem Speichern prüfen",
       intel_c2_label: "Ernährungsschätzungen und Ziele",
       intel_c2_title: "Eine Schätzung nach deinem Trend. Die Ziele bleiben deine.",
-      intel_c2_copy: "Train Libre schätzt den Erhaltungsbedarf aus protokollierter Energiezufuhr und einem geglätteten Gewichtsverlauf. Eine getrennte Wochenprüfung kann bei ausreichender und kompatibler Datenlage eine Änderung vorschlagen.",
       "intel_c2_copy": "Die Ernährungsübersicht zeigt deine tägliche Aufnahme. In einer separaten Wochenprüfung siehst du deinen Zielfortschritt und entscheidest selbst, ob du eine vorgeschlagene Änderung übernimmst.",
       "nutrition_hub_caption": "Ernährungsübersicht",
       "nutrition_review_caption": "Wöchentliche Zielprüfung",
@@ -580,7 +578,6 @@
       "intel_c1_p4": "Vérification avant enregistrement",
       "intel_c2_label": "Estimations et objectifs nutritionnels",
       "intel_c2_title": "Une estimation basée sur la tendance. Les objectifs restent les vôtres.",
-      "intel_c2_copy": "Train Libre estime le maintien à partir des apports enregistrés et d’une tendance de poids lissée. Une revue hebdomadaire distincte peut proposer un changement si les données et les règles de compatibilité le permettent.",
       "intel_c2_copy": "La vue nutritionnelle rassemble vos apports quotidiens. Une revue hebdomadaire distincte présente la progression de vos objectifs et vous laisse décider si vous appliquez une proposition.",
       "nutrition_hub_caption": "Vue nutritionnelle",
       "nutrition_review_caption": "Revue hebdomadaire",
@@ -814,7 +811,6 @@
       "intel_c1_p4": "Controllo prima del salvataggio",
       "intel_c2_label": "Stime e obiettivi nutrizionali",
       "intel_c2_title": "Una stima basata sull’andamento. Gli obiettivi restano tuoi.",
-      "intel_c2_copy": "Train Libre stima il mantenimento dagli apporti registrati e da una tendenza del peso smussata. Una revisione settimanale separata può proporre una modifica quando i controlli sui dati e sulla compatibilità sono soddisfatti.",
       "intel_c2_copy": "La panoramica nutrizionale raccoglie i dati giornalieri. Una revisione settimanale separata mostra i progressi e ti lascia decidere se applicare una modifica suggerita.",
       "nutrition_hub_caption": "Panoramica nutrizionale",
       "nutrition_review_caption": "Revisione settimanale",
@@ -844,7 +840,7 @@
       "show_c1_copy": "Pasti, idratazione, integratori e passi uniti in un'unica vista pulita.",
       "show_c2_title": "Sessione in corso",
       "show_c2_copy": "Registrazione delle serie con RIR, timer di recupero e cronologia delle sessioni.",
-      "show_c3_title": "Saisie par IA",
+      "show_c3_title": "Revisione pasti IA",
       "show_c3_copy": "Il riconoscimento da foto o testo genera proposte modificabili, non un salvataggio automatico opaco.",
       "open_kicker": "Aperto & Trasparente",
       "open_heading": "Codice pubblico. Cataloghi aperti. Diario privato.",
@@ -1137,7 +1133,6 @@
       "intel_c1_p4": "保存前に確認",
       "intel_c2_label": "栄養の推定と目標",
       "intel_c2_title": "傾向に基づく推定。目標はあなたが決めます。",
-      "intel_c2_copy": "Train Libreは記録された摂取量と平滑化した体重傾向から維持カロリーを推定します。別の週次目標レビューでは、データ量と互換性の条件を満たす場合に変更を提案します。",
       "intel_c2_copy": "栄養の概要画面で1日の摂取量を確認できます。週次レビューでは目標の進捗を確認し、提案された変更を適用するか自分で判断できます。",
       "nutrition_hub_caption": "栄養の概要",
       "nutrition_review_caption": "週次目標レビュー",
@@ -1198,27 +1193,691 @@
     }
   };
 
+
+  const EXTRA_TRANSLATIONS = {
+  "en": {
+    "shot_running_workout_title": "Live workout",
+    "shot_running_workout_copy": "Track warm-up, working, and failure sets with RPE, rest timers, notes, and live volume.",
+    "shot_ai_title": "AI meal review",
+    "shot_ai_copy": "Inspect matched foods, grams, and macro totals — and edit any item before it reaches your diary.",
+
+    "nav_training": "Training",
+    "nav_analytics": "Analytics",
+    "nav_recovery": "Recovery",
+    "nav_guidance": "AI & Models",
+    "nav_menu_open": "Open navigation menu",
+    "nav_menu_close": "Close navigation menu",
+    "nav_menu_title": "Navigation",
+    "hero_eyebrow": "Open Source · Offline-First · iOS & Android",
+    "hero_trust_ads": "No ads",
+    "hero_trust_account": "No mandatory account",
+    "hero_trust_local": "Local database",
+    "hero_trust_license": "GPL-3.0",
+    "hero_explore": "Explore all 14 screens",
+    "hero_stage_hint": "Tap any screen to inspect · Switches with light & dark theme",
+    "training_kicker": "Training System",
+    "training_heading": "Structured plans. Fast logging. Clear progression.",
+    "training_intro": "From your weekly split to every warm-up, working, and failure set — plus an offline catalog of 400+ exercises with anatomical muscle views and personal records.",
+    "training_docs_link": "Training plans guide",
+    "training_1rm_link": "Estimated 1RM model",
+    "intel_intro": "Capture meals in seconds, review every food match before saving, or chat with the local-history AI assistant — on-device with Apple Foundation Models or using your own API key.",
+    "ai_step_1": "1 · Capture",
+    "ai_step_2": "2 · Review",
+    "ai_step_3": "3 · Ask & draft",
+    "ai_chip_apple": "Apple Foundation Models (on-device, iOS 26+)",
+    "ai_chip_byok": "BYOK: OpenAI · Gemini · Claude · Mistral · Grok · DeepSeek",
+    "ai_chip_local": "Ollama & OpenAI-compatible endpoints",
+    "ai_chip_review": "Review before saving",
+    "ai_assistant_docs_link": "AI assistant guide",
+    "analytics_kicker": "Nutrition & Analytics",
+    "analytics_heading": "Trend-informed guidance. Targets stay yours.",
+    "analytics_intro": "Connect daily intake with smoothed body weight trends, weekly goal reviews, and long-term training volume — all computed locally on your device.",
+    "analytics_tdee_link": "How the maintenance estimate works",
+    "recovery_kicker": "Recovery & Sleep",
+    "recovery_heading": "Train hard. Read your readiness clearly.",
+    "recovery_copy": "Pair per-set muscle recovery heatmaps with an algorithmic Sleep Health Score across duration, continuity, stages, timing, and regularity — synced optionally from Apple Health or Health Connect.",
+    "recovery_b1": "Effort-aware residual load model mapped to front and back muscle groups.",
+    "recovery_b2": "Sleep stage timeline (Awake, REM, Light, Deep) with sleep goal progress and overnight heart rate.",
+    "recovery_b3": "Non-clinical training heuristics — never a medical diagnosis.",
+    "recovery_model_link": "Muscle recovery model",
+    "sleep_model_link": "Sleep score engine",
+    "priv_c2_copy": "Backups, encrypted exports, JSON sharing, and CSV imports make data movable without turning it into a hosted account.",
+    "show_kicker": "Full App Gallery",
+    "show_heading": "Every screen, light or dark.",
+    "show_note": "Filter by category, swipe through all 14 refreshed iOS screens, or click any phone to inspect it full-size. Toggle the site theme above to switch every screenshot between light and dark mode.",
+    "show_c3_title": "AI meal review",
+    "filter_group_label": "Filter screenshots by category",
+    "filter_all": "All (14)",
+    "filter_training": "Training (3)",
+    "filter_ai": "AI & Nutrition (5)",
+    "filter_health": "Health & Stats (4)",
+    "filter_core": "Diary & Data (2)",
+    "carousel_controls_label": "Carousel controls",
+    "carousel_prev": "Previous screenshot",
+    "carousel_next": "Next screenshot",
+    "lightbox_close": "Close preview",
+    "lightbox_theme_toggle": "Toggle light and dark screenshot",
+    "cat_core": "Diary & Data",
+    "cat_training": "Training",
+    "cat_ai": "AI & Nutrition",
+    "cat_health": "Health & Stats",
+    "slide_of": "{current} of {total}",
+    "filter_announced": "Showing {count} screenshots",
+    "open_diary": "Inspect Daily Diary screenshot",
+    "open_training_plan": "Inspect Training Plan screenshot",
+    "open_running_workout": "Inspect Live Workout screenshot",
+    "open_exercise_details": "Inspect Exercise Details screenshot",
+    "open_ai_meal_capture": "Inspect AI Meal Scanner screenshot",
+    "open_ai": "Inspect AI Meal Review screenshot",
+    "open_ai_assistant": "Inspect AI Assistant screenshot",
+    "open_nutrition": "Inspect Nutrition Overview screenshot",
+    "open_weekly_goal_review": "Inspect Weekly Goal Review screenshot",
+    "open_statistics_dashboard": "Inspect Statistics Dashboard screenshot",
+    "open_recovery": "Inspect Muscle Recovery screenshot",
+    "open_sleep_analysis": "Inspect Sleep Analysis screenshot",
+    "open_measurements": "Inspect Body Measurements screenshot",
+    "open_data": "Inspect Data Hub screenshot",
+    "shot_diary_alt": "Train Libre diary dashboard with nutrition, hydration, supplements, steps, and meals.",
+    "shot_training_plan_title": "Training plan",
+    "shot_training_plan_copy": "Weekly splits and flexible sequences with rest days and one-tap workout launch.",
+    "shot_training_plan_alt": "Train Libre weekly muscle building training plan with Push, Pull, Legs, and Rest days.",
+    "shot_running_workout_alt": "Train Libre live workout screen showing Pull session sets, RPE, and rest timer.",
+    "shot_exercise_details_title": "Exercise details",
+    "shot_exercise_details_copy": "Primary and secondary muscle maps, equipment tags, estimated 1RM, and rep-range PRs.",
+    "shot_exercise_details_alt": "Train Libre exercise details for Chest Press showing highlighted muscles and personal records.",
+    "shot_ai_meal_capture_title": "AI meal scanner",
+    "shot_ai_meal_capture_copy": "Snap one or more photos, dictate, type a description, or scan a barcode passively from the same camera.",
+    "shot_ai_meal_capture_alt": "Train Libre AI meal scanner camera with barcode toggle, voice dictation, text input, and two meal photos queued for analysis.",
+    "shot_ai_alt": "Train Libre AI meal review showing a meal photo, 784 kcal total, macro badges, and matched ingredients.",
+    "shot_ai_assistant_title": "AI assistant",
+    "shot_ai_assistant_copy": "Chat with local history, log described meals, or draft routines, plans, and recipes as reviewable proposals.",
+    "shot_ai_assistant_alt": "Train Libre AI assistant conversation proposing a dumbbell home push workout and follow-up coaching advice.",
+    "shot_nutrition_title": "Nutrition overview",
+    "shot_nutrition_copy": "Track your active weight goal, baseline, and smoothed weight trend against the target line.",
+    "shot_nutrition_alt": "Train Libre nutrition overview showing an active weight loss goal at 97 percent progress and weight trend line.",
+    "shot_weekly_goal_review_title": "Weekly goal review",
+    "shot_weekly_goal_review_copy": "See planned vs. trend pace and decide whether to apply a suggested calorie target.",
+    "shot_weekly_goal_review_alt": "Train Libre weekly nutrition goal review showing progress and suggested targets.",
+    "shot_statistics_dashboard_title": "Statistics dashboard",
+    "shot_statistics_dashboard_copy": "Read total workouts, tonnage, 30-day calorie averages, and weight change side by side.",
+    "shot_statistics_dashboard_alt": "Train Libre statistics dashboard showing total workouts, volume, calorie intake, and Body and Nutrition chart.",
+    "shot_recovery_title": "Recovery tracker",
+    "shot_recovery_copy": "Recovering, ready, and fresh muscles visualized on an anatomical heatmap.",
+    "shot_recovery_alt": "Train Libre muscle recovery tracker displaying Recovering, Ready, and Fresh counts and front-back body heatmaps.",
+    "shot_sleep_analysis_title": "Sleep analysis",
+    "shot_sleep_analysis_copy": "SHS v3 score, stage timeline, sleep goal completion, and overnight heart rate.",
+    "shot_sleep_analysis_alt": "Train Libre sleep analysis screen with a score of 82, sleep stage timeline, and overnight heart rate.",
+    "shot_measurements_title": "Body measurements",
+    "shot_measurements_copy": "Log weight and circumferences across 3M, 6M, and MAX windows with trend smoothing.",
+    "shot_measurements_alt": "Train Libre body measurements screen showing a 6-month bodyweight trend chart and dated entries.",
+    "shot_data_title": "Data Hub",
+    "shot_data_copy": "Encrypted backups, JSON sharing, optional iCloud auto-backup, and full local deletion.",
+    "shot_data_alt": "Train Libre Data Hub showing JSON import, encrypted backup export, optional iCloud auto-backup toggle, and local data deletion."
+  },
+  "de": {
+    "shot_running_workout_title": "Live-Workout",
+    "shot_running_workout_copy": "Aufwärm-, Arbeits- und Muskelversagen-Sätze mit RPE, Pausentimer, Notizen und Volumen erfassen.",
+    "shot_ai_title": "KI-Mahlzeitenprüfung",
+    "shot_ai_copy": "Zugeordnete Lebensmittel, Gramm-Angaben und Makros prüfen und vor dem Speichern anpassen.",
+
+    "nav_training": "Training",
+    "nav_analytics": "Analysen",
+    "nav_recovery": "Erholung",
+    "nav_guidance": "KI & Modelle",
+    "nav_menu_open": "Navigationsmenü öffnen",
+    "nav_menu_close": "Navigationsmenü schließen",
+    "nav_menu_title": "Navigation",
+    "hero_eyebrow": "Open Source · Offline-First · iOS & Android",
+    "hero_trust_ads": "Keine Werbung",
+    "hero_trust_account": "Kein Kontozwang",
+    "hero_trust_local": "Lokale Datenbank",
+    "hero_trust_license": "GPL-3.0",
+    "hero_explore": "Alle 14 Bildschirme ansehen",
+    "hero_stage_hint": "Zum Vergrößern antippen · Wechselt mit Hell- & Dunkelmodus",
+    "training_kicker": "Trainingssystem",
+    "training_heading": "Klare Pläne. Schnelles Logging. Messbarer Fortschritt.",
+    "training_intro": "Vom Wochenplan über Aufwärm-, Arbeits- und Muskelversagen-Sätze bis zum Offline-Katalog mit über 400 Übungen, Muskelkarten und persönlichen Rekorden.",
+    "training_docs_link": "Anleitung zu Trainingsplänen",
+    "training_1rm_link": "Geschätztes 1RM-Modell",
+    "intel_intro": "Erfasse Mahlzeiten in Sekunden, prüfe jede Zuordnung vor dem Speichern oder nutze den KI-Assistenten mit lokalem Verlauf – auf dem Gerät mit Apple Foundation Models oder per eigenem API-Key.",
+    "ai_step_1": "1 · Erfassen",
+    "ai_step_2": "2 · Prüfen",
+    "ai_step_3": "3 · Fragen & entwerfen",
+    "ai_chip_apple": "Apple Foundation Models (On-Device, iOS 26+)",
+    "ai_chip_byok": "BYOK: OpenAI · Gemini · Claude · Mistral · Grok · DeepSeek",
+    "ai_chip_local": "Ollama & OpenAI-kompatible Endpunkte",
+    "ai_chip_review": "Vor dem Speichern prüfen",
+    "ai_assistant_docs_link": "KI-Assistent-Anleitung",
+    "analytics_kicker": "Ernährung & Analysen",
+    "analytics_heading": "Trendbasierte Schätzungen. Die Ziele bleiben deine.",
+    "analytics_intro": "Verbinde deine tägliche Aufnahme mit geglätteten Gewichtstrends, wöchentlichen Zielprüfungen und deinem Trainingsvolumen – vollständig lokal berechnet.",
+    "analytics_tdee_link": "So funktioniert die Bedarfsschätzung",
+    "recovery_kicker": "Erholung & Schlaf",
+    "recovery_heading": "Hart trainieren. Bereitschaft klar erkennen.",
+    "recovery_copy": "Kombiniere satzbasierte Muskel-Heatmaps mit dem algorithmischen Sleep Health Score über Dauer, Kontinuität, Phasen, Timing und Regelmäßigkeit – optional synchronisiert mit Apple Health oder Health Connect.",
+    "recovery_b1": "Belastungs- und anstrengungsbewusstes Modell für vordere und hintere Muskelgruppen.",
+    "recovery_b2": "Schlafphasen-Zeitverlauf (Wach, REM, Leicht, Tief) mit Schlafziel und nächtlicher Herzfrequenz.",
+    "recovery_b3": "Nicht-klinische Trainingsheuristiken – keine medizinische Diagnose.",
+    "recovery_model_link": "Muskel-Erholungsmodell",
+    "sleep_model_link": "Schlafscore-Engine",
+    "priv_c2_copy": "Backups, verschlüsselte Exporte, JSON-Sharing und CSV-Importe halten deine Daten portabel – ganz ohne Cloud-Konto.",
+    "show_kicker": "Vollständige App-Galerie",
+    "show_heading": "Jeder Bildschirm, hell oder dunkel.",
+    "show_note": "Filtere nach Bereich, wische durch alle 14 neuen iOS-Ansichten oder klicke ein Gerät zum Vergrößern an. Über den Theme-Schalter wechseln alle Screenshots zwischen Hell- und Dunkelmodus.",
+    "show_c3_title": "KI-Mahlzeitenprüfung",
+    "filter_group_label": "Screenshots nach Kategorie filtern",
+    "filter_all": "Alle (14)",
+    "filter_training": "Training (3)",
+    "filter_ai": "KI & Ernährung (5)",
+    "filter_health": "Gesundheit & Statistik (4)",
+    "filter_core": "Tagebuch & Daten (2)",
+    "carousel_controls_label": "Karussell-Steuerung",
+    "carousel_prev": "Vorheriger Screenshot",
+    "carousel_next": "Nächster Screenshot",
+    "lightbox_close": "Vorschau schließen",
+    "lightbox_theme_toggle": "Hellen und dunklen Screenshot umschalten",
+    "cat_core": "Tagebuch & Daten",
+    "cat_training": "Training",
+    "cat_ai": "KI & Ernährung",
+    "cat_health": "Gesundheit & Statistik",
+    "slide_of": "{current} von {total}",
+    "filter_announced": "{count} Screenshots werden angezeigt",
+    "open_diary": "Tagebuch-Screenshot vergrößern",
+    "open_training_plan": "Trainingsplan-Screenshot vergrößern",
+    "open_running_workout": "Live-Workout-Screenshot vergrößern",
+    "open_exercise_details": "Übungsdetails-Screenshot vergrößern",
+    "open_ai_meal_capture": "KI-Scanner-Screenshot vergrößern",
+    "open_ai": "KI-Mahlzeitenprüfung-Screenshot vergrößern",
+    "open_ai_assistant": "KI-Assistent-Screenshot vergrößern",
+    "open_nutrition": "Ernährungsübersicht-Screenshot vergrößern",
+    "open_weekly_goal_review": "Wöchentliche Zielprüfung vergrößern",
+    "open_statistics_dashboard": "Statistik-Dashboard-Screenshot vergrößern",
+    "open_recovery": "Erholungs-Screenshot vergrößern",
+    "open_sleep_analysis": "Schlafanalyse-Screenshot vergrößern",
+    "open_measurements": "Körpermaße-Screenshot vergrößern",
+    "open_data": "Daten-Hub-Screenshot vergrößern",
+    "shot_diary_alt": "Train Libre Tagebuch-Dashboard mit Kalorien, Makros, Wasser, Supplementen, Gewicht und Schritten.",
+    "shot_training_plan_title": "Trainingsplan",
+    "shot_training_plan_copy": "Wochenpläne und flexible Sequenzen mit Ruhetagen und direktem Workout-Start.",
+    "shot_training_plan_alt": "Train Libre Wochenplan zum Muskelaufbau mit Push, Pull, Legs und Ruhetagen.",
+    "shot_running_workout_alt": "Train Libre Live-Workout mit Sätzen, RPE, Pausentimer und Trainingsvolumen.",
+    "shot_exercise_details_title": "Übungsdetails",
+    "shot_exercise_details_copy": "Primäre und sekundäre Muskeln, Equipment-Tags, geschätztes 1RM und Wiederholungsrekorde.",
+    "shot_exercise_details_alt": "Train Libre Übungsdetails mit markierten Zielmuskeln und persönlichen Rekorden.",
+    "shot_ai_meal_capture_title": "KI-Scanner",
+    "shot_ai_meal_capture_copy": "Ein oder mehrere Fotos aufnehmen, diktieren, Text eingeben oder Barcodes direkt aus derselben Kamera scannen.",
+    "shot_ai_meal_capture_alt": "Train Libre KI-Scanner-Kamera mit Barcode-Taste, Spracheingabe, Texteingabe und zwei Fotos.",
+    "shot_ai_alt": "Train Libre KI-Mahlzeitenprüfung mit Mahlzeitenfoto, Kalorien, Makro-Badges und erkannten Zutaten.",
+    "shot_ai_assistant_title": "KI-Assistent",
+    "shot_ai_assistant_copy": "Mit lokalem Verlauf chatten, Mahlzeiten eintragen oder Routinen, Pläne und Rezepte als prüfbare Entwürfe erstellen.",
+    "shot_ai_assistant_alt": "Train Libre KI-Assistent mit einem Kurzhantel-Push-Workout-Vorschlag.",
+    "shot_nutrition_title": "Ernährungsübersicht",
+    "shot_nutrition_copy": "Aktives Gewichtsziel, Ausgangswert und geglätteten Trend im Vergleich zur Ziellinie verfolgen.",
+    "shot_nutrition_alt": "Train Libre Ernährungsübersicht mit aktivem Abnehmziel und Gewichtstrendlinie.",
+    "shot_weekly_goal_review_title": "Wöchentliche Zielprüfung",
+    "shot_weekly_goal_review_copy": "Geplantes vs. tatsächliches Tempo vergleichen und entscheiden, ob du einen Vorschlag übernimmst.",
+    "shot_weekly_goal_review_alt": "Train Libre wöchentliche Zielprüfung mit Fortschritt und Kalorienempfehlung.",
+    "shot_statistics_dashboard_title": "Statistik-Dashboard",
+    "shot_statistics_dashboard_copy": "Workouts, Gesamtvolumen, 30-Tage-Kalorienschnitt und Gewichtsänderung auf einen Blick.",
+    "shot_statistics_dashboard_alt": "Train Libre Statistik-Dashboard mit Workouts, Volumen, Kalorien und Verlaufsdiagramm.",
+    "shot_recovery_title": "Recovery-Tracker",
+    "shot_recovery_copy": "Erholende, bereite und frische Muskelgruppen als anatomische Heatmap.",
+    "shot_recovery_alt": "Train Libre Recovery-Tracker mit Muskel-Heatmaps und Statusübersicht.",
+    "shot_sleep_analysis_title": "Schlafanalyse",
+    "shot_sleep_analysis_copy": "SHS-v3-Score, Schlafphasen-Verlauf, Schlafziel und nächtliche Herzfrequenz.",
+    "shot_sleep_analysis_alt": "Train Libre Schlafanalyse mit Score 82, Schlafphasen und Herzfrequenz.",
+    "shot_measurements_title": "Körpermaße",
+    "shot_measurements_copy": "Gewicht und Umfänge über 3M, 6M und MAX mit Trendglättung verfolgen.",
+    "shot_measurements_alt": "Train Libre Körpermaße mit 6-Monats-Gewichtsverlauf und Einträgen.",
+    "shot_data_title": "Daten-Hub",
+    "shot_data_copy": "Verschlüsselte Backups, JSON-Sharing, optionales iCloud-Auto-Backup und vollständige lokale Löschung.",
+    "shot_data_alt": "Train Libre Daten-Hub mit JSON-Import, verschlüsseltem Export, iCloud-Option und Löschfunktion."
+  },
+  "fr": {
+    "shot_running_workout_title": "Séance en direct",
+    "shot_running_workout_copy": "Séries d’échauffement, de travail et à l’échec avec RPE, minuteur de repos, notes et volume.",
+    "shot_ai_title": "Vérification de repas IA",
+    "shot_ai_copy": "Vérifiez les aliments associés, les grammes et les macros avant d’enregistrer dans le journal.",
+
+    "nav_training": "Entraînement",
+    "nav_analytics": "Analyses",
+    "nav_recovery": "Récupération",
+    "nav_guidance": "IA & modèles",
+    "nav_menu_open": "Ouvrir le menu de navigation",
+    "nav_menu_close": "Fermer le menu de navigation",
+    "nav_menu_title": "Navigation",
+    "hero_eyebrow": "Open source · Hors ligne · iOS & Android",
+    "hero_trust_ads": "Sans publicité",
+    "hero_trust_account": "Sans compte obligatoire",
+    "hero_trust_local": "Base locale",
+    "hero_trust_license": "GPL-3.0",
+    "hero_explore": "Explorer les 14 écrans",
+    "hero_stage_hint": "Touchez un écran pour l’agrandir · Suit le thème clair ou sombre",
+    "training_kicker": "Système d’entraînement",
+    "training_heading": "Plans structurés. Saisie rapide. Progression claire.",
+    "training_intro": "Du programme hebdomadaire à chaque série d’échauffement, de travail ou à l’échec — avec un catalogue hors ligne de plus de 400 exercices, cartes musculaires et records personnels.",
+    "training_docs_link": "Guide des plans d’entraînement",
+    "training_1rm_link": "Modèle 1RM estimé",
+    "intel_intro": "Capturez vos repas en quelques secondes, vérifiez chaque correspondance avant l’enregistrement ou discutez avec l’assistant IA local — sur l’appareil avec Apple Foundation Models ou avec votre propre clé API.",
+    "ai_step_1": "1 · Capturer",
+    "ai_step_2": "2 · Vérifier",
+    "ai_step_3": "3 · Demander & ébaucher",
+    "ai_chip_apple": "Apple Foundation Models (sur l’appareil, iOS 26+)",
+    "ai_chip_byok": "BYOK : OpenAI · Gemini · Claude · Mistral · Grok · DeepSeek",
+    "ai_chip_local": "Ollama & points de terminaison compatibles OpenAI",
+    "ai_chip_review": "Vérification avant enregistrement",
+    "ai_assistant_docs_link": "Guide de l’assistant IA",
+    "analytics_kicker": "Nutrition & analyses",
+    "analytics_heading": "Estimations guidées par les tendances. Vos objectifs restent les vôtres.",
+    "analytics_intro": "Reliez vos apports quotidiens aux courbes de poids lissées, aux revues hebdomadaires et à votre volume d’entraînement — tout est calculé localement.",
+    "analytics_tdee_link": "Fonctionnement de l’estimation",
+    "recovery_kicker": "Récupération & sommeil",
+    "recovery_heading": "Entraînez-vous dur. Lisez votre fraîcheur.",
+    "recovery_copy": "Associez les cartes de récupération musculaire au score Sleep Health Score (durée, continuité, phases, horaire et régularité) — synchronisé en option avec Apple Santé ou Health Connect.",
+    "recovery_b1": "Modèle de charge résiduelle par série appliqué aux muscles avant et arrière.",
+    "recovery_b2": "Chronologie des phases (Éveil, REM, Léger, Profond), objectif et fréquence cardiaque nocturne.",
+    "recovery_b3": "Heuristiques non cliniques — jamais un diagnostic médical.",
+    "recovery_model_link": "Modèle de récupération",
+    "sleep_model_link": "Moteur de score du sommeil",
+    "priv_c2_copy": "Sauvegardes, exports chiffrés, partage JSON et imports CSV rendent vos données portables sans compte hébergé.",
+    "show_kicker": "Galerie complète",
+    "show_heading": "Chaque écran, clair ou sombre.",
+    "show_note": "Filtrez par catégorie, parcourez les 14 écrans iOS ou touchez un téléphone pour l’afficher en plein écran. Changez le thème en haut pour basculer entre les modes clair et sombre.",
+    "show_c3_title": "Vérification de repas IA",
+    "filter_group_label": "Filtrer les captures par catégorie",
+    "filter_all": "Tout (14)",
+    "filter_training": "Entraînement (3)",
+    "filter_ai": "IA & nutrition (5)",
+    "filter_health": "Santé & stats (4)",
+    "filter_core": "Journal & données (2)",
+    "carousel_controls_label": "Contrôles du carrousel",
+    "carousel_prev": "Capture précédente",
+    "carousel_next": "Capture suivante",
+    "lightbox_close": "Fermer l’aperçu",
+    "lightbox_theme_toggle": "Basculer la capture claire/sombre",
+    "cat_core": "Journal & données",
+    "cat_training": "Entraînement",
+    "cat_ai": "IA & nutrition",
+    "cat_health": "Santé & stats",
+    "slide_of": "{current} sur {total}",
+    "filter_announced": "{count} captures affichées",
+    "open_diary": "Agrandir le journal quotidien",
+    "open_training_plan": "Agrandir le plan d’entraînement",
+    "open_running_workout": "Agrandir la séance en direct",
+    "open_exercise_details": "Agrandir la fiche d’exercice",
+    "open_ai_meal_capture": "Agrandir le scanner IA",
+    "open_ai": "Agrandir la vérification de repas IA",
+    "open_ai_assistant": "Agrandir l’assistant IA",
+    "open_nutrition": "Agrandir la vue nutritionnelle",
+    "open_weekly_goal_review": "Agrandir la revue hebdomadaire",
+    "open_statistics_dashboard": "Agrandir le tableau des statistiques",
+    "open_recovery": "Agrandir le suivi de récupération",
+    "open_sleep_analysis": "Agrandir l’analyse du sommeil",
+    "open_measurements": "Agrandir les mensurations",
+    "open_data": "Agrandir le centre de données",
+    "shot_diary_alt": "Tableau de bord du journal quotidien Train Libre.",
+    "shot_training_plan_title": "Plan d’entraînement",
+    "shot_training_plan_copy": "Programmes hebdomadaires et séquences flexibles avec jours de repos et lancement rapide.",
+    "shot_training_plan_alt": "Plan d’entraînement hebdomadaire Push/Pull/Legs dans Train Libre.",
+    "shot_running_workout_alt": "Écran de séance en direct Train Libre avec séries, RPE et minuteur de repos.",
+    "shot_exercise_details_title": "Détails de l’exercice",
+    "shot_exercise_details_copy": "Muscles principaux et secondaires, tags d’équipement, 1RM estimé et records par plage de répétitions.",
+    "shot_exercise_details_alt": "Fiche d’exercice Train Libre avec carte musculaire et records personnels.",
+    "shot_ai_meal_capture_title": "Scanner de repas IA",
+    "shot_ai_meal_capture_copy": "Prenez une ou plusieurs photos, dictez, décrivez par texte ou scannez un code-barres depuis la même caméra.",
+    "shot_ai_meal_capture_alt": "Caméra du scanner de repas IA Train Libre avec code-barres, micro et texte.",
+    "shot_ai_alt": "Vérification de repas IA Train Libre avec photo, calories, macros et ingrédients.",
+    "shot_ai_assistant_title": "Assistant IA",
+    "shot_ai_assistant_copy": "Historique local, journalisation de repas décrits et brouillons de routines, plans ou recettes à valider.",
+    "shot_ai_assistant_alt": "Conversation avec l’assistant IA Train Libre proposant une séance aux haltères.",
+    "shot_nutrition_title": "Vue nutritionnelle",
+    "shot_nutrition_copy": "Suivez votre objectif de poids actif et votre tendance lissée par rapport à la cible.",
+    "shot_nutrition_alt": "Vue nutritionnelle Train Libre avec progression d’objectif de poids.",
+    "shot_weekly_goal_review_title": "Revue hebdomadaire",
+    "shot_weekly_goal_review_copy": "Comparez le rythme prévu à la tendance et choisissez d’appliquer ou non la proposition.",
+    "shot_weekly_goal_review_alt": "Revue hebdomadaire des objectifs nutritionnels dans Train Libre.",
+    "shot_statistics_dashboard_title": "Tableau des statistiques",
+    "shot_statistics_dashboard_copy": "Séances totales, tonnage, moyenne calorique sur 30 jours et évolution du poids.",
+    "shot_statistics_dashboard_alt": "Tableau des statistiques Train Libre avec volume et graphique corps-nutrition.",
+    "shot_recovery_title": "Suivi de récupération",
+    "shot_recovery_copy": "Muscles en récupération, prêts et frais sur une carte anatomique.",
+    "shot_recovery_alt": "Carte thermique de récupération musculaire dans Train Libre.",
+    "shot_sleep_analysis_title": "Analyse du sommeil",
+    "shot_sleep_analysis_copy": "Score SHS v3, phases de sommeil, objectif et fréquence cardiaque nocturne.",
+    "shot_sleep_analysis_alt": "Analyse du sommeil Train Libre avec score de 82 et chronologie des phases.",
+    "shot_measurements_title": "Mensurations",
+    "shot_measurements_copy": "Suivez poids et mensurations sur 3M, 6M et MAX avec tendance lissée.",
+    "shot_measurements_alt": "Suivi du poids sur 6 mois dans Train Libre.",
+    "shot_data_title": "Centre de données",
+    "shot_data_copy": "Sauvegardes chiffrées, partage JSON, sauvegarde iCloud optionnelle et suppression locale complète.",
+    "shot_data_alt": "Centre de données Train Libre avec sauvegardes chiffrées et import JSON."
+  },
+  "it": {
+    "shot_running_workout_title": "Allenamento live",
+    "shot_running_workout_copy": "Serie di riscaldamento, lavoro e cedimento con RPE, timer di recupero, note e volume.",
+    "shot_ai_title": "Revisione pasti IA",
+    "shot_ai_copy": "Controlla alimenti abbinati, grammi e macro e modifica ogni voce prima di salvare.",
+
+    "nav_training": "Allenamento",
+    "nav_analytics": "Analisi",
+    "nav_recovery": "Recupero",
+    "nav_guidance": "IA e modelli",
+    "nav_menu_open": "Apri menu di navigazione",
+    "nav_menu_close": "Chiudi menu di navigazione",
+    "nav_menu_title": "Navigazione",
+    "hero_eyebrow": "Open source · Offline-first · iOS e Android",
+    "hero_trust_ads": "Nessuna pubblicità",
+    "hero_trust_account": "Nessun account obbligatorio",
+    "hero_trust_local": "Database locale",
+    "hero_trust_license": "GPL-3.0",
+    "hero_explore": "Esplora tutte le 14 schermate",
+    "hero_stage_hint": "Tocca una schermata per ingrandirla · Segue il tema chiaro o scuro",
+    "training_kicker": "Sistema di allenamento",
+    "training_heading": "Piani strutturati. Registrazione rapida. Progressione chiara.",
+    "training_intro": "Dalla scheda settimanale a ogni serie di riscaldamento, lavoro o cedimento — con un catalogo offline di oltre 400 esercizi, mappe muscolari e record personali.",
+    "training_docs_link": "Guida ai piani di allenamento",
+    "training_1rm_link": "Modello 1RM stimato",
+    "intel_intro": "Acquisisci i pasti in pochi secondi, verifica ogni corrispondenza prima di salvare o chatta con l’assistente IA locale — sul dispositivo con Apple Foundation Models o con la tua chiave API.",
+    "ai_step_1": "1 · Acquisisci",
+    "ai_step_2": "2 · Verifica",
+    "ai_step_3": "3 · Chiedi e crea",
+    "ai_chip_apple": "Apple Foundation Models (sul dispositivo, iOS 26+)",
+    "ai_chip_byok": "BYOK: OpenAI · Gemini · Claude · Mistral · Grok · DeepSeek",
+    "ai_chip_local": "Ollama ed endpoint compatibili OpenAI",
+    "ai_chip_review": "Revisione prima del salvataggio",
+    "ai_assistant_docs_link": "Guida all’assistente IA",
+    "analytics_kicker": "Nutrizione e analisi",
+    "analytics_heading": "Stime guidate dai trend. Gli obiettivi restano tuoi.",
+    "analytics_intro": "Collega l’assunzione giornaliera al trend del peso smussato, alle revisioni settimanali e al volume di allenamento — tutto calcolato in locale.",
+    "analytics_tdee_link": "Come funziona la stima",
+    "recovery_kicker": "Recupero e sonno",
+    "recovery_heading": "Allenati intensamente. Leggi chiaramente il recupero.",
+    "recovery_copy": "Abbina le mappe muscolari basate sulle serie allo Sleep Health Score su durata, continuità, fasi, orario e regolarità — sincronizzato opzionalmente con Apple Salute o Health Connect.",
+    "recovery_b1": "Modello di carico residuo per serie mappato su gruppi muscolari anteriori e posteriori.",
+    "recovery_b2": "Cronologia delle fasi (Sveglio, REM, Leggero, Profondo) con obiettivo e frequenza cardiaca notturna.",
+    "recovery_b3": "Euristiche non cliniche — mai una diagnosi medica.",
+    "recovery_model_link": "Modello di recupero muscolare",
+    "sleep_model_link": "Motore punteggio del sonno",
+    "priv_c2_copy": "Backup, esportazioni cifrate, condivisione JSON e importazione CSV rendono i dati portatili senza account cloud.",
+    "show_kicker": "Galleria completa",
+    "show_heading": "Ogni schermata, chiara o scura.",
+    "show_note": "Filtra per categoria, scorri tutte le 14 schermate iOS o tocca un telefono per ingrandirlo. Usa il selettore del tema in alto per passare tra modalità chiara e scura.",
+    "show_c3_title": "Revisione pasti IA",
+    "filter_group_label": "Filtra gli screenshot per categoria",
+    "filter_all": "Tutti (14)",
+    "filter_training": "Allenamento (3)",
+    "filter_ai": "IA e nutrizione (5)",
+    "filter_health": "Salute e statistiche (4)",
+    "filter_core": "Diario e dati (2)",
+    "carousel_controls_label": "Controlli carosello",
+    "carousel_prev": "Screenshot precedente",
+    "carousel_next": "Screenshot successivo",
+    "lightbox_close": "Chiudi anteprima",
+    "lightbox_theme_toggle": "Cambia screenshot chiaro/scuro",
+    "cat_core": "Diario e dati",
+    "cat_training": "Allenamento",
+    "cat_ai": "IA e nutrizione",
+    "cat_health": "Salute e statistiche",
+    "slide_of": "{current} di {total}",
+    "filter_announced": "{count} screenshot visualizzati",
+    "open_diary": "Ingrandisci diario quotidiano",
+    "open_training_plan": "Ingrandisci piano di allenamento",
+    "open_running_workout": "Ingrandisci allenamento live",
+    "open_exercise_details": "Ingrandisci dettagli esercizio",
+    "open_ai_meal_capture": "Ingrandisci scanner pasti IA",
+    "open_ai": "Ingrandisci revisione pasti IA",
+    "open_ai_assistant": "Ingrandisci assistente IA",
+    "open_nutrition": "Ingrandisci panoramica nutrizionale",
+    "open_weekly_goal_review": "Ingrandisci revisione settimanale",
+    "open_statistics_dashboard": "Ingrandisci dashboard statistiche",
+    "open_recovery": "Ingrandisci recupero muscolare",
+    "open_sleep_analysis": "Ingrandisci analisi del sonno",
+    "open_measurements": "Ingrandisci misurazioni",
+    "open_data": "Ingrandisci Centro dati",
+    "shot_diary_alt": "Dashboard del diario quotidiano Train Libre.",
+    "shot_training_plan_title": "Piano di allenamento",
+    "shot_training_plan_copy": "Split settimanali e sequenze flessibili con giorni di riposo e avvio rapido.",
+    "shot_training_plan_alt": "Piano settimanale Push/Pull/Legs in Train Libre.",
+    "shot_running_workout_alt": "Schermata di allenamento live Train Libre con serie, RPE e timer di recupero.",
+    "shot_exercise_details_title": "Dettagli esercizio",
+    "shot_exercise_details_copy": "Muscoli primari e secondari, attrezzatura, 1RM stimato e record per fascia di ripetizioni.",
+    "shot_exercise_details_alt": "Dettagli esercizio Train Libre con mappa muscolare e record personali.",
+    "shot_ai_meal_capture_title": "Scanner pasti IA",
+    "shot_ai_meal_capture_copy": "Scatta una o più foto, detta, scrivi o scansiona codici a barre dalla stessa fotocamera.",
+    "shot_ai_meal_capture_alt": "Fotocamera dello scanner pasti IA di Train Libre.",
+    "shot_ai_alt": "Revisione pasti IA di Train Libre con foto, calorie, macro e ingredienti.",
+    "shot_ai_assistant_title": "Assistente IA",
+    "shot_ai_assistant_copy": "Cronologia locale, registrazione pasti descritti e bozze di routine, piani e ricette da verificare.",
+    "shot_ai_assistant_alt": "Conversazione con l’assistente IA di Train Libre.",
+    "shot_nutrition_title": "Panoramica nutrizionale",
+    "shot_nutrition_copy": "Segui l’obiettivo di peso attivo e il trend smussato rispetto alla linea obiettivo.",
+    "shot_nutrition_alt": "Panoramica nutrizionale Train Libre con progresso obiettivo peso.",
+    "shot_weekly_goal_review_title": "Revisione settimanale",
+    "shot_weekly_goal_review_copy": "Confronta il ritmo previsto con il trend e decidi se applicare la modifica suggerita.",
+    "shot_weekly_goal_review_alt": "Revisione settimanale degli obiettivi nutrizionali in Train Libre.",
+    "shot_statistics_dashboard_title": "Dashboard statistiche",
+    "shot_statistics_dashboard_copy": "Allenamenti totali, volume, media calorica su 30 giorni e variazione di peso.",
+    "shot_statistics_dashboard_alt": "Dashboard statistiche di Train Libre con grafico corpo e nutrizione.",
+    "shot_recovery_title": "Tracker recupero",
+    "shot_recovery_copy": "Muscoli in recupero, pronti e freschi su una heatmap anatomica.",
+    "shot_recovery_alt": "Heatmap di recupero muscolare in Train Libre.",
+    "shot_sleep_analysis_title": "Analisi del sonno",
+    "shot_sleep_analysis_copy": "Punteggio SHS v3, fasi del sonno, obiettivo e frequenza cardiaca notturna.",
+    "shot_sleep_analysis_alt": "Analisi del sonno Train Libre con punteggio 82 e fasi del sonno.",
+    "shot_measurements_title": "Misurazioni corporee",
+    "shot_measurements_copy": "Registra peso e circonferenze su 3M, 6M e MAX con trend smussato.",
+    "shot_measurements_alt": "Storico del peso su 6 mesi in Train Libre.",
+    "shot_data_title": "Centro dati",
+    "shot_data_copy": "Backup cifrati, condivisione JSON, backup iCloud opzionale e cancellazione locale completa.",
+    "shot_data_alt": "Centro dati Train Libre con backup cifrati e importazione JSON."
+  },
+  "ja": {
+    "shot_running_workout_title": "ライブワークアウト",
+    "shot_running_workout_copy": "ウォームアップ・本番・限界セットをRPE、休憩タイマー、メモ、ボリューム付きで記録。",
+    "shot_ai_title": "AI食事レビュー",
+    "shot_ai_copy": "照合された食品・グラム数・マクロ合計を確認し、記録前に自由に編集できます。",
+
+    "nav_training": "トレーニング",
+    "nav_analytics": "分析",
+    "nav_recovery": "回復",
+    "nav_guidance": "AI・モデル",
+    "nav_menu_open": "ナビゲーションメニューを開く",
+    "nav_menu_close": "ナビゲーションメニューを閉じる",
+    "nav_menu_title": "ナビゲーション",
+    "hero_eyebrow": "オープンソース · オフラインファースト · iOS / Android",
+    "hero_trust_ads": "広告なし",
+    "hero_trust_account": "必須アカウントなし",
+    "hero_trust_local": "ローカルDB",
+    "hero_trust_license": "GPL-3.0",
+    "hero_explore": "全14画面を見る",
+    "hero_stage_hint": "画面をタップして拡大 · ライト／ダークテーマに連動",
+    "training_kicker": "トレーニング機能",
+    "training_heading": "計画されたプラン。素早い記録。明確な成長。",
+    "training_intro": "週間分割プランからウォームアップ・本番・限界セットまで。解剖図と自己ベスト付きの400種類以上のオフライン種目カタログを搭載。",
+    "training_docs_link": "トレーニングプランガイド",
+    "training_1rm_link": "推定1RMモデル",
+    "intel_intro": "食事を数秒でキャプチャし、保存前に照合結果を確認。Apple Foundation Modelsのオンデバイス実行や自身のAPIキーで、ローカル履歴付きAIアシスタントも利用できます。",
+    "ai_step_1": "1 · キャプチャ",
+    "ai_step_2": "2 · 確認・編集",
+    "ai_step_3": "3 · 質問・下書き",
+    "ai_chip_apple": "Apple Foundation Models（オンデバイス、iOS 26+）",
+    "ai_chip_byok": "BYOK: OpenAI · Gemini · Claude · Mistral · Grok · DeepSeek",
+    "ai_chip_local": "Ollama・OpenAI互換エンドポイント",
+    "ai_chip_review": "保存前に確認",
+    "ai_assistant_docs_link": "AIアシスタントガイド",
+    "analytics_kicker": "栄養と分析",
+    "analytics_heading": "傾向に基づく推定。目標はあなた次第。",
+    "analytics_intro": "日々の摂取量と平滑化した体重推移、週次目標レビュー、トレーニング量をデバイス上でローカル計算して結びつけます。",
+    "analytics_tdee_link": "維持カロリー推定の仕組み",
+    "recovery_kicker": "回復と睡眠",
+    "recovery_heading": "ハードに鍛え、コンディションを明確に把握。",
+    "recovery_copy": "セットベースの筋回復ヒートマップと、時間・連続性・睡眠段階・タイミング・規則性を統合したSleep Health Scoreを組み合わせ。Apple Health / Health Connect連携にも対応。",
+    "recovery_b1": "前後面の筋群にマッピングされた負荷・努力度考慮の残留負荷モデル。",
+    "recovery_b2": "睡眠段階タイムライン（覚醒・REM・浅い・深い）、目標達成率、夜間心拍数。",
+    "recovery_b3": "非臨床的なトレーニング指標であり、医学的診断ではありません。",
+    "recovery_model_link": "筋回復モデル",
+    "sleep_model_link": "睡眠スコアエンジン",
+    "priv_c2_copy": "暗号化バックアップ、JSON共有、CSVインポートにより、クラウドアカウントなしでデータを持ち運べます。",
+    "show_kicker": "全アプリギャラリー",
+    "show_heading": "すべての画面を、ライトでもダークでも。",
+    "show_note": "カテゴリで絞り込み、刷新された全14のiOS画面をスワイプまたはクリックして拡大表示できます。上部のテーマ切替で全スクリーンショットが切り替わります。",
+    "show_c3_title": "AI食事レビュー",
+    "filter_group_label": "カテゴリでスクリーンショットを絞り込む",
+    "filter_all": "すべて (14)",
+    "filter_training": "トレーニング (3)",
+    "filter_ai": "AI・栄養 (5)",
+    "filter_health": "健康・統計 (4)",
+    "filter_core": "記録・データ (2)",
+    "carousel_controls_label": "カルーセル操作",
+    "carousel_prev": "前のスクリーンショット",
+    "carousel_next": "次のスクリーンショット",
+    "lightbox_close": "プレビューを閉じる",
+    "lightbox_theme_toggle": "ライト／ダーク表示を切り替え",
+    "cat_core": "記録・データ",
+    "cat_training": "トレーニング",
+    "cat_ai": "AI・栄養",
+    "cat_health": "健康・統計",
+    "slide_of": "{current} / {total}",
+    "filter_announced": "{count}件のスクリーンショットを表示中",
+    "open_diary": "デイリーダイアリーを拡大",
+    "open_training_plan": "トレーニングプランを拡大",
+    "open_running_workout": "ライブワークアウトを拡大",
+    "open_exercise_details": "種目詳細を拡大",
+    "open_ai_meal_capture": "AI食事スキャナーを拡大",
+    "open_ai": "AI食事レビューを拡大",
+    "open_ai_assistant": "AIアシスタントを拡大",
+    "open_nutrition": "栄養概要を拡大",
+    "open_weekly_goal_review": "週次目標レビューを拡大",
+    "open_statistics_dashboard": "統計ダッシュボードを拡大",
+    "open_recovery": "回復トラッカーを拡大",
+    "open_sleep_analysis": "睡眠分析を拡大",
+    "open_measurements": "身体測定を拡大",
+    "open_data": "データハブを拡大",
+    "shot_diary_alt": "Train Libreのデイリーダイアリー画面。",
+    "shot_training_plan_title": "トレーニングプラン",
+    "shot_training_plan_copy": "休養日とワンタップ開始を備えた週間分割プラン・柔軟なシーケンス。",
+    "shot_training_plan_alt": "Train Libreの週間トレーニングプラン画面。",
+    "shot_running_workout_alt": "Train Libreのライブワークアウト画面。",
+    "shot_exercise_details_title": "種目詳細",
+    "shot_exercise_details_copy": "主要・補助筋マップ、器具タグ、推定1RM、レップ帯別自己ベスト。",
+    "shot_exercise_details_alt": "Train Libreの種目詳細画面。",
+    "shot_ai_meal_capture_title": "AI食事スキャナー",
+    "shot_ai_meal_capture_copy": "複数写真、音声入力、テキスト、バーコード読み取りを同じカメラ画面から。",
+    "shot_ai_meal_capture_alt": "Train LibreのAI食事スキャナーカメラ画面。",
+    "shot_ai_alt": "Train LibreのAI食事レビュー画面。",
+    "shot_ai_assistant_title": "AIアシスタント",
+    "shot_ai_assistant_copy": "ローカル履歴を参照し、食事記録やルーティン・プラン・レシピの確認可能な下書きを作成。",
+    "shot_ai_assistant_alt": "Train LibreのAIアシスタント会話画面。",
+    "shot_nutrition_title": "栄養概要",
+    "shot_nutrition_copy": "目標体重・開始値・平滑化トレンドを目標ラインと並べて追跡。",
+    "shot_nutrition_alt": "Train Libreの栄養概要画面。",
+    "shot_weekly_goal_review_title": "週次目標レビュー",
+    "shot_weekly_goal_review_copy": "計画ペースとトレンドを比較し、提案カロリーを適用するか自分で選択。",
+    "shot_weekly_goal_review_alt": "Train Libreの週次目標レビュー画面。",
+    "shot_statistics_dashboard_title": "統計ダッシュボード",
+    "shot_statistics_dashboard_copy": "総ワークアウト数、総負荷量、30日平均カロリー、体重変化をまとめて表示。",
+    "shot_statistics_dashboard_alt": "Train Libreの統計ダッシュボード画面。",
+    "shot_recovery_title": "回復トラッカー",
+    "shot_recovery_copy": "回復中・準備完了・フレッシュな筋群をヒートマップで可視化。",
+    "shot_recovery_alt": "Train Libreの筋回復ヒートマップ画面。",
+    "shot_sleep_analysis_title": "睡眠分析",
+    "shot_sleep_analysis_copy": "SHS v3スコア、睡眠段階タイムライン、目標達成度、夜間心拍数。",
+    "shot_sleep_analysis_alt": "Train Libreの睡眠分析画面。",
+    "shot_measurements_title": "身体測定",
+    "shot_measurements_copy": "3M・6M・MAX期間で体重や周囲径をトレンド平滑化付きで記録。",
+    "shot_measurements_alt": "Train Libreの身体測定トレンド画面。",
+    "shot_data_title": "データハブ",
+    "shot_data_copy": "暗号化バックアップ、JSON共有、任意のiCloud自動バックアップ、完全ローカル削除。",
+    "shot_data_alt": "Train Libreのデータハブ画面。"
+  }
+};
+  Object.entries(EXTRA_TRANSLATIONS).forEach(([lang, dict]) => {
+    if (TRANSLATIONS[lang]) Object.assign(TRANSLATIONS[lang], dict);
+  });
+
+  const SHOT_META = [
+    { id: "diary", category: "core", titleKey: "show_c1_title", copyKey: "show_c1_copy", altKey: "shot_diary_alt", catKey: "cat_core" },
+    { id: "training_plan", category: "training", titleKey: "shot_training_plan_title", copyKey: "shot_training_plan_copy", altKey: "shot_training_plan_alt", catKey: "cat_training" },
+    { id: "running_workout", category: "training", titleKey: "show_c2_title", copyKey: "show_c2_copy", altKey: "shot_running_workout_alt", catKey: "cat_training" },
+    { id: "exercise_details", category: "training", titleKey: "shot_exercise_details_title", copyKey: "shot_exercise_details_copy", altKey: "shot_exercise_details_alt", catKey: "cat_training" },
+    { id: "ai_meal_capture", category: "ai", titleKey: "shot_ai_meal_capture_title", copyKey: "shot_ai_meal_capture_copy", altKey: "shot_ai_meal_capture_alt", catKey: "cat_ai" },
+    { id: "ai", category: "ai", titleKey: "show_c3_title", copyKey: "show_c3_copy", altKey: "shot_ai_alt", catKey: "cat_ai" },
+    { id: "ai_assistant", category: "ai", titleKey: "shot_ai_assistant_title", copyKey: "shot_ai_assistant_copy", altKey: "shot_ai_assistant_alt", catKey: "cat_ai" },
+    { id: "nutrition", category: "ai", titleKey: "shot_nutrition_title", copyKey: "shot_nutrition_copy", altKey: "shot_nutrition_alt", catKey: "cat_ai" },
+    { id: "weekly_goal_review", category: "ai", titleKey: "show_c4_title", copyKey: "show_c4_copy", altKey: "show_c4_alt", catKey: "cat_ai" },
+    { id: "statistics_dashboard", category: "health", titleKey: "shot_statistics_dashboard_title", copyKey: "shot_statistics_dashboard_copy", altKey: "shot_statistics_dashboard_alt", catKey: "cat_health" },
+    { id: "recovery", category: "health", titleKey: "shot_recovery_title", copyKey: "shot_recovery_copy", altKey: "shot_recovery_alt", catKey: "cat_health" },
+    { id: "sleep_analysis", category: "health", titleKey: "shot_sleep_analysis_title", copyKey: "shot_sleep_analysis_copy", altKey: "shot_sleep_analysis_alt", catKey: "cat_health" },
+    { id: "measurements", category: "health", titleKey: "shot_measurements_title", copyKey: "shot_measurements_copy", altKey: "shot_measurements_alt", catKey: "cat_health" },
+    { id: "data", category: "core", titleKey: "shot_data_title", copyKey: "shot_data_copy", altKey: "shot_data_alt", catKey: "cat_core" },
+  ];
+
+  const getLang = () => {
+    const stored = document.documentElement.getAttribute("lang") || localStorage.getItem("lang");
+    if (stored && TRANSLATIONS[stored]) return stored;
+    const nav = navigator.language || "en";
+    if (nav.startsWith("de")) return "de";
+    if (nav.startsWith("fr")) return "fr";
+    if (nav.startsWith("it")) return "it";
+    if (nav.startsWith("ja")) return "ja";
+    return "en";
+  };
+
+  const t = (key, vars = {}) => {
+    const lang = getLang();
+    let str = (TRANSLATIONS[lang] && TRANSLATIONS[lang][key]) || (TRANSLATIONS.en && TRANSLATIONS.en[key]) || key;
+    Object.entries(vars).forEach(([k, v]) => {
+      str = str.replaceAll(`{${k}}`, String(v));
+    });
+    return str;
+  };
+
+  const screenshotPath = (shotId) => {
+    const currentTheme = document.documentElement.getAttribute("data-theme") || "dark";
+    const langFolder = getLang() === "de" ? "de-DE" : "en-US";
+    return `assets/screenshots/iOS/${langFolder}/${currentTheme}/iOS_${currentTheme}_${shotId}.webp`;
+  };
+
+  let activeLightboxList = SHOT_META.map((s) => s.id);
+  let activeLightboxIndex = 0;
+
+  const renderLightbox = () => {
+    const dialog = document.getElementById("screenshot-lightbox");
+    if (!dialog) return;
+    const shotId = activeLightboxList[activeLightboxIndex];
+    const meta = SHOT_META.find((s) => s.id === shotId) || SHOT_META[0];
+    const img = document.getElementById("lightbox-img");
+    const title = document.getElementById("lightbox-title");
+    const desc = document.getElementById("lightbox-desc");
+    const counter = document.getElementById("lightbox-counter");
+    const cat = document.getElementById("lightbox-category");
+    if (img) {
+      img.setAttribute("data-screenshot", meta.id);
+      img.src = screenshotPath(meta.id);
+      img.alt = t(meta.altKey);
+    }
+    if (title) title.textContent = t(meta.titleKey);
+    if (desc) desc.textContent = t(meta.copyKey);
+    if (counter) counter.textContent = `${activeLightboxIndex + 1} / ${activeLightboxList.length}`;
+    if (cat) cat.textContent = t(meta.catKey);
+  };
+
   // Theme logic
   const updateScreenshots = () => {
-    const currentTheme = document.documentElement.getAttribute("data-theme") || "dark";
-    const currentLang = document.documentElement.getAttribute("lang") || localStorage.getItem("lang") || (navigator.language.startsWith("de") ? "de" : (navigator.language.startsWith("fr") ? "fr" : (navigator.language.startsWith("it") ? "it" : (navigator.language.startsWith("ja") ? "ja" : "en"))));
-    const langMap = {
-      de: "de-DE",
-      fr: "en-US",
-      it: "en-US",
-      ja: "en-US"
-    };
-    const langFolder = langMap[currentLang] || "en-US";
-
     document.querySelectorAll("img").forEach((img) => {
-      if (img.src.includes("assets/screenshots/iOS/")) {
-        const filenameMatch = img.src.match(/iOS_(dark|light)_(.+)$/);
-        if (filenameMatch) {
-          const baseName = filenameMatch[2]; // e.g. "diary.webp"
-          img.src = `assets/screenshots/iOS/${langFolder}/${currentTheme}/iOS_${currentTheme}_${baseName}`;
-        }
+      const shotId = img.getAttribute("data-screenshot");
+      if (shotId) {
+        img.src = screenshotPath(shotId);
+        return;
+      }
+      const rawSrc = img.getAttribute("src") || "";
+      if (rawSrc.includes("assets/screenshots/iOS/")) {
+        const match = rawSrc.match(/iOS_(?:dark|light)_(.+)\.webp$/);
+        if (match) img.src = screenshotPath(match[1]);
       }
     });
+    const lightbox = document.getElementById("screenshot-lightbox");
+    if (lightbox && lightbox.open) renderLightbox();
   };
 
   const updateTheme = (theme) => {
@@ -1229,60 +1888,249 @@
 
   const initTheme = () => {
     const themeToggle = document.getElementById("theme-toggle");
+    const lightboxToggle = document.getElementById("lightbox-theme-toggle");
     const currentTheme = localStorage.getItem("theme") || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
     updateTheme(currentTheme);
 
-    if (themeToggle) {
-      // Remove old listeners to avoid multiple attachments
-      const newToggle = themeToggle.cloneNode(true);
-      themeToggle.parentNode.replaceChild(newToggle, themeToggle);
+    const handleToggle = () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      updateTheme(next);
+    };
 
-      newToggle.addEventListener("click", () => {
-        const theme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        updateTheme(theme);
+    if (themeToggle) {
+      const fresh = themeToggle.cloneNode(true);
+      themeToggle.parentNode.replaceChild(fresh, themeToggle);
+      fresh.addEventListener("click", handleToggle);
+    }
+    if (lightboxToggle) {
+      lightboxToggle.addEventListener("click", handleToggle);
+    }
+  };
+
+  // Gallery / Carousel state
+  let currentFilter = "all";
+  let lastSettledSlideIndex = 0;
+
+  const getVisibleSlides = () => {
+    const track = document.getElementById("showcase-track");
+    if (!track) return [];
+    return Array.from(track.querySelectorAll(".showcase-phone")).filter((el) => !el.hidden);
+  };
+
+  const updateSlideLabels = () => {
+    const slides = getVisibleSlides();
+    const total = slides.length;
+    slides.forEach((slide, idx) => {
+      slide.setAttribute("aria-label", t("slide_of", { current: idx + 1, total }));
+    });
+  };
+
+  const getNearestSlideIndex = (track, slides) => {
+    if (!slides.length) return 0;
+    const trackLeft = track.scrollLeft;
+    let bestIdx = 0;
+    let bestDist = Infinity;
+    slides.forEach((slide, idx) => {
+      const dist = Math.abs(slide.offsetLeft - track.offsetLeft - trackLeft);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = idx;
+      }
+    });
+    return bestIdx;
+  };
+
+  const updateCarouselButtons = (announce = false) => {
+    const track = document.getElementById("showcase-track");
+    const prevBtn = document.getElementById("carousel-prev");
+    const nextBtn = document.getElementById("carousel-next");
+    const status = document.getElementById("carousel-status");
+    if (!track || !prevBtn || !nextBtn) return;
+
+    const slides = getVisibleSlides();
+    const atStart = track.scrollLeft <= 4;
+    const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    const idx = getNearestSlideIndex(track, slides);
+
+    const prevWasFocused = document.activeElement === prevBtn;
+    const nextWasFocused = document.activeElement === nextBtn;
+
+    prevBtn.disabled = atStart;
+    nextBtn.disabled = atEnd;
+
+    if (prevBtn.disabled && prevWasFocused && !nextBtn.disabled) nextBtn.focus();
+    if (nextBtn.disabled && nextWasFocused && !prevBtn.disabled) prevBtn.focus();
+
+    if (announce && status && slides.length && idx !== lastSettledSlideIndex) {
+      status.textContent = t("slide_of", { current: idx + 1, total: slides.length });
+    }
+    lastSettledSlideIndex = idx;
+  };
+
+  const initGallery = () => {
+    const track = document.getElementById("showcase-track");
+    const prevBtn = document.getElementById("carousel-prev");
+    const nextBtn = document.getElementById("carousel-next");
+    const filterButtons = document.querySelectorAll(".filter-pill");
+    const status = document.getElementById("carousel-status");
+    if (!track) return;
+
+    const scrollBehavior = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.getAttribute("data-filter") || "all";
+        currentFilter = filter;
+        filterButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        track.querySelectorAll(".showcase-phone").forEach((slide) => {
+          const cat = slide.getAttribute("data-category");
+          slide.hidden = !(filter === "all" || cat === filter);
+        });
+        updateSlideLabels();
+        lastSettledSlideIndex = 0;
+        track.scrollTo({ left: 0, behavior: scrollBehavior() });
+        updateCarouselButtons(false);
+        if (status) {
+          status.textContent = t("filter_announced", { count: getVisibleSlides().length });
+        }
+      });
+    });
+
+    const step = (dir) => {
+      const slides = getVisibleSlides();
+      if (!slides.length) return;
+      const cur = getNearestSlideIndex(track, slides);
+      const targetIdx = Math.max(0, Math.min(slides.length - 1, cur + dir));
+      const targetLeft = slides[targetIdx].offsetLeft - track.offsetLeft;
+      track.scrollTo({ left: targetLeft, behavior: scrollBehavior() });
+    };
+
+    if (prevBtn) prevBtn.addEventListener("click", () => step(-1));
+    if (nextBtn) nextBtn.addEventListener("click", () => step(1));
+
+    if ("onscrollend" in window) {
+      track.addEventListener("scrollend", () => updateCarouselButtons(true), { passive: true });
+    } else {
+      let timer;
+      track.addEventListener("scroll", () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => updateCarouselButtons(true), 120);
+      }, { passive: true });
+    }
+
+    window.addEventListener("resize", () => updateCarouselButtons(false), { passive: true });
+    updateSlideLabels();
+    updateCarouselButtons(false);
+  };
+
+  // Native <dialog> closedby fallback for browsers without native support (e.g. Safari)
+  const wireDialogClosedByFallback = (dialog) => {
+    if (!dialog || "closedBy" in HTMLDialogElement.prototype) return;
+    const isOutside = (e) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    dialog.addEventListener("pointerdown", (e) => {
+      pressedOutside = isOutside(e);
+    });
+    dialog.addEventListener("pointerup", (e) => {
+      if (pressedOutside && isOutside(e)) dialog.close();
+      pressedOutside = false;
+    });
+  };
+
+  const initDialogs = () => {
+    const mobileDialog = document.getElementById("mobile-nav-dialog");
+    const mobileToggle = document.getElementById("mobile-nav-toggle");
+    if (mobileDialog && mobileToggle) {
+      wireDialogClosedByFallback(mobileDialog);
+      mobileToggle.addEventListener("click", () => mobileDialog.showModal());
+      mobileDialog.addEventListener("close", () => { mobileDialog.returnValue = ""; });
+      mobileDialog.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => mobileDialog.close());
       });
     }
+
+    const lightbox = document.getElementById("screenshot-lightbox");
+    if (!lightbox) return;
+    wireDialogClosedByFallback(lightbox);
+    lightbox.addEventListener("close", () => { lightbox.returnValue = ""; });
+
+    const prevBtn = document.getElementById("lightbox-prev");
+    const nextBtn = document.getElementById("lightbox-next");
+    const navigate = (delta) => {
+      if (!activeLightboxList.length) return;
+      activeLightboxIndex = (activeLightboxIndex + delta + activeLightboxList.length) % activeLightboxList.length;
+      renderLightbox();
+    };
+    if (prevBtn) prevBtn.addEventListener("click", () => navigate(-1));
+    if (nextBtn) nextBtn.addEventListener("click", () => navigate(1));
+
+    lightbox.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        navigate(-1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        navigate(1);
+      }
+    });
+
+    document.querySelectorAll("[data-lightbox-open]").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const shotId = trigger.getAttribute("data-lightbox-open");
+        const inGallery = Boolean(trigger.closest("#showcase-track"));
+        if (inGallery && currentFilter !== "all") {
+          activeLightboxList = getVisibleSlides().map((el) => el.getAttribute("data-shot")).filter(Boolean);
+        } else {
+          activeLightboxList = SHOT_META.map((s) => s.id);
+        }
+        const idx = activeLightboxList.indexOf(shotId);
+        activeLightboxIndex = idx >= 0 ? idx : 0;
+        renderLightbox();
+        lightbox.showModal();
+      });
+    });
   };
 
   // Language logic
   const updateTranslations = (lang) => {
-    document.querySelectorAll("[data-i18n]").forEach(el => {
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
       const val = TRANSLATIONS[lang] ? TRANSLATIONS[lang][key] : null;
       if (val) {
-        // Use innerHTML if the content contains HTML tags
-        if (val.includes('<')) {
+        if (val.includes("<")) {
           el.innerHTML = val;
         } else {
           el.textContent = val;
         }
       }
     });
-    document.querySelectorAll("[data-i18n-alt]").forEach(el => {
+    document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
       const key = el.getAttribute("data-i18n-alt");
       const value = TRANSLATIONS[lang] ? TRANSLATIONS[lang][key] : null;
       if (value) el.setAttribute("alt", value);
     });
-    document.querySelectorAll("[data-i18n-aria-label]").forEach(el => {
+    document.querySelectorAll("[data-i18n-aria-label]").forEach((el) => {
       const key = el.getAttribute("data-i18n-aria-label");
       const value = TRANSLATIONS[lang] ? TRANSLATIONS[lang][key] : null;
       if (value) el.setAttribute("aria-label", value);
     });
     document.documentElement.setAttribute("lang", lang);
     updateScreenshots();
+    updateSlideLabels();
 
-    // Re-render KaTeX math elements after translation updates
     if (typeof renderMathInElement === "function") {
       renderMathInElement(document.body, {
         delimiters: [
-          { left: '$$', right: '$$', display: true },
-          { left: '$', right: '$', display: false }
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false }
         ],
         throwOnError: false
       });
     }
 
-    // Expose language change event to dynamic pages
     document.dispatchEvent(new CustomEvent("langChanged", { detail: { lang } }));
   };
 
@@ -1292,17 +2140,12 @@
     const menu = dropdown?.querySelector(".dropdown-menu");
     const items = dropdown?.querySelectorAll(".dropdown-item");
 
-    let currentLang = localStorage.getItem("lang") || (navigator.language.startsWith("de") ? "de" : (navigator.language.startsWith("fr") ? "fr" : (navigator.language.startsWith("it") ? "it" : (navigator.language.startsWith("ja") ? "ja" : "en"))));
+    let currentLang = getLang();
     updateTranslations(currentLang);
 
-    // Update active state in menu
     const updateActiveState = (lang) => {
-      items?.forEach(item => {
-        if (item.dataset.lang === lang) {
-          item.classList.add("is-active");
-        } else {
-          item.classList.remove("is-active");
-        }
+      items?.forEach((item) => {
+        item.classList.toggle("is-active", item.dataset.lang === lang);
       });
     };
 
@@ -1312,19 +2155,14 @@
       toggleBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         const isOpen = menu.classList.contains("is-open");
-        if (isOpen) {
-          menu.classList.remove("is-open");
-          toggleBtn.setAttribute("aria-expanded", "false");
-        } else {
-          menu.classList.add("is-open");
-          toggleBtn.setAttribute("aria-expanded", "true");
-        }
+        menu.classList.toggle("is-open", !isOpen);
+        toggleBtn.setAttribute("aria-expanded", String(!isOpen));
       });
 
-      items?.forEach(item => {
+      items?.forEach((item) => {
         item.addEventListener("click", () => {
           const lang = item.dataset.lang;
-          if (lang !== currentLang) {
+          if (lang && lang !== currentLang) {
             currentLang = lang;
             updateTranslations(currentLang);
             localStorage.setItem("lang", currentLang);
@@ -1342,32 +2180,27 @@
     }
   };
 
-  // Reveal logic (Now snappy/instant)
   const initReveal = () => {
-    const revealTargets = document.querySelectorAll(".reveal");
-    revealTargets.forEach((target) => target.classList.add("is-visible"));
+    document.querySelectorAll(".reveal").forEach((target) => target.classList.add("is-visible"));
   };
 
-  // Centralized dynamic links routing
   const initLinks = () => {
     document.querySelectorAll("[data-link]").forEach((el) => {
       const key = el.getAttribute("data-link");
       const url = APP_LINKS[key];
-      if (url) {
-        el.setAttribute("href", url);
-      }
+      if (url) el.setAttribute("href", url);
     });
   };
 
-  // Execution
   document.addEventListener("DOMContentLoaded", () => {
     initTheme();
     initLang();
+    initGallery();
+    initDialogs();
     initReveal();
     initLinks();
   });
 
-  // Early theme initialization to prevent flash
   const savedTheme = localStorage.getItem("theme") || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
   document.documentElement.setAttribute("data-theme", savedTheme);
 })();

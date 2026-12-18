@@ -65,6 +65,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Improved support for the system's reduced-motion setting across the AI cloud, quick actions, workout suggestions, buttons and decorative loading states.
 - Refreshed the German and English iOS screenshots and website images in light and dark modes, adding views of the AI assistant, sleep analysis, training plans, exercise details, statistics, and AI meal capture.
 - Expanded the German and English App Store screenshot sets from eight to ten images across four iPhone sizes. Training plans, sleep analysis, an AI coaching conversation, and the statistics dashboard replace the Data Hub and measurements screens.
+- Expanded the `README.md` screenshot gallery to display all 14 refreshed iOS dark-mode screens with corrected labels (12 in the main 3×4 grid plus Measurements and Data Hub in a collapsible section).
+- Redesigned the `docs/` landing page around all 14 refreshed screenshots (with live light/dark and EN/DE switching), adding a vivid 3-phone split hero, dedicated Training, AI flow (scanner → review → assistant), Nutrition & Analytics, Recovery & Sleep, and Data Hub spotlights, a category-filterable carousel gallery, a native full-screen `<dialog>` lightbox with theme toggle and keyboard navigation, a mobile navigation drawer, adaptive light/dark phone bezels, frosted glass header, improved light-mode contrast, and complete 5-language translations (`en`, `de`, `fr`, `it`, `ja`).
 
 ### Fixed
 - Restricted the one-time AI assistant introduction to upgrades from earlier versions to 1.7.0 so later updates no longer prompt users to enable AI.
