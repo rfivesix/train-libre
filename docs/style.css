@@ -453,21 +453,6 @@ svg {
   text-align: center;
 }
 
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 36px;
-  padding: 6px 12px;
-  border-radius: var(--radius-s); /* borderRadiusS (8px) for app-feel */
-  color: var(--fg);
-  background: var(--summary-bg);
-  border: 1px solid var(--line);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  font-size: 0.83rem;
-  font-weight: 700;
-}
-
 h1 {
   margin-top: 26px;
   color: var(--fg);
@@ -1125,7 +1110,7 @@ h1 {
 /* Privacy Band */
 .privacy-band {
   position: relative;
-  margin: clamp(28px, 7vw, 80px) 0;
+  margin-top: clamp(28px, 7vw, 80px);
   padding: clamp(66px, 10vw, 128px) 0;
   background: var(--bg);
   border-top: 1px solid var(--line);
@@ -1196,32 +1181,33 @@ h1 {
 /* Showcase */
 .showcase {
   position: relative;
-  padding-bottom: clamp(70px, 12vw, 140px);
+  /* Keep the gallery heading below the fixed navigation on anchor jumps. */
+  padding-block: 96px clamp(48px, 6vw, 80px);
 }
 
 .showcase-header {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.48fr);
-  gap: 32px;
+  grid-template-columns: 1fr minmax(300px, 40%);
+  gap: 10px 32px;
   align-items: end;
 }
 
 .showcase-note {
+  margin: 0;
   color: var(--muted);
-  font-size: clamp(1rem, 1.8vw, 1.13rem);
-  margin-bottom: 6px;
+  font-size: 1rem;
+  text-wrap: balance;
 }
 
 .phone-row {
-  margin-top: clamp(44px, 7vw, 76px);
+  --phone-gap: clamp(16px, 2vw, 28px);
+  margin-top: 20px;
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: clamp(270px, 26vw, 350px);
-  grid-template-columns: none;
-  gap: clamp(16px, 3vw, 38px);
-  align-items: start;
+  grid-auto-columns: calc((100% - 2 * var(--phone-gap)) / 3);
+  gap: var(--phone-gap);
   overflow-x: auto;
-  padding: 8px 4px 24px;
+  padding-bottom: 20px;
   scroll-snap-type: x mandatory;
   scrollbar-width: thin;
   scrollbar-color: var(--accent-text) var(--bg-soft);
@@ -1262,8 +1248,7 @@ h1 {
 
 .phone-caption {
   display: block;
-  min-height: 88px;
-  padding: 15px 7px 2px;
+  padding: 15px 7px 6px;
   color: var(--fg);
 }
 
@@ -1280,12 +1265,6 @@ h1 {
   color: var(--muted);
   font-size: 0.88rem;
   line-height: 1.45;
-}
-
-@media (max-width: 1280px) {
-  .phone-row {
-    grid-auto-columns: clamp(300px, 38vw, 390px);
-  }
 }
 
 /* App feature comparison */
@@ -1802,13 +1781,9 @@ h1 {
   .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .intelligence-header, .intelligence-grid { grid-template-columns: 1fr; }
   .intelligence-card { min-height: auto; }
-  .privacy-inner, .showcase-header, .open-section, .about-intro { grid-template-columns: 1fr; }
+  .privacy-inner, .open-section, .about-intro { grid-template-columns: 1fr; }
   .about-principles, .about-timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .phone-row {
-    grid-auto-columns: clamp(270px, 42vw, 350px);
-    padding-bottom: 22px;
-  }
-  .showcase-phone { scroll-snap-align: start; }
+  .phone-row { grid-auto-columns: calc((100% - var(--phone-gap)) / 2); margin-top: 0; }
   .policy-shell { grid-template-columns: 1fr; }
   .toc { position: static; }
 }
@@ -1843,10 +1818,10 @@ h1 {
   .about-principles, .about-timeline { grid-template-columns: 1fr; }
   .about-principle, .about-milestone { min-height: 0; }
   /* .ownership-row no longer uses grid — override removed */
-  .phone-row { width: calc(100% + 24px); margin: 22px -12px 0; padding: 0 12px 16px; grid-auto-columns: clamp(256px, 78vw, 320px); gap: 16px; }
+  .phone-row { padding-bottom: 16px; }
   .showcase-phone { width: 100%; margin: 0; border-radius: 30px; padding: 9px; }
   .showcase-phone .screen { border-radius: 22px; }
-  .phone-caption { min-height: 78px; padding: 13px 5px 2px; }
+  .phone-caption { padding: 13px 5px 5px; }
   .phone-caption strong { font-size: 1rem; }
   .phone-caption span { font-size: 0.9rem; line-height: 1.42; }
   .nutrition-preview-grid { grid-template-columns: 1fr; gap: 16px; }
@@ -1854,11 +1829,15 @@ h1 {
   .nutrition-preview .screen { border-radius: 16px; }
   .nutrition-preview figcaption { font-size: 0.8rem; }
   .nutrition-preview-link { width: auto; }
-  .showcase .section-heading { font-size: clamp(26px, 7vw, 32px); }
+  .showcase .section-heading { font-size: clamp(22px, 6.2vw, 32px); margin-top: 6px; }
   .site-footer { grid-template-columns: 1fr; }
   .footer-links { justify-content: start; }
 }
 
+
+@media (max-width: 599px) {
+  .phone-row { grid-auto-columns: min(86%, 340px); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -3398,7 +3377,7 @@ dialog::backdrop {
 }
 
 .hero-showcase h1 {
-  margin-top: 20px;
+  margin-top: 0;
   font-size: clamp(2.85rem, 5.8vw, 4.35rem);
   line-height: 1.04;
   font-weight: 900;
@@ -3822,24 +3801,16 @@ dialog::backdrop {
 /* ─── Interactive Gallery Toolbar, Filter Pills & Carousel ────────────────── */
 .gallery-toolbar {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-top: 32px;
+  margin-top: 24px;
 }
 
 .filter-bar {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-  overflow-x: auto;
-  padding: 4px 2px;
-  scrollbar-width: none;
-  max-width: 100%;
-}
-
-.filter-bar::-webkit-scrollbar {
-  display: none;
 }
 
 .filter-pill {
@@ -3915,7 +3886,6 @@ dialog::backdrop {
 }
 
 .phone-row {
-  margin-top: 22px;
   overscroll-behavior-x: contain;
   touch-action: manipulation;
 }
@@ -3963,6 +3933,7 @@ dialog::backdrop {
 /* ─── Lightbox Modal (<dialog>) ───────────────────────────────────────────── */
 .lightbox-dialog {
   width: min(880px, calc(100vw - 24px));
+  max-width: none;
   max-height: calc(100dvh - 24px);
   padding: 0;
   border: 1px solid var(--line-strong);
@@ -4041,25 +4012,28 @@ dialog::backdrop {
 }
 
 .lightbox-phone {
-  width: min(320px, 66vw);
-  max-height: min(68dvh, 720px);
-  aspect-ratio: 828 / 1800;
-  padding: 8px;
-  border-radius: 34px;
-  border: 1px solid var(--bezel-border);
-  background: var(--bezel-bg);
-  box-shadow: var(--bezel-shadow);
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  /* Size the entire device together, leaving room for the toolbar and caption. */
+  position: relative;
+  width: min(100%, clamp(150px, (100dvh - 204px) * 1332 / 2748, 410px));
+  aspect-ratio: 1332 / 2748;
+  display: grid;
+  place-items: center;
 }
 
 .lightbox-phone img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 26px;
+  /* The centered 1206 × 2622 opening gets one pixel of overlap on each side. */
+  position: absolute;
+  width: calc(100% * 1208 / 1332);
+  height: auto;
+  border-radius: 15% / 7%;
+}
+
+.lightbox-phone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("assets/iphone-18-pro-burgundy.webp") center / 100% 100% no-repeat;
+  pointer-events: none;
 }
 
 .lightbox-nav-btn {
@@ -4116,12 +4090,23 @@ dialog::backdrop {
     grid-template-columns: 1fr;
   }
   .privacy-phone {
-    max-width: 320px;
+    width: min(100%, 290px);
     margin: 0 auto;
   }
 }
 
 @media (max-width: 980px) {
+  .showcase {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px 12px;
+  }
+  .showcase-header, .gallery-toolbar { display: contents; }
+  .carousel-controls { grid-area: 1 / 2; }
+  .showcase-note, .filter-bar, .carousel-region { grid-column: 1 / -1; }
+  .carousel-region { min-width: 0; }
+  .filter-pill { padding-inline: 12px; }
   .mobile-nav-toggle {
     display: inline-flex;
   }
@@ -4215,31 +4200,56 @@ dialog::backdrop {
   .duo-offset {
     margin-top: 0;
   }
-  .gallery-toolbar {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .filter-bar {
-    flex-wrap: wrap;
-    overflow-x: visible;
-  }
-  .carousel-controls {
-    justify-content: flex-end;
+  .filter-pill { padding-inline: 10px; font-size: 0.83rem; }
+  .lightbox-surface {
+    padding: 12px;
+    gap: 12px;
   }
   .lightbox-stage {
-    gap: 8px;
-  }
-  .lightbox-phone {
-    width: min(260px, 68vw);
-    max-height: 60dvh;
-    padding: 6px;
-    border-radius: 26px;
-  }
-  .lightbox-phone img {
-    border-radius: 20px;
+    gap: 4px;
   }
   .lightbox-nav-btn {
     width: 40px;
     height: 40px;
   }
+}
+
+@media (max-width: 360px) {
+  .filter-bar { gap: 6px; }
+  .filter-pill { padding-inline: 8px; }
+}
+
+/* Keep the full display visible on phones without squeezing it between arrows. */
+@media (max-width: 540px) {
+  .lightbox-surface {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 8px;
+  }
+  .lightbox-toolbar { grid-column: 1 / -1; }
+  .lightbox-stage { display: contents; }
+  .lightbox-phone {
+    grid-area: 2 / 1 / 3 / -1;
+    justify-self: center;
+  }
+  .lightbox-caption { grid-area: 3 / 2; }
+  .lightbox-caption h1 { font-size: 1.1rem; }
+  .lightbox-caption p { font-size: 0.875rem; line-height: 1.35; }
+}
+
+@media (max-width: 360px) {
+  .lightbox-surface { padding: 8px; row-gap: 8px; }
+}
+
+@media (min-width: 541px) and (max-height: 620px) {
+  .lightbox-surface {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    padding: 12px;
+  }
+  .lightbox-stage { grid-area: 1 / 1 / 3 / 2; gap: 4px; }
+  .lightbox-phone { width: min(100%, (100dvh - 50px) * 1332 / 2748); }
+  .lightbox-caption { align-self: center; }
 }
