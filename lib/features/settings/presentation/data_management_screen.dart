@@ -15,6 +15,8 @@ import '../../../generated/app_localizations.dart';
 import '../../onboarding/presentation/onboarding_screen.dart';
 import '../../exercise_catalog/presentation/exercise_mapping_screen.dart';
 import '../../../services/local_app_data_reset_service.dart';
+import '../../../services/diary_reminder_service.dart';
+import '../../home_widgets/application/home_widget_sync_service.dart';
 import '../../workout/presentation/live_workout_view_model.dart';
 import '../../../util/design_constants.dart';
 import '../../../widgets/common/global_app_bar.dart';
@@ -187,15 +189,19 @@ class _DataManagementScreenState extends State<DataManagementScreen> {
             initialStatus: l10n.backupImportTitle,
             icon: LucideIcons.download,
             operation: (token, updateProgress) async {
-              await BackupManager.instance.importFullBackupAuto(
-                filePath,
-                passphrase: passphrase,
-                token: token,
-                onProgress: (tableName, progress) {
-                  final statusText = l10n.progressImportingTable(tableName);
-                  updateProgress(statusText, progress);
-                },
-              );
+              final restored = await BackupManager.instance
+                  .importFullBackupAuto(
+                    filePath,
+                    passphrase: passphrase,
+                    token: token,
+                    onProgress: (tableName, progress) {
+                      final statusText = l10n.progressImportingTable(tableName);
+                      updateProgress(statusText, progress);
+                    },
+                  );
+              if (!restored) {
+                throw const FormatException('Backup import failed');
+              }
             },
           );
         } catch (e) {
@@ -577,7 +583,12 @@ class _DataManagementScreenState extends State<DataManagementScreen> {
 
     setState(() => _isLocalResetRunning = true);
     try {
-      final resetter = widget._localDataResetter ?? LocalAppDataResetService();
+      final resetter =
+          widget._localDataResetter ??
+          LocalAppDataResetService(
+            reminders: context.read<DiaryReminderService?>(),
+            widgets: context.read<HomeWidgetSyncService?>(),
+          );
       await resetter.deleteAllLocalAppData();
       await sessionManager?.clearLocalSessionState();
 

@@ -181,18 +181,8 @@ class ProductLocalDataSource {
 
   // --- MAPPING HELPERS ---
 
-  List<String>? _parseJsonList(String? json) {
-    if (json == null || json.isEmpty) return null;
-    if (json.startsWith('[') && json.endsWith(']')) {
-      return json
-          .substring(1, json.length - 1)
-          .split(',')
-          .map((e) => e.trim().replaceAll('"', '').replaceAll("'", ""))
-          .where((e) => e.isNotEmpty)
-          .toList();
-    }
-    return [json];
-  }
+  List<String>? _parseJsonList(String? json) =>
+      json == null || json.isEmpty ? null : FoodItem.parseTags(json);
 
   db.ProductsCompanion _mapModelToCompanion(FoodItem item) {
     return db.ProductsCompanion(
@@ -231,7 +221,7 @@ class ProductLocalDataSource {
 
   String? _listToJson(List<String>? list) {
     if (list == null) return null;
-    return '[${list.map((e) => '"$e"').join(',')}]';
+    return jsonEncode(list);
   }
 
   String _sourceToString(FoodItemSource source) {

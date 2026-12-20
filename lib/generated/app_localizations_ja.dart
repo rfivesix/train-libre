@@ -10,181 +10,181 @@ class AppLocalizationsJa extends AppLocalizations {
   AppLocalizationsJa([String locale = 'ja']) : super(locale);
 
   @override
-  String get suppRemovedItems => 'Removed supplements';
+  String get suppRemovedItems => '削除したサプリメント';
 
   @override
-  String get suppRemove => 'Remove from My Supplements';
+  String get suppRemove => 'マイサプリメントから削除';
 
   @override
-  String get suppRemoved => 'Removed from My Supplements';
+  String get suppRemoved => 'マイサプリメントから削除しました';
 
   @override
-  String get suppRestore => 'Add back';
+  String get suppRestore => 'もう一度追加';
 
   @override
-  String get suppNotListedNote => 'Not listed does not mean permitted.';
+  String get suppNotListedNote => 'リストに記載がなくても、使用が認められているとは限りません。';
 
   @override
-  String get suppInformation => 'Information';
+  String get suppInformation => '情報';
 
   @override
-  String get suppFuture => 'Future';
+  String get suppFuture => '今後';
 
   @override
-  String get suppExpired => 'Expired';
+  String get suppExpired => '期限切れ';
 
   @override
-  String get suppCurrent => 'Current';
+  String get suppCurrent => '現在';
 
   @override
-  String get suppExplorerTitle => 'Add Supplement';
+  String get suppExplorerTitle => 'サプリメントを追加';
 
   @override
-  String get suppSearch => 'Search supplements';
+  String get suppSearch => 'サプリメントを検索';
 
   @override
-  String get suppFilters => 'Filters';
+  String get suppFilters => 'フィルター';
 
   @override
-  String get suppCategory => 'Category';
+  String get suppCategory => 'カテゴリー';
 
   @override
-  String get suppAll => 'All';
+  String get suppAll => 'すべて';
 
   @override
-  String get suppMyFilter => 'My supplements';
+  String get suppMyFilter => 'マイサプリメント';
 
   @override
-  String get suppAdded => 'Added';
+  String get suppAdded => '追加済み';
 
   @override
-  String get suppNotAdded => 'Not added';
+  String get suppNotAdded => '未追加';
 
   @override
-  String get suppAuthority => 'Sporting authority';
+  String get suppAuthority => '競技団体';
 
   @override
-  String get suppSportStatus => 'Sporting status';
+  String get suppSportStatus => 'スポーツでの使用可否';
 
   @override
-  String get suppUnknown => 'Unknown';
+  String get suppUnknown => '不明';
 
   @override
-  String get suppApply => 'Apply';
+  String get suppApply => '適用';
 
   @override
-  String get suppReset => 'Reset';
+  String get suppReset => 'リセット';
 
   @override
-  String get suppCreateCustom => 'Create Custom Supplement';
+  String get suppCreateCustom => '独自のサプリメントを作成';
 
   @override
-  String get suppMySupplement => 'My Supplement';
+  String get suppMySupplement => 'マイサプリメント';
 
   @override
-  String get suppAddMine => 'Add';
+  String get suppAddMine => '追加';
 
   @override
-  String get suppAbout => 'About';
+  String get suppAbout => '概要';
 
   @override
-  String get suppEffects => 'Effects & Evidence';
+  String get suppEffects => '効果と科学的根拠';
 
   @override
-  String get suppMedicalUse => 'Medical Use';
+  String get suppMedicalUse => '医療用途';
 
   @override
-  String get suppAmounts => 'Studied Amounts';
+  String get suppAmounts => '研究で用いられた量';
 
   @override
-  String get suppSafety => 'Safety';
+  String get suppSafety => '安全性';
 
   @override
-  String get suppEvidence => 'Evidence Quality & Sources';
+  String get suppEvidence => '根拠の質と出典';
 
   @override
-  String get suppLegal => 'Sporting Rules & Legal Status';
+  String get suppLegal => '競技規則と法的な扱い';
 
   @override
-  String get suppRelated => 'Related Substances';
+  String get suppRelated => '関連物質';
 
   @override
-  String get suppEvidenceCertainty => 'Evidence certainty';
+  String get suppEvidenceCertainty => '根拠の確実性';
 
   @override
-  String get suppPopulation => 'Population';
+  String get suppPopulation => '研究対象者';
 
   @override
-  String get suppLastReviewed => 'Last reviewed';
+  String get suppLastReviewed => '最終レビュー日';
 
   @override
-  String get suppSourceList => 'Sources';
+  String get suppSourceList => '出典';
 
   @override
-  String get suppOpenSource => 'Open source';
+  String get suppOpenSource => '出典を開く';
 
   @override
-  String get suppReviewAi => 'AI-generated · Not human-reviewed';
+  String get suppReviewAi => 'AIが生成・人による確認は未実施';
 
   @override
-  String get suppNoMedicalAdvice => 'For information only; not medical advice.';
+  String get suppNoMedicalAdvice => '情報提供のみを目的としています。医学的な助言ではありません。';
 
   @override
-  String get suppLinkExisting => 'Link an existing supplement';
+  String get suppLinkExisting => '既存のサプリメントにリンク';
 
   @override
-  String get suppAlreadyLinked => 'This catalog entry is already linked.';
+  String get suppAlreadyLinked => 'このカタログ項目はすでにリンクされています。';
 
   @override
-  String get suppNoCandidates => 'No unlinked supplements are available.';
+  String get suppNoCandidates => 'リンクできるサプリメントがありません。';
 
   @override
-  String get suppLinked => 'Supplement linked.';
+  String get suppLinked => 'サプリメントをリンクしました。';
 
   @override
-  String get suppLinkError => 'Could not link the supplement.';
+  String get suppLinkError => 'サプリメントをリンクできませんでした。';
 
   @override
-  String get suppNoResults => 'No results';
+  String get suppNoResults => '検索結果がありません';
 
   @override
-  String get suppCatalogError => 'The catalog could not be opened.';
+  String get suppCatalogError => 'カタログを開けませんでした。';
 
   @override
-  String get suppNoValue => 'Not set';
+  String get suppNoValue => '未設定';
 
   @override
-  String get suppOn => 'On';
+  String get suppOn => 'オン';
 
   @override
-  String get suppOff => 'Off';
+  String get suppOff => 'オフ';
 
   @override
-  String get suppLastChecked => 'Last checked';
+  String get suppLastChecked => '最終確認日';
 
   @override
-  String get suppEffective => 'Effective';
+  String get suppEffective => '発効日';
 
   @override
-  String get suppConditions => 'Conditions';
+  String get suppConditions => '条件';
 
   @override
-  String get suppContentLanguage => 'Content language';
+  String get suppContentLanguage => 'コンテンツの言語';
 
   @override
-  String get suppAllSources => 'All sources';
+  String get suppAllSources => 'すべての出典';
 
   @override
-  String get suppSourceUnavailable => 'Source details unavailable';
+  String get suppSourceUnavailable => '出典の詳細を確認できません';
 
   @override
-  String get suppOther => 'Other information';
+  String get suppOther => 'その他の情報';
 
   @override
-  String get suppFormulations => 'Related substances';
+  String get suppFormulations => '関連物質';
 
   @override
-  String get suppAddedAction => 'Supplement added';
+  String get suppAddedAction => 'サプリメントを追加しました';
 
   @override
   String get settingsWorkoutDisplay => 'ワークアウト表示';
@@ -2257,7 +2257,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get localDataDeletionCardDescription =>
-      'アプリのローカルデータと設定を削除します。一部のコピーが残る場合があります。';
+      'この端末の記録、添付ファイル、設定、リマインダーを削除します。';
 
   @override
   String get deleteAllLocalAppData => 'ローカルアプリのデータをすべて削除する';
@@ -2267,7 +2267,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get localDataDeletionConfirmBody =>
-      'リセットは多くのローカルデータと設定を削除しますが、一部の添付ファイルや設定が残る場合があります。バックアップ、エクスポート、ヘルスサービス上のデータ、外部プロバイダーのデータは削除しません。';
+      'この端末の記録、写真、添付ファイル、設定、保存済みのAPIキーが完全に削除され、リマインダーが解除されます。保存済みのバックアップ、エクスポートしたファイル、ヘルスケアサービスやその他の外部サービスに保存されたデータは残ります。';
 
   @override
   String get localDataDeletionTypeDeleteLabel => '「DELETE」と入力して確認します';

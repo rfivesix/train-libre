@@ -2295,7 +2295,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get localDataDeletionCardDescription =>
-      'Remove local app records and settings. Some copies may remain.';
+      'Delete entries, attachments, settings and reminders on this device.';
 
   @override
   String get deleteAllLocalAppData => 'Delete all local app data';
@@ -2305,7 +2305,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get localDataDeletionConfirmBody =>
-      'Reset removes many local records and settings. Some attachments or configuration may remain. It does not delete backups, exports, health-platform records or data held by external providers.';
+      'This permanently deletes your local entries, photos, attachments, settings and saved API keys. Reminders will be cancelled. Saved backups, exported files and data held by health platforms or other providers will remain.';
 
   @override
   String get localDataDeletionTypeDeleteLabel => 'Type DELETE to confirm';

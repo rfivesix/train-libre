@@ -51,6 +51,12 @@ class LocalNotificationService implements WorkoutPlanNotificationScheduler {
     return value;
   }
 
+  /// No permission prompt is needed to remove pending and delivered alerts.
+  Future<void> cancelForLocalReset() async {
+    _pendingNotificationTap = null;
+    await _plugin.cancelAll();
+  }
+
   Future<void> initialize() async {
     if (_isInitialized) return;
 

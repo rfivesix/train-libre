@@ -1,14 +1,16 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:drift/drift.dart' as drift;
 import 'package:drift/native.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
-import 'package:train_libre/core/media/app_media_store.dart';
-import 'package:train_libre/features/diary/data/meal_photo_store.dart';
-import 'package:train_libre/features/workout/data/workout_photo_store.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:train_libre/core/infrastructure/backup_manager.dart';
+import 'package:train_libre/core/infrastructure/backup_preferences.dart';
+import 'package:train_libre/core/media/app_media_store.dart';
 import 'package:train_libre/data/database_helper.dart';
 import 'package:train_libre/data/drift_database.dart'
     show
@@ -17,24 +19,26 @@ import 'package:train_libre/data/drift_database.dart'
         ExercisesCompanion,
         WorkoutLogsCompanion,
         WellbeingEntriesCompanion;
-import 'package:train_libre/features/diary/data/wellbeing_repository.dart';
+import 'package:train_libre/features/diary/data/meal_photo_store.dart';
 import 'package:train_libre/features/diary/data/sources/product_local_data_source.dart';
-import 'package:train_libre/features/workout/data/sources/workout_local_data_source.dart';
-import 'package:train_libre/features/workout/data/manual_training_plan_repository.dart';
-import 'package:train_libre/features/workout/domain/models/manual_training_plan.dart';
+import 'package:train_libre/features/diary/data/wellbeing_repository.dart';
+import 'package:train_libre/features/diary/domain/models/fluid_entry.dart';
 import 'package:train_libre/features/diary/domain/models/food_entry.dart';
 import 'package:train_libre/features/diary/domain/models/meal_entry.dart';
-import 'package:train_libre/features/profile/domain/models/measurement.dart';
-import 'package:train_libre/features/profile/domain/models/measurement_session.dart';
-import 'package:train_libre/features/workout/domain/models/set_log.dart';
-import 'package:train_libre/features/workout/domain/models/workout_log.dart';
-import 'package:train_libre/features/supplements/domain/models/supplement.dart';
-import 'package:train_libre/features/supplements/domain/models/supplement_log.dart';
-import 'package:train_libre/features/diary/domain/models/fluid_entry.dart';
 import 'package:train_libre/features/profile/data/goal_repository_impl.dart';
 import 'package:train_libre/features/profile/domain/models/goal_model.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:drift/drift.dart' as drift;
+import 'package:train_libre/features/profile/domain/models/measurement.dart';
+import 'package:train_libre/features/profile/domain/models/measurement_session.dart';
+import 'package:train_libre/features/supplements/domain/models/supplement.dart';
+import 'package:train_libre/features/supplements/domain/models/supplement_log.dart';
+import 'package:train_libre/features/workout/data/manual_training_plan_repository.dart';
+import 'package:train_libre/features/workout/data/sources/workout_local_data_source.dart';
+import 'package:train_libre/features/workout/data/workout_photo_store.dart';
+import 'package:train_libre/features/workout/domain/models/manual_training_plan.dart';
+import 'package:train_libre/features/workout/domain/models/set_log.dart';
+import 'package:train_libre/features/workout/domain/models/workout_log.dart';
+import 'package:train_libre/services/ai_service.dart';
+import 'package:train_libre/services/local_app_data_reset_service.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -83,6 +87,163 @@ void main() {
       await db.close();
     });
 
+    test('reset with private records', () async {
+      await db.customStatement(
+        "INSERT INTO meal_entries(id,consumed_at,meal_type,title,source,voice_transcript) VALUES ('m',1,'Lunch','Meal','aiVoice','private')",
+      );
+      await db.customStatement(
+        "INSERT INTO exercises(id,is_custom) VALUES ('a',0)",
+      );
+      await db.customStatement(
+        "INSERT INTO pinned_exercise_notes(id,exercise_id,notes) VALUES ('p','a','private')",
+      );
+      await db.customStatement(
+        "CREATE TABLE system_preferences (key TEXT PRIMARY KEY, value TEXT)",
+      );
+      await db.customStatement(
+        "INSERT INTO system_preferences VALUES ('unit_system','s:imperial')",
+      );
+      await db.customStatement(
+        "INSERT INTO assistant_conversations VALUES ('a','title','1','1')",
+      );
+      await db.customStatement(
+        "INSERT INTO assistant_messages(id,conversation_id,role,content,created_at,status) VALUES ('m','a','user','example','1','ok')",
+      );
+      await db.customStatement(
+        "INSERT INTO assistant_message_attachments(id,message_id,file_path,mime_type,created_at) VALUES ('p','m','fake.png','image/png','1')",
+      );
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('unit_system', 'imperial');
+      FlutterSecureStorage.setMockInitialValues({
+        for (final key in AiService.allStorageKeys) key: 'test',
+      });
+      final privateFiles = [
+        'profile_image.jpg',
+        'media/meals/meal.jpg',
+        'media/workouts/photo.jpg',
+        'media/assistant_chats/chat.jpg',
+        'meal_photos/old.jpg',
+        'assistant_attachments/old.jpg',
+        'ai_analysis/scaled.jpg',
+        'backups/icloud_backup.zip',
+        'nutrition_history.csv',
+      ].map((name) => File(p.join(tempSupportDir.path, name))).toList();
+      for (final file in privateFiles) {
+        await file.create(recursive: true);
+      }
+      final savedBackup = File(
+        p.join(tempSupportDir.path, 'backups', 'saved.zip'),
+      );
+      await savedBackup.create();
+      var cancelled = false;
+      await LocalAppDataResetService(
+        databaseHelper: dbHelper,
+        workoutDatabaseHelper: workoutDb,
+        cancelNotifications: () async {
+          cancelled = true;
+        },
+      ).deleteAllLocalAppData();
+      expect(cancelled, isTrue);
+      expect(prefs.getKeys(), isEmpty);
+      expect(await AiService.deviceOnlySecureStorage.readAll(), isEmpty);
+      for (final file in privateFiles) {
+        expect(file.existsSync(), isFalse, reason: file.path);
+      }
+      expect(savedBackup.existsSync(), isTrue);
+      expect(await db.customSelect('PRAGMA foreign_key_check').get(), isEmpty);
+      final remaining = <String, int>{};
+      for (final name in [
+        'meal_entries',
+        'pinned_exercise_notes',
+        'assistant_message_attachments',
+        'system_preferences',
+        'assistant_messages',
+      ]) {
+        if ((await db
+                .customSelect(
+                  "SELECT name FROM sqlite_master WHERE type='table' AND name='$name'",
+                )
+                .get())
+            .isEmpty) {
+          continue;
+        }
+        final n =
+            (await db
+                    .customSelect('SELECT COUNT(*) AS n FROM $name')
+                    .getSingle())
+                .read<int>('n');
+        if (n > 0) remaining[name] = n;
+      }
+      expect(remaining, isEmpty);
+    });
+    test('restore different backup with workout notes on device', () async {
+      final payload = await backupManager.generateBackupPayloadForTesting();
+      await db.customStatement(
+        "INSERT INTO workout_logs (id,start_time,status) VALUES ('a',1,'completed')",
+      );
+      await db.customStatement(
+        "INSERT INTO workout_exercise_logs(id, workout_log_id, exercise_block, notes) VALUES ('p','a',1,'private')",
+      );
+      expect(
+        await backupManager.importBackupPayloadForTesting(payload),
+        isTrue,
+      );
+      expect(
+        (await db.customSelect("PRAGMA foreign_key_check").get()).map(
+          (e) => e.data,
+        ),
+        isEmpty,
+      );
+    });
+    test('backup preference transfer', () async {
+      final p = await SharedPreferences.getInstance();
+      await p.setBool('telemetry_opt_in', true);
+      await p.setBool('is_icloud_sync_enabled', true);
+      final payload = await backupManager.generateBackupPayloadForTesting();
+      final exported = payload['userPreferences'] as Map<String, dynamic>;
+      expect(exported.keys, isNot(contains('telemetry_opt_in')));
+      expect(exported.keys, isNot(contains('is_icloud_sync_enabled')));
+      // Older backup versions did carry these keys.
+      exported.addAll({
+        'telemetry_opt_in': true,
+        'is_icloud_sync_enabled': true,
+        'telemetry_persistent_device_id': 'old-device',
+      });
+      await p.setBool('telemetry_opt_in', false);
+      await p.setBool('is_icloud_sync_enabled', false);
+      expect(
+        await backupManager.importBackupPayloadForTesting(payload),
+        isTrue,
+      );
+      expect(p.getString('telemetry_persistent_device_id'), isNull);
+      expect(p.getBool(BackupPreferences.pendingTelemetryChoice), isTrue);
+      expect(
+        [
+          p.getBool('telemetry_opt_in'),
+          p.getBool('is_icloud_sync_enabled') ?? false,
+        ],
+        [false, false],
+      );
+    });
+    test('custom food backup', () async {
+      await db.customStatement(
+        "INSERT INTO products(id, barcode, name,name_sv, calories,protein,carbs,fat,caffeine_mg_per_100g,source) VALUES ('user_1','user_1','Energy Bar','Energibar',70,10,5,1,55,'user')",
+      );
+      final payload = await backupManager.generateBackupPayloadForTesting();
+      expect(
+        await backupManager.importBackupPayloadForTesting(payload),
+        isTrue,
+      );
+      final restored = await db
+          .customSelect(
+            "SELECT name_sv, caffeine_mg_per_100g FROM products WHERE barcode='user_1'",
+          )
+          .getSingle();
+      expect(restored.data, {
+        'name_sv': 'Energibar',
+        'caffeine_mg_per_100g': 55.0,
+      });
+    });
     test('HRV measurements survive a backup restore', () async {
       await db.customStatement(
         "INSERT INTO pulse_hrv_samples (native_id, source_id, start_ms, end_ms, sdnn_ms) VALUES ('sample', 'watch', 1, 2, 42.5)",
@@ -1254,28 +1415,55 @@ void main() {
       expect(historyRows.first.targetSteps, 9500);
     });
 
-    test('restored drinks retain their own supplement log references', () async {
-      await dbHelper.ensureStandardSupplements();
-      final caffeine = (await dbHelper.getAllSupplements()).firstWhere((s) => s.isCaffeine);
-      final timestamp = DateTime(2026, 12, 12, 12);
-      final drink = await dbHelper.insertFluidEntry(FluidEntry(
-        timestamp: timestamp, quantityInMl: 250, name: 'Coffee',
-        kcal: null, sugarPer100ml: null, carbsPer100ml: null, caffeinePer100ml: 32,
-      ));
-      for (final source in [drink, null]) {
-        await dbHelper.insertSupplementLog(SupplementLog(
-          supplementId: caffeine.id!, dose: 80, unit: 'mg',
-          timestamp: timestamp, sourceFluidEntryId: source,
-        ));
-      }
-      final payload = await backupManager.generateBackupPayloadForTesting();
-      expect(await backupManager.importBackupPayloadForTesting(payload), isTrue);
-      final restored = await db.select(db.fluidLogs).getSingle();
-      final logs = await dbHelper.supplementLocalDataSource.getSupplementLogsForDate(timestamp);
-      expect(logs.map((log) => log.sourceFluidEntryId), unorderedEquals([restored.localId, null]));
-      await dbHelper.deleteFluidEntry(restored.localId);
-      expect((await db.select(db.supplementLogs).getSingle()).sourceFluidLogId, isNull);
-    });
+    test(
+      'restored drinks retain their own supplement log references',
+      () async {
+        await dbHelper.ensureStandardSupplements();
+        final caffeine = (await dbHelper.getAllSupplements()).firstWhere(
+          (s) => s.isCaffeine,
+        );
+        final timestamp = DateTime(2026, 12, 12, 12);
+        final drink = await dbHelper.insertFluidEntry(
+          FluidEntry(
+            timestamp: timestamp,
+            quantityInMl: 250,
+            name: 'Coffee',
+            kcal: null,
+            sugarPer100ml: null,
+            carbsPer100ml: null,
+            caffeinePer100ml: 32,
+          ),
+        );
+        for (final source in [drink, null]) {
+          await dbHelper.insertSupplementLog(
+            SupplementLog(
+              supplementId: caffeine.id!,
+              dose: 80,
+              unit: 'mg',
+              timestamp: timestamp,
+              sourceFluidEntryId: source,
+            ),
+          );
+        }
+        final payload = await backupManager.generateBackupPayloadForTesting();
+        expect(
+          await backupManager.importBackupPayloadForTesting(payload),
+          isTrue,
+        );
+        final restored = await db.select(db.fluidLogs).getSingle();
+        final logs = await dbHelper.supplementLocalDataSource
+            .getSupplementLogsForDate(timestamp);
+        expect(
+          logs.map((log) => log.sourceFluidEntryId),
+          unorderedEquals([restored.localId, null]),
+        );
+        await dbHelper.deleteFluidEntry(restored.localId);
+        expect(
+          (await db.select(db.supplementLogs).getSingle()).sourceFluidLogId,
+          isNull,
+        );
+      },
+    );
 
     test('restore maps supplement settings history via legacy local id and tolerates string-typed values', () async {
       final payload = <String, dynamic>{

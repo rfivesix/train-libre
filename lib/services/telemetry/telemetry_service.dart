@@ -604,6 +604,9 @@ abstract class TelemetryService {
   /// Resets and clears all local persistent telemetry IDs and cached data.
   Future<void> resetLocalData();
 
+  /// Clear the local identity without requesting deletion on a remote server.
+  Future<void> forgetLocalIdentity();
+
   /// Low-level track call for custom anonymous events.
   Future<void> track(String eventName, {Map<String, dynamic>? properties});
 

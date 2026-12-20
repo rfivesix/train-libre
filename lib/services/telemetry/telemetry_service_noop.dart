@@ -24,6 +24,9 @@ class NoOpTelemetryService implements TelemetryService {
   Future<void> resetLocalData() async {}
 
   @override
+  Future<void> forgetLocalIdentity() async {}
+
+  @override
   Future<void> track(
     String eventName, {
     Map<String, dynamic>? properties,

@@ -192,6 +192,19 @@ class PostHogTelemetryService implements TelemetryService {
   }
 
   @override
+  Future<void> forgetLocalIdentity() async {
+    await optOut();
+    await _serializeFoodLog(() async {});
+    await _serializeHealthExport(() async {});
+    _persistentDeviceId = null;
+    _initialized = false;
+    if (_sdkConfigured) {
+      await Posthog().reset();
+      await Posthog().optOut();
+    }
+  }
+
+  @override
   Future<void> resetLocalData() async {
     try {
       final prefs = await SharedPreferences.getInstance();

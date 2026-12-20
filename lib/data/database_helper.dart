@@ -73,6 +73,9 @@ class DatabaseHelper {
     await dbInst.customStatement('PRAGMA foreign_keys = OFF');
     try {
       await dbInst.transaction(() async {
+        await dbInst.customStatement(
+          'DELETE FROM assistant_message_attachments',
+        );
         await dbInst.customStatement('DELETE FROM assistant_data_access');
         await dbInst.customStatement('DELETE FROM assistant_messages');
         await dbInst.customStatement('DELETE FROM assistant_conversations');
@@ -107,7 +110,14 @@ class DatabaseHelper {
         if (hrvTable != null) {
           await dbInst.customStatement('DELETE FROM pulse_hrv_samples');
         }
+        await dbInst.delete(dbInst.userFoodOverrideTranslations).go();
         await dbInst.customStatement('DELETE FROM user_food_overrides');
+        await dbInst.customStatement('DROP TABLE IF EXISTS system_preferences');
+        await dbInst.delete(dbInst.socialInteractions).go();
+        await dbInst.delete(dbInst.posts).go();
+        await dbInst.customStatement(
+          'UPDATE products SET usage_count = 0 WHERE usage_count != 0',
+        );
         await dbInst.delete(dbInst.cardioSamples).go();
         await dbInst.delete(dbInst.cardioActivities).go();
         await dbInst.delete(dbInst.supplementLogs).go();
@@ -115,6 +125,7 @@ class DatabaseHelper {
         await dbInst.delete(dbInst.macroEntries).go();
         await dbInst.delete(dbInst.nutritionLogs).go();
         await dbInst.delete(dbInst.incompleteNutritionDays).go();
+        await dbInst.delete(dbInst.mealEntries).go();
         await dbInst.delete(dbInst.wellbeingEntries).go();
         await dbInst.customStatement('DELETE FROM off_products_archive');
         await dbInst.delete(dbInst.measurements).go();

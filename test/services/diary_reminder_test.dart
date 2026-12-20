@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:drift/drift.dart' show Value;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -215,6 +217,52 @@ void main() {
       expect(writes.last, isEmpty);
     });
 
+    test('reset waits for active scheduling and blocks later writes', () async {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(DiaryReminder.food.enabledKey, true);
+      final started = Completer<void>();
+      final finish = Completer<void>();
+      final events = <String>[];
+      final scheduler = DiaryReminderService(
+        db,
+        replace: (alarms) async {
+          if (!started.isCompleted) started.complete();
+          await finish.future;
+          events.add('scheduled');
+        },
+      );
+      final work = scheduler.synchronize();
+      await started.future;
+      final queued = scheduler.synchronize();
+      final reset = scheduler.stopForReset().then(
+        (_) => events.add('cancelled'),
+      );
+      await Future<void>.delayed(Duration.zero);
+      expect(events, isEmpty);
+      finish.complete();
+      await Future.wait([work, queued, reset]);
+      await scheduler.synchronize();
+      expect(events, ['scheduled', 'cancelled']);
+    });
+
+    test('clearing preferences cancels scheduled reminders', () async {
+      final p = await SharedPreferences.getInstance();
+      int pending = 0;
+      final svc = DiaryReminderService(
+        db,
+        replace: (a) async {
+          pending = a.length;
+        },
+      );
+      await p.setBool('notify_diary_food', true);
+      await svc.synchronize();
+      expect(pending, greaterThan(0));
+      await p.clear();
+
+      await svc.synchronize();
+      svc.dispose();
+      expect(pending, 0);
+    });
     test('tap opens diary', () async {
       final router = AppNotificationRouter(GoalRepositoryImpl(database: db));
       const payload = AppNotificationPayload(

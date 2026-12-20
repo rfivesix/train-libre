@@ -22,8 +22,18 @@ class DiaryReminderService {
 
   StreamSubscription<Set<TableUpdate>>? _subscription;
   Timer? _timer;
-  bool _dirty = false;
   Future<void>? _current;
+  bool _dirty = false;
+  bool _hasScheduled = false;
+  bool _stopped = false;
+
+  /// Drain in-flight writes before the operating system cancels all alarms.
+  Future<void> stopForReset() async {
+    _stopped = true;
+    _dirty = false;
+    dispose();
+    await _current;
+  }
 
   void start() {
     _subscription ??= database.tableUpdates().listen((changes) {
@@ -54,6 +64,7 @@ class DiaryReminderService {
   }
 
   Future<void> synchronize() {
+    if (_stopped) return Future.value();
     _timer?.cancel();
     _dirty = true;
     return _current ??= _run().whenComplete(() => _current = null);
@@ -67,14 +78,16 @@ class DiaryReminderService {
         final plan = DiaryReminderPlan.read(prefs);
         const scheduled = 'notify_diary_scheduled';
         if (plan.times.isEmpty) {
-          if (prefs.getBool(scheduled) == true) {
+          if (_hasScheduled || prefs.getBool(scheduled) == true) {
             await replace([]);
+            _hasScheduled = false;
             await prefs.remove(scheduled);
           }
           continue;
         }
         final alarms = await forecast(plan, DateTime.now());
-        if (!_dirty) {
+        if (!_dirty && !_stopped) {
+          _hasScheduled = true;
           if (prefs.getBool(scheduled) != true) {
             await prefs.setBool(scheduled, true);
           }

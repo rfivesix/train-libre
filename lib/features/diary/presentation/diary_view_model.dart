@@ -34,7 +34,7 @@ DateTime resolveDiaryInitialDate({DateTime? initialDate, DateTime? now}) {
   }
   final referenceTime = now ?? DateTime.now();
   final baseDate = referenceTime.hour < 3
-      ? referenceTime.subtract(const Duration(days: 1))
+      ? referenceTime.calendarDayOffset(-1)
       : referenceTime;
   return baseDate.dateOnly;
 }
@@ -575,7 +575,7 @@ class DiaryViewModel extends ChangeNotifier {
   }
 
   void navigateDay(bool forward) {
-    final newDay = selectedDate.dateOnly.add(Duration(days: forward ? 1 : -1));
+    final newDay = selectedDate.calendarDayOffset(forward ? 1 : -1);
     setSelectedDate(newDay);
   }
 }

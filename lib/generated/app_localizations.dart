@@ -4175,7 +4175,7 @@ abstract class AppLocalizations {
   /// No description provided for @localDataDeletionCardDescription.
   ///
   /// In en, this message translates to:
-  /// **'Remove local app records and settings. Some copies may remain.'**
+  /// **'Delete entries, attachments, settings and reminders on this device.'**
   String get localDataDeletionCardDescription;
 
   /// No description provided for @deleteAllLocalAppData.
@@ -4193,7 +4193,7 @@ abstract class AppLocalizations {
   /// No description provided for @localDataDeletionConfirmBody.
   ///
   /// In en, this message translates to:
-  /// **'Reset removes many local records and settings. Some attachments or configuration may remain. It does not delete backups, exports, health-platform records or data held by external providers.'**
+  /// **'This permanently deletes your local entries, photos, attachments, settings and saved API keys. Reminders will be cancelled. Saved backups, exported files and data held by health platforms or other providers will remain.'**
   String get localDataDeletionConfirmBody;
 
   /// No description provided for @localDataDeletionTypeDeleteLabel.

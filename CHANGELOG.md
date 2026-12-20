@@ -103,7 +103,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Prevented interrupted AI loading animations from leaving waiting operations unfinished.
 - Restored button scale after an interrupted press and kept larger glass menus' staggered animations within their timeline.
 - Removed the blank phase when a generated workout value first appears and preserved input focus while values change.
-
+- File and iCloud restores ask again before enabling telemetry. Backups exclude device-specific consent, identifiers and upload settings.
+- Local reset clears reminders, widget snapshots, personal media, private notes, chat attachments and saved AI credentials. Saved backups and exports are preserved.
+- Food and daily target editors accept both decimal commas and decimal points. Food backups preserve caffeine, localized names and product details.
+- Restoring an older iCloud snapshot recovers supplement units and unambiguous drink links. Restores roll back on broken database references.
+- Calendar navigation follows local days across daylight saving changes.
+- Completed the supplement interface translations and added Spanish and Dutch iOS permission descriptions.
+- Release automation checks for existing tags and GitHub releases before building.
 ## [1.7.1] - 2026-11-27
 
 ### Fixed

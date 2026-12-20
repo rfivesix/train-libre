@@ -1,10 +1,31 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../core/infrastructure/backup_preferences.dart';
 import '../../../generated/app_localizations.dart';
+import '../../../services/telemetry/telemetry_service.dart';
 import '../../../util/design_constants.dart';
 import '../../../widgets/common/app_button.dart';
 import '../../app/presentation/widgets/glass_bottom_menu.dart';
+import '../data/telemetry_consent_prompt.dart';
+
+/// A successful restore disables telemetry first. Keep the question pending
+/// across an interrupted onboarding, but ask only once per restore.
+Future<bool> askAboutRestoredTelemetry(BuildContext context) async {
+  final prefs = await SharedPreferences.getInstance();
+  if (prefs.getBool(BackupPreferences.pendingTelemetryChoice) != true ||
+      !context.mounted) {
+    return false;
+  }
+  final accepted =
+      !const bool.fromEnvironment('DISABLE_TELEMETRY') &&
+      await showTelemetryConsentSheet(context) == true;
+  if (accepted) await TelemetryService.instance.optIn();
+  await TelemetryConsentPrompt.instance.markFollowUpShown();
+  await prefs.remove(BackupPreferences.pendingTelemetryChoice);
+  return true;
+}
 
 /// Asks whether the user wants to share anonymous usage statistics.
 ///

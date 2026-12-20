@@ -64,6 +64,7 @@ import '../../../services/health/health_platform_steps.dart';
 import '../../pulse/application/pulse_tracking_service.dart';
 import '../../sleep/platform/permissions/sleep_permission_controller.dart';
 import 'apple_health_onboarding.dart';
+import 'telemetry_consent_sheet.dart';
 import '../../sleep/platform/permissions/health_connect_sleep_permissions_service.dart';
 import '../../sleep/platform/sleep_platform_channel.dart';
 import '../../health_export/export_service.dart';
@@ -247,6 +248,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_isImportedMode) {
         _pageController.jumpToPage(_unitSystemPageIndex);
+        unawaited(askAboutRestoredTelemetry(context));
       } else {
         TelemetryService.instance.trackOnboardingStep(
           stepIndex: 0,
@@ -754,6 +756,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       // swapping the file underneath it, so the connection every provider
       // holds is still the right one and the rest of onboarding — region,
       // catalog download, permissions — carries on against restored data.
+      await askAboutRestoredTelemetry(context);
+      if (!mounted) return;
       await context.read<UnitService>().reload();
       await _loadAdaptiveGoalSettings();
 
@@ -862,6 +866,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     setState(() => _isRestoring = false);
 
     if (success) {
+      if (!mounted) return;
+      await askAboutRestoredTelemetry(context);
       if (!mounted) return;
       await context.read<UnitService>().reload();
       await _loadAdaptiveGoalSettings();

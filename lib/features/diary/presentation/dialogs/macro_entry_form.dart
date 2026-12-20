@@ -3,6 +3,7 @@ import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:intl/intl.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../../../util/decimal_input.dart';
 import '../../../../generated/app_localizations.dart';
 import '../../../../util/design_constants.dart';
 import '../../../../widgets/common/common.dart';
@@ -94,11 +95,8 @@ class MacroEntryFormState extends State<MacroEntryForm> {
       value.toStringAsFixed(2).replaceFirst(RegExp(r'\.?0+$'), '');
   String _formatNullable(double? value) => value == null ? '' : _format(value);
 
-  double? _parse(TextEditingController controller) {
-    final text = controller.text.trim().replaceAll(',', '.');
-    if (text.isEmpty) return null;
-    return double.tryParse(text);
-  }
+  double? _parse(TextEditingController controller) =>
+      parseDecimalInput(controller.text);
 
   String? get _autoDerivedNutrient {
     if (_manualOverrideNutrient != null) return null;

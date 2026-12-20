@@ -29,9 +29,24 @@ final class HomeWidgetBridge {
       }
       result(FileManager.default.fileExists(atPath: url.path))
     case "clearSnapshot":
-      TrainLibreHomeWidget.defaults?.removeObject(forKey: TrainLibreHomeWidget.snapshotKey)
-      Self.reloadTimelines()
-      result(true)
+      guard let defaults = TrainLibreHomeWidget.defaults,
+            let directory = TrainLibreHomeWidget.containerURL else {
+        result(false)
+        return
+      }
+      defaults.removeObject(forKey: TrainLibreHomeWidget.snapshotKey)
+      defer { Self.reloadTimelines() }
+      do {
+        let files = try FileManager.default.contentsOfDirectory(
+          at: directory, includingPropertiesForKeys: nil)
+        for file in files where file.lastPathComponent.hasPrefix("last_workout_heatmap_")
+          && file.pathExtension == "png" {
+          try FileManager.default.removeItem(at: file)
+        }
+        result(true)
+      } catch {
+        result(false)
+      }
     default:
       result(FlutterMethodNotImplemented)
     }

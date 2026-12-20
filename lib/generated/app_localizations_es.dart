@@ -10,181 +10,185 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
-  String get suppRemovedItems => 'Removed supplements';
+  String get suppRemovedItems => 'Suplementos eliminados';
 
   @override
-  String get suppRemove => 'Remove from My Supplements';
+  String get suppRemove => 'Quitar de mis suplementos';
 
   @override
-  String get suppRemoved => 'Removed from My Supplements';
+  String get suppRemoved => 'Se ha quitado de mis suplementos';
 
   @override
-  String get suppRestore => 'Add back';
+  String get suppRestore => 'Volver a añadir';
 
   @override
-  String get suppNotListedNote => 'Not listed does not mean permitted.';
+  String get suppNotListedNote =>
+      'Que una sustancia no figure en la lista no significa que esté permitida.';
 
   @override
-  String get suppInformation => 'Information';
+  String get suppInformation => 'Información';
 
   @override
-  String get suppFuture => 'Future';
+  String get suppFuture => 'Próximo';
 
   @override
-  String get suppExpired => 'Expired';
+  String get suppExpired => 'Caducado';
 
   @override
-  String get suppCurrent => 'Current';
+  String get suppCurrent => 'Actual';
 
   @override
-  String get suppExplorerTitle => 'Add Supplement';
+  String get suppExplorerTitle => 'Añadir suplemento';
 
   @override
-  String get suppSearch => 'Search supplements';
+  String get suppSearch => 'Buscar suplementos';
 
   @override
-  String get suppFilters => 'Filters';
+  String get suppFilters => 'Filtros';
 
   @override
-  String get suppCategory => 'Category';
+  String get suppCategory => 'Categoría';
 
   @override
-  String get suppAll => 'All';
+  String get suppAll => 'Todos';
 
   @override
-  String get suppMyFilter => 'My supplements';
+  String get suppMyFilter => 'Mis suplementos';
 
   @override
-  String get suppAdded => 'Added';
+  String get suppAdded => 'Añadido';
 
   @override
-  String get suppNotAdded => 'Not added';
+  String get suppNotAdded => 'Sin añadir';
 
   @override
-  String get suppAuthority => 'Sporting authority';
+  String get suppAuthority => 'Organismo deportivo';
 
   @override
-  String get suppSportStatus => 'Sporting status';
+  String get suppSportStatus => 'Situación en el deporte';
 
   @override
-  String get suppUnknown => 'Unknown';
+  String get suppUnknown => 'Desconocido';
 
   @override
-  String get suppApply => 'Apply';
+  String get suppApply => 'Aplicar';
 
   @override
-  String get suppReset => 'Reset';
+  String get suppReset => 'Restablecer';
 
   @override
-  String get suppCreateCustom => 'Create Custom Supplement';
+  String get suppCreateCustom => 'Crear suplemento personalizado';
 
   @override
-  String get suppMySupplement => 'My Supplement';
+  String get suppMySupplement => 'Mi suplemento';
 
   @override
-  String get suppAddMine => 'Add';
+  String get suppAddMine => 'Añadir';
 
   @override
-  String get suppAbout => 'About';
+  String get suppAbout => 'Acerca de';
 
   @override
-  String get suppEffects => 'Effects & Evidence';
+  String get suppEffects => 'Efectos y evidencia científica';
 
   @override
-  String get suppMedicalUse => 'Medical Use';
+  String get suppMedicalUse => 'Uso médico';
 
   @override
-  String get suppAmounts => 'Studied Amounts';
+  String get suppAmounts => 'Cantidades estudiadas';
 
   @override
-  String get suppSafety => 'Safety';
+  String get suppSafety => 'Seguridad';
 
   @override
-  String get suppEvidence => 'Evidence Quality & Sources';
+  String get suppEvidence => 'Calidad de la evidencia y fuentes';
 
   @override
-  String get suppLegal => 'Sporting Rules & Legal Status';
+  String get suppLegal => 'Normativa deportiva y situación legal';
 
   @override
-  String get suppRelated => 'Related Substances';
+  String get suppRelated => 'Sustancias relacionadas';
 
   @override
-  String get suppEvidenceCertainty => 'Evidence certainty';
+  String get suppEvidenceCertainty => 'Certeza de la evidencia';
 
   @override
-  String get suppPopulation => 'Population';
+  String get suppPopulation => 'Población';
 
   @override
-  String get suppLastReviewed => 'Last reviewed';
+  String get suppLastReviewed => 'Última revisión';
 
   @override
-  String get suppSourceList => 'Sources';
+  String get suppSourceList => 'Fuentes';
 
   @override
-  String get suppOpenSource => 'Open source';
+  String get suppOpenSource => 'Abrir fuente';
 
   @override
-  String get suppReviewAi => 'AI-generated · Not human-reviewed';
+  String get suppReviewAi => 'Generado por IA · Sin revisión humana';
 
   @override
-  String get suppNoMedicalAdvice => 'For information only; not medical advice.';
+  String get suppNoMedicalAdvice =>
+      'Solo con fines informativos. No sustituye el asesoramiento médico.';
 
   @override
-  String get suppLinkExisting => 'Link an existing supplement';
+  String get suppLinkExisting => 'Vincular un suplemento existente';
 
   @override
-  String get suppAlreadyLinked => 'This catalog entry is already linked.';
+  String get suppAlreadyLinked =>
+      'Esta entrada del catálogo ya está vinculada.';
 
   @override
-  String get suppNoCandidates => 'No unlinked supplements are available.';
+  String get suppNoCandidates =>
+      'No hay suplementos disponibles para vincular.';
 
   @override
-  String get suppLinked => 'Supplement linked.';
+  String get suppLinked => 'Suplemento vinculado.';
 
   @override
-  String get suppLinkError => 'Could not link the supplement.';
+  String get suppLinkError => 'No se ha podido vincular el suplemento.';
 
   @override
-  String get suppNoResults => 'No results';
+  String get suppNoResults => 'Sin resultados';
 
   @override
-  String get suppCatalogError => 'The catalog could not be opened.';
+  String get suppCatalogError => 'No se ha podido abrir el catálogo.';
 
   @override
-  String get suppNoValue => 'Not set';
+  String get suppNoValue => 'Sin definir';
 
   @override
-  String get suppOn => 'On';
+  String get suppOn => 'Activado';
 
   @override
-  String get suppOff => 'Off';
+  String get suppOff => 'Desactivado';
 
   @override
-  String get suppLastChecked => 'Last checked';
+  String get suppLastChecked => 'Última comprobación';
 
   @override
-  String get suppEffective => 'Effective';
+  String get suppEffective => 'En vigor';
 
   @override
-  String get suppConditions => 'Conditions';
+  String get suppConditions => 'Condiciones';
 
   @override
-  String get suppContentLanguage => 'Content language';
+  String get suppContentLanguage => 'Idioma del contenido';
 
   @override
-  String get suppAllSources => 'All sources';
+  String get suppAllSources => 'Todas las fuentes';
 
   @override
-  String get suppSourceUnavailable => 'Source details unavailable';
+  String get suppSourceUnavailable => 'Detalles de la fuente no disponibles';
 
   @override
-  String get suppOther => 'Other information';
+  String get suppOther => 'Más información';
 
   @override
-  String get suppFormulations => 'Related substances';
+  String get suppFormulations => 'Sustancias relacionadas';
 
   @override
-  String get suppAddedAction => 'Supplement added';
+  String get suppAddedAction => 'Suplemento añadido';
 
   @override
   String get settingsWorkoutDisplay => 'Visualización de entrenamiento';
@@ -2324,7 +2328,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get localDataDeletionCardDescription =>
-      'Eliminar registros y ajustes locales de la aplicación. Pueden quedar algunas copias.';
+      'Eliminar registros, adjuntos, ajustes y recordatorios de este dispositivo.';
 
   @override
   String get deleteAllLocalAppData =>
@@ -2336,7 +2340,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get localDataDeletionConfirmBody =>
-      'El restablecimiento elimina muchos registros y ajustes locales, pero pueden quedar algunos adjuntos o configuraciones. No elimina copias de seguridad, exportaciones, datos de plataformas de salud ni datos de proveedores externos.';
+      'Se eliminarán de forma permanente tus registros locales, fotos, adjuntos, ajustes y claves de API guardadas. Se cancelarán los recordatorios. Se conservarán las copias de seguridad guardadas, los archivos exportados y los datos de las plataformas de salud u otros proveedores.';
 
   @override
   String get localDataDeletionTypeDeleteLabel =>

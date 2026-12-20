@@ -2307,7 +2307,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get localDataDeletionCardDescription =>
-      'Lokale App-Daten und Einstellungen entfernen. Einige Kopien können bestehen bleiben.';
+      'Einträge, Anhänge, Einstellungen und Erinnerungen auf diesem Gerät löschen.';
 
   @override
   String get deleteAllLocalAppData => 'Alle lokalen App-Daten löschen';
@@ -2317,7 +2317,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get localDataDeletionConfirmBody =>
-      'Das Zurücksetzen entfernt viele lokale Daten und Einstellungen. Manche Anhänge oder Konfigurationen können verbleiben. Sicherungen, Exporte, Gesundheitsdaten auf der Plattform und Daten bei externen Anbietern werden nicht gelöscht.';
+      'Deine lokalen Einträge, Fotos, Anhänge, Einstellungen und gespeicherten API-Schlüssel werden endgültig gelöscht. Erinnerungen werden abgebrochen. Gespeicherte Backups, exportierte Dateien und Daten bei Gesundheitsplattformen oder anderen Anbietern bleiben erhalten.';
 
   @override
   String get localDataDeletionTypeDeleteLabel =>

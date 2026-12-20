@@ -1251,6 +1251,7 @@ class _MainScreenState extends State<MainScreen>
   /// explicit: app tour, release notes, then the AI introduction if due. The review prompt is reserved for
   /// the first completed-workout summary instead of interrupting app launch.
   Future<void> _runStartupPrompts() async {
+    if (await askAboutRestoredTelemetry(context) || !mounted) return;
     await _handlePendingAppTourEntry();
     if (!mounted || _isTourActive || _isTourOfferVisible) return;
 

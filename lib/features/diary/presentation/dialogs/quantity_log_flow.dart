@@ -5,6 +5,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../util/decimal_input.dart';
 import '../../../../data/database_helper.dart';
 import '../../../../generated/app_localizations.dart';
 import '../../../../services/base_food_language_service.dart';
@@ -96,11 +97,9 @@ Future<QuantitySelection?> showQuantityMenu(
                           timestamp: state.selectedDateTime,
                           mealType: state.selectedMealType,
                           isLiquid: state.isLiquid,
-                          sugarPer100ml: double.tryParse(
-                            state.sugarText.replaceAll(',', '.'),
-                          ),
-                          caffeinePer100ml: double.tryParse(
-                            state.caffeineText.replaceAll(',', '.'),
+                          sugarPer100ml: parseDecimalInput(state.sugarText),
+                          caffeinePer100ml: parseDecimalInput(
+                            state.caffeineText,
                           ),
                         ));
                       },

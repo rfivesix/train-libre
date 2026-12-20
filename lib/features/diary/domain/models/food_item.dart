@@ -285,6 +285,7 @@ class FoodItem {
       nameNl: map['name_nl'] ?? map['nameNl'] ?? '',
       nameSv: map['name_sv'] ?? map['nameSv'] ?? '',
       brand: map['brand'] ?? '',
+      category: map['category'] as String?,
       calories: (map['calories_100g'] as num?)?.round() ?? 0,
       protein: (map['protein_100g'] as num?)?.toDouble() ?? 0.0,
       carbs: (map['carbs_100g'] as num?)?.toDouble() ?? 0.0,
@@ -303,8 +304,8 @@ class FoodItem {
       caffeineMgPer100g: finalCaffeine100g,
       ingredientsText: map['ingredients_text'],
 
-      ingredientsAnalysisTags: _toStringList(map['ingredients_analysis_tags']),
-      additivesTags: _toStringList(map['additives_tags']),
+      ingredientsAnalysisTags: parseTags(map['ingredients_analysis_tags']),
+      additivesTags: parseTags(map['additives_tags']),
       productQuantity: _toDoubleOrNull(map['product_quantity']),
       productQuantityUnit: map['product_quantity_unit'],
       catalogMatchAlias: map['catalog_match_alias']?.toString(),
@@ -331,6 +332,7 @@ class FoodItem {
       'name_nl': nameNl,
       'name_sv': nameSv,
       'brand': brand,
+      'category': category,
       'calories_100g': calories,
       'protein_100g': protein,
       'carbs_100g': carbs,
@@ -371,7 +373,7 @@ class FoodItem {
     return null;
   }
 
-  static List<String>? _toStringList(dynamic v) {
+  static List<String>? parseTags(dynamic v) {
     if (v == null) return null;
     if (v is List) return v.map((e) => e.toString()).toList();
     if (v is String) {
@@ -398,7 +400,7 @@ class FoodItem {
 
   static String? _listToJson(List<String>? list) {
     if (list == null) return null;
-    return '[${list.map((e) => '"$e"').join(',')}]';
+    return jsonEncode(list);
   }
 
   static String _normalizeLanguageCode(String code) {

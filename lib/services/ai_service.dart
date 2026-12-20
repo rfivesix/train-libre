@@ -336,7 +336,7 @@ class AiService {
   // ---------------------------------------------------------------------------
 
   /// Every key this service owns, used by the device-only migration.
-  static List<String> get _allStorageKeys => [
+  static List<String> get allStorageKeys => [
         for (final provider in AiProvider.values) apiKeyStorageKeyFor(provider),
         for (final provider in AiProvider.values)
           selectedModelStorageKeyFor(provider),
@@ -361,7 +361,7 @@ class AiService {
     const migrationFlag = 'ai_secure_storage_device_only_v1';
     if (prefs.getBool(migrationFlag) ?? false) return;
 
-    for (final key in _allStorageKeys) {
+    for (final key in allStorageKeys) {
       try {
         final legacyValue = await _legacySecureStorage.read(key: key);
         if (legacyValue == null) continue;

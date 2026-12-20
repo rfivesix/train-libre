@@ -21,7 +21,7 @@ import 'package:path/path.dart' as p;
 
 import 'backup_archive.dart';
 import '../media/app_media_store.dart';
-import 'catalog_state_prefs.dart';
+import 'backup_preferences.dart';
 import '../../data/database_helper.dart';
 import '../../data/drift_database.dart' as db;
 import '../../features/exercise_catalog/domain/exercise_alias_migration.dart';
@@ -184,6 +184,16 @@ class BackupManager {
             fiber: row.fiber ?? 0.0,
             salt: row.salt ?? 0.0,
             isLiquid: row.isLiquid,
+            isFluid: row.isFluid,
+            caffeineMgPer100ml: row.caffeine,
+            caffeineMgPer100g: row.caffeineMgPer100g,
+            ingredientsText: row.ingredientsText,
+            ingredientsAnalysisTags: FoodItem.parseTags(
+              row.ingredientsAnalysisTags,
+            ),
+            additivesTags: FoodItem.parseTags(row.additivesTags),
+            productQuantity: row.productQuantity,
+            productQuantityUnit: row.productQuantityUnit,
             category: row.category,
           ),
         )
@@ -330,12 +340,10 @@ class BackupManager {
 
     final prefs = await _prefsLoader();
     // Catalog-state keys describe which catalog databases sit on *this* disk
-    // and must not travel to another device — see [CatalogStatePrefs].
+    // and must not travel to another device — see [BackupPreferences].
     final userPrefs = <String, dynamic>{
       for (String key in prefs.getKeys())
-        if (!key.startsWith('ai_api_key_') &&
-            !CatalogStatePrefs.isCatalogStateKey(key))
-          key: prefs.get(key),
+        if (!BackupPreferences.deviceOnly(key)) key: prefs.get(key),
     };
 
     final backup = TrainLibreBackup(
@@ -876,10 +884,13 @@ class BackupManager {
     // of the backup. Carry the local values across `prefs.clear()` and ignore
     // any that older backups still contain, otherwise a restore convinces a
     // fresh install that it already has the wger/OFF catalogs and no download
-    // is ever offered. See [CatalogStatePrefs].
-    final deviceCatalogPrefs = <String, dynamic>{
+    // is ever offered. See [BackupPreferences].
+    final devicePrefs = <String, dynamic>{
       for (final key in originalPrefs.keys)
-        if (CatalogStatePrefs.isCatalogStateKey(key)) key: originalPrefs[key],
+        if (BackupPreferences.deviceOnly(key) &&
+            !key.startsWith('ai_api_key_') &&
+            key != 'telemetry_opt_in')
+          key: originalPrefs[key],
     };
 
     final dbInst = _dbHelper.dbInstance;
@@ -966,6 +977,7 @@ class BackupManager {
           await dbInst.delete(dbInst.trainingPlanActivations).go();
           await dbInst.delete(dbInst.trainingPlanRevisions).go();
           await dbInst.delete(dbInst.trainingPlans).go();
+          await dbInst.delete(dbInst.workoutExerciseLogs).go();
           await dbInst.delete(dbInst.setLogs).go();
           await dbInst.delete(dbInst.workoutLogs).go();
           await dbInst.delete(dbInst.routineSetTemplates).go();
@@ -981,7 +993,7 @@ class BackupManager {
 
           for (final entry in backup.userPreferences.entries) {
             final k = entry.key, v = entry.value;
-            if (CatalogStatePrefs.isCatalogStateKey(k)) continue;
+            if (BackupPreferences.deviceOnly(k)) continue;
             if (v is bool) {
               await prefs.setBool(k, v);
             } else if (v is int) {
@@ -995,8 +1007,8 @@ class BackupManager {
             }
           }
 
-          // Re-apply this device's own catalog state after the wipe.
-          for (final entry in deviceCatalogPrefs.entries) {
+          // Re-apply this device's settings after the wipe.
+          for (final entry in devicePrefs.entries) {
             final k = entry.key, v = entry.value;
             if (v is bool) {
               await prefs.setBool(k, v);
@@ -1086,6 +1098,12 @@ class BackupManager {
                   isFluid: drift.Value(item.isFluid),
                   nameDe: drift.Value(item.nameDe),
                   nameEn: drift.Value(item.nameEn),
+                  nameFr: drift.Value(item.nameFr),
+                  nameIt: drift.Value(item.nameIt),
+                  nameJa: drift.Value(item.nameJa),
+                  nameEs: drift.Value(item.nameEs),
+                  nameNl: drift.Value(item.nameNl),
+                  nameSv: drift.Value(item.nameSv),
                   ingredientsText: drift.Value(item.ingredientsText),
                   ingredientsAnalysisTags: drift.Value(
                     item.ingredientsAnalysisTags != null
@@ -1449,6 +1467,7 @@ class BackupManager {
           token?.throwIfCancelled();
 
           await _sanitizeRestoredForeignKeys(dbInst);
+          await dbInst.checkRestoredReferences();
         }),
       );
       success = true;
@@ -1481,6 +1500,7 @@ class BackupManager {
     }
 
     if (success) {
+      await BackupPreferences.afterSuccessfulRestore(prefs);
       await _reapplyExerciseAliases();
       await LegacyGoalMigration(database: dbInst).run();
       if (restorePhotos != null) {

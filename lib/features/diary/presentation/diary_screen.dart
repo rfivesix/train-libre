@@ -1391,11 +1391,11 @@ class _DiaryDateStripState extends State<_DiaryDateStrip> {
     if (!_scrollController.hasClients) return;
     final today = DateTime.now().dateOnly;
     final selected = widget.selectedDate.dateOnly;
-    final daysFromToday = today.difference(selected).inDays;
+    final daysFromToday = today.calendarDaysSince(selected);
     final rightmostDate = !selected.isAfter(today) && daysFromToday <= 3
         ? today
         : selected;
-    final rightmostIndex = rightmostDate.difference(_firstDate).inDays;
+    final rightmostIndex = rightmostDate.calendarDaysSince(_firstDate);
     final targetOffset =
         (rightmostIndex - _rightmostVisibleOffset) * _currentItemExtent;
     final clampedOffset = targetOffset.clamp(
@@ -1475,7 +1475,7 @@ class _DiaryDateStripState extends State<_DiaryDateStrip> {
                         itemExtent: itemExtent,
                         itemCount: null,
                         itemBuilder: (context, index) {
-                          final date = _firstDate.add(Duration(days: index));
+                          final date = _firstDate.calendarDayOffset(index);
                           return _DiaryDayButton(
                             date: date,
                             locale: locale,

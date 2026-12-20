@@ -1091,6 +1091,12 @@ extension WorkoutLoggingQueries on WorkoutLocalDataSource {
   Future<void> clearAllWorkoutData() async {
     final dbInstance = await database;
     await dbInstance.transaction(() async {
+      await dbInstance.delete(dbInstance.curatedTemplateImports).go();
+      await dbInstance.delete(dbInstance.pinnedExerciseNotes).go();
+      await dbInstance.delete(dbInstance.workoutExerciseLogs).go();
+      await dbInstance.customStatement(
+        'UPDATE exercises SET usage_count = 0 WHERE usage_count != 0',
+      );
       await dbInstance.delete(dbInstance.trainingPlanOccurrences).go();
       await dbInstance.delete(dbInstance.trainingPlanActivations).go();
       await dbInstance.delete(dbInstance.trainingPlanRevisions).go();

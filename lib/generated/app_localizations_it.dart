@@ -10,181 +10,184 @@ class AppLocalizationsIt extends AppLocalizations {
   AppLocalizationsIt([String locale = 'it']) : super(locale);
 
   @override
-  String get suppRemovedItems => 'Removed supplements';
+  String get suppRemovedItems => 'Integratori rimossi';
 
   @override
-  String get suppRemove => 'Remove from My Supplements';
+  String get suppRemove => 'Rimuovi dai miei integratori';
 
   @override
-  String get suppRemoved => 'Removed from My Supplements';
+  String get suppRemoved => 'Rimosso dai miei integratori';
 
   @override
-  String get suppRestore => 'Add back';
+  String get suppRestore => 'Aggiungi di nuovo';
 
   @override
-  String get suppNotListedNote => 'Not listed does not mean permitted.';
+  String get suppNotListedNote =>
+      'L’assenza di una sostanza dall’elenco non significa che sia consentita.';
 
   @override
-  String get suppInformation => 'Information';
+  String get suppInformation => 'Informazioni';
 
   @override
-  String get suppFuture => 'Future';
+  String get suppFuture => 'Futuro';
 
   @override
-  String get suppExpired => 'Expired';
+  String get suppExpired => 'Scaduto';
 
   @override
-  String get suppCurrent => 'Current';
+  String get suppCurrent => 'Attuale';
 
   @override
-  String get suppExplorerTitle => 'Add Supplement';
+  String get suppExplorerTitle => 'Aggiungi integratore';
 
   @override
-  String get suppSearch => 'Search supplements';
+  String get suppSearch => 'Cerca integratori';
 
   @override
-  String get suppFilters => 'Filters';
+  String get suppFilters => 'Filtri';
 
   @override
-  String get suppCategory => 'Category';
+  String get suppCategory => 'Categoria';
 
   @override
-  String get suppAll => 'All';
+  String get suppAll => 'Tutti';
 
   @override
-  String get suppMyFilter => 'My supplements';
+  String get suppMyFilter => 'I miei integratori';
 
   @override
-  String get suppAdded => 'Added';
+  String get suppAdded => 'Aggiunto';
 
   @override
-  String get suppNotAdded => 'Not added';
+  String get suppNotAdded => 'Non aggiunto';
 
   @override
-  String get suppAuthority => 'Sporting authority';
+  String get suppAuthority => 'Ente sportivo';
 
   @override
-  String get suppSportStatus => 'Sporting status';
+  String get suppSportStatus => 'Stato in ambito sportivo';
 
   @override
-  String get suppUnknown => 'Unknown';
+  String get suppUnknown => 'Sconosciuto';
 
   @override
-  String get suppApply => 'Apply';
+  String get suppApply => 'Applica';
 
   @override
-  String get suppReset => 'Reset';
+  String get suppReset => 'Reimposta';
 
   @override
-  String get suppCreateCustom => 'Create Custom Supplement';
+  String get suppCreateCustom => 'Crea integratore personalizzato';
 
   @override
-  String get suppMySupplement => 'My Supplement';
+  String get suppMySupplement => 'Il mio integratore';
 
   @override
-  String get suppAddMine => 'Add';
+  String get suppAddMine => 'Aggiungi';
 
   @override
-  String get suppAbout => 'About';
+  String get suppAbout => 'Informazioni generali';
 
   @override
-  String get suppEffects => 'Effects & Evidence';
+  String get suppEffects => 'Effetti ed evidenze scientifiche';
 
   @override
-  String get suppMedicalUse => 'Medical Use';
+  String get suppMedicalUse => 'Uso medico';
 
   @override
-  String get suppAmounts => 'Studied Amounts';
+  String get suppAmounts => 'Quantità studiate';
 
   @override
-  String get suppSafety => 'Safety';
+  String get suppSafety => 'Sicurezza';
 
   @override
-  String get suppEvidence => 'Evidence Quality & Sources';
+  String get suppEvidence => 'Qualità delle evidenze e fonti';
 
   @override
-  String get suppLegal => 'Sporting Rules & Legal Status';
+  String get suppLegal => 'Regolamenti sportivi e stato giuridico';
 
   @override
-  String get suppRelated => 'Related Substances';
+  String get suppRelated => 'Sostanze correlate';
 
   @override
-  String get suppEvidenceCertainty => 'Evidence certainty';
+  String get suppEvidenceCertainty => 'Grado di certezza delle evidenze';
 
   @override
-  String get suppPopulation => 'Population';
+  String get suppPopulation => 'Popolazione studiata';
 
   @override
-  String get suppLastReviewed => 'Last reviewed';
+  String get suppLastReviewed => 'Ultima revisione';
 
   @override
-  String get suppSourceList => 'Sources';
+  String get suppSourceList => 'Fonti';
 
   @override
-  String get suppOpenSource => 'Open source';
+  String get suppOpenSource => 'Apri fonte';
 
   @override
-  String get suppReviewAi => 'AI-generated · Not human-reviewed';
+  String get suppReviewAi => 'Generato dall’IA · Senza revisione umana';
 
   @override
-  String get suppNoMedicalAdvice => 'For information only; not medical advice.';
+  String get suppNoMedicalAdvice =>
+      'Solo a scopo informativo. Non sostituisce il parere medico.';
 
   @override
-  String get suppLinkExisting => 'Link an existing supplement';
+  String get suppLinkExisting => 'Collega un integratore esistente';
 
   @override
-  String get suppAlreadyLinked => 'This catalog entry is already linked.';
+  String get suppAlreadyLinked => 'Questa voce del catalogo è già collegata.';
 
   @override
-  String get suppNoCandidates => 'No unlinked supplements are available.';
+  String get suppNoCandidates =>
+      'Non ci sono integratori disponibili da collegare.';
 
   @override
-  String get suppLinked => 'Supplement linked.';
+  String get suppLinked => 'Integratore collegato.';
 
   @override
-  String get suppLinkError => 'Could not link the supplement.';
+  String get suppLinkError => 'Impossibile collegare l’integratore.';
 
   @override
-  String get suppNoResults => 'No results';
+  String get suppNoResults => 'Nessun risultato';
 
   @override
-  String get suppCatalogError => 'The catalog could not be opened.';
+  String get suppCatalogError => 'Impossibile aprire il catalogo.';
 
   @override
-  String get suppNoValue => 'Not set';
+  String get suppNoValue => 'Non impostato';
 
   @override
-  String get suppOn => 'On';
+  String get suppOn => 'Attivo';
 
   @override
-  String get suppOff => 'Off';
+  String get suppOff => 'Disattivato';
 
   @override
-  String get suppLastChecked => 'Last checked';
+  String get suppLastChecked => 'Ultima verifica';
 
   @override
-  String get suppEffective => 'Effective';
+  String get suppEffective => 'In vigore';
 
   @override
-  String get suppConditions => 'Conditions';
+  String get suppConditions => 'Condizioni';
 
   @override
-  String get suppContentLanguage => 'Content language';
+  String get suppContentLanguage => 'Lingua dei contenuti';
 
   @override
-  String get suppAllSources => 'All sources';
+  String get suppAllSources => 'Tutte le fonti';
 
   @override
-  String get suppSourceUnavailable => 'Source details unavailable';
+  String get suppSourceUnavailable => 'Dettagli della fonte non disponibili';
 
   @override
-  String get suppOther => 'Other information';
+  String get suppOther => 'Altre informazioni';
 
   @override
-  String get suppFormulations => 'Related substances';
+  String get suppFormulations => 'Sostanze correlate';
 
   @override
-  String get suppAddedAction => 'Supplement added';
+  String get suppAddedAction => 'Integratore aggiunto';
 
   @override
   String get settingsWorkoutDisplay => 'Visualizzazione allenamento';
@@ -2311,7 +2314,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get localDataDeletionCardDescription =>
-      'Rimuovi dati e impostazioni locali dell’app. Alcune copie possono rimanere.';
+      'Elimina voci, allegati, impostazioni e promemoria da questo dispositivo.';
 
   @override
   String get deleteAllLocalAppData => 'Elimina tutti i dati dell\'app locale';
@@ -2322,7 +2325,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get localDataDeletionConfirmBody =>
-      'Il ripristino elimina molti dati e impostazioni locali. Alcuni allegati o configurazioni possono rimanere. Non elimina backup, esportazioni, dati nelle piattaforme sanitarie o presso fornitori esterni.';
+      'Le voci locali, le foto, gli allegati, le impostazioni e le chiavi API salvate verranno eliminati definitivamente. I promemoria verranno annullati. I backup salvati, i file esportati e i dati presso piattaforme sanitarie o altri fornitori verranno conservati.';
 
   @override
   String get localDataDeletionTypeDeleteLabel =>

@@ -19,6 +19,7 @@ import '../../features/ai_assistant/data/assistant_image_attachment.dart';
 import '../../services/telemetry/telemetry_service.dart';
 import '../media/app_media_store.dart';
 import 'basis_data_manager.dart';
+import 'backup_preferences.dart';
 import 'icloud_backup_archive.dart';
 
 /// The filename of the iCloud backup: a zip carrying the database snapshot and
@@ -32,8 +33,7 @@ const _kICloudBackupFileName = 'icloud_backup.zip';
 const _kICloudLegacyBackupFileName = 'icloud_backup.sqlite';
 
 /// The archive the previous backup is moved to before a new one is uploaded.
-/// Never restored from automatically — it is there so a bad backup does not
-/// leave the account with nothing.
+/// Used when a transfer was interrupted after moving the primary archive.
 const _kICloudPreviousBackupFileName = 'icloud_backup.previous.zip';
 
 /// The SharedPreferences key for toggling automated iCloud sync.
@@ -210,7 +210,28 @@ class ICloudSyncService {
     );
   }
 
-  bool _isSyncing = false;
+  Completer<void>? _pendingBackup;
+  bool get _isSyncing => _pendingBackup != null;
+
+  /// A reset must not delete files while the platform is reading them or
+  /// leave a sync timestamp written after clearing local preferences.
+  Future<void> waitForPendingBackup() async {
+    await _pendingBackup?.future;
+  }
+
+  /// These are private staging files, never user-selected backup destinations.
+  Future<void> clearLocalStagingFiles() async {
+    final directory = await _localBackupDir;
+    for (final name in const [
+      _kICloudBackupFileName,
+      _kICloudLegacyBackupFileName,
+      'icloud_restore_download',
+      'icloud_restore_snapshot.sqlite',
+    ]) {
+      final file = File(p.join(directory.path, name));
+      if (await file.exists()) await file.delete();
+    }
+  }
 
   /// Minimum interval between automatic background syncs (on app pause).
   /// Prevents rapid app switching or control center pulls from spamming
@@ -244,7 +265,7 @@ class ICloudSyncService {
   }) async {
     if (!Platform.isIOS && !Platform.isMacOS) return false;
     if (_isSyncing) return false;
-    _isSyncing = true;
+    _pendingBackup = Completer<void>();
 
     try {
       // For manual alpha-debugging, we execute this inline without a silent catch
@@ -268,13 +289,14 @@ class ICloudSyncService {
 
       return true;
     } finally {
-      _isSyncing = false;
+      _pendingBackup!.complete();
+      _pendingBackup = null;
     }
   }
 
   Future<bool> _snapshotAndUpload(AppDatabase db) async {
     if (_isSyncing) return false;
-    _isSyncing = true;
+    _pendingBackup = Completer<void>();
     try {
       final archive = await _buildArchive(db);
 
@@ -300,7 +322,8 @@ class ICloudSyncService {
       // Swallow errors silently — backup failures should not crash the app.
       return false;
     } finally {
-      _isSyncing = false;
+      _pendingBackup!.complete();
+      _pendingBackup = null;
     }
   }
 
@@ -427,6 +450,7 @@ class ICloudSyncService {
     );
     for (final name in const [
       _kICloudBackupFileName,
+      _kICloudPreviousBackupFileName,
       _kICloudLegacyBackupFileName,
     ]) {
       if (files.any((f) => f.relativePath == name)) return name;
@@ -493,6 +517,9 @@ class ICloudSyncService {
 
       final db = DatabaseHelper.instance.dbInstance;
       await _copySnapshotIntoLiveDatabase(db, snapshotPath);
+      await BackupPreferences.afterSuccessfulRestore(
+        await SharedPreferences.getInstance(),
+      );
       await AssistantImageAttachmentStore.instance.ensureRelativeStorage(db);
 
       // Previews after the rows, so nothing is left on disk with no entry
@@ -598,7 +625,12 @@ class ICloudSyncService {
             .get();
 
         var copied = 0;
+        var needsUnits = false;
+        var needsCaffeineSources = false;
         await db.transaction(() async {
+          // A fresh device has never run _bundleSharedPreferences. Clear stale
+          // rows even if the snapshot predates this table.
+          await _preparePreferencesTable(db);
           for (final row in tables) {
             final table = row.read<String>('name');
 
@@ -618,6 +650,13 @@ class ICloudSyncService {
             final shared = liveColumns.where(snapshotColumns.contains).toList();
             if (shared.isEmpty) continue;
 
+            if (table == 'supplement_logs' ||
+                table == 'supplement_settings_history') {
+              needsUnits |= !shared.contains('unit');
+            }
+            if (table == 'supplement_logs') {
+              needsCaffeineSources = !shared.contains('source_fluid_log_id');
+            }
             final columnList = shared.map((c) => '"$c"').join(', ');
             await db.customStatement('DELETE FROM main."$table"');
             await db.customStatement(
@@ -626,6 +665,22 @@ class ICloudSyncService {
             );
             copied++;
           }
+          if (needsUnits) await db.backfillSupplementUnits();
+          if (needsCaffeineSources) await db.backfillCaffeineSources();
+          // Don't retain private settings from an older device in the live DB.
+          final keys = await db
+              .customSelect('SELECT key FROM system_preferences')
+              .get();
+          for (final row in keys) {
+            final key = row.read<String>('key');
+            if (BackupPreferences.deviceOnly(key)) {
+              await db.customStatement(
+                'DELETE FROM system_preferences WHERE key = ?',
+                [key],
+              );
+            }
+          }
+          await db.checkRestoredReferences();
         });
         debugPrint('iCloud restore: copied $copied table(s) from the backup');
       } finally {
@@ -790,12 +845,18 @@ class ICloudSyncService {
 
   // ── SharedPreferences Synchronization ───────────────────────────────────────
 
-  Future<void> _bundleSharedPreferences(AppDatabase db) async {
+  Future<void> _preparePreferencesTable(AppDatabase db) async {
     await db.customStatement(
       'CREATE TABLE IF NOT EXISTS system_preferences (key TEXT PRIMARY KEY, value TEXT)',
     );
+    await db.customStatement('DELETE FROM system_preferences');
+  }
+
+  Future<void> _bundleSharedPreferences(AppDatabase db) async {
+    await _preparePreferencesTable(db);
     final prefs = await SharedPreferences.getInstance();
     for (final key in prefs.getKeys()) {
+      if (BackupPreferences.deviceOnly(key)) continue;
       final value = prefs.get(key);
       String? strValue;
       if (value is bool) {
@@ -827,6 +888,7 @@ class ICloudSyncService {
       final prefs = await SharedPreferences.getInstance();
       for (final row in rows) {
         final key = row.read<String>('key');
+        if (BackupPreferences.deviceOnly(key)) continue;
         final valStr = row.read<String>('value');
         if (valStr.startsWith('b:')) {
           await prefs.setBool(key, valStr.substring(2) == 'true');

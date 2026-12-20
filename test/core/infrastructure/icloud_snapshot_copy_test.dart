@@ -98,17 +98,12 @@ void main() {
       );
       await snapshot.customStatement(
         "INSERT INTO system_preferences (key, value) "
-        "VALUES ('hasSeenOnboarding', 'b:true')",
+        "VALUES ('hasSeenOnboarding', 'b:true'), "
+        "('telemetry_opt_in', 'b:true'), ('is_icloud_sync_enabled', 'b:true')",
       );
     });
 
-    // The live database has no such table yet — it is created by the backup
-    // run, not by the schema, so the copy has to bring it into existence.
-    await live.customStatement(
-      'CREATE TABLE IF NOT EXISTS system_preferences '
-      '(key TEXT PRIMARY KEY, value TEXT)',
-    );
-
+    // A fresh device has never backed up, so it has no preferences table.
     await ICloudSyncService.instance.copySnapshotIntoLiveDatabaseForTesting(
       live,
       snapshotPath,
@@ -118,6 +113,71 @@ void main() {
         .customSelect('SELECT value FROM system_preferences')
         .get();
     expect(rows.single.read<String>('value'), 'b:true');
+  });
+
+  test(
+    'pre-v57 snapshots regain units and unambiguous caffeine links',
+    () async {
+      final path = await buildSnapshot((snapshot) async {
+        await snapshot.customStatement(
+          'DROP INDEX IF EXISTS idx_supplement_logs_fluid',
+        );
+        await snapshot.customStatement(
+          'ALTER TABLE supplement_logs DROP COLUMN source_fluid_log_id',
+        );
+        await snapshot.customStatement(
+          'ALTER TABLE supplement_logs DROP COLUMN unit',
+        );
+        await snapshot.customStatement(
+          'ALTER TABLE supplement_settings_history DROP COLUMN unit',
+        );
+        await snapshot.customStatement(
+          "INSERT INTO supplements (id,name,dose,unit,code) VALUES ('c','Caffeine',80,'mg','caffeine')",
+        );
+        await snapshot.customStatement(
+          "INSERT INTO supplement_settings_history (id,supplement_id,dose) VALUES ('h','c',80)",
+        );
+        await snapshot.customStatement(
+          "INSERT INTO fluid_logs (id,consumed_at,amount_ml,name,caffeine_per100ml) VALUES ('d',1700000000,250,'Coffee',32)",
+        );
+        await snapshot.customStatement(
+          "INSERT INTO supplement_logs (id,supplement_id,taken_at,amount) VALUES ('l','c',1700000000,80)",
+        );
+      });
+      await ICloudSyncService.instance.copySnapshotIntoLiveDatabaseForTesting(
+        live,
+        path,
+      );
+      final log = await live.select(live.supplementLogs).getSingle();
+      expect(log.unit, 'mg');
+      expect(log.sourceFluidLogId, 'd');
+      expect(
+        (await live.select(live.supplementSettingsHistory).getSingle()).unit,
+        'mg',
+      );
+      await live.delete(live.fluidLogs).go();
+      expect(await live.select(live.supplementLogs).get(), isEmpty);
+    },
+  );
+
+  test('a broken relationship rolls the entire restore back', () async {
+    await insertProfile(live, 'local', 'Keep this profile');
+    final path = await buildSnapshot((snapshot) async {
+      await insertProfile(snapshot, 'restored', 'From backup');
+      await snapshot.customStatement('PRAGMA foreign_keys = OFF');
+      await snapshot.customStatement(
+        "INSERT INTO workout_exercise_logs(id, workout_log_id, exercise_block, notes) VALUES ('n','missing',1,'note')",
+      );
+    });
+    await expectLater(
+      ICloudSyncService.instance.copySnapshotIntoLiveDatabaseForTesting(
+        live,
+        path,
+      ),
+      throwsStateError,
+    );
+    expect(await usernames(live), ['Keep this profile']);
+    expect(await live.customSelect('PRAGMA foreign_key_check').get(), isEmpty);
   });
 
   test('a table the backup does not carry is left alone', () async {

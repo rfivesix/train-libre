@@ -10,181 +10,185 @@ class AppLocalizationsNl extends AppLocalizations {
   AppLocalizationsNl([String locale = 'nl']) : super(locale);
 
   @override
-  String get suppRemovedItems => 'Removed supplements';
+  String get suppRemovedItems => 'Verwijderde supplementen';
 
   @override
-  String get suppRemove => 'Remove from My Supplements';
+  String get suppRemove => 'Verwijderen uit mijn supplementen';
 
   @override
-  String get suppRemoved => 'Removed from My Supplements';
+  String get suppRemoved => 'Verwijderd uit mijn supplementen';
 
   @override
-  String get suppRestore => 'Add back';
+  String get suppRestore => 'Opnieuw toevoegen';
 
   @override
-  String get suppNotListedNote => 'Not listed does not mean permitted.';
+  String get suppNotListedNote =>
+      'Als een stof niet op de lijst staat, betekent dat niet dat die is toegestaan.';
 
   @override
-  String get suppInformation => 'Information';
+  String get suppInformation => 'Informatie';
 
   @override
-  String get suppFuture => 'Future';
+  String get suppFuture => 'Toekomstig';
 
   @override
-  String get suppExpired => 'Expired';
+  String get suppExpired => 'Verlopen';
 
   @override
-  String get suppCurrent => 'Current';
+  String get suppCurrent => 'Huidig';
 
   @override
-  String get suppExplorerTitle => 'Add Supplement';
+  String get suppExplorerTitle => 'Supplement toevoegen';
 
   @override
-  String get suppSearch => 'Search supplements';
+  String get suppSearch => 'Supplementen zoeken';
 
   @override
   String get suppFilters => 'Filters';
 
   @override
-  String get suppCategory => 'Category';
+  String get suppCategory => 'Categorie';
 
   @override
-  String get suppAll => 'All';
+  String get suppAll => 'Alle';
 
   @override
-  String get suppMyFilter => 'My supplements';
+  String get suppMyFilter => 'Mijn supplementen';
 
   @override
-  String get suppAdded => 'Added';
+  String get suppAdded => 'Toegevoegd';
 
   @override
-  String get suppNotAdded => 'Not added';
+  String get suppNotAdded => 'Niet toegevoegd';
 
   @override
-  String get suppAuthority => 'Sporting authority';
+  String get suppAuthority => 'Sportorganisatie';
 
   @override
-  String get suppSportStatus => 'Sporting status';
+  String get suppSportStatus => 'Status in de sport';
 
   @override
-  String get suppUnknown => 'Unknown';
+  String get suppUnknown => 'Onbekend';
 
   @override
-  String get suppApply => 'Apply';
+  String get suppApply => 'Toepassen';
 
   @override
-  String get suppReset => 'Reset';
+  String get suppReset => 'Opnieuw instellen';
 
   @override
-  String get suppCreateCustom => 'Create Custom Supplement';
+  String get suppCreateCustom => 'Eigen supplement maken';
 
   @override
-  String get suppMySupplement => 'My Supplement';
+  String get suppMySupplement => 'Mijn supplement';
 
   @override
-  String get suppAddMine => 'Add';
+  String get suppAddMine => 'Toevoegen';
 
   @override
-  String get suppAbout => 'About';
+  String get suppAbout => 'Over';
 
   @override
-  String get suppEffects => 'Effects & Evidence';
+  String get suppEffects => 'Effecten en wetenschappelijk bewijs';
 
   @override
-  String get suppMedicalUse => 'Medical Use';
+  String get suppMedicalUse => 'Medisch gebruik';
 
   @override
-  String get suppAmounts => 'Studied Amounts';
+  String get suppAmounts => 'Onderzochte hoeveelheden';
 
   @override
-  String get suppSafety => 'Safety';
+  String get suppSafety => 'Veiligheid';
 
   @override
-  String get suppEvidence => 'Evidence Quality & Sources';
+  String get suppEvidence => 'Kwaliteit van het bewijs en bronnen';
 
   @override
-  String get suppLegal => 'Sporting Rules & Legal Status';
+  String get suppLegal => 'Sportregels en wettelijke status';
 
   @override
-  String get suppRelated => 'Related Substances';
+  String get suppRelated => 'Verwante stoffen';
 
   @override
-  String get suppEvidenceCertainty => 'Evidence certainty';
+  String get suppEvidenceCertainty => 'Zekerheid van het bewijs';
 
   @override
-  String get suppPopulation => 'Population';
+  String get suppPopulation => 'Onderzoeksgroep';
 
   @override
-  String get suppLastReviewed => 'Last reviewed';
+  String get suppLastReviewed => 'Laatst beoordeeld';
 
   @override
-  String get suppSourceList => 'Sources';
+  String get suppSourceList => 'Bronnen';
 
   @override
-  String get suppOpenSource => 'Open source';
+  String get suppOpenSource => 'Bron openen';
 
   @override
-  String get suppReviewAi => 'AI-generated · Not human-reviewed';
+  String get suppReviewAi =>
+      'Gegenereerd door AI · Niet door een mens beoordeeld';
 
   @override
-  String get suppNoMedicalAdvice => 'For information only; not medical advice.';
+  String get suppNoMedicalAdvice =>
+      'Alleen ter informatie. Dit is geen medisch advies.';
 
   @override
-  String get suppLinkExisting => 'Link an existing supplement';
+  String get suppLinkExisting => 'Bestaand supplement koppelen';
 
   @override
-  String get suppAlreadyLinked => 'This catalog entry is already linked.';
+  String get suppAlreadyLinked => 'Dit catalogusitem is al gekoppeld.';
 
   @override
-  String get suppNoCandidates => 'No unlinked supplements are available.';
+  String get suppNoCandidates =>
+      'Er zijn geen ongekoppelde supplementen beschikbaar.';
 
   @override
-  String get suppLinked => 'Supplement linked.';
+  String get suppLinked => 'Supplement gekoppeld.';
 
   @override
-  String get suppLinkError => 'Could not link the supplement.';
+  String get suppLinkError => 'Het supplement kon niet worden gekoppeld.';
 
   @override
-  String get suppNoResults => 'No results';
+  String get suppNoResults => 'Geen resultaten';
 
   @override
-  String get suppCatalogError => 'The catalog could not be opened.';
+  String get suppCatalogError => 'De catalogus kon niet worden geopend.';
 
   @override
-  String get suppNoValue => 'Not set';
+  String get suppNoValue => 'Niet ingesteld';
 
   @override
-  String get suppOn => 'On';
+  String get suppOn => 'Aan';
 
   @override
-  String get suppOff => 'Off';
+  String get suppOff => 'Uit';
 
   @override
-  String get suppLastChecked => 'Last checked';
+  String get suppLastChecked => 'Laatst gecontroleerd';
 
   @override
-  String get suppEffective => 'Effective';
+  String get suppEffective => 'Van kracht';
 
   @override
-  String get suppConditions => 'Conditions';
+  String get suppConditions => 'Voorwaarden';
 
   @override
-  String get suppContentLanguage => 'Content language';
+  String get suppContentLanguage => 'Taal van de inhoud';
 
   @override
-  String get suppAllSources => 'All sources';
+  String get suppAllSources => 'Alle bronnen';
 
   @override
-  String get suppSourceUnavailable => 'Source details unavailable';
+  String get suppSourceUnavailable => 'Brongegevens niet beschikbaar';
 
   @override
-  String get suppOther => 'Other information';
+  String get suppOther => 'Overige informatie';
 
   @override
-  String get suppFormulations => 'Related substances';
+  String get suppFormulations => 'Verwante stoffen';
 
   @override
-  String get suppAddedAction => 'Supplement added';
+  String get suppAddedAction => 'Supplement toegevoegd';
 
   @override
   String get settingsWorkoutDisplay => 'Workoutweergave';
@@ -2309,7 +2313,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get localDataDeletionCardDescription =>
-      'Lokale appgegevens en instellingen verwijderen. Sommige kopieën kunnen achterblijven.';
+      'Verwijder gegevens, bijlagen, instellingen en herinneringen op dit apparaat.';
 
   @override
   String get deleteAllLocalAppData => 'Alle lokale appgegevens verwijderen';
@@ -2320,7 +2324,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get localDataDeletionConfirmBody =>
-      'Een reset verwijdert veel lokale gegevens en instellingen. Sommige bijlagen of configuraties kunnen achterblijven. Back-ups, exports, gegevens op gezondheidsplatforms en bij externe aanbieders worden niet verwijderd.';
+      'Je lokale gegevens, foto\'s, bijlagen, instellingen en opgeslagen API-sleutels worden definitief verwijderd. Herinneringen worden geannuleerd. Opgeslagen back-ups, geëxporteerde bestanden en gegevens bij gezondheidsplatforms of andere aanbieders blijven behouden.';
 
   @override
   String get localDataDeletionTypeDeleteLabel => 'Typ DELETE om te bevestigen';

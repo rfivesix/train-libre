@@ -10,181 +10,184 @@ class AppLocalizationsSv extends AppLocalizations {
   AppLocalizationsSv([String locale = 'sv']) : super(locale);
 
   @override
-  String get suppRemovedItems => 'Removed supplements';
+  String get suppRemovedItems => 'Borttagna kosttillskott';
 
   @override
-  String get suppRemove => 'Remove from My Supplements';
+  String get suppRemove => 'Ta bort från mina kosttillskott';
 
   @override
-  String get suppRemoved => 'Removed from My Supplements';
+  String get suppRemoved => 'Borttaget från mina kosttillskott';
 
   @override
-  String get suppRestore => 'Add back';
+  String get suppRestore => 'Lägg till igen';
 
   @override
-  String get suppNotListedNote => 'Not listed does not mean permitted.';
+  String get suppNotListedNote =>
+      'Att ett ämne saknas i listan betyder inte att det är tillåtet.';
 
   @override
   String get suppInformation => 'Information';
 
   @override
-  String get suppFuture => 'Future';
+  String get suppFuture => 'Kommande';
 
   @override
-  String get suppExpired => 'Expired';
+  String get suppExpired => 'Utgånget';
 
   @override
-  String get suppCurrent => 'Current';
+  String get suppCurrent => 'Aktuellt';
 
   @override
-  String get suppExplorerTitle => 'Add Supplement';
+  String get suppExplorerTitle => 'Lägg till kosttillskott';
 
   @override
-  String get suppSearch => 'Search supplements';
+  String get suppSearch => 'Sök kosttillskott';
 
   @override
-  String get suppFilters => 'Filters';
+  String get suppFilters => 'Filter';
 
   @override
-  String get suppCategory => 'Category';
+  String get suppCategory => 'Kategori';
 
   @override
-  String get suppAll => 'All';
+  String get suppAll => 'Alla';
 
   @override
-  String get suppMyFilter => 'My supplements';
+  String get suppMyFilter => 'Mina kosttillskott';
 
   @override
-  String get suppAdded => 'Added';
+  String get suppAdded => 'Tillagt';
 
   @override
-  String get suppNotAdded => 'Not added';
+  String get suppNotAdded => 'Inte tillagt';
 
   @override
-  String get suppAuthority => 'Sporting authority';
+  String get suppAuthority => 'Idrottsorganisation';
 
   @override
-  String get suppSportStatus => 'Sporting status';
+  String get suppSportStatus => 'Status inom idrotten';
 
   @override
-  String get suppUnknown => 'Unknown';
+  String get suppUnknown => 'Okänd';
 
   @override
-  String get suppApply => 'Apply';
+  String get suppApply => 'Tillämpa';
 
   @override
-  String get suppReset => 'Reset';
+  String get suppReset => 'Återställ';
 
   @override
-  String get suppCreateCustom => 'Create Custom Supplement';
+  String get suppCreateCustom => 'Skapa eget kosttillskott';
 
   @override
-  String get suppMySupplement => 'My Supplement';
+  String get suppMySupplement => 'Mitt kosttillskott';
 
   @override
-  String get suppAddMine => 'Add';
+  String get suppAddMine => 'Lägg till';
 
   @override
-  String get suppAbout => 'About';
+  String get suppAbout => 'Om';
 
   @override
-  String get suppEffects => 'Effects & Evidence';
+  String get suppEffects => 'Effekter och vetenskapligt stöd';
 
   @override
-  String get suppMedicalUse => 'Medical Use';
+  String get suppMedicalUse => 'Medicinsk användning';
 
   @override
-  String get suppAmounts => 'Studied Amounts';
+  String get suppAmounts => 'Studerade mängder';
 
   @override
-  String get suppSafety => 'Safety';
+  String get suppSafety => 'Säkerhet';
 
   @override
-  String get suppEvidence => 'Evidence Quality & Sources';
+  String get suppEvidence => 'Evidensens kvalitet och källor';
 
   @override
-  String get suppLegal => 'Sporting Rules & Legal Status';
+  String get suppLegal => 'Idrottsregler och rättslig status';
 
   @override
-  String get suppRelated => 'Related Substances';
+  String get suppRelated => 'Relaterade ämnen';
 
   @override
-  String get suppEvidenceCertainty => 'Evidence certainty';
+  String get suppEvidenceCertainty => 'Evidensens tillförlitlighet';
 
   @override
-  String get suppPopulation => 'Population';
+  String get suppPopulation => 'Studiepopulation';
 
   @override
-  String get suppLastReviewed => 'Last reviewed';
+  String get suppLastReviewed => 'Senast granskat';
 
   @override
-  String get suppSourceList => 'Sources';
+  String get suppSourceList => 'Källor';
 
   @override
-  String get suppOpenSource => 'Open source';
+  String get suppOpenSource => 'Öppna källa';
 
   @override
-  String get suppReviewAi => 'AI-generated · Not human-reviewed';
+  String get suppReviewAi => 'AI-genererat · Inte granskat av en människa';
 
   @override
-  String get suppNoMedicalAdvice => 'For information only; not medical advice.';
+  String get suppNoMedicalAdvice =>
+      'Endast för information. Ersätter inte medicinsk rådgivning.';
 
   @override
-  String get suppLinkExisting => 'Link an existing supplement';
+  String get suppLinkExisting => 'Koppla ett befintligt kosttillskott';
 
   @override
-  String get suppAlreadyLinked => 'This catalog entry is already linked.';
+  String get suppAlreadyLinked => 'Den här katalogposten är redan kopplad.';
 
   @override
-  String get suppNoCandidates => 'No unlinked supplements are available.';
+  String get suppNoCandidates =>
+      'Det finns inga lediga kosttillskott att koppla.';
 
   @override
-  String get suppLinked => 'Supplement linked.';
+  String get suppLinked => 'Kosttillskottet har kopplats.';
 
   @override
-  String get suppLinkError => 'Could not link the supplement.';
+  String get suppLinkError => 'Det gick inte att koppla kosttillskottet.';
 
   @override
-  String get suppNoResults => 'No results';
+  String get suppNoResults => 'Inga resultat';
 
   @override
-  String get suppCatalogError => 'The catalog could not be opened.';
+  String get suppCatalogError => 'Det gick inte att öppna katalogen.';
 
   @override
-  String get suppNoValue => 'Not set';
+  String get suppNoValue => 'Inte angivet';
 
   @override
-  String get suppOn => 'On';
+  String get suppOn => 'På';
 
   @override
-  String get suppOff => 'Off';
+  String get suppOff => 'Av';
 
   @override
-  String get suppLastChecked => 'Last checked';
+  String get suppLastChecked => 'Senast kontrollerat';
 
   @override
-  String get suppEffective => 'Effective';
+  String get suppEffective => 'Gäller från';
 
   @override
-  String get suppConditions => 'Conditions';
+  String get suppConditions => 'Villkor';
 
   @override
-  String get suppContentLanguage => 'Content language';
+  String get suppContentLanguage => 'Innehållets språk';
 
   @override
-  String get suppAllSources => 'All sources';
+  String get suppAllSources => 'Alla källor';
 
   @override
-  String get suppSourceUnavailable => 'Source details unavailable';
+  String get suppSourceUnavailable => 'Uppgifter om källan saknas';
 
   @override
-  String get suppOther => 'Other information';
+  String get suppOther => 'Övrig information';
 
   @override
-  String get suppFormulations => 'Related substances';
+  String get suppFormulations => 'Relaterade ämnen';
 
   @override
-  String get suppAddedAction => 'Supplement added';
+  String get suppAddedAction => 'Kosttillskott tillagt';
 
   @override
   String get settingsWorkoutDisplay => 'Träningsvisning';
@@ -2300,7 +2303,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get localDataDeletionCardDescription =>
-      'Ta bort lokala apposter och inställningar. Vissa kopior kan finnas kvar.';
+      'Radera poster, bilagor, inställningar och påminnelser på den här enheten.';
 
   @override
   String get deleteAllLocalAppData => 'Radera all lokal appdata';
@@ -2310,7 +2313,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get localDataDeletionConfirmBody =>
-      'Återställning tar bort många lokala poster och inställningar. Vissa bilagor eller konfigurationer kan finnas kvar. Det raderar inte säkerhetskopior, exporter, hälsoplattformens poster eller data hos externa leverantörer.';
+      'Dina lokala poster, bilder, bilagor, inställningar och sparade API-nycklar raderas permanent. Påminnelser tas bort. Sparade säkerhetskopior, exporterade filer och data hos hälsoplattformar eller andra leverantörer finns kvar.';
 
   @override
   String get localDataDeletionTypeDeleteLabel =>

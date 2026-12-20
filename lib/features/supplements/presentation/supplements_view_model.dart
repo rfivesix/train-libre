@@ -3,6 +3,8 @@ import '../../../util/util_convert.dart';
 // lib/features/supplements/presentation/supplements_view_model.dart
 import 'dart:async';
 
+import '../../../util/date_util.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/repositories/supplement_repository.dart';
@@ -59,7 +61,7 @@ class SupplementsViewModel extends ChangeNotifier {
   }
 
   void navigateDay(bool forward) {
-    final newDay = _selectedDate.add(Duration(days: forward ? 1 : -1));
+    final newDay = _selectedDate.calendarDayOffset(forward ? 1 : -1);
     if (forward && newDay.isAfter(DateTime.now())) return;
     _selectedDate = newDay;
     _listenToStreams();

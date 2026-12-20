@@ -2,6 +2,7 @@
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../../util/decimal_input.dart';
 import '../data/sources/product_local_data_source.dart';
 import '../../../generated/app_localizations.dart';
 import '../domain/models/food_item.dart';
@@ -86,12 +87,9 @@ class _CreateFoodScreenState extends State<CreateFoodScreen> {
 
   void _calculateCaloriesFromMacros() {
     HapticFeedbackService.instance.selectionFeedback();
-    final protein =
-        double.tryParse(_proteinController.text.replaceAll(',', '.')) ?? 0.0;
-    final carbs =
-        double.tryParse(_carbsController.text.replaceAll(',', '.')) ?? 0.0;
-    final fat =
-        double.tryParse(_fatController.text.replaceAll(',', '.')) ?? 0.0;
+    final protein = parseDecimalInput(_proteinController.text) ?? 0.0;
+    final carbs = parseDecimalInput(_carbsController.text) ?? 0.0;
+    final fat = parseDecimalInput(_fatController.text) ?? 0.0;
     final calories = (protein * 4) + (carbs * 4) + (fat * 9);
     _caloriesController.text = calories.round().toString();
   }
@@ -102,25 +100,43 @@ class _CreateFoodScreenState extends State<CreateFoodScreen> {
       final isLiquidOrFluid =
           widget.foodItemToEdit?.isLiquid == true ||
           widget.foodItemToEdit?.isFluid == true;
-      final caffeineVal = double.tryParse(_caffeineController.text);
+      final caffeineVal = parseDecimalInput(_caffeineController.text);
 
+      final original = widget.foodItemToEdit;
+      // Some catalog reads fill missing translations with the original name.
+      // Keep genuine translations while updating those fallback names.
+      String updatedName(String? value) =>
+          original != null && value == original.name
+          ? _nameController.text
+          : value ?? '';
       final foodData = FoodItem(
-        id: widget.foodItemToEdit?.id,
-        nameEs: widget.foodItemToEdit?.nameEs ?? '',
-        nameNl: widget.foodItemToEdit?.nameNl ?? '',
-        nameSv: widget.foodItemToEdit?.nameSv ?? '',
+        id: original?.id,
+        nameDe: updatedName(original?.nameDe),
+        nameEn: updatedName(original?.nameEn),
+        nameFr: updatedName(original?.nameFr),
+        nameIt: updatedName(original?.nameIt),
+        nameJa: updatedName(original?.nameJa),
+        category: original?.category,
+        productQuantity: original?.productQuantity,
+        productQuantityUnit: original?.productQuantityUnit,
+        ingredientsText: original?.ingredientsText,
+        ingredientsAnalysisTags: original?.ingredientsAnalysisTags,
+        additivesTags: original?.additivesTags,
+        nameEs: updatedName(original?.nameEs),
+        nameNl: updatedName(original?.nameNl),
+        nameSv: updatedName(original?.nameSv),
         barcode: _isEditing
             ? widget.foodItemToEdit!.barcode
             : "user_created_${DateTime.now().millisecondsSinceEpoch}",
         name: _nameController.text,
         brand: _brandController.text,
-        calories: int.tryParse(_caloriesController.text) ?? 0,
-        protein: double.tryParse(_proteinController.text) ?? 0.0,
-        carbs: double.tryParse(_carbsController.text) ?? 0.0,
-        fat: double.tryParse(_fatController.text) ?? 0.0,
-        sugar: double.tryParse(_sugarController.text),
-        fiber: double.tryParse(_fiberController.text),
-        salt: double.tryParse(_saltController.text),
+        calories: parseDecimalInput(_caloriesController.text)?.round() ?? 0,
+        protein: parseDecimalInput(_proteinController.text) ?? 0.0,
+        carbs: parseDecimalInput(_carbsController.text) ?? 0.0,
+        fat: parseDecimalInput(_fatController.text) ?? 0.0,
+        sugar: parseDecimalInput(_sugarController.text),
+        fiber: parseDecimalInput(_fiberController.text),
+        salt: parseDecimalInput(_saltController.text),
         caffeineMgPer100g: isLiquidOrFluid ? null : caffeineVal,
         caffeineMgPer100ml: isLiquidOrFluid ? caffeineVal : null,
         isLiquid: widget.foodItemToEdit?.isLiquid,
@@ -286,7 +302,7 @@ class _CreateFoodScreenState extends State<CreateFoodScreen> {
           if (isNumeric &&
               value != null &&
               value.isNotEmpty &&
-              double.tryParse(value.replaceAll(',', '.')) == null) {
+              parseDecimalInput(value) == null) {
             return l10n.validatorPleaseEnterNumber;
           }
           return null;

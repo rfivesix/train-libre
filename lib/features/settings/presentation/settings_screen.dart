@@ -28,6 +28,8 @@ import 'calculation_basis_screen.dart';
 import 'health_settings_screen.dart';
 import 'widgets/off_catalog_region_picker_dialog.dart';
 import '../../../services/local_app_data_reset_service.dart';
+import '../../../services/diary_reminder_service.dart';
+import '../../home_widgets/application/home_widget_sync_service.dart';
 import '../../workout/presentation/live_workout_view_model.dart';
 import '../../../widgets/common/common.dart';
 import '../../app/presentation/app_initializer_screen.dart';
@@ -818,7 +820,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
     setState(() => _isLocalResetRunning = true);
     try {
-      final resetter = LocalAppDataResetService();
+      final resetter = LocalAppDataResetService(
+        reminders: context.read<DiaryReminderService?>(),
+        widgets: context.read<HomeWidgetSyncService?>(),
+      );
       await resetter.deleteAllLocalAppData();
       await sessionManager?.clearLocalSessionState();
 

@@ -2,6 +2,7 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../../util/decimal_input.dart';
 import '../data/sources/product_local_data_source.dart';
 import 'create_food_screen.dart';
 import 'widgets/food_glass_badge.dart';
@@ -233,16 +234,16 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
             ? null
             : _catCtrl.text.trim(),
         // Nutrients
-        'calories_100g': int.tryParse(_calCtrl.text.trim()),
-        'protein_100g': double.tryParse(_proCtrl.text.trim()),
-        'carbs_100g': double.tryParse(_carbCtrl.text.trim()),
-        'fat_100g': double.tryParse(_fatCtrl.text.trim()),
-        'kj_100g': double.tryParse(_kjCtrl.text.trim()),
-        'fiber_100g': double.tryParse(_fibCtrl.text.trim()),
-        'sugar_100g': double.tryParse(_sugCtrl.text.trim()),
-        'salt_100g': double.tryParse(_saltCtrl.text.trim()),
-        'sodium_100g': double.tryParse(_sodCtrl.text.trim()),
-        'calcium_100g': double.tryParse(_calciumCtrl.text.trim()),
+        'calories_100g': parseDecimalInput(_calCtrl.text.trim())?.round(),
+        'protein_100g': parseDecimalInput(_proCtrl.text.trim()),
+        'carbs_100g': parseDecimalInput(_carbCtrl.text.trim()),
+        'fat_100g': parseDecimalInput(_fatCtrl.text.trim()),
+        'kj_100g': parseDecimalInput(_kjCtrl.text.trim()),
+        'fiber_100g': parseDecimalInput(_fibCtrl.text.trim()),
+        'sugar_100g': parseDecimalInput(_sugCtrl.text.trim()),
+        'salt_100g': parseDecimalInput(_saltCtrl.text.trim()),
+        'sodium_100g': parseDecimalInput(_sodCtrl.text.trim()),
+        'calcium_100g': parseDecimalInput(_calciumCtrl.text.trim()),
       };
 
       // Normalize empty values to null; never overwrite the barcode.

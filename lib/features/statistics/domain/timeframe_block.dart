@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../util/date_util.dart';
+
 enum TimeframeBlock { day, week, month, threeMonths, sixMonths, year, maxBlock }
 
 extension TimeframeBlockExtension on TimeframeBlock {
@@ -23,8 +25,8 @@ extension TimeframeBlockExtension on TimeframeBlock {
       case TimeframeBlock.week:
         // Assume week starts on Monday
         final weekday = anchor.weekday;
-        start = anchor.subtract(Duration(days: weekday - 1));
-        end = start.add(const Duration(days: 6));
+        start = anchor.calendarDayOffset(1 - weekday);
+        end = start.calendarDayOffset(6);
         break;
       case TimeframeBlock.month:
         start = DateTime(anchor.year, anchor.month, 1);
@@ -61,10 +63,10 @@ extension TimeframeBlockExtension on TimeframeBlock {
     DateTime nextAnchor;
     switch (this) {
       case TimeframeBlock.day:
-        nextAnchor = anchor.add(Duration(days: sign));
+        nextAnchor = anchor.calendarDayOffset(sign);
         break;
       case TimeframeBlock.week:
-        nextAnchor = anchor.add(Duration(days: 7 * sign));
+        nextAnchor = anchor.calendarDayOffset(7 * sign);
         break;
       case TimeframeBlock.month:
         nextAnchor = DateTime(anchor.year, anchor.month + sign, 15);
@@ -114,8 +116,7 @@ extension TimeframeBlockExtension on TimeframeBlock {
       return getBounds(now, DateTime(2020));
     }
 
-    final duration = Duration(days: rollingDurationDays - 1);
-    final start = now.subtract(duration);
+    final start = now.calendarDayOffset(1 - rollingDurationDays);
 
     return DateTimeRange(
       start: DateTime(start.year, start.month, start.day),
