@@ -54,7 +54,6 @@
     <string name="widget_recovery_description">回復済みでトレーニングできる筋肉グループを表示します。</string>
     <string name="widget_recovery_empty_body">回復データがありません。最初のワークアウトを完了してください。</string>
     <string name="widget_recovery_name">筋肉の準備状態</string>
-    <string name="widget_recovery_placeholder_headline">いくつかの筋肉グループはまだ回復中です</string>
     <string name="widget_recovery_state_fresh">新鮮</string>
     <string name="widget_recovery_state_fresh_short">新鮮</string>
     <string name="widget_recovery_state_ready">準備完了</string>

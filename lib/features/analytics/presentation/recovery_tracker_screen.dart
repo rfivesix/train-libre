@@ -86,10 +86,6 @@ class _RecoveryTrackerScreenState extends State<RecoveryTrackerScreen> {
     });
   }
 
-  String _overallLabel(AppLocalizations l10n, String? state) {
-    return StatisticsPresentationFormatter.recoveryOverallLabel(l10n, state);
-  }
-
   String _stateLabel(AppLocalizations l10n, String state) {
     return StatisticsPresentationFormatter.recoveryStateLabel(l10n, state);
   }
@@ -138,7 +134,6 @@ class _RecoveryTrackerScreenState extends State<RecoveryTrackerScreen> {
     final lines = <String>[
       l10n.recoveryTrackerTitle,
       DateFormat.yMMMd(localeName).add_Hm().format(DateTime.now()),
-      _overallLabel(l10n, _recovery.overallState),
       '',
       for (final muscle in muscles) ...[
         '${StatisticsPresentationFormatter.muscleGroupLabel(l10n, muscle.muscleGroup)} — ${_stateLabel(l10n, muscle.state)} · ${_readinessScore(muscle).toStringAsFixed(0)}%',
@@ -169,19 +164,6 @@ class _RecoveryTrackerScreenState extends State<RecoveryTrackerScreen> {
   int _hoursUntil(RecoveryMusclePayload muscle, int targetHour) {
     final remaining = targetHour - muscle.hoursSinceLastSignificantLoad;
     return remaining <= 0 ? 0 : remaining.ceil();
-  }
-
-  Color _overallStateColor(BuildContext context, String overallState) {
-    switch (overallState) {
-      case RecoveryDomainService.overallMostlyRecovered:
-        return _stateColor(context, RecoveryDomainService.stateFresh);
-      case RecoveryDomainService.overallMixedRecovery:
-        return _stateColor(context, RecoveryDomainService.stateReady);
-      case RecoveryDomainService.overallSeveralRecovering:
-        return _stateColor(context, RecoveryDomainService.stateRecovering);
-      default:
-        return Theme.of(context).colorScheme.outline;
-    }
   }
 
   Widget _buildReadinessPill(
@@ -878,15 +860,7 @@ class _RecoveryTrackerScreenState extends State<RecoveryTrackerScreen> {
                   bottom: 6,
                 ),
               ),
-              Text(
-                _overallLabel(l10n, _recovery.overallState),
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: _overallStateColor(context, _recovery.overallState),
-                ),
-              ),
               if (hasData && tracked > 0) ...[
-                const SizedBox(height: DesignConstants.spacingL),
                 ClipRRect(
                   borderRadius: BorderRadius.circular(999),
                   child: SizedBox(
@@ -955,7 +929,14 @@ class _RecoveryTrackerScreenState extends State<RecoveryTrackerScreen> {
                     ),
                   ],
                 ),
-              ],
+              ] else
+                Text(
+                  l10n.recoveryOverallInsufficientData,
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: Theme.of(context).colorScheme.outline,
+                  ),
+                ),
               const SizedBox(height: DesignConstants.spacingS),
               Text(
                 l10n.recoveryHeuristicDisclaimer,

@@ -348,35 +348,19 @@ void main() {
       expect(recovery.states.first.label, l10n.recoveryStateRecovering);
     });
 
-    test('carries the headline colour only when the app has one', () {
-      expect(
-        buildHomeWidgetRecovery(
-          payload: samplePayload(
-            recovering: 6,
-            ready: 2,
-            fresh: 5,
-            overallState: 'severalRecovering',
-          ),
-          l10n: l10n,
-        ).headlineColorHex,
-        '#FF9800',
+    test('reads old snapshots and writes only the readiness states', () {
+      final recovery = buildHomeWidgetRecovery(
+        payload: samplePayload(recovering: 6, ready: 2, fresh: 5),
+        l10n: l10n,
       );
+      final restored = HomeWidgetRecovery.fromJson({
+        ...recovery.toJson(),
+        'headline': 'Legacy',
+        'headlineColorHex': '#FF9800',
+      });
 
-      // `insufficientData` falls back to `colorScheme.outline` in the app,
-      // which is a theme value the widget has to resolve for itself.
-      expect(
-        buildHomeWidgetRecovery(
-          payload: samplePayload(
-            recovering: 0,
-            ready: 0,
-            fresh: 0,
-            hasData: false,
-            overallState: 'insufficientData',
-          ),
-          l10n: l10n,
-        ).headlineColorHex,
-        isNull,
-      );
+      expect(restored, recovery);
+      expect(restored.toJson().keys, unorderedEquals(['hasData', 'states']));
     });
 
     test('drops the pills when there is no data to put in them', () {
@@ -615,10 +599,9 @@ RecoveryAnalyticsPayload samplePayload({
   required int ready,
   required int fresh,
   bool hasData = true,
-  String overallState = 'severalRecovering',
 }) => RecoveryAnalyticsPayload.fromMap({
   'hasData': hasData,
-  'overallState': overallState,
+  'overallState': hasData ? 'severalRecovering' : 'insufficientData',
   'totals': {
     'recovering': recovering,
     'ready': ready,

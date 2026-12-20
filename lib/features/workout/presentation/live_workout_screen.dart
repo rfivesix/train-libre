@@ -3,7 +3,6 @@
 
 import 'dart:async';
 
-import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/rendering.dart' show RenderAbstractViewport;
 import 'package:material_ui/material_ui.dart';
 
@@ -1353,11 +1352,7 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
               ),
             ],
             bottomHeight: LiveWorkoutSummaryBar.preferredHeight,
-            bottom: Consumer<LiveWorkoutViewModel>(
-              builder: (context, vm, _) {
-                return LiveWorkoutSummaryBar(workout: vm);
-              },
-            ),
+            bottom: LiveWorkoutSummaryBar(workout: manager),
           ),
           body: isLoading
               ? const Center(child: CircularProgressIndicator())
@@ -1661,22 +1656,14 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
                                                                             next.length) {
                                                                           return true;
                                                                         }
-                                                                        if (!listEquals(
-                                                                          prev.keys
-                                                                              .toList(),
-                                                                          next.keys
-                                                                              .toList(),
-                                                                        )) {
-                                                                          return true;
-                                                                        }
-                                                                        for (final key
-                                                                            in prev.keys) {
+                                                                        for (final entry
+                                                                            in prev.entries) {
                                                                           final prevLog =
-                                                                              prev[key];
+                                                                              entry.value;
                                                                           final nextLog =
-                                                                              next[key];
-                                                                          if (prevLog == null ||
-                                                                              nextLog == null) {
+                                                                              next[entry.key];
+                                                                          if (nextLog ==
+                                                                              null) {
                                                                             return true;
                                                                           }
                                                                           if (prevLog.setType != nextLog.setType ||
@@ -1808,15 +1795,34 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
                               mainAxisAlignment: MainAxisAlignment.end,
                               children: [
                                 HiddenWhileKeyboardVisible(
-                                  child: AnimatedBuilder(
-                                    animation: manager,
-                                    builder: (context, _) {
-                                      final activeTimerId =
-                                          manager.activeSetTimerId;
+                                  child: Selector<
+                                    LiveWorkoutViewModel,
+                                    ({
+                                      int? activeTimerId,
+                                      int setTimerElapsed,
+                                      int remainingRest,
+                                      bool showRestDone,
+                                    })
+                                  >(
+                                    selector: (_, vm) {
+                                      final activeTimerId = vm.activeSetTimerId;
+                                      return (
+                                        activeTimerId: activeTimerId,
+                                        setTimerElapsed: activeTimerId != null
+                                            ? vm.setTimerElapsedSeconds(
+                                                activeTimerId,
+                                              )
+                                            : 0,
+                                        remainingRest: vm.remainingRestSeconds,
+                                        showRestDone: vm.showRestDone,
+                                      );
+                                    },
+                                    builder: (context, state, _) {
+                                      final activeTimerId = state.activeTimerId;
                                       final isRestRunning =
-                                          manager.remainingRestSeconds > 0;
+                                          state.remainingRest > 0;
                                       final showRest =
-                                          isRestRunning || manager.showRestDone;
+                                          isRestRunning || state.showRestDone;
                                       return AnimatedSize(
                                         duration: const Duration(
                                           milliseconds: 320,
@@ -1833,10 +1839,8 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
                                                 ),
                                                 isRunning: true,
                                                 isDoneBanner: false,
-                                                remainingRestSeconds: manager
-                                                    .setTimerElapsedSeconds(
-                                                      activeTimerId,
-                                                    ),
+                                                remainingRestSeconds:
+                                                    state.setTimerElapsed,
                                                 onAdjustRestTime:
                                                     manager.adjustSetTimer,
                                                 onCancelRest: () =>
@@ -1854,8 +1858,8 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
                                                 ),
                                                 isRunning: isRestRunning,
                                                 isDoneBanner: !isRestRunning,
-                                                remainingRestSeconds: manager
-                                                    .remainingRestSeconds,
+                                                remainingRestSeconds:
+                                                    state.remainingRest,
                                                 onAdjustRestTime:
                                                     manager.adjustRestTime,
                                                 onCancelRest:
@@ -1874,13 +1878,13 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
                       ),
                     ),
 
-                    Consumer<LiveWorkoutViewModel>(
-                      builder: (context, vm, child) {
-                        final barCount =
-                            (vm.remainingRestSeconds > 0 || vm.showRestDone
-                                ? 1
-                                : 0) +
-                            (vm.activeSetTimerId != null ? 1 : 0);
+                    Selector<LiveWorkoutViewModel, int>(
+                      selector: (_, vm) =>
+                          (vm.remainingRestSeconds > 0 || vm.showRestDone
+                              ? 1
+                              : 0) +
+                          (vm.activeSetTimerId != null ? 1 : 0),
+                      builder: (context, barCount, child) {
                         return AnimatedPositioned(
                           duration: const Duration(milliseconds: 320),
                           curve: Curves.easeInOutCubic,
@@ -1891,13 +1895,14 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
                                             8.0)
                               : (12.0 + MediaQuery.paddingOf(context).bottom),
                           right: 16.0,
-                          child: RepaintBoundary(
-                            child: HiddenWhileKeyboardVisible(
-                              child: LiveWorkoutFab(onPressed: _addExercise),
-                            ),
-                          ),
+                          child: child!,
                         );
                       },
+                      child: RepaintBoundary(
+                        child: HiddenWhileKeyboardVisible(
+                          child: LiveWorkoutFab(onPressed: _addExercise),
+                        ),
+                      ),
                     ),
 
                     // --- Top Celebration Banner ---

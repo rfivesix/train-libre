@@ -1545,9 +1545,6 @@
   "metricsMuscleReadiness": "筋肉の準備状態",
   "recoveryTrackerTitle": "回復トラッカー",
   "recoveryTrackerComingSoon": "筋肉の準備と疲労 (近日公開予定)",
-  "recoveryOverallMostlyRecovered": "ほとんど回復しました",
-  "recoveryOverallMixed": "混合回復状態",
-  "recoveryOverallSeveralRecovering": "いくつかの筋肉群はまだ回復中",
   "recoveryOverallInsufficientData": "回復に関する洞察を得るにはまだ十分なデータがありません",
   "recoveryHubCountsSummary": "回復中: {recovering} 準備完了: {ready} 新鮮: {fresh}",
   "@recoveryHubCountsSummary": {

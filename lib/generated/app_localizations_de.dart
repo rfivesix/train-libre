@@ -3809,16 +3809,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Muskel-Bereitschaft & Ermüdung (In Kürze)';
 
   @override
-  String get recoveryOverallMostlyRecovered => 'Überwiegend erholt';
-
-  @override
-  String get recoveryOverallMixed => 'Gemischter Erholungszustand';
-
-  @override
-  String get recoveryOverallSeveralRecovering =>
-      'Mehrere Muskelgruppen sind noch in Erholung';
-
-  @override
   String get recoveryOverallInsufficientData =>
       'Noch nicht genug Daten für eine Erholungs-Einschätzung';
 

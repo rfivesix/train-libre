@@ -3782,16 +3782,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Muscle readiness & fatigue (Coming Soon)';
 
   @override
-  String get recoveryOverallMostlyRecovered => 'Mostly recovered';
-
-  @override
-  String get recoveryOverallMixed => 'Mixed recovery state';
-
-  @override
-  String get recoveryOverallSeveralRecovering =>
-      'Several muscle groups still recovering';
-
-  @override
   String get recoveryOverallInsufficientData =>
       'Not enough data for recovery insight yet';
 

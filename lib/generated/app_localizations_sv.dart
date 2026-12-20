@@ -3795,16 +3795,6 @@ class AppLocalizationsSv extends AppLocalizations {
       'Muskelberedskap och trötthet (kommer snart)';
 
   @override
-  String get recoveryOverallMostlyRecovered => 'Mestadels återhämtad';
-
-  @override
-  String get recoveryOverallMixed => 'Blandad återhämtningsstatus';
-
-  @override
-  String get recoveryOverallSeveralRecovering =>
-      'Flera muskelgrupper återhämtar sig fortfarande';
-
-  @override
   String get recoveryOverallInsufficientData =>
       'Inte tillräckligt med data för återhämtningsinsikt ännu';
 

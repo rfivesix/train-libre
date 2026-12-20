@@ -2145,48 +2145,6 @@
         }
       }
     },
-    "widget.recovery.placeholder.headline" : {
-      "comment" : "Gallery placeholder only — the real headline comes from the app.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mehrere Muskelgruppen erholen sich noch"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Several muscle groups still recovering"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plusieurs groupes musculaires récupèrent encore"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Diversi gruppi muscolari sono ancora in recupero"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "いくつかの筋肉グループはまだ回復中です"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Flera muskelgrupper återhämtar sig fortfarande"
-          }
-        }
-      }
-    },
     "widget.recovery.state.fresh" : {
       "comment" : "Gallery placeholder only, mirrors `recoveryStateFresh`.",
       "extractionState" : "manual",

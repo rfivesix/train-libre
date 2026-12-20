@@ -54,7 +54,6 @@
     <string name="widget_recovery_description">Welche Muskelgruppen erholt und bereit zum Training sind.</string>
     <string name="widget_recovery_empty_body">Noch keine Erholungsdaten. Absolviere dein erstes Workout.</string>
     <string name="widget_recovery_name">Muskel-Bereitschaft</string>
-    <string name="widget_recovery_placeholder_headline">Mehrere Muskelgruppen erholen sich noch</string>
     <string name="widget_recovery_state_fresh">Frisch</string>
     <string name="widget_recovery_state_fresh_short">Fr.</string>
     <string name="widget_recovery_state_ready">Bereit</string>

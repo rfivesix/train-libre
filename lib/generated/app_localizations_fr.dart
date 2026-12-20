@@ -3841,16 +3841,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Préparation musculaire et fatigue (à venir)';
 
   @override
-  String get recoveryOverallMostlyRecovered => 'En grande partie récupéré';
-
-  @override
-  String get recoveryOverallMixed => 'État de récupération mixte';
-
-  @override
-  String get recoveryOverallSeveralRecovering =>
-      'Plusieurs groupes musculaires encore en convalescence';
-
-  @override
   String get recoveryOverallInsufficientData =>
       'Pas encore assez de données pour obtenir des informations sur la récupération';
 

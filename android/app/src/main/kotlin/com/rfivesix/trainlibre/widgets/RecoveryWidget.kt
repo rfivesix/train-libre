@@ -12,6 +12,8 @@ import androidx.glance.layout.Box
 import androidx.glance.layout.Column
 import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
+import androidx.glance.layout.fillMaxHeight
+import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
@@ -21,8 +23,9 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import com.rfivesix.trainlibre.R
 import com.rfivesix.trainlibre.widgets.glance.SnapshotWidget
+import com.rfivesix.trainlibre.widgets.glance.contentHeight
+import com.rfivesix.trainlibre.widgets.glance.contentWidth
 import com.rfivesix.trainlibre.widgets.glance.openOnTap
-import com.rfivesix.trainlibre.widgets.snapshot.HomeWidgetRecovery
 import com.rfivesix.trainlibre.widgets.snapshot.HomeWidgetRecoveryState
 import com.rfivesix.trainlibre.widgets.snapshot.HomeWidgetSnapshot
 import com.rfivesix.trainlibre.widgets.theme.RoundedShape
@@ -61,38 +64,25 @@ class RecoveryWidget : SnapshotWidget() {
                 palette = palette,
                 chip = if (hasData) context.getString(R.string.widget_recovery_chip) else null,
             )
-            Spacer(GlanceModifier.height(4.dp))
+            Spacer(GlanceModifier.height(StatsTheme.rowSpacing))
 
-            Text(
-                text = recovery?.headline.orEmpty(),
-                maxLines = 2,
-                style = StatsTheme.headlineStyle.copy(
-                    color = if (hasData) {
-                        palette.stateColor(recovery?.headlineColorHex).provider()
-                    } else {
-                        palette.secondaryText.provider()
-                    },
-                ),
-            )
-
-            Spacer(GlanceModifier.defaultWeight())
-
-            if (hasData && recovery != null) {
-                States(recovery, palette)
-            } else {
-                EmptyBody(palette)
-            }
-        }
-    }
-
-    @Composable
-    private fun States(recovery: HomeWidgetRecovery, palette: StatsPalette) {
-        Row(modifier = GlanceModifier.fillMaxWidth()) {
-            recovery.states.forEachIndexed { index, state ->
-                if (index > 0) Spacer(GlanceModifier.width(StatsTheme.rowSpacing))
-                Box(modifier = GlanceModifier.defaultWeight()) {
-                    StatePill(state, palette)
+            val body = GlanceModifier.fillMaxWidth().defaultWeight()
+            val height = contentHeight() - StatsTheme.headerHeight - StatsTheme.rowSpacing
+            val compact = height < 76.dp
+            if (hasData) {
+                Row(modifier = body) {
+                    recovery.states.forEachIndexed { index, state ->
+                        if (index > 0) Spacer(GlanceModifier.width(StatsTheme.rowSpacing))
+                        StatePill(
+                            state = state,
+                            palette = palette,
+                            modifier = GlanceModifier.defaultWeight().fillMaxHeight(),
+                            compact = compact,
+                        )
+                    }
                 }
+            } else {
+                EmptyBody(palette, body, compact)
             }
         }
     }
@@ -106,70 +96,97 @@ class RecoveryWidget : SnapshotWidget() {
      * hairline of it.
      */
     @Composable
-    private fun StatePill(state: HomeWidgetRecoveryState, palette: StatsPalette) {
+    private fun StatePill(
+        state: HomeWidgetRecoveryState,
+        palette: StatsPalette,
+        modifier: GlanceModifier,
+        compact: Boolean,
+    ) {
+        val width = contentWidth()
         Box(
-            modifier = GlanceModifier
-                .fillMaxWidth()
+            modifier = modifier
                 .roundedBackground(palette.stateBorder(state.colorHex), RoundedShape.PillStroke)
                 .padding(1.dp),
         ) {
             Column(
                 modifier = GlanceModifier
-                    .fillMaxWidth()
+                    .fillMaxSize()
                     .roundedBackground(palette.secondarySurface, RoundedShape.Pill)
-                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                    .padding(horizontal = if (width < 300.dp) 6.dp else 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    text = state.count.toString(),
-                    maxLines = 1,
-                    style = TextStyle(
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = palette.stateColor(state.colorHex).provider(),
-                    ),
+                val countStyle = StatsTheme.headlineStyle.copy(
+                    fontSize = if (compact) 15.sp else 18.sp,
+                    color = palette.stateColor(state.colorHex).provider(),
                 )
-                Spacer(GlanceModifier.height(3.dp))
+                val shareStyle = TextStyle(fontSize = 12.sp, color = palette.secondaryText.provider())
+                // At the minimum widget height only two lines fit below the header.
+                if (compact) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(state.count.toString(), maxLines = 1, style = countStyle)
+                        Spacer(GlanceModifier.width(4.dp))
+                        Text("${state.percent}%", maxLines = 1, style = shareStyle)
+                    }
+                } else {
+                    Text(state.count.toString(), maxLines = 1, style = countStyle)
+                    Spacer(GlanceModifier.height(3.dp))
+                }
                 Text(
                     text = state.label,
                     maxLines = 1,
                     style = TextStyle(
-                        fontSize = 14.sp,
+                        fontSize = when {
+                            width < 250.dp -> 10.sp
+                            compact || width < 300.dp -> 12.sp
+                            else -> 14.sp
+                        },
                         fontWeight = FontWeight.Medium,
                         color = palette.onSurface.provider(),
                     ),
                 )
-                Spacer(GlanceModifier.height(3.dp))
-                Text(
-                    text = "${state.percent}%",
-                    maxLines = 1,
-                    style = TextStyle(fontSize = 12.sp, color = palette.secondaryText.provider()),
-                )
+                if (!compact) {
+                    Spacer(GlanceModifier.height(3.dp))
+                    Text("${state.percent}%", maxLines = 1, style = shareStyle)
+                }
             }
         }
     }
 
     /** No workout has been logged yet, so there is nothing to recover from. */
     @Composable
-    private fun EmptyBody(palette: StatsPalette) {
+    private fun EmptyBody(palette: StatsPalette, modifier: GlanceModifier, compact: Boolean) {
         val context = LocalContext.current
+        val startWorkout = WidgetDeepLinks.action(QuickAction.StartWorkout.key)
+        val label = context.getString(R.string.widget_start_workout)
         Column(
-            modifier = GlanceModifier
-                .fillMaxWidth()
+            modifier = modifier
                 .roundedBackground(palette.secondarySurface, RoundedShape.Pill)
-                .padding(12.dp),
-            horizontalAlignment = Alignment.Start,
+                .padding(horizontal = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 text = context.getString(R.string.widget_recovery_empty_body),
                 maxLines = 2,
-                style = TextStyle(fontSize = 12.sp, color = palette.secondaryText.provider()),
+                style = TextStyle(
+                    fontSize = if (compact) 11.sp else 12.sp,
+                    color = palette.secondaryText.provider(),
+                ),
             )
-            Spacer(GlanceModifier.height(9.dp))
-            StatsActionPill(
-                label = context.getString(R.string.widget_start_workout),
-                deepLink = WidgetDeepLinks.action(QuickAction.StartWorkout.key),
-                palette = palette,
-            )
+            if (compact) {
+                Text(
+                    text = label,
+                    maxLines = 1,
+                    modifier = GlanceModifier.openOnTap(startWorkout),
+                    style = TextStyle(
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = palette.accent.provider(),
+                    ),
+                )
+            } else {
+                Spacer(GlanceModifier.height(9.dp))
+                StatsActionPill(label = label, deepLink = startWorkout, palette = palette)
+            }
         }
     }
 }

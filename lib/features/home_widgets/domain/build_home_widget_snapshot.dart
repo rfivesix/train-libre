@@ -198,14 +198,8 @@ HomeWidgetRecovery buildHomeWidgetRecovery({
     );
   }
 
-  final overallColor = _recoveryOverallColor(payload.overallState);
-
   return HomeWidgetRecovery(
     hasData: payload.hasData,
-    headline: _recoveryOverallLabel(l10n, payload.overallState),
-    headlineColorHex: overallColor == null
-        ? null
-        : homeWidgetColorHex(overallColor),
     states: payload.hasData
         ? [
             pill(RecoveryDomainService.stateRecovering, totals.recovering),
@@ -214,30 +208,6 @@ HomeWidgetRecovery buildHomeWidgetRecovery({
           ]
         : const [],
   );
-}
-
-/// Mirrors `StatisticsPresentationFormatter.recoveryOverallLabel`.
-String _recoveryOverallLabel(AppLocalizations l10n, String? state) {
-  return switch (state) {
-    RecoveryDomainService.overallMostlyRecovered =>
-      l10n.recoveryOverallMostlyRecovered,
-    RecoveryDomainService.overallMixedRecovery => l10n.recoveryOverallMixed,
-    RecoveryDomainService.overallSeveralRecovering =>
-      l10n.recoveryOverallSeveralRecovering,
-    _ => l10n.recoveryOverallInsufficientData,
-  };
-}
-
-/// Mirrors `StatisticsPresentationFormatter.recoveryOverallColor`, except that
-/// the theme-dependent fallback becomes null: the widget resolves that against
-/// its own colour scheme rather than being handed the app's.
-Color? _recoveryOverallColor(String? state) {
-  return switch (state) {
-    RecoveryDomainService.overallSeveralRecovering => Colors.orange,
-    RecoveryDomainService.overallMixedRecovery => Colors.blue,
-    RecoveryDomainService.overallMostlyRecovered => Colors.green,
-    _ => null,
-  };
 }
 
 /// Mirrors `StatisticsPresentationFormatter.recoveryStateLabel`.

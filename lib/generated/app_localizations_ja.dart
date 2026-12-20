@@ -3686,15 +3686,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get recoveryTrackerComingSoon => '筋肉の準備と疲労 (近日公開予定)';
 
   @override
-  String get recoveryOverallMostlyRecovered => 'ほとんど回復しました';
-
-  @override
-  String get recoveryOverallMixed => '混合回復状態';
-
-  @override
-  String get recoveryOverallSeveralRecovering => 'いくつかの筋肉群はまだ回復中';
-
-  @override
   String get recoveryOverallInsufficientData => '回復に関する洞察を得るにはまだ十分なデータがありません';
 
   @override

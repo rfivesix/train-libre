@@ -150,22 +150,12 @@ struct RecoveryWidgetView: View {
   }
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 0) {
+    VStack(alignment: .leading, spacing: StatsTheme.rowSpacing) {
       StatsHeader(
         title: Text("widget.recovery.name"),
         chip: hasData ? Text("widget.recovery.chip") : nil,
         palette: palette
       )
-
-      Text(headline)
-        .font(StatsTheme.headlineFont)
-        .foregroundStyle(headlineColor)
-        .lineLimit(2)
-        .minimumScaleFactor(0.85)
-        .fixedSize(horizontal: false, vertical: true)
-        .padding(.top, 4)
-
-      Spacer(minLength: 8)
 
       if hasData, let states = recovery?.states {
         HStack(spacing: StatsTheme.rowSpacing) {
@@ -184,16 +174,6 @@ struct RecoveryWidgetView: View {
         emptyBody
       }
     }
-  }
-
-  private var headline: String {
-    guard let recovery, !recovery.headline.isEmpty else { return "" }
-    return recovery.headline
-  }
-
-  private var headlineColor: Color {
-    guard hasData else { return palette.secondaryText }
-    return palette.stateColor(recovery?.headlineColorHex)
   }
 
   private func emphasis(forIndex index: Int, of count: Int) -> Double {
@@ -216,7 +196,7 @@ struct RecoveryWidgetView: View {
         palette: palette
       )
     }
-    .frame(maxWidth: .infinity, alignment: .leading)
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
     .padding(12)
     .background(palette.secondarySurface, in: RoundedRectangle(cornerRadius: StatsTheme.pillRadius, style: .continuous))
     .overlay(
@@ -236,7 +216,7 @@ struct RecoveryPill: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 3) {
       Text("\(state.count)")
-        .font(.system(size: 16, weight: .bold))
+        .font(StatsTheme.headlineFont)
         .foregroundStyle(palette.stateColor(state.colorHex))
         .lineLimit(1)
 
@@ -251,9 +231,9 @@ struct RecoveryPill: View {
         .foregroundStyle(palette.secondaryText)
         .lineLimit(1)
     }
-    .frame(maxWidth: .infinity, alignment: .leading)
+    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
     .padding(.horizontal, 12)
-    .padding(.vertical, 10)
+    .padding(.vertical, 6)
     .background(palette.secondarySurface, in: RoundedRectangle(cornerRadius: StatsTheme.pillRadius, style: .continuous))
     .overlay(
       RoundedRectangle(cornerRadius: StatsTheme.pillRadius, style: .continuous)
@@ -275,8 +255,6 @@ extension HomeWidgetRecovery {
   static var placeholder: HomeWidgetRecovery {
     HomeWidgetRecovery(
       hasData: true,
-      headline: String(localized: "widget.recovery.placeholder.headline"),
-      headlineColorHex: "#FF9800",
       states: [
         HomeWidgetRecoveryState(
           state: "recovering",

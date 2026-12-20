@@ -15,7 +15,10 @@ import '../../domain/models/set_log.dart';
 import '../live_workout_view_model.dart';
 
 /// The live workout's progress; the history summary has a separate layout.
-class LiveWorkoutSummaryBar extends StatelessWidget {
+///
+/// Caches muscle coverage so 1-second workout clock ticks only repaint the
+/// timer text instead of recomputing and rebuilding [DualBodyHighlighter].
+class LiveWorkoutSummaryBar extends StatefulWidget {
   static const double preferredHeight = 70.0;
 
   const LiveWorkoutSummaryBar({super.key, required this.workout});
@@ -23,12 +26,108 @@ class LiveWorkoutSummaryBar extends StatelessWidget {
   final LiveWorkoutViewModel workout;
 
   @override
+  State<LiveWorkoutSummaryBar> createState() => _LiveWorkoutSummaryBarState();
+}
+
+class _LiveWorkoutSummaryBarState extends State<LiveWorkoutSummaryBar> {
+  int _completed = 0;
+  int _total = 0;
+  double _volume = 0;
+  int _elapsedSeconds = 0;
+  int _exerciseCount = 0;
+  int _musclesVersion = -1;
+  List<BodyPartHighlightData> _frontHighlights = const [];
+  List<BodyPartHighlightData> _backHighlights = const [];
+  Color? _lastPrimaryColor;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.workout.addListener(_onWorkoutChanged);
+    _syncSnapshot(forceMuscles: true);
+  }
+
+  @override
+  void didUpdateWidget(covariant LiveWorkoutSummaryBar oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.workout != widget.workout) {
+      oldWidget.workout.removeListener(_onWorkoutChanged);
+      widget.workout.addListener(_onWorkoutChanged);
+      _syncSnapshot(forceMuscles: true);
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.workout.removeListener(_onWorkoutChanged);
+    super.dispose();
+  }
+
+  void _onWorkoutChanged() {
+    if (!mounted) return;
+    final w = widget.workout;
+    final newElapsed = w.elapsedDuration.inSeconds;
+    final newTotal = w.setLogs.length;
+    final newExerciseCount = w.exercises.length;
+    var newCompleted = 0;
+    for (final s in w.setLogs.values) {
+      if (s.isCompleted == true) newCompleted++;
+    }
+    final newVolume = w.totalVolume;
+
+    final metricsChanged =
+        newCompleted != _completed ||
+        newTotal != _total ||
+        newVolume != _volume ||
+        newExerciseCount != _exerciseCount;
+    final timerChanged = newElapsed != _elapsedSeconds;
+
+    if (!metricsChanged && !timerChanged) return;
+
+    setState(() {
+      _elapsedSeconds = newElapsed;
+      if (metricsChanged) {
+        _completed = newCompleted;
+        _total = newTotal;
+        _volume = newVolume;
+        _exerciseCount = newExerciseCount;
+        _musclesVersion++;
+      }
+    });
+  }
+
+  void _syncSnapshot({bool forceMuscles = false}) {
+    final w = widget.workout;
+    _elapsedSeconds = w.elapsedDuration.inSeconds;
+    _total = w.setLogs.length;
+    _exerciseCount = w.exercises.length;
+    var completed = 0;
+    for (final s in w.setLogs.values) {
+      if (s.isCompleted == true) completed++;
+    }
+    _completed = completed;
+    _volume = w.totalVolume;
+    if (forceMuscles) {
+      _musclesVersion++;
+    }
+  }
+
+  void _ensureHighlights(Color primary) {
+    final muscles = SessionMuscleCoverage.fromWorkout(
+      widget.workout.exercises,
+      widget.workout.setLogs,
+    );
+    final highlights = muscles.highlights(primary);
+    _frontHighlights = BodySlugMapper.forSide(highlights, BodySide.front);
+    _backHighlights = BodySlugMapper.forSide(highlights, BodySide.back);
+    _lastPrimaryColor = primary;
+  }
+
+  int _computedMusclesVersion = -2;
+
+  @override
   Widget build(BuildContext context) {
     final units = context.watch<UnitService>();
-    final completed = workout.setLogs.values
-        .where((s) => s.isCompleted == true)
-        .length;
-    final total = workout.setLogs.length;
     final theme = Theme.of(context);
     final color = theme.colorScheme;
     final trackBg = Color.alphaBlend(
@@ -39,16 +138,15 @@ class LiveWorkoutSummaryBar extends StatelessWidget {
       color.onSurface.withValues(alpha: 0.12),
       theme.scaffoldBackgroundColor,
     ).withValues(alpha: 0.72);
-    final muscles = SessionMuscleCoverage.fromWorkout(
-      workout.exercises,
-      workout.setLogs,
-    );
-    final highlights = muscles.highlights(color.primary);
+    if (_computedMusclesVersion != _musclesVersion ||
+        _lastPrimaryColor != color.primary) {
+      _ensureHighlights(color.primary);
+      _computedMusclesVersion = _musclesVersion;
+    }
     final gender = context.watch<ProfileService>().gender.toBodyGender();
-    final volume = units.convertDisplayValue(
-      workout.totalVolume,
-      UnitDimension.weight,
-    );
+    final volume = units.convertDisplayValue(_volume, UnitDimension.weight);
+    final completed = _completed;
+    final total = _total;
 
     return Padding(
       padding: const EdgeInsets.only(top: 2, bottom: 4),
@@ -87,7 +185,7 @@ class LiveWorkoutSummaryBar extends StatelessWidget {
                   child: Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
-                      formatDuration(workout.elapsedDuration),
+                      formatDuration(Duration(seconds: _elapsedSeconds)),
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                   ),
@@ -122,17 +220,13 @@ class LiveWorkoutSummaryBar extends StatelessWidget {
                             color: badgeBg,
                             borderRadius: BorderRadius.circular(12),
                           ),
-                          child: DualBodyHighlighter(
-                            gender: gender,
-                            height: 32,
-                            outlineWidth: 0.4,
-                            frontHighlights: BodySlugMapper.forSide(
-                              highlights,
-                              BodySide.front,
-                            ),
-                            backHighlights: BodySlugMapper.forSide(
-                              highlights,
-                              BodySide.back,
+                          child: RepaintBoundary(
+                            child: DualBodyHighlighter(
+                              gender: gender,
+                              height: 32,
+                              outlineWidth: 0.4,
+                              frontHighlights: _frontHighlights,
+                              backHighlights: _backHighlights,
                             ),
                           ),
                         ),

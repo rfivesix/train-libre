@@ -52,11 +52,13 @@ class WorkoutCard extends StatelessWidget {
             : Border(left: BorderSide(color: accentColor!, width: 3)),
         borderRadius: borderRadius,
       ),
-      child: ClipRRect(
-        // Ensures child corners stay rounded.
-        borderRadius: borderRadius,
-        child: child,
-      ),
+      child: grouped
+          ? ClipRRect(
+              // Ensures child corners stay rounded inside a superset rail.
+              borderRadius: borderRadius,
+              child: child,
+            )
+          : child,
     );
     if (!continuesSupersetBelow || accentColor == null) return card;
 

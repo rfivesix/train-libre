@@ -1551,9 +1551,6 @@
   "metricsMuscleReadiness": "Estado de recuperación muscular",
   "recoveryTrackerTitle": "Seguimiento de la recuperación",
   "recoveryTrackerComingSoon": "Recuperación muscular y fatiga (próximamente)",
-  "recoveryOverallMostlyRecovered": "La mayoría ya está recuperada",
-  "recoveryOverallMixed": "Recuperación desigual",
-  "recoveryOverallSeveralRecovering": "Varios grupos musculares siguen recuperándose",
   "recoveryOverallInsufficientData": "Aún no hay datos suficientes para estimar la recuperación",
   "recoveryHubCountsSummary": "En recuperación: {recovering}  Listos: {ready}  Recuperados: {fresh}",
   "@recoveryHubCountsSummary": {

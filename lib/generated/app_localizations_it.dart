@@ -3826,16 +3826,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Prontezza muscolare e affaticamento (disponibile a breve)';
 
   @override
-  String get recoveryOverallMostlyRecovered => 'Per lo più recuperato';
-
-  @override
-  String get recoveryOverallMixed => 'Stato di recupero misto';
-
-  @override
-  String get recoveryOverallSeveralRecovering =>
-      'Diversi gruppi muscolari ancora in recupero';
-
-  @override
   String get recoveryOverallInsufficientData =>
       'Dati insufficienti per informazioni dettagliate sul recupero';
 

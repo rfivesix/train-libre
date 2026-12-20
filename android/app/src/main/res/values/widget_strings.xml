@@ -54,7 +54,6 @@
     <string name="widget_recovery_description">Which muscle groups are recovered and ready to train.</string>
     <string name="widget_recovery_empty_body">No recovery data yet. Complete your first workout.</string>
     <string name="widget_recovery_name">Muscle Readiness</string>
-    <string name="widget_recovery_placeholder_headline">Several muscle groups still recovering</string>
     <string name="widget_recovery_state_fresh">Fresh</string>
     <string name="widget_recovery_state_fresh_short">Fresh</string>
     <string name="widget_recovery_state_ready">Ready</string>

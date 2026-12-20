@@ -1545,9 +1545,6 @@
   "metricsMuscleReadiness": "Préparation musculaire",
   "recoveryTrackerTitle": "Suivi de récupération",
   "recoveryTrackerComingSoon": "Préparation musculaire et fatigue (à venir)",
-  "recoveryOverallMostlyRecovered": "En grande partie récupéré",
-  "recoveryOverallMixed": "État de récupération mixte",
-  "recoveryOverallSeveralRecovering": "Plusieurs groupes musculaires encore en convalescence",
   "recoveryOverallInsufficientData": "Pas encore assez de données pour obtenir des informations sur la récupération",
   "recoveryHubCountsSummary": "Récupération : {recovering} Prêt : {ready} Frais : {fresh}",
   "@recoveryHubCountsSummary": {

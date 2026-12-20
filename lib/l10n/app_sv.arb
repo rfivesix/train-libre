@@ -1551,9 +1551,6 @@
   "metricsMuscleReadiness": "Muskelberedskap",
   "recoveryTrackerTitle": "Återhämtning",
   "recoveryTrackerComingSoon": "Muskelberedskap och trötthet (kommer snart)",
-  "recoveryOverallMostlyRecovered": "Mestadels återhämtad",
-  "recoveryOverallMixed": "Blandad återhämtningsstatus",
-  "recoveryOverallSeveralRecovering": "Flera muskelgrupper återhämtar sig fortfarande",
   "recoveryOverallInsufficientData": "Inte tillräckligt med data för återhämtningsinsikt ännu",
   "recoveryHubCountsSummary": "Återhämtar sig: {recovering}  Redo: {ready}  Fräsch: {fresh}",
   "@recoveryHubCountsSummary": {

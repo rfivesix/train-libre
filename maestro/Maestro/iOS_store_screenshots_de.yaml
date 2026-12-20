@@ -92,9 +92,9 @@ appId: com.rfivesix.trainlibre
 - takeScreenshot: 04_measurements
 - tapOn: "Zurück"
 - scrollUntilVisible:
-    element: "Muskel-Bereitschaft\nAktuell\nMehrere Muskelgruppen sind noch in Erholung\n6\nIn Erholung\n46%\n3\nBereit\n23%\n4\nFrisch\n31%"
+    element: "Muskel-Bereitschaft\nAktuell\n6\nIn Erholung\n46%\n3\nBereit\n23%\n4\nFrisch\n31%"
     direction: UP
-- tapOn: "Muskel-Bereitschaft\nAktuell\nMehrere Muskelgruppen sind noch in Erholung\n6\nIn Erholung\n46%\n3\nBereit\n23%\n4\nFrisch\n31%"
+- tapOn: "Muskel-Bereitschaft\nAktuell\n6\nIn Erholung\n46%\n3\nBereit\n23%\n4\nFrisch\n31%"
 
 - takeScreenshot: 05_recovery
 - tapOn: "Zurück"

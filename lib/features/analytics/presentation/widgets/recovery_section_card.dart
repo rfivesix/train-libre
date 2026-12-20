@@ -45,18 +45,6 @@ class RecoverySectionCard extends StatelessWidget {
     final ready = data?.totals.ready ?? 0;
     final fresh = data?.totals.fresh ?? 0;
     final hasData = data?.hasData ?? false;
-    final overallState = data?.overallState ?? '';
-
-    final recoveryHeadline =
-        StatisticsPresentationFormatter.recoveryOverallLabel(
-          l10n,
-          overallState,
-        );
-
-    final iconColor = StatisticsPresentationFormatter.recoveryOverallColor(
-      context,
-      overallState,
-    );
 
     return AnalyticsCardBase.decorateSectionCard(
       context,
@@ -74,11 +62,6 @@ class RecoverySectionCard extends StatelessWidget {
                 context,
                 label: title,
                 chipText: chipText ?? (hasData ? l10n.currentlyTracking : null),
-              ),
-              Text(
-                recoveryHeadline,
-                style: Theme.of(context).textTheme.titleLarge
-                    ?.copyWith(fontWeight: FontWeight.bold, color: iconColor),
               ),
               const SizedBox(height: DesignConstants.spacingL),
               if (hasData)
@@ -144,62 +127,53 @@ class RecoverySectionCard extends StatelessWidget {
 
     return Expanded(
       child: Container(
-        decoration: BoxDecoration(borderRadius: radius),
-        child: ClipRRect(
+        padding: const EdgeInsets.symmetric(
+          horizontal: DesignConstants.spacingM,
+          vertical: DesignConstants.spacingM,
+        ),
+        decoration: BoxDecoration(
+          color: surfaceBase,
           borderRadius: radius,
-          child: Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: DesignConstants.spacingM,
-              vertical: DesignConstants.spacingM,
-            ),
-            decoration: BoxDecoration(
-              color: surfaceBase,
-              borderRadius: radius,
-              border: Border.all(
-                color: color.withValues(alpha: isDark ? 0.35 : 0.25),
-                width: 1,
+          border: Border.all(
+            color: color.withValues(alpha: isDark ? 0.35 : 0.25),
+            width: 1,
+          ),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(
+                '$count',
+                maxLines: 1,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: color,
+                ),
               ),
             ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    '$count',
-                    maxLines: 1,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: color,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  StatisticsPresentationFormatter.recoveryStateLabel(
-                    l10n,
-                    state,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onSurface,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  '$percent%',
-                  maxLines: 1,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.55),
-                  ),
-                ),
-              ],
+            const SizedBox(height: 2),
+            Text(
+              StatisticsPresentationFormatter.recoveryStateLabel(l10n, state),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurface,
+                fontWeight: FontWeight.w500,
+              ),
             ),
-          ),
+            const SizedBox(height: 2),
+            Text(
+              '$percent%',
+              maxLines: 1,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurface.withValues(alpha: 0.55),
+              ),
+            ),
+          ],
         ),
       ),
     );

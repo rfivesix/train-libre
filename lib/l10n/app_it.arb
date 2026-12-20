@@ -1545,9 +1545,6 @@
   "metricsMuscleReadiness": "Prontezza muscolare",
   "recoveryTrackerTitle": "Monitoraggio del recupero",
   "recoveryTrackerComingSoon": "Prontezza muscolare e affaticamento (disponibile a breve)",
-  "recoveryOverallMostlyRecovered": "Per lo più recuperato",
-  "recoveryOverallMixed": "Stato di recupero misto",
-  "recoveryOverallSeveralRecovering": "Diversi gruppi muscolari ancora in recupero",
   "recoveryOverallInsufficientData": "Dati insufficienti per informazioni dettagliate sul recupero",
   "recoveryHubCountsSummary": "In recupero: {recovering} Pronto: {ready} Fresco: {fresh}",
   "@recoveryHubCountsSummary": {

@@ -1551,9 +1551,6 @@
   "metricsMuscleReadiness": "Herstelstatus van spieren",
   "recoveryTrackerTitle": "Herstel bijhouden",
   "recoveryTrackerComingSoon": "Spierherstel en vermoeidheid (binnenkort)",
-  "recoveryOverallMostlyRecovered": "Overwegend hersteld",
-  "recoveryOverallMixed": "Gemengde herstelstatus",
-  "recoveryOverallSeveralRecovering": "Meerdere spiergroepen herstellen nog",
   "recoveryOverallInsufficientData": "Nog onvoldoende gegevens voor inzicht in herstel",
   "recoveryHubCountsSummary": "Herstellend: {recovering}  Klaar: {ready}  Fris: {fresh}",
   "@recoveryHubCountsSummary": {

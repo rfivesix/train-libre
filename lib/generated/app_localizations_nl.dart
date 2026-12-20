@@ -3821,16 +3821,6 @@ class AppLocalizationsNl extends AppLocalizations {
       'Spierherstel en vermoeidheid (binnenkort)';
 
   @override
-  String get recoveryOverallMostlyRecovered => 'Overwegend hersteld';
-
-  @override
-  String get recoveryOverallMixed => 'Gemengde herstelstatus';
-
-  @override
-  String get recoveryOverallSeveralRecovering =>
-      'Meerdere spiergroepen herstellen nog';
-
-  @override
   String get recoveryOverallInsufficientData =>
       'Nog onvoldoende gegevens voor inzicht in herstel';
 

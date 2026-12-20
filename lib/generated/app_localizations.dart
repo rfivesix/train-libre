@@ -6817,24 +6817,6 @@ abstract class AppLocalizations {
   /// **'Muscle readiness & fatigue (Coming Soon)'**
   String get recoveryTrackerComingSoon;
 
-  /// No description provided for @recoveryOverallMostlyRecovered.
-  ///
-  /// In en, this message translates to:
-  /// **'Mostly recovered'**
-  String get recoveryOverallMostlyRecovered;
-
-  /// No description provided for @recoveryOverallMixed.
-  ///
-  /// In en, this message translates to:
-  /// **'Mixed recovery state'**
-  String get recoveryOverallMixed;
-
-  /// No description provided for @recoveryOverallSeveralRecovering.
-  ///
-  /// In en, this message translates to:
-  /// **'Several muscle groups still recovering'**
-  String get recoveryOverallSeveralRecovering;
-
   /// No description provided for @recoveryOverallInsufficientData.
   ///
   /// In en, this message translates to:

@@ -1545,9 +1545,6 @@
   "metricsMuscleReadiness": "Muskel-Bereitschaft",
   "recoveryTrackerTitle": "Erholungs-Tracker",
   "recoveryTrackerComingSoon": "Muskel-Bereitschaft & Ermüdung (In Kürze)",
-  "recoveryOverallMostlyRecovered": "Überwiegend erholt",
-  "recoveryOverallMixed": "Gemischter Erholungszustand",
-  "recoveryOverallSeveralRecovering": "Mehrere Muskelgruppen sind noch in Erholung",
   "recoveryOverallInsufficientData": "Noch nicht genug Daten für eine Erholungs-Einschätzung",
   "recoveryHubCountsSummary": "In Erholung: {recovering}  Bereit: {ready}  Frisch: {fresh}",
   "@recoveryHubCountsSummary": {

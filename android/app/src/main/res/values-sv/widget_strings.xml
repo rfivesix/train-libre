@@ -54,7 +54,6 @@
     <string name="widget_recovery_description">Vilka muskelgrupper som är återhämtade och redo att tränas.</string>
     <string name="widget_recovery_empty_body">Inga återhämtningsdata ännu. Slutför ditt första pass.</string>
     <string name="widget_recovery_name">Muskelberedskap</string>
-    <string name="widget_recovery_placeholder_headline">Flera muskelgrupper återhämtar sig fortfarande</string>
     <string name="widget_recovery_state_fresh">Utvilad</string>
     <string name="widget_recovery_state_fresh_short">Utv.</string>
     <string name="widget_recovery_state_ready">Redo</string>

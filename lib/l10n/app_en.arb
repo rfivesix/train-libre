@@ -1551,9 +1551,6 @@
   "metricsMuscleReadiness": "Muscle Readiness",
   "recoveryTrackerTitle": "Recovery Tracker",
   "recoveryTrackerComingSoon": "Muscle readiness & fatigue (Coming Soon)",
-  "recoveryOverallMostlyRecovered": "Mostly recovered",
-  "recoveryOverallMixed": "Mixed recovery state",
-  "recoveryOverallSeveralRecovering": "Several muscle groups still recovering",
   "recoveryOverallInsufficientData": "Not enough data for recovery insight yet",
   "recoveryHubCountsSummary": "Recovering: {recovering}  Ready: {ready}  Fresh: {fresh}",
   "@recoveryHubCountsSummary": {

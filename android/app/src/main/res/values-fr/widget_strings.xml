@@ -54,7 +54,6 @@
     <string name="widget_recovery_description">Quels groupes musculaires sont récupérés et prêts à l\'entraînement.</string>
     <string name="widget_recovery_empty_body">Aucune donnée de récupération. Terminez votre premier entraînement.</string>
     <string name="widget_recovery_name">Préparation musculaire</string>
-    <string name="widget_recovery_placeholder_headline">Plusieurs groupes musculaires récupèrent encore</string>
     <string name="widget_recovery_state_fresh">Frais</string>
     <string name="widget_recovery_state_fresh_short">Frais</string>
     <string name="widget_recovery_state_ready">Prêt</string>
