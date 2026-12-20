@@ -14,6 +14,7 @@ import 'manual_plan_text.dart';
 import '../domain/services/workout_plan_notification_orchestrator.dart';
 import '../../sharing/share_service.dart';
 import '../../sharing/share_import_sheet.dart';
+import '../../exercise_catalog/presentation/exercise_mapping_screen.dart';
 import '../../sharing/share_link_repository.dart';
 import '../../../generated/app_localizations.dart';
 import '../../exercise_catalog/domain/models/exercise.dart';
@@ -1231,7 +1232,9 @@ class _EditRoutineScreenState extends State<EditRoutineScreen> {
     );
     if (payload == null || !mounted) return;
     try {
-      final repository = const ShareLinkRepository();
+      final repository = ShareLinkRepository(
+        reviewExercises: reviewWorkoutExercises(context),
+      );
       if (_routineId == null) {
         final imported = await repository.importRoutine(payload);
         _routineId = imported.id;
@@ -1239,6 +1242,7 @@ class _EditRoutineScreenState extends State<EditRoutineScreen> {
       } else {
         await repository.replaceRoutine(_routineId!, payload);
       }
+      if (!mounted) return;
       _nameController.text = payload.name;
       _originalName = payload.name;
       _routineChangedInSession = true;

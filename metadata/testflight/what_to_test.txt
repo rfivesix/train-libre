@@ -1,23 +1,29 @@
-Train Libre 1.8.0 Beta 1 (1008009)
+Train Libre 1.8.0 Beta 3 (1008012)
 
-Please focus on updating from 1.7.1 and using the new diary and workout features with your existing data. If you only have a few minutes, try the first three checks.
+Please focus on importing workouts and updating from Beta 2 or 1.7.1. Make a backup before testing.
 
-1. Update and restore
-Before updating, make a backup in 1.7.1. After updating, check What’s New, then compare a past day’s meals, drinks and supplements with your previous totals. Check your plans, workout history and photos again after restarting. If you have a spare test device, restore the backup there.
+1. Automatic exercise matching
+Import a Hevy or Strong export from the Data Hub. Confirm the preview. If all exercises match, the import should finish without opening Exercise Mapping. Check the exercise variants, weights, reps, notes and supersets in your workout history. Try importing the same file again and check for duplicates.
 
-2. Wellbeing
+2. Partial matches
+Try a CSV or Excel file with a mix of familiar exercises and an unusual name. Unmatched exercises should appear first, with the other matches already selected. Change a selection, apply it and check that earlier workouts are unchanged. If you share routines or training plans, try importing one with exercise names in a different language.
+
+3. Update and restore
+After updating, check the exercise catalog, plans, photos and an earlier day’s diary totals. If you have a spare test device, restore a backup there and check that the app asks about analytics again.
+
+4. Wellbeing
 In Diary, scroll to Wellbeing and add a symptom with a start time and a note. Leave it ongoing, edit it, tap End now and try Undo. Check that the time and status agree in the diary and history. Add an entry for a past day, then filter the history by type and swipe between periods.
 
-3. Supplements
+5. Supplements
 Open Nutrition > Supplement Tracker. Find a supplement, add it to My stack and choose specific weekdays or an interval. Check which days it appears in Diary. Log an intake, change the schedule and verify that the earlier amount and unit stay intact. Try logging a caffeinated drink and a separate caffeine entry, then delete only the drink. The separate entry should remain.
 
-4. Food and drinks
+6. Food and drinks
 Log a drink using a preset, change the amount and compare the preview with the saved totals. Log a food twice and check that the second entry starts with your last portion. Try a barcode or a custom drink too.
 
-5. Workouts
+7. Workouts
 Open Workout > Discover templates, preview a plan and save a copy. Organize routines in a folder. During a workout, log a set, add a note and use Replace exercise. Check the sets, notes and rest timer before and after resuming the workout. Finish and check the saved session.
 
-6. Reminders and appearance
+8. Reminders and appearance
 In Settings > Notifications, try an evening reminder and set quiet hours. Check that logging food cancels the missing-food reminder for that day. In Appearance, move the glass slider from clear to tinted. Check tab labels over text and photos in light and dark mode. Swedish speakers, please check translations and food names.
 
 Please report crashes, missing entries, wrong totals or unexpected notifications. Include your device, iOS version, whether you updated or installed fresh, and steps to reproduce. Please hide personal details in screenshots. Thank you!

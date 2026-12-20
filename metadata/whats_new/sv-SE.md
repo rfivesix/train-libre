@@ -8,7 +8,7 @@
 
 {utensils} Snabbare matloggning: Utgå från din senaste portion eller välj mängden dryck. Se kalorierna innan du sparar.
 
-{dumbbell} Flexiblare träning: Spara träningsmallar, ordna rutiner i mappar och byt övning under passet utan att förlora dina registrerade set.
+{dumbbell} Flexiblare träning: Spara träningsmallar, ordna rutiner i mappar och byt övning under passet utan att förlora dina registrerade set. När du importerar från Hevy, Strong eller ett kalkylblad matchar Train Libre övningarna automatiskt. Du behöver bara kontrollera osäkra träffar.
 
 {bell} Påminnelser i dagboken: Välj påminnelser om vatten, måltider, vägning och protein. Ställ in när du vill ha det tyst.
 

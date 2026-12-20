@@ -16,7 +16,7 @@ import 'whats_new_release.dart';
 const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
   'en': <WhatsNewRelease>[
     WhatsNewRelease(
-      version: '1.8.0-beta.2',
+      version: '1.8.0-beta.3',
       releasedOn: '',
       entries: <WhatsNewEntry>[
         WhatsNewEntry(
@@ -37,7 +37,7 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
         WhatsNewEntry(
           icon: LucideIcons.dumbbell,
           title: 'More flexible workouts',
-          body: 'Save a training template, organize routines in folders and swap exercises mid-workout without losing your sets.',
+          body: 'Save a training template, organize routines in folders and swap exercises mid-workout without losing your sets. Train Libre now matches exercises automatically when you import workouts from Hevy, Strong or a spreadsheet. You only need to review unclear matches.',
         ),
         WhatsNewEntry(
           icon: LucideIcons.bell,
@@ -360,7 +360,7 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
   ],
   'de': <WhatsNewRelease>[
     WhatsNewRelease(
-      version: '1.8.0-beta.2',
+      version: '1.8.0-beta.3',
       releasedOn: '',
       entries: <WhatsNewEntry>[
         WhatsNewEntry(
@@ -381,7 +381,7 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
         WhatsNewEntry(
           icon: LucideIcons.dumbbell,
           title: 'Flexibler trainieren',
-          body: 'Speichere Trainingsvorlagen, sortiere Routinen in Ordner und tausche im Training Übungen aus. Deine Sätze bleiben erhalten.',
+          body: 'Speichere Trainingsvorlagen, sortiere Routinen in Ordner und tausche im Training Übungen aus. Deine Sätze bleiben erhalten. Beim Import aus Hevy, Strong oder einer Tabelle ordnet Train Libre Übungen automatisch zu. Nur unklare Treffer musst du prüfen.',
         ),
         WhatsNewEntry(
           icon: LucideIcons.bell,
@@ -704,7 +704,7 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
   ],
   'fr': <WhatsNewRelease>[
     WhatsNewRelease(
-      version: '1.8.0-beta.2',
+      version: '1.8.0-beta.3',
       releasedOn: '',
       entries: <WhatsNewEntry>[
         WhatsNewEntry(
@@ -725,7 +725,7 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
         WhatsNewEntry(
           icon: LucideIcons.dumbbell,
           title: 'Entraînements plus flexibles',
-          body: 'Enregistrez un modèle, classez vos routines par dossier et remplacez un exercice en cours de séance sans perdre vos séries.',
+          body: 'Enregistrez un modèle, classez vos routines par dossier et remplacez un exercice en cours de séance sans perdre vos séries. Lors de l’import depuis Hevy, Strong ou un tableur, Train Libre associe automatiquement les exercices. Vous ne vérifiez que les correspondances incertaines.',
         ),
         WhatsNewEntry(
           icon: LucideIcons.bell,
@@ -1048,7 +1048,7 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
   ],
   'it': <WhatsNewRelease>[
     WhatsNewRelease(
-      version: '1.8.0-beta.2',
+      version: '1.8.0-beta.3',
       releasedOn: '',
       entries: <WhatsNewEntry>[
         WhatsNewEntry(
@@ -1069,7 +1069,7 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
         WhatsNewEntry(
           icon: LucideIcons.dumbbell,
           title: 'Allenamenti più flessibili',
-          body: 'Salva i modelli, organizza le routine in cartelle e sostituisci gli esercizi durante l’allenamento senza perdere le serie registrate.',
+          body: 'Salva i modelli, organizza le routine in cartelle e sostituisci gli esercizi durante l’allenamento senza perdere le serie registrate. Quando importi da Hevy, Strong o un foglio di calcolo, Train Libre abbina automaticamente gli esercizi. Devi verificare solo i casi dubbi.',
         ),
         WhatsNewEntry(
           icon: LucideIcons.bell,
@@ -1392,7 +1392,7 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
   ],
   'ja': <WhatsNewRelease>[
     WhatsNewRelease(
-      version: '1.8.0-beta.2',
+      version: '1.8.0-beta.3',
       releasedOn: '',
       entries: <WhatsNewEntry>[
         WhatsNewEntry(
@@ -1413,7 +1413,7 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
         WhatsNewEntry(
           icon: LucideIcons.dumbbell,
           title: '柔軟なトレーニング',
-          body: 'テンプレートを保存し、ルーティンをフォルダで整理できます。トレーニング中に種目を変更しても、記録したセットは残ります。',
+          body: 'テンプレートを保存し、ルーティンをフォルダで整理できます。トレーニング中に種目を変更しても、記録したセットは残ります。Hevy、Strong、表計算ファイルからの読み込み時に種目を自動で照合します。確認が必要な種目だけを選んでください。',
         ),
         WhatsNewEntry(
           icon: LucideIcons.bell,
@@ -1738,7 +1738,7 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
   ],
   'es': <WhatsNewRelease>[
     WhatsNewRelease(
-      version: '1.8.0-beta.2',
+      version: '1.8.0-beta.3',
       releasedOn: '',
       entries: <WhatsNewEntry>[
         WhatsNewEntry(
@@ -1759,7 +1759,7 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
         WhatsNewEntry(
           icon: LucideIcons.dumbbell,
           title: 'Entrenamientos más flexibles',
-          body: 'Guarda plantillas, organiza tus rutinas en carpetas y cambia de ejercicio durante la sesión sin perder las series registradas.',
+          body: 'Guarda plantillas, organiza tus rutinas en carpetas y cambia de ejercicio durante la sesión sin perder las series registradas. Al importar desde Hevy, Strong o una hoja de cálculo, Train Libre identifica los ejercicios automáticamente. Solo tienes que revisar las coincidencias dudosas.',
         ),
         WhatsNewEntry(
           icon: LucideIcons.bell,
@@ -1833,7 +1833,7 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
   ],
   'nl': <WhatsNewRelease>[
     WhatsNewRelease(
-      version: '1.8.0-beta.2',
+      version: '1.8.0-beta.3',
       releasedOn: '',
       entries: <WhatsNewEntry>[
         WhatsNewEntry(
@@ -1854,7 +1854,7 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
         WhatsNewEntry(
           icon: LucideIcons.dumbbell,
           title: 'Flexibel trainen',
-          body: 'Sla trainingssjablonen op, orden routines in mappen en wissel tijdens je training van oefening zonder je sets kwijt te raken.',
+          body: 'Sla trainingssjablonen op, orden routines in mappen en wissel tijdens je training van oefening zonder je sets kwijt te raken. Bij het importeren uit Hevy, Strong of een spreadsheet koppelt Train Libre oefeningen automatisch. Je hoeft alleen twijfelgevallen te controleren.',
         ),
         WhatsNewEntry(
           icon: LucideIcons.bell,
@@ -1928,7 +1928,7 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
   ],
   'sv': <WhatsNewRelease>[
     WhatsNewRelease(
-      version: '1.8.0-beta.2',
+      version: '1.8.0-beta.3',
       releasedOn: '',
       entries: <WhatsNewEntry>[
         WhatsNewEntry(
@@ -1949,7 +1949,7 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
         WhatsNewEntry(
           icon: LucideIcons.dumbbell,
           title: 'Flexiblare träning',
-          body: 'Spara träningsmallar, ordna rutiner i mappar och byt övning under passet utan att förlora dina registrerade set.',
+          body: 'Spara träningsmallar, ordna rutiner i mappar och byt övning under passet utan att förlora dina registrerade set. När du importerar från Hevy, Strong eller ett kalkylblad matchar Train Libre övningarna automatiskt. Du behöver bara kontrollera osäkra träffar.',
         ),
         WhatsNewEntry(
           icon: LucideIcons.bell,
@@ -1996,4 +1996,4 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
 const String kWhatsNewFallbackLanguage = 'en';
 
 /// The version this catalog was generated for, taken from pubspec.yaml.
-const String kWhatsNewGeneratedForVersion = '1.8.0-beta.2';
+const String kWhatsNewGeneratedForVersion = '1.8.0-beta.3';

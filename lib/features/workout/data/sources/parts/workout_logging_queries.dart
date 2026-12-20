@@ -252,7 +252,7 @@ extension WorkoutLoggingQueries on WorkoutLocalDataSource {
     await _incrementExerciseUsageCounts(dbInstance, workoutLogId);
   }
 
-  Future<int> insertSetLog(SetLog setLog) async {
+  Future<int> insertSetLog(SetLog setLog, {bool resolveByName = true}) async {
     final dbInstance = await database;
     final workoutLogUuid = await _getUuidFromLocalId(
       dbInstance.workoutLogs,
@@ -267,7 +267,7 @@ extension WorkoutLoggingQueries on WorkoutLocalDataSource {
 
     // Search for exercise UUID
     String? exerciseUuid = setLog.exerciseId;
-    if (exerciseUuid == null || exerciseUuid.isEmpty) {
+    if (resolveByName && (exerciseUuid == null || exerciseUuid.isEmpty)) {
       final exercise = await getExerciseByName(setLog.exerciseName);
       exerciseUuid = exercise?.uuid;
     }

@@ -22,6 +22,7 @@ import '../domain/services/workout_plan_notification_orchestrator.dart';
 import 'edit_routine_screen.dart';
 import 'manual_plan_text.dart';
 import '../../sharing/share_import_sheet.dart';
+import '../../exercise_catalog/presentation/exercise_mapping_screen.dart';
 import '../../sharing/share_link_repository.dart';
 import 'widgets/manual_plan_ui.dart';
 
@@ -327,9 +328,10 @@ class _ManualPlanEditorScreenState extends State<ManualPlanEditorScreen> {
           payload.data['kind'] != widget.plan!.kind.name) {
         throw const FormatException('Plan kind cannot be changed');
       }
-      final imported = await const ShareLinkRepository().decodePlanForEditor(
-        payload,
-      );
+      final imported = await ShareLinkRepository(
+        reviewExercises: reviewWorkoutExercises(context),
+      ).decodePlanForEditor(payload);
+      if (!mounted) return;
       setState(() {
         _name.text = payload.name;
         _kind = imported.kind;

@@ -74,7 +74,7 @@ Supplementen bijhouden: Maak je eigen lijst, kies vaste dagen of intervallen en 
 
 Sneller eten en drinken invoeren: Gebruik je vorige portie of kies hoeveel je hebt gedronken. Je ziet de calorieën voordat je opslaat.
 
-Flexibel trainen: Sla trainingssjablonen op, orden routines in mappen en wissel tijdens je training van oefening zonder je sets kwijt te raken.
+Flexibel trainen: Sla trainingssjablonen op, orden routines in mappen en wissel tijdens je training van oefening zonder je sets kwijt te raken. Bij het importeren uit Hevy, Strong of een spreadsheet koppelt Train Libre oefeningen automatisch. Je hoeft alleen twijfelgevallen te controleren.
 
 Herinneringen voor je dagboek: Kies herinneringen voor water, maaltijden, wegen en eiwitten. Stel zelf in wanneer je geen meldingen wilt.
 

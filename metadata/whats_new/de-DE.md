@@ -14,7 +14,7 @@
 
 {utensils} Essen und Getränke schneller erfassen: Übernimm die letzte Portion oder wähle eine Getränkemenge. Die Kalorien siehst du schon vor dem Speichern.
 
-{dumbbell} Flexibler trainieren: Speichere Trainingsvorlagen, sortiere Routinen in Ordner und tausche im Training Übungen aus. Deine Sätze bleiben erhalten.
+{dumbbell} Flexibler trainieren: Speichere Trainingsvorlagen, sortiere Routinen in Ordner und tausche im Training Übungen aus. Deine Sätze bleiben erhalten. Beim Import aus Hevy, Strong oder einer Tabelle ordnet Train Libre Übungen automatisch zu. Nur unklare Treffer musst du prüfen.
 
 {bell} Erinnerungen fürs Tagebuch: Wähle Erinnerungen für Wasser, fehlende Essenseinträge, Gewicht und Proteinziel. Lege selbst fest, wann du Ruhe haben möchtest.
 

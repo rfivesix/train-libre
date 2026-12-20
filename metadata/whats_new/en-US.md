@@ -14,7 +14,7 @@
 
 {utensils} Faster food and drink logging: Start with your last portion or pick a drink size. Check the calories before you save.
 
-{dumbbell} More flexible workouts: Save a training template, organize routines in folders and swap exercises mid-workout without losing your sets.
+{dumbbell} More flexible workouts: Save a training template, organize routines in folders and swap exercises mid-workout without losing your sets. Train Libre now matches exercises automatically when you import workouts from Hevy, Strong or a spreadsheet. You only need to review unclear matches.
 
 {bell} Diary reminders: Choose reminders for water, missing food entries, weigh-ins and protein. Set quiet hours to pause them.
 

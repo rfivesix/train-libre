@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../workout/data/workout_exercise_matcher.dart';
 import '../domain/repositories/exercise_catalog_repository.dart';
 import '../../../generated/app_localizations.dart';
 import '../domain/models/exercise.dart';
@@ -16,16 +17,32 @@ import 'package:flutter_lucide/flutter_lucide.dart';
 
 import '../../../widgets/common/app_button.dart';
 
+/// Collect choices for just this import. No global name updates are made.
+ReviewWorkoutExercises reviewWorkoutExercises(BuildContext context) =>
+    (matches) async {
+      if (!context.mounted) return null;
+      return Navigator.of(context).push<Map<String, Exercise>>(
+        MaterialPageRoute(
+          builder: (_) => ExerciseMappingScreen(
+            unknownNames: [...matches.unresolved, ...matches.selected.keys],
+            importMatches: matches,
+          ),
+        ),
+      );
+    };
+
 /// A screen for mapping unknown exercise names to known database [Exercise] objects.
 class ExerciseMappingScreen extends StatefulWidget {
-  /// A list of exercise names that could not be matched automatically.
+  /// Unresolved names first, followed by editable automatic matches.
   final List<String> unknownNames;
   final IExerciseCatalogRepository? repository;
+  final WorkoutExerciseMatches? importMatches;
 
   const ExerciseMappingScreen({
     super.key,
     required this.unknownNames,
     this.repository,
+    this.importMatches,
   });
 
   @override
@@ -47,6 +64,11 @@ class _ExerciseMappingScreenState extends State<ExerciseMappingScreen> {
   @override
   void initState() {
     super.initState();
+    final matches = widget.importMatches;
+    if (matches != null) {
+      _selection.addAll(matches.selected);
+      _suggestions.addAll(matches.suggestions);
+    }
     _loadSuggestions();
   }
 
@@ -61,8 +83,12 @@ class _ExerciseMappingScreenState extends State<ExerciseMappingScreen> {
       .languageCode;
 
   Future<void> _loadSuggestions() async {
-    for (var offset = 0; offset < widget.unknownNames.length; offset += 8) {
-      final batch = widget.unknownNames.skip(offset).take(8);
+    final names = widget.importMatches?.unresolved ?? widget.unknownNames;
+    for (var offset = 0; mounted && offset < names.length; offset += 8) {
+      final batch = names
+          .skip(offset)
+          .take(8)
+          .where((name) => _suggestions[name]?.isNotEmpty != true);
       await Future.wait(batch.map(_loadSuggestionsForName));
     }
   }
@@ -77,6 +103,7 @@ class _ExerciseMappingScreenState extends State<ExerciseMappingScreen> {
         candidates[exact.uuid ?? exact.localizedNameFor(_languageCode)] = exact;
       }
     }
+    if (!mounted) return;
     final tokens = cleanedName
         .split(RegExp(r'[^\p{L}\p{N}]+', unicode: true))
         .where((token) => token.length >= 3)
@@ -177,6 +204,10 @@ class _ExerciseMappingScreenState extends State<ExerciseMappingScreen> {
   }
 
   Future<void> _apply() async {
+    if (widget.importMatches != null) {
+      Navigator.of(context).pop(Map<String, Exercise>.of(_selection));
+      return;
+    }
     if (_selection.isEmpty) {
       Navigator.of(context).pop(false);
       return;
@@ -300,18 +331,20 @@ class _ExerciseMappingScreenState extends State<ExerciseMappingScreen> {
                                   ),
                                   const SizedBox(width: 4),
                                 ],
-                                Text(
-                                  s.getLocalizedName(context),
-                                  style: theme.textTheme.bodySmall?.copyWith(
-                                    color: isSelected
-                                        ? colorScheme.primary
-                                        : null,
-                                    fontWeight: isSelected
-                                        ? FontWeight.bold
-                                        : FontWeight.normal,
+                                Flexible(
+                                  child: Text(
+                                    s.getLocalizedName(context),
+                                    style: theme.textTheme.bodySmall?.copyWith(
+                                      color: isSelected
+                                          ? colorScheme.primary
+                                          : null,
+                                      fontWeight: isSelected
+                                          ? FontWeight.bold
+                                          : FontWeight.normal,
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
                                   ),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
                                 ),
                               ],
                             ),

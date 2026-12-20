@@ -65,7 +65,7 @@ Monitoraggio degli integratori: Crea la tua lista, scegli i giorni o gli interva
 
 Pasti e bevande: Riparti dall’ultima porzione o scegli la quantità della bevanda. Controlla le calorie prima di salvare.
 
-Allenamenti più flessibili: Salva i modelli, organizza le routine in cartelle e sostituisci gli esercizi durante l’allenamento senza perdere le serie registrate.
+Allenamenti più flessibili: Salva i modelli, organizza le routine in cartelle e sostituisci gli esercizi durante l’allenamento senza perdere le serie registrate. Quando importi da Hevy, Strong o un foglio di calcolo, Train Libre abbina automaticamente gli esercizi. Devi verificare solo i casi dubbi.
 
 Promemoria del diario: Scegli i promemoria per acqua, pasti, peso e proteine. Imposta gli orari in cui non vuoi riceverli.
 

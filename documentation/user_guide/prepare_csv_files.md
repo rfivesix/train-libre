@@ -19,6 +19,7 @@ Use a header row and include a workout date and exercise name on every data row.
 | Set duration | `duration`, `duration_seconds`, `seconds`, `sekunden`, `dauer`, `zeit` |
 | Set type | `set_type`, `type`, `typ` |
 | Effort | `rpe`, `rir`, `reps_in_reserve` |
+| Superset group (numeric) | `superset_id`, `superset_group` |
 | Set note | `set_notes`, `notes`, `notizen` |
 | Workout note | `description`, `workout_notes`, `workout_comments`, `notiz`, `workout_notizen` |
 | Workout end | `end_time`, `end` |

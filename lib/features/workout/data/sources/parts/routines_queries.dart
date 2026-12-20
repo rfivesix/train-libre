@@ -987,9 +987,10 @@ extension RoutinesQueries on WorkoutLocalDataSource {
                 )
                 ..limit(1))
               .getSingleOrNull();
-      final exerciseUuid =
-          matchingSet?.exerciseId ??
-          (await getExerciseByName(exerciseName))?.uuid;
+      // An imported set can intentionally be unlinked pending review.
+      final exerciseUuid = matchingSet != null
+          ? matchingSet.exerciseId
+          : (await getExerciseByName(exerciseName))?.uuid;
 
       final companion = db.WorkoutExerciseLogsCompanion(
         workoutLogId: drift.Value(workoutLogUuid),

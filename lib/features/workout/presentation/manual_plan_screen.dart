@@ -34,6 +34,7 @@ import 'manual_plan_editor_screen.dart';
 import 'manual_plan_text.dart';
 import '../../sharing/share_service.dart';
 import '../../sharing/share_import_sheet.dart';
+import '../../exercise_catalog/presentation/exercise_mapping_screen.dart';
 import '../../sharing/share_link_repository.dart';
 import 'workout_log_detail_screen.dart';
 import 'widgets/manual_plan_ui.dart';
@@ -157,7 +158,9 @@ class _ManualPlanScreenState extends State<ManualPlanScreen> {
     );
     if (payload == null || !mounted) return;
     try {
-      await const ShareLinkRepository().import(payload);
+      await ShareLinkRepository(
+        reviewExercises: reviewWorkoutExercises(context),
+      ).import(payload);
       if (!mounted) return;
       _selectedId = null;
       _weekAnchor = null;

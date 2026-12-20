@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../data/sources/workout_local_data_source.dart';
 import '../../sharing/share_service.dart';
 import '../../sharing/share_import_sheet.dart';
+import '../../exercise_catalog/presentation/exercise_mapping_screen.dart';
 import '../../sharing/share_link_repository.dart';
 import '../../../generated/app_localizations.dart';
 import '../domain/models/routine.dart';
@@ -100,7 +101,9 @@ class _RoutinesScreenState extends State<RoutinesScreen> {
     );
     if (payload == null || !mounted) return;
     try {
-      await const ShareLinkRepository().importRoutine(payload);
+      await ShareLinkRepository(
+        reviewExercises: reviewWorkoutExercises(context),
+      ).importRoutine(payload);
       if (!mounted) return;
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(l10n.shareImportSuccess)));

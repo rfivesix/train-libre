@@ -74,7 +74,7 @@ Seguimiento de suplementos: Crea tu lista, elige días o intervalos y anota cada
 
 Comidas y bebidas: Reutiliza la última porción o elige el volumen de tu bebida. Comprueba las calorías antes de guardar.
 
-Entrenamientos más flexibles: Guarda plantillas, organiza tus rutinas en carpetas y cambia de ejercicio durante la sesión sin perder las series registradas.
+Entrenamientos más flexibles: Guarda plantillas, organiza tus rutinas en carpetas y cambia de ejercicio durante la sesión sin perder las series registradas. Al importar desde Hevy, Strong o una hoja de cálculo, Train Libre identifica los ejercicios automáticamente. Solo tienes que revisar las coincidencias dudosas.
 
 Recordatorios del diario: Elige avisos para el agua, las comidas, el peso y las proteínas. Decide a qué horas silenciarlos.
 

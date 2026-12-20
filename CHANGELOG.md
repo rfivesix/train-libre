@@ -4,9 +4,10 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## [1.8.0-beta.2] - 2026-12-02
+## [1.8.0-beta.3] - 2026-12-20
 
 ### Added
+- Bundled OpenExerciseDB `202612200211` with 150 additional exercises and corrected recumbent bike translations. Reviewed all 452 Hevy exercises across 17 name variants per exercise. The offline import index includes 439 compatible mappings and suggestions for 13 tracking mismatches. The raw reference files remain local under `tool/hevy_catalog/`.
 - Customizable app icon settings under Appearance → App color with a "Sync with app color" switch (matching presets including iOS Icon Composer light/dark appearances, plus closest bundled icon matching for custom and Android system colors), a vertical Glass Bottom Menu picker for manual icon selection when sync is off, and native icon switching on iOS (`UIApplication.setAlternateIconName`) and Android (adaptive launcher `<activity-alias>` components).
 - Adaptive drink logging glass bottom menu with 11 beverage presets plus custom drinks (and optional caffeine on Zero), pill-shaped serving chips (including 20/40 ml shots for spirits), integrated full-width +/- volume steppers with inline units, colorful `NutritionMetricGrid` calorie/sugar/caffeine/alcohol previews, BLS catalog linking, and a dynamic submit button showing the selected drink icon and volume.
 - Local diary reminders (water behind-pace nudges, evening missing-food reminder, morning weigh-in, evening protein check) with global quiet hours, schedule conflict hints, Android boot/scheduled notification receivers, and automatic rescheduling on diary or goal updates.
@@ -30,6 +31,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Added ongoing-symptom actions and a filterable wellbeing history, plus local backup and restore, database migration, translations and a user guide.
 
 ### Changed
+- Workout imports now skip Exercise Mapping when every new exercise resolves. Partial imports show unresolved names first with editable matches already filled in. Hevy, Strong, generic CSV and Excel files, shared workouts, routines and plans use the same lookup. Existing history is left untouched, and numeric superset groups are preserved.
 - On iOS, onboarding now requests Apple Health access once for the selected features, including after a backup restore. Individual permissions can still be managed later in Settings.
 - Refined Liquid Glass in light and dark modes. The tint slider now fades background text more smoothly while preserving colors behind the navigation bar. Adjusted the selected tab’s contrast and shortened the fade at the bottom of the screen.
 - Matched diary wellbeing cards to workout summaries with the same typography, spacing and right chevron.
@@ -110,6 +112,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Calendar navigation follows local days across daylight saving changes.
 - Completed the supplement interface translations and added Spanish and Dutch iOS permission descriptions.
 - Release automation checks for existing tags and GitHub releases before building.
+
 ## [1.7.1] - 2026-11-27
 
 ### Fixed

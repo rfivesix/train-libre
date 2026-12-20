@@ -65,7 +65,7 @@ Suivi des suppléments: Créez votre liste, choisissez les jours ou les interval
 
 Repas et boissons: Reprenez votre dernière portion ou choisissez le volume de votre boisson. Vérifiez les calories avant d’enregistrer.
 
-Entraînements plus flexibles: Enregistrez un modèle, classez vos routines par dossier et remplacez un exercice en cours de séance sans perdre vos séries.
+Entraînements plus flexibles: Enregistrez un modèle, classez vos routines par dossier et remplacez un exercice en cours de séance sans perdre vos séries. Lors de l’import depuis Hevy, Strong ou un tableur, Train Libre associe automatiquement les exercices. Vous ne vérifiez que les correspondances incertaines.
 
 Rappels du journal: Choisissez des rappels pour l’hydratation, les repas, la pesée et les protéines. Définissez vos heures de tranquillité.
 
