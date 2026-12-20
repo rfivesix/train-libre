@@ -28,6 +28,7 @@ import '../domain/models/manual_training_plan.dart';
 import '../domain/models/workout_log.dart';
 import '../domain/services/workout_plan_notification_orchestrator.dart';
 import 'live_workout_screen.dart';
+import 'workout_morph_route.dart';
 import 'live_workout_view_model.dart';
 import 'edit_routine_screen.dart';
 import 'manual_plan_editor_screen.dart';
@@ -52,7 +53,7 @@ Future<void> startManualPlanDay(
   if (live.isActive) {
     final existing = live.workoutLog;
     if (existing != null && context.mounted) {
-      final route = CardMorphRoute<void>(
+      final route = WorkoutCardRoute(
         sourceRect: sourceRect,
         sourceBuilder: sourceBuilder,
         onSourceVisibilityChanged: onSourceVisibilityChanged,
@@ -81,7 +82,7 @@ Future<void> startManualPlanDay(
     startTime: started.log.startTime,
   );
   if (!context.mounted) return;
-  final route = CardMorphRoute<void>(
+  final route = WorkoutCardRoute(
     sourceRect: sourceRect,
     sourceBuilder: sourceBuilder,
     onSourceVisibilityChanged: onSourceVisibilityChanged,

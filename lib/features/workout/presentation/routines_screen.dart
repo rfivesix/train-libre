@@ -12,6 +12,7 @@ import '../domain/repositories/workout_repository.dart';
 import '../../../services/haptic_feedback_service.dart';
 import 'edit_routine_screen.dart';
 import 'live_workout_screen.dart';
+import 'workout_morph_route.dart';
 import 'live_workout_view_model.dart';
 import '../../../util/design_constants.dart';
 import '../../app/presentation/widgets/glass_bottom_menu.dart';
@@ -71,7 +72,7 @@ class _RoutinesScreenState extends State<RoutinesScreen> {
     if (choice == ActiveWorkoutConflictResult.resume) {
       if (mounted && manager.workoutLog != null) {
         Navigator.of(context).push(
-          CardMorphRoute(
+          WorkoutCardRoute(
             builder: (context) => LiveWorkoutScreen(
               workoutLog: manager.workoutLog!,
               routine: null,
@@ -135,7 +136,7 @@ class _RoutinesScreenState extends State<RoutinesScreen> {
     if (fullRoutine != null) {
       HapticFeedbackService.instance.confirmationFeedback();
       Navigator.of(context).push(
-        CardMorphRoute(
+        WorkoutCardRoute(
           sourceRect: sourceRect,
           sourceBuilder: sourceBuilder,
           onSourceVisibilityChanged: onSourceVisibilityChanged,
@@ -167,7 +168,7 @@ class _RoutinesScreenState extends State<RoutinesScreen> {
     if (!mounted) return;
     HapticFeedbackService.instance.confirmationFeedback();
     Navigator.of(context).push(
-      CardMorphRoute(
+      WorkoutCardRoute(
         sourceRect: sourceRect,
         sourceBuilder: sourceBuilder,
         onSourceVisibilityChanged: onSourceVisibilityChanged,

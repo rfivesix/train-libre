@@ -20,6 +20,8 @@ import '../domain/models/set_log.dart';
 import '../../../services/haptic_feedback_service.dart';
 import '../domain/live_activity/workout_live_activity_strings.dart';
 import 'live_workout_view_model.dart';
+import 'workout_morph_route.dart';
+import '../../app/presentation/widgets/running_workout_overlay.dart';
 import 'reorder_scroll_anchor.dart';
 import '../domain/detect_personal_record_use_case.dart';
 import '../../../services/unit_service.dart';
@@ -277,12 +279,19 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
     _scrollToActiveExercise(attempt: attempt + 1, request: request);
   }
 
-  void _handleBack() {
+  void _handleBack({bool minimize = true}) {
+    if (_canPop) return;
     setState(() {
       _canPop = true;
     });
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) Navigator.of(context).pop();
+      if (!mounted) return;
+      final route = ModalRoute.of(context);
+      if (minimize && route is WorkoutMinimization) {
+        route.minimize(RunningWorkoutOverlay.inFlight);
+      } else {
+        Navigator.of(context).pop();
+      }
     });
   }
 
@@ -683,7 +692,7 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
           await WorkoutLocalDataSource.instance.deleteWorkoutLog(logId);
         }
         await manager.clearLocalSessionState();
-        if (mounted) _handleBack();
+        if (mounted) _handleBack(minimize: false);
         return;
       }
       await manager.finishWorkout(
@@ -1330,6 +1339,7 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
           extendBody: true,
           extendBodyBehindAppBar: true,
           appBar: GlobalAppBar(
+            showWorkoutShortcut: false,
             automaticallyImplyLeading: false,
             // Down, not back: this does not leave the workout, it minimizes
             // it into the running workout bar above the bottom navigation.

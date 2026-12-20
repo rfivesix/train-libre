@@ -6,6 +6,102 @@ import 'package:train_libre/features/workout/presentation/workout_morph_route.da
 import 'package:train_libre/util/design_constants.dart';
 
 void main() {
+  for (final entry in ['card', 'menu', 'unmeasured card']) {
+    testWidgets('first minimize from $entry lands on the running bar', (
+      tester,
+    ) async {
+      final navigator = GlobalKey<NavigatorState>();
+      final pageKey = GlobalKey();
+      var cardHidden = false;
+      await tester.pumpWidget(
+        MaterialApp(
+          navigatorKey: navigator,
+          home: Scaffold(
+            body: ValueListenableBuilder<bool>(
+              valueListenable: workoutMorphSourceHidden,
+              builder: (_, hidden, _) =>
+                  hidden ? const SizedBox.shrink() : const Text('real bar'),
+            ),
+          ),
+        ),
+      );
+      Widget page(BuildContext context) => Scaffold(
+        key: pageKey,
+        body: Center(
+          child: TextButton(
+            onPressed: () {
+              final route = ModalRoute.of(context)! as WorkoutMinimization;
+              route.minimize((_) => const Text('moving bar'));
+            },
+            child: const Text('Minimize'),
+          ),
+        ),
+      );
+      navigator.currentState!.push<void>(
+        entry == 'menu'
+            ? WorkoutMenuRoute(builder: page)
+            : WorkoutCardRoute(
+                builder: page,
+                sourceRect: entry == 'card'
+                    ? const Rect.fromLTWH(20, 80, 120, 80)
+                    : null,
+                sourceBuilder: (_) => const Text('start card'),
+                onSourceVisibilityChanged: (hidden) => cardHidden = hidden,
+              ),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 32));
+      if (entry == 'card') expect(find.text('start card'), findsOneWidget);
+      await tester.pumpAndSettle();
+      final state = pageKey.currentState;
+      expect(state, isNotNull);
+      await tester.tap(find.text('Minimize'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+
+      expect(pageKey.currentState, same(state));
+      expect(cardHidden, isFalse);
+      expect(find.text('start card'), findsNothing);
+      expect(find.text('real bar'), findsNothing);
+      expect(find.text('moving bar'), findsOneWidget);
+      final screen = tester.getSize(find.byType(Navigator));
+      final target = DesignConstants.workoutOverlayRect(screen);
+      final moving = tester.getRect(find.text('moving bar'));
+      expect(moving.top, lessThan(target.top));
+      expect(moving.top, greaterThan(screen.height / 2));
+      await tester.pump(const Duration(milliseconds: 180));
+      expect(
+        tester.getTopLeft(find.text('moving bar')).dy,
+        closeTo(target.top, 2),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('real bar'), findsOneWidget);
+      expect(find.text('moving bar'), findsNothing);
+      expect(workoutMorphSourceHidden.value, isFalse);
+    });
+  }
+
+  testWidgets('ordinary pop still returns to the start card', (tester) async {
+    final navigator = GlobalKey<NavigatorState>();
+    await tester.pumpWidget(
+      MaterialApp(navigatorKey: navigator, home: const Scaffold()),
+    );
+    navigator.currentState!.push(
+      WorkoutCardRoute(
+        sourceRect: const Rect.fromLTWH(20, 80, 120, 80),
+        sourceBuilder: (_) => const Text('start card'),
+        builder: (_) => const Scaffold(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    navigator.currentState!.pop();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 310));
+    expect(find.text('start card'), findsOneWidget);
+    expect(workoutMorphSourceHidden.value, isFalse);
+    await tester.pumpAndSettle();
+  });
+
   testWidgets('Live Activity entrance accepts taps on the first frame', (
     tester,
   ) async {

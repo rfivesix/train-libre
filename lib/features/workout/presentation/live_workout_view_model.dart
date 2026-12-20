@@ -387,9 +387,7 @@ class LiveWorkoutViewModel extends ChangeNotifier
   @override
   bool isDurationSet(int templateId) => _isDurationSet(templateId);
 
-  /// Whether a pause is currently counting down. Flips back to false the
-  /// moment the countdown hits zero or is skipped, so the minimized bar can
-  /// switch back to the workout duration without a delay of its own.
+  /// Whether a pause is counting down, excluding overdue time.
   bool get isResting => _remainingRestSeconds > 0;
 
   /// The exercise the minimized workout bar should name: the one the next

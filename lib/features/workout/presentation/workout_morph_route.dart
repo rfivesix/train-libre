@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 
 import '../../../util/design_constants.dart';
+import '../../../widgets/common/card_morph_route.dart';
 import '../../../widgets/common/predictive_back_route_gesture.dart';
 
 /// ---------------------------------------------------------------------------
@@ -29,6 +30,86 @@ double get _timeScale => kDebugMode ? kWorkoutMorphTimeScale : 1.0;
 /// flight. The real bar hides itself then, so the copy can move and fade
 /// without the original sitting motionless underneath it.
 final ValueNotifier<bool> workoutMorphSourceHidden = ValueNotifier<bool>(false);
+
+/// Keep the original entrance and normal back/discard behaviour. Only an
+/// explicit minimize changes the destination of the reverse transition.
+mixin WorkoutMinimization on PageRoute<void> {
+  WidgetBuilder? _barBuilder;
+
+  // MaterialPageRoute reads this getter again when it starts popping.
+  @override
+  Duration get reverseTransitionDuration => _barBuilder == null
+      ? super.reverseTransitionDuration
+      : _kCollapseDuration * _timeScale;
+
+  void minimize(WidgetBuilder barBuilder) {
+    if (!isCurrent || _barBuilder != null) return;
+    _barBuilder = barBuilder;
+    controller!.reverseDuration = reverseTransitionDuration;
+    WorkoutMorphRoute._setSourceHidden(true);
+    animation!.addStatusListener(_onMinimizeStatus);
+    navigator!.pop();
+  }
+
+  void _onMinimizeStatus(AnimationStatus status) {
+    if (status == AnimationStatus.dismissed) _releaseBar();
+  }
+
+  void _releaseBar() {
+    if (_barBuilder == null) return;
+    animation?.removeStatusListener(_onMinimizeStatus);
+    _barBuilder = null;
+    WorkoutMorphRoute._setSourceHidden(false);
+  }
+
+  @override
+  Widget buildTransitions(
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
+    if (_barBuilder == null) {
+      return super.buildTransitions(
+        context,
+        animation,
+        secondaryAnimation,
+        child,
+      );
+    }
+    return _WorkoutMorphTransition(
+      animation: animation,
+      sourceBuilder: _barBuilder,
+      child: child,
+    );
+  }
+
+  @override
+  void dispose() {
+    _releaseBar();
+    super.dispose();
+  }
+}
+
+class WorkoutCardRoute extends CardMorphRoute<void> with WorkoutMinimization {
+  WorkoutCardRoute({
+    required super.builder,
+    super.sourceRect,
+    super.sourceBuilder,
+    super.onSourceVisibilityChanged,
+  });
+
+  @override
+  void minimize(WidgetBuilder barBuilder) {
+    releaseMorphSource();
+    super.minimize(barBuilder);
+  }
+}
+
+class WorkoutMenuRoute extends MaterialPageRoute<void>
+    with WorkoutMinimization {
+  WorkoutMenuRoute({required super.builder});
+}
 
 /// Route that grows the live workout screen out of the minimized running
 /// workout bar and, on pop, shrinks it back into it.

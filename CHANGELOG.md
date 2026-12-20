@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [1.8.0-beta.3] - 2026-12-20
 
 ### Added
+- Added a glass shortcut to resume a minimized workout from detail screens. Both the shortcut and the main workout bar show the active set timer, rest countdown, overdue rest time in red, or total workout duration.
 - Added a square Muscle Readiness home screen widget with front and back muscle maps on iOS and Android. The medium widget now pairs the map with three stacked recovery counts.
 - Bundled OpenExerciseDB `202612200211` with 150 additional exercises and corrected recumbent bike translations. Reviewed all 452 Hevy exercises across 17 name variants per exercise. The offline import index includes 439 compatible mappings and suggestions for 13 tracking mismatches. The raw reference files remain local under `tool/hevy_catalog/`.
 - Customizable app icon settings under Appearance → App color with a "Sync with app color" switch (matching presets including iOS Icon Composer light/dark appearances, plus closest bundled icon matching for custom and Android system colors), a vertical Glass Bottom Menu picker for manual icon selection when sync is off, and native icon switching on iOS (`UIApplication.setAlternateIconName`) and Android (adaptive launcher `<activity-alias>` components).
@@ -75,6 +76,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Redesigned the `docs/` landing page around all 14 refreshed screenshots (with live light/dark and EN/DE switching), adding a vivid 3-phone split hero, dedicated Training, AI flow (scanner → review → assistant), Nutrition & Analytics, Recovery & Sleep, and Data Hub spotlights, a category-filterable carousel gallery, a native full-screen `<dialog>` lightbox with theme toggle and keyboard navigation, a mobile navigation drawer, adaptive light/dark phone bezels, frosted glass header, improved light-mode contrast, and complete 5-language translations (`en`, `de`, `fr`, `it`, `ja`).
 
 ### Fixed
+- Minimizing a live workout now animates into the running workout bar on the first tap, including workouts started from a routine, a training plan or the quick-start menu.
 - Restricted the one-time AI assistant introduction to upgrades from earlier versions to 1.7.0 so later updates no longer prompt users to enable AI.
 - Apply the selected custom app color exactly in both light and dark modes, and show a single color swatch for it in the settings.
 - Supplement stack and catalog details now expand from the tapped card and collapse back into it. Wellbeing entries now animate the entire card when opening and closing the editor.

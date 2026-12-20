@@ -1,3 +1,4 @@
+import 'package:train_libre/features/workout/presentation/workout_clock.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -6,8 +7,6 @@ import 'package:train_libre/generated/app_localizations.dart';
 import 'package:train_libre/util/design_constants.dart';
 
 Widget _host({
-  String elapsed = '05:23',
-  String rest = '01:53',
   bool isResting = false,
   String? exerciseName = 'Lat Pulldown (Cable)',
   VoidCallback? onExpand,
@@ -20,9 +19,15 @@ Widget _host({
     home: Scaffold(
       body: Center(
         child: RunningWorkoutOverlay(
-          elapsedDuration: elapsed,
-          restDuration: rest,
-          isResting: isResting,
+          clock: isResting
+              ? const WorkoutClock(
+                  WorkoutClockMode.rest,
+                  Duration(minutes: 1, seconds: 53),
+                )
+              : const WorkoutClock(
+                  WorkoutClockMode.workout,
+                  Duration(minutes: 5, seconds: 23),
+                ),
           exerciseName: exerciseName,
           onExpand: onExpand ?? () {},
           onDiscard: onDiscard ?? () {},

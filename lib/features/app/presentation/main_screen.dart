@@ -896,7 +896,7 @@ class _MainScreenState extends State<MainScreen>
       HapticFeedbackService.instance.confirmationFeedback();
       Navigator.of(context)
           .push(
-            MaterialPageRoute(
+            WorkoutMenuRoute(
               builder: (_) => LiveWorkoutScreen(
                 routine: result.routine,
                 workoutLog: result.log,
@@ -989,6 +989,7 @@ class _MainScreenState extends State<MainScreen>
     switch (index) {
       case 1: // Workout
         return GlobalAppBar(
+          showWorkoutShortcut: false,
           title: l10n.workout,
           actions: [
             const WorkoutHistoryAppBarButton(),
@@ -997,6 +998,7 @@ class _MainScreenState extends State<MainScreen>
         );
       case 2: // Stats
         return GlobalAppBar(
+          showWorkoutShortcut: false,
           title: l10n.statistics,
           actions: [
             Padding(
@@ -1048,12 +1050,14 @@ class _MainScreenState extends State<MainScreen>
         );
       case 3: // Nutrition Hub
         return GlobalAppBar(
+          showWorkoutShortcut: false,
           title: l10n.nutritionHubTitle,
           actions: [_profileAppBarButton(context)],
         );
       case 0: // Diary
       default:
         return GlobalAppBar(
+          showWorkoutShortcut: false,
           automaticallyImplyLeading: false,
           titleSpacing: 0,
           titleWidget: DiaryAppBar(diaryKey: _tagebuchKey),
@@ -1455,35 +1459,14 @@ class _MainScreenState extends State<MainScreen>
     await AppTourService.instance.markCompleted();
   }
 
-  String _formatDuration(Duration d) {
-    final h = d.inHours;
-    final m = d.inMinutes.remainder(60);
-    final s = d.inSeconds.remainder(60);
-    if (h > 0) {
-      return '${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}:${s.toString().padLeft(2, '0')}';
-    }
-    return '${m.toString().padLeft(2, '0')}:${s.toString().padLeft(2, '0')}';
-  }
-
-  /// The remaining pause as `MM:SS`. Always minutes and seconds — a pause
-  /// never runs long enough to need an hours field.
-  String _formatRestDuration(int seconds) =>
-      _formatDuration(Duration(seconds: seconds));
-
   /// The minimized running workout bar.
   ///
   /// Built through one method because [WorkoutMorphRoute] renders a second
   /// instance of it as the thing the morph grows out of. The two have to be
   /// the same widget with the same data or the handoff shows.
   Widget _buildRunningWorkoutOverlay(BuildContext context) {
-    final manager = context.watch<LiveWorkoutViewModel>();
-    return RunningWorkoutOverlay(
-      elapsedDuration: _formatDuration(manager.elapsedDuration),
-      restDuration: _formatRestDuration(manager.remainingRestSeconds),
-      isResting: manager.isResting,
-      exerciseName: manager.currentExerciseNameFor(
-        Localizations.localeOf(context).languageCode,
-      ),
+    return RunningWorkoutOverlay.fromSession(
+      context,
       onExpand: () {
         final log = context.read<LiveWorkoutViewModel>().workoutLog;
         if (log != null) {
