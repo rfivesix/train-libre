@@ -43,7 +43,39 @@ void main() {
   }
 
   group('RecoveryLoadEngine', () {
-    test('has no data when every input is a warm-up or incomplete', () {
+    test('a successful empty query returns all tracked muscles as fresh', () {
+      final result = engine.analyze(inputs: const [], now: now);
+      final data = result.toMap();
+      expect(data['hasData'], isTrue);
+      expect(data['totals'], {
+        'recovering': 0,
+        'ready': 0,
+        'fresh': 13,
+        'tracked': 13,
+      });
+      expect(data['muscles'], hasLength(13));
+      for (final muscle in result.muscles) {
+        expect(muscle.state, RecoveryDomainService.stateFresh);
+        expect(muscle.readinessScore, 100);
+        expect(muscle.dataConfidence, 'none');
+        expect(muscle.lastSessionAt, isNull);
+      }
+    });
+
+    test('no tracked muscles still yields an unavailable analysis', () {
+      final result = engine.analyze(
+        inputs: const [],
+        now: now,
+        trackedMuscles: const [],
+      );
+      expect(result.hasData, isFalse);
+      expect(
+        result.toMap()['overallState'],
+        RecoveryDomainService.overallInsufficientData,
+      );
+    });
+
+    test('warm-ups and incomplete sets leave all muscles fresh', () {
       final result = engine.analyze(
         now: now,
         inputs: [
@@ -52,7 +84,13 @@ void main() {
         ],
       );
 
-      expect(result.hasData, isFalse);
+      expect(result.hasData, isTrue);
+      expect(
+        result.muscles.every(
+          (m) => m.state == RecoveryDomainService.stateFresh,
+        ),
+        isTrue,
+      );
       expect(
         result.muscles,
         hasLength(RecoveryDomainService.trackedMuscleGroups.length),

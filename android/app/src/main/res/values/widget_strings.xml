@@ -50,7 +50,6 @@
     <string name="widget_quick_actions_slot3">Action 3</string>
     <string name="widget_quick_actions_slot4">Action 4</string>
     <string name="widget_quick_actions_slot_single">Action</string>
-    <string name="widget_recovery_chip">Currently</string>
     <string name="widget_recovery_description">Which muscle groups are recovered and ready to train.</string>
     <string name="widget_recovery_empty_body">No recovery data yet. Complete your first workout.</string>
     <string name="widget_recovery_name">Muscle Readiness</string>

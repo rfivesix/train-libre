@@ -182,6 +182,7 @@ HomeWidgetTile _buildExtraTile(
 /// the card can never disagree about a number.
 HomeWidgetRecovery buildHomeWidgetRecovery({
   required RecoveryAnalyticsPayload payload,
+  String? heatmapImageName,
   required AppLocalizations l10n,
 }) {
   final totals = payload.totals;
@@ -194,12 +195,13 @@ HomeWidgetRecovery buildHomeWidgetRecovery({
       count: count,
       // Same rounding as the card's `(count / total * 100).round()`.
       percent: total > 0 ? (count / total * 100).round() : 0,
-      colorHex: homeWidgetColorHex(_recoveryStateColor(state)),
+      colorHex: homeWidgetColorHex(widgetRecoveryStateColor(state)),
     );
   }
 
   return HomeWidgetRecovery(
     hasData: payload.hasData,
+    heatmapImageName: payload.hasData ? heatmapImageName : null,
     states: payload.hasData
         ? [
             pill(RecoveryDomainService.stateRecovering, totals.recovering),
@@ -222,7 +224,7 @@ String _recoveryStateLabel(AppLocalizations l10n, String state) {
 
 /// Mirrors `StatisticsPresentationFormatter.recoveryStateColor`. The three
 /// states the widget draws are all covered, so there is no theme fallback here.
-Color _recoveryStateColor(String state) {
+Color widgetRecoveryStateColor(String state) {
   return switch (state) {
     RecoveryDomainService.stateRecovering => Colors.orange,
     RecoveryDomainService.stateReady => Colors.blue,

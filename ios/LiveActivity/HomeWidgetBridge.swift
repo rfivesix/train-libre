@@ -39,7 +39,8 @@ final class HomeWidgetBridge {
       do {
         let files = try FileManager.default.contentsOfDirectory(
           at: directory, includingPropertiesForKeys: nil)
-        for file in files where file.lastPathComponent.hasPrefix("last_workout_heatmap_")
+        for file in files where (file.lastPathComponent.hasPrefix("last_workout_heatmap_")
+          || file.lastPathComponent.hasPrefix("recovery_heatmap_"))
           && file.pathExtension == "png" {
           try FileManager.default.removeItem(at: file)
         }
@@ -105,7 +106,8 @@ final class HomeWidgetBridge {
     do {
       try bytes.data.write(to: url, options: .atomic)
       Self.sweepSiblings(of: url)
-      Self.reloadTimelines()
+      // Recovery publishes its matching snapshot immediately after the image.
+      if !name.hasPrefix("recovery_heatmap_") { Self.reloadTimelines() }
       result(true)
     } catch {
       result(false)

@@ -265,9 +265,17 @@ class HomeWidgetSyncService {
 
   Future<HomeWidgetRecovery?> _buildRecovery(AppLocalizations l10n) async {
     try {
-      final raw = await _fetchRecoveryAnalytics();
+      final payload = RecoveryAnalyticsPayload.fromMap(
+        await _fetchRecoveryAnalytics(),
+      );
       return buildHomeWidgetRecovery(
-        payload: RecoveryAnalyticsPayload.fromMap(raw),
+        payload: payload,
+        heatmapImageName: payload.hasData
+            ? await _heatmapPublisher.publishRecovery(
+                muscles: payload.muscles,
+                gender: ProfileService().gender.toBodyGender(),
+              )
+            : null,
         l10n: l10n,
       );
     } catch (e) {

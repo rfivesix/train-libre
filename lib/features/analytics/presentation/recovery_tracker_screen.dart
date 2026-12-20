@@ -47,6 +47,7 @@ class _RecoveryTrackerScreenState extends State<RecoveryTrackerScreen> {
   bool _isFreshExpanded = false;
 
   bool _isLoading = true;
+  bool _loadFailed = false;
   RecoveryAnalyticsPayload _recovery = const RecoveryAnalyticsPayload(
     hasData: false,
     overallState: '',
@@ -77,13 +78,26 @@ class _RecoveryTrackerScreenState extends State<RecoveryTrackerScreen> {
   }
 
   Future<void> _loadRecovery() async {
-    setState(() => _isLoading = true);
-    final data = await WorkoutLocalDataSource.instance.getRecoveryAnalytics();
-    if (!mounted) return;
     setState(() {
-      _recovery = RecoveryAnalyticsPayload.fromMap(data);
-      _isLoading = false;
+      _isLoading = true;
+      _loadFailed = false;
     });
+    try {
+      final data = await WorkoutLocalDataSource.instance.getRecoveryAnalytics();
+      if (!mounted) return;
+      final recovery = RecoveryAnalyticsPayload.fromMap(data);
+      setState(() {
+        _recovery = recovery;
+        _isLoading = false;
+      });
+    } catch (error, stack) {
+      debugPrint('Failed to load muscle readiness: $error\n$stack');
+      if (!mounted) return;
+      setState(() {
+        _loadFailed = true;
+        _isLoading = false;
+      });
+    }
   }
 
   String _stateLabel(AppLocalizations l10n, String state) {
@@ -785,6 +799,21 @@ class _RecoveryTrackerScreenState extends State<RecoveryTrackerScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+
+    if (_loadFailed) {
+      return Scaffold(
+        appBar: GlobalAppBar(title: l10n.recoveryTrackerTitle),
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(l10n.error),
+              TextButton(onPressed: _loadRecovery, child: Text(l10n.retry)),
+            ],
+          ),
+        ),
+      );
+    }
 
     final recovering = _recovery.totals.recovering;
     final ready = _recovery.totals.ready;

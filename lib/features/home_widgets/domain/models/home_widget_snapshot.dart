@@ -129,16 +129,24 @@ class HomeWidgetRecovery {
   final bool hasData;
   final List<HomeWidgetRecoveryState> states;
 
-  const HomeWidgetRecovery({required this.hasData, required this.states});
+  final String? heatmapImageName;
+
+  const HomeWidgetRecovery({
+    required this.hasData,
+    required this.states,
+    this.heatmapImageName,
+  });
 
   Map<String, dynamic> toJson() => {
     'hasData': hasData,
+    if (heatmapImageName != null) 'heatmapImageName': heatmapImageName,
     'states': states.map((s) => s.toJson()).toList(),
   };
 
   factory HomeWidgetRecovery.fromJson(Map<String, dynamic> json) =>
       HomeWidgetRecovery(
         hasData: json['hasData'] as bool,
+        heatmapImageName: json['heatmapImageName'] as String?,
         states: (json['states'] as List<dynamic>)
             .map(
               (e) =>
@@ -151,10 +159,12 @@ class HomeWidgetRecovery {
   bool operator ==(Object other) =>
       other is HomeWidgetRecovery &&
       other.hasData == hasData &&
+      other.heatmapImageName == heatmapImageName &&
       _listEquals(other.states, states);
 
   @override
-  int get hashCode => Object.hash(hasData, Object.hashAll(states));
+  int get hashCode =>
+      Object.hash(hasData, heatmapImageName, Object.hashAll(states));
 }
 
 /// One bar of the seven-day steps chart.

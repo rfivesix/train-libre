@@ -291,6 +291,7 @@ void main() {
         isAiEnabled: true,
         now: DateTime(2026, 8, 10, 12, 0),
         recovery: buildHomeWidgetRecovery(
+          heatmapImageName: 'recovery_heatmap_example.png',
           payload: samplePayload(recovering: 6, ready: 2, fresh: 5),
           l10n: l10n,
         ),
@@ -324,6 +325,10 @@ void main() {
       final restored = HomeWidgetSnapshot.decode(original.encode());
 
       expect(restored.recovery, original.recovery);
+      expect(
+        restored.recovery?.heatmapImageName,
+        'recovery_heatmap_example.png',
+      );
       expect(restored.steps, original.steps);
       expect(restored.measurements, original.measurements);
     });

@@ -1724,6 +1724,24 @@ void main() {
     );
 
     test(
+      'getRecoveryAnalytics shows fresh muscles without recent workouts',
+      () async {
+        final analytics = await helper.getRecoveryAnalytics();
+        expect(analytics['hasData'], isTrue);
+        expect(analytics['totals'], {
+          'recovering': 0,
+          'ready': 0,
+          'fresh': 13,
+          'tracked': 13,
+        });
+        expect(
+          _musclesByName(analytics).keys,
+          unorderedEquals(RecoveryDomainService.trackedMuscleGroups),
+        );
+      },
+    );
+
+    test(
       'getRecoveryAnalytics uses fixed lookback instead of stale history',
       () async {
         final now = DateTime.now();

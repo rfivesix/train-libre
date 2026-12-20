@@ -81,8 +81,9 @@ class HomeWidgetBridge(private val context: Context) {
         } else {
             HomeWidgetStore.writeSharedFile(context, name, bytes)
         }
-        if (!ok) {
-            result.success(false)
+        // The next snapshot references this map and triggers the redraw.
+        if (!ok || (bytes != null && name.startsWith("recovery_heatmap_"))) {
+            result.success(ok)
             return
         }
         refreshThen(result, true)

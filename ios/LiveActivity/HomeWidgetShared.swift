@@ -188,7 +188,10 @@ public struct HomeWidgetRecovery: Codable, Hashable {
   public let hasData: Bool
   public let states: [HomeWidgetRecoveryState]
 
-  public init(hasData: Bool, states: [HomeWidgetRecoveryState]) {
+  public let heatmapImageName: String?
+
+  public init(hasData: Bool, states: [HomeWidgetRecoveryState], heatmapImageName: String? = nil) {
+    self.heatmapImageName = heatmapImageName
     self.hasData = hasData
     self.states = states
   }

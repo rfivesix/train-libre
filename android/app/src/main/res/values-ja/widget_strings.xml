@@ -50,7 +50,6 @@
     <string name="widget_quick_actions_slot3">アクション 3</string>
     <string name="widget_quick_actions_slot4">アクション 4</string>
     <string name="widget_quick_actions_slot_single">アクション</string>
-    <string name="widget_recovery_chip">現在</string>
     <string name="widget_recovery_description">回復済みでトレーニングできる筋肉グループを表示します。</string>
     <string name="widget_recovery_empty_body">回復データがありません。最初のワークアウトを完了してください。</string>
     <string name="widget_recovery_name">筋肉の準備状態</string>

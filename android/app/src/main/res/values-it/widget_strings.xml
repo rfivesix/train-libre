@@ -50,7 +50,6 @@
     <string name="widget_quick_actions_slot3">Azione 3</string>
     <string name="widget_quick_actions_slot4">Azione 4</string>
     <string name="widget_quick_actions_slot_single">Azione</string>
-    <string name="widget_recovery_chip">Attualmente</string>
     <string name="widget_recovery_description">Quali gruppi muscolari sono recuperati e pronti ad allenarsi.</string>
     <string name="widget_recovery_empty_body">Nessun dato di recupero. Completa il tuo primo allenamento.</string>
     <string name="widget_recovery_name">Prontezza muscolare</string>

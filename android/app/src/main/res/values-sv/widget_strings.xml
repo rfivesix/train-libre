@@ -50,7 +50,6 @@
     <string name="widget_quick_actions_slot3">Åtgärd 3</string>
     <string name="widget_quick_actions_slot4">Åtgärd 4</string>
     <string name="widget_quick_actions_slot_single">Åtgärd</string>
-    <string name="widget_recovery_chip">Just nu</string>
     <string name="widget_recovery_description">Vilka muskelgrupper som är återhämtade och redo att tränas.</string>
     <string name="widget_recovery_empty_body">Inga återhämtningsdata ännu. Slutför ditt första pass.</string>
     <string name="widget_recovery_name">Muskelberedskap</string>

@@ -7,27 +7,32 @@ import WidgetKit
 struct RecoveryEntry: TimelineEntry {
   let date: Date
   let recovery: HomeWidgetRecovery?
+  var preview = false
+
+  var map: UIImage? {
+    if preview { return UIImage(named: "RecoveryPreview") }
+    guard let name = recovery?.heatmapImageName,
+          let url = TrainLibreHomeWidget.sharedFileURL(named: name) else { return nil }
+    return UIImage(contentsOfFile: url.path)
+  }
 }
 
 @available(iOS 18.0, *)
 struct RecoveryProvider: TimelineProvider {
   func placeholder(in context: Context) -> RecoveryEntry {
-    RecoveryEntry(date: .now, recovery: .placeholder)
+    RecoveryEntry(date: .now, recovery: .placeholder, preview: true)
   }
 
   func getSnapshot(in context: Context, completion: @escaping (RecoveryEntry) -> Void) {
     let stored = HomeWidgetSnapshot.load()?.recovery
-    completion(RecoveryEntry(date: .now, recovery: stored ?? (context.isPreview ? .placeholder : nil)))
+    if context.isPreview && stored?.heatmapImageName == nil {
+      completion(placeholder(in: context))
+    } else {
+      completion(RecoveryEntry(date: .now, recovery: stored))
+    }
   }
 
-  /// One entry, refreshed daily.
-  ///
-  /// Recovery does change while the app is closed — muscles keep recovering on
-  /// the clock — but the state boundaries are 36 to 72 hours out, so a widget
-  /// that re-renders once a day cannot be more than a few hours behind, and the
-  /// app reloads this timeline whenever a workout is finished. Polling for the
-  /// exact hour a muscle crosses from "recovering" to "ready" would spend the
-  /// whole daily reload budget on a distinction nobody trains by.
+  /// Both the counts and the image come from the same app snapshot.
   func getTimeline(in context: Context, completion: @escaping (Timeline<RecoveryEntry>) -> Void) {
     let entry = RecoveryEntry(date: .now, recovery: HomeWidgetSnapshot.load()?.recovery)
     completion(Timeline(entries: [entry], policy: .after(.now.addingTimeInterval(6 * 60 * 60))))
@@ -43,12 +48,12 @@ struct RecoveryWidget: Widget {
       kind: TrainLibreHomeWidget.kindRecovery,
       provider: RecoveryProvider()
     ) { entry in
-      RecoveryWidgetWrapperView(recovery: entry.recovery)
+      RecoveryWidgetWrapperView(entry: entry)
         .widgetURL(URL(string: "trainlibre://analytics/recovery"))
     }
     .configurationDisplayName(Text("widget.recovery.name"))
     .description(Text("widget.recovery.description"))
-    .supportedFamilies([.systemMedium, .accessoryInline, .accessoryRectangular])
+    .supportedFamilies([.systemSmall, .systemMedium, .accessoryInline, .accessoryRectangular])
     .contentMarginsDisabled()
   }
 }
@@ -57,21 +62,21 @@ struct RecoveryWidget: Widget {
 
 @available(iOS 18.0, *)
 struct RecoveryWidgetWrapperView: View {
-  let recovery: HomeWidgetRecovery?
+  let entry: RecoveryEntry
 
   @Environment(\.widgetFamily) private var family
 
   var body: some View {
     switch family {
     case .accessoryInline:
-      RecoveryLockScreenInline(recovery: recovery)
+      RecoveryLockScreenInline(recovery: entry.recovery)
         .containerBackground(.clear, for: .widget)
     case .accessoryRectangular:
-      RecoveryLockScreenRectangular(recovery: recovery)
+      RecoveryLockScreenRectangular(recovery: entry.recovery)
         .containerBackground(.clear, for: .widget)
     default:
-      RecoveryWidgetView(recovery: recovery)
-        .statsWidgetContainer()
+      RecoveryWidgetView(recovery: entry.recovery, map: entry.map, small: family == .systemSmall)
+        .statsWidgetContainer(inset: family == .systemSmall ? 6 : StatsTheme.padding)
     }
   }
 }
@@ -136,6 +141,8 @@ struct RecoveryLockScreenRectangular: View {
 @available(iOS 18.0, *)
 struct RecoveryWidgetView: View {
   let recovery: HomeWidgetRecovery?
+  let map: UIImage?
+  let small: Bool
 
   @Environment(\.colorScheme) private var colorScheme
   @Environment(\.widgetRenderingMode) private var renderingMode
@@ -144,36 +151,53 @@ struct RecoveryWidgetView: View {
     StatsPalette(colorScheme: colorScheme, renderingMode: renderingMode)
   }
 
-  private var hasData: Bool {
-    guard let recovery else { return false }
-    return recovery.hasData && !recovery.states.isEmpty
-  }
-
   var body: some View {
-    VStack(alignment: .leading, spacing: StatsTheme.rowSpacing) {
-      StatsHeader(
-        title: Text("widget.recovery.name"),
-        chip: hasData ? Text("widget.recovery.chip") : nil,
-        palette: palette
-      )
-
-      if hasData, let states = recovery?.states {
-        HStack(spacing: StatsTheme.rowSpacing) {
-          ForEach(Array(states.enumerated()), id: \.offset) { index, state in
-            RecoveryPill(
-              state: state,
-              palette: palette,
-              // Recovering is the state that wants attention, fresh the one
-              // that does not. In tinted mode this ordering is the only thing
-              // left to tell them apart.
-              emphasis: emphasis(forIndex: index, of: states.count)
-            )
+    if let recovery, recovery.hasData, !recovery.states.isEmpty {
+      if small, let map {
+        bodyMap(map)
+          .accessibilityLabel(Text(recovery.states.map { "\($0.count) \($0.label)" }.joined(separator: ", ")))
+      } else {
+        GeometryReader { geo in
+          HStack(spacing: StatsTheme.rowSpacing) {
+            VStack(alignment: .leading, spacing: 9) {
+              if !small {
+                StatsHeader(title: Text("widget.recovery.name"), palette: palette)
+              }
+              VStack(spacing: 5) {
+                ForEach(Array(recovery.states.enumerated()), id: \.offset) { index, state in
+                  RecoveryPill(
+                    state: state, palette: palette,
+                    emphasis: emphasis(forIndex: index, of: recovery.states.count)
+                  )
+                }
+              }
+            }
+            .frame(width: map == nil ? geo.size.width : geo.size.width * 0.55)
+            if let map {
+              bodyMap(map).accessibilityHidden(true)
+            }
           }
         }
-      } else {
+      }
+    } else if small {
+      Text("widget.recovery.empty.body")
+        .font(.system(size: 13, weight: .medium))
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    } else {
+      VStack(alignment: .leading, spacing: StatsTheme.rowSpacing) {
+        StatsHeader(title: Text("widget.recovery.name"), palette: palette)
         emptyBody
       }
     }
+  }
+
+  private func bodyMap(_ map: UIImage) -> some View {
+    Image(uiImage: map)
+      .resizable()
+      .widgetAccentedRenderingMode(.fullColor)
+      .scaledToFit()
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
   }
 
   private func emphasis(forIndex index: Int, of count: Int) -> Double {
@@ -206,7 +230,7 @@ struct RecoveryWidgetView: View {
   }
 }
 
-/// One of the three readiness counts — count, label, share.
+/// A fixed count column keeps all three labels aligned.
 @available(iOS 18.0, *)
 struct RecoveryPill: View {
   let state: HomeWidgetRecoveryState
@@ -214,29 +238,24 @@ struct RecoveryPill: View {
   let emphasis: Double
 
   var body: some View {
-    VStack(alignment: .leading, spacing: 3) {
+    HStack(spacing: 9) {
       Text("\(state.count)")
-        .font(StatsTheme.headlineFont)
+        .font(StatsTheme.headlineFont.monospacedDigit())
         .foregroundStyle(palette.stateColor(state.colorHex))
         .lineLimit(1)
-
+        .minimumScaleFactor(0.75)
+        .frame(width: 23)
       Text(state.label)
         .font(.system(size: 14, weight: .medium))
         .foregroundStyle(palette.onSurface)
         .lineLimit(1)
         .minimumScaleFactor(0.7)
-
-      Text("\(state.percent)%")
-        .font(.system(size: 12))
-        .foregroundStyle(palette.secondaryText)
-        .lineLimit(1)
     }
+    .padding(.horizontal, 10)
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-    .padding(.horizontal, 12)
-    .padding(.vertical, 6)
-    .background(palette.secondarySurface, in: RoundedRectangle(cornerRadius: StatsTheme.pillRadius, style: .continuous))
+    .background(palette.secondarySurface, in: RoundedRectangle(cornerRadius: 11, style: .continuous))
     .overlay(
-      RoundedRectangle(cornerRadius: StatsTheme.pillRadius, style: .continuous)
+      RoundedRectangle(cornerRadius: 11, style: .continuous)
         .stroke(
           palette.stateBorder(state.colorHex, emphasis: emphasis),
           lineWidth: palette.stateBorderWidth(emphasis: emphasis)
@@ -249,9 +268,7 @@ struct RecoveryPill: View {
 
 @available(iOS 18.0, *)
 extension HomeWidgetRecovery {
-  /// What the widget gallery shows, and what a widget added before the app has
-  /// ever written a snapshot falls back to. A plausible mid-week distribution
-  /// rather than an error state.
+  /// Gallery data matches the bundled RecoveryPreview image.
   static var placeholder: HomeWidgetRecovery {
     HomeWidgetRecovery(
       hasData: true,
@@ -259,17 +276,17 @@ extension HomeWidgetRecovery {
         HomeWidgetRecoveryState(
           state: "recovering",
           label: String(localized: "widget.recovery.state.recovering"),
-          count: 6, percent: 46, colorHex: "#FF9800"
+          count: 11, percent: 85, colorHex: "#FF9800"
         ),
         HomeWidgetRecoveryState(
           state: "ready",
           label: String(localized: "widget.recovery.state.ready"),
-          count: 2, percent: 15, colorHex: "#2196F3"
+          count: 1, percent: 8, colorHex: "#2196F3"
         ),
         HomeWidgetRecoveryState(
           state: "fresh",
           label: String(localized: "widget.recovery.state.fresh"),
-          count: 5, percent: 38, colorHex: "#4CAF50"
+          count: 1, percent: 8, colorHex: "#4CAF50"
         ),
       ]
     )

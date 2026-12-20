@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:train_libre/features/analytics/presentation/statistics_hub_view_model.dart';
 import 'package:train_libre/features/analytics/presentation/widgets/recovery_section_card.dart';
+import 'package:train_libre/features/statistics/domain/recovery_load_engine.dart';
 import 'package:train_libre/features/statistics/domain/recovery_payload_models.dart';
 import 'package:train_libre/generated/app_localizations.dart';
 import 'package:train_libre/l10n/app_localization_delegates.dart';
@@ -51,7 +52,21 @@ void main() {
     ]);
   });
 
-  testWidgets('keeps the logging hint when there are no workouts', (
+  testWidgets('shows all 13 muscles fresh before the first workout', (
+    tester,
+  ) async {
+    final analysis = const RecoveryLoadEngine().analyze(
+      inputs: const [],
+      now: DateTime.utc(2026),
+    );
+    await pumpCard(tester, analysis.toMap());
+    expect(find.text('13'), findsOneWidget);
+    expect(find.text('100%'), findsOneWidget);
+    expect(find.text('Fresh'), findsOneWidget);
+    expect(find.text('0'), findsNWidgets(2));
+  });
+
+  testWidgets('does not imply freshness for an unavailable result', (
     tester,
   ) async {
     await pumpCard(tester, {'hasData': false});

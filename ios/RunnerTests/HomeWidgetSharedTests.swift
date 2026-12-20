@@ -195,7 +195,8 @@ final class HomeWidgetSharedTests: XCTestCase {
     let json = """
       {"schemaVersion":2,"generatedAtEpochMs":1786355823833.0,\
       "logicalDayKey":"2026-08-10","rolloverHour":3,"isAiEnabled":true,"tiles":[],\
-      "recovery":{"hasData":true,"states":[{"state":"recovering",\
+      "recovery":{"hasData":true,"heatmapImageName":"recovery_heatmap_example.png",\
+      "states":[{"state":"recovering",\
       "label":"In Erholung","count":6,"percent":46,"colorHex":"#FF9800"}]},\
       "steps":{"isTrackingEnabled":true,"todaySteps":8432,"dailyGoal":10000,\
       "days":[{"dayKey":"2026-08-10","steps":8432}]},\
@@ -208,6 +209,7 @@ final class HomeWidgetSharedTests: XCTestCase {
     let decoded = try JSONDecoder().decode(
       HomeWidgetSnapshot.self, from: Data(json.utf8))
 
+    XCTAssertEqual(decoded.recovery?.heatmapImageName, "recovery_heatmap_example.png")
     XCTAssertEqual(decoded.recovery?.states.first?.percent, 46)
     XCTAssertEqual(decoded.steps?.todaySteps, 8432)
     XCTAssertEqual(decoded.measurements.first?.id, "weight")

@@ -113,6 +113,7 @@ data class HomeWidgetRecoveryState(
 data class HomeWidgetRecovery(
     val hasData: Boolean,
     val states: List<HomeWidgetRecoveryState> = emptyList(),
+    val heatmapImageName: String? = null,
 )
 
 @Serializable
