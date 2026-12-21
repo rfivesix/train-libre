@@ -67,6 +67,7 @@ ios/vendor/bundle/
 ios/.bundle/
 ios/fastlane/.env
 ios/fastlane/.env.*
+/ios/fastlane/report.xml
 *.p8
 AuthKey_*.p8
 .env

@@ -1,6 +1,6 @@
-Train Libre 1.8.0 Beta 3 (1008012)
+Train Libre 1.8.0 (1008014)
 
-Please focus on importing workouts and updating from Beta 2 or 1.7.1. Make a backup before testing.
+Please test the update to 1.8.0 from 1.7.1 or a previous TestFlight build. Make a backup before updating. Pay particular attention to workout imports, backup restore and resuming a minimized workout.
 
 1. Automatic exercise matching
 Import a Hevy or Strong export from the Data Hub. Confirm the preview. If all exercises match, the import should finish without opening Exercise Mapping. Check the exercise variants, weights, reps, notes and supersets in your workout history. Try importing the same file again and check for duplicates.
@@ -9,7 +9,7 @@ Import a Hevy or Strong export from the Data Hub. Confirm the preview. If all ex
 Try a CSV or Excel file with a mix of familiar exercises and an unusual name. Unmatched exercises should appear first, with the other matches already selected. Change a selection, apply it and check that earlier workouts are unchanged. If you share routines or training plans, try importing one with exercise names in a different language.
 
 3. Update and restore
-After updating, check the exercise catalog, plans, photos and an earlier day’s diary totals. If you have a spare test device, restore a backup there and check that the app asks about analytics again.
+After updating, check the exercise catalog, plans, photos and an earlier day’s diary totals. If you have a spare test device, restore a backup there and check that your custom exercises, workout history and photo previews are intact. An unencrypted backup should open without a password prompt.
 
 4. Wellbeing
 In Diary, scroll to Wellbeing and add a symptom with a start time and a note. Leave it ongoing, edit it, tap End now and try Undo. Check that the time and status agree in the diary and history. Add an entry for a past day, then filter the history by type and swipe between periods.
@@ -18,10 +18,10 @@ In Diary, scroll to Wellbeing and add a symptom with a start time and a note. Le
 Open Nutrition > Supplement Tracker. Find a supplement, add it to My stack and choose specific weekdays. Check which days it appears in Diary. Clear all days and try logging an intake on demand. Log an intake, change the schedule and verify that the earlier amount and unit stay intact. Try logging a caffeinated drink and a separate caffeine entry, then delete only the drink. The separate entry should remain.
 
 6. Food and drinks
-Log a drink using a preset, change the amount and compare the preview with the saved totals. Log a food twice and check that the second entry starts with your last portion. Try a barcode or a custom drink too.
+Log a drink using a preset, change the amount and compare the preview with the saved totals. Log a food twice and check that the second entry starts with your last portion. In the Catalog tab, check whether suggestions fit the time of day. Expand the custom foods section and try logging a custom food.
 
 7. Workouts
-Open Workout > Discover templates, preview a plan and save a copy. Organize routines in a folder. During a workout, log a set, add a note and use Replace exercise. Check the sets, notes and rest timer before and after resuming the workout. Finish and check the saved session.
+Open Workout > Discover templates, preview a plan and save a copy. Organize routines in a folder. During a workout, log a set, add a note and use Replace exercise. Minimize the workout, open an exercise detail screen and use the title bar shortcut to resume. Check that the sets, notes and rest timer are intact. Finish and check the saved session.
 
 8. Reminders and appearance
 In Settings > Notifications, try an evening reminder and set quiet hours. Check that logging food cancels the missing-food reminder for that day. In Appearance, move the glass slider from clear to tinted. Check tab labels over text and photos in light and dark mode. Swedish speakers, please check translations and food names.
