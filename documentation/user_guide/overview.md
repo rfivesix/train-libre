@@ -7,7 +7,7 @@ Use this guide when you want to know how to complete a task in the app. For deta
 ## Getting Started
 
 - [Get started with Train Libre](getting_started.md): Set up your profile, units, preferences, and learn the main navigation.
-- [Manage app support and privacy settings](settings_and_privacy.md): Use support tools, manage optional usage statistics, and reset local data.
+- [Manage app support and privacy settings](settings_and_privacy.md): Choose an app icon, send feedback, manage usage statistics and reset local data.
 
 ## AI Assistant
 
@@ -19,23 +19,23 @@ Use this guide when you want to know how to complete a task in the app. For deta
 
 - [Track a workout](tracking_a_workout.md): Start and finish a workout, record exercises and sets, and manage rest.
 - [Supersets and edit workout entries](supersets_and_editing.md): Connect exercises into supersets and correct a saved workout.
-- [Create and use workout routines](workout_routines.md): Build reusable templates and organize their exercises.
+- [Create and use workout routines](workout_routines.md): Set rep ranges, organize routines in folders and edit exercises.
 - [Find and create exercises](exercise_catalog.md): Search and filter the catalog or add a custom exercise.
 - [Review workout history](workout_history.md): Open, edit, share, or reuse a completed workout.
 
 ## Training Plans
 
-- [Create and follow a training plan](training_plans.md): Schedule routines and rest days, handle sessions, and set plan reminders.
+- [Create and follow a training plan](training_plans.md): Discover ready-made plans, schedule sessions and manage saved plans.
 - [Set and manage a weight goal](weight_goals.md): Create a goal, review progress, and adjust or retire it.
 
 ## Nutrition and Supplements
 
-- [Log food and review calories and macronutrients](logging_food.md): Add foods to the Diary and read your daily totals.
+- [Log food and review calories and macronutrients](logging_food.md): Use suggested portions and frequent combinations, then review your daily totals.
 - [Log caffeine and other supplements](logging_supplements.md): Record doses, manage the supplement list, and understand caffeine from drinks.
 - [Choose food catalog settings](food_catalogs.md): Select the database region and food display language.
 - [Create and reuse recipes](saved_meals.md): Save a meal and add it to the Diary later.
 - [Configure and use AI Meal Capture](ai_meal_capture.md): Set up a provider and review a captured meal.
-- [Log water and drinks](water_and_drinks.md): Record fluid amounts and review water, sugar, and caffeine totals.
+- [Log water and drinks](water_and_drinks.md): Choose a drink, adjust the serving and review the nutrition preview.
 - [Set daily targets](daily_targets.md): Edit calorie, macronutrient, water, and step targets.
 
 ## Body Measurements and Statistics
@@ -50,7 +50,7 @@ Use this guide when you want to know how to complete a task in the app. For deta
 ## Live Activities and Notifications
 
 - [Live Activities and workout updates](live_activities.md): Use the current workout activity or notification and check platform requirements.
-- [Manage notifications and reminders](notifications.md): Choose reminders and understand device notification access.
+- [Manage notifications and reminders](notifications.md): Set diary reminders, quiet hours and workout alerts.
 - [Use Train Libre widgets and quick actions](widgets.md): Add Home Screen widgets and Android Quick Settings shortcuts.
 
 ## Import, Export, and Your Data

@@ -4,7 +4,7 @@ Houd workouts, maaltijden, calorieën, lichaamsgewicht en herstel bij in één a
 
 WAAROM TRAIN LIBRE ANDERS IS:
 • Offline als uitgangspunt: registreer workouts en maaltijden zonder account of internet. Je gegevens blijven op je apparaat.
-• Privacy vanaf het ontwerp: geen advertenties, advertentietrackers, sessie-opnames, gebruikersprofielen of verkoop van gegevens. Gebruiksstatistieken zijn optioneel, staan standaard uit en bevatten geen gezondheidsgegevens.
+• Privacy vanaf het ontwerp: geen advertenties, advertentietrackers, sessie-opnames, gebruikersprofielen of verkoop van gegevens. Gebruiksstatistieken zijn optioneel en staan standaard uit. Ze kunnen de duur van trainingen en het aantal voedings- en gewichtsregistraties bevatten.
 • Gestructureerde krachttraining: train met progressive overload en houd je prestaties precies bij, zonder gamificatie of sociale tijdlijn.
 • Heldere inzichten: volg je ontwikkeling in training, voeding en herstel op de lange termijn.
 

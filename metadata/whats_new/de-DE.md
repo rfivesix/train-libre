@@ -8,15 +8,21 @@
 
 ## 1.8.0
 
-{heart} Befinden im Tagebuch: Halte Beschwerden, Verdauung, Hunger, Energie und Schlafqualität fest. Trag ein, wann eine Beschwerde endet, und sieh dir den Verlauf an.
+{dumbbell} Noch besser trainieren: Tausche im Training Übungen aus, ohne Sätze oder Notizen zu verlieren. Mit 150 neuen Übungen hast du jetzt über 1.000 zur Auswahl. Suche nach Muskelgruppe, Bewegung und Gerät. Sortiere Routinen in Ordner, lege Wiederholungsbereiche wie 8–12 fest und ergänze mehrere Notizen pro Übung. Auch im minimierten Workout bleiben Satz- und Pausentimer sichtbar.
 
-{circle_check} Supplement-Tracker: Stell deine Liste zusammen, wähle Wochentage oder feste Intervalle und protokolliere jede Einnahme im Tagebuch.
+{layout_grid} Neue Trainingsbibliothek: Entdecke 7 Trainingspläne und 23 Routinen für unterschiedliche Trainingslevel, zusammengestellt vom Entwickler von Train Libre. Auch sein persönlicher Trainingsplan ist dabei. Übernimm deine Favoriten und passe sie an deine Ziele an.
 
-{utensils} Essen und Getränke schneller erfassen: Übernimm die letzte Portion oder wähle eine Getränkemenge. Die Kalorien siehst du schon vor dem Speichern.
+{utensils} Essen und Getränke einfacher erfassen: Wähle aus 11 Getränken mit passenden Portionsgrößen. Beim Essen kannst du die letzte Portion übernehmen und siehst schon beim Anpassen die Kalorien und Nährwerte. Die Suche bietet neue Kategoriefilter. Isst du oft Joghurt mit Haferflocken? Wenn du den Joghurt einträgst, kann Train Libre dir direkt die Haferflocken vorschlagen.
 
-{dumbbell} Flexibler trainieren: Speichere Trainingsvorlagen, sortiere Routinen in Ordner und tausche im Training Übungen aus. Deine Sätze bleiben erhalten. Beim Import aus Hevy, Strong oder einer Tabelle ordnet Train Libre Übungen automatisch zu. Nur unklare Treffer musst du prüfen.
+{circle_check} Mehr Möglichkeiten für Supplemente: Entdecke 40 Katalogeinträge, von Vitaminen und Mineralstoffen bis hin zu Aminosäuren. Stelle deine eigene Liste zusammen, plane deine Einnahmen und informiere dich über Inhaltsstoffe, Studien und Sicherheitshinweise.
 
-{bell} Erinnerungen fürs Tagebuch: Wähle Erinnerungen für Wasser, fehlende Essenseinträge, Gewicht und Proteinziel. Lege selbst fest, wann du Ruhe haben möchtest.
+{heart} Dein Befinden im Tagebuch: Halte Beschwerden, Verdauung, Hunger, Sättigung, Energie und Schlafqualität fest. Sieh im Verlauf, wann Beschwerden auftreten und wie lange sie anhalten.
+
+{smartphone} Mehr Individualität: Dein App-Icon kann sich automatisch an deine Lieblingsfarbe anpassen. Du kannst dein bevorzugtes Icon auch selbst auswählen.
+
+{bell} Erinnerungen, die mitdenken: Lass dich ans Trinken und Wiegen erinnern. Abends kann Train Libre dich benachrichtigen, wenn du noch keine Mahlzeit eingetragen hast oder deutlich unter deinem Proteinziel liegst. Deine Ruhezeiten legst du selbst fest.
+
+{sparkles} Hallo, Schweden: Train Libre und der gesamte Übungskatalog sind jetzt auf Schwedisch verfügbar. Bei der Lebensmittelsuche kannst du Schweden als Region auswählen.
 
 ## 1.7.1
 

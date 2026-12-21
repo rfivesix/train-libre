@@ -511,7 +511,7 @@ class ProductLocalDataSource {
     return result;
   }
 
-  /// Retrieves recently used products based on the user's consumption history.
+  /// Suggests foods for the selected meal and local time.
   Future<List<FoodItem>> getRelevantProducts({
     required DateTime target,
     required String meal,
@@ -559,7 +559,7 @@ class ProductLocalDataSource {
         .map((r) => r.barcode)
         .take(pairedWith == null ? 100 : 5)
         .toList();
-    if (pairedWith == null && keys.isEmpty) return getRecentProducts();
+    if (keys.isEmpty) return const [];
     final products = await getProductsByBarcodes(keys);
     final byCode = {for (final p in products) p.barcode: p};
     return [for (final key in keys) ?byCode[key]];

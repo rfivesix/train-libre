@@ -15,7 +15,7 @@ import 'package:train_libre/l10n/app_localization_delegates.dart';
 import 'package:train_libre/services/theme_service.dart';
 
 void main() {
-  for (final tab in [1, 2]) {
+  for (final tab in [0, 1]) {
     testWidgets('food tab $tab starts its scrollbar at the list edge', (
       tester,
     ) async {
@@ -44,7 +44,9 @@ void main() {
               db.NutritionLogsCompanion(
                 id: drift.Value('log-$index'),
                 legacyBarcode: drift.Value(barcode),
-                consumedAt: drift.Value(DateTime(2026, 12, 4, 12, index)),
+                consumedAt: drift.Value(
+                  DateTime.now().subtract(const Duration(days: 1)),
+                ),
                 amount: const drift.Value(100),
               ),
             );
@@ -68,6 +70,17 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      expect(find.byType(Tab), findsNWidgets(3));
+      if (tab == 0) {
+        expect(find.byType(TextField), findsOneWidget);
+        expect(find.text('Food 0'), findsOneWidget);
+        expect(find.text('Relevanz'), findsNothing);
+        expect(find.text('🍳'), findsNothing);
+        expect(
+          tester.getTopLeft(find.text('Eigene Lebensmittel')).dx,
+          tester.getTopLeft(find.text('Food 0')).dx,
+        );
+      }
       final scrollbar = find.byType(CupertinoScrollbar);
       expect(scrollbar, findsOneWidget);
       final paint = tester.widget<CustomPaint>(

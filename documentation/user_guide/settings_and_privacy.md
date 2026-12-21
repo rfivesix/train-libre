@@ -2,6 +2,14 @@
 
 Find the app tour, send a diagnostic report, manage optional usage statistics, review legal information, or reset Train Libre’s local data.
 
+## Change the app color and icon
+
+1. Open **Profile** > **Settings** > **Appearance** > **App color**. Choose a preset, set a custom color or use **System colors** on Android. A custom accent applies in both light and dark modes.
+2. On supported iOS and Android devices, turn on **Sync with app color** under **App icon**. Presets use their matching icon. Custom and Android system colors use the closest available icon.
+3. To pick an icon independently, turn off sync and tap **Choose app icon**. Select one of the included designs.
+
+You can also adjust the glass tint in **Appearance** and check the preview against the background.
+
 ## Reopen the app tour
 
 1. Open **Profile** and tap **Settings**.
@@ -21,7 +29,7 @@ The preview shows what will be included. Reports can contain app and device deta
 
 1. Open **Profile > Settings** and find **Share pseudonymised usage statistics** under **Support / About**.
 2. Turn the switch on or off. The setting is optional and can be changed later.
-3. To request deletion of telemetry identifiers and past telemetry data, tap **Delete telemetry data**, review the confirmation, and choose **Delete data now**. This resets local telemetry identifiers and counters and sends a deletion request to the PostHog server in the EU. It does not delete your workouts, food logs, or other app records.
+3. To request deletion of telemetry identifiers and past telemetry data, tap **Delete telemetry data**, review the confirmation, and choose **Delete data now**. This resets local telemetry identifiers and counters and attempts to send a deletion request to PostHog in the EU. The app cannot verify server-side deletion. It does not delete your workouts, food logs, or other app records.
 
 Usage events may include pseudonymous technical and health-related indicators. A directly submitted feedback report can additionally contain personal or health information in its selected preview. See **Privacy Policy** in the Legal screen for the full privacy terms.
 
@@ -33,7 +41,9 @@ Usage events may include pseudonymous technical and health-related indicators. A
 
 ## Delete all local app data
 
-This reset permanently removes locally stored workouts, nutrition logs, measurements, supplements, settings and state, cached analytics, and other local app data. It does not remove data already exported to Apple Health or Health Connect, data held by external providers, or remote public food catalogs. Required bundled assets and catalogs are kept or recreated so the app can start again.
+This reset removes local workouts, nutrition logs, measurements, supplements, settings and cached analytics. It also cancels scheduled reminders, clears widget snapshots and removes local personal media, private notes, chat attachments and saved AI credentials. Bundled assets and catalogs are kept or recreated.
+
+The app clears temporary export files. Backups and exports you saved separately remain available. Resetting the app leaves records already sent to Apple Health, Health Connect or other providers in place. To request deletion of past usage statistics, use **Delete telemetry data** before resetting the app.
 
 1. Open **Profile > Settings** and scroll to **Local app data**.
 2. Tap **Delete all local app data** and read the confirmation carefully.

@@ -23,6 +23,10 @@ Fallback behavior for Flutter-generated messages follows the configured Flutter 
 
 For BLS base foods, Drift schema v52 (`Products.nameSv`, `Products.categorySv`, `FoodCategories.nameSv`) and `FoodSearchIndex` v2 (`food_search_v2` indexing `name_es`, `name_nl`, `name_sv` plus combining ring `\u030a` folding) store and index Swedish names when present, while `BasisDataRowMappers.mapProductRow` and `FoodItem.getLocalizedName` fall back to English (`name_en`) when Swedish translations are not yet in the catalog. `BlsFoodCatalogRefreshService` and `BasisDataManager` accept BLS schemas through v4 with either two (`es`, `nl`) or three (`es`, `nl`, `sv`) food translation languages. External BLS `food_translations` (`sv`), BLS nutrient translations (`BlsNutrientRepository` reads Swedish nutrient translations from schema 4 and falls back to English for older catalogs), and OpenExerciseDB `sv` exercise translations are supplied by separate catalog releases; exercise search preserves Unicode letters including `å` and includes Swedish exercise/equipment synonyms. Food search/index behavior is described in [Food search](food_search.md).
 
+## Exercise names and search
+
+The bundled exercise catalog contains names in 23 languages with varying coverage. All 1,018 active exercises have Swedish names. The search index loads translations across languages for matching. `ExerciseLocaleChain` uses the catalog language registry to choose which translations may be displayed. The number of searchable languages is independent of the eight app interface languages. Bundled training template text falls back to English when a translation is missing.
+
 ## Known fallbacks and non-ARB surfaces
 
 - `lib/features/settings/presentation/legal_screen.dart` provides German and English legal texts; Swedish (`sv`) and other locales fall back to English.

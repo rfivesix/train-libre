@@ -8,15 +8,21 @@
 
 ## 1.8.0
 
-{heart} Bienestar en el diario: Registra síntomas, digestión, hambre, energía y calidad del sueño. Indica cuándo termina un síntoma y consulta su evolución.
+{dumbbell} Entrenamientos más flexibles: Cambia de ejercicio en plena sesión sin perder tus series ni tus notas. Con 150 ejercicios nuevos, ya tienes más de 1.000 para elegir. Busca por grupo muscular, movimiento y equipamiento. Organiza las rutinas en carpetas, define rangos de repeticiones, por ejemplo de 8 a 12, y añade varias notas por ejercicio. Al minimizar el entrenamiento, los temporizadores de serie y descanso siguen visibles.
 
-{circle_check} Seguimiento de suplementos: Crea tu lista, elige días o intervalos y anota cada toma en el diario.
+{layout_grid} Nueva biblioteca de entrenamiento: Descubre 7 planes y 23 rutinas para distintos niveles, preparados por el desarrollador de Train Libre. Encontrarás incluso su propio plan de entrenamiento. Guarda una copia y adáptala a tus objetivos.
 
-{utensils} Comidas y bebidas: Reutiliza la última porción o elige el volumen de tu bebida. Comprueba las calorías antes de guardar.
+{utensils} Registra comidas y bebidas más fácilmente: Elige entre 11 bebidas con cantidades predefinidas. Reutiliza tu última porción y consulta las calorías y los nutrientes mientras ajustas la cantidad. Filtra la búsqueda por categoría. ¿Sueles tomar yogur con avena? Al registrar el yogur, Train Libre puede sugerirte que añadas la avena.
 
-{dumbbell} Entrenamientos más flexibles: Guarda plantillas, organiza tus rutinas en carpetas y cambia de ejercicio durante la sesión sin perder las series registradas. Al importar desde Hevy, Strong o una hoja de cálculo, Train Libre identifica los ejercicios automáticamente. Solo tienes que revisar las coincidencias dudosas.
+{circle_check} Más opciones para tus suplementos: Explora 40 fichas del catálogo, desde vitaminas y minerales hasta aminoácidos. Crea tu lista, planifica las tomas y consulta los ingredientes, los estudios y las precauciones de uso.
 
-{bell} Recordatorios del diario: Elige avisos para el agua, las comidas, el peso y las proteínas. Decide a qué horas silenciarlos.
+{heart} Tu bienestar en el diario: Registra síntomas, digestión, hambre, saciedad, energía y calidad del sueño. Consulta el historial para ver cuándo empezó cada síntoma y cuánto duró.
+
+{smartphone} A tu gusto: Deja que el icono de la app se adapte automáticamente a tu color favorito o elige tú mismo el icono.
+
+{bell} Recordatorios adaptados a tu día: Recibe un aviso si vas por debajo de tu objetivo de agua o si aún no has registrado tu peso. Por la noche, Train Libre puede avisarte si no has registrado ninguna comida o si estás muy por debajo de tu objetivo de proteínas. Elige tus horas de silencio.
+
+{sparkles} Hola, Suecia: Train Libre y todo el catálogo de ejercicios ya están disponibles en sueco. También puedes elegir Suecia como región para buscar alimentos.
 
 ## 1.7.1
 

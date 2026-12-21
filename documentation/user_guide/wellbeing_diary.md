@@ -16,6 +16,6 @@ Symptoms marked **Ongoing** appear at the top of **Diary**, including symptoms t
 
 ## Review or correct entries
 
-The **Wellbeing** card shows entries for the selected Diary day. Tap an entry to open it, then edit or delete it. Open **View history** to browse individual entries across days. The pinned filters let you select a time period or entry type. Use the arrows or tap the displayed dates to navigate periods; **MAX** includes the entire history. You can also select a particular symptom to review its entries.
+The **Wellbeing** card shows entries for the selected Diary day. Tap an entry to open it, then edit or delete it. Open **View history** to browse individual entries across days. The pinned filters let you select a time period or entry type. Swipe horizontally, use the arrows or tap the displayed dates to navigate periods; **MAX** includes the entire history. You can also select a particular symptom to review its entries.
 
 The full Train Libre backup includes wellbeing entries and custom symptoms. Use the Data Hub to export and restore a full backup as described in [Exporting and backing up data](exporting_and_backing_up.md).

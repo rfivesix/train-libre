@@ -19,7 +19,7 @@ Registra entrenamientos, comidas, calorías, peso y recuperación en una sola ap
 
 QUÉ HACE DIFERENTE A TRAIN LIBRE:
 • Sin conexión: registra entrenamientos y comidas sin cuenta ni Internet. Tus datos permanecen en tu dispositivo.
-• Privacidad desde el diseño: sin anuncios, rastreadores publicitarios, grabación de sesiones, perfiles de usuario ni venta de datos. Las estadísticas de uso son opcionales, están desactivadas por defecto y no incluyen datos de salud.
+• Privacidad desde el diseño: sin anuncios, rastreadores publicitarios, grabación de sesiones, perfiles de usuario ni venta de datos. Las estadísticas de uso son opcionales y están desactivadas por defecto. Pueden incluir la duración de los entrenamientos y el número de registros de comidas y de peso.
 • Entrenamiento de fuerza estructurado: progresa con registros precisos, sin gamificación ni redes sociales.
 • Análisis claros: sigue la evolución de tu entrenamiento, nutrición y recuperación a largo plazo.
 
@@ -68,13 +68,19 @@ https://trainlibre.com
 https://trainlibre.com/privacy-policy/
 
 ## Release Notes (What's New / Release Notes in this version)
-Bienestar en el diario: Registra síntomas, digestión, hambre, energía y calidad del sueño. Indica cuándo termina un síntoma y consulta su evolución.
+Entrenamientos más flexibles: Cambia de ejercicio en plena sesión sin perder tus series ni tus notas. Con 150 ejercicios nuevos, ya tienes más de 1.000 para elegir. Busca por grupo muscular, movimiento y equipamiento. Organiza las rutinas en carpetas, define rangos de repeticiones, por ejemplo de 8 a 12, y añade varias notas por ejercicio. Al minimizar el entrenamiento, los temporizadores de serie y descanso siguen visibles.
 
-Seguimiento de suplementos: Crea tu lista, elige días o intervalos y anota cada toma en el diario.
+Nueva biblioteca de entrenamiento: Descubre 7 planes y 23 rutinas para distintos niveles, preparados por el desarrollador de Train Libre. Encontrarás incluso su propio plan de entrenamiento. Guarda una copia y adáptala a tus objetivos.
 
-Comidas y bebidas: Reutiliza la última porción o elige el volumen de tu bebida. Comprueba las calorías antes de guardar.
+Registra comidas y bebidas más fácilmente: Elige entre 11 bebidas con cantidades predefinidas. Reutiliza tu última porción y consulta las calorías y los nutrientes mientras ajustas la cantidad. Filtra la búsqueda por categoría. ¿Sueles tomar yogur con avena? Al registrar el yogur, Train Libre puede sugerirte que añadas la avena.
 
-Entrenamientos más flexibles: Guarda plantillas, organiza tus rutinas en carpetas y cambia de ejercicio durante la sesión sin perder las series registradas. Al importar desde Hevy, Strong o una hoja de cálculo, Train Libre identifica los ejercicios automáticamente. Solo tienes que revisar las coincidencias dudosas.
+Más opciones para tus suplementos: Explora 40 fichas del catálogo, desde vitaminas y minerales hasta aminoácidos. Crea tu lista, planifica las tomas y consulta los ingredientes, los estudios y las precauciones de uso.
 
-Recordatorios del diario: Elige avisos para el agua, las comidas, el peso y las proteínas. Decide a qué horas silenciarlos.
+Tu bienestar en el diario: Registra síntomas, digestión, hambre, saciedad, energía y calidad del sueño. Consulta el historial para ver cuándo empezó cada síntoma y cuánto duró.
+
+A tu gusto: Deja que el icono de la app se adapte automáticamente a tu color favorito o elige tú mismo el icono.
+
+Recordatorios adaptados a tu día: Recibe un aviso si vas por debajo de tu objetivo de agua o si aún no has registrado tu peso. Por la noche, Train Libre puede avisarte si no has registrado ninguna comida o si estás muy por debajo de tu objetivo de proteínas. Elige tus horas de silencio.
+
+Hola, Suecia: Train Libre y todo el catálogo de ejercicios ya están disponibles en sueco. También puedes elegir Suecia como región para buscar alimentos.
 

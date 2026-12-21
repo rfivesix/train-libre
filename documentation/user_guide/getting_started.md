@@ -9,7 +9,7 @@ Set up your profile, choose how Train Libre displays information, and find the a
 3. Enter your date of birth and gender, height, and current weight. Body fat is optional. The app requires users to be at least 16 years old.
 4. Continue through **Current Activity** and the nutrition-goal pages. You can skip setting a personal nutrition goal; if you set one, review the recommendation before continuing. You can change daily targets later in [Daily Targets](daily_targets.md) and manage a weight goal in [My Goals](weight_goals.md).
 5. On the workout-history page, import a supported file or continue without importing. You can import later from Settings; see [Import workout history and other data](importing_data.md).
-6. Review the health-permission choices and enable the connections you want. You can change them later under **Profile > Settings > Health**; see [Connect health data](health_data.md).
+6. Review the health-permission choices and enable the connections you want. On iOS, Train Libre requests Apple Health access for your selections together, including during setup after a restore. You can change them later under **Profile > Settings > Health**; see [Connect health data](health_data.md).
 
 If you are restoring data, choose **Restore from Backup** on the welcome screen. On Apple devices, **Restore from iCloud** appears when a backup is available. A restore replaces the data on the device; see [Import workout history and other data](importing_data.md#restore-a-train-libre-backup).
 
@@ -22,7 +22,7 @@ If you are restoring data, choose **Restore from Backup** on the welcome screen.
 ## Change app preferences
 
 1. From **Profile**, tap **Settings**.
-2. Tap **Appearance**. Choose **System**, **Light**, or **Dark**. You can also turn **Haptic feedback** on or off. On Android, **Material colors** switches between dynamic system colors and Train Libre’s brand accent.
+2. Tap **Appearance**. Choose **System**, **Light**, or **Dark**. You can also turn **Haptic feedback** on or off. Use **App color** to [choose an accent and app icon](settings_and_privacy.md#change-the-app-color-and-icon).
 3. Under **Unit System**, choose **Metric (kg, cm, ml)** or **Imperial (lbs, in, fl oz)**. Train Libre uses the selected system for supported measurement displays and entry fields.
 4. Under **Additional Nutrient in Overview**, choose **Fiber**, **Sugar**, or **Salt** for the extra nutrient tile in the Diary overview.
 5. Under **Training experience**, choose **Beginner**, **Advanced**, or **Pro**. Beginner focuses on essentials such as weight and reps and uses everyday muscle names; Advanced shows anatomical muscle breakdowns; Pro adds RPE (perceived exertion) for lifts and intensity zones for cardio. This changes how training details are presented and logged. Under **Training progression**, choose **Off** or **Suggest**. **Suggest** can prefill eligible workout set weights and repetitions from your history; see [Workout progression](../features/workout_progression_engine.md) for how suggestions work.

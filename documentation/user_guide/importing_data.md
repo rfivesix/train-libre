@@ -16,7 +16,7 @@ Names can need review when several exercises share a translation or the apps tra
 
 Train Libre detects Hevy and Strong export layouts from their column headers; other CSV and XLSX files use the generic importer. The generic importer still needs a date column and recognizable workout and exercise fields. Prepare other files using [Prepare a compatible workout CSV](prepare_csv_files.md) for the supported column names and date formats.
 
-The importer skips rows with missing or invalid dates and skips workouts already present with the same title and start time. It adds workout history; it does not replace your existing records. Workout files are processed on your device. If anonymous analytics is enabled, Train Libre records whether you started, skipped, or completed an import, but not workout details.
+The importer skips rows with missing or invalid dates and skips workouts already present with the same title and start time. It adds workout history; it does not replace your existing records. Workout files are processed on your device. If pseudonymous usage statistics are enabled, Train Libre records whether you started, skipped, or completed an import, but not workout details.
 
 ## Restore a Train Libre backup
 
@@ -27,6 +27,10 @@ A full backup restores a broader set of Train Libre data, such as your profile, 
 3. Confirm the overwrite prompt. After restoration, Train Libre returns you to onboarding to finish setup with the restored data.
 
 You can also choose **Restore from Backup** on the welcome screen during onboarding. The exercise catalog must be initialized before a backup can be restored; if it is not ready, Train Libre will prompt you to download the required catalog first. Treat restoration as a replacement, not a merge: make sure the backup is the one you want before confirming.
+
+After a file or iCloud restore, Train Libre asks again about optional usage statistics. They stay off until you agree, even if they were enabled when the backup was made. On iOS, review the selected Apple Health features together during setup. Check your automatic backup destination and reconnect any personal AI provider you want to use.
+
+When restoring older iCloud data, Train Libre recovers supplement units and links drinks to caffeine records where the match is unambiguous. Broken database references cause the restore to roll back.
 
 ## Import shared items
 

@@ -81,15 +81,11 @@ background. `staleDate` is also set to the rest end as a fallback for ActivityKi
 On Android, the implementation configures a countdown chronometer; the code does not promise a
 particular overdue presentation after zero.
 
-The rest alert is scheduled separately from the Live Activity/notification. On iOS, a native
-`UNUserNotificationCenter` request with the default sound is scheduled at the rest end and
-rescheduled or canceled when the user changes/skips the rest. That request may also present a
-notification banner according to system notification settings; it is not suppressed just because
-the Live Activity is visible. While the app is foregrounded, the workout screen plays its own
-sound and haptic, and suppresses its additional foreground completion notification when a Live
-Activity is running. On Android, the app's local notification service schedules the rest alert;
-the workout notification itself is configured as low-importance and non-interrupting. Delivery,
-sound, and banner timing remain subject to OS notification settings and scheduling behavior.
+Under **Settings** > **Notifications** > **Live workout**, **Rest timer notifications** controls the visible alert. **Ignore silent mode** controls playback separately. With that option enabled, iOS can maintain a background audio session during an active rest. The session mixes with other audio and plays the chime at the deadline. The app schedules a silent banner if requested, or no notification when banners are off.
+
+If background audio is unavailable or interrupted, the scheduler falls back to a local notification using `timer_done.caf`. The alert text depends on the banner setting. Notification permissions and system sound settings apply to this fallback. Live Activity controls update the shared deadline and notify the app so it can adjust or cancel playback.
+
+On Android, the local notification service schedules the rest alert independently of the low-importance workout notification. Delivery depends on notification and alarm permissions. See [Control workout alerts](../user_guide/notifications.md#control-workout-alerts).
 
 ## Lifecycle and limits
 

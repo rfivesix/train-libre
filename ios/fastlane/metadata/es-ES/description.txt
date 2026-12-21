@@ -4,7 +4,7 @@ Registra entrenamientos, comidas, calorías, peso y recuperación en una sola ap
 
 QUÉ HACE DIFERENTE A TRAIN LIBRE:
 • Sin conexión: registra entrenamientos y comidas sin cuenta ni Internet. Tus datos permanecen en tu dispositivo.
-• Privacidad desde el diseño: sin anuncios, rastreadores publicitarios, grabación de sesiones, perfiles de usuario ni venta de datos. Las estadísticas de uso son opcionales, están desactivadas por defecto y no incluyen datos de salud.
+• Privacidad desde el diseño: sin anuncios, rastreadores publicitarios, grabación de sesiones, perfiles de usuario ni venta de datos. Las estadísticas de uso son opcionales y están desactivadas por defecto. Pueden incluir la duración de los entrenamientos y el número de registros de comidas y de peso.
 • Entrenamiento de fuerza estructurado: progresa con registros precisos, sin gamificación ni redes sociales.
 • Análisis claros: sigue la evolución de tu entrenamiento, nutrición y recuperación a largo plazo.
 

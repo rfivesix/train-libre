@@ -27,6 +27,7 @@ import 'package:flutter/services.dart'; // New (Clipboard)
 
 import '../../app/presentation/widgets/glass_bottom_menu.dart';
 import '../../../services/storage/saf_storage_service.dart';
+import '../../../widgets/common/backup_import.dart';
 import '../../../widgets/common/long_running_operation_overlay.dart';
 import '../../../util/cancellation_token.dart';
 import 'widgets/data_backup_card.dart';
@@ -178,52 +179,15 @@ class _DataManagementScreenState extends State<DataManagementScreen> {
     );
 
     if (confirmed == true) {
-      bool success = false;
-      bool wasCanceled = false;
-
-      Future<bool> runImport([String? passphrase]) async {
-        try {
-          return await LongRunningOperationOverlay.run(
-            context: context,
-            title: l10n.backupImportTitle,
-            initialStatus: l10n.backupImportTitle,
-            icon: LucideIcons.download,
-            operation: (token, updateProgress) async {
-              final restored = await BackupManager.instance
-                  .importFullBackupAuto(
-                    filePath,
-                    passphrase: passphrase,
-                    token: token,
-                    onProgress: (tableName, progress) {
-                      final statusText = l10n.progressImportingTable(tableName);
-                      updateProgress(statusText, progress);
-                    },
-                  );
-              if (!restored) {
-                throw const FormatException('Backup import failed');
-              }
-            },
-          );
-        } catch (e) {
-          if (e is OperationCanceledException) {
-            wasCanceled = true;
-          }
-          return false;
-        }
-      }
-
-      success = await runImport();
-
-      if (!success && !wasCanceled) {
-        // File may be encrypted or failed; ask for password
-        final pw = await _askPassword(title: l10n.dialogEnterPasswordImport);
-        if (pw != null) {
-          success = await runImport(pw);
-        }
-      }
+      if (!mounted) return;
+      final success = await runBackupImport(
+        context,
+        filePath,
+        askPassword: () => _askPassword(title: l10n.dialogEnterPasswordImport),
+      );
+      if (!mounted || success == null) return;
 
       if (success) {
-        if (!mounted) return;
         Navigator.of(context).pushAndRemoveUntil(
           MaterialPageRoute(
             builder: (_) => const OnboardingScreen(forceImportMode: true),
@@ -231,15 +195,12 @@ class _DataManagementScreenState extends State<DataManagementScreen> {
           (route) => false,
         );
       } else {
-        if (!wasCanceled) {
-          if (!mounted) return;
-          messenger.showSnackBar(
-            SnackBar(
-              content: Text(l10n.snackbarImportError),
-              backgroundColor: Theme.of(context).colorScheme.error,
-            ),
-          );
-        }
+        messenger.showSnackBar(
+          SnackBar(
+            content: Text(l10n.snackbarImportError),
+            backgroundColor: Theme.of(context).colorScheme.error,
+          ),
+        );
       }
     }
   }

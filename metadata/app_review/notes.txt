@@ -20,7 +20,7 @@ REVIEW PATHS
 
 PRIVACY AND HEALTH
 
-Core diary and workout records are stored locally. Usage statistics are off by default and exclude health data. A separate, voluntary feedback report may contain personal or health information. Users preview the report and confirm each submission before it is sent through PostHog. The app has no ads, IDFA access or cross-app tracking.
+Core diary and workout records are stored locally. Usage statistics are off by default. With consent, pseudonymous events can include workout duration, food entry counts and the number of weight records used in an estimate. A separate, voluntary feedback report may contain personal or health information. Users preview the report and confirm each submission before it is sent through PostHog. The app has no ads, IDFA access or cross-app tracking.
 
 Wellbeing records and supplement schedules are for personal tracking. Train Libre does not diagnose or treat medical conditions. Users should consult a qualified healthcare professional for medical decisions.
 

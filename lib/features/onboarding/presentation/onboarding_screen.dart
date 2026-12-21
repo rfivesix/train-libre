@@ -9,7 +9,6 @@ import '../../../util/design_constants.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:provider/provider.dart';
 
-import '../../../core/infrastructure/backup_manager.dart';
 import '../../../core/infrastructure/basis_data_manager.dart';
 import '../../../data/database_helper.dart';
 import '../../../generated/app_localizations.dart';
@@ -58,6 +57,7 @@ import 'dart:io';
 import 'package:flutter_lucide/flutter_lucide.dart';
 
 import '../../../widgets/common/algorithm_info_sheet.dart';
+import '../../../widgets/common/backup_import.dart';
 import '../../../widgets/common/long_running_operation_overlay.dart';
 import '../../../util/permission_dialogs.dart';
 import '../../../services/health/health_platform_steps.dart';
@@ -782,7 +782,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     }
   }
 
-  /// Picks a JSON backup file and imports it, skipping onboarding.
+  /// Restores a ZIP or legacy JSON backup during onboarding.
   Future<void> _restoreFromBackup() async {
     final l10n = AppLocalizations.of(context)!;
 
@@ -805,68 +805,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
     if (result.isEmpty || result.single.path == null) return;
 
+    if (!mounted) return;
     setState(() => _isRestoring = true);
     final filePath = result.single.path!;
-
-    bool success = false;
-    try {
-      if (!mounted) return;
-      success = await LongRunningOperationOverlay.run(
-        context: context,
-        title: l10n.backupImportTitle,
-        initialStatus: l10n.backupImportTitle,
-        icon: LucideIcons.download,
-        operation: (token, updateProgress) async {
-          final res = await BackupManager.instance.importFullBackupAuto(
-            filePath,
-            token: token,
-            onProgress: (tableName, progress) {
-              final statusText = l10n.progressImportingTable(tableName);
-              updateProgress(statusText, progress);
-            },
-          );
-          if (!res) throw Exception('Import failed');
-        },
-      );
-    } catch (e) {
-      success = false;
-    }
-
-    // If plain import failed, the file might be encrypted — ask for password.
-    if (!success && mounted) {
-      final pw = await _askRestorePassword(l10n);
-      if (pw != null) {
-        try {
-          if (!mounted) return;
-          success = await LongRunningOperationOverlay.run(
-            context: context,
-            title: l10n.backupImportTitle,
-            initialStatus: 'Decrypting...',
-            icon: LucideIcons.download,
-            operation: (token, updateProgress) async {
-              final res = await BackupManager.instance.importFullBackupAuto(
-                filePath,
-                passphrase: pw,
-                token: token,
-                onProgress: (tableName, progress) {
-                  final statusText = l10n.progressImportingTable(tableName);
-                  updateProgress(statusText, progress);
-                },
-              );
-              if (!res) throw Exception('Import failed');
-            },
-          );
-        } catch (e) {
-          success = false;
-        }
-      }
-    }
-
+    final success = await runBackupImport(
+      context,
+      filePath,
+      askPassword: () => _askRestorePassword(l10n),
+    );
     if (!mounted) return;
     setState(() => _isRestoring = false);
+    if (success == null) return;
 
     if (success) {
-      if (!mounted) return;
       await askAboutRestoredTelemetry(context);
       if (!mounted) return;
       await context.read<UnitService>().reload();

@@ -1,10 +1,10 @@
 # Train Libre Roadmap
 
-## Proposed for 1.8.0
-* **Curated Training Plan & Routine Library:** Ship a small offline collection of starter plans and standalone routines, such as a three-day full-body plan and a four-day upper/lower split. Show the schedule, equipment, exercises, sets, and rep ranges before import. Use the existing import flow to save editable copies of a plan and its routines, or of a standalone routine. Users choose when to activate a copied plan.
+## Implemented in the 1.8.0 beta
+
+* **Training library** — [Seven plans and 23 standalone routines](documentation/user_guide/training_plans.md#use-a-curated-template) are available offline, including full-body, dumbbell, upper/lower, push/pull/legs and Arnold / Upper Lower programs. Users can preview templates, save copies, organize routines in folders and choose when to activate a plan.
 
 ## What's Next
-* **Expand the Training Plan & Routine Library:** Add more templates, such as push/pull/legs and hypertrophy blocks.
 * **Fitness Recipe Book & Nutrition Infrastructure:** Integrate a comprehensive recipe section backed by an open fitness recipe dataset or API. Users can browse or search fitness-focused recipes and instantly import their macro profiles and ingredients directly into their daily nutrition protocol as cooked meals, eliminating manual single-ingredient tracking.
 * **Advanced Training & Nutrition Goal Logic:** Introduce distinct training/rest‑day profiles and simple refeed/high‑day patterns on top of the adaptive TDEE estimator to dynamic adjust goals based on the active day type.
 

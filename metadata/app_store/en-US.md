@@ -19,7 +19,7 @@ Track workouts, meals, calories, bodyweight and recovery in one app, with option
 
 WHY TRAIN LIBRE IS DIFFERENT:
 • Offline-first: Log workouts and meals without an account or internet connection. Your data stays on your device.
-• Privacy by design: No ads, ad trackers, session recording, user profiles or data selling. Optional usage statistics are off by default and never include health data.
+• Privacy by design: No ads, ad trackers, session recording, user profiles or data selling. Optional usage statistics are off by default. If enabled, they can include workout duration and counts of food and weight entries.
 • Structured strength training: Train for progressive overload and keep precise records, without gamification or social feeds.
 • Clear insights: Follow longer-term changes in your training, nutrition and recovery with straightforward analytics.
 
@@ -59,15 +59,21 @@ OPEN SOURCE AND OPEN DATA:
 Train Libre uses the community catalogs Open Food Facts and OpenExerciseDB. The complete source code is public, so you can verify our privacy commitments for yourself.
 
 ## Release Notes (What's New / Release Notes in this version)
-Wellbeing in your diary: Log symptoms, digestion, hunger, energy and sleep quality. Mark when a symptom ends and look back at your history.
+Better workouts: Swap exercises mid-workout and keep your sets and notes. With 150 new exercises, you can now search over 1,000 by muscle group, movement and equipment. Organize routines in folders, set rep ranges like 8–12 and add multiple notes per exercise. Your set and rest timers stay visible when your workout is minimized.
 
-Supplement Tracker: Build your own list, choose days or intervals and log each intake in your diary.
+New training library: Explore 7 training plans and 23 routines for different experience levels, put together by the developer of Train Libre. You’ll even find the developer’s own training plan. Save a copy and adapt it to your goals.
 
-Faster food and drink logging: Start with your last portion or pick a drink size. Check the calories before you save.
+Easier food and drink logging: Choose from 11 drinks with preset serving sizes. Reuse your last food portion and see calories and nutrients as you adjust it. Narrow your search by category. Often eat yogurt with oats? When you log the yogurt, Train Libre can suggest the oats next.
 
-More flexible workouts: Save a training template, organize routines in folders and swap exercises mid-workout without losing your sets. Train Libre now matches exercises automatically when you import workouts from Hevy, Strong or a spreadsheet. You only need to review unclear matches.
+More ways to track supplements: Browse 40 catalog entries, from vitamins and minerals to amino acids. Build your list, schedule intakes and read about ingredients, studies and safety.
 
-Diary reminders: Choose reminders for water, missing food entries, weigh-ins and protein. Set quiet hours to pause them.
+Wellbeing in your diary: Track symptoms, digestion, hunger, fullness, energy and sleep quality. Look back to see when symptoms started and how long they lasted.
+
+Make it yours: Let the app icon match your favorite color automatically or pick an icon yourself.
+
+Reminders that adapt to your day: Get a nudge if you’re behind on water or haven’t logged your weight. Evening reminders can flag a day without food entries or a big gap to your protein goal. Choose your own quiet hours.
+
+Hello, Sweden: Train Libre and the entire exercise catalog are now available in Swedish. You can also choose Sweden as your region for food searches.
 
 ## Support URL (Support Web Page URL)
 https://trainlibre.com/support

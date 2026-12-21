@@ -22,6 +22,12 @@ Writes are asynchronous commands through repository APIs. A command may return a
 
 Editing and deleting use the entry's `updated_at` and status as an optimistic concurrency token. Drift stores timestamps at second precision, so each update, finish and undo advances the token by at least one second, even for rapid successive operations. A finish returns its revision to the undo action, which can only undo that exact finish if no later edit has occurred. The token can therefore be ahead of wall-clock time and must not be interpreted as the event time.
 
+## Diary reminders and local reset
+
+`DiaryReminderService` watches writes to nutrition, fluid, macro, measurement, goal, settings and product tables. It coalesces changes for 200 ms, then recomputes upcoming alarms from diary snapshots. `DiaryReminderPlan` uses local clock times and skips past slots and quiet hours. The service schedules up to 22 alarms over seven days. [Diary reminder settings](../user_guide/notifications.md#set-diary-reminders-and-quiet-hours) describes the conditions.
+
+`LocalAppDataResetService` waits for reminder and widget work to stop before clearing local state. It forgets the local telemetry identity, waits for pending iCloud work, clears preferences, cancels notifications and removes user records, credentials, personal media and temporary exports. Files already saved to a backup or export destination remain there.
+
 ## Subscription and widget lifetimes
 
 The owner of a `StreamSubscription` must cancel it when its inputs change or its owner is disposed. When replacing a date- or filter-scoped query, guard against late events from the previous query; cancellation is asynchronous for `StreamSubscription.cancel()`, so the exact sequence and any generation guards should match the implementation. On disposal, cancel owned subscriptions and dispose owned notifiers/controllers. Do not dispose dependencies merely borrowed from Provider.

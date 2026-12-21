@@ -20,6 +20,10 @@ HomeWidgetSyncService → snapshot builder → HomeWidgetChannel
 
 The diary logical-day rollover is 03:00 and is included in the snapshot so native code can apply the same boundary. Each widget provider defines its own timeline policy; inspect the relevant provider before asserting a shared polling interval or reload budget.
 
+### Recovery maps
+
+`WorkoutHeatmapPublisher.publishRecovery` renders the front and back muscle maps into a shared PNG. The optional `recovery.heatmapImageName` in the snapshot identifies this file. Small square widgets use the map. The medium layout adds counts from `recovery.states` for Recovering, Ready and Fresh. No overall score is required. A successful query with no eligible sets yields 13 Fresh groups. A failed query must not be interpreted as that baseline.
+
 ## Platform bridge and storage
 
 | Platform | Bridge and storage | Rendering code |
@@ -27,7 +31,7 @@ The diary logical-day rollover is 03:00 and is included in the snapshot so nativ
 | iOS | `ios/LiveActivity/HomeWidgetBridge.swift`; shared container access and decoding in `HomeWidgetShared.swift` | WidgetKit extension in `ios/TrainLibreLiveActivity/` |
 | Android | `android/app/src/main/kotlin/com/rfivesix/trainlibre/widgets/HomeWidgetBridge.kt`; snapshot store in `widgets/snapshot/` | Glance/AppWidget providers, renderers, configuration activities, and `tiles/` in that package |
 
-The channel implementation also handles shared image files used by the last-workout presentation. Check `HomeWidgetChannel` and both native bridges for supported method names, error handling, and storage keys. Android's Quick Settings tile is a separate native surface and should not be described as an iOS feature.
+The channel implementation also handles shared image files for Last Workout and Muscle Readiness. Check `HomeWidgetChannel` and both native bridges for supported method names, error handling, and storage keys. Android's Quick Settings tile is a separate native surface and should not be described as an iOS feature.
 
 ## Deep links and configuration
 

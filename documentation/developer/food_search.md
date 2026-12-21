@@ -36,6 +36,16 @@ Candidates are partitioned by source (base, user, off) with each source retainin
 
 Within each section, the most relevant matches appear first (lexical relevance > history priority > name length > name > barcode). An irrelevant BLS food cannot appear purely due to its source, as FTS requires all query tokens and filters `relevance < 4`. Category search with a nonempty query calls the same retrieval with base/category restrictions applied before its caller-specified limit; empty category browsing retains usage-based ordering. Returned entries carry canonical/localized catalog names and effective user overrides, not renamed alias labels.
 
+## Relevance and paired foods
+
+With no search text, **Catalog** uses `ProductLocalDataSource.getRelevantProducts` and `rankFoods` in `lib/features/diary/domain/food_relevance.dart`. The query covers the past 90 days plus the selected date. Entries on the selected date supply context and are excluded from evidence for pairings. Each product counts once per meal and date. For split portions, the closest time to the target represents that meal.
+
+The catalog uses the current local time on the selected date. The pairing prompt uses the logged timestamp. The shorter distance around the 24-hour clock determines each observation’s weight, which decreases linearly from 1 at the target to 0 at four hours. The mean weight scales the combined recency, frequency, weekday, meal and pairing score. For products seen only on the selected day, the latest entry supplies the time. Zero-weight products are omitted from suggestions. An empty list falls back to categories. Typed searches remain independent of this ranking.
+
+A companion must occur with the anchor food in at least three distinct meals and at least half the meals containing that anchor within the time window. Both foods must be within the window to count as a pair. Products already in the selected meal are excluded from companion suggestions. The quantity flow offers the top result for review after saving. Accepting a suggestion opens a second quantity sheet without triggering another suggestion.
+
+Base-food category chips narrow the current search in place. The amount sheet uses an explicit initial amount when supplied, then the last logged portion, then the product defaults.
+
 ## AI selection and repair
 
 `AiMealValidationEngine.defaultMatchLoader` → `fuzzyMatchForAi` uses the same indexed retrieval for the item name, optional `catalogSearchTerm`, and `searchTerms` (at most six distinct supplied terms). A scan-local `AiCatalogSearchSession` shares recent-use scores, caches normalized terms and bounds concurrent reads to four. Generic lookup searches base/custom foods; OFF is a separate lookup only with packaging evidence or the explicit repair fallback policy, so a large OFF result set cannot consume the base shortlist.

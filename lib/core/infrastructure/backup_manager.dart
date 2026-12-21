@@ -643,6 +643,7 @@ class BackupManager {
   Future<bool> importFullBackupAuto(
     String filePath, {
     String? passphrase,
+    void Function()? onPassphraseRequired,
     CancellationToken? token,
     void Function(String tableName, double progress)? onProgress,
   }) async {
@@ -667,9 +668,12 @@ class BackupManager {
       final jsonMapRaw = await compute(jsonDecode, raw) as Map<String, dynamic>;
       Map<String, dynamic> payload;
       if (jsonMapRaw['enc'] != null) {
+        if (passphrase == null || passphrase.isEmpty) {
+          throw const BackupPassphraseRequired();
+        }
         final clearText = await EncryptionUtil.decryptToString(
           jsonMapRaw,
-          passphrase ?? "",
+          passphrase,
         );
         payload = await compute(jsonDecode, clearText) as Map<String, dynamic>;
       } else {
@@ -677,6 +681,9 @@ class BackupManager {
       }
       token?.throwIfCancelled();
       return await _importBackupPayload(payload, token, onProgress);
+    } on BackupPassphraseRequired {
+      onPassphraseRequired?.call();
+      return false;
     } catch (e) {
       if (e is OperationCanceledException) {
         rethrow;
@@ -987,6 +994,13 @@ class BackupManager {
           await (dbInst.delete(
             dbInst.exercises,
           )..where((tbl) => tbl.isCustom.equals(true))).go();
+
+          // Cascades are disabled during restore. Remove stale translations
+          // before custom exercise IDs can be reused by the incoming backup.
+          await dbInst.customStatement(
+            'DELETE FROM exercise_translations '
+            'WHERE exercise_id NOT IN (SELECT id FROM exercises)',
+          );
 
           token?.throwIfCancelled();
           onProgress?.call('preferences', 0.25);
@@ -1844,6 +1858,13 @@ class BackupManager {
   }
 
   Future<void> _sanitizeRestoredForeignKeys(db.AppDatabase dbInst) async {
+    // Older backups may retain attachment metadata for deleted messages.
+    await dbInst.customStatement(
+      'DELETE FROM assistant_message_attachments '
+      'WHERE NOT EXISTS (SELECT 1 FROM assistant_messages '
+      'WHERE id = assistant_message_attachments.message_id)',
+    );
+
     // 1. Reconcile user_goals.baseline_measurement_id with measurements.
     try {
       final orphanGoals = await dbInst

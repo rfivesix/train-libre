@@ -19,7 +19,7 @@ Suivez vos entraînements, vos repas, vos calories, votre poids et votre récup�
 
 CE QUI DISTINGUE TRAIN LIBRE :
 • Hors ligne : enregistrez vos entraînements et vos repas sans compte ni Internet. Vos données restent sur votre appareil.
-• Confidentialité dès la conception : pas de publicité, de traceurs publicitaires, d’enregistrement de session, de profils utilisateur ni de vente de données. Les statistiques d’usage sont facultatives, désactivées par défaut et ne contiennent aucune donnée de santé.
+• Confidentialité dès la conception : pas de publicité, de traceurs publicitaires, d’enregistrement de session, de profils utilisateur ni de vente de données. Désactivées par défaut, les statistiques facultatives peuvent inclure la durée des séances et le nombre de pesées enregistrées.
 • Musculation structurée : progressez et suivez vos performances avec précision, sans ludification ni fil social.
 • Analyses claires : suivez l’évolution de votre entraînement, de votre nutrition et de votre récupération dans le temps.
 
@@ -59,15 +59,21 @@ OPEN SOURCE ET DONNÉES OUVERTES :
 Train Libre s’appuie sur les catalogues communautaires Open Food Facts et OpenExerciseDB. Le code source complet est public pour vous permettre de vérifier nos engagements en matière de confidentialité.
 
 ## Release Notes (What's New / Release Notes in this version)
-Bien-être au quotidien: Notez vos symptômes, votre digestion, votre faim, votre énergie et la qualité de votre sommeil. Indiquez la fin d’un symptôme et consultez son historique.
+Des séances plus flexibles: Remplacez un exercice en cours de séance sans perdre vos séries ni vos notes. Avec 150 nouveautés, le catalogue dépasse les 1 000 exercices. Recherchez-les par groupe musculaire, mouvement et matériel. Classez vos routines par dossier, fixez une plage de répétitions, par exemple de 8 à 12, et ajoutez plusieurs notes par exercice. Les chronomètres de série et de repos restent visibles quand vous réduisez la séance.
 
-Suivi des suppléments: Créez votre liste, choisissez les jours ou les intervalles et consignez chaque prise dans le journal.
+Nouvelle bibliothèque d’entraînement: Découvrez 7 programmes et 23 routines pour différents niveaux, préparés par le développeur de Train Libre. Vous y trouverez même son programme personnel. Enregistrez une copie et adaptez-la à vos objectifs.
 
-Repas et boissons: Reprenez votre dernière portion ou choisissez le volume de votre boisson. Vérifiez les calories avant d’enregistrer.
+Repas et boissons plus faciles à noter: Choisissez parmi 11 boissons aux portions prédéfinies. Reprenez votre dernière portion et suivez les calories et les nutriments à mesure que vous ajustez la quantité. Filtrez les résultats par catégorie. Vous mangez souvent un yaourt avec des flocons d’avoine ? Quand vous ajoutez le yaourt, Train Libre peut vous suggérer les flocons.
 
-Entraînements plus flexibles: Enregistrez un modèle, classez vos routines par dossier et remplacez un exercice en cours de séance sans perdre vos séries. Lors de l’import depuis Hevy, Strong ou un tableur, Train Libre associe automatiquement les exercices. Vous ne vérifiez que les correspondances incertaines.
+Suivi des compléments alimentaires: Parcourez 40 fiches consacrées aux vitamines, minéraux, acides aminés et autres substances. Créez votre liste, planifiez vos prises et consultez les ingrédients, les études et les précautions d’emploi.
 
-Rappels du journal: Choisissez des rappels pour l’hydratation, les repas, la pesée et les protéines. Définissez vos heures de tranquillité.
+Votre bien-être au quotidien: Notez vos symptômes, votre digestion, votre faim, votre satiété, votre énergie et la qualité de votre sommeil. Retrouvez dans le journal le début et la durée de chaque symptôme.
+
+Une icône à votre goût: Adaptez automatiquement l’icône de l’app à votre couleur préférée ou choisissez vous-même une icône.
+
+Des rappels adaptés à votre journée: Recevez un rappel si vous avez du retard sur votre objectif d’eau ou si vous avez oublié de noter votre poids. Le soir, Train Libre peut vous signaler une journée sans repas enregistré ou un apport en protéines bien inférieur à votre objectif. Choisissez vos heures de tranquillité.
+
+Bonjour, la Suède: Train Libre et tout le catalogue d’exercices sont désormais disponibles en suédois. Vous pouvez aussi choisir la Suède comme région pour la recherche d’aliments.
 
 ## Support URL (Support Web Page URL)
 https://trainlibre.com/support

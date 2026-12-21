@@ -4,7 +4,7 @@ Tracke Workouts, Mahlzeiten, Kalorien, Körpergewicht und Regeneration in einer 
 
 WARUM TRAIN LIBRE ANDERS IST:
 • Offline-first: Erfasse Training und Mahlzeiten ohne Konto und Internetverbindung. Deine Daten bleiben auf deinem Gerät.
-• Datenschutz by Design: Keine Werbung, Werbe-Tracker, Session-Aufzeichnung, Nutzerprofile oder Datenverkäufe. Optionale Nutzungsstatistiken sind standardmäßig ausgeschaltet und enthalten keine Gesundheitsdaten.
+• Datenschutz by Design: Keine Werbung, Werbe-Tracker, Session-Aufzeichnung, Nutzerprofile oder Datenverkäufe. Optionale Nutzungsstatistiken sind standardmäßig aus. Wenn du sie aktivierst, können sie Trainingsdauer und die Anzahl deiner Essens- und Gewichtseinträge enthalten.
 • Strukturiertes Krafttraining: Trainiere mit dem Ziel progressiver Überlastung und halte deine Leistungen präzise fest – ohne Gamification und Social Feeds.
 • Verständliche Analysen: Verfolge deine Entwicklung bei Training, Ernährung und Regeneration mit klaren Auswertungen.
 

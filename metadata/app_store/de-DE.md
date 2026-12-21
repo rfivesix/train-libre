@@ -19,7 +19,7 @@ Tracke Workouts, Mahlzeiten, Kalorien, Körpergewicht und Regeneration in einer 
 
 WARUM TRAIN LIBRE ANDERS IST:
 • Offline-first: Erfasse Training und Mahlzeiten ohne Konto und Internetverbindung. Deine Daten bleiben auf deinem Gerät.
-• Datenschutz by Design: Keine Werbung, Werbe-Tracker, Session-Aufzeichnung, Nutzerprofile oder Datenverkäufe. Optionale Nutzungsstatistiken sind standardmäßig ausgeschaltet und enthalten keine Gesundheitsdaten.
+• Datenschutz by Design: Keine Werbung, Werbe-Tracker, Session-Aufzeichnung, Nutzerprofile oder Datenverkäufe. Optionale Nutzungsstatistiken sind standardmäßig aus. Wenn du sie aktivierst, können sie Trainingsdauer und die Anzahl deiner Essens- und Gewichtseinträge enthalten.
 • Strukturiertes Krafttraining: Trainiere mit dem Ziel progressiver Überlastung und halte deine Leistungen präzise fest – ohne Gamification und Social Feeds.
 • Verständliche Analysen: Verfolge deine Entwicklung bei Training, Ernährung und Regeneration mit klaren Auswertungen.
 
@@ -59,15 +59,21 @@ OPEN SOURCE UND OFFENE DATEN:
 Train Libre nutzt die Community-Kataloge Open Food Facts und OpenExerciseDB. Der vollständige Quellcode ist öffentlich einsehbar – so kannst du unsere Datenschutzversprechen selbst überprüfen.
 
 ## Release Notes (What's New / Release Notes in this version)
-Befinden im Tagebuch: Halte Beschwerden, Verdauung, Hunger, Energie und Schlafqualität fest. Trag ein, wann eine Beschwerde endet, und sieh dir den Verlauf an.
+Noch besser trainieren: Tausche im Training Übungen aus, ohne Sätze oder Notizen zu verlieren. Mit 150 neuen Übungen hast du jetzt über 1.000 zur Auswahl. Suche nach Muskelgruppe, Bewegung und Gerät. Sortiere Routinen in Ordner, lege Wiederholungsbereiche wie 8–12 fest und ergänze mehrere Notizen pro Übung. Auch im minimierten Workout bleiben Satz- und Pausentimer sichtbar.
 
-Supplement-Tracker: Stell deine Liste zusammen, wähle Wochentage oder feste Intervalle und protokolliere jede Einnahme im Tagebuch.
+Neue Trainingsbibliothek: Entdecke 7 Trainingspläne und 23 Routinen für unterschiedliche Trainingslevel, zusammengestellt vom Entwickler von Train Libre. Auch sein persönlicher Trainingsplan ist dabei. Übernimm deine Favoriten und passe sie an deine Ziele an.
 
-Essen und Getränke schneller erfassen: Übernimm die letzte Portion oder wähle eine Getränkemenge. Die Kalorien siehst du schon vor dem Speichern.
+Essen und Getränke einfacher erfassen: Wähle aus 11 Getränken mit passenden Portionsgrößen. Beim Essen kannst du die letzte Portion übernehmen und siehst schon beim Anpassen die Kalorien und Nährwerte. Die Suche bietet neue Kategoriefilter. Isst du oft Joghurt mit Haferflocken? Wenn du den Joghurt einträgst, kann Train Libre dir direkt die Haferflocken vorschlagen.
 
-Flexibler trainieren: Speichere Trainingsvorlagen, sortiere Routinen in Ordner und tausche im Training Übungen aus. Deine Sätze bleiben erhalten. Beim Import aus Hevy, Strong oder einer Tabelle ordnet Train Libre Übungen automatisch zu. Nur unklare Treffer musst du prüfen.
+Mehr Möglichkeiten für Supplemente: Entdecke 40 Katalogeinträge, von Vitaminen und Mineralstoffen bis hin zu Aminosäuren. Stelle deine eigene Liste zusammen, plane deine Einnahmen und informiere dich über Inhaltsstoffe, Studien und Sicherheitshinweise.
 
-Erinnerungen fürs Tagebuch: Wähle Erinnerungen für Wasser, fehlende Essenseinträge, Gewicht und Proteinziel. Lege selbst fest, wann du Ruhe haben möchtest.
+Dein Befinden im Tagebuch: Halte Beschwerden, Verdauung, Hunger, Sättigung, Energie und Schlafqualität fest. Sieh im Verlauf, wann Beschwerden auftreten und wie lange sie anhalten.
+
+Mehr Individualität: Dein App-Icon kann sich automatisch an deine Lieblingsfarbe anpassen. Du kannst dein bevorzugtes Icon auch selbst auswählen.
+
+Erinnerungen, die mitdenken: Lass dich ans Trinken und Wiegen erinnern. Abends kann Train Libre dich benachrichtigen, wenn du noch keine Mahlzeit eingetragen hast oder deutlich unter deinem Proteinziel liegst. Deine Ruhezeiten legst du selbst fest.
+
+Hallo, Schweden: Train Libre und der gesamte Übungskatalog sind jetzt auf Schwedisch verfügbar. Bei der Lebensmittelsuche kannst du Schweden als Region auswählen.
 
 ## Support URL (Support Web Page URL)
 https://trainlibre.com/support

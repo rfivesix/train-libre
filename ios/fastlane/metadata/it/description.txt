@@ -4,7 +4,7 @@ Tieni traccia di allenamenti, pasti, calorie, peso e recupero in un’unica app,
 
 PERCHÉ TRAIN LIBRE È DIVERSO:
 • Offline: registra allenamenti e pasti senza account né Internet. I tuoi dati restano sul dispositivo.
-• Privacy fin dalla progettazione: niente pubblicità, tracker pubblicitari, registrazione delle sessioni, profili utente o vendita dei dati. Le statistiche d’uso sono facoltative, disattivate di default e non includono dati sanitari.
+• Privacy fin dalla progettazione: niente pubblicità, tracker pubblicitari, registrazione delle sessioni, profili utente o vendita dei dati. Le statistiche d’uso sono facoltative e disattivate per impostazione predefinita. Possono includere la durata degli allenamenti e il numero di registrazioni di pasti e peso.
 • Allenamento strutturato: punta al sovraccarico progressivo e registra con precisione, senza gamification o feed social.
 • Analisi chiare: segui nel tempo l’andamento di allenamento, alimentazione e recupero.
 

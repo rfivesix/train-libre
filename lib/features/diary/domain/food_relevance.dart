@@ -5,7 +5,7 @@ typedef RankedFood = ({String barcode, double score, bool companion});
 
 /// Rank once per distinct meal, so splitting a portion doesn't reinforce it.
 /// Input is newest first. The selected day supplies context, never evidence
-/// for a pairing. Rare foods retain their chronological order.
+/// for a pairing. Compare wall-clock minutes across midnight, independent of DST.
 List<RankedFood> rankFoods(
   List<FoodUsage> history, {
   required DateTime target,
@@ -13,6 +13,13 @@ List<RankedFood> rankFoods(
   String? pairedWith,
 }) {
   final day = DateTime(target.year, target.month, target.day);
+  const windowMinutes = 4 * 60;
+  int distance(DateTime time) {
+    final delta = ((time.hour - target.hour) * 60 + time.minute - target.minute)
+        .abs();
+    return math.min(delta, 1440 - delta);
+  }
+
   final present = <String>{?pairedWith};
   final meals = <(DateTime, String), Map<String, DateTime>>{};
   final latest = <String, DateTime>{};
@@ -24,13 +31,21 @@ List<RankedFood> rankFoods(
       if (entry.meal == meal) present.add(entry.barcode);
       continue;
     }
-    (meals[(date, entry.meal)] ??= {}).putIfAbsent(entry.barcode, () => t);
+    final slot = meals[(date, entry.meal)] ??= {};
+    final previous = slot[entry.barcode];
+    if (previous == null || distance(t) < distance(previous)) {
+      slot[entry.barcode] = t;
+    }
   }
   final stats = <String, _Pattern>{};
   final anchors = pairedWith == null ? present : {pairedWith};
   final anchorCounts = <String, int>{};
   for (final slot in meals.entries) {
-    final matches = slot.value.keys.where(anchors.contains).toList();
+    final matches = [
+      for (final item in slot.value.entries)
+        if (anchors.contains(item.key) && distance(item.value) < windowMinutes)
+          item.key,
+    ];
     for (final a in matches) {
       anchorCounts[a] = (anchorCounts[a] ?? 0) + 1;
     }
@@ -39,10 +54,9 @@ List<RankedFood> rankFoods(
       s.count++;
       if (slot.key.$2 == meal) s.sameMeal++;
       if (e.value.weekday == target.weekday) s.sameDay++;
-      final minutes =
-          ((e.value.hour - target.hour) * 60 + e.value.minute - target.minute)
-              .abs();
-      if (math.min(minutes, 1440 - minutes) <= 90) s.nearTime++;
+      final minutes = distance(e.value);
+      if (minutes >= windowMinutes) continue;
+      s.timeWeight += 1 - minutes / windowMinutes;
       if (!present.contains(e.key)) {
         for (final a in matches) {
           s.pairs[a] = (s.pairs[a] ?? 0) + 1;
@@ -53,7 +67,11 @@ List<RankedFood> rankFoods(
   final ranked = <RankedFood>[];
   for (final e in latest.entries) {
     final s = stats[e.key];
-    // Logarithmic frequency prevents daily staples from dominating forever.
+    // A product logged only on the selected day has no learned pattern.
+    final affinity = s == null
+        ? 1 - distance(e.value) / windowMinutes
+        : s.timeWeight / s.count;
+    if (affinity <= 0) continue;
     final age = history.first.time.difference(e.value).inMinutes.abs() / 1440;
     var score = 4 / (1 + age / 7);
     var companion = false;
@@ -61,9 +79,7 @@ List<RankedFood> rankFoods(
       final confidence = math.min(1.0, (s.count - 1) / 4);
       score +=
           math.log(s.count) * .85 +
-          confidence *
-              (2 * s.sameMeal + 2 * s.nearTime + 1.5 * s.sameDay) /
-              s.count;
+          confidence * (2 * s.sameMeal + 1.5 * s.sameDay) / s.count;
       var best = 0.0;
       for (final pair in s.pairs.entries) {
         final share = pair.value / anchorCounts[pair.key]!;
@@ -74,6 +90,9 @@ List<RankedFood> rankFoods(
       }
       score += best * 8;
     }
+    // Scale frequency, recency and pairing together so a morning staple
+    // cannot outrank habitual evening foods on frequency alone.
+    score *= affinity;
     if (present.contains(e.key)) score -= 3;
     ranked.add((barcode: e.key, score: score, companion: companion));
   }
@@ -87,6 +106,7 @@ List<RankedFood> rankFoods(
 }
 
 class _Pattern {
-  int count = 0, sameMeal = 0, sameDay = 0, nearTime = 0;
+  int count = 0, sameMeal = 0, sameDay = 0;
+  double timeWeight = 0;
   final pairs = <String, int>{};
 }

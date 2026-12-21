@@ -15,7 +15,7 @@ After updating, check the exercise catalog, plans, photos and an earlier day’s
 In Diary, scroll to Wellbeing and add a symptom with a start time and a note. Leave it ongoing, edit it, tap End now and try Undo. Check that the time and status agree in the diary and history. Add an entry for a past day, then filter the history by type and swipe between periods.
 
 5. Supplements
-Open Nutrition > Supplement Tracker. Find a supplement, add it to My stack and choose specific weekdays or an interval. Check which days it appears in Diary. Log an intake, change the schedule and verify that the earlier amount and unit stay intact. Try logging a caffeinated drink and a separate caffeine entry, then delete only the drink. The separate entry should remain.
+Open Nutrition > Supplement Tracker. Find a supplement, add it to My stack and choose specific weekdays. Check which days it appears in Diary. Clear all days and try logging an intake on demand. Log an intake, change the schedule and verify that the earlier amount and unit stay intact. Try logging a caffeinated drink and a separate caffeine entry, then delete only the drink. The separate entry should remain.
 
 6. Food and drinks
 Log a drink using a preset, change the amount and compare the preview with the saved totals. Log a food twice and check that the second entry starts with your last portion. Try a barcode or a custom drink too.

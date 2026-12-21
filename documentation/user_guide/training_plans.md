@@ -6,9 +6,13 @@ The built-in AI assistant can prepare a new plan or a revision from your saved r
 
 ## Use a curated template
 
-Open **Workout** and choose **Discover templates** to browse the bundled training plan and routines. Open an item to inspect its exercises and prescribed sets before saving it. Saving a plan creates your own inactive plan and copies its routines. Open **Saved plans** to edit or activate it. A saved routine appears with your routines, where you can edit it or start a workout.
+Open **Workout** > **Discover templates**. The offline library includes seven plans for two to six training days a week and 23 standalone routines by Train Libre developer rfivesix. Options include full-body training, a dumbbell home program, upper/lower splits and push/pull/legs. The five-day **Arnold / Upper Lower** template is the developer’s own training plan.
 
-The bundled collection is available offline. Your saved copies can be edited independently, and a full backup includes their source information.
+1. Filter by type, difficulty or equipment. Open a template to preview the schedule, exercises and sets. Expand a routine in a plan to check its targets, rest periods and any coaching notes.
+2. Choose **Save routine** to add an editable routine to [your routines](workout_routines.md), or **Save plan** to copy the plan and its routines.
+3. After saving a plan, choose **Activate now** to start using it and pause any active plan. Choose **Not now** to leave the copy inactive. You can activate it later from **Saved plans**.
+
+Editing a saved copy leaves the original template available. Full backups keep the source information. Template titles and coaching text may appear in English.
 
 ## Create a plan
 
@@ -35,6 +39,10 @@ For a past planned workout, the app asks you to confirm **Make up this past plan
 Choose **Rest** for a day while creating or editing the schedule. Rest days appear in the plan but do not have a workout to start or skip.
 
 To edit a plan, open **Manage plan** and choose **Edit**. When saving an edit, choose whether it takes effect **Today** or at the **Next cycle**. The plan keeps past session instructions as they were when those sessions were planned. If you edit a routine from a plan day, you can choose **Change routine only** or **Update plan too**.
+
+## Delete a training plan
+
+Open the plan menu and choose **Delete plan**. Keep the routines by leaving **Permanently delete associated routines** unchecked. If you select it, review the listed routines before tapping **Delete permanently**. Routines used in other plans are kept. Deleting the plan preserves completed sessions and workout history. To pause a plan you want to resume later, choose **Deactivate** instead.
 
 ## Set workout reminders
 

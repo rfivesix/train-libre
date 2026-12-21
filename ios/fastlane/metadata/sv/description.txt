@@ -17,7 +17,7 @@ VALFRIA AI-FUNKTIONER
 • På enheter som stöds kan Apple Intelligence analysera måltider på enheten. Du kan också ansluta en AI-leverantör med din egen API-nyckel.
 
 INTEGRITET OCH HÄLSA
-• Ingen reklam och inget konto krävs. Valfri användningsstatistik är avstängd som standard.
+• Ingen reklam och inget konto krävs. Valfri användningsstatistik är avstängd som standard. Om du aktiverar den kan den omfatta träningspassens längd och antalet mat- och viktregistreringar.
 • Synkronisera näringsdata med Apple Health om du vill. Steg, sömn och puls kan användas med ditt samtycke.
 
 Train Libre är inte en medicinsk app. Information om återhämtning, sömn och hälsovärden är avsedd för personlig träningsöversikt och ersätter inte medicinsk rådgivning.

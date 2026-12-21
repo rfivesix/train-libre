@@ -25,7 +25,6 @@ import 'meal_screen.dart';
 import 'scanner_screen.dart';
 import 'ai_meal_capture_screen.dart';
 import '../../../util/design_constants.dart';
-import '../../../widgets/common/bottom_content_spacer.dart';
 import '../../../widgets/common/card_morph_route.dart';
 import '../../app/presentation/widgets/glass_bottom_menu.dart';
 import '../../../widgets/common/glass_fab.dart';
@@ -104,7 +103,7 @@ MealCardNutritionTotals calculateMealCardNutritionTotals({
 
 /// A comprehensive screen for searching and adding food items to the nutrition diary.
 ///
-/// Features multiple tabs for catalog search, recently used items, favorites,
+/// Features multiple tabs for catalog search with suggestions, favorites,
 /// and pre-defined meals. Supports barcode scanning and creating custom food items.
 class AddFoodScreen extends StatefulWidget {
   /// The index of the tab to display initially.
@@ -149,8 +148,8 @@ class _AddFoodScreenState extends State<AddFoodScreen>
   List<FoodItem> _favoriteFoodItems = [];
   bool _isLoadingFavorites = true;
 
-  List<FoodItem> _recentFoodItems = [];
-  bool _isLoadingRecent = true;
+  List<FoodItem> _suggestions = [];
+  bool _loadingSuggestions = true;
 
   List<FoodItem> _customFoodItems = [];
   bool _isLoadingCustomFoods = false;
@@ -173,7 +172,7 @@ class _AddFoodScreenState extends State<AddFoodScreen>
   final Map<int, List<Map<String, dynamic>>> _mealItemsCache = {};
   final Map<int, Future<MealCardNutritionTotals>> _mealTotalsFutureCache = {};
   bool _isLoadingMeals = true;
-  int _currentTab = 0; // 0=catalog, 1=recent, 2=favorites, 3=meals
+  int _currentTab = 0; // 0=catalog, 1=favorites, 2=meals
   final bool _suspendFab = false;
   bool _isFabHidden = false;
   static const double _bottomPadding = 100.0;
@@ -399,7 +398,7 @@ class _AddFoodScreenState extends State<AddFoodScreen>
       ),
     );
     _tabController = TabController(
-      length: 4,
+      length: 3,
       vsync: this,
       initialIndex: widget.initialTab,
     );
@@ -430,7 +429,7 @@ class _AddFoodScreenState extends State<AddFoodScreen>
     });
 
     _loadFavorites();
-    _loadRecentItems();
+    _loadSuggestions();
     _loadCustomFoods();
     _baseSearchCtrl.addListener(
       () => _onBaseSearchChanged(_baseSearchCtrl.text),
@@ -471,6 +470,9 @@ class _AddFoodScreenState extends State<AddFoodScreen>
     final l10n = AppLocalizations.of(context)!;
     if (enteredKeyword.trim().isEmpty) {
       setState(() {
+        _selectedCategoryKey = null;
+        _selectedCategory = null;
+        _categoryFilterOriginQuery = '';
         _foundFoodItems = [];
         _isLoadingSearch = false;
         _searchInitialText = l10n.searchInitialHint;
@@ -515,7 +517,7 @@ class _AddFoodScreenState extends State<AddFoodScreen>
           _searchController.clear();
           _runFilter('');
           _loadFavorites();
-          _loadRecentItems();
+          _loadSuggestions();
           _loadCustomFoods();
         });
   }
@@ -533,20 +535,21 @@ class _AddFoodScreenState extends State<AddFoodScreen>
     }
   }
 
-  Future<void> _loadRecentItems() async {
+  Future<void> _loadSuggestions() async {
     setState(() {
-      _isLoadingRecent = true;
+      _loadingSuggestions = true;
     });
+    final target = (widget.initialDate ?? DateTime.now()).withCurrentTime;
     final results = await ProductLocalDataSource.instance.getRelevantProducts(
-      target: (widget.initialDate ?? DateTime.now()).withCurrentTime,
+      target: target,
       meal:
           widget.initialMealType ??
-          MealTypeTimeExtension.fromCurrentTime().toMealTypeKey,
+          MealTypeTimeExtension.fromDateTime(target).toMealTypeKey,
     );
     if (mounted) {
       setState(() {
-        _recentFoodItems = results;
-        _isLoadingRecent = false;
+        _suggestions = results;
+        _loadingSuggestions = false;
       });
     }
   }
@@ -624,7 +627,7 @@ class _AddFoodScreenState extends State<AddFoodScreen>
     String fabLabel;
     if (_suspendFab) {
       fabLabel = '';
-    } else if (_currentTab == 3) {
+    } else if (_currentTab == 2) {
       fabLabel = l10n.mealsCreate;
     } else {
       fabLabel = l10n.fabCreateOwnFood;
@@ -673,7 +676,6 @@ class _AddFoodScreenState extends State<AddFoodScreen>
                       ),
                       tabs: [
                         Tab(text: l10n.tabCatalogSearch),
-                        Tab(text: l10n.tabRecent),
                         Tab(text: l10n.tabFavorites),
                         Tab(text: l10n.tabMeals),
                       ],
@@ -686,7 +688,6 @@ class _AddFoodScreenState extends State<AddFoodScreen>
                   controller: _tabController,
                   children: [
                     _buildCatalogSearchTab(l10n),
-                    _buildRecentTab(l10n),
                     _buildFavoritesTab(l10n),
                     _buildMealsTab(l10n),
                   ],
@@ -728,7 +729,7 @@ class _AddFoodScreenState extends State<AddFoodScreen>
                     return GlassFab(
                       label: fabLabel,
                       onPressed: () {
-                        if (_currentTab == 3) {
+                        if (_currentTab == 2) {
                           _createMealAndOpenEditor(
                             l10n,
                             sourceContext: fabCtx,
@@ -791,43 +792,6 @@ class _AddFoodScreenState extends State<AddFoodScreen>
             ),
           ),
         ),
-        // const BottomContentSpacer(),
-      ],
-    );
-  }
-
-  Widget _buildRecentTab(AppLocalizations l10n) {
-    if (_isLoadingRecent) {
-      return const Center(child: CircularProgressIndicator());
-    }
-    if (_recentFoodItems.isEmpty) {
-      return ColdStartEmptyState(
-        icon: LucideIcons.sparkles,
-        title: l10n.nothingTrackedYet,
-        subtitle: l10n.recentEmptyState,
-        callToAction: '',
-        showArrow: false,
-      );
-    }
-    return Column(
-      children: [
-        Expanded(
-          child: MediaQuery.removePadding(
-            context: context,
-            removeTop: true,
-            child: AppScrollbar(
-              builder: (context, scrollController) => ListView.builder(
-                controller: scrollController,
-                scrollCacheExtent: const ScrollCacheExtent.pixels(1500.0),
-                padding: _resultsPadding,
-                itemCount: _recentFoodItems.length,
-                itemBuilder: (context, index) =>
-                    _buildFoodListItem(_recentFoodItems[index]),
-              ),
-            ),
-          ),
-        ),
-        //const BottomContentSpacer(),
       ],
     );
   }
@@ -848,7 +812,7 @@ class _AddFoodScreenState extends State<AddFoodScreen>
           Navigator.of(context).pop(result);
         } else {
           _loadFavorites();
-          _loadRecentItems();
+          _loadSuggestions();
         }
       },
     );
@@ -1138,99 +1102,130 @@ class _AddFoodScreenState extends State<AddFoodScreen>
       );
     }
 
-    // CASE A: No query -> categories/accordion from Base DB (existing logic)
-
     final String q = _searchController.text.trim();
     if (q.isEmpty && _selectedCategoryKey == null) {
+      final showCategories = !_loadingSuggestions && _suggestions.isEmpty;
+      final count = showCategories
+          ? _baseCategories.length
+          : _suggestions.length;
       return Column(
         children: [
           searchRow,
           const SizedBox(height: DesignConstants.spacingS),
-          if (_baseCategories.isEmpty)
-            const LinearProgressIndicator(minHeight: 2),
+          if (_loadingSuggestions) const LinearProgressIndicator(minHeight: 2),
           Expanded(
             child: RefreshIndicator(
               onRefresh: () async {
                 _catItems.clear();
-                await _loadBaseCategories();
-                await _loadCustomFoods();
+                await Future.wait([
+                  _loadSuggestions(),
+                  _loadBaseCategories(),
+                  _loadCustomFoods(),
+                ]);
               },
-              child: ListView.builder(
-                scrollCacheExtent: const ScrollCacheExtent.pixels(1500.0),
-                padding: const EdgeInsets.only(bottom: _bottomPadding),
-                itemCount: _baseCategories.length + 2,
-                itemBuilder: (context, idx) {
-                  if (idx == 0) {
-                    return Theme(
-                      data: Theme.of(context)
-                          .copyWith(dividerColor: Colors.transparent),
-                      child: ExpansionTile(
-                        leading: const Text(
-                          '🍳',
-                          style: TextStyle(fontSize: 20),
-                        ),
-                        title: Text(l10n.customFoodsTitle),
-                        initiallyExpanded: false,
-                        children: [
-                          if (_isLoadingCustomFoods)
-                            const Padding(
-                              padding: EdgeInsets.symmetric(
-                                vertical: DesignConstants.spacingM,
-                              ),
-                              child: Center(child: CircularProgressIndicator()),
-                            )
-                          else if (_customFoodItems.isEmpty)
-                            Padding(
-                              padding: const EdgeInsets.symmetric(
-                                vertical: DesignConstants.spacingM,
-                              ),
-                              child: Center(child: Text(l10n.emptyCategory)),
-                            )
-                          else
-                            ListView.builder(
-                              shrinkWrap: true,
-                              physics: const NeverScrollableScrollPhysics(),
-                              padding: DesignConstants.cardPadding.copyWith(
-                                top: 0,
-                              ),
-                              itemCount: _customFoodItems.length,
-                              itemBuilder: (context, i) =>
-                                  _buildFoodListItem(_customFoodItems[i]),
-                            ),
-                        ],
-                      ),
-                    );
-                  }
+              child: MediaQuery.removePadding(
+                context: context,
+                removeTop: true,
+                child: AppScrollbar(
+                  builder: (context, controller) => ListView.builder(
+                    controller: controller,
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    scrollCacheExtent: const ScrollCacheExtent.pixels(1500.0),
+                    padding: const EdgeInsets.only(bottom: _bottomPadding),
+                    itemCount: count + 1,
+                    itemBuilder: (context, idx) {
+                      if (idx == 0) {
+                        return Theme(
+                          data: Theme.of(context)
+                              .copyWith(dividerColor: Colors.transparent),
+                          child: ExpansionTile(
+                            tilePadding: showCategories
+                                ? null
+                                : const EdgeInsetsDirectional.only(
+                                    start:
+                                        2 * DesignConstants.cardPaddingInternal,
+                                    end: DesignConstants.cardPaddingInternal,
+                                  ),
+                            leading: showCategories
+                                ? const Text(
+                                    '🍳',
+                                    style: TextStyle(fontSize: 20),
+                                  )
+                                : null,
+                            title: Text(l10n.customFoodsTitle),
+                            initiallyExpanded: false,
+                            children: [
+                              if (_isLoadingCustomFoods)
+                                const Padding(
+                                  padding: EdgeInsets.symmetric(
+                                    vertical: DesignConstants.spacingM,
+                                  ),
+                                  child: Center(
+                                    child: CircularProgressIndicator(),
+                                  ),
+                                )
+                              else if (_customFoodItems.isEmpty)
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: DesignConstants.spacingM,
+                                  ),
+                                  child: Center(
+                                    child: Text(l10n.emptyCategory),
+                                  ),
+                                )
+                              else
+                                ListView.builder(
+                                  shrinkWrap: true,
+                                  physics: const NeverScrollableScrollPhysics(),
+                                  padding: DesignConstants.cardPadding.copyWith(
+                                    top: 0,
+                                  ),
+                                  itemCount: _customFoodItems.length,
+                                  itemBuilder: (context, i) =>
+                                      _buildFoodListItem(_customFoodItems[i]),
+                                ),
+                            ],
+                          ),
+                        );
+                      }
 
-                  if (idx == _baseCategories.length + 1) {
-                    // Extra room for the floating "Custom Food" button, which
-                    // otherwise covers the last category row.
-                    return const BottomContentSpacer(extra: 72);
-                  }
+                      if (!showCategories) {
+                        return Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: DesignConstants.cardPaddingInternal,
+                          ),
+                          child: _buildFoodListItem(_suggestions[idx - 1]),
+                        );
+                      }
 
-                  final cat = _baseCategories[idx - 1];
-                  final key = cat['key'] as String;
-                  final emoji = (cat['emoji'] as String?)?.trim();
-                  final themeService = Provider.of<ThemeService>(context);
-                  final baseFoodLang =
-                      BaseFoodLanguageService.resolveLanguageCode(
-                        choice: themeService.baseFoodLanguage,
-                        context: context,
+                      final cat = _baseCategories[idx - 1];
+                      final key = cat['key'] as String;
+                      final emoji = (cat['emoji'] as String?)?.trim();
+                      final themeService = Provider.of<ThemeService>(context);
+                      final baseFoodLang =
+                          BaseFoodLanguageService.resolveLanguageCode(
+                            choice: themeService.baseFoodLanguage,
+                            context: context,
+                          );
+                      final title = _resolveBaseCategoryTitle(
+                        cat,
+                        baseFoodLang,
                       );
-                  final title = _resolveBaseCategoryTitle(cat, baseFoodLang);
 
-                  return CatalogCategoryTile(
-                    categoryKey: key,
-                    title: title,
-                    emoji: emoji,
-                    isLoading: _loadingCats.contains(key),
-                    items: _catItems[key],
-                    onExpansionChanged: (expanded) {
-                      if (expanded) _loadCategoryItems(key);
+                      return CatalogCategoryTile(
+                        categoryKey: key,
+                        title: title,
+                        emoji: emoji,
+                        isLoading: _loadingCats.contains(key),
+                        items: _catItems[key],
+                        onExpansionChanged: (expanded) {
+                          if (expanded) _loadCategoryItems(key);
+                        },
+                        itemTileBuilder: _buildFoodListItem,
+                      );
                     },
-                    itemTileBuilder: _buildFoodListItem,
-                  );
-                },
+                  ),
+                ),
               ),
             ),
           ),

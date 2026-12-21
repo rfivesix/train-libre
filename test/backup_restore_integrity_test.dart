@@ -176,6 +176,60 @@ void main() {
       }
       expect(remaining, isEmpty);
     });
+    test('restore clears stale translations and retains catalog translations', () async {
+      final payload = await backupManager.generateBackupPayloadForTesting();
+      await db.customStatement('PRAGMA foreign_keys = OFF');
+      await db.customStatement(
+        "INSERT INTO exercises(id,is_custom) VALUES ('catalog',0),('custom',1)",
+      );
+      await db.customStatement('''
+        INSERT INTO exercise_translations(id,exercise_id,language_code,name)
+        VALUES ('1','catalog','de','A'),('2','custom','de','B'),('3','missing','de','C')
+      ''');
+      await db.customStatement('PRAGMA foreign_keys = ON');
+
+      expect(
+        await backupManager.importBackupPayloadForTesting(payload),
+        isTrue,
+      );
+      final translations = await db
+          .customSelect('SELECT exercise_id FROM exercise_translations')
+          .get();
+      expect(translations.single.read<String>('exercise_id'), 'catalog');
+      expect(await db.customSelect('PRAGMA foreign_key_check').get(), isEmpty);
+    });
+
+    test('legacy restore removes attachments without a message', () async {
+      final payload = await backupManager.generateBackupPayloadForTesting();
+      payload.remove('assistant_conversations');
+      await db.customStatement('PRAGMA foreign_keys = OFF');
+      await db.customStatement('''
+        INSERT INTO assistant_message_attachments(id,message_id,file_path,mime_type,created_at)
+        VALUES ('a','missing','a.jpg','image/jpeg','2026-01-01')
+      ''');
+      await db.customStatement('PRAGMA foreign_keys = ON');
+      expect(
+        await backupManager.importBackupPayloadForTesting(payload),
+        isTrue,
+      );
+      expect(await db.customSelect('PRAGMA foreign_key_check').get(), isEmpty);
+    });
+
+    test('only encrypted backups request a password', () async {
+      final file = File(p.join(tempSupportDir.path, 'backup.json'));
+      var prompts = 0;
+      Future<bool> restore() => backupManager.importFullBackupAuto(
+        file.path,
+        onPassphraseRequired: () => prompts++,
+      );
+      await file.writeAsString('invalid JSON');
+      expect(await restore(), isFalse);
+      expect(prompts, 0);
+      await file.writeAsString(jsonEncode({'enc': 'encrypted'}));
+      expect(await restore(), isFalse);
+      expect(prompts, 1);
+    });
+
     test('restore different backup with workout notes on device', () async {
       final payload = await backupManager.generateBackupPayloadForTesting();
       await db.customStatement(

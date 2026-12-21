@@ -1177,10 +1177,13 @@ class AppDatabase extends _$AppDatabase {
   /// Called before committing a restore while constraints are still disabled.
   Future<void> checkRestoredReferences() async {
     final broken = await customSelect(
-      'SELECT 1 FROM pragma_foreign_key_check LIMIT 1',
+      'SELECT "table", parent FROM pragma_foreign_key_check LIMIT 1',
     ).getSingleOrNull();
     if (broken != null) {
-      throw StateError('The restored database contains orphaned records.');
+      throw StateError(
+        'The restored database contains orphaned records in '
+        '${broken.read<String>("table")} referencing ${broken.read<String>("parent")}.',
+      );
     }
   }
 

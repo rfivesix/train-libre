@@ -4,7 +4,7 @@ Track workouts, meals, calories, bodyweight and recovery in one app, with option
 
 WHY TRAIN LIBRE IS DIFFERENT:
 • Offline-first: Log workouts and meals without an account or internet connection. Your data stays on your device.
-• Privacy by design: No ads, ad trackers, session recording, user profiles or data selling. Optional usage statistics are off by default and never include health data.
+• Privacy by design: No ads, ad trackers, session recording, user profiles or data selling. Optional usage statistics are off by default. If enabled, they can include workout duration and counts of food and weight entries.
 • Structured strength training: Train for progressive overload and keep precise records, without gamification or social feeds.
 • Clear insights: Follow longer-term changes in your training, nutrition and recovery with straightforward analytics.
 
