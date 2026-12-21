@@ -136,6 +136,7 @@
 <li><a href="../workout-history/index.html" class="sidebar-link">Review workout history</a></li>
 <li><a href="../training-plans/index.html" class="sidebar-link">Create and follow a training plan</a></li>
 <li><a href="index.html" class="sidebar-link active" aria-current="page">Log food and review calories and macronutrients</a></li>
+<li><a href="../wellbeing-diary/index.html" class="sidebar-link">Record wellbeing and symptoms</a></li>
 <li><a href="../food-catalogs/index.html" class="sidebar-link">Choose food catalog settings</a></li>
 <li><a href="../saved-meals/index.html" class="sidebar-link">Create and reuse recipes</a></li>
 <li><a href="../ai-meal-capture/index.html" class="sidebar-link">Configure and use AI Meal Capture</a></li>
@@ -179,12 +180,16 @@
 <p>Add foods to your Diary, choose the amount and meal, and check how the logged calories and macros compare with your daily targets.</p>
 <h2 id="add-a-food" class="doc-h2">Add a food<a href="#add-a-food" class="header-anchor" aria-label="Link to section">#</a></h2>
 <ol class="doc-list">
-<li>In <strong>Diary</strong>, tap the floating <strong>+</strong> button and choose <strong>Food</strong> (or tap <strong>+</strong> inside any meal card). This opens the food search screen (<code>AddFoodScreen</code>). If you are adding food within a meal section, that meal is preselected.</li>
-<li>In the food search screen, use <strong>Catalog Search</strong> (or the <strong>Favorites</strong> and <strong>Custom Foods</strong> tabs) to find or enter the item. For packaged foods, tap the barcode scanner icon in the search bar. The Catalog depends on the food database being available; if it has not been installed, follow the download prompt on the screen.</li>
-<li>Select the food. In the quantity sheet, enter the amount in grams, choose <strong>Breakfast</strong>, <strong>Lunch</strong>, <strong>Dinner</strong>, or <strong>Snack</strong>, and check the date and time. The amount starts with the product’s portion when available, otherwise 100 g.</li>
-<li>Tap <strong>Add</strong>. The food appears in the selected meal in <strong>Diary</strong>, and its nutrients contribute to that day’s totals.</li>
+<li>In <strong>Diary</strong>, tap the floating <strong>+</strong> button and choose <strong>Food</strong> (or tap <strong>+</strong> inside any meal card). If you are adding food within a meal section, that meal is preselected.</li>
+<li>Open <strong>Catalog</strong> for suggestions based on your diary, or search by name. Expand <strong>Custom Foods</strong> at the top to browse your own entries. Tap a matching base-food category in the search results to filter the list. Tap it again to remove the filter. You can also use <strong>Favorites</strong> or the barcode scanner. See <a href="../food-catalogs/index.html">food catalog settings</a> to install or update a catalog.</li>
+<li>Select the food and check the amount. Train Libre suggests your last portion for that product when available. Choose a portion, adjust it with <strong>−</strong> or <strong>+</strong>, or type an amount in grams or milliliters. Choose <strong>Breakfast</strong>, <strong>Lunch</strong>, <strong>Dinner</strong>, or <strong>Snack</strong> and check the date and time.</li>
+<li>Check the preview of calories, protein, carbohydrates and fat as you adjust the amount. Tap <strong>Add</strong> with the calorie total to save the entry to the selected meal.</li>
 </ol>
 <p>The app calculates logged nutrition from the selected food’s database values and the quantity you enter. Catalog values are commonly given per 100 g, so check the food and portion before saving. For a liquid, the amount is in milliliters; the <strong>Add to water intake</strong> option can also record its volume, with sugar and caffeine fields when applicable.</p>
+<h2 id="use-suggestions-from-your-diary" class="doc-h2">Use suggestions from your diary<a href="#use-suggestions-from-your-diary" class="header-anchor" aria-label="Link to section">#</a></h2>
+<p>With the search field empty, <strong>Catalog</strong> shows foods you usually log around this time. If you only log coffee in the morning, it stays out of late-night suggestions. Foods logged near midnight can appear on either side of midnight. Meal type, weekday, frequency and common combinations also influence the order.</p>
+<p>Clear your search to return to suggestions. If there are no matches for this time, you can browse available food categories. Search and <strong>Favorites</strong> stay available at any hour.</p>
+<p>If you often log oats with yogurt, adding oats may bring up <strong>Often paired with</strong> and a suggestion for yogurt. Tap <strong>View</strong> to check the second portion, then tap <strong>Add</strong> to save it to the same meal. You can also ignore the suggestion. Nothing else is added automatically.</p>
 <h2 id="log-macros-without-a-catalog-food" class="doc-h2">Log macros without a catalog food<a href="#log-macros-without-a-catalog-food" class="header-anchor" aria-label="Link to section">#</a></h2>
 <ol class="doc-list">
 <li>Open food search and tap <strong>Macros</strong>. Enter a name if useful.</li>
@@ -193,7 +198,7 @@
 <li>Check the date and meal and save. The entry contributes to Diary totals without creating a catalog food or favorite. Open it in the Diary to review or edit it; a linked drink and macro entry are connected when deleted.</li>
 </ol>
 <h2 id="create-a-custom-food" class="doc-h2">Create a custom food<a href="#create-a-custom-food" class="header-anchor" aria-label="Link to section">#</a></h2>
-<p>If you cannot find an item, switch to the <strong>Custom Foods</strong> tab and tap <strong>Create Food</strong>. Enter its name and nutrient values, then save it. Nutrient fields are recorded per 100 g; use the package label to enter comparable values. You can also use the calorie calculation control to derive calories from protein, carbohydrates, and fat. Custom food values affect new logs; editing the custom food does not change historical logs.</p>
+<p>If you cannot find an item, open <strong>Catalog</strong> and tap <strong>Create Food</strong>. Enter its name and nutrient values, then save it. Nutrient fields are recorded per 100 g; use the package label to enter comparable values. You can also use the calorie calculation control to derive calories from protein, carbohydrates, and fat. Custom food values affect new logs; editing the custom food does not change historical logs.</p>
 <h2 id="read-your-daily-totals" class="doc-h2">Read your daily totals<a href="#read-your-daily-totals" class="header-anchor" aria-label="Link to section">#</a></h2>
 <p>The <strong>At a Glance</strong> summary cards in <strong>Diary</strong> (labeled <strong>AUF EINEN BLICK</strong> in the German UI) show progress bars for <strong>Calories</strong>, <strong>Protein</strong>, <strong>Carbs</strong>, and <strong>Fat</strong> against your daily targets. It also shows water and an optional extra nutrient (fiber, sugar, or salt, configurable in Settings). These totals summarize the selected day. Calories and macros are calculated from foods logged for that day; a missing item or incorrect quantity changes the totals.</p>
 <p>Targets are managed separately from food entries. To understand how Train Libre derives calorie and macro recommendations, see <a href="../../features/bayesian-tdee-estimator/index.html">Bayesian TDEE Estimator</a> and <a href="../../features/macro-distribution/index.html">Macronutrient Distribution</a>. Recommendations do not automatically replace your active targets. For capture options such as meal photos, voice, and barcode behavior, see <a href="../../features/meal-capture-pipeline/index.html">Meal Capture Pipeline</a>.</p>
@@ -201,13 +206,14 @@
 
         <nav class="docs-pager" aria-label="Documentation navigation">
 <a href="../training-plans/index.html" class="pager-card pager-prev"><span class="pager-label">← Previous</span><span class="pager-title">Create and follow a training plan</span></a>
-<a href="../food-catalogs/index.html" class="pager-card pager-next"><span class="pager-label">Next →</span><span class="pager-title">Choose food catalog settings</span></a>
+<a href="../wellbeing-diary/index.html" class="pager-card pager-next"><span class="pager-label">Next →</span><span class="pager-title">Record wellbeing and symptoms</span></a>
 </nav>
       </main>
 
       <!-- Right Table of Contents -->
       <aside class="docs-toc" aria-label="Table of contents"><div class="toc-sticky-box"><div class="toc-heading">On this page</div><ul class="toc-list">
 <li class="toc-item toc-item-l2"><a href="#add-a-food">Add a food</a></li>
+<li class="toc-item toc-item-l2"><a href="#use-suggestions-from-your-diary">Use suggestions from your diary</a></li>
 <li class="toc-item toc-item-l2"><a href="#log-macros-without-a-catalog-food">Log macros without a catalog food</a></li>
 <li class="toc-item toc-item-l2"><a href="#create-a-custom-food">Create a custom food</a></li>
 <li class="toc-item toc-item-l2"><a href="#read-your-daily-totals">Read your daily totals</a></li>

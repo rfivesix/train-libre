@@ -8,7 +8,7 @@
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description"
-    content="Plan training, log workouts, and track nutrition, weight goals, and recovery with Train Libre, an open-source, offline-first app. Reviewable AI meal capture. No ads or mandatory account.">
+    content="Plan workouts and track meals, weight and recovery with Train Libre. Your diary works offline, with no ads or account required.">
 
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -22,22 +22,22 @@
   <meta property="og:locale" content="en">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://trainlibre.com/">
-  <meta property="og:title" content="Train Libre — Private, offline-first fitness tracking">
-  <meta property="og:description" content="Plan training, log workouts, and track nutrition, weight goals, and recovery with Train Libre. Reviewable AI meal capture. No ads or mandatory account.">
+  <meta property="og:title" content="Train Libre | Workout and food diary">
+  <meta property="og:description" content="Plan workouts and track meals, weight and recovery with Train Libre. Your diary works offline, with no ads or account required.">
   <meta property="og:image" content="https://trainlibre.com/assets/og-image.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Train Libre — private workout and nutrition tracking">
+  <meta property="og:image:alt" content="Workout and nutrition tracking in Train Libre">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Train Libre — Private, offline-first fitness tracking">
-  <meta name="twitter:description" content="Plan training, log workouts, and track nutrition, weight goals, and recovery with Train Libre. Reviewable AI meal capture. No ads or mandatory account.">
+  <meta name="twitter:title" content="Train Libre | Workout and food diary">
+  <meta name="twitter:description" content="Plan workouts and track meals, weight and recovery with Train Libre. Your diary works offline, with no ads or account required.">
   <meta name="twitter:image" content="https://trainlibre.com/assets/og-image.png">
-  <meta name="twitter:image:alt" content="Train Libre — private workout and nutrition tracking">
+  <meta name="twitter:image:alt" content="Workout and nutrition tracking in Train Libre">
 
-  <title>Train Libre | Offline-first fitness tracking</title>
-  <link rel="stylesheet" href="style.css?v=20261103-comparison">
+  <title>Train Libre | Workout and food diary</title>
+  <link rel="stylesheet" href="style.css?v=20261219-2">
   <link rel="stylesheet" href="katex.min.css">
   <script src="theme.js"></script>
 
@@ -50,7 +50,7 @@
         "@id": "https://trainlibre.com/#website",
         "url": "https://trainlibre.com/",
         "name": "Train Libre",
-        "description": "Private, offline-first training plans, workout and nutrition tracking. No ads or mandatory account.",
+        "description": "Plan your workouts and track meals offline without ads or an account.",
         "inLanguage": "en"
       },
       {
@@ -61,7 +61,7 @@
         "image": "https://trainlibre.com/assets/og-image.png",
         "applicationCategory": "HealthApplication",
         "operatingSystem": "iOS, Android",
-        "description": "Open-source, offline-first app for training plans, workout logging, nutrition, body metrics, sleep, and recovery. No ads or mandatory account.",
+        "description": "Train Libre is open source. Plan workouts and track meals, weight, sleep and recovery offline without ads or an account.",
         "isAccessibleForFree": true,
         "offers": {
           "@type": "Offer",
@@ -105,19 +105,20 @@
         </a>
         <div class="nav-links">
           <a href="#features" data-i18n="nav_features">Features</a>
+          <a href="#training" data-i18n="nav_training">Training</a>
+          <a href="#intelligence" data-i18n="nav_guidance">AI</a>
+          <a href="#recovery" data-i18n="nav_recovery">Recovery</a>
+          <a href="#showcase" data-i18n="nav_showcase">Gallery</a>
           <a href="#comparison" data-i18n="comparison_nav">Compare</a>
-          <a href="#intelligence" data-i18n="nav_guidance">AI Guidance</a>
-          <a href="#privacy" data-i18n="nav_privacy">Privacy</a>
-          <a href="#showcase" data-i18n="nav_showcase">Showcase</a>
           <a href="./docs/">Docs</a>
           <a class="nav-priority" href="https://github.com/rfivesix/train-libre" data-link="github" target="_blank"
             rel="noreferrer">GitHub</a>
         </div>
         <div class="nav-controls">
           <div class="dropdown" id="lang-dropdown">
-            <button class="control-btn" aria-label="Switch Language" aria-expanded="false">
+            <button type="button" class="control-btn" aria-label="Switch Language" aria-expanded="false">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
+                stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="10"></circle>
                 <line x1="2" y1="12" x2="22" y2="12"></line>
                 <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
@@ -125,37 +126,40 @@
               </svg>
             </button>
             <div class="dropdown-menu">
-              <button class="dropdown-item" data-lang="en">
+              <button type="button" class="dropdown-item" data-lang="en">
                 <span>English</span>
                 <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
-                  stroke-linecap="round" stroke-linejoin="round">
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="20 6 9 17 4 12"></polyline>
                 </svg>
               </button>
-              <button class="dropdown-item" data-lang="de">
+              <button type="button" class="dropdown-item" data-lang="de">
                 <span>Deutsch</span>
                 <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
-                  stroke-linecap="round" stroke-linejoin="round">
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="20 6 9 17 4 12"></polyline>
                 </svg>
               </button>
-              <button class="dropdown-item" data-lang="fr">
+              <button type="button" class="dropdown-item" data-lang="fr">
                 <span>Français</span>
-                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
               </button>
-              <button class="dropdown-item" data-lang="it">
+              <button type="button" class="dropdown-item" data-lang="it">
                 <span>Italiano</span>
-                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
               </button>
-              <button class="dropdown-item" data-lang="ja">
+              <button type="button" class="dropdown-item" data-lang="ja">
                 <span>日本語</span>
-                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
               </button>
             </div>
           </div>
-          <button id="theme-toggle" class="control-btn" aria-label="Toggle Theme">
+          <button type="button" id="theme-toggle" class="control-btn" aria-label="Toggle Theme">
             <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round">
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="5"></circle>
               <line x1="12" y1="1" x2="12" y2="3"></line>
               <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -167,128 +171,668 @@
               <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
             </svg>
             <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round">
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+          <button type="button" id="mobile-nav-toggle" class="control-btn mobile-nav-toggle" aria-label="Open navigation menu" data-i18n-aria-label="nav_menu_open" aria-haspopup="dialog" aria-controls="mobile-nav-dialog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
             </svg>
           </button>
         </div>
       </nav>
     </header>
 
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-stage" aria-hidden="true">
-        <div class="device device-home">
-          <img width="828" height="1800" decoding="async" src="assets/screenshots/iOS/en-US/dark/iOS_dark_diary.webp"
-            alt="">
+    <dialog id="mobile-nav-dialog" class="mobile-nav-dialog" closedby="any" aria-labelledby="mobile-nav-title">
+      <div class="mobile-nav-inner">
+        <div class="mobile-nav-header">
+          <h2 id="mobile-nav-title" data-i18n="nav_menu_title">Navigation</h2>
+          <form method="dialog">
+            <button type="submit" class="control-btn" aria-label="Close navigation menu" data-i18n-aria-label="nav_menu_close">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </form>
         </div>
-        <div class="device device-workout">
-          <img width="828" height="1800" decoding="async" src="assets/screenshots/iOS/en-US/dark/iOS_dark_running_workout.webp"
-            alt="">
+        <nav class="mobile-nav-links" aria-label="Mobile navigation">
+          <a href="#features" data-i18n="nav_features">Features</a>
+          <a href="#training" data-i18n="nav_training">Training</a>
+          <a href="#intelligence" data-i18n="nav_guidance">AI</a>
+          <a href="#analytics" data-i18n="nav_analytics">Analytics</a>
+          <a href="#recovery" data-i18n="nav_recovery">Recovery</a>
+          <a href="#privacy" data-i18n="nav_privacy">Privacy</a>
+          <a href="#showcase" data-i18n="nav_showcase">Gallery</a>
+          <a href="#comparison" data-i18n="comparison_nav">Compare</a>
+          <a href="./docs/">Docs</a>
+          <a href="./about.html" data-i18n="nav_about">About</a>
+          <a href="https://github.com/rfivesix/train-libre" data-link="github" target="_blank" rel="noreferrer">GitHub</a>
+        </nav>
+      </div>
+    </dialog>
+
+    <section class="hero hero-showcase" id="top" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-content reveal">
+          <h1 id="hero-title">Train Libre</h1>
+          <p class="hero-statement" data-i18n="hero_statement">Your workout and food diary</p>
+          <p class="hero-copy" data-i18n="hero_copy">Plan your week, log each set at the gym and keep track of what you eat. It all works offline.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://apps.apple.com/de/app/train-libre/id6767055511" data-link="appstore" target="_blank"
+              rel="noreferrer">
+              <svg viewBox="0 0 384 512" fill="currentColor" width="18" height="18" aria-hidden="true">
+                <path
+                  d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z" />
+              </svg>
+              <span data-i18n="hero_cta_ios">App Store</span>
+            </a>
+            <a class="button button-primary" href="https://trainlibre.com/fdroid/repo?fingerprint=759124FF05FDCFA070EB2475D86D79614AE4F58779E391C8AE44C4EDC7A2CFB8" data-link="fdroid" target="_blank"
+              rel="noreferrer">
+              <img src="assets/fdroid-icon@3x.png" width="18" height="18" alt="" aria-hidden="true">
+              <span data-i18n="hero_cta_android_download">Android (F-Droid)</span>
+            </a>
+            <a class="button button-secondary"
+              href="http://apps.obtainium.imranr.dev/redirect.html?r=obtainium://add/https://github.com/rfivesix/train-libre/releases"
+              data-link="obtainium" target="_blank" rel="noreferrer">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="37.95 41.44 61.88 61.88" width="18" height="18" aria-hidden="true"><defs><linearGradient id="obtainium-grad" x1="76.787" y1="113.404" x2="110.685" y2="152.48" gradientUnits="userSpaceOnUse"><stop style="stop-color:#9b58dc;stop-opacity:1;" offset="0" /><stop style="stop-color:#321c92;stop-opacity:1;" offset="1" /></linearGradient></defs><g transform="translate(-30.394,-54.68)"><path style="fill:url(#obtainium-grad);" d="m 109.8808,153.22596 c -0.73146,-0.38777 -5.00657,-2.75679 -25.032416,-13.87149 -5.57273,-3.09297 -10.93823,-6.06723 -11.92332,-6.60948 -2.23728,-1.23152 -2.58105,-1.53456 -2.58105,-2.27528 0,-0.3879 0.89293,-2.87231 2.98561,-8.30689 1.64209,-4.2644 3.09426,-8.0014 3.22705,-8.30444 0.3024,-0.69008 0.78972,-1.27621 1.26573,-1.52236 0.44558,-0.23042 11.58052,-4.29685 12.14814,-4.43644 0.61355,-0.1509 1.1428,0.13977 1.45487,0.79901 0.14976,0.31638 0.77213,1.94934 1.38303,3.6288 0.6109,1.67945 1.52036,4.16275 2.02104,5.51844 1.14709,3.10604 1.18992,3.54589 0.3912,4.01771 -0.2117,0.12505 -1.58874,0.66539 -3.06009,1.20075 -1.47136,0.53536 -2.87533,1.08982 -3.11993,1.23213 -0.56422,0.32826 -0.64913,0.83523 -0.20815,1.24273 0.17523,0.16193 3.00434,1.77571 6.28691,3.58618 9.174936,5.06035 8.665596,4.83136 9.277626,4.17097 0.29987,-0.32356 5.78141,-14.266 6.09596,-15.50521 0.1344,-0.5295 0.11969,-0.60308 -0.16695,-0.83519 -0.39165,-0.31714 -0.335,-0.33071 -3.93797,0.9431 -3.56937,1.26192 -3.90926,1.28864 -4.38744,0.34488 -0.25108,-0.49556 -4.095796,-11.05481 -4.334456,-11.90432 -0.15438,-0.5495 0.0344,-1.0717 0.49701,-1.37482 0.19228,-0.12598 2.990116,-1.19935 6.217406,-2.38526 4.78924,-1.75986 6.0081,-2.15842 6.63117,-2.16837 0.8037,-0.0128 0.90917,0.0424 15.64514,8.19599 1.02104,0.56495 1.56579,1.15961 1.56579,1.70925 0,0.21814 -3.6538,9.91011 -8.11957,21.53771 -6.2982,16.39877 -8.19916,21.21114 -8.4744,21.45338 -0.46789,0.41179 -0.8512,0.39392 -1.74794,-0.0815 z" /></g></svg>
+              <span data-i18n="hero_cta_android">Android (Obtainium)</span>
+            </a>
+          </div>
+          <ul class="hero-trust-strip" aria-label="Core principles">
+            <li data-i18n="hero_trust_ads">No ads</li>
+            <li data-i18n="hero_trust_account">No account needed</li>
+            <li data-i18n="hero_trust_local">Stored on your device</li>
+            <li data-i18n="hero_trust_license">GPL-3.0</li>
+          </ul>
+          <a href="#showcase" class="hero-explore-link" data-i18n="hero_explore">View screenshots</a>
         </div>
-        <div class="device device-goals">
-          <img width="828" height="1800" decoding="async" src="assets/screenshots/iOS/en-US/dark/iOS_dark_ai.webp"
-            alt="">
+
+        <div class="hero-stage-wrap reveal delay-1">
+          <div class="hero-ambient" aria-hidden="true"></div>
+          <div class="hero-device-fan">
+            <button type="button" class="hero-phone hero-phone-left" data-lightbox-open="running_workout" aria-label="Enlarge workout in progress" data-i18n-aria-label="open_running_workout">
+              <span class="phone-screen">
+                <img width="828" height="1800" decoding="async" loading="eager" data-screenshot="running_workout" src="assets/screenshots/iOS/en-US/dark/iOS_dark_running_workout.webp" alt="Train Libre live workout screen showing Pull session sets, RPE, and rest timer.">
+              </span>
+            </button>
+            <button type="button" class="hero-phone hero-phone-center" data-lightbox-open="diary" aria-label="Enlarge diary" data-i18n-aria-label="open_diary">
+              <span class="phone-screen">
+                <img width="828" height="1800" decoding="async" loading="eager" fetchpriority="high" data-screenshot="diary" src="assets/screenshots/iOS/en-US/dark/iOS_dark_diary.webp" alt="Train Libre daily diary dashboard showing calories, macros, water, supplements, weight, and steps.">
+              </span>
+            </button>
+            <button type="button" class="hero-phone hero-phone-right" data-lightbox-open="sleep_analysis" aria-label="Enlarge sleep chart" data-i18n-aria-label="open_sleep_analysis">
+              <span class="phone-screen">
+                <img width="828" height="1800" decoding="async" loading="eager" data-screenshot="sleep_analysis" src="assets/screenshots/iOS/en-US/dark/iOS_dark_sleep_analysis.webp" alt="Train Libre sleep analysis screen with a score of 82, sleep stage timeline, and overnight heart rate.">
+              </span>
+            </button>
+          </div>
+          <p class="hero-stage-hint" data-i18n="hero_stage_hint">Select an image to enlarge it</p>
         </div>
       </div>
-
-      <div class="hero-content reveal">
-        <h1 id="hero-title">Train Libre</h1>
-        <p class="hero-statement" data-i18n="hero_statement">Own every rep, meal, calorie, and recovery signal.</p>
-        <p class="hero-copy" data-i18n="hero_copy">A private, local-first app for structured workout logging, reviewable
-          AI meal recognition,
-          adaptive calorie guidance, nutrition, hydration, measurements, sleep, pulse, and long-term progress without a
-          mandatory cloud account.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="https://apps.apple.com/de/app/train-libre/id6767055511" data-link="appstore" target="_blank"
-            rel="noreferrer">
-            <svg viewBox="0 0 384 512" fill="currentColor" width="20" height="20" style="margin-bottom: 2px;">
-              <path
-                d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z" />
-            </svg>
-            <span data-i18n="hero_cta_ios">App Store</span>
-          </a>
-          <a class="button button-primary" href="https://trainlibre.com/fdroid/repo?fingerprint=759124FF05FDCFA070EB2475D86D79614AE4F58779E391C8AE44C4EDC7A2CFB8" data-link="fdroid" target="_blank"
-            rel="noreferrer">
-            
-            <img src="assets/fdroid-icon@3x.png" width="20" height="20" alt="" aria-hidden="true" style="flex-shrink: 0;">
-            <span data-i18n="hero_cta_android_download">Download for Android</span>
-          </a>
-          <a class="button button-secondary"
-            href="http://apps.obtainium.imranr.dev/redirect.html?r=obtainium://add/https://github.com/rfivesix/train-libre/releases"
-            data-link="obtainium" target="_blank" rel="noreferrer">
-            
-            
-            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" id="svg5" xml:space="preserve" viewBox="37.95 41.44 61.88 61.88" width="20" height="20" style="flex-shrink: 0;"><defs id="defs2"><linearGradient id="linearGradient3657"><stop style="stop-color:#9b58dc;stop-opacity:1;" offset="0" id="stop3653" /><stop style="stop-color:#321c92;stop-opacity:1;" offset="1" id="stop3655" /></linearGradient><linearGradient id="linearGradient945"><stop style="stop-color:#9b58dc;stop-opacity:1;" offset="0" id="stop941" /><stop style="stop-color:#321c92;stop-opacity:1;" offset="1" id="stop943" /></linearGradient><linearGradient xlink:href="#linearGradient945" id="linearGradient947" x1="76.787094" y1="113.40435" x2="110.68458" y2="152.48038" gradientUnits="userSpaceOnUse" gradientTransform="translate(-0.04012535,0.02025786)" /><linearGradient xlink:href="#linearGradient3657" id="linearGradient3659" x1="76.787094" y1="113.40435" x2="110.68458" y2="152.48038" gradientUnits="userSpaceOnUse" gradientTransform="translate(-0.04012535,0.02025786)" /></defs><g id="layer1" transform="translate(-30.394373,-54.680428)"><path style="fill:url(#linearGradient3659);fill-opacity:1;stroke:url(#linearGradient947);stroke-width:0.139;stroke-dasharray:none" d="m 109.8808,153.22596 c -0.73146,-0.38777 -5.00657,-2.75679 -25.032416,-13.87149 -5.57273,-3.09297 -10.93823,-6.06723 -11.92332,-6.60948 -2.23728,-1.23152 -2.58105,-1.53456 -2.58105,-2.27528 0,-0.3879 0.89293,-2.87231 2.98561,-8.30689 1.64209,-4.2644 3.09426,-8.0014 3.22705,-8.30444 0.3024,-0.69008 0.78972,-1.27621 1.26573,-1.52236 0.44558,-0.23042 11.58052,-4.29685 12.14814,-4.43644 0.61355,-0.1509 1.1428,0.13977 1.45487,0.79901 0.14976,0.31638 0.77213,1.94934 1.38303,3.6288 0.6109,1.67945 1.52036,4.16275 2.02104,5.51844 1.14709,3.10604 1.18992,3.54589 0.3912,4.01771 -0.2117,0.12505 -1.58874,0.66539 -3.06009,1.20075 -1.47136,0.53536 -2.87533,1.08982 -3.11993,1.23213 -0.56422,0.32826 -0.64913,0.83523 -0.20815,1.24273 0.17523,0.16193 3.00434,1.77571 6.28691,3.58618 9.174936,5.06035 8.665596,4.83136 9.277626,4.17097 0.29987,-0.32356 5.78141,-14.266 6.09596,-15.50521 0.1344,-0.5295 0.11969,-0.60308 -0.16695,-0.83519 -0.39165,-0.31714 -0.335,-0.33071 -3.93797,0.9431 -3.56937,1.26192 -3.90926,1.28864 -4.38744,0.34488 -0.25108,-0.49556 -4.095796,-11.05481 -4.334456,-11.90432 -0.15438,-0.5495 0.0344,-1.0717 0.49701,-1.37482 0.19228,-0.12598 2.990116,-1.19935 6.217406,-2.38526 4.78924,-1.75986 6.0081,-2.15842 6.63117,-2.16837 0.8037,-0.0128 0.90917,0.0424 15.64514,8.19599 1.02104,0.56495 1.56579,1.15961 1.56579,1.70925 0,0.21814 -3.6538,9.91011 -8.11957,21.53771 -6.2982,16.39877 -8.19916,21.21114 -8.4744,21.45338 -0.46789,0.41179 -0.8512,0.39392 -1.74794,-0.0815 z" id="path239" /></g></svg>
-            <span data-i18n="hero_cta_android">Android (Obtainium)</span>
-          </a>
-        </div>
-
-      </div>
-
     </section>
 
     <main>
       <section class="section section-tight" id="features" aria-labelledby="features-title">
         <div class="reveal">
-          <span class="section-kicker" data-i18n="feat_kicker">Feature Highlights</span>
-          <h2 class="section-heading" id="features-title" data-i18n="feat_heading">Built for serious tracking without
-            the noise.</h2>
-          <p class="section-copy" data-i18n="feat_copy">Train Libre keeps the daily surface calm and the underlying data
-            rich, so you can log
-            precisely, review honestly, and understand progress over time.</p>
+          <span class="section-kicker" data-i18n="feat_kicker">Features</span>
+          <h2 class="section-heading" id="features-title" data-i18n="feat_heading">Workouts, meals and measurements</h2>
+          <p class="section-copy" data-i18n="feat_copy">Look up the weight and reps from your last session, then see how your training, meals and body measurements have changed over time.</p>
         </div>
 
         <div class="feature-grid">
           <article class="feature-card reveal delay-1" style="--feature: var(--blue); --feature-rgb: 133, 215, 244;">
-            <h3 data-i18n="f1_title">Plans and routines, tracked set by set.</h3>
-            <p data-i18n="f1_copy">Build weekly plans from routines, add rest days, and track planned sessions. Log reps, load, RIR, supersets, and rest periods set by set.</p>
-            <small data-i18n="f1_small">Plans, routines, workout history</small>
+            <h3 data-i18n="f1_title">Training plans</h3>
+            <p data-i18n="f1_copy">Build a week around your routines and rest days. Record the weight, reps and rest time for each set.</p>
+            <small data-i18n="f1_small">Supersets and optional weight suggestions</small>
             <a href="./docs/user-guide/training-plans/" class="card-link" data-i18n="learn_more">Learn more</a>
           </article>
 
           <article class="feature-card reveal delay-2" style="--feature: var(--red); --feature-rgb: 245, 83, 83;">
-            <h3 data-i18n="f2_title">Nutrition, hydration, and supplements together.</h3>
-            <p data-i18n="f2_copy">Track meals, calories, macros, fluids, caffeine, creatine, and custom supplements in
-              one local diary.
-            </p>
-            <small data-i18n="f2_small">Food, water, macros, doses</small>
+            <h3 data-i18n="f2_title">Food and drink</h3>
+            <p data-i18n="f2_copy">Log a meal and see how much protein you’ve had today. Download the food catalog to look up ingredients offline.</p>
+            <small data-i18n="f2_small">Also tracks water, caffeine and supplements</small>
+            <a href="./docs/user-guide/logging-food/" class="card-link" data-i18n="learn_more">Learn more</a>
           </article>
 
           <article class="feature-card reveal delay-3" style="--feature: var(--purple); --feature-rgb: 183, 101, 201;">
-            <h3 data-i18n="f3_title">Body data with context.</h3>
-            <p data-i18n="f3_copy">Log bodyweight and measurements, then read them beside nutrition trends and training
-              consistency.</p>
-            <small data-i18n="f3_small">Measurements, trends, goals</small>
+            <h3 data-i18n="f3_title">Weight and measurements</h3>
+            <p data-i18n="f3_copy">Set a weight goal and follow changes in your weight and measurements over weeks or months.</p>
+            <small data-i18n="f3_small">Includes waist and arm measurements</small>
+            <a href="./docs/user-guide/measurements/" class="card-link" data-i18n="learn_more">Learn more</a>
           </article>
 
           <article class="feature-card reveal delay-1" style="--feature: var(--green); --feature-rgb: 102, 200, 109;">
-            <h3 data-i18n="f4_title">Recovery, sleep, steps, and pulse insights.</h3>
-            <p data-i18n="f4_copy">Use sleep, steps, heart-rate context, and recovery views where your device data is
-              available.</p>
+            <h3 data-i18n="f4_title">Sleep and recovery</h3>
+            <p data-i18n="f4_copy">Check how long you slept and which muscles worked hardest in recent sessions.</p>
+            <small data-i18n="f4_small">Steps and heart rate from connected apps</small>
             <a href="./docs/features/muscle-recovery-model/" class="card-link" data-i18n="learn_more">Learn more</a>
-            <small data-i18n="f4_small">Training guidance, not diagnosis</small>
           </article>
 
           <article class="feature-card reveal delay-2" style="--feature: var(--accent); --feature-rgb: var(--accent-rgb);">
-            <h3 data-i18n="f5_title">Import, back up, and share your data.</h3>
-            <p data-i18n="f5_copy">Create local backups, import and export your data, and use one-way health export
-              without making the
-              cloud your source of truth.</p>
-            <small data-i18n="f5_small">Local-first control</small>
+            <h3 data-i18n="f5_title">Import and backup</h3>
+            <p data-i18n="f5_copy">Bring your workout history over from Hevy, Strong or a CSV file. Share individual plans and recipes with friends.</p>
+            <small data-i18n="f5_small">Encrypted backups</small>
+            <a href="./docs/user-guide/exporting-and-backing-up/" class="card-link" data-i18n="learn_more">Learn more</a>
           </article>
 
           <article class="feature-card reveal delay-3" style="--feature: var(--orange); --feature-rgb: 255, 155, 5;">
-            <h3 data-i18n="f6_title">AI meal recognition that stays reviewable.</h3>
-            <p data-i18n="f6_copy">Capture meals from photos or text, then review portions, food matches, warnings, and
-              locally computed
-              nutrition before saving.</p>
+            <h3 data-i18n="f6_title">Meal photos</h3>
+            <p data-i18n="f6_copy">AI suggests ingredients and amounts from a photo. You can change both before you save the meal.</p>
+            <small data-i18n="f6_small">Also accepts text and voice input</small>
             <a href="./docs/features/meal-capture-pipeline/" class="card-link" data-i18n="learn_more">Learn more</a>
-            <small data-i18n="f6_small">Photo, text, grams, review</small>
           </article>
         </div>
       </section>
 
-      <!-- APP_COMPARISON_START -->
+      <section class="spotlight-section" id="training" aria-labelledby="training-title">
+        <div class="spotlight-header reveal">
+          <div>
+            <span class="section-kicker" data-i18n="training_kicker">Training</span>
+            <h2 class="section-heading" id="training-title" data-i18n="training_heading">What’s on the plan today?</h2>
+          </div>
+          <p class="spotlight-intro" data-i18n="training_intro">Start today’s workout from your plan. Look up any of the 1,000+ exercises to see which muscles it works and check your personal best, even offline.</p>
+        </div>
+
+        <div class="triptych-grid">
+          <figure class="spotlight-figure reveal delay-1">
+            <button type="button" class="phone-frame-btn" data-lightbox-open="training_plan" aria-label="Enlarge training plan" data-i18n-aria-label="open_training_plan">
+              <span class="phone-screen">
+                <img width="828" height="1800" decoding="async" loading="lazy" data-screenshot="training_plan" src="assets/screenshots/iOS/en-US/dark/iOS_dark_training_plan.webp" alt="Weekly muscle building plan with a rest day on Thursday." data-i18n-alt="shot_training_plan_alt">
+              </span>
+            </button>
+            <figcaption>
+              <strong data-i18n="shot_training_plan_title">Training plan</strong>
+              <span data-i18n="shot_training_plan_copy">A week of push, pull and leg days</span>
+            </figcaption>
+          </figure>
+
+          <figure class="spotlight-figure reveal delay-2">
+            <button type="button" class="phone-frame-btn" data-lightbox-open="running_workout" aria-label="Enlarge workout in progress" data-i18n-aria-label="open_running_workout">
+              <span class="phone-screen">
+                <img width="828" height="1800" decoding="async" loading="lazy" data-screenshot="running_workout" src="assets/screenshots/iOS/en-US/dark/iOS_dark_running_workout.webp" alt="Pull workout showing completed sets, reps and a rest timer." data-i18n-alt="shot_running_workout_alt">
+              </span>
+            </button>
+            <figcaption>
+              <strong data-i18n="shot_running_workout_title">Workout in progress</strong>
+              <span data-i18n="shot_running_workout_copy">Sets, reps and rest times</span>
+            </figcaption>
+          </figure>
+
+          <figure class="spotlight-figure reveal delay-3">
+            <button type="button" class="phone-frame-btn" data-lightbox-open="exercise_details" aria-label="Enlarge chest press details" data-i18n-aria-label="open_exercise_details">
+              <span class="phone-screen">
+                <img width="828" height="1800" decoding="async" loading="lazy" data-screenshot="exercise_details" src="assets/screenshots/iOS/en-US/dark/iOS_dark_exercise_details.webp" alt="Chest press with highlighted muscles and personal records by rep range." data-i18n-alt="shot_exercise_details_alt">
+              </span>
+            </button>
+            <figcaption>
+              <strong data-i18n="shot_exercise_details_title">Chest press</strong>
+              <span data-i18n="shot_exercise_details_copy">Muscles worked and personal bests</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="spotlight-actions">
+          <a href="./docs/user-guide/training-plans/" class="button button-secondary button-small" data-i18n="training_docs_link">Training plans guide</a>
+          <a href="./docs/features/intelligent-workouts/" class="button button-secondary button-small" data-i18n="training_1rm_link">How we estimate your one rep max</a>
+        </div>
+      </section>
+
+      <section class="intelligence-section" id="intelligence" aria-labelledby="intelligence-title">
+        <div class="intelligence-header reveal">
+          <div>
+            <span class="section-kicker" data-i18n="intel_kicker">Optional AI</span>
+            <h2 class="section-heading" id="intelligence-title" data-i18n="intel_heading">From photo to food diary</h2>
+          </div>
+          <p class="intelligence-intro" data-i18n="intel_intro">Take a photo or describe your meal, then check the ingredients and portions before saving. In the chat, you can also ask for a workout using the equipment you have at home.</p>
+        </div>
+
+        <div class="triptych-grid ai-flow-grid">
+          <figure class="spotlight-figure reveal delay-1">
+            <span class="step-pill" data-i18n="ai_step_1">1 · Capture</span>
+            <button type="button" class="phone-frame-btn" data-lightbox-open="ai_meal_capture" aria-label="Enlarge meal photos" data-i18n-aria-label="open_ai_meal_capture">
+              <span class="phone-screen">
+                <img width="828" height="1800" decoding="async" loading="lazy" data-screenshot="ai_meal_capture" src="assets/screenshots/iOS/en-US/dark/iOS_dark_ai_meal_capture.webp" alt="Camera view with two kebab photos and options for barcode, text and voice input." data-i18n-alt="shot_ai_meal_capture_alt">
+              </span>
+            </button>
+            <figcaption>
+              <strong data-i18n="shot_ai_meal_capture_title">Meal photos</strong>
+              <span data-i18n="shot_ai_meal_capture_copy">One kebab from two angles</span>
+            </figcaption>
+          </figure>
+
+          <figure class="spotlight-figure reveal delay-2">
+            <span class="step-pill" data-i18n="ai_step_2">2 · Review</span>
+            <button type="button" class="phone-frame-btn" data-lightbox-open="ai" aria-label="Enlarge ingredient list" data-i18n-aria-label="open_ai">
+              <span class="phone-screen">
+                <img width="828" height="1800" decoding="async" loading="lazy" data-screenshot="ai" src="assets/screenshots/iOS/en-US/dark/iOS_dark_ai.webp" alt="Kebab photo with 13 suggested ingredients and an estimated 784 calories." data-i18n-alt="shot_ai_alt">
+              </span>
+            </button>
+            <figcaption>
+              <strong data-i18n="shot_ai_title">Ingredient review</strong>
+              <span data-i18n="shot_ai_copy">Suggested ingredients, portions and nutrients</span>
+            </figcaption>
+          </figure>
+
+          <figure class="spotlight-figure reveal delay-3">
+            <span class="step-pill" data-i18n="ai_step_3">3 · Chat</span>
+            <button type="button" class="phone-frame-btn" data-lightbox-open="ai_assistant" aria-label="Enlarge chat" data-i18n-aria-label="open_ai_assistant">
+              <span class="phone-screen">
+                <img width="828" height="1800" decoding="async" loading="lazy" data-screenshot="ai_assistant" src="assets/screenshots/iOS/en-US/dark/iOS_dark_ai_assistant.webp" alt="Chat suggesting a chest and triceps workout with two dumbbells." data-i18n-alt="shot_ai_assistant_alt">
+              </span>
+            </button>
+            <figcaption>
+              <strong data-i18n="shot_ai_assistant_title">Workout chat</strong>
+              <span data-i18n="shot_ai_assistant_copy">40 minutes with a pair of dumbbells</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="provider-strip reveal">
+          <div class="provider-chips">
+            <span data-i18n="ai_chip_apple">Apple Foundation Models on your device (iOS 26+)</span>
+            <span data-i18n="ai_chip_byok">Use your own key for OpenAI, Gemini, Claude, Mistral, Grok or DeepSeek</span>
+            <span data-i18n="ai_chip_local">Ollama and services that support the OpenAI API</span>
+            <span data-i18n="ai_chip_review">Review before saving</span>
+          </div>
+          <div class="spotlight-actions">
+            <a href="./docs/features/meal-capture-pipeline/" class="button button-secondary button-small" data-i18n="learn_more">Learn more</a>
+            <a href="./docs/user-guide/ai-chat/" class="button button-secondary button-small" data-i18n="ai_assistant_docs_link">How the chat works</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="spotlight-section" id="analytics" aria-labelledby="analytics-title">
+        <div class="spotlight-header reveal">
+          <div>
+            <span class="section-kicker" data-i18n="analytics_kicker">Nutrition and statistics</span>
+            <h2 class="section-heading" id="analytics-title" data-i18n="analytics_heading">How is your weight changing?</h2>
+          </div>
+          <p class="spotlight-intro" data-i18n="analytics_intro">Weight varies from day to day. The chart shows the longer trend. Once a week, you can check whether your calorie target still fits your weight goal.</p>
+        </div>
+
+        <div class="quad-grid">
+          <figure class="spotlight-figure reveal delay-1">
+            <button type="button" class="phone-frame-btn" data-lightbox-open="nutrition" aria-label="Enlarge weight goal" data-i18n-aria-label="open_nutrition">
+              <span class="phone-screen">
+                <img width="828" height="1800" decoding="async" loading="lazy" data-screenshot="nutrition" src="assets/screenshots/iOS/en-US/dark/iOS_dark_nutrition.webp" alt="Weight chart showing the starting weight and goal." data-i18n-alt="shot_nutrition_alt">
+              </span>
+            </button>
+            <figcaption>
+              <strong data-i18n="shot_nutrition_title">Weight goal</strong>
+              <span data-i18n="shot_nutrition_copy">Starting, current and target weight</span>
+            </figcaption>
+          </figure>
+
+          <figure class="spotlight-figure reveal delay-2">
+            <button type="button" class="phone-frame-btn" data-lightbox-open="weekly_goal_review" aria-label="Enlarge weekly review" data-i18n-aria-label="open_weekly_goal_review">
+              <span class="phone-screen">
+                <img width="828" height="1800" decoding="async" loading="lazy" data-screenshot="weekly_goal_review" src="assets/screenshots/iOS/en-US/dark/iOS_dark_weekly_goal_review.webp" alt="Weekly review comparing current and suggested calorie targets." data-i18n-alt="shot_weekly_goal_review_alt">
+              </span>
+            </button>
+            <figcaption>
+              <strong data-i18n="shot_weekly_goal_review_title">Weekly review</strong>
+              <span data-i18n="shot_weekly_goal_review_copy">Weight trend and suggested calorie target</span>
+            </figcaption>
+          </figure>
+
+          <figure class="spotlight-figure reveal delay-3">
+            <button type="button" class="phone-frame-btn" data-lightbox-open="statistics_dashboard" aria-label="Enlarge statistics" data-i18n-aria-label="open_statistics_dashboard">
+              <span class="phone-screen">
+                <img width="828" height="1800" decoding="async" loading="lazy" data-screenshot="statistics_dashboard" src="assets/screenshots/iOS/en-US/dark/iOS_dark_statistics_dashboard.webp" alt="Training and nutrition statistics with a chart comparing weight and calories." data-i18n-alt="shot_statistics_dashboard_alt">
+              </span>
+            </button>
+            <figcaption>
+              <strong data-i18n="shot_statistics_dashboard_title">Statistics</strong>
+              <span data-i18n="shot_statistics_dashboard_copy">Weight and calories on one chart</span>
+            </figcaption>
+          </figure>
+
+          <figure class="spotlight-figure reveal delay-1">
+            <button type="button" class="phone-frame-btn" data-lightbox-open="measurements" aria-label="Enlarge measurements" data-i18n-aria-label="open_measurements">
+              <span class="phone-screen">
+                <img width="828" height="1800" decoding="async" loading="lazy" data-screenshot="measurements" src="assets/screenshots/iOS/en-US/dark/iOS_dark_measurements.webp" alt="Weight chart covering six months with individual measurements below." data-i18n-alt="shot_measurements_alt">
+              </span>
+            </button>
+            <figcaption>
+              <strong data-i18n="shot_measurements_title">Measurements</strong>
+              <span data-i18n="shot_measurements_copy">Six months of weight data</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="spotlight-actions">
+          <a href="./docs/features/bayesian-tdee-estimator/" class="button button-secondary button-small" data-i18n="analytics_tdee_link">How the maintenance estimate works</a>
+          <a href="./docs/features/adaptive-nutrition-goals/" class="button button-secondary button-small" data-i18n="goal_review_link">How the weekly review works</a>
+        </div>
+      </section>
+
+      <section class="spotlight-section recovery-spotlight" id="recovery" aria-labelledby="recovery-title">
+        <div class="split-showcase">
+          <div class="split-copy reveal">
+            <span class="section-kicker" data-i18n="recovery_kicker">Recovery</span>
+            <h2 class="section-heading" id="recovery-title" data-i18n="recovery_heading">Between workouts</h2>
+            <p class="section-copy" data-i18n="recovery_copy">The body map shows which muscles you’ve worked recently. Connect Apple Health or Health Connect to see how you slept.</p>
+            <ul class="spotlight-bullets">
+              <li data-i18n="recovery_b1">The recovery estimate takes into account how hard each set was and how long ago you did it.</li>
+              <li data-i18n="recovery_b2">The sleep chart shows your sleep stages and heart rate overnight.</li>
+              <li data-i18n="recovery_b3">These estimates are for planning workouts and can’t diagnose medical conditions.</li>
+            </ul>
+            <div class="spotlight-actions">
+              <a href="./docs/features/muscle-recovery-model/" class="button button-secondary button-small" data-i18n="recovery_model_link">How recovery is estimated</a>
+              <a href="./docs/features/sleep-scoring-engine/" class="button button-secondary button-small" data-i18n="sleep_model_link">How sleep is scored</a>
+            </div>
+          </div>
+
+          <div class="duo-phones reveal delay-1">
+            <figure class="spotlight-figure">
+              <button type="button" class="phone-frame-btn" data-lightbox-open="recovery" aria-label="Enlarge muscle recovery map" data-i18n-aria-label="open_recovery">
+                <span class="phone-screen">
+                  <img width="828" height="1800" decoding="async" loading="lazy" data-screenshot="recovery" src="assets/screenshots/iOS/en-US/dark/iOS_dark_recovery.webp" alt="Front and back views showing recovery by muscle group in different colors." data-i18n-alt="shot_recovery_alt">
+                </span>
+              </button>
+              <figcaption>
+                <strong data-i18n="shot_recovery_title">Muscle recovery</strong>
+                <span data-i18n="shot_recovery_copy">Recovery estimates by muscle group</span>
+              </figcaption>
+            </figure>
+
+            <figure class="spotlight-figure duo-offset">
+              <button type="button" class="phone-frame-btn" data-lightbox-open="sleep_analysis" aria-label="Enlarge sleep chart" data-i18n-aria-label="open_sleep_analysis">
+                <span class="phone-screen">
+                  <img width="828" height="1800" decoding="async" loading="lazy" data-screenshot="sleep_analysis" src="assets/screenshots/iOS/en-US/dark/iOS_dark_sleep_analysis.webp" alt="Sleep score of 82 with sleep stages and overnight heart rate." data-i18n-alt="shot_sleep_analysis_alt">
+                </span>
+              </button>
+              <figcaption>
+                <strong data-i18n="shot_sleep_analysis_title">Sleep</strong>
+                <span data-i18n="shot_sleep_analysis_copy">Sleep stages and overnight heart rate</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="privacy-band" id="privacy" aria-labelledby="privacy-title">
+        <div class="privacy-inner privacy-with-phone">
+          <div class="privacy-content-col">
+            <div class="reveal">
+              <span class="section-kicker" data-i18n="priv_kicker">Privacy</span>
+              <h2 class="privacy-heading" id="privacy-title" data-i18n="priv_heading">Your diary lives on your device</h2>
+              <p class="privacy-copy" data-i18n="priv_copy">Train Libre saves your entries on your device by default. You don’t need an account.</p>
+            </div>
+            <div class="ownership-stack">
+              <article class="ownership-row reveal delay-1">
+                <div class="ownership-number" aria-hidden="true">1</div>
+                <div>
+                  <h3 data-i18n="priv_c1_title">Offline access</h3>
+                  <p data-i18n="priv_c1_copy">Log workouts and meals or look up past entries without a connection.</p>
+                </div>
+              </article>
+              <article class="ownership-row reveal delay-2">
+                <div class="ownership-number" aria-hidden="true">2</div>
+                <div>
+                  <h3 data-i18n="priv_c2_title">Backups and exports</h3>
+                  <p data-i18n="priv_c2_copy">Make an encrypted backup and take your diary with you to a new device.</p>
+                </div>
+              </article>
+              <article class="ownership-row reveal delay-3">
+                <div class="ownership-number" aria-hidden="true">3</div>
+                <div>
+                  <h3 data-i18n="priv_c3_title">Connected services</h3>
+                  <p data-i18n="priv_c3_copy">You choose whether to sync health data or send requests to an external AI service.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <figure class="spotlight-figure privacy-phone reveal delay-2">
+            <button type="button" class="phone-frame-btn" data-lightbox-open="data" aria-label="Enlarge backup settings" data-i18n-aria-label="open_data">
+              <span class="phone-screen">
+                <img width="828" height="1800" decoding="async" loading="lazy" data-screenshot="data" src="assets/screenshots/iOS/en-US/dark/iOS_dark_data.webp" alt="Settings for importing data, encrypted backups, iCloud and deleting local data." data-i18n-alt="shot_data_alt">
+              </span>
+            </button>
+            <figcaption>
+              <strong data-i18n="shot_data_title">Backups</strong>
+              <span data-i18n="shot_data_copy">Encrypted export and optional iCloud backup</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section showcase" id="showcase" aria-labelledby="showcase-title">
+        <div class="showcase-header reveal">
+          <div>
+            <span class="section-kicker" data-i18n="show_kicker">Gallery</span>
+            <h2 class="section-heading" id="showcase-title" data-i18n="show_heading">Train Libre on iOS</h2>
+          </div>
+          <p class="showcase-note" data-i18n="show_note">Open a screenshot to switch between light and dark mode.</p>
+        </div>
+
+        <div class="gallery-toolbar reveal delay-1">
+          <div class="filter-bar" role="group" aria-label="Filter screenshots by category" data-i18n-aria-label="filter_group_label">
+            <button type="button" class="filter-pill" data-filter="all" aria-pressed="true" data-i18n="filter_all">All (14)</button>
+            <button type="button" class="filter-pill" data-filter="training" aria-pressed="false" data-i18n="filter_training">Training (3)</button>
+            <button type="button" class="filter-pill" data-filter="ai" aria-pressed="false" data-i18n="filter_ai">AI &amp; food (5)</button>
+            <button type="button" class="filter-pill" data-filter="health" aria-pressed="false" data-i18n="filter_health">Health (4)</button>
+            <button type="button" class="filter-pill" data-filter="core" aria-pressed="false" data-i18n="filter_core">Diary &amp; data (2)</button>
+          </div>
+          <div class="carousel-controls" aria-label="Carousel controls" data-i18n-aria-label="carousel_controls_label">
+            <button type="button" class="carousel-btn" id="carousel-prev" aria-label="Previous screenshot" data-i18n-aria-label="carousel_prev">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button type="button" class="carousel-btn" id="carousel-next" aria-label="Next screenshot" data-i18n-aria-label="carousel_next">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="carousel-region" role="region" aria-roledescription="carousel" aria-label="App screen previews" data-i18n-aria-label="showcase_scroll_label">
+          <div class="phone-row" id="showcase-track" tabindex="0">
+            <figure class="showcase-phone" role="group" aria-roledescription="slide" aria-label="1 of 14" data-category="core" data-shot="diary">
+              <button type="button" class="screen screen-btn" data-lightbox-open="diary" aria-label="Enlarge diary" data-i18n-aria-label="open_diary">
+                <img width="828" height="1800" decoding="async" loading="lazy" data-screenshot="diary" src="assets/screenshots/iOS/en-US/dark/iOS_dark_diary.webp" alt="Diary showing daily calories, protein, water and steps." data-i18n-alt="shot_diary_alt">
+              </button>
+              <figcaption class="phone-caption">
+                <strong data-i18n="shot_diary_title">Diary</strong>
+                <span data-i18n="shot_diary_copy">Calories, protein, water and steps</span>
+              </figcaption>
+            </figure>
+
+            <figure class="showcase-phone" role="group" aria-roledescription="slide" aria-label="2 of 14" data-category="training" data-shot="training_plan">
+              <button type="button" class="screen screen-btn" data-lightbox-open="training_plan" aria-label="Enlarge training plan" data-i18n-aria-label="open_training_plan">
+                <img width="828" height="1800" decoding="async" loading="lazy" data-screenshot="training_plan" src="assets/screenshots/iOS/en-US/dark/iOS_dark_training_plan.webp" alt="Weekly muscle building plan with a rest day on Thursday." data-i18n-alt="shot_training_plan_alt">
+              </button>
+              <figcaption class="phone-caption">
+                <strong data-i18n="shot_training_plan_title">Training plan</strong>
+                <span data-i18n="shot_training_plan_copy">A week of push, pull and leg days</span>
+              </figcaption>
+            </figure>
+
+            <figure class="showcase-phone" role="group" aria-roledescription="slide" aria-label="3 of 14" data-category="training" data-shot="running_workout">
+              <button type="button" class="screen screen-btn" data-lightbox-open="running_workout" aria-label="Enlarge workout in progress" data-i18n-aria-label="open_running_workout">
+                <img width="828" height="1800" decoding="async" loading="lazy" data-screenshot="running_workout" src="assets/screenshots/iOS/en-US/dark/iOS_dark_running_workout.webp" alt="Pull workout showing completed sets, reps and a rest timer." data-i18n-alt="shot_running_workout_alt">
+              </button>
+              <figcaption class="phone-caption">
+                <strong data-i18n="shot_running_workout_title">Workout in progress</strong>
+                <span data-i18n="shot_running_workout_copy">Sets, reps and rest times</span>
+              </figcaption>
+            </figure>
+
+            <figure class="showcase-phone" role="group" aria-roledescription="slide" aria-label="4 of 14" data-category="training" data-shot="exercise_details">
+              <button type="button" class="screen screen-btn" data-lightbox-open="exercise_details" aria-label="Enlarge chest press details" data-i18n-aria-label="open_exercise_details">
+                <img width="828" height="1800" decoding="async" loading="lazy" data-screenshot="exercise_details" src="assets/screenshots/iOS/en-US/dark/iOS_dark_exercise_details.webp" alt="Chest press with highlighted muscles and personal records by rep range." data-i18n-alt="shot_exercise_details_alt">
+              </button>
+              <figcaption class="phone-caption">
+                <strong data-i18n="shot_exercise_details_title">Chest press</strong>
+                <span data-i18n="shot_exercise_details_copy">Muscles worked and personal bests</span>
+              </figcaption>
+            </figure>
+
+            <figure class="showcase-phone" role="group" aria-roledescription="slide" aria-label="5 of 14" data-category="ai" data-shot="ai_meal_capture">
+              <button type="button" class="screen screen-btn" data-lightbox-open="ai_meal_capture" aria-label="Enlarge meal photos" data-i18n-aria-label="open_ai_meal_capture">
+                <img width="828" height="1800" decoding="async" loading="lazy" data-screenshot="ai_meal_capture" src="assets/screenshots/iOS/en-US/dark/iOS_dark_ai_meal_capture.webp" alt="Camera view with two kebab photos and options for barcode, text and voice input." data-i18n-alt="shot_ai_meal_capture_alt">
+              </button>
+              <figcaption class="phone-caption">
+                <strong data-i18n="shot_ai_meal_capture_title">Meal photos</strong>
+                <span data-i18n="shot_ai_meal_capture_copy">One kebab from two angles</span>
+              </figcaption>
+            </figure>
+
+            <figure class="showcase-phone" role="group" aria-roledescription="slide" aria-label="6 of 14" data-category="ai" data-shot="ai">
+              <button type="button" class="screen screen-btn" data-lightbox-open="ai" aria-label="Enlarge ingredient list" data-i18n-aria-label="open_ai">
+                <img width="828" height="1800" decoding="async" loading="lazy" data-screenshot="ai" src="assets/screenshots/iOS/en-US/dark/iOS_dark_ai.webp" alt="Kebab photo with 13 suggested ingredients and an estimated 784 calories." data-i18n-alt="shot_ai_alt">
+              </button>
+              <figcaption class="phone-caption">
+                <strong data-i18n="shot_ai_title">Ingredient review</strong>
+                <span data-i18n="shot_ai_copy">Suggested ingredients, portions and nutrients</span>
+              </figcaption>
+            </figure>
+
+            <figure class="showcase-phone" role="group" aria-roledescription="slide" aria-label="7 of 14" data-category="ai" data-shot="ai_assistant">
+              <button type="button" class="screen screen-btn" data-lightbox-open="ai_assistant" aria-label="Enlarge chat" data-i18n-aria-label="open_ai_assistant">
+                <img width="828" height="1800" decoding="async" loading="lazy" data-screenshot="ai_assistant" src="assets/screenshots/iOS/en-US/dark/iOS_dark_ai_assistant.webp" alt="Chat suggesting a chest and triceps workout with two dumbbells." data-i18n-alt="shot_ai_assistant_alt">
+              </button>
+              <figcaption class="phone-caption">
+                <strong data-i18n="shot_ai_assistant_title">Workout chat</strong>
+                <span data-i18n="shot_ai_assistant_copy">40 minutes with a pair of dumbbells</span>
+              </figcaption>
+            </figure>
+
+            <figure class="showcase-phone" role="group" aria-roledescription="slide" aria-label="8 of 14" data-category="ai" data-shot="nutrition">
+              <button type="button" class="screen screen-btn" data-lightbox-open="nutrition" aria-label="Enlarge weight goal" data-i18n-aria-label="open_nutrition">
+                <img width="828" height="1800" decoding="async" loading="lazy" data-screenshot="nutrition" src="assets/screenshots/iOS/en-US/dark/iOS_dark_nutrition.webp" alt="Weight chart showing the starting weight and goal." data-i18n-alt="shot_nutrition_alt">
+              </button>
+              <figcaption class="phone-caption">
+                <strong data-i18n="shot_nutrition_title">Weight goal</strong>
+                <span data-i18n="shot_nutrition_copy">Starting, current and target weight</span>
+              </figcaption>
+            </figure>
+
+            <figure class="showcase-phone" role="group" aria-roledescription="slide" aria-label="9 of 14" data-category="ai" data-shot="weekly_goal_review">
+              <button type="button" class="screen screen-btn" data-lightbox-open="weekly_goal_review" aria-label="Enlarge weekly review" data-i18n-aria-label="open_weekly_goal_review">
+                <img width="828" height="1800" decoding="async" loading="lazy" data-screenshot="weekly_goal_review" src="assets/screenshots/iOS/en-US/dark/iOS_dark_weekly_goal_review.webp" alt="Weekly review comparing current and suggested calorie targets." data-i18n-alt="shot_weekly_goal_review_alt">
+              </button>
+              <figcaption class="phone-caption">
+                <strong data-i18n="shot_weekly_goal_review_title">Weekly review</strong>
+                <span data-i18n="shot_weekly_goal_review_copy">Weight trend and suggested calorie target</span>
+              </figcaption>
+            </figure>
+
+            <figure class="showcase-phone" role="group" aria-roledescription="slide" aria-label="10 of 14" data-category="health" data-shot="statistics_dashboard">
+              <button type="button" class="screen screen-btn" data-lightbox-open="statistics_dashboard" aria-label="Enlarge statistics" data-i18n-aria-label="open_statistics_dashboard">
+                <img width="828" height="1800" decoding="async" loading="lazy" data-screenshot="statistics_dashboard" src="assets/screenshots/iOS/en-US/dark/iOS_dark_statistics_dashboard.webp" alt="Training and nutrition statistics with a chart comparing weight and calories." data-i18n-alt="shot_statistics_dashboard_alt">
+              </button>
+              <figcaption class="phone-caption">
+                <strong data-i18n="shot_statistics_dashboard_title">Statistics</strong>
+                <span data-i18n="shot_statistics_dashboard_copy">Weight and calories on one chart</span>
+              </figcaption>
+            </figure>
+
+            <figure class="showcase-phone" role="group" aria-roledescription="slide" aria-label="11 of 14" data-category="health" data-shot="recovery">
+              <button type="button" class="screen screen-btn" data-lightbox-open="recovery" aria-label="Enlarge muscle recovery map" data-i18n-aria-label="open_recovery">
+                <img width="828" height="1800" decoding="async" loading="lazy" data-screenshot="recovery" src="assets/screenshots/iOS/en-US/dark/iOS_dark_recovery.webp" alt="Front and back views showing recovery by muscle group in different colors." data-i18n-alt="shot_recovery_alt">
+              </button>
+              <figcaption class="phone-caption">
+                <strong data-i18n="shot_recovery_title">Muscle recovery</strong>
+                <span data-i18n="shot_recovery_copy">Recovery estimates by muscle group</span>
+              </figcaption>
+            </figure>
+
+            <figure class="showcase-phone" role="group" aria-roledescription="slide" aria-label="12 of 14" data-category="health" data-shot="sleep_analysis">
+              <button type="button" class="screen screen-btn" data-lightbox-open="sleep_analysis" aria-label="Enlarge sleep chart" data-i18n-aria-label="open_sleep_analysis">
+                <img width="828" height="1800" decoding="async" loading="lazy" data-screenshot="sleep_analysis" src="assets/screenshots/iOS/en-US/dark/iOS_dark_sleep_analysis.webp" alt="Sleep score of 82 with sleep stages and overnight heart rate." data-i18n-alt="shot_sleep_analysis_alt">
+              </button>
+              <figcaption class="phone-caption">
+                <strong data-i18n="shot_sleep_analysis_title">Sleep</strong>
+                <span data-i18n="shot_sleep_analysis_copy">Sleep stages and overnight heart rate</span>
+              </figcaption>
+            </figure>
+
+            <figure class="showcase-phone" role="group" aria-roledescription="slide" aria-label="13 of 14" data-category="health" data-shot="measurements">
+              <button type="button" class="screen screen-btn" data-lightbox-open="measurements" aria-label="Enlarge measurements" data-i18n-aria-label="open_measurements">
+                <img width="828" height="1800" decoding="async" loading="lazy" data-screenshot="measurements" src="assets/screenshots/iOS/en-US/dark/iOS_dark_measurements.webp" alt="Weight chart covering six months with individual measurements below." data-i18n-alt="shot_measurements_alt">
+              </button>
+              <figcaption class="phone-caption">
+                <strong data-i18n="shot_measurements_title">Measurements</strong>
+                <span data-i18n="shot_measurements_copy">Six months of weight data</span>
+              </figcaption>
+            </figure>
+
+            <figure class="showcase-phone" role="group" aria-roledescription="slide" aria-label="14 of 14" data-category="core" data-shot="data">
+              <button type="button" class="screen screen-btn" data-lightbox-open="data" aria-label="Enlarge backup settings" data-i18n-aria-label="open_data">
+                <img width="828" height="1800" decoding="async" loading="lazy" data-screenshot="data" src="assets/screenshots/iOS/en-US/dark/iOS_dark_data.webp" alt="Settings for importing data, encrypted backups, iCloud and deleting local data." data-i18n-alt="shot_data_alt">
+              </button>
+              <figcaption class="phone-caption">
+                <strong data-i18n="shot_data_title">Backups</strong>
+                <span data-i18n="shot_data_copy">Encrypted export and optional iCloud backup</span>
+              </figcaption>
+            </figure>
+          </div>
+          <p class="sr-only" id="carousel-status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="section transparency-section" id="models" aria-labelledby="transparency-title">
+        <div class="transparency-header reveal">
+          <span class="section-kicker" data-i18n="transparency_kicker">Calculations</span>
+          <h2 class="section-heading" id="transparency-title" data-i18n="transparency_title">How does the app get these numbers?</h2>
+          <p class="section-copy" data-i18n="transparency_intro">See which entries each calculation uses. The documentation explains the formulas and where the estimates can fall short.</p>
+        </div>
+        <div class="deep-dive-grid reveal delay-1">
+          <article class="deep-dive-card">
+            <h3 data-i18n="deep_ai_title">Meal recognition</h3>
+            <p class="deep-dive-intro" data-i18n="deep_ai_copy">AI estimates what’s on your plate and how much. Train Libre looks for matching foods in the catalog.</p>
+            <ul class="deep-dive-features"><li data-i18n="deep_ai_b1">The catalog supplies the nutrition data.</li><li data-i18n="deep_ai_b2">Review and edit suggestions before saving.</li></ul>
+            <div class="deep-dive-link-container"><a href="./docs/features/byok-ai-validation/" class="deep-dive-link" data-i18n="learn_more">Learn more</a></div>
+          </article>
+          <article class="deep-dive-card">
+            <h3 data-i18n="deep_tdee_title">Maintenance calories</h3>
+            <p class="deep-dive-intro" data-i18n="deep_tdee_copy">Your profile gives the app a starting estimate. It then uses your food diary and weight trend to refine it.</p>
+            <ul class="deep-dive-features"><li data-i18n="deep_tdee_b1">The calculation uses the last 14 days.</li><li data-i18n="deep_tdee_b2">With too few entries, the estimate stays the same.</li></ul>
+            <div class="deep-dive-link-container"><a href="./docs/features/bayesian-tdee-estimator/" class="deep-dive-link" data-i18n="learn_more">Learn more</a></div>
+          </article>
+          <article class="deep-dive-card">
+            <h3 data-i18n="deep_goals_title">Weekly review</h3>
+            <p class="deep-dive-intro" data-i18n="deep_goals_copy">If your weight changes faster or slower than planned, the app may suggest a new calorie target.</p>
+            <ul class="deep-dive-features"><li data-i18n="deep_goals_b1">There must be enough recent entries to support a change.</li><li data-i18n="deep_goals_b2">You decide whether to accept it.</li></ul>
+            <div class="deep-dive-link-container"><a href="./docs/features/adaptive-nutrition-goals/" class="deep-dive-link" data-i18n="learn_more">Learn more</a></div>
+          </article>
+          <article class="deep-dive-card">
+            <h3 data-i18n="deep_macros_title">Protein, fat and carbs</h3>
+            <p class="deep-dive-intro" data-i18n="deep_macros_copy">Train Libre divides your daily calories among these three nutrients.</p>
+            <ul class="deep-dive-features"><li data-i18n="deep_macros_b1">The split depends on your weight and goal.</li><li data-i18n="deep_macros_b2">The calculation follows fixed rules and can’t replace individual nutrition advice.</li></ul>
+            <div class="deep-dive-link-container"><a href="./docs/features/macro-distribution/" class="deep-dive-link" data-i18n="learn_more">Learn more</a></div>
+          </article>
+          <article class="deep-dive-card">
+            <h3 data-i18n="deep_progress_title">Targets for your next workout</h3>
+            <p class="deep-dive-intro" data-i18n="deep_progress_copy">If you turn on suggestions, the app uses your last comparable session to suggest a starting point.</p>
+            <ul class="deep-dive-features"><li data-i18n="deep_progress_b1">Suggestions are off by default. You can edit each one.</li><li data-i18n="deep_progress_b2">Available for selected exercises that track weight and reps.</li></ul>
+            <div class="deep-dive-link-container"><a href="./docs/features/workout-progression-engine/" class="deep-dive-link" data-i18n="learn_more">Learn more</a></div>
+          </article>
+          <article class="deep-dive-card">
+            <h3 data-i18n="deep_1rm_title">Estimated maximum for one rep</h3>
+            <p class="deep-dive-intro" data-i18n="deep_1rm_copy">The app uses the weight and reps you logged to estimate how much you could lift once.</p>
+            <ul class="deep-dive-features"><li data-i18n="deep_1rm_b1">The Brzycki formula only applies within a limited rep range.</li><li data-i18n="deep_1rm_b2">An estimate can’t tell you how much you can safely lift.</li></ul>
+            <div class="deep-dive-link-container"><a href="./docs/features/intelligent-workouts/" class="deep-dive-link" data-i18n="learn_more">Learn more</a></div>
+          </article>
+          <article class="deep-dive-card">
+            <h3 data-i18n="deep_recovery_title">Muscle recovery</h3>
+            <p class="deep-dive-intro" data-i18n="deep_recovery_copy">The app estimates how much each set worked the muscles involved. Older sets count less.</p>
+            <ul class="deep-dive-features"><li data-i18n="deep_recovery_b1">The estimate uses the exercise and the set details you logged.</li><li data-i18n="deep_recovery_b2">It can’t tell how rested you feel overall.</li></ul>
+            <div class="deep-dive-link-container"><a href="./docs/features/muscle-recovery-model/" class="deep-dive-link" data-i18n="learn_more">Learn more</a></div>
+          </article>
+          <article class="deep-dive-card">
+            <h3 data-i18n="deep_sleep_title">Sleep score</h3>
+            <p class="deep-dive-intro" data-i18n="deep_sleep_copy">The app scores sleep out of 100 using duration, interruptions, sleep stages, timing and regularity.</p>
+            <ul class="deep-dive-features"><li data-i18n="deep_sleep_b1">Missing data makes the score less informative.</li><li data-i18n="deep_sleep_b2">The score hasn’t been clinically validated and can’t diagnose sleep disorders.</li></ul>
+            <div class="deep-dive-link-container"><a href="./docs/features/sleep-scoring-engine/" class="deep-dive-link" data-i18n="learn_more">Learn more</a></div>
+          </article>
+        </div>
+      </section>
+
+            <!-- APP_COMPARISON_START -->
 <section class="comparison-section" id="comparison" aria-labelledby="comparison-title">
   <div class="comparison-header reveal">
     <span class="section-kicker" data-i18n="comparison_kicker">Compare fitness apps</span>
@@ -1666,258 +2210,83 @@
 </section>
     <!-- APP_COMPARISON_END -->
 
-      <section class="intelligence-section" id="intelligence" aria-labelledby="intelligence-title">
-        <div class="intelligence-header reveal">
-          <div>
-            <span class="section-kicker" data-i18n="intel_kicker">AI, nutrition &amp; training models</span>
-            <h2 class="section-heading" id="intelligence-title" data-i18n="intel_heading">Useful estimates, with clear limits.</h2>
-          </div>
-          <p class="intelligence-intro" data-i18n="intel_intro">AI capture and training or nutrition estimates solve different problems. Each has its own inputs, limits, and review flow.</p>
-        </div>
-
-        <div class="intelligence-grid">
-          <article class="intelligence-card reveal delay-1" style="--intel: var(--orange); --intel-rgb: 255, 155, 5;">
-            <span class="intelligence-label" data-i18n="intel_c1_label">AI meal recognition</span>
-            <h3 data-i18n="intel_c1_title">From plate to log, with a checkpoint.</h3>
-            <p data-i18n="intel_c1_copy">Describe or photograph a meal. Your selected AI provider proposes foods and portions; Train Libre matches them to catalog foods so you can review and edit the result before saving.</p>
-            <span class="macro-example-label" data-i18n="meal_example">Example nutrition totals</span>
-            <div class="macro-badges">
-              <span class="macro-badge kcal">800 kcal</span>
-              <span class="macro-badge pro">P 40g</span>
-              <span class="macro-badge carb">C 116g</span>
-              <span class="macro-badge fat">F 20g</span>
-            </div>
-            <div class="intelligence-points" aria-label="AI meal recognition details">
-              <span data-i18n="intel_c1_p1">Photo and text capture</span>
-              <span data-i18n="intel_c1_p2">Suggested portions</span>
-              <span data-i18n="intel_c1_p3">Catalog-based nutrition</span>
-              <span data-i18n="intel_c1_p4">Review before saving</span>
-            </div>
-            <div style="margin-top: 24px;">
-              <a href="./docs/features/meal-capture-pipeline/" class="button button-secondary button-small" data-i18n="learn_more">Learn more</a>
-            </div>
-            <div class="ai-phone-preview">
-              <div class="screen">
-                <img width="828" height="1800" decoding="async" loading="lazy" src="assets/screenshots/iOS/en-US/dark/iOS_dark_ai.webp" alt="Train Libre AI Meal Capture screen with meal photos, text input, and an Analyze button.">
-              </div>
-            </div>
-          </article>
-
-          <article class="intelligence-card reveal delay-2" style="--intel: var(--accent); --intel-rgb: var(--accent-rgb);">
-            <span class="intelligence-label" data-i18n="intel_c2_label">Nutrition estimates and goals</span>
-            <h3 data-i18n="intel_c2_title">A trend-informed estimate. Targets stay yours.</h3>
-            <p data-i18n="intel_c2_copy">The nutrition overview keeps daily intake in view. A separate weekly review shows goal progress and lets you decide whether to apply a suggested target change.</p>
-            <div class="nutrition-preview-grid">
-              <figure class="nutrition-preview">
-                <div class="screen">
-                  <img width="828" height="1800" decoding="async" loading="lazy" src="assets/screenshots/iOS/en-US/dark/iOS_dark_nutrition.webp" alt="Train Libre nutrition overview showing daily intake, hydration, supplements, and meals." data-i18n-alt="nutrition_hub_alt">
-                </div>
-                <figcaption data-i18n="nutrition_hub_caption">Nutrition overview</figcaption>
-              </figure>
-              <figure class="nutrition-preview">
-                <div class="screen">
-                  <img width="828" height="1800" decoding="async" loading="lazy" src="assets/screenshots/iOS/en-US/dark/iOS_dark_weekly_goal_review.webp" alt="Train Libre weekly nutrition goal review showing progress and suggested targets." data-i18n-alt="nutrition_review_alt">
-                </div>
-                <figcaption data-i18n="nutrition_review_caption">Weekly goal review</figcaption>
-              </figure>
-            </div>
-            <a href="./docs/features/bayesian-tdee-estimator/" class="button button-secondary button-small nutrition-preview-link" data-i18n="learn_more">How the estimate works</a>
-          </article>
-        </div>
-
-        <div class="deep-dive-section reveal">
-          <div class="transparency-header">
-            <span class="section-kicker" data-i18n="transparency_kicker">How the models work</span>
-            <h2 class="section-heading" data-i18n="transparency_title">Algorithmic transparency</h2>
-            <p class="section-copy" data-i18n="transparency_intro">These summaries describe what each feature uses and returns. The linked articles document implementation details and limits.</p>
-          </div>
-          <div class="deep-dive-grid">
-            <article class="deep-dive-card">
-              <h3 data-i18n="deep_ai_title">AI meal capture</h3>
-              <p class="deep-dive-intro" data-i18n="deep_ai_copy">AI proposes foods and portions; the app matches them to catalog foods for your review.</p>
-              <ul class="deep-dive-features"><li data-i18n="deep_ai_b1">Nutrition totals use matched food data.</li><li data-i18n="deep_ai_b2">Review and edit suggestions before saving.</li></ul>
-              <div class="deep-dive-link-container"><a href="./docs/features/byok-ai-validation/" class="deep-dive-link" data-i18n="learn_more">Learn more</a></div>
-            </article>
-            <article class="deep-dive-card">
-              <h3 data-i18n="deep_tdee_title">Maintenance estimate</h3>
-              <p class="deep-dive-intro" data-i18n="deep_tdee_copy">A recursive estimate combines logged intake with a smoothed weight trend and a profile-based starting prior.</p>
-              <ul class="deep-dive-features"><li data-i18n="deep_tdee_b1">Uses a 14-day input window.</li><li data-i18n="deep_tdee_b2">Sparse data can prevent an observation update.</li></ul>
-              <div class="deep-dive-link-container"><a href="./docs/features/bayesian-tdee-estimator/" class="deep-dive-link" data-i18n="learn_more">Learn more</a></div>
-            </article>
-            <article class="deep-dive-card">
-              <h3 data-i18n="deep_goals_title">Weekly nutrition goal review</h3>
-              <p class="deep-dive-intro" data-i18n="deep_goals_copy">A review compares logged progress with the active weight goal and may propose next steps.</p>
-              <ul class="deep-dive-features"><li data-i18n="deep_goals_b1">Data and compatibility checks gate adjustments.</li><li data-i18n="deep_goals_b2">Applying a recommendation requires user action.</li></ul>
-              <div class="deep-dive-link-container"><a href="./docs/features/adaptive-nutrition-goals/" class="deep-dive-link" data-i18n="learn_more">Learn more</a></div>
-            </article>
-            <article class="deep-dive-card">
-              <h3 data-i18n="deep_macros_title">Macronutrient targets</h3>
-              <p class="deep-dive-intro" data-i18n="deep_macros_copy">A deterministic allocator divides a calorie target into protein, fat, and carbohydrate targets.</p>
-              <ul class="deep-dive-features"><li data-i18n="deep_macros_b1">Uses body weight and the selected goal.</li><li data-i18n="deep_macros_b2">Fixed app rules, not an individualized prescription.</li></ul>
-              <div class="deep-dive-link-container"><a href="./docs/features/macro-distribution/" class="deep-dive-link" data-i18n="learn_more">Learn more</a></div>
-            </article>
-            <article class="deep-dive-card">
-              <h3 data-i18n="deep_progress_title">Workout progression</h3>
-              <p class="deep-dive-intro" data-i18n="deep_progress_copy">When enabled, the workout can suggest a starting target from the latest comparable session.</p>
-              <ul class="deep-dive-features"><li data-i18n="deep_progress_b1">Off by default; suggestions can be edited.</li><li data-i18n="deep_progress_b2">Only eligible load-and-repetition sets receive targets.</li></ul>
-              <div class="deep-dive-link-container"><a href="./docs/features/workout-progression-engine/" class="deep-dive-link" data-i18n="learn_more">Learn more</a></div>
-            </article>
-            <article class="deep-dive-card">
-              <h3 data-i18n="deep_1rm_title">Estimated one-rep max</h3>
-              <p class="deep-dive-intro" data-i18n="deep_1rm_copy">A logged load and repetition count produce a formula-based strength estimate.</p>
-              <ul class="deep-dive-features"><li data-i18n="deep_1rm_b1">Uses the Brzycki equation within its valid repetition range.</li><li data-i18n="deep_1rm_b2">An estimate, not a measured maximum or safety assessment.</li></ul>
-              <div class="deep-dive-link-container"><a href="./docs/features/intelligent-workouts/" class="deep-dive-link" data-i18n="learn_more">Learn more</a></div>
-            </article>
-            <article class="deep-dive-card">
-              <h3 data-i18n="deep_recovery_title">Muscle recovery estimate</h3>
-              <p class="deep-dive-intro" data-i18n="deep_recovery_copy">Eligible completed sets contribute to a time-decaying load estimate for mapped muscles.</p>
-              <ul class="deep-dive-features"><li data-i18n="deep_recovery_b1">Uses set details and exercise-to-muscle mappings.</li><li data-i18n="deep_recovery_b2">A training-load heuristic, not a measure of whole-body recovery.</li></ul>
-              <div class="deep-dive-link-container"><a href="./docs/features/muscle-recovery-model/" class="deep-dive-link" data-i18n="learn_more">Learn more</a></div>
-            </article>
-            <article class="deep-dive-card">
-              <h3 data-i18n="deep_sleep_title">Sleep Health Score (SHS v3)</h3>
-              <p class="deep-dive-intro" data-i18n="deep_sleep_copy">A 0–100 heuristic combines available sleep duration, continuity, stages, timing, and regularity.</p>
-              <ul class="deep-dive-features"><li data-i18n="deep_sleep_b1">Missing inputs affect score completeness.</li><li data-i18n="deep_sleep_b2">Not a validated clinical score or diagnosis.</li></ul>
-              <div class="deep-dive-link-container"><a href="./docs/features/sleep-scoring-engine/" class="deep-dive-link" data-i18n="learn_more">Learn more</a></div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="privacy-band" id="privacy" aria-labelledby="privacy-title">
-        <div class="privacy-inner">
-          <div class="reveal">
-            <span class="section-kicker" data-i18n="priv_kicker">Privacy &amp; Ownership</span>
-            <h2 class="privacy-heading" id="privacy-title" data-i18n="priv_heading">Your data starts local.</h2>
-            <p class="privacy-copy" data-i18n="priv_copy">Train Libre is offline-first. Your tracking data is handled
-              locally by default, and
-              there is no mandatory Train Libre cloud account. Sharing, export, health integrations, catalog refreshes,
-              AI meal recognition, and provider calls happen only through features you choose to use.</p>
-          </div>
-          <div class="ownership-stack">
-            <article class="ownership-row reveal delay-1">
-              <div class="ownership-number" aria-hidden="true">1</div>
-              <div>
-                <h3 data-i18n="priv_c1_title">Local by default</h3>
-                <p data-i18n="priv_c1_copy">Workouts, meals, measurements, and app state are designed around
-                  device-local
-                  storage.</p>
-              </div>
-            </article>
-            <article class="ownership-row reveal delay-2">
-              <div class="ownership-number" aria-hidden="true">2</div>
-              <div>
-                <h3 data-i18n="priv_c2_title">Portable when needed</h3>
-                <p data-i18n="priv_c2_copy">Backups, imports, exports, and share sheets make data movable without
-                  turning it into a hosted
-                  account.</p>
-              </div>
-            </article>
-            <article class="ownership-row reveal delay-3">
-              <div class="ownership-number" aria-hidden="true">3</div>
-              <div>
-                <h3 data-i18n="priv_c3_title">Clear boundaries</h3>
-                <p data-i18n="priv_c3_copy">Optional AI and health features are separate choices, with your API key and
-                  platform permissions in
-                  your control.</p>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section showcase" id="showcase" aria-labelledby="showcase-title">
-        <div class="showcase-header reveal">
-          <div>
-            <span class="section-kicker" data-i18n="show_kicker">Product Showcase</span>
-            <h2 class="section-heading" id="showcase-title" data-i18n="show_heading">The actual app, framed with care.
-            </h2>
-          </div>
-          <p class="showcase-note" data-i18n="show_note">Dark surfaces, bold typography, glass controls, and restrained
-            color accents carry
-            the same visual language from logging to AI capture to training review.</p>
-        </div>
-
-        <div class="phone-row reveal delay-1" tabindex="0" role="region" aria-label="App screen previews. Scroll horizontally." data-i18n-aria-label="showcase_scroll_label">
-          <figure class="showcase-phone">
-            <div class="screen">
-              <img width="828" height="1800" decoding="async" loading="lazy" src="assets/screenshots/iOS/en-US/dark/iOS_dark_diary.webp"
-                alt="Train Libre dark-mode diary dashboard with nutrition, hydration, supplements, steps, and meals.">
-            </div>
-            <figcaption class="phone-caption">
-              <strong data-i18n="show_c1_title">Daily diary</strong>
-              <span data-i18n="show_c1_copy">Nutrition, hydration, supplements, steps, and meals in one calm
-                view.</span>
-            </figcaption>
-          </figure>
-
-          <figure class="showcase-phone">
-            <div class="screen">
-              <img width="828" height="1800" decoding="async" loading="lazy" src="assets/screenshots/iOS/en-US/dark/iOS_dark_running_workout.webp"
-                alt="Train Libre live workout screen showing lower body training, duration, volume, sets, RIR, and rest timing.">
-            </div>
-            <figcaption class="phone-caption">
-              <strong data-i18n="show_c2_title">Live workout</strong>
-              <span data-i18n="show_c2_copy">Set-level logging with RIR, rest timing, and session progress.</span>
-            </figcaption>
-          </figure>
-
-          <figure class="showcase-phone">
-            <div class="screen">
-              <img width="828" height="1800" decoding="async" loading="lazy" src="assets/screenshots/iOS/en-US/dark/iOS_dark_ai.webp"
-                alt="Train Libre AI Meal Capture screen showing meal photos, text input, and an Analyze action.">
-            </div>
-            <figcaption class="phone-caption">
-              <strong data-i18n="show_c3_title">AI meal capture</strong>
-              <span data-i18n="show_c3_copy">Photo or text input becomes reviewable food entries, not a black-box
-                save.</span>
-            </figcaption>
-          </figure>
-
-          <figure class="showcase-phone">
-            <div class="screen">
-              <img width="828" height="1800" decoding="async" loading="lazy" src="assets/screenshots/iOS/en-US/dark/iOS_dark_weekly_goal_review.webp"
-                alt="Train Libre weekly nutrition goal review showing progress and a reviewable target recommendation." data-i18n-alt="show_c4_alt">
-            </div>
-            <figcaption class="phone-caption">
-              <strong data-i18n="show_c4_title">Weekly goal review</strong>
-              <span data-i18n="show_c4_copy">Review weight-goal progress and nutrition recommendations before applying a change.</span>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
       <section class="open-section" aria-labelledby="open-title">
         <div class="reveal">
-          <span class="section-kicker" data-i18n="open_kicker">Open &amp; Transparent</span>
-          <h2 id="open-title" data-i18n="open_heading">Public code. Public catalogs. Private logs.</h2>
-          <p class="section-copy" data-i18n="open_copy">Train Libre is available on GitHub and built around
-            understandable data flows rather
-            than opaque tracking loops.</p>
+          <span class="section-kicker" data-i18n="open_kicker">Open source</span>
+          <h2 id="open-title" data-i18n="open_heading">Inside Train Libre</h2>
+          <p class="section-copy" data-i18n="open_copy">The code on GitHub shows how Train Libre stores your entries and uses them to estimate things like your daily calorie needs.</p>
         </div>
         <div class="open-list">
           <article class="open-item reveal delay-1">
-            <h3 data-i18n="open_l1_title">Developed in public</h3>
-            <p data-i18n="open_l1_copy">The project source is available on GitHub, with app behavior, catalog tooling,
-              backup logic, and privacy
-              boundaries visible in the repository.</p>
+            <h3 data-i18n="open_l1_title">Development on GitHub</h3>
+            <p data-i18n="open_l1_copy">Follow changes, report a bug or contribute code.</p>
           </article>
           <article class="open-item reveal delay-2">
-            <h3 data-i18n="open_l2_title">Open catalog integrations</h3>
-            <p data-i18n="open_l2_copy">Food and exercise coverage is grounded in public sources, including Open Food
-              Facts and wger-based
-              catalog data.</p>
+            <h3 data-i18n="open_l2_title">Food and exercise catalogs</h3>
+            <p data-i18n="open_l2_copy">The catalogs draw on public projects such as Open Food Facts and wger.</p>
           </article>
           <article class="open-item reveal delay-3">
-            <h3 data-i18n="open_l3_title">Transparent analytics</h3>
-            <p data-i18n="open_l3_copy">Progress, recovery, consistency, and nutrition insights are meant to be
-              readable, practical, and grounded
-              in the data you logged.</p>
+            <h3 data-i18n="open_l3_title">Documentation</h3>
+            <p data-i18n="open_l3_copy">The documentation explains the calculations in plain language.</p>
           </article>
         </div>
       </section>
 
     </main>
+
+    <dialog id="screenshot-lightbox" class="lightbox-dialog" closedby="any" aria-labelledby="lightbox-title">
+      <div class="lightbox-surface">
+        <div class="lightbox-toolbar">
+          <div class="lightbox-meta">
+            <span class="lightbox-counter" id="lightbox-counter">1 / 14</span>
+            <span class="lightbox-category" id="lightbox-category"></span>
+          </div>
+          <div class="lightbox-toolbar-actions">
+            <button type="button" class="control-btn lightbox-theme-btn" id="lightbox-theme-toggle" aria-label="Toggle light and dark screenshot" data-i18n-aria-label="lightbox_theme_toggle">
+              <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+              <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </button>
+            <form method="dialog">
+              <button type="submit" class="control-btn lightbox-close-btn" autofocus aria-label="Close preview" data-i18n-aria-label="lightbox_close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="lightbox-stage">
+          <button type="button" class="lightbox-nav-btn lightbox-prev" id="lightbox-prev" aria-label="Previous screenshot" data-i18n-aria-label="carousel_prev">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <div class="lightbox-phone">
+            <img id="lightbox-img" width="828" height="1800" decoding="async" src="assets/screenshots/iOS/en-US/dark/iOS_dark_diary.webp" alt="">
+          </div>
+          <button type="button" class="lightbox-nav-btn lightbox-next" id="lightbox-next" aria-label="Next screenshot" data-i18n-aria-label="carousel_next">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+
+        <div class="lightbox-caption">
+          <h1 id="lightbox-title">Daily diary</h1>
+          <p id="lightbox-desc"></p>
+        </div>
+      </div>
+    </dialog>
 
     <footer class="site-footer">
       <div>
@@ -1944,7 +2313,7 @@
     </footer>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=20261219"></script>
 </body>
 
 </html>

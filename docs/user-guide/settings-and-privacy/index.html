@@ -136,6 +136,7 @@
 <li><a href="../workout-history/index.html" class="sidebar-link">Review workout history</a></li>
 <li><a href="../training-plans/index.html" class="sidebar-link">Create and follow a training plan</a></li>
 <li><a href="../logging-food/index.html" class="sidebar-link">Log food and review calories and macronutrients</a></li>
+<li><a href="../wellbeing-diary/index.html" class="sidebar-link">Record wellbeing and symptoms</a></li>
 <li><a href="../food-catalogs/index.html" class="sidebar-link">Choose food catalog settings</a></li>
 <li><a href="../saved-meals/index.html" class="sidebar-link">Create and reuse recipes</a></li>
 <li><a href="../ai-meal-capture/index.html" class="sidebar-link">Configure and use AI Meal Capture</a></li>
@@ -177,6 +178,13 @@
         <article class="docs-article">
           <h1 class="doc-title">Manage app support and privacy settings</h1>
 <p>Find the app tour, send a diagnostic report, manage optional usage statistics, review legal information, or reset Train Libre’s local data.</p>
+<h2 id="change-the-app-color-and-icon" class="doc-h2">Change the app color and icon<a href="#change-the-app-color-and-icon" class="header-anchor" aria-label="Link to section">#</a></h2>
+<ol class="doc-list">
+<li>Open <strong>Profile</strong> > <strong>Settings</strong> > <strong>Appearance</strong> > <strong>App color</strong>. Choose a preset, set a custom color or use <strong>System colors</strong> on Android. A custom accent applies in both light and dark modes.</li>
+<li>On supported iOS and Android devices, turn on <strong>Sync with app color</strong> under <strong>App icon</strong>. Presets use their matching icon. Custom and Android system colors use the closest available icon.</li>
+<li>To pick an icon independently, turn off sync and tap <strong>Choose app icon</strong>. Select one of the included designs.</li>
+</ol>
+<p>You can also adjust the glass tint in <strong>Appearance</strong> and check the preview against the background.</p>
 <h2 id="reopen-the-app-tour" class="doc-h2">Reopen the app tour<a href="#reopen-the-app-tour" class="header-anchor" aria-label="Link to section">#</a></h2>
 <ol class="doc-list">
 <li>Open <strong>Profile</strong> and tap <strong>Settings</strong>.</li>
@@ -187,17 +195,17 @@
 <li>In <strong>Profile > Settings</strong>, under <strong>Support / About</strong>, tap <strong>Send feedback</strong>.</li>
 <li>In <strong>Feedback report</strong>, optionally enter a note describing what happened and what you expected.</li>
 <li>Under <strong>Include in report</strong>, switch off any sections you do not want to include: <strong>Adaptive nutrition diagnostics</strong>, <strong>Backup / restore diagnostics</strong>, <strong>Performance log (frame timings)</strong>, or <strong>User note</strong>.</li>
-<li>Tap <strong>Generate preview</strong> and review the report. Nothing is sent automatically.</li>
-<li>Choose <strong>Copy</strong>, <strong>Save</strong>, <strong>Share</strong>, or <strong>Email</strong>. Email opens a draft addressed to the developer so you can review or edit it before sending. <strong>Send directly to developer</strong> requires <strong>Share pseudonymised usage statistics</strong> to be enabled; otherwise, use one of the other options.</li>
+<li>Tap <strong>Show preview</strong> to review the current report. The preview updates when you change the note or selected sections; nothing is sent automatically.</li>
+<li>Choose <strong>Copy</strong>, <strong>Save</strong>, <strong>Share</strong>, or <strong>Email</strong>. Email opens a draft addressed to the developer so you can review or edit it before sending. <strong>Send directly to developer</strong> requires <strong>Share pseudonymised usage statistics</strong> to be enabled. It sends the selected report contents as structured fields through PostHog only after you confirm the warning for that submission; otherwise, use one of the other options. The available actions use the latest note and section selections even if the preview is hidden.</li>
 </ol>
 <p>The preview shows what will be included. Reports can contain app and device details, selected diagnostic information, and your note. Copying, saving, sharing, and emailing are actions you control; review the preview before using them.</p>
 <h2 id="manage-optional-usage-statistics" class="doc-h2">Manage optional usage statistics<a href="#manage-optional-usage-statistics" class="header-anchor" aria-label="Link to section">#</a></h2>
 <ol class="doc-list">
 <li>Open <strong>Profile > Settings</strong> and find <strong>Share pseudonymised usage statistics</strong> under <strong>Support / About</strong>.</li>
 <li>Turn the switch on or off. The setting is optional and can be changed later.</li>
-<li>To request deletion of telemetry identifiers and past telemetry data, tap <strong>Delete telemetry data</strong>, review the confirmation, and choose <strong>Delete data now</strong>. This resets local telemetry identifiers and counters and sends a deletion request to the PostHog server in the EU. It does not delete your workouts, food logs, or other app records.</li>
+<li>To request deletion of telemetry identifiers and past telemetry data, tap <strong>Delete telemetry data</strong>, review the confirmation, and choose <strong>Delete data now</strong>. This resets local telemetry identifiers and counters and attempts to send a deletion request to PostHog in the EU. The app cannot verify server-side deletion. It does not delete your workouts, food logs, or other app records.</li>
 </ol>
-<p>The app describes this telemetry as pseudonymised usage information, such as screen views, feature use, and error reports, without names, email addresses, or personal or health records. See <strong>Privacy Policy</strong> in the Legal screen for the full privacy terms.</p>
+<p>Usage events may include pseudonymous technical and health-related indicators. A directly submitted feedback report can additionally contain personal or health information in its selected preview. See <strong>Privacy Policy</strong> in the Legal screen for the full privacy terms.</p>
 <h2 id="review-app-and-legal-information" class="doc-h2">Review app and legal information<a href="#review-app-and-legal-information" class="header-anchor" aria-label="Link to section">#</a></h2>
 <ol class="doc-list">
 <li>Open <strong>Profile</strong>.</li>
@@ -205,7 +213,8 @@
 <li>Return to <strong>Profile</strong> and tap <strong>Legal</strong> to read the <strong>Legal Notice</strong>, <strong>Privacy Policy</strong>, and <strong>Terms of Service</strong>. Tap <strong>View in browser</strong> to open the privacy page on the project website.</li>
 </ol>
 <h2 id="delete-all-local-app-data" class="doc-h2">Delete all local app data<a href="#delete-all-local-app-data" class="header-anchor" aria-label="Link to section">#</a></h2>
-<p>This reset permanently removes locally stored workouts, nutrition logs, measurements, supplements, settings and state, cached analytics, and other local app data. It does not remove data already exported to Apple Health or Health Connect, data held by external providers, or remote public food catalogs. Required bundled assets and catalogs are kept or recreated so the app can start again.</p>
+<p>This reset removes local workouts, nutrition logs, measurements, supplements, settings and cached analytics. It also cancels scheduled reminders, clears widget snapshots and removes local personal media, private notes, chat attachments and saved AI credentials. Bundled assets and catalogs are kept or recreated.</p>
+<p>The app clears temporary export files. Backups and exports you saved separately remain available. Resetting the app leaves records already sent to Apple Health, Health Connect or other providers in place. To request deletion of past usage statistics, use <strong>Delete telemetry data</strong> before resetting the app.</p>
 <ol class="doc-list">
 <li>Open <strong>Profile > Settings</strong> and scroll to <strong>Local app data</strong>.</li>
 <li>Tap <strong>Delete all local app data</strong> and read the confirmation carefully.</li>
@@ -225,6 +234,7 @@
 
       <!-- Right Table of Contents -->
       <aside class="docs-toc" aria-label="Table of contents"><div class="toc-sticky-box"><div class="toc-heading">On this page</div><ul class="toc-list">
+<li class="toc-item toc-item-l2"><a href="#change-the-app-color-and-icon">Change the app color and icon</a></li>
 <li class="toc-item toc-item-l2"><a href="#reopen-the-app-tour">Reopen the app tour</a></li>
 <li class="toc-item toc-item-l2"><a href="#send-a-feedback-report">Send a feedback report</a></li>
 <li class="toc-item toc-item-l2"><a href="#manage-optional-usage-statistics">Manage optional usage statistics</a></li>

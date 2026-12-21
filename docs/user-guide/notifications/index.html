@@ -136,6 +136,7 @@
 <li><a href="../workout-history/index.html" class="sidebar-link">Review workout history</a></li>
 <li><a href="../training-plans/index.html" class="sidebar-link">Create and follow a training plan</a></li>
 <li><a href="../logging-food/index.html" class="sidebar-link">Log food and review calories and macronutrients</a></li>
+<li><a href="../wellbeing-diary/index.html" class="sidebar-link">Record wellbeing and symptoms</a></li>
 <li><a href="../food-catalogs/index.html" class="sidebar-link">Choose food catalog settings</a></li>
 <li><a href="../saved-meals/index.html" class="sidebar-link">Create and reuse recipes</a></li>
 <li><a href="../ai-meal-capture/index.html" class="sidebar-link">Configure and use AI Meal Capture</a></li>
@@ -184,17 +185,24 @@
 <li>Under <strong>Workout plan</strong>, turn on <strong>Remind me on workout days</strong> and set <strong>Reminder time</strong> if you want a reminder for planned sessions. For how workout-day reminders follow a plan, see <a href="../training-plans/index.html#set-workout-reminders">Create and follow a training plan</a>.</li>
 </ol>
 <p>Workout-plan reminders are scheduled only for upcoming planned workout days in the active plan. Rest days, past sessions, and sessions already resolved do not generate reminders. The app keeps upcoming reminders synchronized when the active plan or reminder settings change.</p>
-<h2 id="what-the-reminders-do" class="doc-h2">What the reminders do<a href="#what-the-reminders-do" class="header-anchor" aria-label="Link to section">#</a></h2>
+<h2 id="set-diary-reminders-and-quiet-hours" class="doc-h2">Set diary reminders and quiet hours<a href="#set-diary-reminders-and-quiet-hours" class="header-anchor" aria-label="Link to section">#</a></h2>
+<p>Under <strong>Diary</strong>, enable the reminders you want and choose their times. Allow notifications when prompted. Use <strong>Send test notification</strong> to check delivery.</p>
+<div class="table-responsive"><table class="doc-table"><thead><tr><th>Reminder</th><th>When it appears</th></tr></thead><tbody><tr><td><strong>Water reminders</strong></td><td>You are at least 250 ml behind the target for that time of day. Set <strong>From</strong>, <strong>Until</strong> and a <strong>Minimum interval</strong> of 60, 90, 120 or 180 minutes.</td></tr><tr><td><strong>Evening reminder</strong></td><td>You have no food entry for the day. Drinks alone do not count as a meal.</td></tr><tr><td><strong>Morning weigh-in</strong></td><td>You have no weight measurement for the day.</td></tr><tr><td><strong>Evening protein check</strong></td><td>You logged food, are below 80% of your protein goal and still have at least 15 g to go.</td></tr></tbody></table></div>
+<p>For example, with a 2,000 ml water goal and a window from 09:00 to 21:00, the halfway target at 15:00 is 1,000 ml. At that check, a total of 750 ml or less qualifies for a reminder. Choose a two-hour interval to include this check.</p>
+<p>Train Libre updates upcoming reminders on your device when you add, change or remove relevant entries or change a goal. It schedules a limited number in advance. Open the app regularly to refresh them.</p>
+<p>Turn on <strong>Quiet hours</strong> and set the start and end times. The window can span midnight. Reminders inside it are skipped, so move a time marked <strong>Falls within quiet hours</strong> if you want to receive it. Rest timers stay active.</p>
+<h2 id="control-workout-alerts" class="doc-h2">Control workout alerts<a href="#control-workout-alerts" class="header-anchor" aria-label="Link to section">#</a></h2>
+<p>Under <strong>Live workout</strong>, use <strong>Rest timer notifications</strong> to choose whether a rest ends with a visible system alert. <strong>Ignore silent mode</strong> controls playback of the timer sound. On iOS, the app can play the chime during an active rest even with banners off. If background audio is interrupted, the fallback sound depends on system notification settings. On Android, check the alarm access option if the app reports missing permission. See <a href="../../features/live-activity-workout/index.html#rest-timer-and-notification-sound">Workout Live Activity</a>.</p>
+<h2 id="goal-and-review-reminders" class="doc-h2">Goal and review reminders<a href="#goal-and-review-reminders" class="header-anchor" aria-label="Link to section">#</a></h2>
 <ul class="doc-list">
 <li><strong>Weekly review ready</strong> alerts you when a 7-day goal review is available.</li>
 <li><strong>Adaptive recommendation due</strong> alerts you when an update to daily targets is due.</li>
 <li><strong>Target date guidance</strong> schedules a reminder seven days before an active goal's target date and another on the target date, both at 9:00 a.m. local time. A reminder is only scheduled if its date is still in the future.</li>
-<li>When a workout rest timer ends, Train Libre shows a <strong>Rest finished</strong> notification. There is no separate rest-timer notification switch in <strong>Notifications</strong>; use the rest timer in a workout as usual.</li>
 </ul>
 <p>Train Libre preloads weekly goal-review reminders for the next eight check-in dates on the device. iOS can deliver these while the app is closed. The review details are calculated from the app's local data when Train Libre is opened; without a server, the app cannot recalculate them while it is closed. If you change a goal or its reminder setting, the queue is refreshed the next time that change is saved in the app.</p>
 <h2 id="allow-notifications-on-your-device" class="doc-h2">Allow notifications on your device<a href="#allow-notifications-on-your-device" class="header-anchor" aria-label="Link to section">#</a></h2>
 <p>Train Libre's switches control individual reminders inside the app. Your operating system also controls whether Train Libre may display notifications. If workout reminders cannot be enabled, or reminders do not appear, allow notifications for Train Libre in your device's system settings. The app requests notification permission, but a denied system permission can prevent notifications even when an in-app option is on.</p>
-<p>Goal and review reminder switches do not prompt for permission themselves. Weekly reviews that become available while their reminder is off or system notifications are denied are not sent later if you turn notifications on; the setting applies to future reviews. Device settings also control lock-screen previews and quiet hours.</p>
+<p>Goal and review reminder switches do not prompt for permission themselves. Weekly reviews that become available while their reminder is off or system notifications are denied are not sent later if you turn notifications on; the setting applies to future reviews. Device settings can also restrict delivery and lock-screen previews.</p>
         </article>
 
         <nav class="docs-pager" aria-label="Documentation navigation">
@@ -206,7 +214,9 @@
       <!-- Right Table of Contents -->
       <aside class="docs-toc" aria-label="Table of contents"><div class="toc-sticky-box"><div class="toc-heading">On this page</div><ul class="toc-list">
 <li class="toc-item toc-item-l2"><a href="#open-notification-settings">Open notification settings</a></li>
-<li class="toc-item toc-item-l2"><a href="#what-the-reminders-do">What the reminders do</a></li>
+<li class="toc-item toc-item-l2"><a href="#set-diary-reminders-and-quiet-hours">Set diary reminders and quiet hours</a></li>
+<li class="toc-item toc-item-l2"><a href="#control-workout-alerts">Control workout alerts</a></li>
+<li class="toc-item toc-item-l2"><a href="#goal-and-review-reminders">Goal and review reminders</a></li>
 <li class="toc-item toc-item-l2"><a href="#allow-notifications-on-your-device">Allow notifications on your device</a></li>
 </ul></div></aside>
     </div>
