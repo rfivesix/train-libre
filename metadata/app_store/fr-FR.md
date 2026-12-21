@@ -10,16 +10,16 @@ Suivi muscu, macros et poids
 musculation,calories,tdee,macros,suivi,sport,fitness,offline,sante,sommeil,recovery,cardio,regime
 
 ## Promotional Text (Promotional Text (max 170 chars))
-Suivez entraînements, calories et macros hors ligne. Sans publicité, sans compte, sans traçage commercial. Statistiques optionnelles, désactivées par défaut.
+Notez vos séances, repas et symptômes hors ligne. Planifiez vos prises de suppléments et découvrez les modèles d’entraînement. Disponible aussi en suédois.
 
 ## Description (Full App Store Description)
 Train Libre est un journal d’entraînement et de nutrition privé et open source, conçu pour vous laisser le contrôle de vos données. L’application fonctionne d’abord hors ligne : vous pouvez enregistrer vos séances et vos repas sans compte ni connexion Internet. Vos données sont stockées en sécurité sur votre appareil.
 
-Suivez vos entraînements, vos repas, vos calories, votre poids et votre récupération dans une seule application, avec une synchronisation facultative avec Apple Santé ou Health Connect.
+Suivez vos entraînements, vos repas, vos calories, votre poids et votre récupération dans une seule application, avec une synchronisation facultative avec Apple Santé.
 
 CE QUI DISTINGUE TRAIN LIBRE :
 • Hors ligne : enregistrez vos entraînements et vos repas sans compte ni Internet. Vos données restent sur votre appareil.
-• Confidentialité dès la conception : pas de publicité, de traceurs publicitaires, d’enregistrement de session, de profils utilisateur ni de vente de données. Les statistiques d’usage sont facultatives, désactivées par défaut et ne contiennent aucune donnée de santé.
+• Confidentialité dès la conception : pas de publicité, de traceurs publicitaires, d’enregistrement de session, de profils utilisateur ni de vente de données. Désactivées par défaut, les statistiques facultatives peuvent inclure la durée des séances et le nombre de pesées enregistrées.
 • Musculation structurée : progressez et suivez vos performances avec précision, sans ludification ni fil social.
 • Analyses claires : suivez l’évolution de votre entraînement, de votre nutrition et de votre récupération dans le temps.
 
@@ -40,6 +40,7 @@ FONCTIONNALITÉS PRINCIPALES :
 
 2. NUTRITION ET OBJECTIFS ADAPTATIFS
 • Suivez repas, calories, macronutriments, hydratation, caféine, créatine et compléments personnalisés.
+• Notez vos symptômes et votre sommeil. Planifiez et consignez vos prises de suppléments.
 • Suivez votre poids et votre alimentation. Les estimations adaptatives vous aident à mieux comprendre vos besoins énergétiques approximatifs.
 • Définissez vos objectifs quotidiens. Les recommandations ne modifient vos objectifs actifs que si vous choisissez de les appliquer.
 
@@ -48,7 +49,7 @@ FONCTIONNALITÉS PRINCIPALES :
 • Suivez vos records personnels, votre volume total, votre régularité, vos mensurations et d’autres statistiques.
 
 4. SYNCHRONISATION SANTÉ
-• Synchronisez facultativement calories et macronutriments avec Apple Santé ou Health Connect.
+• Synchronisez facultativement calories et macronutriments avec Apple Santé.
 • Avec votre accord, pas, sommeil et fréquence cardiaque peuvent contribuer à votre suivi local de la récupération.
 
 AVERTISSEMENT :
@@ -58,15 +59,21 @@ OPEN SOURCE ET DONNÉES OUVERTES :
 Train Libre s’appuie sur les catalogues communautaires Open Food Facts et OpenExerciseDB. Le code source complet est public pour vous permettre de vérifier nos engagements en matière de confidentialité.
 
 ## Release Notes (What's New / Release Notes in this version)
-Statistiques et analyse des progrès: Retrouve en un coup d’œil tes indicateurs clés et tes jours d’entraînement. Les vues repensées facilitent le suivi détaillé de ton alimentation, de tes progrès et de tes records personnels.
+Des séances plus flexibles: Remplacez un exercice en cours de séance sans perdre vos séries ni vos notes. Avec 150 nouveautés, le catalogue dépasse les 1 000 exercices. Recherchez-les par groupe musculaire, mouvement et matériel. Classez vos routines par dossier, fixez une plage de répétitions, par exemple de 8 à 12, et ajoutez plusieurs notes par exercice. Les chronomètres de série et de repos restent visibles quand vous réduisez la séance.
 
-Entraînement en direct et gestion des séries: Vois les séries terminées et celles qui restent à faire pour chaque groupe musculaire. Réorganise les séries en les faisant glisser, affiche si tu le souhaites ta charge maximale estimée sur une répétition et célèbre tes nouveaux records avec une animation et un retour haptique.
+Nouvelle bibliothèque d’entraînement: Découvrez 7 programmes et 23 routines pour différents niveaux, préparés par le développeur de Train Libre. Vous y trouverez même son programme personnel. Enregistrez une copie et adaptez-la à vos objectifs.
 
-Analyse du sommeil et fréquence cardiaque: Le nouvel aperçu du sommeil affiche la durée, les phases et la fréquence cardiaque. Ta fréquence cardiaque au repos issue d’Apple Santé ou de Health Connect apparaît dans le journal et les statistiques. Apple Santé te permet aussi de consulter la variabilité de ta fréquence cardiaque.
+Repas et boissons plus faciles à noter: Choisissez parmi 11 boissons aux portions prédéfinies. Reprenez votre dernière portion et suivez les calories et les nutriments à mesure que vous ajustez la quantité. Filtrez les résultats par catégorie. Vous mangez souvent un yaourt avec des flocons d’avoine ? Quand vous ajoutez le yaourt, Train Libre peut vous suggérer les flocons.
 
-Apparence Liquid Glass personnalisable: Ajuste l’effet de verre à l’aide d’un curseur et vois le résultat dans l’aperçu. Les transitions retravaillées fluidifient le passage d’un écran à l’autre.
+Suivi des compléments alimentaires: Parcourez 40 fiches consacrées aux vitamines, minéraux, acides aminés et autres substances. Créez votre liste, planifiez vos prises et consultez les ingrédients, les études et les précautions d’emploi.
 
-Performances et fiabilité améliorées: Le défilement de l’aperçu des statistiques est plus fluide, les jours d’entraînement s’affichent correctement lors des changements d’heure, et le comptage des pas ainsi que le minuteur de repos ont été améliorés.
+Votre bien-être au quotidien: Notez vos symptômes, votre digestion, votre faim, votre satiété, votre énergie et la qualité de votre sommeil. Retrouvez dans le journal le début et la durée de chaque symptôme.
+
+Une icône à votre goût: Adaptez automatiquement l’icône de l’app à votre couleur préférée ou choisissez vous-même une icône.
+
+Des rappels adaptés à votre journée: Recevez un rappel si vous avez du retard sur votre objectif d’eau ou si vous avez oublié de noter votre poids. Le soir, Train Libre peut vous signaler une journée sans repas enregistré ou un apport en protéines bien inférieur à votre objectif. Choisissez vos heures de tranquillité.
+
+Bonjour, la Suède: Train Libre et tout le catalogue d’exercices sont désormais disponibles en suédois. Vous pouvez aussi choisir la Suède comme région pour la recherche d’aliments.
 
 ## Support URL (Support Web Page URL)
 https://trainlibre.com/support

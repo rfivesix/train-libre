@@ -111,20 +111,9 @@ abstract class FeatureKey {
   /// metric would no longer describe update reach.
   static const String whatsNewViewed = 'whats_new_viewed';
 
-  // Training Plans
-  static const String trainingPlanCreated = 'training_plan_created';
-  static const String trainingPlanUpdated = 'training_plan_updated';
-  static const String trainingPlanToggled = 'training_plan_toggled';
-  static const String trainingPlanDeleted = 'training_plan_deleted';
-  static const String trainingPlanSessionStarted =
-      'training_plan_session_started';
-
-  // Nutrition Goals & Plans
-  static const String nutritionGoalCreated = 'nutrition_goal_created';
-  static const String nutritionGoalAdjusted = 'nutrition_goal_adjusted';
-  static const String nutritionGoalRetired = 'nutrition_goal_retired';
-  static const String weeklyGoalReviewCompleted =
-      'weekly_goal_review_completed';
+  // Curated training library
+  static const String curatedPlanSaved = 'curated_plan_saved';
+  static const String curatedRoutineSaved = 'curated_routine_saved';
 
   static const Set<String> all = {
     routineCreated,
@@ -154,15 +143,8 @@ abstract class FeatureKey {
     appTourStarted,
     appTourCompleted,
     whatsNewViewed,
-    trainingPlanCreated,
-    trainingPlanUpdated,
-    trainingPlanToggled,
-    trainingPlanDeleted,
-    trainingPlanSessionStarted,
-    nutritionGoalCreated,
-    nutritionGoalAdjusted,
-    nutritionGoalRetired,
-    weeklyGoalReviewCompleted,
+    curatedPlanSaved,
+    curatedRoutineSaved,
   };
 }
 
@@ -207,6 +189,8 @@ abstract class ScreenName {
   // Training Plans
   static const String trainingPlanHub = 'training_plan_hub';
   static const String trainingPlanEditor = 'training_plan_editor';
+  static const String curatedDiscovery = 'curated_discovery';
+  static const String curatedTemplate = 'curated_template';
 
   // Goals & Nutrition Plans
   static const String myGoals = 'my_goals';
@@ -620,6 +604,9 @@ abstract class TelemetryService {
   /// Resets and clears all local persistent telemetry IDs and cached data.
   Future<void> resetLocalData();
 
+  /// Clear the local identity without requesting deletion on a remote server.
+  Future<void> forgetLocalIdentity();
+
   /// Low-level track call for custom anonymous events.
   Future<void> track(String eventName, {Map<String, dynamic>? properties});
 
@@ -783,13 +770,22 @@ abstract class TelemetryService {
     required bool isPriorOnly,
   });
 
-  /// Event 11: feedback_report_submitted (Voluntary diagnostic report submission, ZERO PII)
+  /// Metadata about sharing a report; this method never includes its text.
   Future<void> trackFeedbackReportSubmitted({
     required List<String> includedSections,
     required bool hasUserNote,
     required int userNoteLength,
     required String submissionMethod,
     Map<String, dynamic>? diagnosticsSummary,
+  });
+
+  /// Sends the explicitly approved preview. True means PostHog accepted the
+  /// event; false leaves the report available for a manual retry or export.
+  Future<bool> sendFeedbackReport({
+    required String reportText,
+    required List<String> includedSections,
+    required int userNoteLength,
+    required Map<String, dynamic> reportProperties,
   });
 
   /// Event 8: performance_stall

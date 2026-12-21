@@ -10,11 +10,21 @@ class CloudLoadingAnimationController {
 
   CloudLoadingAnimationController({required this.animation});
 
+  // A raw TickerFuture never completes when a new animation interrupts it.
+  // Unblock the previous caller, then let the revision guard ownership.
+  Future<void> _settle(TickerFuture future) async {
+    try {
+      await future.orCancel;
+    } on TickerCanceled {
+      // Reset, disposal or a newer transition superseded this one.
+    }
+  }
+
   Future<void> show() {
     ++_revision;
     _hideFuture = null;
     isVisible = true;
-    _enterFuture = animation.forward(from: 0.0);
+    _enterFuture = _settle(animation.forward(from: 0.0));
     return _enterFuture!;
   }
 
@@ -33,16 +43,13 @@ class CloudLoadingAnimationController {
   }
 
   Future<void> _hide(int revision, {required bool waitForEnter}) async {
-    try {
-      if (animation.value > 0.001) {
-        if (waitForEnter && _enterFuture != null) await _enterFuture;
-        if (revision != _revision || !isVisible) return;
-        await animation.reverse();
-      } else {
-        animation.stop();
-        animation.value = 0;
-      }
-    } catch (_) {}
+    if (animation.value > 0.001) {
+      if (waitForEnter && _enterFuture != null) await _enterFuture;
+      if (revision != _revision || !isVisible) return;
+      await _settle(animation.reverse());
+    } else {
+      animation.reset();
+    }
     if (revision != _revision) return;
     isVisible = false;
   }
@@ -51,12 +58,13 @@ class CloudLoadingAnimationController {
     ++_revision;
     _hideFuture = null;
     _enterFuture = null;
-    animation.stop();
-    animation.value = 0;
+    animation.reset();
     isVisible = false;
   }
 
   void dispose() {
+    ++_revision;
+    isVisible = false;
     animation.dispose();
   }
 }

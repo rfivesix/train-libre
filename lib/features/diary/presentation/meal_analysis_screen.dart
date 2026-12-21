@@ -22,6 +22,11 @@ enum MealAnalysisPhase { preparing, analyzing, matching, repairing, failed }
 class MealAnalysisController extends ValueNotifier<MealAnalysisPhase> {
   MealAnalysisController() : super(MealAnalysisPhase.preparing);
 
+  final _orbAnchor = GlobalKey();
+  bool _contracting = false;
+  Rect? get orbBounds =>
+      MealAnalysisMorphRoute.measureRect(_orbAnchor.currentContext);
+
   /// Whether the cloud orb has morphed from the calm circle into the undulating cloud.
   final ValueNotifier<bool> isCloudMorphed = ValueNotifier<bool>(false);
 
@@ -29,10 +34,13 @@ class MealAnalysisController extends ValueNotifier<MealAnalysisPhase> {
   final ValueNotifier<bool> isFinished = ValueNotifier<bool>(false);
 
   /// Contracts the cloud back into the circle and rests in the circle state.
-  Future<void> contractToCircle() async {
+  Future<void> contractToCircle({bool reduceMotion = false}) async {
+    _contracting = true;
     isCloudMorphed.value = false;
-    // Wait for morph back to circle (450ms) + calm pause in circle (250ms)
-    await Future.delayed(const Duration(milliseconds: 450 + 250));
+    if (!reduceMotion) {
+      // 620 ms contraction followed by a short rest.
+      await Future<void>.delayed(const Duration(milliseconds: 700));
+    }
   }
 }
 
@@ -68,10 +76,15 @@ class MealAnalysisScreen extends StatefulWidget {
     VoidCallback? onCancel,
     BuildContext? sourceContext,
     Rect? sourceRect,
+    String? sourceLabel,
+    bool reduceMotion = false,
   }) {
     return MealAnalysisMorphRoute<void>(
       sourceContext: sourceContext,
       sourceRect: sourceRect,
+      sourceLabel: sourceLabel,
+      targetKey: controller._orbAnchor,
+      duration: reduceMotion ? Duration.zero : null,
       builder: (_) => MealAnalysisScreen(
         controller: controller,
         previewImage: previewImage,
@@ -126,7 +139,10 @@ class _MealAnalysisScreenState extends State<MealAnalysisScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final anim = ModalRoute.of(context)?.animation;
+    final route = ModalRoute.of(context);
+    final anim = route is MealAnalysisMorphRoute
+        ? route.flightAnimation
+        : route?.animation;
     if (anim != null && anim != _routeAnimation) {
       _routeAnimation?.removeStatusListener(_onRouteStatus);
       _routeAnimation = anim;
@@ -148,10 +164,16 @@ class _MealAnalysisScreenState extends State<MealAnalysisScreen> {
     if (_isTransitionComplete || !mounted) return;
     setState(() => _isTransitionComplete = true);
 
+    if (MediaQuery.disableAnimationsOf(context) ||
+        widget.controller._contracting) {
+      return;
+    }
     // Pause in calm circle for 320ms, then warp to cloud!
     _cloudMorphTimer?.cancel();
     _cloudMorphTimer = Timer(const Duration(milliseconds: 320), () {
-      if (mounted && !widget.controller.isFinished.value) {
+      if (mounted &&
+          !widget.controller._contracting &&
+          !widget.controller.isFinished.value) {
         widget.controller.isCloudMorphed.value = true;
         HapticFeedbackService.instance.selectionFeedback();
       }
@@ -191,8 +213,9 @@ class _MealAnalysisScreenState extends State<MealAnalysisScreen> {
     final orbSize = (screenWidth * 0.78).clamp(260.0, 360.0);
 
     final textColor = isDark ? Colors.white : const Color(0xFF09090B);
-    final cancelColor =
-        isDark ? const Color(0xFFFF453A) : const Color(0xFFDC2626);
+    final cancelColor = isDark
+        ? const Color(0xFFFF453A)
+        : const Color(0xFFDC2626);
 
     return PopScope(
       // Leaving is offered explicitly below rather than by a back swipe, so a
@@ -256,7 +279,10 @@ class _MealAnalysisScreenState extends State<MealAnalysisScreen> {
                     final showContent = _isTransitionComplete && !isFinished;
                     return AnimatedOpacity(
                       opacity: showContent ? 1.0 : 0.0,
-                      duration: const Duration(milliseconds: 180),
+                      duration:
+                          showContent || MediaQuery.disableAnimationsOf(context)
+                          ? Duration.zero
+                          : const Duration(milliseconds: 180),
                       child: Column(
                         children: [
                           // Top Model Indicator
@@ -299,16 +325,21 @@ class _MealAnalysisScreenState extends State<MealAnalysisScreen> {
                           if (_showSlowHint)
                             Padding(
                               padding: const EdgeInsets.fromLTRB(32, 12, 32, 0),
-                              child: Text(l10n.aiFailureSlowHint,
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                      color: textColor.withValues(alpha: 0.7))),
+                              child: Text(
+                                l10n.aiFailureSlowHint,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  color: textColor.withValues(alpha: 0.7),
+                                ),
+                              ),
                             ),
 
                           const Spacer(flex: 3),
 
                           // Center Living Cloud Orb
-                          Center(
+                          SizedBox.square(
+                            key: widget.controller._orbAnchor,
+                            dimension: orbSize,
                             child: showContent
                                 ? ValueListenableBuilder<bool>(
                                     valueListenable:
@@ -322,7 +353,7 @@ class _MealAnalysisScreenState extends State<MealAnalysisScreen> {
                                       );
                                     },
                                   )
-                                : SizedBox(width: orbSize, height: orbSize),
+                                : null,
                           ),
 
                           const Spacer(flex: 2),
@@ -334,20 +365,25 @@ class _MealAnalysisScreenState extends State<MealAnalysisScreen> {
                               valueListenable: widget.controller,
                               builder: (context, phase, _) {
                                 return AnimatedSwitcher(
-                                  duration: const Duration(milliseconds: 320),
+                                  duration:
+                                      MediaQuery.disableAnimationsOf(context)
+                                      ? Duration.zero
+                                      : const Duration(milliseconds: 320),
                                   transitionBuilder: (child, animation) {
                                     return FadeTransition(
                                       opacity: animation,
                                       child: SlideTransition(
-                                        position: Tween<Offset>(
-                                          begin: const Offset(0.0, 0.12),
-                                          end: Offset.zero,
-                                        ).animate(
-                                          CurvedAnimation(
-                                            parent: animation,
-                                            curve: Curves.easeOutCubic,
-                                          ),
-                                        ),
+                                        position:
+                                            Tween<Offset>(
+                                              begin: const Offset(0.0, 0.12),
+                                              end: Offset.zero,
+                                            ).animate(
+                                              animation.drive(
+                                                CurveTween(
+                                                  curve: Curves.easeOutCubic,
+                                                ),
+                                              ),
+                                            ),
                                         child: child,
                                       ),
                                     );

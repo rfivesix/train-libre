@@ -14,11 +14,23 @@ class FeedbackReportMetadata {
   });
 }
 
+enum FeedbackReportSectionKind {
+  userNote,
+  adaptiveNutrition,
+  backupRestore,
+  performance,
+}
+
 class FeedbackReportSection {
+  final FeedbackReportSectionKind kind;
   final String title;
   final List<String> lines;
 
-  const FeedbackReportSection({required this.title, required this.lines});
+  const FeedbackReportSection({
+    required this.kind,
+    required this.title,
+    required this.lines,
+  });
 
   bool get hasContent => lines.any((line) => line.trim().isNotEmpty);
 }

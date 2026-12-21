@@ -31,6 +31,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import '../../generated/app_localizations.dart';
 import '../../features/diary/domain/use_cases/retain_historical_off_products_use_case.dart';
 import '../../features/exercise_catalog/domain/exercise_alias_migration.dart';
+import '../../features/exercise_catalog/domain/exercise_search_index.dart';
 import '../../features/app/presentation/widgets/glass_bottom_menu.dart'; // Added
 import '../../features/app/presentation/app_initializer_screen.dart'; // Added
 import '../../util/design_constants.dart'; // Added
@@ -123,12 +124,17 @@ class BasisDataManager {
   bool _offRowsVerified = false;
   bool _blsRowsVerified = false;
 
+  /// Whether the exercise catalog has already been verified present on this
+  /// launch. Lets screens render immediately without a placeholder flash.
+  bool get isExerciseCatalogKnownInitialized => _exerciseRowsVerified;
+
   /// Drops the memoized presence results, e.g. after a restore replaced the
   /// database underneath us.
   void invalidateCatalogPresenceCache() {
     _exerciseRowsVerified = false;
     _offRowsVerified = false;
     _blsRowsVerified = false;
+    ExerciseSearchIndex.invalidateAll();
   }
 
   Future<bool> isExerciseCatalogInitialized() async {
@@ -731,6 +737,7 @@ class BasisDataManager {
       }
     }
 
+    ExerciseSearchIndex.invalidateAll();
     _exerciseRowsVerified = await hasCatalog();
     await prefs.setBool(
       'is_exercise_catalog_initialized',
@@ -1155,7 +1162,7 @@ class BasisDataManager {
       }
       final sourceSchema = int.tryParse(metadata['schema_version'] ?? '');
       if (sourceSchema == null ||
-          sourceSchema > AppDataSources.supportedCatalogSchemaVersion ||
+          sourceSchema > AppDataSources.supportedBlsCatalogSchemaVersion ||
           (sourceSchema >= 2 &&
               (aliasTable.isEmpty ||
                   int.tryParse(metadata['curated_alias_count'] ?? '') !=
@@ -1181,22 +1188,28 @@ class BasisDataManager {
           INNER JOIN products p ON p.barcode = t.barcode
           ORDER BY t.barcode, t.language_code
         ''');
-        if (translations.length != count * 2) {
+        if (translations.length != count * 2 &&
+            translations.length != count * 3) {
           throw StateError(
-            'BLS schema 3 has ${translations.length} localized food rows; expected ${count * 2}.',
+            'BLS schema 3 has ${translations.length} localized food rows; expected ${count * 2} or ${count * 3}.',
           );
         }
+        final hasSwedish = translations.length == count * 3;
         for (final row in translations) {
           final barcode = row['barcode']?.toString() ?? '';
           final languageCode = row['language_code']?.toString() ?? '';
           final name = row['name']?.toString().trim() ?? '';
           final categoryKey = row['category']?.toString() ?? '';
           final categoryName = row['category_name']?.toString().trim() ?? '';
+          final allowedLanguage =
+              languageCode == 'es' ||
+              languageCode == 'nl' ||
+              (hasSwedish && languageCode == 'sv');
           if (barcode.isEmpty ||
               categoryKey.isEmpty ||
               name.isEmpty ||
               categoryName.isEmpty ||
-              (languageCode != 'es' && languageCode != 'nl')) {
+              !allowedLanguage) {
             throw StateError(
               'BLS schema 3 contains an invalid food translation.',
             );
@@ -1212,6 +1225,7 @@ class BasisDataManager {
             );
           }
           existingProductFields[nameField] = name;
+          existingProductFields['category_$languageCode'] = categoryName;
           categoryTranslationValues
               .putIfAbsent(categoryKey, () => <String, Set<String>>{})
               .putIfAbsent('name_$languageCode', () => <String>{})
@@ -1221,21 +1235,27 @@ class BasisDataManager {
             productTranslationFields.values.any(
               (fields) =>
                   !fields.containsKey('name_es') ||
-                  !fields.containsKey('name_nl'),
+                  !fields.containsKey('name_nl') ||
+                  (hasSwedish && !fields.containsKey('name_sv')),
             )) {
           throw StateError(
-            'BLS schema 3 does not translate every product in both locales.',
+            'BLS schema 3 does not translate every product in all required locales.',
           );
         }
       }
       final categoryTranslationFields = <String, Map<String, String>>{};
+      final hasSwedishCategory = categoryTranslationValues.values.any(
+        (values) => values.containsKey('name_sv'),
+      );
       for (final entry in categoryTranslationValues.entries) {
         final spanish = entry.value['name_es'];
         final dutch = entry.value['name_nl'];
+        final swedish = entry.value['name_sv'];
         if (spanish == null ||
             dutch == null ||
             spanish.length != 1 ||
-            dutch.length != 1) {
+            dutch.length != 1 ||
+            (hasSwedishCategory && (swedish == null || swedish.length != 1))) {
           throw StateError(
             'BLS schema 3 has inconsistent translated labels for category ${entry.key}.',
           );
@@ -1243,6 +1263,7 @@ class BasisDataManager {
         categoryTranslationFields[entry.key] = {
           'name_es': spanish.single,
           'name_nl': dutch.single,
+          if (swedish != null) 'name_sv': swedish.single,
         };
       }
       await mainDb.transaction(() async {
@@ -1366,7 +1387,7 @@ class BasisDataManager {
       }
       final sourceSchema = int.tryParse(metadata['schema_version'] ?? '');
       if (sourceSchema == null ||
-          sourceSchema > AppDataSources.supportedCatalogSchemaVersion ||
+          sourceSchema > AppDataSources.supportedBlsCatalogSchemaVersion ||
           (sourceSchema >= 2 &&
               (aliasTable.isEmpty ||
                   int.tryParse(metadata['curated_alias_count'] ?? '') !=
@@ -2607,6 +2628,7 @@ class BasisDataManager {
         'Übungen',
         collectProductBarcodes: false,
       );
+      ExerciseSearchIndex.invalidateAll();
     } finally {
       await assetDb.close();
     }

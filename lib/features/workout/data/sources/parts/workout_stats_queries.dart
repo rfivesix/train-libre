@@ -1158,10 +1158,12 @@ extension WorkoutStatsQueries on WorkoutLocalDataSource {
   Future<Map<String, dynamic>> getMuscleGroupAnalytics({
     int daysBack = 30,
     int weeksBack = 8,
+    DateTime? startAt,
+    DateTime? endAt,
   }) async {
     final stopwatch = Stopwatch()..start();
-    final now = DateTime.now();
-    final since = now.subtract(Duration(days: daysBack));
+    final now = endAt ?? DateTime.now();
+    final since = startAt ?? now.subtract(Duration(days: daysBack));
     final dbInstance = await database;
     final muscleLookup = await _loadExerciseMuscleLookup(dbInstance);
 
@@ -1192,7 +1194,7 @@ extension WorkoutStatsQueries on WorkoutLocalDataSource {
               dbInstance.workoutLogs.status.equals('completed') &
               dbInstance.workoutLogs.startTime.isBetweenValues(
                 since,
-                now.add(const Duration(days: 1)),
+                endAt ?? now.add(const Duration(days: 1)),
               ),
         );
 

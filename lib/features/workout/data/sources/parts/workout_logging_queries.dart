@@ -252,7 +252,7 @@ extension WorkoutLoggingQueries on WorkoutLocalDataSource {
     await _incrementExerciseUsageCounts(dbInstance, workoutLogId);
   }
 
-  Future<int> insertSetLog(SetLog setLog) async {
+  Future<int> insertSetLog(SetLog setLog, {bool resolveByName = true}) async {
     final dbInstance = await database;
     final workoutLogUuid = await _getUuidFromLocalId(
       dbInstance.workoutLogs,
@@ -267,7 +267,7 @@ extension WorkoutLoggingQueries on WorkoutLocalDataSource {
 
     // Search for exercise UUID
     String? exerciseUuid = setLog.exerciseId;
-    if (exerciseUuid == null || exerciseUuid.isEmpty) {
+    if (resolveByName && (exerciseUuid == null || exerciseUuid.isEmpty)) {
       final exercise = await getExerciseByName(setLog.exerciseName);
       exerciseUuid = exercise?.uuid;
     }
@@ -372,6 +372,59 @@ extension WorkoutLoggingQueries on WorkoutLocalDataSource {
     };
 
     return _mapWorkoutLogWithSets(logRow, setRows, notesByBlock);
+  }
+
+  /// Keep set IDs, user-entered values and block membership intact. The
+  /// exercise reference on the note must change in the same transaction.
+  Future<void> replaceExerciseBlock(List<SetLog> sets) async {
+    if (sets.isEmpty) return;
+    final d = await database;
+    final first = sets.first;
+    final block = first.exerciseBlock!;
+    await d.transaction(() async {
+      final workout =
+          await (d.select(d.workoutLogs)..where(
+                (row) =>
+                    row.localId.equals(first.workoutLogId) &
+                    row.status.equals('ongoing'),
+              ))
+              .getSingle();
+      for (final set in sets) {
+        final count =
+            await (d.update(d.setLogs)..where(
+                  (row) =>
+                      row.localId.equals(set.id!) &
+                      row.workoutLogId.equals(workout.id) &
+                      row.exerciseBlock.equals(block),
+                ))
+                .write(
+                  db.SetLogsCompanion(
+                    exerciseId: drift.Value(first.exerciseId),
+                    exerciseNameSnapshot: drift.Value(first.exerciseName),
+                    substitutedForExerciseId: drift.Value(
+                      set.substitutedForExerciseId,
+                    ),
+                    progressionData: drift.Value(set.progressionData),
+                    updatedAt: drift.Value(DateTime.now()),
+                  ),
+                );
+        if (count != 1) {
+          throw StateError('Workout set changed while replacing exercise');
+        }
+      }
+      await (d.update(d.workoutExerciseLogs)..where(
+            (row) =>
+                row.workoutLogId.equals(workout.id) &
+                row.exerciseBlock.equals(block),
+          ))
+          .write(
+            db.WorkoutExerciseLogsCompanion(
+              exerciseId: drift.Value(first.exerciseId),
+              exerciseNameSnapshot: drift.Value(first.exerciseName),
+              updatedAt: drift.Value(DateTime.now()),
+            ),
+          );
+    });
   }
 
   Future<void> updateSetLogs(List<SetLog> updatedSets) async {
@@ -693,11 +746,27 @@ extension WorkoutLoggingQueries on WorkoutLocalDataSource {
   }) async {
     final dbInstance = await database;
     await dbInstance.transaction(() async {
+      final folderRows = await dbInstance
+          .select(dbInstance.routineFolders)
+          .get();
+      final existingFolderIds = {for (final f in folderRows) f.id};
+
       // Routines
       for (final r in routines) {
+        final folderId =
+            r.folderId != null && existingFolderIds.contains(r.folderId)
+            ? r.folderId
+            : null;
         final rRow = await dbInstance
             .into(dbInstance.routines)
-            .insertReturning(db.RoutinesCompanion(name: drift.Value(r.name)));
+            .insertReturning(
+              db.RoutinesCompanion(
+                name: drift.Value(r.name),
+                folderId: drift.Value(folderId),
+                sortOrder: drift.Value(r.sortOrder),
+                lastUsedAt: drift.Value(r.lastUsedAt),
+              ),
+            );
         final newRoutineId = rRow.id; // UUID
 
         for (
@@ -735,6 +804,7 @@ extension WorkoutLoggingQueries on WorkoutLocalDataSource {
 
           // Templates
           for (final t in re.setTemplates) {
+            final parsed = parseRepRange(t.targetReps);
             await dbInstance
                 .into(dbInstance.routineSetTemplates)
                 .insert(
@@ -745,8 +815,8 @@ extension WorkoutLoggingQueries on WorkoutLocalDataSource {
                     targetWeight: drift.Value(t.targetWeight),
                     targetRir: drift.Value(t.targetRir),
                     targetRpe: drift.Value(t.targetRpe),
-                    targetRepMin: drift.Value(t.targetRepMin),
-                    targetRepMax: drift.Value(t.targetRepMax),
+                    targetRepMin: drift.Value(t.targetRepMin ?? parsed?.min),
+                    targetRepMax: drift.Value(t.targetRepMax ?? parsed?.max),
                   ),
                 );
           }
@@ -1021,6 +1091,12 @@ extension WorkoutLoggingQueries on WorkoutLocalDataSource {
   Future<void> clearAllWorkoutData() async {
     final dbInstance = await database;
     await dbInstance.transaction(() async {
+      await dbInstance.delete(dbInstance.curatedTemplateImports).go();
+      await dbInstance.delete(dbInstance.pinnedExerciseNotes).go();
+      await dbInstance.delete(dbInstance.workoutExerciseLogs).go();
+      await dbInstance.customStatement(
+        'UPDATE exercises SET usage_count = 0 WHERE usage_count != 0',
+      );
       await dbInstance.delete(dbInstance.trainingPlanOccurrences).go();
       await dbInstance.delete(dbInstance.trainingPlanActivations).go();
       await dbInstance.delete(dbInstance.trainingPlanRevisions).go();
@@ -1032,6 +1108,7 @@ extension WorkoutLoggingQueries on WorkoutLocalDataSource {
       await dbInstance.delete(dbInstance.routineSetTemplates).go();
       await dbInstance.delete(dbInstance.routineExercises).go();
       await dbInstance.delete(dbInstance.routines).go();
+      await dbInstance.delete(dbInstance.routineFolders).go();
       // Delete only custom exercises
       await (dbInstance.delete(
         dbInstance.exercises,

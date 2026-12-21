@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../widgets/common/value_summary_card.dart';
+import '../../../../widgets/common/app_section_header.dart';
 import '../../../../util/design_constants.dart';
 
 import 'package:intl/intl.dart';
@@ -42,48 +42,25 @@ class WorkoutHeartRateSection extends StatelessWidget {
           padding: const EdgeInsets.symmetric(
             horizontal: DesignConstants.screenPaddingHorizontal,
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                l10n.workoutHeartRateSectionTitle,
-                style: Theme.of(context).textTheme.titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w700),
-              ),
-              const SizedBox(height: 10),
-              if (summary.hasSummaryMetrics)
-                _buildTwoColumnGrid([
-                  ValueSummaryCard(
-                    label: l10n.workoutHeartRateAverageLabel,
-                    value: '${summary.averageBpm!.round()}',
-                    subtitle: l10n.sleepBpmUnit,
-                  ),
-                  ValueSummaryCard(
-                    label: l10n.workoutHeartRateMaxLabel,
-                    value: '${summary.maxBpm!.round()}',
-                    subtitle: l10n.sleepBpmUnit,
-                  ),
-                  ValueSummaryCard(
-                    label: l10n.workoutHeartRateMinLabel,
-                    value: '${summary.minBpm!.round()}',
-                    subtitle: l10n.sleepBpmUnit,
-                  ),
-                ])
-              else
-                Text(
-                  _heartRateNoDataMessage(l10n, summary.noDataReason),
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
-            ],
+          child: AppSectionHeader(
+            title: l10n.workoutHeartRateSectionTitle,
+            padding: EdgeInsets.zero,
           ),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: DesignConstants.spacingS),
         if (summary.canRenderChart)
           MeasurementChartWidget.fromData(
             dataPoints: points,
             unit: l10n.sleepBpmUnit,
             axisMode: MeasurementChartAxisMode.time,
             valueFractionDigits: 0,
+            idleValueLabel: summary.averageBpm == null
+                ? null
+                : '${summary.averageBpm!.round()} ${l10n.sleepBpmUnit}',
+            idleDateLabel: '',
+            trailingSummaryLabel: summary.hasSummaryMetrics
+                ? _summaryLabel(l10n)
+                : null,
             valueLabelBuilder: (value, unit) => '${value.round()} $unit',
             selectedDateLabelBuilder: (value) => timeFormatter.format(value),
             axisLabelBuilder: (value, _) => timeFormatter.format(value),
@@ -94,13 +71,35 @@ class WorkoutHeartRateSection extends StatelessWidget {
             padding: const EdgeInsets.symmetric(
               horizontal: DesignConstants.screenPaddingHorizontal,
             ),
-            child: Text(
-              summary.quality == WorkoutHeartRateDataQuality.insufficient
-                  ? l10n.workoutHeartRateLimitedChartHint
-                  : _heartRateNoDataMessage(l10n, summary.noDataReason),
-              style: Theme.of(context).textTheme.bodySmall
-                  ?.copyWith(color: Theme.of(context).colorScheme.outline),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '${summary.averageBpm!.round()} ${l10n.sleepBpmUnit}',
+                  style: Theme.of(context).textTheme.headlineMedium
+                      ?.copyWith(fontWeight: FontWeight.bold),
+                ),
+                Text(
+                  _summaryLabel(l10n),
+                  style: Theme.of(context).textTheme.bodyMedium
+                      ?.copyWith(color: Theme.of(context).colorScheme.outline),
+                ),
+                Text(
+                  summary.quality == WorkoutHeartRateDataQuality.insufficient
+                      ? l10n.workoutHeartRateLimitedChartHint
+                      : _heartRateNoDataMessage(l10n, summary.noDataReason),
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: Theme.of(context).colorScheme.outline),
+                ),
+              ],
             ),
+          )
+        else
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: DesignConstants.screenPaddingHorizontal,
+            ),
+            child: Text(_heartRateNoDataMessage(l10n, summary.noDataReason)),
           ),
         const SizedBox(height: DesignConstants.spacingS),
         Padding(
@@ -117,29 +116,10 @@ class WorkoutHeartRateSection extends StatelessWidget {
     );
   }
 
-  Widget _buildTwoColumnGrid(List<Widget> items) {
-    List<Widget> rows = [];
-    for (int i = 0; i < items.length; i += 2) {
-      Widget left = items[i];
-      Widget right = i + 1 < items.length ? items[i + 1] : const SizedBox();
-      rows.add(
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(child: left),
-              const SizedBox(width: DesignConstants.spacingS),
-              Expanded(child: right),
-            ],
-          ),
-        ),
-      );
-      if (i + 2 < items.length) {
-        rows.add(const SizedBox(height: DesignConstants.spacingS));
-      }
-    }
-    return Column(children: rows);
-  }
+  String _summaryLabel(AppLocalizations l10n) =>
+      '${l10n.workoutHeartRateMinLabel}: ${summary.minBpm!.round()} ${l10n.sleepBpmUnit} · '
+      '${l10n.workoutHeartRateAverageLabel}: ${summary.averageBpm!.round()} ${l10n.sleepBpmUnit} · '
+      '${l10n.workoutHeartRateMaxLabel}: ${summary.maxBpm!.round()} ${l10n.sleepBpmUnit}';
 
   String _heartRateQualityLabel(
     AppLocalizations l10n,

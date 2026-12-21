@@ -3,11 +3,14 @@ import 'dart:ui' as ui;
 import '../../../../util/glass_preferences.dart';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
 import '../../../../generated/app_localizations.dart';
 import '../../../../util/design_constants.dart';
+import '../../../workout/presentation/live_workout_view_model.dart';
+import '../../../workout/presentation/workout_clock.dart';
 
 /// The minimized running workout bar shown above the bottom navigation.
 ///
@@ -15,15 +18,7 @@ import '../../../../util/design_constants.dart';
 /// middle, and the discard action on the right. Everything but the discard
 /// button opens the live workout screen.
 class RunningWorkoutOverlay extends StatelessWidget {
-  /// Formatted workout duration (`MM:SS` / `HH:MM:SS`) — shown while no pause
-  /// is running.
-  final String elapsedDuration;
-
-  /// Formatted remaining pause time (`MM:SS`) — shown while [isResting].
-  final String restDuration;
-
-  /// Whether a pause timer is currently counting down.
-  final bool isResting;
+  final WorkoutClock clock;
 
   /// The exercise named on the second row. Null or empty leaves that row out
   /// entirely rather than showing a placeholder.
@@ -37,13 +32,36 @@ class RunningWorkoutOverlay extends StatelessWidget {
 
   const RunningWorkoutOverlay({
     super.key,
-    required this.elapsedDuration,
-    required this.restDuration,
-    required this.isResting,
+    required this.clock,
     required this.exerciseName,
     required this.onExpand,
     required this.onDiscard,
   });
+
+  /// Use the same live values for the main bar and its in-flight copy.
+  factory RunningWorkoutOverlay.fromSession(
+    BuildContext context, {
+    required VoidCallback onExpand,
+    required VoidCallback onDiscard,
+  }) {
+    final manager = context.watch<LiveWorkoutViewModel>();
+    return RunningWorkoutOverlay(
+      clock: WorkoutClock.fromSession(manager),
+      exerciseName: manager.currentExerciseNameFor(
+        Localizations.localeOf(context).languageCode,
+      ),
+      onExpand: onExpand,
+      onDiscard: onDiscard,
+    );
+  }
+
+  static Widget inFlight(BuildContext context) => IgnorePointer(
+    child: RunningWorkoutOverlay.fromSession(
+      context,
+      onExpand: () {},
+      onDiscard: () {},
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -71,9 +89,7 @@ class RunningWorkoutOverlay extends StatelessWidget {
               context,
             ).apply(DesignConstants.liquidGlassSettings(isDark), premium: true),
             child: _RunningWorkoutRow(
-              elapsedDuration: elapsedDuration,
-              restDuration: restDuration,
-              isResting: isResting,
+              clock: clock,
               exerciseName: exerciseName,
               onExpand: onExpand,
               onDiscard: onDiscard,
@@ -87,18 +103,14 @@ class RunningWorkoutOverlay extends StatelessWidget {
 }
 
 class _RunningWorkoutRow extends StatelessWidget {
-  final String elapsedDuration;
-  final String restDuration;
-  final bool isResting;
+  final WorkoutClock clock;
   final String? exerciseName;
   final VoidCallback onExpand;
   final VoidCallback onDiscard;
   final AppLocalizations l10n;
 
   const _RunningWorkoutRow({
-    required this.elapsedDuration,
-    required this.restDuration,
-    required this.isResting,
+    required this.clock,
     required this.exerciseName,
     required this.onExpand,
     required this.onDiscard,
@@ -113,13 +125,11 @@ class _RunningWorkoutRow extends StatelessWidget {
     final Color onSurface = isDark ? Colors.white : Colors.black;
     final Color pillColor = DesignConstants.floatingBarPillColor(isDark);
 
-    // The accent marks whatever is actually counting down for the user: the
-    // pause while one runs, and otherwise nothing — the workout duration is
-    // just there, so it stays neutral. Only the app's own accent is used; the
-    // greens and blues of the mock appear nowhere else in the app.
-    final Color timerColor = isResting ? colorScheme.primary : onSurface;
-    final String statusLabel = isResting ? l10n.restTimerLabel : l10n.workout;
-    final String timeText = isResting ? restDuration : elapsedDuration;
+    final accent = clock.accent(colorScheme);
+    final timerColor = clock.mode == WorkoutClockMode.workout
+        ? onSurface
+        : accent;
+    final statusLabel = clock.label(l10n);
     final String? subtitle = (exerciseName != null && exerciseName!.isNotEmpty)
         ? exerciseName
         : null;
@@ -155,9 +165,7 @@ class _RunningWorkoutRow extends StatelessWidget {
                               height: 7,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                // The live indicator itself never changes —
-                                // the workout is running either way.
-                                color: colorScheme.primary,
+                                color: accent,
                               ),
                             ),
                             const SizedBox(
@@ -169,7 +177,7 @@ class _RunningWorkoutRow extends StatelessWidget {
                                   children: [
                                     TextSpan(text: '$statusLabel  '),
                                     TextSpan(
-                                      text: timeText,
+                                      text: clock.text,
                                       style: TextStyle(
                                         color: timerColor,
                                         fontFeatures: const [

@@ -1,0 +1,8 @@
+"NSCameraUsageDescription" = "Train Libre usa la cámara para escanear códigos de barras y, si lo deseas, analizar fotos de comidas con IA.";
+"NSHealthShareUsageDescription" = "Train Libre lee tus pasos, sueño, frecuencia cardíaca, frecuencia cardíaca en reposo, variabilidad de la frecuencia cardíaca, medidas corporales y datos de nutrición de Salud de Apple cuando activas las importaciones correspondientes. También lee sus propios registros para poder reemplazarlos al editarlos.";
+"NSHealthUpdateUsageDescription" = "Si activas la exportación, Train Libre guarda tus medidas corporales, datos de nutrición, hidratación y entrenamientos en Salud de Apple.";
+"NSMicrophoneUsageDescription" = "Train Libre usa el micrófono solo mientras mantienes pulsado el botón de dictado para describir una comida.";
+"NSPhotoLibraryUsageDescription" = "Train Libre accede a tus fotos para que puedas elegir una imagen de perfil o analizar fotos de comidas con IA si lo deseas.";
+"NSSpeechRecognitionUsageDescription" = "Train Libre convierte en texto la descripción de tu comida. El reconocimiento de voz se realiza en el dispositivo siempre que sea compatible.";
+"shortcut.addFood" = "Añadir alimento";
+"shortcut.startWorkout" = "Iniciar entrenamiento";

@@ -6,12 +6,19 @@
 -->
 <resources>
     <string name="quick_action_add_food">Aggiungi alimento</string>
+    <string name="quick_action_add_food_description">Apre Train Libre per registrare un alimento.</string>
     <string name="quick_action_add_liquid">Aggiungi liquido</string>
+    <string name="quick_action_add_liquid_description">Apre Train Libre per registrare una bevanda.</string>
     <string name="quick_action_add_measurement">Aggiungi misurazione</string>
+    <string name="quick_action_add_measurement_description">Apre Train Libre per registrare una misurazione.</string>
     <string name="quick_action_ai_meal_capture">Pasto AI</string>
+    <string name="quick_action_ai_meal_capture_description">Apre Train Libre per acquisire un pasto con l\'AI.</string>
     <string name="quick_action_log_supplement">Registra l\'assunzione</string>
+    <string name="quick_action_log_supplement_description">Apre Train Libre per registrare un\'assunzione.</string>
     <string name="quick_action_scan_barcode">Scansiona il codice a barre</string>
+    <string name="quick_action_scan_barcode_description">Apre Train Libre e avvia lo scanner di codici a barre.</string>
     <string name="quick_action_start_workout">Inizia l\'allenamento</string>
+    <string name="quick_action_start_workout_description">Apre Train Libre e avvia un allenamento.</string>
     <string name="quick_action_type">Azione</string>
     <string name="widget_last_workout_description">La tua ultima sessione con i dati chiave e la mappa muscolare.</string>
     <string name="widget_last_workout_duration">Durata</string>
@@ -43,11 +50,9 @@
     <string name="widget_quick_actions_slot3">Azione 3</string>
     <string name="widget_quick_actions_slot4">Azione 4</string>
     <string name="widget_quick_actions_slot_single">Azione</string>
-    <string name="widget_recovery_chip">Attualmente</string>
     <string name="widget_recovery_description">Quali gruppi muscolari sono recuperati e pronti ad allenarsi.</string>
     <string name="widget_recovery_empty_body">Nessun dato di recupero. Completa il tuo primo allenamento.</string>
     <string name="widget_recovery_name">Prontezza muscolare</string>
-    <string name="widget_recovery_placeholder_headline">Diversi gruppi muscolari sono ancora in recupero</string>
     <string name="widget_recovery_state_fresh">Fresco</string>
     <string name="widget_recovery_state_fresh_short">Fresco</string>
     <string name="widget_recovery_state_ready">Pronto</string>

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -21,6 +23,7 @@ import 'package:train_libre/features/sleep/data/sleep_hub_summary_repository.dar
 import 'package:train_libre/features/statistics/data/macro_analytics_data_adapter.dart';
 import 'package:train_libre/features/statistics/data/water_analytics_data_adapter.dart';
 import 'package:train_libre/features/statistics/domain/body_nutrition_analytics_engine.dart';
+import 'package:train_libre/features/statistics/domain/body_nutrition_analytics_models.dart';
 import 'package:train_libre/features/statistics/domain/timeframe_block.dart';
 import 'package:train_libre/features/steps/domain/steps_models.dart';
 import 'package:train_libre/features/steps/presentation/statistics_steps_card.dart';
@@ -28,6 +31,9 @@ import 'package:train_libre/generated/app_localizations.dart';
 import 'package:train_libre/l10n/app_localization_delegates.dart';
 import 'package:train_libre/services/unit_service.dart';
 import 'package:train_libre/widgets/common/empty_states/active_gap_overlay.dart';
+import 'package:train_libre/widgets/common/global_app_bar.dart';
+import 'package:train_libre/widgets/common/time_range_filter.dart';
+import 'package:train_libre/widgets/common/glass_fab.dart';
 import 'package:train_libre/widgets/common/empty_states/card_empty_state_overlay.dart';
 
 class _FakeMacroAdapter extends MacroAnalyticsDataAdapter {
@@ -97,6 +103,36 @@ Widget _wrapWithApp(Widget child, {double textScale = 1.0}) {
 void main() {
   setUp(() {
     SharedPreferences.setMockInitialValues({'unit_system': 'metric'});
+  });
+
+  testWidgets('measurements keep app bar and add action fixed during paging', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _wrapWithApp(MeasurementsScreen(repository: _EmptyProfileRepository())),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    final bar = find.byType(GlobalAppBar);
+    final fab = find.byType(GlassFab);
+    expect(bar, findsOneWidget);
+    expect(fab, findsOneWidget);
+    final barPosition = tester.getTopLeft(bar);
+    final fabPosition = tester.getTopLeft(fab);
+    final page = tester.widget<PageView>(find.byType(PageView));
+    final start = page.controller!.page!;
+    final gesture = await tester.startGesture(
+      tester.getTopLeft(find.byType(PageView)) + const Offset(8, 250),
+    );
+    await gesture.moveBy(const Offset(40, 0));
+    await tester.pump();
+    await gesture.moveBy(const Offset(100, 0));
+    await tester.pump();
+    expect(page.controller!.page!, lessThan(start));
+    expect(tester.getTopLeft(bar), barPosition);
+    expect(tester.getTopLeft(fab), fabPosition);
+    await gesture.up();
+    await tester.pump();
   });
 
   testWidgets(
@@ -228,6 +264,58 @@ void main() {
         findsNothing,
       );
       expect(find.byType(LineChart), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'body nutrition keeps its chart visible while a new timeframe loads',
+    (tester) async {
+      final range = DateTimeRange(
+        start: DateTime.utc(2026, 10, 25),
+        end: DateTime.utc(2026, 11, 24),
+      );
+      final data = BodyNutritionAnalyticsEngine.build(
+        range: range,
+        weightPoints: const [],
+        caloriesByDay: {DateTime.utc(2026, 11, 10): 2300},
+      );
+      final loading = Completer<BodyNutritionAnalyticsResult>();
+      await tester.pumpWidget(
+        _wrapWithApp(
+          BodyNutritionCorrelationScreen(
+            initialBlock: TimeframeBlock.month,
+            analyticsLoader:
+                ({
+                  required selectedBlockType,
+                  required anchorDate,
+                  isRolling = false,
+                }) => selectedBlockType == TimeframeBlock.week
+                ? loading.future
+                : Future.value(data),
+          ),
+        ),
+      );
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.byType(LineChart), findsOneWidget);
+      expect(find.byWidgetPredicate((w) => w is Skeletonizer && w.enabled), findsNothing);
+      tester
+          .widget<TimeRangeFilter>(find.byType(TimeRangeFilter))
+          .onSelected(0);
+      await tester.pump();
+      await tester.pump();
+      expect(find.byType(LineChart), findsOneWidget);
+      expect(
+        find.byWidgetPredicate((w) => w is Skeletonizer && w.enabled),
+        findsNothing,
+      );
+      loading.complete(data);
+      await tester.pump();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.byType(LineChart), findsOneWidget);
+      expect(tester.takeException(), isNull);
     },
   );
 

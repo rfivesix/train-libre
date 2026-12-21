@@ -19,6 +19,9 @@ FoodItem food(
   String fr = '',
   String it = '',
   String ja = '',
+  String es = '',
+  String nl = '',
+  String sv = '',
   String brand = '',
   String category = 'test',
 }) => FoodItem(
@@ -28,6 +31,9 @@ FoodItem food(
   nameFr: fr,
   nameIt: it,
   nameJa: ja,
+  nameEs: es,
+  nameNl: nl,
+  nameSv: sv,
   brand: brand,
   source: source,
   category: category,
@@ -86,6 +92,8 @@ void main() {
         'CRÈME fraîche',
         'E\u0301clair',
         'HA\u0308HNCHEN-Brust',
+        'Blåbär',
+        'Bla\u030aba\u0308r',
         '玄米・ご飯',
         'Brot_(dunkel)',
         'l’huile',
@@ -743,5 +751,26 @@ void main() {
       mode: AiValidationMode.capture,
     );
     expect(packagedResult.items.single.match.bestMatch?.barcode, 'off_hohes_c');
+  });
+
+  test('Swedish base-food translations index å and NFD rings in food_search_v2', () async {
+    await seed([
+      food(
+        'bls_blabar',
+        'Blaubeere',
+        en: 'Bilberry',
+        sv: 'Blåbär',
+      ),
+      food(
+        'bls_havre_sv',
+        'Hafer',
+        en: 'Oats',
+        sv: 'Havregryn',
+      ),
+    ]);
+
+    expect(await manual('Blåbär'), ['bls_blabar']);
+    expect(await manual('Bla\u030aba\u0308r'), ['bls_blabar']);
+    expect(await manual('Havregryn'), ['bls_havre_sv']);
   });
 }

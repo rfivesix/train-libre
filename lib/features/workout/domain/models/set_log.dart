@@ -354,6 +354,7 @@ class SetLog {
     bool clearDuration = false,
     bool clearSupersetGroup = false,
     bool clearExerciseId = false,
+    bool clearSubstitution = false,
     bool clearPrescribedWeight = false,
     bool clearPrescribedRir = false,
     bool clearPrescribedRpe = false,
@@ -417,8 +418,9 @@ class SetLog {
       prescriptionOverridden:
           prescriptionOverridden ?? this.prescriptionOverridden,
       valuesAutoFilled: valuesAutoFilled ?? this.valuesAutoFilled,
-      substitutedForExerciseId:
-          substitutedForExerciseId ?? this.substitutedForExerciseId,
+      substitutedForExerciseId: clearSubstitution
+          ? null
+          : substitutedForExerciseId ?? this.substitutedForExerciseId,
       progressionReason: progressionReason ?? this.progressionReason,
       progressionAlgorithmVersion:
           progressionAlgorithmVersion ?? this.progressionAlgorithmVersion,

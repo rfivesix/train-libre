@@ -115,7 +115,7 @@ void main() {
               theme: theme,
               localizationsDelegates: appLocalizationDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
-              locale: const Locale('de'),
+              locale: Locale(brightness == Brightness.dark ? 'en' : 'de'),
               home: ExerciseDetailScreen(
                 exercise: exercise,
                 repository: _FakeExerciseCatalogRepository(),
@@ -143,6 +143,13 @@ void main() {
           ),
           findsOneWidget,
         );
+
+        final tabLabels = brightness == Brightness.dark
+            ? ['Summary', 'History', 'How to']
+            : ['Zusammenfassung', 'Historie', 'So geht’s'];
+        for (final label in tabLabels) {
+          expect(find.widgetWithText(Tab, label), findsOneWidget);
+        }
 
         final prCards = tester
             .widgetList<ValueSummaryCard>(find.byType(ValueSummaryCard))

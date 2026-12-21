@@ -22,6 +22,9 @@ class AppCardContainer extends StatelessWidget {
   /// Optional margin around the card. Defaults to [DesignConstants.cardMargin].
   final EdgeInsetsGeometry? margin;
 
+  /// Optional background override for a card shown on a different surface.
+  final Color? backgroundColor;
+
   /// Optional tap handler.
   final VoidCallback? onTap;
 
@@ -30,6 +33,7 @@ class AppCardContainer extends StatelessWidget {
     required this.child,
     this.padding,
     this.margin,
+    this.backgroundColor,
     this.onTap,
   });
 
@@ -39,6 +43,7 @@ class AppCardContainer extends StatelessWidget {
       padding: padding ?? DesignConstants.cardContentPadding,
       margin: margin ?? const EdgeInsets.symmetric(vertical: 6.0),
       onTap: onTap,
+      backgroundColor: backgroundColor,
       child: child,
     );
   }

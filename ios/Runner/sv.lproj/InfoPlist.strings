@@ -1,0 +1,8 @@
+"NSCameraUsageDescription" = "Train Libre använder kameran för att skanna streckkoder och för valfri AI-analys av måltidsfoton.";
+"NSHealthShareUsageDescription" = "Train Libre läser steg, sömn, puls, vilopuls, pulsvariabilitet, kroppsmått och kostposter från Apple Health när respektive import är aktiverad. Appen läser även poster som den själv tidigare har skrivit så att redigeringar säkert kan ersätta dem.";
+"NSHealthUpdateUsageDescription" = "Train Libre skriver kroppsmått, kost, vätskeintag och träningspass till Apple Health när du aktiverar export.";
+"NSMicrophoneUsageDescription" = "Train Libre använder mikrofonen endast medan du håller in dikteringsknappen för att beskriva en måltid.";
+"NSPhotoLibraryUsageDescription" = "Train Libre använder åtkomst till bildbiblioteket för valfri AI-analys av måltider och profilbilder.";
+"NSSpeechRecognitionUsageDescription" = "Train Libre omvandlar din talade måltidsbeskrivning till text. Röstigenkänning på enheten används när din enhet stöder det.";
+"shortcut.addFood" = "Lägg till livsmedel";
+"shortcut.startWorkout" = "Starta pass";

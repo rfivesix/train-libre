@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../generated/app_localizations.dart';
 import '../../../services/telemetry/telemetry_service.dart';
+import '../../../util/decimal_input.dart';
 import '../../../util/design_constants.dart';
 import '../../../widgets/common/algorithm_info_sheet.dart';
 import '../../../widgets/common/common.dart';
@@ -120,18 +121,25 @@ class _DailyTargetsScreenState extends State<DailyTargetsScreen> {
 
   Future<void> _saveSettings() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
-    final prefs = await SharedPreferences.getInstance();
+    // Daily targets are stored as whole units. Read every validated field
+    // before waiting for persistence so later edits can't change the values.
+    int target(TextEditingController field) =>
+        parseDecimalInput(field.text)!.round();
+    final sugar = target(_sugarController);
+    final fiber = target(_fiberController);
+    final salt = target(_saltController);
     await _repository.saveUserGoals(
-      calories: int.parse(_caloriesController.text),
-      protein: int.parse(_proteinController.text),
-      carbs: int.parse(_carbsController.text),
-      fat: int.parse(_fatController.text),
-      water: int.parse(_waterController.text),
-      steps: int.parse(_stepsController.text),
+      calories: target(_caloriesController),
+      protein: target(_proteinController),
+      carbs: target(_carbsController),
+      fat: target(_fatController),
+      water: target(_waterController),
+      steps: target(_stepsController),
     );
-    await prefs.setInt('targetSugar', int.parse(_sugarController.text));
-    await prefs.setInt('targetFiber', int.parse(_fiberController.text));
-    await prefs.setInt('targetSalt', int.parse(_saltController.text));
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt('targetSugar', sugar);
+    await prefs.setInt('targetFiber', fiber);
+    await prefs.setInt('targetSalt', salt);
 
     if (!mounted) return;
     final l10n = AppLocalizations.of(context)!;
@@ -227,8 +235,8 @@ class _DailyTargetsScreenState extends State<DailyTargetsScreen> {
       child: TextFormField(
         controller: controller,
         decoration: InputDecoration(labelText: label),
-        keyboardType: TextInputType.number,
-        validator: (value) => value == null || num.tryParse(value) == null
+        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        validator: (value) => value == null || parseDecimalInput(value) == null
             ? l10n.validatorPleaseEnterNumber
             : null,
       ),

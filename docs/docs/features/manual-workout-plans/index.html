@@ -136,6 +136,7 @@
 <li><a href="../../user-guide/workout-history/index.html" class="sidebar-link">Review workout history</a></li>
 <li><a href="../../user-guide/training-plans/index.html" class="sidebar-link">Create and follow a training plan</a></li>
 <li><a href="../../user-guide/logging-food/index.html" class="sidebar-link">Log food and review calories and macronutrients</a></li>
+<li><a href="../../user-guide/wellbeing-diary/index.html" class="sidebar-link">Record wellbeing and symptoms</a></li>
 <li><a href="../../user-guide/food-catalogs/index.html" class="sidebar-link">Choose food catalog settings</a></li>
 <li><a href="../../user-guide/saved-meals/index.html" class="sidebar-link">Create and reuse recipes</a></li>
 <li><a href="../../user-guide/ai-meal-capture/index.html" class="sidebar-link">Configure and use AI Meal Capture</a></li>
@@ -187,8 +188,11 @@
 <h2 id="starting-and-resolving-sessions" class="doc-h2">Starting and resolving sessions<a href="#starting-and-resolving-sessions" class="header-anchor" aria-label="Link to section">#</a></h2>
 <p>The active plan’s eligible workout can be started from the Diary card or plan calendar. Starting a past planned day from the calendar requires confirmation. An ongoing workout is linked to that planned occurrence. When the workout is completed, the app compares completed sets with the saved routine’s set requirements: meeting every requirement records <strong>completed</strong>; otherwise it records <strong>partial</strong>. The sequence advances after either outcome. Skipping is an explicit, separately confirmed action; a skipped slot also advances the sequence. A workout that is still ongoing does not resolve the slot.</p>
 <p>Completed and partially completed occurrences with a linked workout can open that workout’s saved details. Rest days have no session to start. The plan does not add a replacement workout for an uncompleted day.</p>
+<h2 id="template-copies-and-plan-deletion" class="doc-h2">Template copies and plan deletion<a href="#template-copies-and-plan-deletion" class="header-anchor" aria-label="Link to section">#</a></h2>
+<p>Saving a bundled plan creates an inactive personal plan and editable copies of its routines. The activation prompt can make it active immediately. The bundled template remains available. Full backups retain the template identity and version. See <a href="../../user-guide/training-plans/index.html#use-a-curated-template">Use a curated template</a>.</p>
+<p>Deactivation preserves the plan for later use. Deletion removes the plan from the available plans and can also remove routines used exclusively by that plan. The app preserves routines shared with another plan, historical session days and linked workouts.</p>
 <h2 id="reminders-and-portability" class="doc-h2">Reminders and portability<a href="#reminders-and-portability" class="header-anchor" aria-label="Link to section">#</a></h2>
-<p>Workout plan reminders are optional and off until enabled in Settings. When enabled, the app schedules local reminders for unresolved workout days on the active plan from today through 28 days after today, at the selected local time (18:00 by default). Reminder times that have already passed are omitted. The notification scheduler requests exact Android delivery and falls back to inexact delivery if the platform rejects that request; actual delivery timing therefore depends on platform scheduling. Tapping a plan reminder opens the active plan, rather than a particular session. Editing, activating, deactivating, or resolving plan sessions triggers reminder synchronization.</p>
+<p>Workout plan reminders are optional and off until enabled in Settings. When enabled, the app schedules local reminders for unresolved workout days on the active plan from today through 28 days after today, at the selected local time (18:00 by default). Past times and times inside <a href="../../user-guide/notifications/index.html#set-diary-reminders-and-quiet-hours">quiet hours</a> are omitted. The notification scheduler requests exact Android delivery and falls back to inexact delivery if the platform rejects that request; actual delivery timing therefore depends on platform scheduling. Tapping a plan reminder opens the active plan, rather than a particular session. Editing, activating, deactivating, or resolving plan sessions triggers reminder synchronization.</p>
 <p>Backups include plan records, revisions, activations, occurrences, and routine/workout bindings; restore code remaps linked identifiers. The backup also includes user preference keys, which carry the plan reminder settings. Pending OS notification requests are not serialized as plan data.</p>
         </article>
 
@@ -202,6 +206,7 @@
       <aside class="docs-toc" aria-label="Table of contents"><div class="toc-sticky-box"><div class="toc-heading">On this page</div><ul class="toc-list">
 <li class="toc-item toc-item-l2"><a href="#plan-formats-and-revisions">Plan formats and revisions</a></li>
 <li class="toc-item toc-item-l2"><a href="#starting-and-resolving-sessions">Starting and resolving sessions</a></li>
+<li class="toc-item toc-item-l2"><a href="#template-copies-and-plan-deletion">Template copies and plan deletion</a></li>
 <li class="toc-item toc-item-l2"><a href="#reminders-and-portability">Reminders and portability</a></li>
 </ul></div></aside>
     </div>

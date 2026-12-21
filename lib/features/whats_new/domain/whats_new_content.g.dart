@@ -16,6 +16,52 @@ import 'whats_new_release.dart';
 const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
   'en': <WhatsNewRelease>[
     WhatsNewRelease(
+      version: '1.8.0',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.dumbbell,
+          title: 'Better workouts',
+          body: 'Swap exercises mid-workout and keep your sets and notes. With 150 new exercises, you can now search over 1,000 by muscle group, movement and equipment. Organize routines in folders, set rep ranges like 8–12 and add multiple notes per exercise. Your set and rest timers stay visible when your workout is minimized.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.layout_grid,
+          title: 'New training library',
+          body: 'Explore 7 training plans and 23 routines for different experience levels, put together by the developer of Train Libre. You’ll even find the developer’s own training plan. Save a copy and adapt it to your goals.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.utensils,
+          title: 'Easier food and drink logging',
+          body: 'Choose from 11 drinks with preset serving sizes. Reuse your last food portion and see calories and nutrients as you adjust it. Narrow your search by category. Often eat yogurt with oats? When you log the yogurt, Train Libre can suggest the oats next.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.circle_check,
+          title: 'More ways to track supplements',
+          body: 'Browse 40 catalog entries, from vitamins and minerals to amino acids. Build your list, schedule intakes and read about ingredients, studies and safety.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.heart,
+          title: 'Wellbeing in your diary',
+          body: 'Track symptoms, digestion, hunger, fullness, energy and sleep quality. Look back to see when symptoms started and how long they lasted.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.smartphone,
+          title: 'Make it yours',
+          body: 'Let the app icon match your favorite color automatically or pick an icon yourself.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.bell,
+          title: 'Reminders that adapt to your day',
+          body: 'Get a nudge if you’re behind on water or haven’t logged your weight. Evening reminders can flag a day without food entries or a big gap to your protein goal. Choose your own quiet hours.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.sparkles,
+          title: 'Hello, Sweden',
+          body: 'Train Libre and the entire exercise catalog are now available in Swedish. You can also choose Sweden as your region for food searches.',
+        ),
+      ],
+    ),
+    WhatsNewRelease(
       version: '1.7.1',
       releasedOn: '',
       entries: <WhatsNewEntry>[
@@ -328,6 +374,52 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
     ),
   ],
   'de': <WhatsNewRelease>[
+    WhatsNewRelease(
+      version: '1.8.0',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.dumbbell,
+          title: 'Noch besser trainieren',
+          body: 'Tausche im Training Übungen aus, ohne Sätze oder Notizen zu verlieren. Mit 150 neuen Übungen hast du jetzt über 1.000 zur Auswahl. Suche nach Muskelgruppe, Bewegung und Gerät. Sortiere Routinen in Ordner, lege Wiederholungsbereiche wie 8–12 fest und ergänze mehrere Notizen pro Übung. Auch im minimierten Workout bleiben Satz- und Pausentimer sichtbar.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.layout_grid,
+          title: 'Neue Trainingsbibliothek',
+          body: 'Entdecke 7 Trainingspläne und 23 Routinen für unterschiedliche Trainingslevel, zusammengestellt vom Entwickler von Train Libre. Auch sein persönlicher Trainingsplan ist dabei. Übernimm deine Favoriten und passe sie an deine Ziele an.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.utensils,
+          title: 'Essen und Getränke einfacher erfassen',
+          body: 'Wähle aus 11 Getränken mit passenden Portionsgrößen. Beim Essen kannst du die letzte Portion übernehmen und siehst schon beim Anpassen die Kalorien und Nährwerte. Die Suche bietet neue Kategoriefilter. Isst du oft Joghurt mit Haferflocken? Wenn du den Joghurt einträgst, kann Train Libre dir direkt die Haferflocken vorschlagen.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.circle_check,
+          title: 'Mehr Möglichkeiten für Supplemente',
+          body: 'Entdecke 40 Katalogeinträge, von Vitaminen und Mineralstoffen bis hin zu Aminosäuren. Stelle deine eigene Liste zusammen, plane deine Einnahmen und informiere dich über Inhaltsstoffe, Studien und Sicherheitshinweise.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.heart,
+          title: 'Dein Befinden im Tagebuch',
+          body: 'Halte Beschwerden, Verdauung, Hunger, Sättigung, Energie und Schlafqualität fest. Sieh im Verlauf, wann Beschwerden auftreten und wie lange sie anhalten.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.smartphone,
+          title: 'Mehr Individualität',
+          body: 'Dein App-Icon kann sich automatisch an deine Lieblingsfarbe anpassen. Du kannst dein bevorzugtes Icon auch selbst auswählen.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.bell,
+          title: 'Erinnerungen, die mitdenken',
+          body: 'Lass dich ans Trinken und Wiegen erinnern. Abends kann Train Libre dich benachrichtigen, wenn du noch keine Mahlzeit eingetragen hast oder deutlich unter deinem Proteinziel liegst. Deine Ruhezeiten legst du selbst fest.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.sparkles,
+          title: 'Hallo, Schweden',
+          body: 'Train Libre und der gesamte Übungskatalog sind jetzt auf Schwedisch verfügbar. Bei der Lebensmittelsuche kannst du Schweden als Region auswählen.',
+        ),
+      ],
+    ),
     WhatsNewRelease(
       version: '1.7.1',
       releasedOn: '',
@@ -642,6 +734,52 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
   ],
   'fr': <WhatsNewRelease>[
     WhatsNewRelease(
+      version: '1.8.0',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.dumbbell,
+          title: 'Des séances plus flexibles',
+          body: 'Remplacez un exercice en cours de séance sans perdre vos séries ni vos notes. Avec 150 nouveautés, le catalogue dépasse les 1 000 exercices. Recherchez-les par groupe musculaire, mouvement et matériel. Classez vos routines par dossier, fixez une plage de répétitions, par exemple de 8 à 12, et ajoutez plusieurs notes par exercice. Les chronomètres de série et de repos restent visibles quand vous réduisez la séance.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.layout_grid,
+          title: 'Nouvelle bibliothèque d’entraînement',
+          body: 'Découvrez 7 programmes et 23 routines pour différents niveaux, préparés par le développeur de Train Libre. Vous y trouverez même son programme personnel. Enregistrez une copie et adaptez-la à vos objectifs.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.utensils,
+          title: 'Repas et boissons plus faciles à noter',
+          body: 'Choisissez parmi 11 boissons aux portions prédéfinies. Reprenez votre dernière portion et suivez les calories et les nutriments à mesure que vous ajustez la quantité. Filtrez les résultats par catégorie. Vous mangez souvent un yaourt avec des flocons d’avoine ? Quand vous ajoutez le yaourt, Train Libre peut vous suggérer les flocons.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.circle_check,
+          title: 'Suivi des compléments alimentaires',
+          body: 'Parcourez 40 fiches consacrées aux vitamines, minéraux, acides aminés et autres substances. Créez votre liste, planifiez vos prises et consultez les ingrédients, les études et les précautions d’emploi.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.heart,
+          title: 'Votre bien-être au quotidien',
+          body: 'Notez vos symptômes, votre digestion, votre faim, votre satiété, votre énergie et la qualité de votre sommeil. Retrouvez dans le journal le début et la durée de chaque symptôme.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.smartphone,
+          title: 'Une icône à votre goût',
+          body: 'Adaptez automatiquement l’icône de l’app à votre couleur préférée ou choisissez vous-même une icône.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.bell,
+          title: 'Des rappels adaptés à votre journée',
+          body: 'Recevez un rappel si vous avez du retard sur votre objectif d’eau ou si vous avez oublié de noter votre poids. Le soir, Train Libre peut vous signaler une journée sans repas enregistré ou un apport en protéines bien inférieur à votre objectif. Choisissez vos heures de tranquillité.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.sparkles,
+          title: 'Bonjour, la Suède',
+          body: 'Train Libre et tout le catalogue d’exercices sont désormais disponibles en suédois. Vous pouvez aussi choisir la Suède comme région pour la recherche d’aliments.',
+        ),
+      ],
+    ),
+    WhatsNewRelease(
       version: '1.7.1',
       releasedOn: '',
       entries: <WhatsNewEntry>[
@@ -955,6 +1093,52 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
   ],
   'it': <WhatsNewRelease>[
     WhatsNewRelease(
+      version: '1.8.0',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.dumbbell,
+          title: 'Allenamenti più flessibili',
+          body: 'Sostituisci un esercizio durante la sessione senza perdere serie e note. Con 150 novità, ora puoi scegliere tra oltre 1.000 esercizi. Cerca per gruppo muscolare, movimento e attrezzo. Organizza le routine in cartelle, imposta un intervallo di ripetizioni, ad esempio da 8 a 12, e aggiungi più note per esercizio. I timer delle serie e delle pause restano visibili anche quando riduci a icona l’allenamento.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.layout_grid,
+          title: 'Nuova raccolta di allenamenti',
+          body: 'Scopri 7 programmi e 23 routine per diversi livelli di esperienza, preparati dallo sviluppatore di Train Libre. Troverai anche il suo programma personale. Salva una copia e adattala ai tuoi obiettivi.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.utensils,
+          title: 'Registrare cibi e bevande è più facile',
+          body: 'Scegli tra 11 bevande con porzioni predefinite. Riutilizza l’ultima porzione e controlla calorie e nutrienti mentre regoli la quantità. Filtra la ricerca per categoria. Mangi spesso lo yogurt con i fiocchi d’avena? Quando registri lo yogurt, Train Libre può suggerirti di aggiungere anche i fiocchi.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.circle_check,
+          title: 'Più opzioni per gli integratori',
+          body: 'Esplora 40 schede del catalogo, dalle vitamine e dai minerali agli amminoacidi. Crea la tua lista, pianifica le assunzioni e consulta ingredienti, studi e precauzioni d’uso.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.heart,
+          title: 'Il tuo benessere nel diario',
+          body: 'Annota sintomi, digestione, fame, sazietà, energia e qualità del sonno. Consulta la cronologia per vedere quando sono comparsi i sintomi e quanto sono durati.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.smartphone,
+          title: 'Un’icona su misura',
+          body: 'L’icona dell’app può adattarsi automaticamente al tuo colore preferito. Puoi anche scegliere tu l’icona.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.bell,
+          title: 'Promemoria in base alla tua giornata',
+          body: 'Ricevi un promemoria se sei in ritardo con l’obiettivo di idratazione o se non hai ancora registrato il peso. La sera, Train Libre può avvisarti se non hai registrato pasti o se sei ancora lontano dall’obiettivo proteico. Scegli quando silenziare i promemoria.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.sparkles,
+          title: 'Ciao, Svezia',
+          body: 'Train Libre e l’intero catalogo degli esercizi sono ora disponibili in svedese. Puoi anche scegliere la Svezia come regione per la ricerca degli alimenti.',
+        ),
+      ],
+    ),
+    WhatsNewRelease(
       version: '1.7.1',
       releasedOn: '',
       entries: <WhatsNewEntry>[
@@ -1267,6 +1451,52 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
     ),
   ],
   'ja': <WhatsNewRelease>[
+    WhatsNewRelease(
+      version: '1.8.0',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.dumbbell,
+          title: 'トレーニングがもっと自由に',
+          body: '途中で種目を変更しても、記録したセットやメモは残ります。新たに150種目が加わり、1,000種目以上から筋群や動作、器具で検索できます。ルーティンをフォルダで整理したり、目標回数を「8〜12回」のように範囲で指定したり、種目ごとに複数のメモを残したりできます。ワークアウトを最小化してもセットと休憩のタイマーを確認できます。',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.layout_grid,
+          title: '新しいトレーニングライブラリ',
+          body: 'Train Libreの開発者がレベル別に作成した7つのプランと23のルーティンを収録。開発者自身が実践しているプランもあります。気に入ったものをコピーして、自分の目標に合わせて編集できます。',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.utensils,
+          title: '食事や飲み物の記録がもっと簡単に',
+          body: '11種類の飲み物から選び、よく使う分量をタップして記録できます。食事は前回の分量を再利用でき、量を調整しながらカロリーや栄養素を確認できます。検索結果はカテゴリーで絞り込めます。ヨーグルトとオートミールをよく一緒に食べる場合は、ヨーグルトを記録するとオートミールの追加が提案されます。',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.circle_check,
+          title: 'サプリメントの管理が充実',
+          body: 'ビタミン、ミネラル、アミノ酸など40項目を収録したカタログから自分のリストを作り、摂取日を設定できます。成分や研究、安全上の注意点も確認できます。',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.heart,
+          title: '日記で体調を記録',
+          body: '症状、お通じ、空腹感、満腹感、活力、睡眠の質を記録できます。症状がいつ始まり、どのくらい続いたかを履歴で振り返れます。',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.smartphone,
+          title: 'アプリアイコンを自分好みに',
+          body: 'お気に入りの色に合わせてアイコンを自動で変更できます。好きなアイコンを自分で選ぶこともできます。',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.bell,
+          title: '記録に合わせたリマインダー',
+          body: '水分補給が目標のペースに届いていないときや体重を記録していないときにお知らせします。夜には食事の記録漏れや、たんぱく質の摂取量が目標を大きく下回っていることもお知らせできます。通知を受け取らない時間帯も設定できます。',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.sparkles,
+          title: 'こんにちは、スウェーデン',
+          body: 'Train Libreの画面とすべての種目名がスウェーデン語に対応しました。食品検索の地域にもスウェーデンを選べます。',
+        ),
+      ],
+    ),
     WhatsNewRelease(
       version: '1.7.1',
       releasedOn: '',
@@ -1583,6 +1813,52 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
   ],
   'es': <WhatsNewRelease>[
     WhatsNewRelease(
+      version: '1.8.0',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.dumbbell,
+          title: 'Entrenamientos más flexibles',
+          body: 'Cambia de ejercicio en plena sesión sin perder tus series ni tus notas. Con 150 ejercicios nuevos, ya tienes más de 1.000 para elegir. Busca por grupo muscular, movimiento y equipamiento. Organiza las rutinas en carpetas, define rangos de repeticiones, por ejemplo de 8 a 12, y añade varias notas por ejercicio. Al minimizar el entrenamiento, los temporizadores de serie y descanso siguen visibles.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.layout_grid,
+          title: 'Nueva biblioteca de entrenamiento',
+          body: 'Descubre 7 planes y 23 rutinas para distintos niveles, preparados por el desarrollador de Train Libre. Encontrarás incluso su propio plan de entrenamiento. Guarda una copia y adáptala a tus objetivos.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.utensils,
+          title: 'Registra comidas y bebidas más fácilmente',
+          body: 'Elige entre 11 bebidas con cantidades predefinidas. Reutiliza tu última porción y consulta las calorías y los nutrientes mientras ajustas la cantidad. Filtra la búsqueda por categoría. ¿Sueles tomar yogur con avena? Al registrar el yogur, Train Libre puede sugerirte que añadas la avena.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.circle_check,
+          title: 'Más opciones para tus suplementos',
+          body: 'Explora 40 fichas del catálogo, desde vitaminas y minerales hasta aminoácidos. Crea tu lista, planifica las tomas y consulta los ingredientes, los estudios y las precauciones de uso.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.heart,
+          title: 'Tu bienestar en el diario',
+          body: 'Registra síntomas, digestión, hambre, saciedad, energía y calidad del sueño. Consulta el historial para ver cuándo empezó cada síntoma y cuánto duró.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.smartphone,
+          title: 'A tu gusto',
+          body: 'Deja que el icono de la app se adapte automáticamente a tu color favorito o elige tú mismo el icono.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.bell,
+          title: 'Recordatorios adaptados a tu día',
+          body: 'Recibe un aviso si vas por debajo de tu objetivo de agua o si aún no has registrado tu peso. Por la noche, Train Libre puede avisarte si no has registrado ninguna comida o si estás muy por debajo de tu objetivo de proteínas. Elige tus horas de silencio.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.sparkles,
+          title: 'Hola, Suecia',
+          body: 'Train Libre y todo el catálogo de ejercicios ya están disponibles en sueco. También puedes elegir Suecia como región para buscar alimentos.',
+        ),
+      ],
+    ),
+    WhatsNewRelease(
       version: '1.7.1',
       releasedOn: '',
       entries: <WhatsNewEntry>[
@@ -1647,6 +1923,52 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
   ],
   'nl': <WhatsNewRelease>[
     WhatsNewRelease(
+      version: '1.8.0',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.dumbbell,
+          title: 'Flexibeler trainen',
+          body: 'Wissel tijdens je training van oefening zonder je sets en notities kwijt te raken. Met 150 nieuwe oefeningen heb je nu keuze uit meer dan 1.000 oefeningen. Zoek op spiergroep, beweging en materiaal. Orden routines in mappen, stel een bereik in van bijvoorbeeld 8 tot 12 herhalingen en voeg meerdere notities per oefening toe. Je set- en rusttimers blijven zichtbaar als je de training minimaliseert.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.layout_grid,
+          title: 'Nieuwe trainingsbibliotheek',
+          body: 'Ontdek 7 trainingsschema’s en 23 routines voor verschillende niveaus, samengesteld door de ontwikkelaar van Train Libre. Ook zijn eigen trainingsschema zit erbij. Sla een kopie op en pas die aan je doelen aan.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.utensils,
+          title: 'Makkelijker eten en drinken invoeren',
+          body: 'Kies uit 11 dranken met vaste portiegroottes. Gebruik je vorige portie en bekijk de calorieën en voedingswaarden terwijl je de hoeveelheid aanpast. Filter de zoekresultaten op categorie. Eet je vaak yoghurt met havermout? Zodra je de yoghurt invoert, kan Train Libre voorstellen om ook de havermout toe te voegen.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.circle_check,
+          title: 'Meer opties voor supplementen',
+          body: 'Bekijk 40 vermeldingen in de catalogus, van vitaminen en mineralen tot aminozuren. Maak je eigen lijst, plan je innames en lees meer over ingrediënten, onderzoek en veiligheid.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.heart,
+          title: 'Je welzijn in het dagboek',
+          body: 'Houd klachten, spijsvertering, honger, verzadiging, energie en slaapkwaliteit bij. Bekijk wanneer je klachten begonnen en hoelang ze aanhielden.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.smartphone,
+          title: 'Je eigen stijl',
+          body: 'Laat het appicoon automatisch bij je favoriete kleur passen of kies zelf een icoon.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.bell,
+          title: 'Herinneringen die rekening houden met je dag',
+          body: 'Krijg een seintje als je achterloopt op je waterdoel of je gewicht nog niet hebt ingevoerd. ’s Avonds kan Train Libre je laten weten dat je nog geen maaltijden hebt ingevoerd of ver onder je eiwitdoel zit. Stel zelf je stille uren in.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.sparkles,
+          title: 'Hallo, Zweden',
+          body: 'Train Libre en de hele oefeningencatalogus zijn nu beschikbaar in het Zweeds. Je kunt ook Zweden als regio kiezen om voedingsmiddelen te zoeken.',
+        ),
+      ],
+    ),
+    WhatsNewRelease(
       version: '1.7.1',
       releasedOn: '',
       entries: <WhatsNewEntry>[
@@ -1709,10 +2031,89 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
       ],
     ),
   ],
+  'sv': <WhatsNewRelease>[
+    WhatsNewRelease(
+      version: '1.8.0',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.dumbbell,
+          title: 'Flexiblare träning',
+          body: 'Byt övning mitt i passet och behåll dina set och anteckningar. Med 150 nya övningar har du nu fler än 1 000 att välja bland. Sök på muskelgrupp, rörelse och utrustning. Ordna rutiner i mappar, ange ett intervall för antalet repetitioner, till exempel 8–12, och lägg till flera anteckningar per övning. Du ser fortfarande tiden för set och vila när du minimerar passet.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.layout_grid,
+          title: 'Nytt träningsbibliotek',
+          body: 'Upptäck 7 träningsplaner och 23 rutiner för olika nivåer som utvecklaren bakom Train Libre har satt ihop. Här finns även hans egen träningsplan. Spara en kopia och anpassa den efter dina mål.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.utensils,
+          title: 'Enklare att logga mat och dryck',
+          body: 'Välj bland 11 drycker med färdiga portionsstorlekar. Utgå från din senaste portion och se kalorier och näringsvärden medan du justerar mängden. Filtrera sökresultaten efter kategori. Äter du ofta yoghurt med havregryn? När du loggar yoghurten kan Train Libre föreslå att du lägger till havregrynen också.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.circle_check,
+          title: 'Fler möjligheter för kosttillskott',
+          body: 'Utforska 40 poster i katalogen, från vitaminer och mineraler till aminosyror. Skapa en egen lista, planera dina intag och läs om innehåll, studier och säkerhet.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.heart,
+          title: 'Ditt välbefinnande i dagboken',
+          body: 'Logga symtom, matsmältning, hunger, mättnad, energi och sömnkvalitet. I historiken ser du när besvären började och hur länge de varade.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.smartphone,
+          title: 'Gör appen mer personlig',
+          body: 'Låt appikonen automatiskt matcha din favoritfärg eller välj en ikon själv.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.bell,
+          title: 'Påminnelser som anpassas efter din dag',
+          body: 'Få en påminnelse om du ligger efter med vattenintaget eller inte har loggat din vikt. På kvällen kan Train Libre uppmärksamma dig på att du inte har loggat någon mat eller ligger långt under ditt proteinmål. Välj själv när du vill ha det tyst.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.sparkles,
+          title: 'Hej Sverige',
+          body: 'Train Libre och hela övningskatalogen finns nu på svenska. Du kan också välja Sverige som region när du söker efter livsmedel.',
+        ),
+      ],
+    ),
+    WhatsNewRelease(
+      version: '1.7.1',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.chart_line,
+          title: 'Statistik och framsteg',
+          body: 'Se dina viktigaste mått och träningsdagar i översikten och utforska kost, framsteg och personliga rekord.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.dumbbell,
+          title: 'Livepass och set',
+          body: 'Se genomförda och planerade set, ändra ordningen och visa uppskattat max för en repetition.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.moon,
+          title: 'Sömn och puls',
+          body: 'Följ sömnens längd och faser samt vilopuls. Med Apple Health kan du även se pulsvariation.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.sparkles,
+          title: 'Anpassningsbart glasutseende',
+          body: 'Ändra glasutseendet med reglaget och se resultatet direkt.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.shield,
+          title: 'Bättre prestanda och tillförlitlighet',
+          body: 'Statistiköversikten rullar smidigare och träning, stegräkning och vilotimer har förbättrats.',
+        ),
+      ],
+    ),
+  ],
 };
 
 /// Language used when the device language has no notes of its own.
 const String kWhatsNewFallbackLanguage = 'en';
 
 /// The version this catalog was generated for, taken from pubspec.yaml.
-const String kWhatsNewGeneratedForVersion = '1.7.1';
+const String kWhatsNewGeneratedForVersion = '1.8.0';

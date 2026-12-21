@@ -12,6 +12,8 @@ Keep the current exercise, set, and rest timer visible while a workout is runnin
 
 The card shows the routine title, elapsed workout time, current exercise and set, and the set’s logged or planned values. The system chooses which compact or expanded layout to show. The card does not let you edit weight or repetitions, and it does not finish the workout.
 
+For the in-app timer and return shortcut, see [Minimize and resume](tracking_a_workout.md#minimize-and-resume). You can [control workout alerts](notifications.md#control-workout-alerts) separately from the Live Activity.
+
 ## Platform requirements
 
 - **iPhone:** Train Libre’s Live Activity requires iOS 16.2 or later and Live Activities enabled for Train Libre in iOS Settings. The Lock Screen presentation works on supported iPhones; Dynamic Island presentations require an iPhone 14 Pro or later. Interactive Live Activity buttons require iOS 17 or later. If Live Activities are disabled, the workout itself still works.

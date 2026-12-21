@@ -25,6 +25,12 @@ Train Libre provides **Today at a Glance**, **Quick Actions**, **Steps**, **Meas
 
 Available measurements and displayed data depend on your recorded entries and enabled tracking. If a widget shows no data, open Train Libre and check the related diary entries or tracking setting. See [health data and integrations](health_data.md), [measurements](measurements.md), and [statistics](statistics.md).
 
+## Read the Muscle Readiness widget
+
+Choose the square widget for front and back muscle maps. The medium layout places the map beside counts of **Recovering**, **Ready** and **Fresh** muscle groups. On Android, look for the map option in the widget picker. On iOS, select the small or medium size. Tap the widget to open the recovery tracker.
+
+When no eligible sets are recorded in the selected window, all 13 groups appear **Fresh**. This describes recorded training load only. See [Read Muscle Readiness](statistics.md#read-muscle-readiness).
+
 ## Add an Android Quick Settings tile
 
 Quick Settings tiles are available on Android; they are separate from Home Screen widgets. Each tile opens an action in Train Libre.

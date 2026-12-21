@@ -12,6 +12,7 @@ import 'app_localizations_fr.dart';
 import 'app_localizations_it.dart';
 import 'app_localizations_ja.dart';
 import 'app_localizations_nl.dart';
+import 'app_localizations_sv.dart';
 
 // ignore_for_file: type=lint
 
@@ -106,7 +107,362 @@ abstract class AppLocalizations {
     Locale('it'),
     Locale('ja'),
     Locale('nl'),
+    Locale('sv'),
   ];
+
+  /// No description provided for @suppRemovedItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed supplements'**
+  String get suppRemovedItems;
+
+  /// No description provided for @suppRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from My Supplements'**
+  String get suppRemove;
+
+  /// No description provided for @suppRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from My Supplements'**
+  String get suppRemoved;
+
+  /// No description provided for @suppRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Add back'**
+  String get suppRestore;
+
+  /// No description provided for @suppNotListedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Not listed does not mean permitted.'**
+  String get suppNotListedNote;
+
+  /// No description provided for @suppInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Information'**
+  String get suppInformation;
+
+  /// No description provided for @suppFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'Future'**
+  String get suppFuture;
+
+  /// No description provided for @suppExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get suppExpired;
+
+  /// No description provided for @suppCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current'**
+  String get suppCurrent;
+
+  /// No description provided for @suppExplorerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Supplement'**
+  String get suppExplorerTitle;
+
+  /// No description provided for @suppSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search supplements'**
+  String get suppSearch;
+
+  /// No description provided for @suppFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get suppFilters;
+
+  /// No description provided for @suppCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get suppCategory;
+
+  /// No description provided for @suppAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get suppAll;
+
+  /// No description provided for @suppMyFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'My supplements'**
+  String get suppMyFilter;
+
+  /// No description provided for @suppAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get suppAdded;
+
+  /// No description provided for @suppNotAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not added'**
+  String get suppNotAdded;
+
+  /// No description provided for @suppAuthority.
+  ///
+  /// In en, this message translates to:
+  /// **'Sporting authority'**
+  String get suppAuthority;
+
+  /// No description provided for @suppSportStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Sporting status'**
+  String get suppSportStatus;
+
+  /// No description provided for @suppUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get suppUnknown;
+
+  /// No description provided for @suppApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get suppApply;
+
+  /// No description provided for @suppReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get suppReset;
+
+  /// No description provided for @suppCreateCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Custom Supplement'**
+  String get suppCreateCustom;
+
+  /// No description provided for @suppMySupplement.
+  ///
+  /// In en, this message translates to:
+  /// **'My Supplement'**
+  String get suppMySupplement;
+
+  /// No description provided for @suppAddMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get suppAddMine;
+
+  /// No description provided for @suppAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get suppAbout;
+
+  /// No description provided for @suppEffects.
+  ///
+  /// In en, this message translates to:
+  /// **'Effects & Evidence'**
+  String get suppEffects;
+
+  /// No description provided for @suppMedicalUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical Use'**
+  String get suppMedicalUse;
+
+  /// No description provided for @suppAmounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Studied Amounts'**
+  String get suppAmounts;
+
+  /// No description provided for @suppSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'Safety'**
+  String get suppSafety;
+
+  /// No description provided for @suppEvidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Evidence Quality & Sources'**
+  String get suppEvidence;
+
+  /// No description provided for @suppLegal.
+  ///
+  /// In en, this message translates to:
+  /// **'Sporting Rules & Legal Status'**
+  String get suppLegal;
+
+  /// No description provided for @suppRelated.
+  ///
+  /// In en, this message translates to:
+  /// **'Related Substances'**
+  String get suppRelated;
+
+  /// No description provided for @suppEvidenceCertainty.
+  ///
+  /// In en, this message translates to:
+  /// **'Evidence certainty'**
+  String get suppEvidenceCertainty;
+
+  /// No description provided for @suppPopulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Population'**
+  String get suppPopulation;
+
+  /// No description provided for @suppLastReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Last reviewed'**
+  String get suppLastReviewed;
+
+  /// No description provided for @suppSourceList.
+  ///
+  /// In en, this message translates to:
+  /// **'Sources'**
+  String get suppSourceList;
+
+  /// No description provided for @suppOpenSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Open source'**
+  String get suppOpenSource;
+
+  /// No description provided for @suppReviewAi.
+  ///
+  /// In en, this message translates to:
+  /// **'AI-generated · Not human-reviewed'**
+  String get suppReviewAi;
+
+  /// No description provided for @suppNoMedicalAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'For information only; not medical advice.'**
+  String get suppNoMedicalAdvice;
+
+  /// No description provided for @suppLinkExisting.
+  ///
+  /// In en, this message translates to:
+  /// **'Link an existing supplement'**
+  String get suppLinkExisting;
+
+  /// No description provided for @suppAlreadyLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'This catalog entry is already linked.'**
+  String get suppAlreadyLinked;
+
+  /// No description provided for @suppNoCandidates.
+  ///
+  /// In en, this message translates to:
+  /// **'No unlinked supplements are available.'**
+  String get suppNoCandidates;
+
+  /// No description provided for @suppLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplement linked.'**
+  String get suppLinked;
+
+  /// No description provided for @suppLinkError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not link the supplement.'**
+  String get suppLinkError;
+
+  /// No description provided for @suppNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No results'**
+  String get suppNoResults;
+
+  /// No description provided for @suppCatalogError.
+  ///
+  /// In en, this message translates to:
+  /// **'The catalog could not be opened.'**
+  String get suppCatalogError;
+
+  /// No description provided for @suppNoValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get suppNoValue;
+
+  /// No description provided for @suppOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get suppOn;
+
+  /// No description provided for @suppOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get suppOff;
+
+  /// No description provided for @suppLastChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Last checked'**
+  String get suppLastChecked;
+
+  /// No description provided for @suppEffective.
+  ///
+  /// In en, this message translates to:
+  /// **'Effective'**
+  String get suppEffective;
+
+  /// No description provided for @suppConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Conditions'**
+  String get suppConditions;
+
+  /// No description provided for @suppContentLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Content language'**
+  String get suppContentLanguage;
+
+  /// No description provided for @suppAllSources.
+  ///
+  /// In en, this message translates to:
+  /// **'All sources'**
+  String get suppAllSources;
+
+  /// No description provided for @suppSourceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Source details unavailable'**
+  String get suppSourceUnavailable;
+
+  /// No description provided for @suppOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other information'**
+  String get suppOther;
+
+  /// No description provided for @suppFormulations.
+  ///
+  /// In en, this message translates to:
+  /// **'Related substances'**
+  String get suppFormulations;
+
+  /// No description provided for @suppAddedAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplement added'**
+  String get suppAddedAction;
 
   /// No description provided for @settingsWorkoutDisplay.
   ///
@@ -327,7 +683,7 @@ abstract class AppLocalizations {
   /// No description provided for @tabRecent.
   ///
   /// In en, this message translates to:
-  /// **'Recent'**
+  /// **'Relevance'**
   String get tabRecent;
 
   /// No description provided for @tabSearch.
@@ -351,7 +707,7 @@ abstract class AppLocalizations {
   /// No description provided for @recentEmptyState.
   ///
   /// In en, this message translates to:
-  /// **'Your recently used food items\nwill appear here.'**
+  /// **'Matching foods from your diary will appear here.'**
   String get recentEmptyState;
 
   /// No description provided for @favoritesEmptyState.
@@ -2577,7 +2933,7 @@ abstract class AppLocalizations {
   /// No description provided for @add_liquid_title.
   ///
   /// In en, this message translates to:
-  /// **'Add fluid'**
+  /// **'Log a drink'**
   String get add_liquid_title;
 
   /// No description provided for @add_button.
@@ -3093,8 +3449,14 @@ abstract class AppLocalizations {
   /// No description provided for @feedbackReportGeneratePreview.
   ///
   /// In en, this message translates to:
-  /// **'Generate preview'**
+  /// **'Show preview'**
   String get feedbackReportGeneratePreview;
+
+  /// No description provided for @feedbackReportHidePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide preview'**
+  String get feedbackReportHidePreview;
 
   /// No description provided for @feedbackReportPreviewTitle.
   ///
@@ -3813,7 +4175,7 @@ abstract class AppLocalizations {
   /// No description provided for @localDataDeletionCardDescription.
   ///
   /// In en, this message translates to:
-  /// **'Remove local app records and settings. Some copies may remain.'**
+  /// **'Delete entries, attachments, settings and reminders on this device.'**
   String get localDataDeletionCardDescription;
 
   /// No description provided for @deleteAllLocalAppData.
@@ -3831,7 +4193,7 @@ abstract class AppLocalizations {
   /// No description provided for @localDataDeletionConfirmBody.
   ///
   /// In en, this message translates to:
-  /// **'Reset removes many local records and settings. Some attachments or configuration may remain. It does not delete backups, exports, health-platform records or data held by external providers.'**
+  /// **'This permanently deletes your local entries, photos, attachments, settings and saved API keys. Reminders will be cancelled. Saved backups, exported files and data held by health platforms or other providers will remain.'**
   String get localDataDeletionConfirmBody;
 
   /// No description provided for @localDataDeletionTypeDeleteLabel.
@@ -4872,6 +5234,72 @@ abstract class AppLocalizations {
   /// **'Apply'**
   String get appColorApply;
 
+  /// No description provided for @settingsAppIconSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App icon'**
+  String get settingsAppIconSectionTitle;
+
+  /// No description provided for @settingsAppIconSyncTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync with app color'**
+  String get settingsAppIconSyncTitle;
+
+  /// No description provided for @settingsAppIconSyncSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatically match the icon to your selected app color.'**
+  String get settingsAppIconSyncSubtitle;
+
+  /// No description provided for @settingsAppIconChooseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose app icon'**
+  String get settingsAppIconChooseTitle;
+
+  /// No description provided for @settingsAppIconPickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose app icon'**
+  String get settingsAppIconPickerTitle;
+
+  /// No description provided for @settingsAppIconDefaultBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get settingsAppIconDefaultBadge;
+
+  /// No description provided for @settingsAppIconSwitchFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update the app icon. Please try again.'**
+  String get settingsAppIconSwitchFailed;
+
+  /// No description provided for @appIconVariantWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'White'**
+  String get appIconVariantWhite;
+
+  /// No description provided for @appIconVariantRed.
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get appIconVariantRed;
+
+  /// No description provided for @appIconVariantGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold'**
+  String get appIconVariantGold;
+
+  /// No description provided for @appIconVariantGray.
+  ///
+  /// In en, this message translates to:
+  /// **'Gray'**
+  String get appIconVariantGray;
+
   /// No description provided for @settingsFoodDbSectionTitle.
   ///
   /// In en, this message translates to:
@@ -4985,6 +5413,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Australia (AU)'**
   String get settingsFoodDbRegionAustralia;
+
+  /// No description provided for @settingsFoodDbRegionSweden.
+  ///
+  /// In en, this message translates to:
+  /// **'Sweden (SE)'**
+  String get settingsFoodDbRegionSweden;
 
   /// No description provided for @settingsColorfulMacroBadgesTitle.
   ///
@@ -5579,6 +6013,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Connection successful!'**
   String get aiTestSuccess;
+
+  /// No description provided for @aiStoredKeyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. Leave blank to keep.'**
+  String get aiStoredKeyHint;
+
+  /// No description provided for @foodOftenPaired.
+  ///
+  /// In en, this message translates to:
+  /// **'Often paired with'**
+  String get foodOftenPaired;
+
+  /// No description provided for @foodViewSuggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get foodViewSuggestion;
 
   /// No description provided for @aiKeySaved.
   ///
@@ -6364,24 +6816,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Muscle readiness & fatigue (Coming Soon)'**
   String get recoveryTrackerComingSoon;
-
-  /// No description provided for @recoveryOverallMostlyRecovered.
-  ///
-  /// In en, this message translates to:
-  /// **'Mostly recovered'**
-  String get recoveryOverallMostlyRecovered;
-
-  /// No description provided for @recoveryOverallMixed.
-  ///
-  /// In en, this message translates to:
-  /// **'Mixed recovery state'**
-  String get recoveryOverallMixed;
-
-  /// No description provided for @recoveryOverallSeveralRecovering.
-  ///
-  /// In en, this message translates to:
-  /// **'Several muscle groups still recovering'**
-  String get recoveryOverallSeveralRecovering;
 
   /// No description provided for @recoveryOverallInsufficientData.
   ///
@@ -10113,6 +10547,12 @@ abstract class AppLocalizations {
   /// **'Dutch'**
   String get settingsBaseFoodLanguageDutch;
 
+  /// No description provided for @settingsBaseFoodLanguageSwedish.
+  ///
+  /// In en, this message translates to:
+  /// **'Swedish'**
+  String get settingsBaseFoodLanguageSwedish;
+
   /// No description provided for @aiModelLabel.
   ///
   /// In en, this message translates to:
@@ -10520,6 +10960,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'GitHub Repository'**
   String get github_repository;
+
+  /// No description provided for @appleHealthOnboardingPermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the features you want. Apple Health will ask for the relevant permissions together. Imported data may be included in backups or shared with AI when you use it. You can change access in device settings.'**
+  String get appleHealthOnboardingPermissions;
 
   /// No description provided for @health_permission_dialog_title.
   ///
@@ -11209,6 +11655,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Prefilled only for this exercise in this routine.'**
   String get pinnedRoutineNoteDescription;
+
+  /// No description provided for @workoutExerciseNotesLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'The notes for this exercise are too long. Shorten a note and try again.'**
+  String get workoutExerciseNotesLimit;
 
   /// No description provided for @workoutExerciseNoteTitle.
   ///
@@ -13460,12 +13912,6 @@ abstract class AppLocalizations {
   /// **'Automatic progression off'**
   String get progressionToggleDisabled;
 
-  /// No description provided for @workoutKeyboardInsertHyphen.
-  ///
-  /// In en, this message translates to:
-  /// **'Insert minus sign'**
-  String get workoutKeyboardInsertHyphen;
-
   /// No description provided for @workoutKeyboardNextField.
   ///
   /// In en, this message translates to:
@@ -15219,7 +15665,7 @@ abstract class AppLocalizations {
   /// No description provided for @notificationSettingsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Workout, goal, and review reminders'**
+  /// **'Workouts, diary and goals'**
   String get notificationSettingsSubtitle;
 
   /// No description provided for @notificationExactAlarmTitle.
@@ -15315,7 +15761,7 @@ abstract class AppLocalizations {
   /// No description provided for @notificationPrivacyBody.
   ///
   /// In en, this message translates to:
-  /// **'These reminders are scheduled locally. Manage lock-screen previews and quiet hours in your operating system settings.'**
+  /// **'Reminders are scheduled locally and updated when you open the app or change your diary.'**
   String get notificationPrivacyBody;
 
   /// No description provided for @workoutPlanReminderTitle.
@@ -16518,8 +16964,38 @@ abstract class AppLocalizations {
   /// No description provided for @feedbackReportDirectSent.
   ///
   /// In en, this message translates to:
-  /// **'Diagnostic report sent directly to the developer. Thank you!'**
+  /// **'PostHog accepted the report. Thank you!'**
   String get feedbackReportDirectSent;
+
+  /// No description provided for @feedbackReportConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send diagnostic report?'**
+  String get feedbackReportConfirmTitle;
+
+  /// No description provided for @feedbackReportConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The entire preview may contain personal information and health data. With your consent it will be sent through PostHog to the developer to investigate your issue. Review the preview and avoid names, addresses, contact details and other personal information in your note. Sending is voluntary.'**
+  String get feedbackReportConfirmBody;
+
+  /// No description provided for @feedbackReportConfirmSend.
+  ///
+  /// In en, this message translates to:
+  /// **'I consent and send'**
+  String get feedbackReportConfirmSend;
+
+  /// No description provided for @feedbackReportDirectFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery could not be confirmed. Your report remains available. Check your connection or use copy, save, share or email. Very large reports cannot be sent directly.'**
+  String get feedbackReportDirectFailed;
+
+  /// No description provided for @feedbackReportPolicyDisclosure.
+  ///
+  /// In en, this message translates to:
+  /// **'A diagnostic report may be sent voluntarily in full through PostHog to the developer only after explicit confirmation for each submission. The preview, including an optional note, may contain personal information and health data and is used to investigate issues. You can review the selected content or cancel before sending.'**
+  String get feedbackReportPolicyDisclosure;
 
   /// No description provided for @feedbackReportDirectSend.
   ///
@@ -17366,6 +17842,1392 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Moderate'**
   String get rpeModerateEffort;
+
+  /// No description provided for @wbTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wellbeing'**
+  String get wbTitle;
+
+  /// No description provided for @wbAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add entry'**
+  String get wbAdd;
+
+  /// No description provided for @wbEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit entry'**
+  String get wbEdit;
+
+  /// No description provided for @wbSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get wbSave;
+
+  /// No description provided for @wbDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get wbDelete;
+
+  /// No description provided for @wbKind.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like to track?'**
+  String get wbKind;
+
+  /// No description provided for @wbComplaint.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptom'**
+  String get wbComplaint;
+
+  /// No description provided for @wbBowel.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowel movement'**
+  String get wbBowel;
+
+  /// No description provided for @wbAppetite.
+  ///
+  /// In en, this message translates to:
+  /// **'Hunger & fullness'**
+  String get wbAppetite;
+
+  /// No description provided for @wbEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy'**
+  String get wbEnergy;
+
+  /// No description provided for @wbSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep quality'**
+  String get wbSleep;
+
+  /// No description provided for @wbSymptom.
+  ///
+  /// In en, this message translates to:
+  /// **'Which symptom?'**
+  String get wbSymptom;
+
+  /// No description provided for @wbCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom symptom'**
+  String get wbCustom;
+
+  /// No description provided for @wbMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More symptoms'**
+  String get wbMore;
+
+  /// No description provided for @wbStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Severity'**
+  String get wbStrength;
+
+  /// No description provided for @wbUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Not specified'**
+  String get wbUnknown;
+
+  /// No description provided for @wbMild.
+  ///
+  /// In en, this message translates to:
+  /// **'Mild'**
+  String get wbMild;
+
+  /// No description provided for @wbModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate'**
+  String get wbModerate;
+
+  /// No description provided for @wbSevere.
+  ///
+  /// In en, this message translates to:
+  /// **'Severe'**
+  String get wbSevere;
+
+  /// No description provided for @wbStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get wbStart;
+
+  /// No description provided for @wbStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get wbStatus;
+
+  /// No description provided for @wbOngoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ongoing'**
+  String get wbOngoing;
+
+  /// No description provided for @wbEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get wbEnded;
+
+  /// No description provided for @wbDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'More details'**
+  String get wbDetails;
+
+  /// No description provided for @wbNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get wbNote;
+
+  /// No description provided for @wbDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration in minutes'**
+  String get wbDuration;
+
+  /// No description provided for @wbEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get wbEnd;
+
+  /// No description provided for @wbConsistency.
+  ///
+  /// In en, this message translates to:
+  /// **'Consistency'**
+  String get wbConsistency;
+
+  /// No description provided for @wbUrgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent'**
+  String get wbUrgent;
+
+  /// No description provided for @wbStraining.
+  ///
+  /// In en, this message translates to:
+  /// **'Straining'**
+  String get wbStraining;
+
+  /// No description provided for @wbExact.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact'**
+  String get wbExact;
+
+  /// No description provided for @wbApproximate.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate'**
+  String get wbApproximate;
+
+  /// No description provided for @wbPartOfDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Time of day'**
+  String get wbPartOfDay;
+
+  /// No description provided for @wbDateOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Date only'**
+  String get wbDateOnly;
+
+  /// No description provided for @wbMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning'**
+  String get wbMorning;
+
+  /// No description provided for @wbNoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Midday'**
+  String get wbNoon;
+
+  /// No description provided for @wbAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Afternoon'**
+  String get wbAfternoon;
+
+  /// No description provided for @wbEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening'**
+  String get wbEvening;
+
+  /// No description provided for @wbNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Night'**
+  String get wbNight;
+
+  /// No description provided for @wbHunger.
+  ///
+  /// In en, this message translates to:
+  /// **'Hunger'**
+  String get wbHunger;
+
+  /// No description provided for @wbFullness.
+  ///
+  /// In en, this message translates to:
+  /// **'Fullness'**
+  String get wbFullness;
+
+  /// No description provided for @wbNoHunger.
+  ///
+  /// In en, this message translates to:
+  /// **'No hunger'**
+  String get wbNoHunger;
+
+  /// No description provided for @wbLittle.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get wbLittle;
+
+  /// No description provided for @wbHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get wbHigh;
+
+  /// No description provided for @wbVeryHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Very high'**
+  String get wbVeryHigh;
+
+  /// No description provided for @wbVeryLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Very low'**
+  String get wbVeryLow;
+
+  /// No description provided for @wbNotRested.
+  ///
+  /// In en, this message translates to:
+  /// **'Not rested'**
+  String get wbNotRested;
+
+  /// No description provided for @wbSlightlyRested.
+  ///
+  /// In en, this message translates to:
+  /// **'Slightly rested'**
+  String get wbSlightlyRested;
+
+  /// No description provided for @wbPartlyRested.
+  ///
+  /// In en, this message translates to:
+  /// **'Partly rested'**
+  String get wbPartlyRested;
+
+  /// No description provided for @wbWellRested.
+  ///
+  /// In en, this message translates to:
+  /// **'Well rested'**
+  String get wbWellRested;
+
+  /// No description provided for @wbVeryRested.
+  ///
+  /// In en, this message translates to:
+  /// **'Very rested'**
+  String get wbVeryRested;
+
+  /// No description provided for @wbHard.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard'**
+  String get wbHard;
+
+  /// No description provided for @wbFormed.
+  ///
+  /// In en, this message translates to:
+  /// **'Formed'**
+  String get wbFormed;
+
+  /// No description provided for @wbSoft.
+  ///
+  /// In en, this message translates to:
+  /// **'Soft'**
+  String get wbSoft;
+
+  /// No description provided for @wbLiquid.
+  ///
+  /// In en, this message translates to:
+  /// **'Liquid'**
+  String get wbLiquid;
+
+  /// No description provided for @wbBloating.
+  ///
+  /// In en, this message translates to:
+  /// **'Bloating'**
+  String get wbBloating;
+
+  /// No description provided for @wbAbdominalPain.
+  ///
+  /// In en, this message translates to:
+  /// **'Abdominal pain'**
+  String get wbAbdominalPain;
+
+  /// No description provided for @wbDiscomfort.
+  ///
+  /// In en, this message translates to:
+  /// **'Fullness discomfort'**
+  String get wbDiscomfort;
+
+  /// No description provided for @wbNausea.
+  ///
+  /// In en, this message translates to:
+  /// **'Nausea'**
+  String get wbNausea;
+
+  /// No description provided for @wbHeartburn.
+  ///
+  /// In en, this message translates to:
+  /// **'Heartburn'**
+  String get wbHeartburn;
+
+  /// No description provided for @wbDiarrhea.
+  ///
+  /// In en, this message translates to:
+  /// **'Diarrhea'**
+  String get wbDiarrhea;
+
+  /// No description provided for @wbConstipation.
+  ///
+  /// In en, this message translates to:
+  /// **'Constipation'**
+  String get wbConstipation;
+
+  /// No description provided for @wbHeadache.
+  ///
+  /// In en, this message translates to:
+  /// **'Headache'**
+  String get wbHeadache;
+
+  /// No description provided for @wbError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save entry'**
+  String get wbError;
+
+  /// No description provided for @wbRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a value'**
+  String get wbRequired;
+
+  /// No description provided for @wbInvalidEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End must be after start'**
+  String get wbInvalidEnd;
+
+  /// No description provided for @wellbeingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wellbeing'**
+  String get wellbeingTitle;
+
+  /// No description provided for @wellbeingActiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ongoing symptoms'**
+  String get wellbeingActiveTitle;
+
+  /// No description provided for @wellbeingAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add entry'**
+  String get wellbeingAdd;
+
+  /// No description provided for @wellbeingHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'View history'**
+  String get wellbeingHistory;
+
+  /// No description provided for @wellbeingEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No entries'**
+  String get wellbeingEmpty;
+
+  /// No description provided for @wellbeingOngoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ongoing'**
+  String get wellbeingOngoing;
+
+  /// No description provided for @wellbeingEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get wellbeingEnded;
+
+  /// No description provided for @wellbeingEndNow.
+  ///
+  /// In en, this message translates to:
+  /// **'End now'**
+  String get wellbeingEndNow;
+
+  /// No description provided for @wellbeingUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get wellbeingUndo;
+
+  /// No description provided for @wellbeingEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get wellbeingEdit;
+
+  /// No description provided for @wellbeingAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get wellbeingAll;
+
+  /// No description provided for @wellbeingPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get wellbeingPeriod;
+
+  /// No description provided for @wellbeingType.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry type'**
+  String get wellbeingType;
+
+  /// No description provided for @wellbeingAllTime.
+  ///
+  /// In en, this message translates to:
+  /// **'All time'**
+  String get wellbeingAllTime;
+
+  /// No description provided for @wellbeingNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No entries for this selection'**
+  String get wellbeingNoResults;
+
+  /// No description provided for @wellbeingSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {date}'**
+  String wellbeingSince(String date);
+
+  /// No description provided for @wellbeingFinishSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} ended'**
+  String wellbeingFinishSuccess(String name);
+
+  /// No description provided for @wellbeingLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load wellbeing entries.'**
+  String get wellbeingLoadError;
+
+  /// No description provided for @wellbeingSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save entry'**
+  String get wellbeingSaveError;
+
+  /// No description provided for @wellbeingDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get wellbeingDelete;
+
+  /// No description provided for @wbSleepAlreadyExists.
+  ///
+  /// In en, this message translates to:
+  /// **'There is already a sleep quality entry for this day. Please edit the existing entry.'**
+  String get wbSleepAlreadyExists;
+
+  /// No description provided for @wbEditConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'This entry has changed. Open it again.'**
+  String get wbEditConflict;
+
+  /// No description provided for @wbFutureDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time in the past or the present.'**
+  String get wbFutureDate;
+
+  /// No description provided for @wbLogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log wellbeing'**
+  String get wbLogTitle;
+
+  /// No description provided for @wbNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get wbNow;
+
+  /// No description provided for @wbTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get wbTime;
+
+  /// No description provided for @wbWholeDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole day'**
+  String get wbWholeDay;
+
+  /// No description provided for @wbQuestionHunger.
+  ///
+  /// In en, this message translates to:
+  /// **'How hungry are you?'**
+  String get wbQuestionHunger;
+
+  /// No description provided for @wbQuestionSatiety.
+  ///
+  /// In en, this message translates to:
+  /// **'How full do you feel?'**
+  String get wbQuestionSatiety;
+
+  /// No description provided for @wbQuestionEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'How is your energy?'**
+  String get wbQuestionEnergy;
+
+  /// No description provided for @wbQuestionSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'How rested did you wake up?'**
+  String get wbQuestionSleep;
+
+  /// No description provided for @wbSelectRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a level'**
+  String get wbSelectRating;
+
+  /// No description provided for @wbWhenBowel.
+  ///
+  /// In en, this message translates to:
+  /// **'When was your bowel movement?'**
+  String get wbWhenBowel;
+
+  /// No description provided for @wbWhenFeeling.
+  ///
+  /// In en, this message translates to:
+  /// **'When did you feel this way?'**
+  String get wbWhenFeeling;
+
+  /// No description provided for @wbWhenSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'When did you wake up?'**
+  String get wbWhenSleep;
+
+  /// No description provided for @wbTapToChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to change'**
+  String get wbTapToChange;
+
+  /// No description provided for @wbQuestionWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'When did it start?'**
+  String get wbQuestionWhen;
+
+  /// No description provided for @wbQuestionWhenItem.
+  ///
+  /// In en, this message translates to:
+  /// **'When did {name} start?'**
+  String wbQuestionWhenItem(String name);
+
+  /// No description provided for @wbQuestionSeverity.
+  ///
+  /// In en, this message translates to:
+  /// **'How severe is your symptom?'**
+  String get wbQuestionSeverity;
+
+  /// No description provided for @wbQuestionStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Is your symptom still ongoing?'**
+  String get wbQuestionStatus;
+
+  /// No description provided for @wbQuestionBowel.
+  ///
+  /// In en, this message translates to:
+  /// **'What was the consistency of your bowel movement?'**
+  String get wbQuestionBowel;
+
+  /// No description provided for @wbQuestionKind.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like to record about how you feel?'**
+  String get wbQuestionKind;
+
+  /// No description provided for @wbRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get wbRecent;
+
+  /// No description provided for @wbSearchSymptom.
+  ///
+  /// In en, this message translates to:
+  /// **'Search or enter your own…'**
+  String get wbSearchSymptom;
+
+  /// No description provided for @wbCreateSymptom.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Create “{name}”'**
+  String wbCreateSymptom(String name);
+
+  /// No description provided for @wbNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get wbNone;
+
+  /// No description provided for @wbAssociatedFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'Associated features'**
+  String get wbAssociatedFeatures;
+
+  /// No description provided for @wbRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get wbRating;
+
+  /// No description provided for @wbAddNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note…'**
+  String get wbAddNote;
+
+  /// No description provided for @wbPartShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Day part'**
+  String get wbPartShort;
+
+  /// No description provided for @wbApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get wbApply;
+
+  /// No description provided for @wbApproximateShort.
+  ///
+  /// In en, this message translates to:
+  /// **'about'**
+  String get wbApproximateShort;
+
+  /// No description provided for @exerciseDetailTabSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get exerciseDetailTabSummary;
+
+  /// No description provided for @exerciseDetailTabHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get exerciseDetailTabHistory;
+
+  /// No description provided for @exerciseDetailTabHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'How to'**
+  String get exerciseDetailTabHowTo;
+
+  /// No description provided for @repModeReps.
+  ///
+  /// In en, this message translates to:
+  /// **'Reps'**
+  String get repModeReps;
+
+  /// No description provided for @repModeRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Rep range'**
+  String get repModeRange;
+
+  /// No description provided for @repRangeShortLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rep range'**
+  String get repRangeShortLabel;
+
+  /// No description provided for @repRangeSeparator.
+  ///
+  /// In en, this message translates to:
+  /// **'to'**
+  String get repRangeSeparator;
+
+  /// No description provided for @repRangeInvalidError.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum reps cannot exceed maximum reps.'**
+  String get repRangeInvalidError;
+
+  /// No description provided for @curatedFilterType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get curatedFilterType;
+
+  /// No description provided for @curatedDiscover.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover templates'**
+  String get curatedDiscover;
+
+  /// No description provided for @curatedPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Training plans'**
+  String get curatedPlans;
+
+  /// No description provided for @curatedRoutines.
+  ///
+  /// In en, this message translates to:
+  /// **'Routines'**
+  String get curatedRoutines;
+
+  /// No description provided for @curatedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Curated by {author}'**
+  String curatedBy(String author);
+
+  /// No description provided for @curatedSavePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Save plan'**
+  String get curatedSavePlan;
+
+  /// No description provided for @curatedSaveRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Save routine'**
+  String get curatedSaveRoutine;
+
+  /// No description provided for @curatedOpenPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Open saved plan'**
+  String get curatedOpenPlan;
+
+  /// No description provided for @curatedOpenRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Open saved routine'**
+  String get curatedOpenRoutine;
+
+  /// No description provided for @curatedPlanSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to your training plans.'**
+  String get curatedPlanSaved;
+
+  /// No description provided for @curatedRoutineSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to your routines.'**
+  String get curatedRoutineSaved;
+
+  /// No description provided for @curatedSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save this template. Please try again.'**
+  String get curatedSaveError;
+
+  /// No description provided for @curatedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No templates available.'**
+  String get curatedEmpty;
+
+  /// No description provided for @curatedCopySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy saved'**
+  String get curatedCopySaved;
+
+  /// No description provided for @curatedSaveAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Save another copy'**
+  String get curatedSaveAnother;
+
+  /// No description provided for @curatedPlanInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'This plan is saved inactive. You can edit and activate it in your plans.'**
+  String get curatedPlanInactive;
+
+  /// No description provided for @curatedEquipment.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment'**
+  String get curatedEquipment;
+
+  /// No description provided for @curatedSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get curatedSource;
+
+  /// No description provided for @curatedSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get curatedSchedule;
+
+  /// No description provided for @curatedExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercises'**
+  String get curatedExercises;
+
+  /// No description provided for @curatedUpdateAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'A newer edition is available. You can save it as a new copy.'**
+  String get curatedUpdateAvailable;
+
+  /// No description provided for @curatedActivatePlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Activate training plan?'**
+  String get curatedActivatePlanTitle;
+
+  /// No description provided for @curatedActivatePlanBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The plan has been saved. Would you like to set it as your active training plan now?'**
+  String get curatedActivatePlanBody;
+
+  /// No description provided for @curatedActivatePlanReplaceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The plan has been saved. Activating it now will pause your current plan \"{planName}\".'**
+  String curatedActivatePlanReplaceBody(String planName);
+
+  /// No description provided for @curatedActivateNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Activate now'**
+  String get curatedActivateNow;
+
+  /// No description provided for @curatedNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get curatedNotNow;
+
+  /// No description provided for @curatedPlanActivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Training plan activated.'**
+  String get curatedPlanActivated;
+
+  /// No description provided for @workoutMyRoutines.
+  ///
+  /// In en, this message translates to:
+  /// **'My Routines'**
+  String get workoutMyRoutines;
+
+  /// No description provided for @workoutNewFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'New Folder'**
+  String get workoutNewFolder;
+
+  /// No description provided for @workoutCreateFolderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create New Folder'**
+  String get workoutCreateFolderTitle;
+
+  /// No description provided for @workoutRenameFolderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename Folder'**
+  String get workoutRenameFolderTitle;
+
+  /// No description provided for @workoutNewFolderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'New Folder'**
+  String get workoutNewFolderHint;
+
+  /// No description provided for @workoutFolderNameExists.
+  ///
+  /// In en, this message translates to:
+  /// **'A folder with this name already exists.'**
+  String get workoutFolderNameExists;
+
+  /// No description provided for @workoutFolderAddRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Routine'**
+  String get workoutFolderAddRoutine;
+
+  /// No description provided for @workoutRenameFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename Folder'**
+  String get workoutRenameFolder;
+
+  /// No description provided for @workoutDeleteFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Folder'**
+  String get workoutDeleteFolder;
+
+  /// No description provided for @workoutDeleteFolderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Folder'**
+  String get workoutDeleteFolderTitle;
+
+  /// No description provided for @workoutDeleteFolderConfirmContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting this folder will move all routines to \"My Routines\".'**
+  String get workoutDeleteFolderConfirmContent;
+
+  /// No description provided for @suppSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get suppSchedule;
+
+  /// No description provided for @suppScheduleDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get suppScheduleDaily;
+
+  /// No description provided for @suppScheduleWeekdays.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected weekdays'**
+  String get suppScheduleWeekdays;
+
+  /// No description provided for @suppScheduleInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Every N days'**
+  String get suppScheduleInterval;
+
+  /// No description provided for @suppScheduleAsNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'As needed'**
+  String get suppScheduleAsNeeded;
+
+  /// No description provided for @suppScheduleEveryDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat every (days)'**
+  String get suppScheduleEveryDays;
+
+  /// No description provided for @suppScheduleStartDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get suppScheduleStartDate;
+
+  /// No description provided for @suppScheduleSelectDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Select at least one weekday'**
+  String get suppScheduleSelectDay;
+
+  /// No description provided for @suppSchedulePositiveInteger.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number greater than zero'**
+  String get suppSchedulePositiveInteger;
+
+  /// No description provided for @suppRecommendationUnverified.
+  ///
+  /// In en, this message translates to:
+  /// **'The legal status or medical suitability has not been verified for your location. Do not take without medical advice. No automatic dosage recommendation is available.'**
+  String get suppRecommendationUnverified;
+
+  /// No description provided for @suppCreatineCalculate.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculate creatine dose (0.1 g/kg)'**
+  String get suppCreatineCalculate;
+
+  /// No description provided for @suppCreatineNoWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Please record your body weight in measurements first.'**
+  String get suppCreatineNoWeight;
+
+  /// No description provided for @suppMedicalAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this substance only with medical advice and supervision. No automatic dosage recommendation is available.'**
+  String get suppMedicalAdvice;
+
+  /// No description provided for @suppAdviceUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'There is not enough information to classify this substance. Consult a medical professional before use.'**
+  String get suppAdviceUnknown;
+
+  /// No description provided for @suppExtraSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional settings'**
+  String get suppExtraSettings;
+
+  /// No description provided for @suppOverviewGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal'**
+  String get suppOverviewGoal;
+
+  /// No description provided for @suppOverviewLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily limit'**
+  String get suppOverviewLimit;
+
+  /// No description provided for @suppRecommendationRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Select country'**
+  String get suppRecommendationRegion;
+
+  /// No description provided for @suppRecommendationRegionHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Which country should the recommendation apply to? Your location is not detected automatically.'**
+  String get suppRecommendationRegionHelp;
+
+  /// No description provided for @suppRecommendationAdult.
+  ///
+  /// In en, this message translates to:
+  /// **'I confirm that I am an adult.'**
+  String get suppRecommendationAdult;
+
+  /// No description provided for @suppBasisConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm quantity basis'**
+  String get suppBasisConfirmTitle;
+
+  /// No description provided for @suppBasisConfirmHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Were your existing amounts and goals recorded on the same basis? Existing values will not be converted. If not, cancel.'**
+  String get suppBasisConfirmHelp;
+
+  /// No description provided for @suppStack.
+  ///
+  /// In en, this message translates to:
+  /// **'My stack'**
+  String get suppStack;
+
+  /// No description provided for @suppAllCatalog.
+  ///
+  /// In en, this message translates to:
+  /// **'All supplements'**
+  String get suppAllCatalog;
+
+  /// No description provided for @suppAddStack.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to stack'**
+  String get suppAddStack;
+
+  /// No description provided for @suppRemoveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this supplement from your stack? Your previous entries will be kept.'**
+  String get suppRemoveConfirm;
+
+  /// No description provided for @liveReplaceExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace exercise'**
+  String get liveReplaceExercise;
+
+  /// No description provided for @checkWeightTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check weight'**
+  String get checkWeightTitle;
+
+  /// No description provided for @checkWeightMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Last weight {previous}, new weight {current}. Save this value?'**
+  String checkWeightMessage(String previous, String current);
+
+  /// No description provided for @reminderTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send test notification'**
+  String get reminderTest;
+
+  /// No description provided for @reminderTestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are enabled.'**
+  String get reminderTestBody;
+
+  /// No description provided for @reminderQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet hours'**
+  String get reminderQuiet;
+
+  /// No description provided for @reminderQuietHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip reminders during these hours. Rest timers stay active.'**
+  String get reminderQuietHint;
+
+  /// No description provided for @reminderQuietConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Falls within quiet hours'**
+  String get reminderQuietConflict;
+
+  /// No description provided for @reminderFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get reminderFrom;
+
+  /// No description provided for @reminderUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Until'**
+  String get reminderUntil;
+
+  /// No description provided for @reminderSpacing.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum interval'**
+  String get reminderSpacing;
+
+  /// No description provided for @reminderMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min'**
+  String reminderMinutes(int count);
+
+  /// No description provided for @reminderWindowError.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the start and end times.'**
+  String get reminderWindowError;
+
+  /// No description provided for @reminderWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water reminders'**
+  String get reminderWater;
+
+  /// No description provided for @reminderWaterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only when you are at least one glass behind your goal for this time of day.'**
+  String get reminderWaterHint;
+
+  /// No description provided for @reminderWaterBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Time for a glass of water?'**
+  String get reminderWaterBody;
+
+  /// No description provided for @reminderFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening reminder'**
+  String get reminderFood;
+
+  /// No description provided for @reminderFoodHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only on days without food entries.'**
+  String get reminderFoodHint;
+
+  /// No description provided for @reminderFoodBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Want to log today’s food?'**
+  String get reminderFoodBody;
+
+  /// No description provided for @reminderWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning weigh-in'**
+  String get reminderWeight;
+
+  /// No description provided for @reminderWeightHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only if you haven’t logged your weight today.'**
+  String get reminderWeightHint;
+
+  /// No description provided for @reminderWeightBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Want to log your weight?'**
+  String get reminderWeightBody;
+
+  /// No description provided for @reminderProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening protein check'**
+  String get reminderProtein;
+
+  /// No description provided for @reminderProteinHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only if you logged food and are still well below your protein goal.'**
+  String get reminderProteinHint;
+
+  /// No description provided for @reminderProteinBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your protein total for today.'**
+  String get reminderProteinBody;
+
+  /// No description provided for @drinkSparkling.
+  ///
+  /// In en, this message translates to:
+  /// **'Sparkling'**
+  String get drinkSparkling;
+
+  /// No description provided for @drinkTea.
+  ///
+  /// In en, this message translates to:
+  /// **'Tea'**
+  String get drinkTea;
+
+  /// No description provided for @drinkCoffee.
+  ///
+  /// In en, this message translates to:
+  /// **'Coffee'**
+  String get drinkCoffee;
+
+  /// No description provided for @drinkSoda.
+  ///
+  /// In en, this message translates to:
+  /// **'Soda'**
+  String get drinkSoda;
+
+  /// No description provided for @drinkZero.
+  ///
+  /// In en, this message translates to:
+  /// **'Zero'**
+  String get drinkZero;
+
+  /// No description provided for @drinkJuice.
+  ///
+  /// In en, this message translates to:
+  /// **'Juice'**
+  String get drinkJuice;
+
+  /// No description provided for @drinkEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy'**
+  String get drinkEnergy;
+
+  /// No description provided for @drinkBeer.
+  ///
+  /// In en, this message translates to:
+  /// **'Beer'**
+  String get drinkBeer;
+
+  /// No description provided for @drinkWine.
+  ///
+  /// In en, this message translates to:
+  /// **'Wine'**
+  String get drinkWine;
+
+  /// No description provided for @drinkSpirits.
+  ///
+  /// In en, this message translates to:
+  /// **'Spirits'**
+  String get drinkSpirits;
+
+  /// No description provided for @drinkCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get drinkCustom;
+
+  /// No description provided for @drinkAlcohol.
+  ///
+  /// In en, this message translates to:
+  /// **'Alcohol'**
+  String get drinkAlcohol;
+
+  /// No description provided for @drinkEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated values'**
+  String get drinkEstimate;
+
+  /// No description provided for @drinkLogAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Log {amount}'**
+  String drinkLogAmount(String amount);
+
+  /// No description provided for @drinkEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit drink'**
+  String get drinkEdit;
+
+  /// No description provided for @drinkInvalidVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount up to {amount}.'**
+  String drinkInvalidVolume(String amount);
 }
 
 class _AppLocalizationsDelegate
@@ -17386,6 +19248,7 @@ class _AppLocalizationsDelegate
     'it',
     'ja',
     'nl',
+    'sv',
   ].contains(locale.languageCode);
 
   @override
@@ -17409,6 +19272,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsJa();
     case 'nl':
       return AppLocalizationsNl();
+    case 'sv':
+      return AppLocalizationsSv();
   }
 
   throw FlutterError(

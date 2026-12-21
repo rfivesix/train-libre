@@ -38,6 +38,7 @@ extension OffCatalogCountryLanguageX on OffCatalogCountry {
     OffCatalogCountry.jp => 'ja',
     OffCatalogCountry.nl => 'nl',
     OffCatalogCountry.es => 'es',
+    OffCatalogCountry.se => 'sv',
   };
 }
 

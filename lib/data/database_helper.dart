@@ -2,6 +2,7 @@
 
 import 'package:drift/drift.dart' as drift;
 import 'package:flutter/foundation.dart';
+import 'package:uuid/uuid.dart';
 
 import 'drift_database.dart' as db;
 import '../features/diary/domain/models/fluid_entry.dart';
@@ -72,6 +73,9 @@ class DatabaseHelper {
     await dbInst.customStatement('PRAGMA foreign_keys = OFF');
     try {
       await dbInst.transaction(() async {
+        await dbInst.customStatement(
+          'DELETE FROM assistant_message_attachments',
+        );
         await dbInst.customStatement('DELETE FROM assistant_data_access');
         await dbInst.customStatement('DELETE FROM assistant_messages');
         await dbInst.customStatement('DELETE FROM assistant_conversations');
@@ -106,7 +110,14 @@ class DatabaseHelper {
         if (hrvTable != null) {
           await dbInst.customStatement('DELETE FROM pulse_hrv_samples');
         }
+        await dbInst.delete(dbInst.userFoodOverrideTranslations).go();
         await dbInst.customStatement('DELETE FROM user_food_overrides');
+        await dbInst.customStatement('DROP TABLE IF EXISTS system_preferences');
+        await dbInst.delete(dbInst.socialInteractions).go();
+        await dbInst.delete(dbInst.posts).go();
+        await dbInst.customStatement(
+          'UPDATE products SET usage_count = 0 WHERE usage_count != 0',
+        );
         await dbInst.delete(dbInst.cardioSamples).go();
         await dbInst.delete(dbInst.cardioActivities).go();
         await dbInst.delete(dbInst.supplementLogs).go();
@@ -114,6 +125,8 @@ class DatabaseHelper {
         await dbInst.delete(dbInst.macroEntries).go();
         await dbInst.delete(dbInst.nutritionLogs).go();
         await dbInst.delete(dbInst.incompleteNutritionDays).go();
+        await dbInst.delete(dbInst.mealEntries).go();
+        await dbInst.delete(dbInst.wellbeingEntries).go();
         await dbInst.customStatement('DELETE FROM off_products_archive');
         await dbInst.delete(dbInst.measurements).go();
         await dbInst.delete(dbInst.mealItems).go();
@@ -141,6 +154,9 @@ class DatabaseHelper {
     required List<SupplementLog> supplementLogs,
   }) async {
     final dbInst = dbInstance;
+    // Remap backup-local IDs before inserting dependent rows in this batch.
+    final foodIds = <int, String>{};
+    final fluidIds = <int, String>{};
     await dbInst.batch((batch) {
       for (final b in favoriteBarcodes) {
         batch.insert(
@@ -161,7 +177,12 @@ class DatabaseHelper {
             unit: drift.Value(s.unit),
             dailyGoal: drift.Value(s.dailyGoal),
             dailyLimit: drift.Value(s.dailyLimit),
+            schedule: drift.Value(s.schedule.toJsonString()),
             isTracked: drift.Value(s.isTracked),
+            isInOverview: drift.Value(s.isInOverview),
+            code: drift.Value(s.code),
+            notes: drift.Value(s.notes),
+            isBuiltin: drift.Value(s.isBuiltin),
             createdAt: drift.Value(DateTime.now()),
             updatedAt: drift.Value(DateTime.now()),
             id: s.id != null
@@ -175,9 +196,12 @@ class DatabaseHelper {
         );
       }
       for (final e in foodEntries) {
+        final uuid = const Uuid().v4();
+        if (e.id != null) foodIds[e.id!] = uuid;
         batch.insert(
           dbInst.nutritionLogs,
           db.NutritionLogsCompanion(
+            id: drift.Value(uuid),
             legacyBarcode: drift.Value(e.barcode),
             consumedAt: drift.Value(e.timestamp),
             amount: drift.Value(e.quantityInGrams.toDouble()),
@@ -214,9 +238,13 @@ class DatabaseHelper {
         );
       }
       for (final e in fluidEntries) {
+        final uuid = const Uuid().v4();
+        if (e.id != null) fluidIds[e.id!] = uuid;
         batch.insert(
           dbInst.fluidLogs,
           db.FluidLogsCompanion.insert(
+            id: drift.Value(uuid),
+            linkedNutritionLogId: drift.Value(foodIds[e.linkedFoodEntryId]),
             consumedAt: e.timestamp,
             amountMl: e.quantityInMl,
             name: e.name,
@@ -249,7 +277,14 @@ class DatabaseHelper {
           db.SupplementLogsCompanion.insert(
             supplementId: l.supplementId.toString(),
             amount: l.dose,
+            unit: drift.Value(l.unit),
             takenAt: l.timestamp,
+            sourceNutritionLogId: drift.Value(foodIds[l.sourceFoodEntryId]),
+            sourceFluidLogId: drift.Value(
+              foodIds[l.sourceFoodEntryId] == null
+                  ? fluidIds[l.sourceFluidEntryId]
+                  : null,
+            ),
           ),
           mode: drift.InsertMode.insertOrReplace,
         );
@@ -394,6 +429,7 @@ class DatabaseHelper {
             .get();
     return rows.map((row) => DateTime.parse(row.day)).toSet();
   }
+
   Future<DateTime?> getEarliestFoodEntryDate() async {
     final logs = await getAllFoodEntries();
     if (logs.isEmpty) return null;

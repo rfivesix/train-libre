@@ -15,6 +15,8 @@ import '../../../generated/app_localizations.dart';
 import '../../onboarding/presentation/onboarding_screen.dart';
 import '../../exercise_catalog/presentation/exercise_mapping_screen.dart';
 import '../../../services/local_app_data_reset_service.dart';
+import '../../../services/diary_reminder_service.dart';
+import '../../home_widgets/application/home_widget_sync_service.dart';
 import '../../workout/presentation/live_workout_view_model.dart';
 import '../../../util/design_constants.dart';
 import '../../../widgets/common/global_app_bar.dart';
@@ -25,6 +27,7 @@ import 'package:flutter/services.dart'; // New (Clipboard)
 
 import '../../app/presentation/widgets/glass_bottom_menu.dart';
 import '../../../services/storage/saf_storage_service.dart';
+import '../../../widgets/common/backup_import.dart';
 import '../../../widgets/common/long_running_operation_overlay.dart';
 import '../../../util/cancellation_token.dart';
 import 'widgets/data_backup_card.dart';
@@ -176,48 +179,15 @@ class _DataManagementScreenState extends State<DataManagementScreen> {
     );
 
     if (confirmed == true) {
-      bool success = false;
-      bool wasCanceled = false;
-
-      Future<bool> runImport([String? passphrase]) async {
-        try {
-          return await LongRunningOperationOverlay.run(
-            context: context,
-            title: l10n.backupImportTitle,
-            initialStatus: l10n.backupImportTitle,
-            icon: LucideIcons.download,
-            operation: (token, updateProgress) async {
-              await BackupManager.instance.importFullBackupAuto(
-                filePath,
-                passphrase: passphrase,
-                token: token,
-                onProgress: (tableName, progress) {
-                  final statusText = l10n.progressImportingTable(tableName);
-                  updateProgress(statusText, progress);
-                },
-              );
-            },
-          );
-        } catch (e) {
-          if (e is OperationCanceledException) {
-            wasCanceled = true;
-          }
-          return false;
-        }
-      }
-
-      success = await runImport();
-
-      if (!success && !wasCanceled) {
-        // File may be encrypted or failed; ask for password
-        final pw = await _askPassword(title: l10n.dialogEnterPasswordImport);
-        if (pw != null) {
-          success = await runImport(pw);
-        }
-      }
+      if (!mounted) return;
+      final success = await runBackupImport(
+        context,
+        filePath,
+        askPassword: () => _askPassword(title: l10n.dialogEnterPasswordImport),
+      );
+      if (!mounted || success == null) return;
 
       if (success) {
-        if (!mounted) return;
         Navigator.of(context).pushAndRemoveUntil(
           MaterialPageRoute(
             builder: (_) => const OnboardingScreen(forceImportMode: true),
@@ -225,15 +195,12 @@ class _DataManagementScreenState extends State<DataManagementScreen> {
           (route) => false,
         );
       } else {
-        if (!wasCanceled) {
-          if (!mounted) return;
-          messenger.showSnackBar(
-            SnackBar(
-              content: Text(l10n.snackbarImportError),
-              backgroundColor: Theme.of(context).colorScheme.error,
-            ),
-          );
-        }
+        messenger.showSnackBar(
+          SnackBar(
+            content: Text(l10n.snackbarImportError),
+            backgroundColor: Theme.of(context).colorScheme.error,
+          ),
+        );
       }
     }
   }
@@ -577,7 +544,12 @@ class _DataManagementScreenState extends State<DataManagementScreen> {
 
     setState(() => _isLocalResetRunning = true);
     try {
-      final resetter = widget._localDataResetter ?? LocalAppDataResetService();
+      final resetter =
+          widget._localDataResetter ??
+          LocalAppDataResetService(
+            reminders: context.read<DiaryReminderService?>(),
+            widgets: context.read<HomeWidgetSyncService?>(),
+          );
       await resetter.deleteAllLocalAppData();
       await sessionManager?.clearLocalSessionState();
 
@@ -793,8 +765,9 @@ class _DataManagementScreenState extends State<DataManagementScreen> {
     }
 
     // Non-Android fallback: directory path picker.
-    final path = await FilePicker.getDirectoryPath();
-    if (path == null) return;
+    final directory = await FilePicker.pickDirectory();
+    if (directory == null) return;
+    final path = directory.toFilePath();
     await prefs.setString('auto_backup_dir', path);
     await prefs.remove('auto_backup_tree_uri');
     setState(() => _autoBackupDir = path);

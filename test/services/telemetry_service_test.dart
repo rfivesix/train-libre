@@ -3,6 +3,7 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:posthog_flutter/posthog_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:train_libre/core/infrastructure/icloud_sync_service.dart';
 import 'package:train_libre/services/telemetry/telemetry_service.dart';
@@ -24,6 +25,33 @@ class _RecordingPostHog extends PostHogTelemetryService {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('SDK 6 privacy options override merged event defaults', () {
+    final service = PostHogTelemetryService();
+    final event = service.filterSdkEvent(
+      PostHogEvent(
+        event: 'feature_used',
+        properties: const {
+          r'$process_person_profile': true,
+          r'$geoip_disable': false,
+        },
+        options: const {
+          'process_person_profile': true,
+          'disable_skew_correction': true,
+        },
+      ),
+    )!;
+    expect(event.options?['process_person_profile'], isFalse);
+    expect(event.options?['disable_skew_correction'], isTrue);
+    expect(event.properties, isNot(contains(r'$process_person_profile')));
+    expect(event.properties?[r'$geoip_disable'], isTrue);
+    expect(event.properties?[r'$ip'], '0.0.0.0');
+    expect(service.filterSdkEvent(PostHogEvent(event: r'$rageclick')), isNull);
+    final deletion = service.filterSdkEvent(
+      PostHogEvent(event: r'$delete_person'),
+    );
+    expect(deletion?.options?['process_person_profile'], isTrue);
+  });
 
   group('TelemetryService Tests', () {
     late TelemetryService postHogService;

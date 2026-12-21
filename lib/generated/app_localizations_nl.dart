@@ -10,6 +10,187 @@ class AppLocalizationsNl extends AppLocalizations {
   AppLocalizationsNl([String locale = 'nl']) : super(locale);
 
   @override
+  String get suppRemovedItems => 'Verwijderde supplementen';
+
+  @override
+  String get suppRemove => 'Verwijderen uit mijn supplementen';
+
+  @override
+  String get suppRemoved => 'Verwijderd uit mijn supplementen';
+
+  @override
+  String get suppRestore => 'Opnieuw toevoegen';
+
+  @override
+  String get suppNotListedNote =>
+      'Als een stof niet op de lijst staat, betekent dat niet dat die is toegestaan.';
+
+  @override
+  String get suppInformation => 'Informatie';
+
+  @override
+  String get suppFuture => 'Toekomstig';
+
+  @override
+  String get suppExpired => 'Verlopen';
+
+  @override
+  String get suppCurrent => 'Huidig';
+
+  @override
+  String get suppExplorerTitle => 'Supplement toevoegen';
+
+  @override
+  String get suppSearch => 'Supplementen zoeken';
+
+  @override
+  String get suppFilters => 'Filters';
+
+  @override
+  String get suppCategory => 'Categorie';
+
+  @override
+  String get suppAll => 'Alle';
+
+  @override
+  String get suppMyFilter => 'Mijn supplementen';
+
+  @override
+  String get suppAdded => 'Toegevoegd';
+
+  @override
+  String get suppNotAdded => 'Niet toegevoegd';
+
+  @override
+  String get suppAuthority => 'Sportorganisatie';
+
+  @override
+  String get suppSportStatus => 'Status in de sport';
+
+  @override
+  String get suppUnknown => 'Onbekend';
+
+  @override
+  String get suppApply => 'Toepassen';
+
+  @override
+  String get suppReset => 'Opnieuw instellen';
+
+  @override
+  String get suppCreateCustom => 'Eigen supplement maken';
+
+  @override
+  String get suppMySupplement => 'Mijn supplement';
+
+  @override
+  String get suppAddMine => 'Toevoegen';
+
+  @override
+  String get suppAbout => 'Over';
+
+  @override
+  String get suppEffects => 'Effecten en wetenschappelijk bewijs';
+
+  @override
+  String get suppMedicalUse => 'Medisch gebruik';
+
+  @override
+  String get suppAmounts => 'Onderzochte hoeveelheden';
+
+  @override
+  String get suppSafety => 'Veiligheid';
+
+  @override
+  String get suppEvidence => 'Kwaliteit van het bewijs en bronnen';
+
+  @override
+  String get suppLegal => 'Sportregels en wettelijke status';
+
+  @override
+  String get suppRelated => 'Verwante stoffen';
+
+  @override
+  String get suppEvidenceCertainty => 'Zekerheid van het bewijs';
+
+  @override
+  String get suppPopulation => 'Onderzoeksgroep';
+
+  @override
+  String get suppLastReviewed => 'Laatst beoordeeld';
+
+  @override
+  String get suppSourceList => 'Bronnen';
+
+  @override
+  String get suppOpenSource => 'Bron openen';
+
+  @override
+  String get suppReviewAi =>
+      'Gegenereerd door AI · Niet door een mens beoordeeld';
+
+  @override
+  String get suppNoMedicalAdvice =>
+      'Alleen ter informatie. Dit is geen medisch advies.';
+
+  @override
+  String get suppLinkExisting => 'Bestaand supplement koppelen';
+
+  @override
+  String get suppAlreadyLinked => 'Dit catalogusitem is al gekoppeld.';
+
+  @override
+  String get suppNoCandidates =>
+      'Er zijn geen ongekoppelde supplementen beschikbaar.';
+
+  @override
+  String get suppLinked => 'Supplement gekoppeld.';
+
+  @override
+  String get suppLinkError => 'Het supplement kon niet worden gekoppeld.';
+
+  @override
+  String get suppNoResults => 'Geen resultaten';
+
+  @override
+  String get suppCatalogError => 'De catalogus kon niet worden geopend.';
+
+  @override
+  String get suppNoValue => 'Niet ingesteld';
+
+  @override
+  String get suppOn => 'Aan';
+
+  @override
+  String get suppOff => 'Uit';
+
+  @override
+  String get suppLastChecked => 'Laatst gecontroleerd';
+
+  @override
+  String get suppEffective => 'Van kracht';
+
+  @override
+  String get suppConditions => 'Voorwaarden';
+
+  @override
+  String get suppContentLanguage => 'Taal van de inhoud';
+
+  @override
+  String get suppAllSources => 'Alle bronnen';
+
+  @override
+  String get suppSourceUnavailable => 'Brongegevens niet beschikbaar';
+
+  @override
+  String get suppOther => 'Overige informatie';
+
+  @override
+  String get suppFormulations => 'Verwante stoffen';
+
+  @override
+  String get suppAddedAction => 'Supplement toegevoegd';
+
+  @override
   String get settingsWorkoutDisplay => 'Workoutweergave';
 
   @override
@@ -122,7 +303,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get openFoodFactsSource => 'Gegevens van Open Food Facts';
 
   @override
-  String get tabRecent => 'Recent';
+  String get tabRecent => 'Relevantie';
 
   @override
   String get tabSearch => 'Zoeken';
@@ -135,7 +316,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get recentEmptyState =>
-      'Voedingsmiddelen die je onlangs hebt gebruikt, verschijnen hier.';
+      'Hier zie je relevante producten uit je dagboek.';
 
   @override
   String get favoritesEmptyState =>
@@ -1734,7 +1915,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get feedbackReportIncludeUserNote => 'Notitie van gebruiker';
 
   @override
-  String get feedbackReportGeneratePreview => 'Voorbeeld maken';
+  String get feedbackReportGeneratePreview => 'Voorbeeld tonen';
+
+  @override
+  String get feedbackReportHidePreview => 'Voorbeeld verbergen';
 
   @override
   String get feedbackReportPreviewTitle => 'Voorbeeld';
@@ -2129,7 +2313,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get localDataDeletionCardDescription =>
-      'Lokale appgegevens en instellingen verwijderen. Sommige kopieën kunnen achterblijven.';
+      'Verwijder gegevens, bijlagen, instellingen en herinneringen op dit apparaat.';
 
   @override
   String get deleteAllLocalAppData => 'Alle lokale appgegevens verwijderen';
@@ -2140,7 +2324,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get localDataDeletionConfirmBody =>
-      'Een reset verwijdert veel lokale gegevens en instellingen. Sommige bijlagen of configuraties kunnen achterblijven. Back-ups, exports, gegevens op gezondheidsplatforms en bij externe aanbieders worden niet verwijderd.';
+      'Je lokale gegevens, foto\'s, bijlagen, instellingen en opgeslagen API-sleutels worden definitief verwijderd. Herinneringen worden geannuleerd. Opgeslagen back-ups, geëxporteerde bestanden en gegevens bij gezondheidsplatforms of andere aanbieders blijven behouden.';
 
   @override
   String get localDataDeletionTypeDeleteLabel => 'Typ DELETE om te bevestigen';
@@ -2698,6 +2882,41 @@ class AppLocalizationsNl extends AppLocalizations {
   String get appColorApply => 'Toepassen';
 
   @override
+  String get settingsAppIconSectionTitle => 'App-icoon';
+
+  @override
+  String get settingsAppIconSyncTitle => 'Synchroniseren met app-kleur';
+
+  @override
+  String get settingsAppIconSyncSubtitle =>
+      'Stem het icoon automatisch af op je gekozen app-kleur.';
+
+  @override
+  String get settingsAppIconChooseTitle => 'App-icoon kiezen';
+
+  @override
+  String get settingsAppIconPickerTitle => 'App-icoon kiezen';
+
+  @override
+  String get settingsAppIconDefaultBadge => 'Standaard';
+
+  @override
+  String get settingsAppIconSwitchFailed =>
+      'Kon het app-icoon niet bijwerken. Probeer het opnieuw.';
+
+  @override
+  String get appIconVariantWhite => 'Wit';
+
+  @override
+  String get appIconVariantRed => 'Rood';
+
+  @override
+  String get appIconVariantGold => 'Goud';
+
+  @override
+  String get appIconVariantGray => 'Grijs';
+
+  @override
   String get settingsFoodDbSectionTitle => 'Voedingsmiddelendatabase';
 
   @override
@@ -2757,6 +2976,9 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get settingsFoodDbRegionAustralia => 'Australië (AU)';
+
+  @override
+  String get settingsFoodDbRegionSweden => 'Zweden (SE)';
 
   @override
   String get settingsColorfulMacroBadgesTitle => 'Kleurrijke macrobadges';
@@ -3088,6 +3310,15 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get aiTestSuccess => 'Verbinding geslaagd!';
+
+  @override
+  String get aiStoredKeyHint => 'Opgeslagen. Laat leeg om te behouden.';
+
+  @override
+  String get foodOftenPaired => 'Vaak samen met';
+
+  @override
+  String get foodViewSuggestion => 'Bekijk';
 
   @override
   String get aiKeySaved =>
@@ -3588,16 +3819,6 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get recoveryTrackerComingSoon =>
       'Spierherstel en vermoeidheid (binnenkort)';
-
-  @override
-  String get recoveryOverallMostlyRecovered => 'Overwegend hersteld';
-
-  @override
-  String get recoveryOverallMixed => 'Gemengde herstelstatus';
-
-  @override
-  String get recoveryOverallSeveralRecovering =>
-      'Meerdere spiergroepen herstellen nog';
 
   @override
   String get recoveryOverallInsufficientData =>
@@ -5818,6 +6039,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get settingsBaseFoodLanguageDutch => 'Nederlands';
 
   @override
+  String get settingsBaseFoodLanguageSwedish => 'Zweeds';
+
+  @override
   String get aiModelLabel => 'Model';
 
   @override
@@ -6043,6 +6267,10 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get github_repository => 'GitHub-opslagplaats';
+
+  @override
+  String get appleHealthOnboardingPermissions =>
+      'Kies de gewenste functies. Apple Gezondheid vraagt daarna in één keer om de benodigde toegang. Geïmporteerde gegevens kunnen in back-ups staan of met AI worden gedeeld als je die gebruikt. Je kunt de toegang wijzigen in de apparaatinstellingen.';
 
   @override
   String get health_permission_dialog_title => 'Gezondheidsgegevens en privacy';
@@ -6441,6 +6669,10 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get pinnedRoutineNoteDescription =>
       'Wordt alleen voor deze oefening in deze routine ingevuld.';
+
+  @override
+  String get workoutExerciseNotesLimit =>
+      'De notities voor deze oefening zijn te lang. Kort een notitie in en probeer het opnieuw.';
 
   @override
   String get workoutExerciseNoteTitle => 'Trainingsnotitie bij oefening';
@@ -7747,9 +7979,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get progressionToggleDisabled => 'Automatische progressie uit';
 
   @override
-  String get workoutKeyboardInsertHyphen => 'Minteken invoegen';
-
-  @override
   String get workoutKeyboardNextField => 'Naar het volgende veld';
 
   @override
@@ -8745,8 +8974,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get notificationSettingsTitle => 'Meldingen';
 
   @override
-  String get notificationSettingsSubtitle =>
-      'Herinneringen voor trainingen, doelen en evaluaties';
+  String get notificationSettingsSubtitle => 'Trainingen, dagboek en doelen';
 
   @override
   String get notificationExactAlarmTitle => 'Nauwkeurige timers toestaan';
@@ -8801,7 +9029,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get notificationPrivacyBody =>
-      'Deze herinneringen worden lokaal ingepland. Beheer voorbeelden op het vergrendelscherm en stille uren via de instellingen van je besturingssysteem.';
+      'Herinneringen worden lokaal gepland en bijgewerkt als je de app opent of je dagboek wijzigt.';
 
   @override
   String get workoutPlanReminderTitle => 'Je training staat gepland';
@@ -9480,7 +9708,25 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get feedbackReportDirectSent =>
-      'Diagnoserapport rechtstreeks naar de ontwikkelaar verzonden. Bedankt!';
+      'PostHog heeft het rapport ontvangen. Bedankt!';
+
+  @override
+  String get feedbackReportConfirmTitle => 'Diagnoserapport verzenden?';
+
+  @override
+  String get feedbackReportConfirmBody =>
+      'De volledige voorvertoning kan persoonlijke informatie en gezondheidsgegevens bevatten. Met je toestemming wordt deze via PostHog naar de ontwikkelaar gestuurd om je probleem te onderzoeken. Controleer de voorvertoning en vermijd namen, adressen, contactgegevens en andere persoonlijke informatie in je notitie. Verzenden is vrijwillig.';
+
+  @override
+  String get feedbackReportConfirmSend => 'Ik stem toe en verzend';
+
+  @override
+  String get feedbackReportDirectFailed =>
+      'Ontvangst kon niet worden bevestigd. Je rapport blijft beschikbaar. Controleer je verbinding of gebruik kopiëren, opslaan, delen of e-mail. Zeer grote rapporten kunnen niet direct worden verzonden.';
+
+  @override
+  String get feedbackReportPolicyDisclosure =>
+      'Een diagnoserapport kan vrijwillig en volledig via PostHog naar de ontwikkelaar worden verzonden, uitsluitend na uitdrukkelijke bevestiging bij elke verzending. De voorvertoning, inclusief een eventuele notitie, kan persoonlijke informatie en gezondheidsgegevens bevatten en wordt gebruikt om problemen te onderzoeken. Je kunt de geselecteerde inhoud controleren of annuleren voordat je verzendt.';
 
   @override
   String get feedbackReportDirectSend =>
@@ -9983,4 +10229,738 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get rpeModerateEffort => 'Matig';
+
+  @override
+  String get wbTitle => 'Welzijn';
+
+  @override
+  String get wbAdd => 'Toevoegen';
+
+  @override
+  String get wbEdit => 'Bewerken';
+
+  @override
+  String get wbSave => 'Opslaan';
+
+  @override
+  String get wbDelete => 'Verwijderen';
+
+  @override
+  String get wbKind => 'Wat wil je bijhouden?';
+
+  @override
+  String get wbComplaint => 'Klacht';
+
+  @override
+  String get wbBowel => 'Ontlasting';
+
+  @override
+  String get wbAppetite => 'Honger en verzadiging';
+
+  @override
+  String get wbEnergy => 'Energie';
+
+  @override
+  String get wbSleep => 'Slaapgevoel';
+
+  @override
+  String get wbSymptom => 'Welke klacht?';
+
+  @override
+  String get wbCustom => 'Eigen klacht';
+
+  @override
+  String get wbMore => 'Meer klachten';
+
+  @override
+  String get wbStrength => 'Ernst';
+
+  @override
+  String get wbUnknown => 'Niet opgegeven';
+
+  @override
+  String get wbMild => 'Licht';
+
+  @override
+  String get wbModerate => 'Matig';
+
+  @override
+  String get wbSevere => 'Ernstig';
+
+  @override
+  String get wbStart => 'Begin';
+
+  @override
+  String get wbStatus => 'Status';
+
+  @override
+  String get wbOngoing => 'Nog aanwezig';
+
+  @override
+  String get wbEnded => 'Voorbij';
+
+  @override
+  String get wbDetails => 'Meer details';
+
+  @override
+  String get wbNote => 'Notitie';
+
+  @override
+  String get wbDuration => 'Duur in minuten';
+
+  @override
+  String get wbEnd => 'Einde';
+
+  @override
+  String get wbConsistency => 'Consistentie';
+
+  @override
+  String get wbUrgent => 'Aandrang';
+
+  @override
+  String get wbStraining => 'Persen';
+
+  @override
+  String get wbExact => 'Exact';
+
+  @override
+  String get wbApproximate => 'Ongeveer';
+
+  @override
+  String get wbPartOfDay => 'Dagdeel';
+
+  @override
+  String get wbDateOnly => 'Alleen datum';
+
+  @override
+  String get wbMorning => 'Ochtend';
+
+  @override
+  String get wbNoon => 'Middag';
+
+  @override
+  String get wbAfternoon => 'Namiddag';
+
+  @override
+  String get wbEvening => 'Avond';
+
+  @override
+  String get wbNight => 'Nacht';
+
+  @override
+  String get wbHunger => 'Honger';
+
+  @override
+  String get wbFullness => 'Verzadiging';
+
+  @override
+  String get wbNoHunger => 'Geen honger';
+
+  @override
+  String get wbLittle => 'Weinig';
+
+  @override
+  String get wbHigh => 'Hoog';
+
+  @override
+  String get wbVeryHigh => 'Zeer hoog';
+
+  @override
+  String get wbVeryLow => 'Zeer laag';
+
+  @override
+  String get wbNotRested => 'Niet uitgerust';
+
+  @override
+  String get wbSlightlyRested => 'Weinig uitgerust';
+
+  @override
+  String get wbPartlyRested => 'Gedeeltelijk uitgerust';
+
+  @override
+  String get wbWellRested => 'Goed uitgerust';
+
+  @override
+  String get wbVeryRested => 'Zeer uitgerust';
+
+  @override
+  String get wbHard => 'Hard';
+
+  @override
+  String get wbFormed => 'Gevormd';
+
+  @override
+  String get wbSoft => 'Zacht';
+
+  @override
+  String get wbLiquid => 'Vloeibaar';
+
+  @override
+  String get wbBloating => 'Opgeblazen gevoel';
+
+  @override
+  String get wbAbdominalPain => 'Buikpijn';
+
+  @override
+  String get wbDiscomfort => 'Vol gevoel';
+
+  @override
+  String get wbNausea => 'Misselijkheid';
+
+  @override
+  String get wbHeartburn => 'Brandend maagzuur';
+
+  @override
+  String get wbDiarrhea => 'Diarree';
+
+  @override
+  String get wbConstipation => 'Obstipatie';
+
+  @override
+  String get wbHeadache => 'Hoofdpijn';
+
+  @override
+  String get wbError => 'Opslaan mislukt';
+
+  @override
+  String get wbRequired => 'Selecteer een waarde';
+
+  @override
+  String get wbInvalidEnd => 'Het einde moet na het begin liggen';
+
+  @override
+  String get wellbeingTitle => 'Welzijn';
+
+  @override
+  String get wellbeingActiveTitle => 'Lopende klachten';
+
+  @override
+  String get wellbeingAdd => 'Toevoegen';
+
+  @override
+  String get wellbeingHistory => 'Geschiedenis bekijken';
+
+  @override
+  String get wellbeingEmpty => 'Geen gegevens';
+
+  @override
+  String get wellbeingOngoing => 'Nog aanwezig';
+
+  @override
+  String get wellbeingEnded => 'Voorbij';
+
+  @override
+  String get wellbeingEndNow => 'Nu beëindigen';
+
+  @override
+  String get wellbeingUndo => 'Ongedaan maken';
+
+  @override
+  String get wellbeingEdit => 'Bewerken';
+
+  @override
+  String get wellbeingAll => 'Alles';
+
+  @override
+  String get wellbeingPeriod => 'Periode';
+
+  @override
+  String get wellbeingType => 'Type registratie';
+
+  @override
+  String get wellbeingAllTime => 'Hele periode';
+
+  @override
+  String get wellbeingNoResults => 'Geen gegevens voor deze selectie';
+
+  @override
+  String wellbeingSince(String date) {
+    return 'Sinds $date';
+  }
+
+  @override
+  String wellbeingFinishSuccess(String name) {
+    return '$name beëindigd';
+  }
+
+  @override
+  String get wellbeingLoadError =>
+      'Welzijnsregistraties konden niet worden geladen.';
+
+  @override
+  String get wellbeingSaveError => 'Opslaan mislukt';
+
+  @override
+  String get wellbeingDelete => 'Verwijderen';
+
+  @override
+  String get wbSleepAlreadyExists =>
+      'Er bestaat al een slaapregistratie voor deze dag. Bewerk de bestaande registratie.';
+
+  @override
+  String get wbEditConflict =>
+      'Deze registratie is gewijzigd. Open deze opnieuw.';
+
+  @override
+  String get wbFutureDate => 'Kies een tijdstip in het verleden of het heden.';
+
+  @override
+  String get wbLogTitle => 'Welzijn registreren';
+
+  @override
+  String get wbNow => 'Nu';
+
+  @override
+  String get wbTime => 'Tijd';
+
+  @override
+  String get wbWholeDay => 'Hele dag';
+
+  @override
+  String get wbQuestionHunger => 'Hoeveel honger heb je?';
+
+  @override
+  String get wbQuestionSatiety => 'Hoe verzadigd voel je je?';
+
+  @override
+  String get wbQuestionEnergy => 'Hoe is je energie?';
+
+  @override
+  String get wbQuestionSleep => 'Hoe uitgerust werd je wakker?';
+
+  @override
+  String get wbSelectRating => 'Kies een niveau';
+
+  @override
+  String get wbWhenBowel => 'Wanneer had je ontlasting?';
+
+  @override
+  String get wbWhenFeeling => 'Wanneer voelde je je zo?';
+
+  @override
+  String get wbWhenSleep => 'Wanneer werd je wakker?';
+
+  @override
+  String get wbTapToChange => 'Tik om te wijzigen';
+
+  @override
+  String get wbQuestionWhen => 'Wanneer is het begonnen?';
+
+  @override
+  String wbQuestionWhenItem(String name) {
+    return 'Wanneer is $name begonnen?';
+  }
+
+  @override
+  String get wbQuestionSeverity => 'Hoe sterk is je klacht?';
+
+  @override
+  String get wbQuestionStatus => 'Heb je nog steeds last van je klacht?';
+
+  @override
+  String get wbQuestionBowel => 'Wat was de consistentie van je ontlasting?';
+
+  @override
+  String get wbQuestionKind => 'Wat wil je over je welzijn vastleggen?';
+
+  @override
+  String get wbRecent => 'Recent';
+
+  @override
+  String get wbSearchSymptom => 'Zoeken of zelf invoeren…';
+
+  @override
+  String wbCreateSymptom(String name) {
+    return '+ ‘$name’ aanmaken';
+  }
+
+  @override
+  String get wbNone => 'Geen';
+
+  @override
+  String get wbAssociatedFeatures => 'Kenmerken';
+
+  @override
+  String get wbRating => 'Beoordeling';
+
+  @override
+  String get wbAddNote => 'Notitie toevoegen…';
+
+  @override
+  String get wbPartShort => 'Dagdeel';
+
+  @override
+  String get wbApply => 'Klaar';
+
+  @override
+  String get wbApproximateShort => 'ca.';
+
+  @override
+  String get exerciseDetailTabSummary => 'Samenvatting';
+
+  @override
+  String get exerciseDetailTabHistory => 'Geschiedenis';
+
+  @override
+  String get exerciseDetailTabHowTo => 'Zo werkt het';
+
+  @override
+  String get repModeReps => 'Herhalingen';
+
+  @override
+  String get repModeRange => 'Herhalingsbereik';
+
+  @override
+  String get repRangeShortLabel => 'Bereik';
+
+  @override
+  String get repRangeSeparator => 'tot';
+
+  @override
+  String get repRangeInvalidError =>
+      'Minimale herhalingen mogen niet hoger zijn dan maximale herhalingen.';
+
+  @override
+  String get curatedFilterType => 'Type';
+
+  @override
+  String get curatedDiscover => 'Sjablonen ontdekken';
+
+  @override
+  String get curatedPlans => 'Trainingsplannen';
+
+  @override
+  String get curatedRoutines => 'Routines';
+
+  @override
+  String curatedBy(String author) {
+    return 'Samengesteld door $author';
+  }
+
+  @override
+  String get curatedSavePlan => 'Plan opslaan';
+
+  @override
+  String get curatedSaveRoutine => 'Routine opslaan';
+
+  @override
+  String get curatedOpenPlan => 'Opgeslagen plan openen';
+
+  @override
+  String get curatedOpenRoutine => 'Opgeslagen routine openen';
+
+  @override
+  String get curatedPlanSaved => 'Opgeslagen bij je trainingsplannen.';
+
+  @override
+  String get curatedRoutineSaved => 'Opgeslagen bij je routines.';
+
+  @override
+  String get curatedSaveError =>
+      'Het sjabloon kon niet worden opgeslagen. Probeer het opnieuw.';
+
+  @override
+  String get curatedEmpty => 'Geen sjablonen beschikbaar.';
+
+  @override
+  String get curatedCopySaved => 'Kopie opgeslagen';
+
+  @override
+  String get curatedSaveAnother => 'Nog een kopie opslaan';
+
+  @override
+  String get curatedPlanInactive =>
+      'Dit plan wordt inactief opgeslagen. Je kunt het bij je plannen bewerken en activeren.';
+
+  @override
+  String get curatedEquipment => 'Uitrusting';
+
+  @override
+  String get curatedSource => 'Bron';
+
+  @override
+  String get curatedSchedule => 'Schema';
+
+  @override
+  String get curatedExercises => 'Oefeningen';
+
+  @override
+  String get curatedUpdateAvailable =>
+      'Er is een nieuwe editie beschikbaar. Je kunt deze als nieuwe kopie opslaan.';
+
+  @override
+  String get curatedActivatePlanTitle => 'Trainingsplan activeren?';
+
+  @override
+  String get curatedActivatePlanBody =>
+      'Het plan is opgeslagen. Wil je het nu direct als actief trainingsplan instellen?';
+
+  @override
+  String curatedActivatePlanReplaceBody(String planName) {
+    return 'Het plan is opgeslagen. Als je het nu activeert, wordt je huidige plan \"$planName\" gepauzeerd.';
+  }
+
+  @override
+  String get curatedActivateNow => 'Nu activeren';
+
+  @override
+  String get curatedNotNow => 'Niet nu';
+
+  @override
+  String get curatedPlanActivated => 'Trainingsplan geactiveerd.';
+
+  @override
+  String get workoutMyRoutines => 'Mijn schema\'s';
+
+  @override
+  String get workoutNewFolder => 'Nieuwe map';
+
+  @override
+  String get workoutCreateFolderTitle => 'Nieuwe map maken';
+
+  @override
+  String get workoutRenameFolderTitle => 'Map hernoemen';
+
+  @override
+  String get workoutNewFolderHint => 'Nieuwe map';
+
+  @override
+  String get workoutFolderNameExists => 'Er bestaat al een map met deze naam.';
+
+  @override
+  String get workoutFolderAddRoutine => 'Schema toevoegen';
+
+  @override
+  String get workoutRenameFolder => 'Map hernoemen';
+
+  @override
+  String get workoutDeleteFolder => 'Map verwijderen';
+
+  @override
+  String get workoutDeleteFolderTitle => 'Map verwijderen';
+
+  @override
+  String get workoutDeleteFolderConfirmContent =>
+      'Door deze map te verwijderen worden alle schema\'s verplaatst naar \'Mijn schema\'s\'.';
+
+  @override
+  String get suppSchedule => 'Schema';
+
+  @override
+  String get suppScheduleDaily => 'Elke dag';
+
+  @override
+  String get suppScheduleWeekdays => 'Geselecteerde weekdagen';
+
+  @override
+  String get suppScheduleInterval => 'Elke N dagen';
+
+  @override
+  String get suppScheduleAsNeeded => 'Naar behoefte';
+
+  @override
+  String get suppScheduleEveryDays => 'Herhaal elke (dagen)';
+
+  @override
+  String get suppScheduleStartDate => 'Startdatum';
+
+  @override
+  String get suppScheduleSelectDay => 'Selecteer minstens één weekdag';
+
+  @override
+  String get suppSchedulePositiveInteger =>
+      'Voer een geheel getal groter dan nul in';
+
+  @override
+  String get suppRecommendationUnverified =>
+      'De juridische status of medische geschiktheid voor jouw locatie is niet gecontroleerd. Neem dit niet zonder medisch advies. Er is geen automatische dosering beschikbaar.';
+
+  @override
+  String get suppCreatineCalculate => 'Calculate creatine dose (0.1 g/kg)';
+
+  @override
+  String get suppCreatineNoWeight =>
+      'Please record your body weight in measurements first.';
+
+  @override
+  String get suppMedicalAdvice =>
+      'Gebruik deze stof alleen op medisch advies en onder medisch toezicht. Er is geen automatische dosering beschikbaar.';
+
+  @override
+  String get suppAdviceUnknown =>
+      'Er is onvoldoende informatie om deze stof in te delen. Raadpleeg een arts vóór gebruik.';
+
+  @override
+  String get suppExtraSettings => 'Aanvullende instellingen';
+
+  @override
+  String get suppOverviewGoal => 'Dagdoel';
+
+  @override
+  String get suppOverviewLimit => 'Daglimiet';
+
+  @override
+  String get suppRecommendationRegion => 'Select country';
+
+  @override
+  String get suppRecommendationRegionHelp =>
+      'Which country should the recommendation apply to? Your location is not detected automatically.';
+
+  @override
+  String get suppRecommendationAdult => 'I confirm that I am an adult.';
+
+  @override
+  String get suppBasisConfirmTitle => 'Confirm quantity basis';
+
+  @override
+  String get suppBasisConfirmHelp =>
+      'Were your existing amounts and goals recorded on the same basis? Existing values will not be converted. If not, cancel.';
+
+  @override
+  String get suppStack => 'Mijn stack';
+
+  @override
+  String get suppAllCatalog => 'Alle supplementen';
+
+  @override
+  String get suppAddStack => 'Toevoegen aan stack';
+
+  @override
+  String get suppRemoveConfirm =>
+      'Dit supplement uit je stack verwijderen? Je eerdere registraties blijven behouden.';
+
+  @override
+  String get liveReplaceExercise => 'Oefening vervangen';
+
+  @override
+  String get checkWeightTitle => 'Controleer je gewicht';
+
+  @override
+  String checkWeightMessage(String previous, String current) {
+    return 'Vorig gewicht $previous, nieuw gewicht $current. Deze waarde opslaan?';
+  }
+
+  @override
+  String get reminderTest => 'Testmelding sturen';
+
+  @override
+  String get reminderTestBody => 'Meldingen staan aan.';
+
+  @override
+  String get reminderQuiet => 'Stille uren';
+
+  @override
+  String get reminderQuietHint =>
+      'Sla herinneringen in deze periode over. Rusttimers blijven actief.';
+
+  @override
+  String get reminderQuietConflict => 'Valt binnen stille uren';
+
+  @override
+  String get reminderFrom => 'Van';
+
+  @override
+  String get reminderUntil => 'Tot';
+
+  @override
+  String get reminderSpacing => 'Minimale tussenpoos';
+
+  @override
+  String reminderMinutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String get reminderWindowError => 'Controleer de begin- en eindtijd.';
+
+  @override
+  String get reminderWater => 'Waterherinneringen';
+
+  @override
+  String get reminderWaterHint =>
+      'Alleen als je minstens één glas achterloopt op je doel voor dit tijdstip.';
+
+  @override
+  String get reminderWaterBody => 'Tijd voor een glas water?';
+
+  @override
+  String get reminderFood => 'Avondherinnering';
+
+  @override
+  String get reminderFoodHint => 'Alleen op dagen zonder ingevoerd eten.';
+
+  @override
+  String get reminderFoodBody => 'Wil je je eten van vandaag invoeren?';
+
+  @override
+  String get reminderWeight => 'Wegen in de ochtend';
+
+  @override
+  String get reminderWeightHint =>
+      'Alleen als je vandaag nog geen gewicht hebt ingevoerd.';
+
+  @override
+  String get reminderWeightBody => 'Wil je je gewicht invoeren?';
+
+  @override
+  String get reminderProtein => 'Eiwitcontrole in de avond';
+
+  @override
+  String get reminderProteinHint =>
+      'Alleen als je eten hebt ingevoerd en nog ver onder je eiwitdoel zit.';
+
+  @override
+  String get reminderProteinBody => 'Bekijk je eiwittotaal van vandaag.';
+
+  @override
+  String get drinkSparkling => 'Bruisend';
+
+  @override
+  String get drinkTea => 'Thee';
+
+  @override
+  String get drinkCoffee => 'Koffie';
+
+  @override
+  String get drinkSoda => 'Frisdrank';
+
+  @override
+  String get drinkZero => 'Zero';
+
+  @override
+  String get drinkJuice => 'Sap';
+
+  @override
+  String get drinkEnergy => 'Energy';
+
+  @override
+  String get drinkBeer => 'Bier';
+
+  @override
+  String get drinkWine => 'Wijn';
+
+  @override
+  String get drinkSpirits => 'Sterk';
+
+  @override
+  String get drinkCustom => 'Anders';
+
+  @override
+  String get drinkAlcohol => 'Alcohol';
+
+  @override
+  String get drinkEstimate => 'Geschatte waarden';
+
+  @override
+  String drinkLogAmount(String amount) {
+    return '$amount toevoegen';
+  }
+
+  @override
+  String get drinkEdit => 'Drank bewerken';
+
+  @override
+  String drinkInvalidVolume(String amount) {
+    return 'Voer een hoeveelheid tot $amount in.';
+  }
 }

@@ -1,15 +1,22 @@
 import 'dart:math' as math;
 import 'dart:ui' show Vertices, VertexMode;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../generated/app_localizations.dart';
+import '../../../services/app_icon_service.dart';
+import '../../../services/haptic_feedback_service.dart';
 import '../../../services/theme_service.dart';
 import '../../../theme/app_color_choice.dart';
+import '../../../theme/app_icon_choice.dart';
 import '../../../util/design_constants.dart';
+import '../../../widgets/common/app_section_header.dart';
+import '../../../widgets/common/app_settings_row.dart';
 import '../../../widgets/common/global_app_bar.dart';
 import '../../../widgets/common/platform_adaptive_slider.dart';
 import '../../app/presentation/widgets/glass_bottom_menu.dart';
@@ -44,6 +51,9 @@ class AppColorSettingsScreen extends StatelessWidget {
       body: ListView(
         padding: DesignConstants.cardPadding.copyWith(
           top: DesignConstants.cardPadding.top + topPadding,
+          bottom:
+              DesignConstants.cardPadding.bottom +
+              MediaQuery.of(context).padding.bottom,
         ),
         children: [
           Text(
@@ -71,13 +81,18 @@ class AppColorSettingsScreen extends StatelessWidget {
                         choice: choice,
                         selected: service.appColorChoice == choice,
                         customColor: service.customAppColor,
-                        onTap: () {
+                        onTap: () async {
                           if (choice == AppColorChoice.custom) {
-                            _showCustomColorPicker(context);
+                            await _showCustomColorPicker(context);
                           } else {
-                            context.read<ThemeService>().setAppColorChoice(
-                              choice,
-                            );
+                            await service.setAppColorChoice(choice);
+                            if (context.mounted &&
+                                service.syncAppIconWithColor) {
+                              _showIconFailedSnackBarIfNeeded(
+                                context,
+                                service.lastAppIconApplyStatus,
+                              );
+                            }
                           }
                         },
                       ),
@@ -86,9 +101,26 @@ class AppColorSettingsScreen extends StatelessWidget {
               );
             },
           ),
+          const SizedBox(height: 24),
+          _AppIconCustomizationSection(
+            service: service,
+            onApplyStatus: (status) =>
+                _showIconFailedSnackBarIfNeeded(context, status),
+          ),
         ],
       ),
     );
+  }
+
+  void _showIconFailedSnackBarIfNeeded(
+    BuildContext context,
+    AppIconApplyStatus? status,
+  ) {
+    if (status != AppIconApplyStatus.failed || !context.mounted) return;
+    final l10n = AppLocalizations.of(context)!;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(l10n.settingsAppIconSwitchFailed)));
   }
 
   Future<void> _showCustomColorPicker(BuildContext context) async {
@@ -116,6 +148,12 @@ class AppColorSettingsScreen extends StatelessWidget {
       // returns. Applying the theme after that avoids rebuilding inherited
       // dependents while the color picker route is being removed.
       await service.setCustomAppColor(selectedColor);
+      if (context.mounted && service.syncAppIconWithColor) {
+        _showIconFailedSnackBarIfNeeded(
+          context,
+          service.lastAppIconApplyStatus,
+        );
+      }
     }
   }
 
@@ -674,8 +712,10 @@ class _AppColorChoiceCard extends StatelessWidget {
               Row(
                 children: [
                   _ColorDot(color: lightColor),
-                  const SizedBox(width: 5),
-                  _ColorDot(color: darkColor),
+                  if (choice != AppColorChoice.custom) ...[
+                    const SizedBox(width: 5),
+                    _ColorDot(color: darkColor),
+                  ],
                   const Spacer(),
                   if (selected)
                     Icon(
@@ -732,6 +772,229 @@ class _ColorDot extends StatelessWidget {
         shape: BoxShape.circle,
         border: Border.all(
           color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.45),
+        ),
+      ),
+    );
+  }
+}
+
+class _AppIconCustomizationSection extends StatelessWidget {
+  const _AppIconCustomizationSection({
+    required this.service,
+    required this.onApplyStatus,
+  });
+
+  final ThemeService service;
+  final ValueChanged<AppIconApplyStatus> onApplyStatus;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final activeVariant = service.resolvedAppIcon;
+    final manualVariant = service.manualAppIcon;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AppSectionHeader(title: l10n.settingsAppIconSectionTitle),
+        AppSettingsRow.switchTile(
+          key: const Key('app_icon_sync_switch'),
+          title: l10n.settingsAppIconSyncTitle,
+          subtitle: l10n.settingsAppIconSyncSubtitle,
+          leading: service.syncAppIconWithColor
+              ? _AppIconPreviewBadge(variant: activeVariant)
+              : Icon(
+                  LucideIcons.refresh_cw,
+                  size: 22,
+                  color: theme.colorScheme.primary,
+                ),
+          value: service.syncAppIconWithColor,
+          onChanged: (enabled) async {
+            final status = await service.setSyncAppIconWithColor(enabled);
+            onApplyStatus(status);
+          },
+        ),
+        if (!service.syncAppIconWithColor)
+          AppSettingsRow.navigation(
+            key: const Key('app_icon_choose_row'),
+            title: l10n.settingsAppIconChooseTitle,
+            subtitle: _variantLabel(l10n, manualVariant),
+            leading: _AppIconPreviewBadge(variant: manualVariant),
+            onTap: () => _showIconPicker(context),
+          ),
+      ],
+    );
+  }
+
+  Future<void> _showIconPicker(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
+    final selected = await showGlassBottomMenu<AppIconVariant>(
+      context: context,
+      title: l10n.settingsAppIconPickerTitle,
+      contentBuilder: (sheetContext, _) {
+        final theme = Theme.of(sheetContext);
+        return Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final variant in appIconPickerOrder)
+              _AppIconPickerOption(
+                key: Key('app_icon_option_${variant.name}'),
+                variant: variant,
+                label: _variantLabel(l10n, variant),
+                badgeText: variant == AppIconVariant.defaultLime
+                    ? l10n.settingsAppIconDefaultBadge
+                    : null,
+                selected: variant == service.manualAppIcon,
+                selectedHighlightColor: theme.colorScheme.primary.withValues(
+                  alpha: 0.10,
+                ),
+                onTap: () {
+                  HapticFeedbackService.instance.selectionFeedback();
+                  Navigator.of(sheetContext).pop(variant);
+                },
+              ),
+            const SizedBox(height: 8),
+          ],
+        );
+      },
+    );
+    if (selected == null) return;
+    final status = await service.setManualAppIcon(selected);
+    onApplyStatus(status);
+  }
+
+  static String _variantLabel(AppLocalizations l10n, AppIconVariant variant) {
+    return switch (variant) {
+      AppIconVariant.defaultLime => l10n.appColorPresetTrainLibre,
+      AppIconVariant.white => l10n.appIconVariantWhite,
+      AppIconVariant.gray => l10n.appIconVariantGray,
+      AppIconVariant.blue => l10n.appColorPresetBlue,
+      AppIconVariant.teal => l10n.appColorPresetTeal,
+      AppIconVariant.purple => l10n.appColorPresetPurple,
+      AppIconVariant.orange => l10n.appColorPresetOrange,
+      AppIconVariant.rose => l10n.appColorPresetRose,
+      AppIconVariant.red => l10n.appIconVariantRed,
+      AppIconVariant.gold => l10n.appIconVariantGold,
+    };
+  }
+}
+
+class _AppIconPickerOption extends StatelessWidget {
+  const _AppIconPickerOption({
+    super.key,
+    required this.variant,
+    required this.label,
+    this.badgeText,
+    required this.selected,
+    required this.selectedHighlightColor,
+    required this.onTap,
+  });
+
+  final AppIconVariant variant;
+  final String label;
+  final String? badgeText;
+  final bool selected;
+  final Color selectedHighlightColor;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 2),
+      child: Material(
+        color: selected ? selectedHighlightColor : Colors.transparent,
+        borderRadius: BorderRadius.circular(14),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            child: Row(
+              children: [
+                _AppIconPreviewBadge(variant: variant, size: 38),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        label,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: selected
+                              ? FontWeight.w700
+                              : FontWeight.w600,
+                          color: selected
+                              ? theme.colorScheme.primary
+                              : theme.colorScheme.onSurface,
+                        ),
+                      ),
+                      if (badgeText != null) ...[
+                        const SizedBox(height: 1),
+                        Text(
+                          badgeText!,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+                if (selected)
+                  Icon(
+                    LucideIcons.circle_check,
+                    size: 20,
+                    color: theme.colorScheme.primary,
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _AppIconPreviewBadge extends StatelessWidget {
+  const _AppIconPreviewBadge({required this.variant, this.size = 32});
+
+  final AppIconVariant variant;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isApple =
+        defaultTargetPlatform == TargetPlatform.iOS ||
+        defaultTargetPlatform == TargetPlatform.macOS;
+    final glyphColor = variant.previewGlyphColor(
+      brightness: theme.brightness,
+      platform: defaultTargetPlatform,
+    );
+    final radius = BorderRadius.circular(size * 0.25);
+
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: isApple ? const Color(0xFF1C1C1E) : Colors.black,
+        borderRadius: radius,
+        border: Border.all(
+          color: theme.colorScheme.outline.withValues(alpha: 0.35),
+        ),
+      ),
+      child: ClipRRect(
+        borderRadius: radius,
+        child: Transform.scale(
+          scale: 1.08,
+          child: SvgPicture.asset(
+            'assets/icon/train-libre_icon_dark_green_no_bg.svg',
+            colorFilter: ColorFilter.mode(glyphColor, BlendMode.srcIn),
+          ),
         ),
       ),
     );

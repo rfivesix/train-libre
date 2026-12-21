@@ -51,13 +51,25 @@ class _GlassFabState extends State<GlassFab>
     );
   }
 
+  bool _reduceMotion = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _reduceMotion = MediaQuery.disableAnimationsOf(context);
+    if (_reduceMotion) _controller.reset();
+  }
+
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
   }
 
-  void _onTapDown(TapDownDetails details) => _controller.forward();
+  void _onTapDown(TapDownDetails details) {
+    if (!_reduceMotion) _controller.forward();
+  }
+
   void _onTapUp(TapUpDetails details) {
     _controller.reverse();
     HapticFeedbackService.instance.lightImpact();

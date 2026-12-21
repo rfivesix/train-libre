@@ -8,6 +8,7 @@ enum AppNotificationType {
   goalTargetDate,
   adaptiveRecommendation,
   workoutPlan,
+  diaryReminder,
 }
 
 class AppNotificationPayload {
@@ -61,6 +62,10 @@ class NutritionHubNotificationDestination extends NotificationDestination {
   const NutritionHubNotificationDestination();
 }
 
+class DiaryNotificationDestination extends NotificationDestination {
+  const DiaryNotificationDestination();
+}
+
 class WorkoutPlanNotificationDestination extends NotificationDestination {
   const WorkoutPlanNotificationDestination();
 }
@@ -85,6 +90,9 @@ class AppNotificationRouter {
   Future<NotificationDestination> resolve(
     AppNotificationPayload? payload,
   ) async {
+    if (payload?.type == AppNotificationType.diaryReminder) {
+      return const DiaryNotificationDestination();
+    }
     if (payload?.type == AppNotificationType.workoutPlan) {
       return const WorkoutPlanNotificationDestination();
     }

@@ -201,10 +201,14 @@ class CardMorphRoute<T> extends PageRoute<T> {
   bool _sourceHidden = false;
   double _lastAnimationValue = 0.0;
 
+  // ModalRoute.animation is a proxy. Detach from the animation we subscribed to.
+  Animation<double>? _sourceAnimation;
+
   @override
   Animation<double> createAnimation() {
     final anim = super.createAnimation();
     if (onSourceVisibilityChanged != null) {
+      _sourceAnimation = anim;
       anim.addStatusListener(_handleAnimationStatus);
       anim.addListener(_handleAnimationValue);
     }
@@ -218,7 +222,7 @@ class CardMorphRoute<T> extends PageRoute<T> {
       // until the frame after the push, so hiding the real card any earlier
       // leaves a frame with no card at all.
       SchedulerBinding.instance.addPostFrameCallback((_) {
-        if (isActive) _setSourceHidden(true);
+        if (isActive && _sourceAnimation != null) _setSourceHidden(true);
       });
     }
     return super.didPush();
@@ -267,15 +271,18 @@ class CardMorphRoute<T> extends PageRoute<T> {
     }
   }
 
+  /// Stop hiding the original card when the return flight has another target.
+  @protected
+  void releaseMorphSource() {
+    _sourceAnimation?.removeStatusListener(_handleAnimationStatus);
+    _sourceAnimation?.removeListener(_handleAnimationValue);
+    _sourceAnimation = null;
+    _setSourceHidden(false);
+  }
+
   @override
   void dispose() {
-    if (onSourceVisibilityChanged != null) {
-      animation?.removeStatusListener(_handleAnimationStatus);
-      animation?.removeListener(_handleAnimationValue);
-      // Safety net for the paths that never run the collapse at all, such as
-      // a route that is replaced outright.
-      _setSourceHidden(false);
-    }
+    releaseMorphSource();
     super.dispose();
   }
 }

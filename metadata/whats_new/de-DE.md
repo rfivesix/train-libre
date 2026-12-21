@@ -6,6 +6,24 @@
   Danach ausführen: python3 script/build_whats_new.py --write --sync-store
 -->
 
+## 1.8.0
+
+{dumbbell} Noch besser trainieren: Tausche im Training Übungen aus, ohne Sätze oder Notizen zu verlieren. Mit 150 neuen Übungen hast du jetzt über 1.000 zur Auswahl. Suche nach Muskelgruppe, Bewegung und Gerät. Sortiere Routinen in Ordner, lege Wiederholungsbereiche wie 8–12 fest und ergänze mehrere Notizen pro Übung. Auch im minimierten Workout bleiben Satz- und Pausentimer sichtbar.
+
+{layout_grid} Neue Trainingsbibliothek: Entdecke 7 Trainingspläne und 23 Routinen für unterschiedliche Trainingslevel, zusammengestellt vom Entwickler von Train Libre. Auch sein persönlicher Trainingsplan ist dabei. Übernimm deine Favoriten und passe sie an deine Ziele an.
+
+{utensils} Essen und Getränke einfacher erfassen: Wähle aus 11 Getränken mit passenden Portionsgrößen. Beim Essen kannst du die letzte Portion übernehmen und siehst schon beim Anpassen die Kalorien und Nährwerte. Die Suche bietet neue Kategoriefilter. Isst du oft Joghurt mit Haferflocken? Wenn du den Joghurt einträgst, kann Train Libre dir direkt die Haferflocken vorschlagen.
+
+{circle_check} Mehr Möglichkeiten für Supplemente: Entdecke 40 Katalogeinträge, von Vitaminen und Mineralstoffen bis hin zu Aminosäuren. Stelle deine eigene Liste zusammen, plane deine Einnahmen und informiere dich über Inhaltsstoffe, Studien und Sicherheitshinweise.
+
+{heart} Dein Befinden im Tagebuch: Halte Beschwerden, Verdauung, Hunger, Sättigung, Energie und Schlafqualität fest. Sieh im Verlauf, wann Beschwerden auftreten und wie lange sie anhalten.
+
+{smartphone} Mehr Individualität: Dein App-Icon kann sich automatisch an deine Lieblingsfarbe anpassen. Du kannst dein bevorzugtes Icon auch selbst auswählen.
+
+{bell} Erinnerungen, die mitdenken: Lass dich ans Trinken und Wiegen erinnern. Abends kann Train Libre dich benachrichtigen, wenn du noch keine Mahlzeit eingetragen hast oder deutlich unter deinem Proteinziel liegst. Deine Ruhezeiten legst du selbst fest.
+
+{sparkles} Hallo, Schweden: Train Libre und der gesamte Übungskatalog sind jetzt auf Schwedisch verfügbar. Bei der Lebensmittelsuche kannst du Schweden als Region auswählen.
+
 ## 1.7.1
 
 {chart_line} Statistiken und Fortschrittsanalyse: Die Übersicht zeigt deine wichtigsten Kennzahlen und Trainingstage auf einen Blick. Überarbeitete Ansichten helfen dir, Ernährung, Fortschritt und persönliche Bestleistungen im Detail zu verfolgen.

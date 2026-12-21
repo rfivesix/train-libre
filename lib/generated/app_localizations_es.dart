@@ -10,6 +10,187 @@ class AppLocalizationsEs extends AppLocalizations {
   AppLocalizationsEs([String locale = 'es']) : super(locale);
 
   @override
+  String get suppRemovedItems => 'Suplementos eliminados';
+
+  @override
+  String get suppRemove => 'Quitar de mis suplementos';
+
+  @override
+  String get suppRemoved => 'Se ha quitado de mis suplementos';
+
+  @override
+  String get suppRestore => 'Volver a añadir';
+
+  @override
+  String get suppNotListedNote =>
+      'Que una sustancia no figure en la lista no significa que esté permitida.';
+
+  @override
+  String get suppInformation => 'Información';
+
+  @override
+  String get suppFuture => 'Próximo';
+
+  @override
+  String get suppExpired => 'Caducado';
+
+  @override
+  String get suppCurrent => 'Actual';
+
+  @override
+  String get suppExplorerTitle => 'Añadir suplemento';
+
+  @override
+  String get suppSearch => 'Buscar suplementos';
+
+  @override
+  String get suppFilters => 'Filtros';
+
+  @override
+  String get suppCategory => 'Categoría';
+
+  @override
+  String get suppAll => 'Todos';
+
+  @override
+  String get suppMyFilter => 'Mis suplementos';
+
+  @override
+  String get suppAdded => 'Añadido';
+
+  @override
+  String get suppNotAdded => 'Sin añadir';
+
+  @override
+  String get suppAuthority => 'Organismo deportivo';
+
+  @override
+  String get suppSportStatus => 'Situación en el deporte';
+
+  @override
+  String get suppUnknown => 'Desconocido';
+
+  @override
+  String get suppApply => 'Aplicar';
+
+  @override
+  String get suppReset => 'Restablecer';
+
+  @override
+  String get suppCreateCustom => 'Crear suplemento personalizado';
+
+  @override
+  String get suppMySupplement => 'Mi suplemento';
+
+  @override
+  String get suppAddMine => 'Añadir';
+
+  @override
+  String get suppAbout => 'Acerca de';
+
+  @override
+  String get suppEffects => 'Efectos y evidencia científica';
+
+  @override
+  String get suppMedicalUse => 'Uso médico';
+
+  @override
+  String get suppAmounts => 'Cantidades estudiadas';
+
+  @override
+  String get suppSafety => 'Seguridad';
+
+  @override
+  String get suppEvidence => 'Calidad de la evidencia y fuentes';
+
+  @override
+  String get suppLegal => 'Normativa deportiva y situación legal';
+
+  @override
+  String get suppRelated => 'Sustancias relacionadas';
+
+  @override
+  String get suppEvidenceCertainty => 'Certeza de la evidencia';
+
+  @override
+  String get suppPopulation => 'Población';
+
+  @override
+  String get suppLastReviewed => 'Última revisión';
+
+  @override
+  String get suppSourceList => 'Fuentes';
+
+  @override
+  String get suppOpenSource => 'Abrir fuente';
+
+  @override
+  String get suppReviewAi => 'Generado por IA · Sin revisión humana';
+
+  @override
+  String get suppNoMedicalAdvice =>
+      'Solo con fines informativos. No sustituye el asesoramiento médico.';
+
+  @override
+  String get suppLinkExisting => 'Vincular un suplemento existente';
+
+  @override
+  String get suppAlreadyLinked =>
+      'Esta entrada del catálogo ya está vinculada.';
+
+  @override
+  String get suppNoCandidates =>
+      'No hay suplementos disponibles para vincular.';
+
+  @override
+  String get suppLinked => 'Suplemento vinculado.';
+
+  @override
+  String get suppLinkError => 'No se ha podido vincular el suplemento.';
+
+  @override
+  String get suppNoResults => 'Sin resultados';
+
+  @override
+  String get suppCatalogError => 'No se ha podido abrir el catálogo.';
+
+  @override
+  String get suppNoValue => 'Sin definir';
+
+  @override
+  String get suppOn => 'Activado';
+
+  @override
+  String get suppOff => 'Desactivado';
+
+  @override
+  String get suppLastChecked => 'Última comprobación';
+
+  @override
+  String get suppEffective => 'En vigor';
+
+  @override
+  String get suppConditions => 'Condiciones';
+
+  @override
+  String get suppContentLanguage => 'Idioma del contenido';
+
+  @override
+  String get suppAllSources => 'Todas las fuentes';
+
+  @override
+  String get suppSourceUnavailable => 'Detalles de la fuente no disponibles';
+
+  @override
+  String get suppOther => 'Más información';
+
+  @override
+  String get suppFormulations => 'Sustancias relacionadas';
+
+  @override
+  String get suppAddedAction => 'Suplemento añadido';
+
+  @override
   String get settingsWorkoutDisplay => 'Visualización de entrenamiento';
 
   @override
@@ -122,7 +303,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get openFoodFactsSource => 'Datos de Open Food Facts';
 
   @override
-  String get tabRecent => 'Recientes';
+  String get tabRecent => 'Relevancia';
 
   @override
   String get tabSearch => 'Buscar';
@@ -135,7 +316,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get recentEmptyState =>
-      'Aquí aparecerán los alimentos que hayas usado recientemente.';
+      'Aquí verás alimentos relevantes de tu diario.';
 
   @override
   String get favoritesEmptyState =>
@@ -1456,7 +1637,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get attribution_title => 'Atribución';
 
   @override
-  String get add_liquid_title => 'Añadir bebida';
+  String get add_liquid_title => 'Registrar bebida';
 
   @override
   String get add_button => 'Añadir';
@@ -1738,7 +1919,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get feedbackReportIncludeUserNote => 'Nota del usuario';
 
   @override
-  String get feedbackReportGeneratePreview => 'Generar vista previa';
+  String get feedbackReportGeneratePreview => 'Mostrar vista previa';
+
+  @override
+  String get feedbackReportHidePreview => 'Ocultar vista previa';
 
   @override
   String get feedbackReportPreviewTitle => 'Vista previa';
@@ -2144,7 +2328,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get localDataDeletionCardDescription =>
-      'Eliminar registros y ajustes locales de la aplicación. Pueden quedar algunas copias.';
+      'Eliminar registros, adjuntos, ajustes y recordatorios de este dispositivo.';
 
   @override
   String get deleteAllLocalAppData =>
@@ -2156,7 +2340,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get localDataDeletionConfirmBody =>
-      'El restablecimiento elimina muchos registros y ajustes locales, pero pueden quedar algunos adjuntos o configuraciones. No elimina copias de seguridad, exportaciones, datos de plataformas de salud ni datos de proveedores externos.';
+      'Se eliminarán de forma permanente tus registros locales, fotos, adjuntos, ajustes y claves de API guardadas. Se cancelarán los recordatorios. Se conservarán las copias de seguridad guardadas, los archivos exportados y los datos de las plataformas de salud u otros proveedores.';
 
   @override
   String get localDataDeletionTypeDeleteLabel =>
@@ -2716,6 +2900,41 @@ class AppLocalizationsEs extends AppLocalizations {
   String get appColorApply => 'Aplicar';
 
   @override
+  String get settingsAppIconSectionTitle => 'Icono de la app';
+
+  @override
+  String get settingsAppIconSyncTitle => 'Sincronizar con el color de la app';
+
+  @override
+  String get settingsAppIconSyncSubtitle =>
+      'Ajusta el icono automáticamente al color de la app seleccionado.';
+
+  @override
+  String get settingsAppIconChooseTitle => 'Elegir icono de la app';
+
+  @override
+  String get settingsAppIconPickerTitle => 'Elegir icono de la app';
+
+  @override
+  String get settingsAppIconDefaultBadge => 'Predeterminado';
+
+  @override
+  String get settingsAppIconSwitchFailed =>
+      'No se pudo actualizar el icono de la app. Inténtalo de nuevo.';
+
+  @override
+  String get appIconVariantWhite => 'Blanco';
+
+  @override
+  String get appIconVariantRed => 'Rojo';
+
+  @override
+  String get appIconVariantGold => 'Dorado';
+
+  @override
+  String get appIconVariantGray => 'Gris';
+
+  @override
   String get settingsFoodDbSectionTitle => 'Base de datos de alimentos';
 
   @override
@@ -2777,6 +2996,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsFoodDbRegionAustralia => 'Australia (AU)';
+
+  @override
+  String get settingsFoodDbRegionSweden => 'Suecia (SE)';
 
   @override
   String get settingsColorfulMacroBadgesTitle =>
@@ -3111,6 +3333,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get aiTestSuccess => '¡Conexión correcta!';
+
+  @override
+  String get aiStoredKeyHint => 'Guardada. Deja en blanco para conservarla.';
+
+  @override
+  String get foodOftenPaired => 'Sueles combinarlo con';
+
+  @override
+  String get foodViewSuggestion => 'Ver';
 
   @override
   String get aiKeySaved =>
@@ -3612,16 +3843,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get recoveryTrackerComingSoon =>
       'Recuperación muscular y fatiga (próximamente)';
-
-  @override
-  String get recoveryOverallMostlyRecovered => 'La mayoría ya está recuperada';
-
-  @override
-  String get recoveryOverallMixed => 'Recuperación desigual';
-
-  @override
-  String get recoveryOverallSeveralRecovering =>
-      'Varios grupos musculares siguen recuperándose';
 
   @override
   String get recoveryOverallInsufficientData =>
@@ -5858,6 +6079,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingsBaseFoodLanguageDutch => 'Neerlandés';
 
   @override
+  String get settingsBaseFoodLanguageSwedish => 'Sueco';
+
+  @override
   String get aiModelLabel => 'Modelo';
 
   @override
@@ -6083,6 +6307,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get github_repository => 'Repositorio de GitHub';
+
+  @override
+  String get appleHealthOnboardingPermissions =>
+      'Elige las funciones que quieras. Salud de Apple te pedirá los permisos necesarios de una sola vez. Los datos importados pueden incluirse en copias de seguridad o compartirse con la IA cuando la uses. Puedes cambiar el acceso en los ajustes del dispositivo.';
 
   @override
   String get health_permission_dialog_title => 'Datos de salud y privacidad';
@@ -6480,6 +6708,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get pinnedRoutineNoteDescription =>
       'Solo se rellena para este ejercicio dentro de esta rutina.';
+
+  @override
+  String get workoutExerciseNotesLimit =>
+      'Las notas de este ejercicio son demasiado largas. Acorta una nota e inténtalo de nuevo.';
 
   @override
   String get workoutExerciseNoteTitle =>
@@ -7797,9 +8029,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get progressionToggleDisabled => 'Progresión automática desactivada';
 
   @override
-  String get workoutKeyboardInsertHyphen => 'Insertar signo menos';
-
-  @override
   String get workoutKeyboardNextField => 'Ir al siguiente campo';
 
   @override
@@ -8800,7 +9029,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get notificationSettingsSubtitle =>
-      'Recordatorios de entrenamientos, objetivos y revisiones';
+      'Entrenamientos, diario y objetivos';
 
   @override
   String get notificationExactAlarmTitle => 'Permitir temporizadores precisos';
@@ -8855,7 +9084,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get notificationPrivacyBody =>
-      'Estos recordatorios se programan localmente. Gestiona las vistas previas en la pantalla de bloqueo y las horas de silencio en los ajustes del sistema operativo.';
+      'Los avisos se programan en el dispositivo y se actualizan al abrir la aplicación o modificar el diario.';
 
   @override
   String get workoutPlanReminderTitle => 'Entrenamiento previsto';
@@ -9541,7 +9770,25 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get feedbackReportDirectSent =>
-      'Informe de diagnóstico enviado directamente al desarrollador. ¡Gracias!';
+      'PostHog ha aceptado el informe. ¡Gracias!';
+
+  @override
+  String get feedbackReportConfirmTitle => '¿Enviar informe de diagnóstico?';
+
+  @override
+  String get feedbackReportConfirmBody =>
+      'La vista previa completa puede contener información personal y datos de salud. Con tu consentimiento se enviará al desarrollador mediante PostHog para investigar el problema. Revisa la vista previa y evita nombres, direcciones, datos de contacto y otra información personal en tu nota. El envío es voluntario.';
+
+  @override
+  String get feedbackReportConfirmSend => 'Acepto y envío';
+
+  @override
+  String get feedbackReportDirectFailed =>
+      'No se pudo confirmar la recepción. El informe sigue disponible. Comprueba la conexión o usa copiar, guardar, compartir o correo electrónico. Los informes muy grandes no se pueden enviar directamente.';
+
+  @override
+  String get feedbackReportPolicyDisclosure =>
+      'El informe de diagnóstico puede enviarse voluntariamente y completo al desarrollador mediante PostHog solo tras una confirmación expresa para cada envío. La vista previa, incluida una nota opcional, puede contener información personal y datos de salud y se utiliza para investigar problemas. Puedes revisar el contenido seleccionado o cancelar antes de enviarlo.';
 
   @override
   String get feedbackReportDirectSend => 'Enviar directamente al desarrollador';
@@ -10043,4 +10290,740 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get rpeModerateEffort => 'Moderado';
+
+  @override
+  String get wbTitle => 'Bienestar';
+
+  @override
+  String get wbAdd => 'Añadir registro';
+
+  @override
+  String get wbEdit => 'Editar registro';
+
+  @override
+  String get wbSave => 'Guardar';
+
+  @override
+  String get wbDelete => 'Eliminar';
+
+  @override
+  String get wbKind => '¿Qué quieres registrar?';
+
+  @override
+  String get wbComplaint => 'Síntoma';
+
+  @override
+  String get wbBowel => 'Evacuación';
+
+  @override
+  String get wbAppetite => 'Hambre y saciedad';
+
+  @override
+  String get wbEnergy => 'Energía';
+
+  @override
+  String get wbSleep => 'Calidad del sueño';
+
+  @override
+  String get wbSymptom => '¿Qué síntoma?';
+
+  @override
+  String get wbCustom => 'Síntoma personalizado';
+
+  @override
+  String get wbMore => 'Más síntomas';
+
+  @override
+  String get wbStrength => 'Intensidad';
+
+  @override
+  String get wbUnknown => 'Sin especificar';
+
+  @override
+  String get wbMild => 'Leve';
+
+  @override
+  String get wbModerate => 'Moderada';
+
+  @override
+  String get wbSevere => 'Intensa';
+
+  @override
+  String get wbStart => 'Inicio';
+
+  @override
+  String get wbStatus => 'Estado';
+
+  @override
+  String get wbOngoing => 'En curso';
+
+  @override
+  String get wbEnded => 'Finalizado';
+
+  @override
+  String get wbDetails => 'Más detalles';
+
+  @override
+  String get wbNote => 'Nota';
+
+  @override
+  String get wbDuration => 'Duración en minutos';
+
+  @override
+  String get wbEnd => 'Fin';
+
+  @override
+  String get wbConsistency => 'Consistencia';
+
+  @override
+  String get wbUrgent => 'Urgencia';
+
+  @override
+  String get wbStraining => 'Esfuerzo';
+
+  @override
+  String get wbExact => 'Exacto';
+
+  @override
+  String get wbApproximate => 'Aproximado';
+
+  @override
+  String get wbPartOfDay => 'Momento del día';
+
+  @override
+  String get wbDateOnly => 'Solo fecha';
+
+  @override
+  String get wbMorning => 'Mañana';
+
+  @override
+  String get wbNoon => 'Mediodía';
+
+  @override
+  String get wbAfternoon => 'Tarde';
+
+  @override
+  String get wbEvening => 'Noche';
+
+  @override
+  String get wbNight => 'Madrugada';
+
+  @override
+  String get wbHunger => 'Hambre';
+
+  @override
+  String get wbFullness => 'Saciedad';
+
+  @override
+  String get wbNoHunger => 'Sin hambre';
+
+  @override
+  String get wbLittle => 'Poca';
+
+  @override
+  String get wbHigh => 'Alta';
+
+  @override
+  String get wbVeryHigh => 'Muy alta';
+
+  @override
+  String get wbVeryLow => 'Muy baja';
+
+  @override
+  String get wbNotRested => 'Nada descansado';
+
+  @override
+  String get wbSlightlyRested => 'Poco descansado';
+
+  @override
+  String get wbPartlyRested => 'Algo descansado';
+
+  @override
+  String get wbWellRested => 'Descansado';
+
+  @override
+  String get wbVeryRested => 'Muy descansado';
+
+  @override
+  String get wbHard => 'Dura';
+
+  @override
+  String get wbFormed => 'Formada';
+
+  @override
+  String get wbSoft => 'Blanda';
+
+  @override
+  String get wbLiquid => 'Líquida';
+
+  @override
+  String get wbBloating => 'Hinchazón';
+
+  @override
+  String get wbAbdominalPain => 'Dolor abdominal';
+
+  @override
+  String get wbDiscomfort => 'Plenitud';
+
+  @override
+  String get wbNausea => 'Náuseas';
+
+  @override
+  String get wbHeartburn => 'Acidez';
+
+  @override
+  String get wbDiarrhea => 'Diarrea';
+
+  @override
+  String get wbConstipation => 'Estreñimiento';
+
+  @override
+  String get wbHeadache => 'Dolor de cabeza';
+
+  @override
+  String get wbError => 'No se pudo guardar';
+
+  @override
+  String get wbRequired => 'Selecciona un valor';
+
+  @override
+  String get wbInvalidEnd => 'El final debe ser posterior al inicio';
+
+  @override
+  String get wellbeingTitle => 'Bienestar';
+
+  @override
+  String get wellbeingActiveTitle => 'Síntomas en curso';
+
+  @override
+  String get wellbeingAdd => 'Añadir registro';
+
+  @override
+  String get wellbeingHistory => 'Ver historial';
+
+  @override
+  String get wellbeingEmpty => 'Sin registros';
+
+  @override
+  String get wellbeingOngoing => 'En curso';
+
+  @override
+  String get wellbeingEnded => 'Finalizado';
+
+  @override
+  String get wellbeingEndNow => 'Finalizar ahora';
+
+  @override
+  String get wellbeingUndo => 'Deshacer';
+
+  @override
+  String get wellbeingEdit => 'Editar';
+
+  @override
+  String get wellbeingAll => 'Todos';
+
+  @override
+  String get wellbeingPeriod => 'Período';
+
+  @override
+  String get wellbeingType => 'Tipo de registro';
+
+  @override
+  String get wellbeingAllTime => 'Todo el período';
+
+  @override
+  String get wellbeingNoResults => 'No hay registros para esta selección';
+
+  @override
+  String wellbeingSince(String date) {
+    return 'Desde $date';
+  }
+
+  @override
+  String wellbeingFinishSuccess(String name) {
+    return '$name finalizado';
+  }
+
+  @override
+  String get wellbeingLoadError =>
+      'No se pudieron cargar los registros de bienestar.';
+
+  @override
+  String get wellbeingSaveError => 'No se pudo guardar el registro';
+
+  @override
+  String get wellbeingDelete => 'Eliminar';
+
+  @override
+  String get wbSleepAlreadyExists =>
+      'Ya hay un registro de sueño para este día. Edita el registro existente.';
+
+  @override
+  String get wbEditConflict => 'El registro ha cambiado. Ábrelo de nuevo.';
+
+  @override
+  String get wbFutureDate => 'Elige un momento presente o pasado.';
+
+  @override
+  String get wbLogTitle => 'Registrar bienestar';
+
+  @override
+  String get wbNow => 'Ahora';
+
+  @override
+  String get wbTime => 'Hora';
+
+  @override
+  String get wbWholeDay => 'Todo el día';
+
+  @override
+  String get wbQuestionHunger => '¿Cuánta hambre tienes?';
+
+  @override
+  String get wbQuestionSatiety => '¿Qué tan lleno te sientes?';
+
+  @override
+  String get wbQuestionEnergy => '¿Cómo está tu energía?';
+
+  @override
+  String get wbQuestionSleep => '¿Qué tan descansado despertaste?';
+
+  @override
+  String get wbSelectRating => 'Elige un nivel';
+
+  @override
+  String get wbWhenBowel => '¿Cuándo fue tu deposición?';
+
+  @override
+  String get wbWhenFeeling => '¿Cuándo te sentiste así?';
+
+  @override
+  String get wbWhenSleep => '¿Cuándo te despertaste?';
+
+  @override
+  String get wbTapToChange => 'Toca para cambiar';
+
+  @override
+  String get wbQuestionWhen => '¿Cuándo empezó?';
+
+  @override
+  String wbQuestionWhenItem(String name) {
+    return '¿Cuándo empezó $name?';
+  }
+
+  @override
+  String get wbQuestionSeverity => '¿Qué intensidad tiene tu síntoma?';
+
+  @override
+  String get wbQuestionStatus => '¿Sigues teniendo el síntoma?';
+
+  @override
+  String get wbQuestionBowel => '¿Qué consistencia tuvo tu deposición?';
+
+  @override
+  String get wbQuestionKind =>
+      '¿Qué te gustaría registrar sobre cómo te sientes?';
+
+  @override
+  String get wbRecent => 'Recientes';
+
+  @override
+  String get wbSearchSymptom => 'Buscar o escribir uno propio…';
+
+  @override
+  String wbCreateSymptom(String name) {
+    return '+ Crear «$name»';
+  }
+
+  @override
+  String get wbNone => 'Ninguna';
+
+  @override
+  String get wbAssociatedFeatures => 'Características';
+
+  @override
+  String get wbRating => 'Valoración';
+
+  @override
+  String get wbAddNote => 'Añadir una nota…';
+
+  @override
+  String get wbPartShort => 'Franja';
+
+  @override
+  String get wbApply => 'Listo';
+
+  @override
+  String get wbApproximateShort => 'aprox.';
+
+  @override
+  String get exerciseDetailTabSummary => 'Resumen';
+
+  @override
+  String get exerciseDetailTabHistory => 'Historial';
+
+  @override
+  String get exerciseDetailTabHowTo => 'Cómo hacerlo';
+
+  @override
+  String get repModeReps => 'Repeticiones';
+
+  @override
+  String get repModeRange => 'Rango de reps';
+
+  @override
+  String get repRangeShortLabel => 'Rango';
+
+  @override
+  String get repRangeSeparator => 'a';
+
+  @override
+  String get repRangeInvalidError =>
+      'Las repeticiones mínimas no pueden superar a las máximas.';
+
+  @override
+  String get curatedFilterType => 'Tipo';
+
+  @override
+  String get curatedDiscover => 'Descubrir plantillas';
+
+  @override
+  String get curatedPlans => 'Planes de entrenamiento';
+
+  @override
+  String get curatedRoutines => 'Rutinas';
+
+  @override
+  String curatedBy(String author) {
+    return 'Seleccionado por $author';
+  }
+
+  @override
+  String get curatedSavePlan => 'Guardar plan';
+
+  @override
+  String get curatedSaveRoutine => 'Guardar rutina';
+
+  @override
+  String get curatedOpenPlan => 'Abrir plan guardado';
+
+  @override
+  String get curatedOpenRoutine => 'Abrir rutina guardada';
+
+  @override
+  String get curatedPlanSaved => 'Guardado en tus planes de entrenamiento.';
+
+  @override
+  String get curatedRoutineSaved => 'Guardado en tus rutinas.';
+
+  @override
+  String get curatedSaveError =>
+      'No se pudo guardar la plantilla. Inténtalo de nuevo.';
+
+  @override
+  String get curatedEmpty => 'No hay plantillas disponibles.';
+
+  @override
+  String get curatedCopySaved => 'Copia guardada';
+
+  @override
+  String get curatedSaveAnother => 'Guardar otra copia';
+
+  @override
+  String get curatedPlanInactive =>
+      'El plan se guarda inactivo. Puedes editarlo y activarlo en tus planes.';
+
+  @override
+  String get curatedEquipment => 'Equipamiento';
+
+  @override
+  String get curatedSource => 'Fuente';
+
+  @override
+  String get curatedSchedule => 'Calendario';
+
+  @override
+  String get curatedExercises => 'Ejercicios';
+
+  @override
+  String get curatedUpdateAvailable =>
+      'Hay una nueva edición disponible. Puedes guardarla como copia nueva.';
+
+  @override
+  String get curatedActivatePlanTitle => '¿Activar plan de entrenamiento?';
+
+  @override
+  String get curatedActivatePlanBody =>
+      'El plan se ha guardado. ¿Quieres establecerlo ahora como tu plan de entrenamiento activo?';
+
+  @override
+  String curatedActivatePlanReplaceBody(String planName) {
+    return 'El plan se ha guardado. Si lo activas ahora, se pausará tu plan actual «$planName».';
+  }
+
+  @override
+  String get curatedActivateNow => 'Activar ahora';
+
+  @override
+  String get curatedNotNow => 'Ahora no';
+
+  @override
+  String get curatedPlanActivated => 'Plan de entrenamiento activado.';
+
+  @override
+  String get workoutMyRoutines => 'Mis rutinas';
+
+  @override
+  String get workoutNewFolder => 'Nueva carpeta';
+
+  @override
+  String get workoutCreateFolderTitle => 'Crear nueva carpeta';
+
+  @override
+  String get workoutRenameFolderTitle => 'Renombrar carpeta';
+
+  @override
+  String get workoutNewFolderHint => 'Nueva carpeta';
+
+  @override
+  String get workoutFolderNameExists =>
+      'Ya existe una carpeta con este nombre.';
+
+  @override
+  String get workoutFolderAddRoutine => 'Añadir rutina';
+
+  @override
+  String get workoutRenameFolder => 'Renombrar carpeta';
+
+  @override
+  String get workoutDeleteFolder => 'Eliminar carpeta';
+
+  @override
+  String get workoutDeleteFolderTitle => 'Eliminar carpeta';
+
+  @override
+  String get workoutDeleteFolderConfirmContent =>
+      'Al eliminar esta carpeta, todas las rutinas se moverán a \"Mis rutinas\".';
+
+  @override
+  String get suppSchedule => 'Plan';
+
+  @override
+  String get suppScheduleDaily => 'Todos los días';
+
+  @override
+  String get suppScheduleWeekdays => 'Días seleccionados';
+
+  @override
+  String get suppScheduleInterval => 'Cada N días';
+
+  @override
+  String get suppScheduleAsNeeded => 'Según necesidad';
+
+  @override
+  String get suppScheduleEveryDays => 'Repetir cada (días)';
+
+  @override
+  String get suppScheduleStartDate => 'Fecha de inicio';
+
+  @override
+  String get suppScheduleSelectDay => 'Selecciona al menos un día';
+
+  @override
+  String get suppSchedulePositiveInteger =>
+      'Introduce un entero mayor que cero';
+
+  @override
+  String get suppRecommendationUnverified =>
+      'No se ha verificado la situación legal o la idoneidad médica para tu ubicación. No lo tomes sin asesoramiento médico. No hay una dosis automática disponible.';
+
+  @override
+  String get suppCreatineCalculate => 'Calculate creatine dose (0.1 g/kg)';
+
+  @override
+  String get suppCreatineNoWeight =>
+      'Please record your body weight in measurements first.';
+
+  @override
+  String get suppMedicalAdvice =>
+      'Utiliza esta sustancia solo con asesoramiento y supervisión médica. No hay una dosis automática.';
+
+  @override
+  String get suppAdviceUnknown =>
+      'No hay información suficiente para clasificar esta sustancia. Consulta a un profesional sanitario antes de usarla.';
+
+  @override
+  String get suppExtraSettings => 'Opciones adicionales';
+
+  @override
+  String get suppOverviewGoal => 'Objetivo diario';
+
+  @override
+  String get suppOverviewLimit => 'Límite diario';
+
+  @override
+  String get suppRecommendationRegion => 'Select country';
+
+  @override
+  String get suppRecommendationRegionHelp =>
+      'Which country should the recommendation apply to? Your location is not detected automatically.';
+
+  @override
+  String get suppRecommendationAdult => 'I confirm that I am an adult.';
+
+  @override
+  String get suppBasisConfirmTitle => 'Confirm quantity basis';
+
+  @override
+  String get suppBasisConfirmHelp =>
+      'Were your existing amounts and goals recorded on the same basis? Existing values will not be converted. If not, cancel.';
+
+  @override
+  String get suppStack => 'Mi selección';
+
+  @override
+  String get suppAllCatalog => 'Todos los suplementos';
+
+  @override
+  String get suppAddStack => 'Añadir a mi selección';
+
+  @override
+  String get suppRemoveConfirm =>
+      '¿Quitar este suplemento de tu selección? Se conservarán tus registros anteriores.';
+
+  @override
+  String get liveReplaceExercise => 'Sustituir ejercicio';
+
+  @override
+  String get checkWeightTitle => 'Comprueba el peso';
+
+  @override
+  String checkWeightMessage(String previous, String current) {
+    return 'Peso anterior $previous, nuevo peso $current. ¿Quieres guardar este valor?';
+  }
+
+  @override
+  String get reminderTest => 'Enviar notificación de prueba';
+
+  @override
+  String get reminderTestBody => 'Las notificaciones están activadas.';
+
+  @override
+  String get reminderQuiet => 'Horas de silencio';
+
+  @override
+  String get reminderQuietHint =>
+      'Omite avisos en este horario. El temporizador de descanso sigue activo.';
+
+  @override
+  String get reminderQuietConflict => 'Dentro de las horas de silencio';
+
+  @override
+  String get reminderFrom => 'Desde';
+
+  @override
+  String get reminderUntil => 'Hasta';
+
+  @override
+  String get reminderSpacing => 'Intervalo mínimo';
+
+  @override
+  String reminderMinutes(int count) {
+    return '$count min';
+  }
+
+  @override
+  String get reminderWindowError => 'Comprueba el inicio y el fin.';
+
+  @override
+  String get reminderWater => 'Recordatorios de agua';
+
+  @override
+  String get reminderWaterHint =>
+      'Solo si te falta al menos un vaso para tu objetivo a esta hora.';
+
+  @override
+  String get reminderWaterBody => '¿Te apetece un vaso de agua?';
+
+  @override
+  String get reminderFood => 'Recordatorio nocturno';
+
+  @override
+  String get reminderFoodHint => 'Solo los días sin alimentos registrados.';
+
+  @override
+  String get reminderFoodBody => '¿Quieres registrar la comida de hoy?';
+
+  @override
+  String get reminderWeight => 'Pesaje matutino';
+
+  @override
+  String get reminderWeightHint =>
+      'Solo si aún no has registrado el peso de hoy.';
+
+  @override
+  String get reminderWeightBody => '¿Quieres registrar tu peso?';
+
+  @override
+  String get reminderProtein => 'Revisión de proteínas por la noche';
+
+  @override
+  String get reminderProteinHint =>
+      'Solo si has registrado comida y aún estás lejos de tu objetivo de proteínas.';
+
+  @override
+  String get reminderProteinBody =>
+      'Revisa cuánta proteína has registrado hoy.';
+
+  @override
+  String get drinkSparkling => 'Con gas';
+
+  @override
+  String get drinkTea => 'Té';
+
+  @override
+  String get drinkCoffee => 'Café';
+
+  @override
+  String get drinkSoda => 'Refresco';
+
+  @override
+  String get drinkZero => 'Zero';
+
+  @override
+  String get drinkJuice => 'Zumo';
+
+  @override
+  String get drinkEnergy => 'Energética';
+
+  @override
+  String get drinkBeer => 'Cerveza';
+
+  @override
+  String get drinkWine => 'Vino';
+
+  @override
+  String get drinkSpirits => 'Licor';
+
+  @override
+  String get drinkCustom => 'Otra';
+
+  @override
+  String get drinkAlcohol => 'Alcohol';
+
+  @override
+  String get drinkEstimate => 'Valores estimados';
+
+  @override
+  String drinkLogAmount(String amount) {
+    return 'Registrar $amount';
+  }
+
+  @override
+  String get drinkEdit => 'Editar bebida';
+
+  @override
+  String drinkInvalidVolume(String amount) {
+    return 'Introduce una cantidad de hasta $amount.';
+  }
 }

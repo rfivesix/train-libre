@@ -42,7 +42,7 @@ void main() {
       expect(logs, isEmpty);
     });
 
-    test('deleting a fluid entry deletes its associated caffeine logs by timestamp', () async {
+    test('deleting a fluid entry deletes its associated caffeine log by ID', () async {
       final timestamp = DateTime(2026, 3, 30, 10, 0);
       final fluidId = await dbHelper.insertFluidEntry(
         FluidEntry(
@@ -65,6 +65,7 @@ void main() {
           dose: 80,
           unit: 'mg',
           timestamp: timestamp,
+          sourceFluidEntryId: fluidId,
         ),
       );
 
@@ -72,14 +73,24 @@ void main() {
       var logs = await db.select(db.supplementLogs).get();
       expect(logs.length, 1);
 
+      // Even an identical manual dose must survive deletion of the drink.
+      await dbHelper.insertSupplementLog(
+        SupplementLog(
+          supplementId: caffeine.id!,
+          dose: 80,
+          unit: 'mg',
+          timestamp: timestamp,
+        ),
+      );
       await dbHelper.deleteFluidEntry(fluidId);
 
       logs = await db.select(db.supplementLogs).get();
-      expect(logs, isEmpty);
+      expect(logs.single.sourceFluidLogId, isNull);
+      expect(logs.single.amount, 80);
     });
 
     test(
-      'updating a fluid entry deletes old caffeine logs by timestamp',
+      'updating a fluid entry deletes old caffeine log by ID',
       () async {
         final oldTimestamp = DateTime(2026, 3, 30, 10, 0);
         final newTimestamp = DateTime(2026, 3, 30, 11, 0);
@@ -104,6 +115,7 @@ void main() {
             dose: 80,
             unit: 'mg',
             timestamp: oldTimestamp,
+            sourceFluidEntryId: fluidId,
           ),
         );
 

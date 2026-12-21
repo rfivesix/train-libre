@@ -294,7 +294,7 @@ class WeeklyIntakeVsTargetChart extends StatelessWidget {
                                     fit: BoxFit.scaleDown,
                                     child: Text(
                                       '${carbsGrams.round()}${switch (Localizations.localeOf(context).languageCode) {
-                                        'de' || 'nl' => 'KH',
+                                        'de' || 'nl' || 'sv' => 'KH',
                                         'es' => 'HC',
                                         _ => 'C',
                                       }}',

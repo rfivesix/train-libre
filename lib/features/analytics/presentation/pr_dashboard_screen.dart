@@ -1,3 +1,5 @@
+import '../../../widgets/common/app_scrollbar.dart';
+
 import 'dart:async';
 
 import 'package:flutter_lucide/flutter_lucide.dart';
@@ -13,6 +15,9 @@ import '../../../util/design_constants.dart';
 import '../../../util/timeframe_label_formatter.dart';
 import '../../../widgets/common/common.dart';
 import '../../../widgets/common/global_app_bar.dart';
+import '../../../widgets/common/card_morph_route.dart';
+import '../../../widgets/common/period_page_view.dart';
+import '../../statistics/domain/calendar_period_sequence.dart';
 import '../../../widgets/common/platform_adaptive_pickers.dart'
     as adaptive_pickers;
 import '../../../widgets/common/seamless_loading_overlay.dart';
@@ -25,13 +30,40 @@ import '../../statistics/domain/timeframe_block.dart';
 import '../../statistics/presentation/statistics_formatter.dart';
 import '../../workout/data/sources/workout_local_data_source.dart';
 
-typedef PeriodRecordsLoader =
-    Future<PeriodPersonalRecordsResult> Function(DateTime start, DateTime end);
+typedef PeriodRecordsLoader = Future<PeriodPersonalRecordsResult> Function(
+  DateTime start,
+  DateTime end,
+);
 
 class PRDashboardScreen extends StatefulWidget {
   final PeriodRecordsLoader? loadPeriodRecords;
 
-  const PRDashboardScreen({super.key, this.loadPeriodRecords});
+  const PRDashboardScreen({super.key, this.loadPeriodRecords})
+    : _embedded = false,
+      _initialBlock = TimeframeBlock.month,
+      _initialAnchor = null,
+      _initialRolling = true,
+      _initialMetric = ExerciseMetric.maxWeight,
+      _onMetricChanged = null;
+
+  const PRDashboardScreen._page({
+    required this.loadPeriodRecords,
+    required TimeframeBlock block,
+    required DateTime anchor,
+    required bool rolling,
+    required ExerciseMetric metric,
+    required this._onMetricChanged,
+  }) : _embedded = true,
+       _initialBlock = block,
+       _initialAnchor = anchor,
+       _initialRolling = rolling,
+       _initialMetric = metric;
+  final bool _embedded;
+  final TimeframeBlock _initialBlock;
+  final DateTime? _initialAnchor;
+  final bool _initialRolling;
+  final ExerciseMetric _initialMetric;
+  final ValueChanged<ExerciseMetric>? _onMetricChanged;
 
   @override
   State<PRDashboardScreen> createState() => _PRDashboardScreenState();
@@ -76,15 +108,31 @@ class _PRDashboardScreenState extends State<PRDashboardScreen> {
   @override
   void initState() {
     super.initState();
-    unawaited(
-      TelemetryService.instance.trackScreenView(
-        screenName: ScreenName.prDashboard,
-      ),
-    );
+    if (!widget._embedded) {
+      unawaited(
+        TelemetryService.instance.trackScreenView(
+          screenName: ScreenName.prDashboard,
+        ),
+      );
+    }
+    _activeBlock = widget._initialBlock;
+    _anchorDate = widget._initialAnchor ?? _anchorDate;
+    _isRolling = widget._initialRolling;
+    _selectedMetric = widget._initialMetric;
     _loadData();
   }
 
+  @override
+  void didUpdateWidget(PRDashboardScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget._embedded && widget._initialMetric != oldWidget._initialMetric) {
+      _selectedMetric = widget._initialMetric;
+    }
+  }
+
+  int _loadGeneration = 0;
   Future<void> _loadData() async {
+    final generation = ++_loadGeneration;
     setState(() => _isLoading = true);
 
     final bounds = _isRolling
@@ -109,7 +157,7 @@ class _PRDashboardScreenState extends State<PRDashboardScreen> {
 
     final result = await loader(bounds.start, queryEnd);
 
-    if (!mounted) return;
+    if (!mounted || generation != _loadGeneration) return;
     setState(() {
       _hasAnyCompletedWorkouts = result.hasAnyCompletedWorkouts;
       _recordsByMetric = result.recordsByMetric;
@@ -195,7 +243,8 @@ class _PRDashboardScreenState extends State<PRDashboardScreen> {
         '+${_formatDisplayWeight(record.deltaValue, unitService, fractionDigits: 0)} $weightUnit',
       ExerciseMetric.distance =>
         '+${_formatDisplayDistance(record.deltaValue, unitService)} $distanceUnit',
-      ExerciseMetric.duration => '+${_formatDurationDelta(record.deltaValue.round())}',
+      ExerciseMetric.duration =>
+        '+${_formatDurationDelta(record.deltaValue.round())}',
       ExerciseMetric.pace =>
         '-${_formatDurationDelta(_paceSecondsInUserUnit(record.deltaValue, unitService).round())} / $distanceUnit',
     };
@@ -301,7 +350,11 @@ class _PRDashboardScreenState extends State<PRDashboardScreen> {
   Future<void> _openExerciseDetail(
     String exerciseName, {
     String? exerciseId,
+    required BuildContext sourceContext,
+    required WidgetBuilder sourceBuilder,
+    required void Function(bool) onSourceVisibilityChanged,
   }) async {
+    final sourceRect = CardMorphRoute.measureRect(sourceContext);
     final trimmed = exerciseName.trim();
     if (trimmed.isEmpty) return;
 
@@ -318,10 +371,14 @@ class _PRDashboardScreenState extends State<PRDashboardScreen> {
     exercise ??= await WorkoutLocalDataSource.instance.getExerciseByName(
       trimmed,
     );
-    if (!mounted || exercise == null) return;
+    if (!mounted || !sourceContext.mounted || exercise == null) return;
 
     await Navigator.of(context).push(
-      MaterialPageRoute(
+      CardMorphRoute<void>(
+        sourceRect: sourceRect,
+        sourceContext: sourceContext,
+        sourceBuilder: sourceBuilder,
+        onSourceVisibilityChanged: onSourceVisibilityChanged,
         builder: (_) => ExerciseDetailScreen(exercise: exercise!),
       ),
     );
@@ -335,6 +392,7 @@ class _PRDashboardScreenState extends State<PRDashboardScreen> {
       onSelected: (metric) {
         if (metric == _selectedMetric) return;
         setState(() => _selectedMetric = metric);
+        widget._onMetricChanged?.call(metric);
       },
       items: [
         for (final metric in _recordTypes)
@@ -377,16 +435,13 @@ class _PRDashboardScreenState extends State<PRDashboardScreen> {
   ) {
     final theme = Theme.of(context);
     final mutedColor = theme.colorScheme.onSurface.withValues(alpha: 0.55);
-    return SummaryCard(
+    Widget card(VoidCallback? onTap) => SummaryCard(
       margin: EdgeInsets.zero,
       padding: const EdgeInsets.symmetric(
         horizontal: DesignConstants.spacingM,
         vertical: DesignConstants.spacingS,
       ),
-      onTap: () => _openExerciseDetail(
-        record.exerciseName,
-        exerciseId: record.exerciseId,
-      ),
+      onTap: onTap,
       child: Row(
         children: [
           Expanded(
@@ -416,20 +471,27 @@ class _PRDashboardScreenState extends State<PRDashboardScreen> {
                   '${_formatDelta(record, unitService)} · ${_formatRecordDate(record.achievedAt)}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: mutedColor,
-                  ),
+                  style: theme.textTheme.bodySmall?.copyWith(color: mutedColor),
                 ),
               ],
             ),
           ),
           const SizedBox(width: DesignConstants.spacingS),
-          Icon(
-            LucideIcons.chevron_right,
-            size: 16,
-            color: mutedColor,
-          ),
+          Icon(LucideIcons.chevron_right, size: 16, color: mutedColor),
         ],
+      ),
+    );
+    return MorphSourceScope(
+      builder: (context, setHidden) => Builder(
+        builder: (sourceContext) => card(
+          () => _openExerciseDetail(
+            record.exerciseName,
+            exerciseId: record.exerciseId,
+            sourceContext: sourceContext,
+            sourceBuilder: (_) => card(null),
+            onSourceVisibilityChanged: setHidden,
+          ),
+        ),
       ),
     );
   }
@@ -450,20 +512,32 @@ class _PRDashboardScreenState extends State<PRDashboardScreen> {
             label: l10n.analyticsNewBestPerformances,
             subtitle: l10n.analyticsInTimeframe,
           ),
-          ValueSummaryCard(
-            value: strongestBreakthrough == null
-                ? '–'
-                : _formatDelta(strongestBreakthrough, unitService),
-            label: l10n.analyticsStrongestBreakthrough,
-            subtitle: strongestBreakthrough == null
-                ? l10n.analyticsNoRecordYet
-                : strongestBreakthrough.exerciseName,
-            onTap: strongestBreakthrough == null
-                ? null
-                : () => _openExerciseDetail(
-                    strongestBreakthrough.exerciseName,
-                    exerciseId: strongestBreakthrough.exerciseId,
-                  ),
+          MorphSourceScope(
+            builder: (context, setHidden) => Builder(
+              builder: (sourceContext) {
+                Widget card(VoidCallback? onTap) => ValueSummaryCard(
+                  value: strongestBreakthrough == null
+                      ? '–'
+                      : _formatDelta(strongestBreakthrough, unitService),
+                  label: l10n.analyticsStrongestBreakthrough,
+                  subtitle: strongestBreakthrough == null
+                      ? l10n.analyticsNoRecordYet
+                      : strongestBreakthrough.exerciseName,
+                  onTap: onTap,
+                );
+                return card(
+                  strongestBreakthrough == null
+                      ? null
+                      : () => _openExerciseDetail(
+                          strongestBreakthrough.exerciseName,
+                          exerciseId: strongestBreakthrough.exerciseId,
+                          sourceContext: sourceContext,
+                          sourceBuilder: (_) => card(null),
+                          onSourceVisibilityChanged: setHidden,
+                        ),
+                );
+              },
+            ),
           ),
         ]),
         const SizedBox(height: DesignConstants.spacingS),
@@ -501,8 +575,10 @@ class _PRDashboardScreenState extends State<PRDashboardScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final double topPadding =
-        MediaQuery.of(context).padding.top + kToolbarHeight + 56;
+    if (widget._embedded && !_isLoading) PeriodPageReady.report(context);
+    final double topPadding = widget._embedded
+        ? MediaQuery.paddingOf(context).top
+        : MediaQuery.paddingOf(context).top + kToolbarHeight + 56;
 
     final showColdStartOverlay = !_isLoading && !_hasAnyCompletedWorkouts;
     final activeRecords = _recordsByMetric[_selectedMetric] ?? const [];
@@ -624,7 +700,7 @@ class _PRDashboardScreenState extends State<PRDashboardScreen> {
       showDateNavigation: _activeBlock != TimeframeBlock.maxBlock,
     );
 
-    return Scaffold(
+    final scaffold = Scaffold(
       extendBodyBehindAppBar: true,
       appBar: GlobalAppBar(
         title: l10n.prDashboardTitle,
@@ -634,22 +710,54 @@ class _PRDashboardScreenState extends State<PRDashboardScreen> {
         isLoading: _isLoading,
         isEmpty: false,
         extendBodyBehindAppBar: true,
-        child: SingleChildScrollView(
-          padding: DesignConstants.screenPadding.copyWith(
-            top: topPadding + DesignConstants.spacingS,
-            bottom: DesignConstants.bottomContentSpacer,
+        child: AppScrollbar(
+          controller: PeriodScrollController.maybeOf(context),
+          builder: (context, scrollController) => SingleChildScrollView(
+            controller: scrollController,
+            padding: DesignConstants.screenPadding.copyWith(
+              top: topPadding + DesignConstants.spacingS,
+              bottom: DesignConstants.bottomContentSpacer,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppSectionHeader(
+                  title: l10n.analyticsNewBestPerformances,
+                  isFirst: true,
+                  action: _buildRecordTypeDropdown(context),
+                ),
+                bodyContent,
+              ],
+            ),
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AppSectionHeader(
-                title: l10n.analyticsNewBestPerformances,
-                isFirst: true,
-                action: _buildRecordTypeDropdown(context),
-              ),
-              bodyContent,
-            ],
-          ),
+        ),
+      ),
+    );
+    if (widget._embedded) return scaffold.body!;
+    return Scaffold(
+      extendBodyBehindAppBar: true,
+      appBar: scaffold.appBar,
+      body: CalendarPeriodPageView(
+        waitForPageReady: true,
+        block: _activeBlock,
+        selection: CalendarPeriodSelection(
+          anchor: _anchorDate,
+          isRolling: _isRolling,
+        ),
+        onChanged: (selection) {
+          setState(() {
+            _anchorDate = selection.anchor;
+            _isRolling = selection.isRolling;
+          });
+          _loadData();
+        },
+        builder: (context, selection) => PRDashboardScreen._page(
+          loadPeriodRecords: widget.loadPeriodRecords,
+          block: _activeBlock,
+          anchor: selection.anchor,
+          rolling: selection.isRolling,
+          metric: _selectedMetric,
+          onMetricChanged: (metric) => setState(() => _selectedMetric = metric),
         ),
       ),
     );

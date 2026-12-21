@@ -394,13 +394,24 @@ class ExerciseTranslations extends Table with HybridId, MetaColumns {
   ];
 }
 
-// 4. Routines
+// 4. RoutineFolders & Routines
+class RoutineFolders extends Table with HybridId, MetaColumns {
+  TextColumn get name => text()();
+  IntColumn get orderIndex => integer().withDefault(const Constant(0))();
+}
+
 class Routines extends Table with HybridId, MetaColumns {
   TextColumn get userId =>
       text().nullable()(); // Nullable for local use without login
   TextColumn get name => text()();
   BoolColumn get isPublic => boolean().withDefault(const Constant(false))();
   DateTimeColumn get lastUsedAt => dateTime().nullable()();
+  TextColumn get folderId => text().nullable().references(
+    RoutineFolders,
+    #id,
+    onDelete: KeyAction.setNull,
+  )();
+  IntColumn get sortOrder => integer().nullable()();
 }
 
 // 5. RoutineExercises
@@ -597,6 +608,8 @@ class Products extends Table with HybridId, MetaColumns {
   TextColumn get categoryEs => text().nullable()();
   TextColumn get nameNl => text().nullable()();
   TextColumn get categoryNl => text().nullable()();
+  TextColumn get nameSv => text().nullable()();
+  TextColumn get categorySv => text().nullable()();
 }
 
 // 12. NutritionLogs (replaces food_entries)
@@ -725,6 +738,8 @@ class Supplements extends Table with HybridId, MetaColumns {
   TextColumn get notes => text().nullable()();
   BoolColumn get isBuiltin => boolean().withDefault(const Constant(false))();
   BoolColumn get isTracked => boolean().withDefault(const Constant(true))();
+  BoolColumn get isInOverview => boolean().withDefault(const Constant(true))();
+  TextColumn get schedule => text().nullable()();
 }
 
 // 14. SupplementLogs
@@ -733,6 +748,7 @@ class SupplementLogs extends Table with HybridId, MetaColumns {
       text().references(Supplements, #id, onDelete: KeyAction.cascade)();
   DateTimeColumn get takenAt => dateTime()();
   RealColumn get amount => real()(); // Amount actually consumed
+  TextColumn get unit => text().nullable()();
 
   // Links (carried over from old code for auto logic for coffee, etc.)
   TextColumn get sourceNutritionLogId => text().nullable().references(
@@ -740,7 +756,12 @@ class SupplementLogs extends Table with HybridId, MetaColumns {
     #id,
     onDelete: KeyAction.setNull,
   )();
-  // Reference to FluidLogs defined below
+  // Standalone drinks have no nutrition log. A timestamp is not an identity.
+  TextColumn get sourceFluidLogId => text().nullable().references(
+    FluidLogs,
+    #id,
+    onDelete: KeyAction.cascade,
+  )();
 }
 
 // --- Addition: FluidLogs (missing from target schema, but essential for FluidEntry) ---
@@ -828,6 +849,7 @@ class FoodCategories extends Table {
   TextColumn get nameJa => text().nullable()();
   TextColumn get nameEs => text().nullable()();
   TextColumn get nameNl => text().nullable()();
+  TextColumn get nameSv => text().nullable()();
 
   @override
   Set<Column> get primaryKey => {key};
@@ -856,12 +878,15 @@ class DailyGoalsHistory extends Table with HybridId, MetaColumns {
 
 // 19. SupplementSettingsHistory
 class SupplementSettingsHistory extends Table with HybridId, MetaColumns {
+  TextColumn get unit => text().nullable()();
   TextColumn get supplementId =>
       text().references(Supplements, #id, onDelete: KeyAction.cascade)();
   BoolColumn get isTracked => boolean().withDefault(const Constant(true))();
   RealColumn get dose => real()();
   RealColumn get dailyGoal => real().nullable()();
   RealColumn get dailyLimit => real().nullable()();
+  TextColumn get schedule => text().nullable()();
+  BoolColumn get isInOverview => boolean().withDefault(const Constant(true))();
   // createdAt serves as the valid-from timestamp
 }
 
@@ -1057,11 +1082,43 @@ class TrainingPlanOccurrences extends Table with HybridId, MetaColumns {
   DateTimeColumn get resolvedAt => dateTime().nullable()();
 }
 
+/// Origin of a user's editable copy of a published training template.
+class CuratedTemplateImports extends Table {
+  TextColumn get templateId => text()();
+  IntColumn get templateVersion => integer()();
+  TextColumn get entityType => text()();
+  TextColumn get entityId => text()();
+  TextColumn get authorId => text()();
+  DateTimeColumn get importedAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {entityType, entityId};
+}
+
+@TableIndex(name: 'idx_wellbeing_occurred_at', columns: {#occurredAt})
+class WellbeingEntries extends Table with HybridId, MetaColumns {
+  TextColumn get kind => text()();
+  TextColumn get symptom => text().nullable()();
+  DateTimeColumn get occurredAt => dateTime()();
+  TextColumn get timePrecision => text()();
+  TextColumn get dayPart => text().nullable()();
+  IntColumn get severity => integer().nullable()();
+  IntColumn get value => integer().nullable()();
+  TextColumn get status => text().nullable()();
+  DateTimeColumn get endedAt => dateTime().nullable()();
+  TextColumn get endPrecision => text().nullable()();
+  IntColumn get durationMinutes => integer().nullable()();
+  TextColumn get note => text().nullable()();
+  BoolColumn get urgency => boolean().nullable()();
+  BoolColumn get straining => boolean().nullable()();
+}
+
 @DriftDatabase(
   tables: [
     Profiles,
     AppSettings,
     Exercises,
+    RoutineFolders,
     Routines,
     RoutineExercises,
     RoutineSetTemplates,
@@ -1109,14 +1166,65 @@ class TrainingPlanOccurrences extends Table with HybridId, MetaColumns {
     TrainingPlanRevisions,
     TrainingPlanActivations,
     TrainingPlanOccurrences,
+    CuratedTemplateImports,
+    WellbeingEntries,
   ],
 )
 /// The central Drift database class for the application.
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
+  /// Called before committing a restore while constraints are still disabled.
+  Future<void> checkRestoredReferences() async {
+    final broken = await customSelect(
+      'SELECT "table", parent FROM pragma_foreign_key_check LIMIT 1',
+    ).getSingleOrNull();
+    if (broken != null) {
+      throw StateError(
+        'The restored database contains orphaned records in '
+        '${broken.read<String>("table")} referencing ${broken.read<String>("parent")}.',
+      );
+    }
+  }
+
+  // The iCloud copy path imports old rows into an already migrated database.
+  // Share the data migrations with onUpgrade so both upgrade paths agree.
+  Future<void> backfillSupplementUnits() async {
+    await customStatement(
+      'UPDATE supplement_logs SET unit = (SELECT unit FROM supplements WHERE supplements.id = supplement_logs.supplement_id) WHERE unit IS NULL',
+    );
+    await customStatement(
+      'UPDATE supplement_settings_history SET unit = (SELECT unit FROM supplements WHERE supplements.id = supplement_settings_history.supplement_id) WHERE unit IS NULL',
+    );
+  }
+
+  Future<void> backfillCaffeineSources() async {
+    // Older standalone drinks had no source key. Only infer one-to-one
+    // matches with the same timestamp and calculated caffeine amount.
+    await customStatement('''
+            WITH candidates AS (
+              SELECT l.id AS log_id, f.id AS fluid_id,
+                     COUNT(*) OVER (PARTITION BY l.id) AS drinks,
+                     COUNT(*) OVER (PARTITION BY f.id) AS doses
+              FROM supplement_logs l
+              JOIN supplements s ON s.id = l.supplement_id
+              JOIN fluid_logs f ON f.consumed_at = l.taken_at
+              WHERE s.code = 'caffeine' AND l.unit = 'mg' AND l.source_fluid_log_id IS NULL
+                AND l.source_nutrition_log_id IS NULL
+                AND f.linked_nutrition_log_id IS NULL
+                AND f.linked_macro_entry_id IS NULL
+                AND f.caffeine_per100ml > 0 AND l.amount > 0
+                AND ABS(l.amount - f.caffeine_per100ml * f.amount_ml / 100.0) < 0.000001
+            )
+            UPDATE supplement_logs SET source_fluid_log_id = (
+              SELECT fluid_id FROM candidates
+              WHERE log_id = supplement_logs.id AND drinks = 1 AND doses = 1
+            ) WHERE id IN (SELECT log_id FROM candidates WHERE drinks = 1 AND doses = 1)
+          ''');
+  }
+
   @override
-  int get schemaVersion => 50;
+  int get schemaVersion => 58;
 
   /// Adds whatever the file is missing compared to the generated tables.
   ///
@@ -1202,6 +1310,20 @@ class AppDatabase extends _$AppDatabase {
       // Keep derived search indexes correct for INSERT OR REPLACE deletes.
       await customStatement('PRAGMA recursive_triggers = ON;');
       await reconcileSchema();
+      await customStatement('''
+        CREATE TRIGGER IF NOT EXISTS curated_import_plan_deleted
+        AFTER DELETE ON training_plans BEGIN
+          DELETE FROM curated_template_imports
+          WHERE entity_type = 'plan' AND entity_id = OLD.id;
+        END
+      ''');
+      await customStatement('''
+        CREATE TRIGGER IF NOT EXISTS curated_import_routine_deleted
+        AFTER DELETE ON routines BEGIN
+          DELETE FROM curated_template_imports
+          WHERE entity_type = 'routine' AND entity_id = OLD.id;
+        END
+      ''');
       await _createAssistantSchema(this);
       await customStatement('''
             CREATE TABLE IF NOT EXISTS bls_food_alias_index (
@@ -1228,6 +1350,16 @@ class AppDatabase extends _$AppDatabase {
       );
       await customStatement(
         'CREATE INDEX IF NOT EXISTS bls_alias_normalized_lookup_idx ON bls_food_alias_index(normalized_alias, language_code)',
+      );
+      await customStatement(
+        'CREATE INDEX IF NOT EXISTS idx_supplement_history_latest '
+        'ON supplement_settings_history (supplement_id, created_at DESC, local_id DESC)',
+      );
+      await customStatement(
+        'CREATE INDEX IF NOT EXISTS idx_supplement_logs_taken_at ON supplement_logs (taken_at)',
+      );
+      await customStatement(
+        'CREATE INDEX IF NOT EXISTS idx_supplement_logs_fluid ON supplement_logs (source_fluid_log_id)',
       );
       await FoodSearchIndex.ensure(this);
     },
@@ -1305,6 +1437,10 @@ class AppDatabase extends _$AppDatabase {
     },
     onUpgrade: (Migrator m, int from, int to) async {
       try {
+        if (from < 53 &&
+            !await _tableExists(this, curatedTemplateImports.actualTableName)) {
+          await m.createTable(curatedTemplateImports);
+        }
         if (from < 44) await _createHealthNutritionImportTable();
         if (from < 42) await _createAssistantSchema(this);
         if (from < 39) {
@@ -2320,6 +2456,134 @@ class AppDatabase extends _$AppDatabase {
               WHERE rpe IS NULL AND rir BETWEEN 0 AND 10
             ''');
           }
+        }
+        if (from < 51) {
+          if ((await _columnsOf(
+            this,
+            wellbeingEntries.actualTableName,
+          )).isEmpty) {
+            await m.createTable(wellbeingEntries);
+          }
+          await customStatement(
+            'CREATE INDEX IF NOT EXISTS idx_wellbeing_occurred_at ON wellbeing_entries (occurred_at)',
+          );
+        }
+        if (from < 52) {
+          Future<void> addColumnIfMissing(
+            String tableName,
+            String columnName,
+            Future<void> Function() addColumn,
+          ) async {
+            if (!await _columnExists(this, tableName, columnName)) {
+              await addColumn();
+            }
+          }
+
+          await addColumnIfMissing(
+            products.actualTableName,
+            products.nameSv.name,
+            () => m.addColumn(products, products.nameSv),
+          );
+          await addColumnIfMissing(
+            products.actualTableName,
+            products.categorySv.name,
+            () => m.addColumn(products, products.categorySv),
+          );
+          await addColumnIfMissing(
+            foodCategories.actualTableName,
+            foodCategories.nameSv.name,
+            () => m.addColumn(foodCategories, foodCategories.nameSv),
+          );
+        }
+        if (from < 54) {
+          if (!await _tableExists(this, routineFolders.actualTableName)) {
+            await m.createTable(routineFolders);
+          }
+          if (!await _columnExists(
+            this,
+            routines.actualTableName,
+            routines.folderId.name,
+          )) {
+            await m.addColumn(routines, routines.folderId);
+          }
+          if (!await _columnExists(
+            this,
+            routines.actualTableName,
+            routines.sortOrder.name,
+          )) {
+            await m.addColumn(routines, routines.sortOrder);
+          }
+        }
+        if (from < 55 &&
+            !await _columnExists(
+              this,
+              supplements.actualTableName,
+              supplements.isInOverview.name,
+            )) {
+          await m.addColumn(supplements, supplements.isInOverview);
+        }
+        if (from < 56) {
+          if (!await _columnExists(
+            this,
+            supplements.actualTableName,
+            supplements.schedule.name,
+          )) {
+            await m.addColumn(supplements, supplements.schedule);
+          }
+          if (!await _columnExists(
+            this,
+            supplementSettingsHistory.actualTableName,
+            supplementSettingsHistory.schedule.name,
+          )) {
+            await m.addColumn(
+              supplementSettingsHistory,
+              supplementSettingsHistory.schedule,
+            );
+          }
+          if (!await _columnExists(
+            this,
+            supplementSettingsHistory.actualTableName,
+            supplementSettingsHistory.isInOverview.name,
+          )) {
+            await m.addColumn(
+              supplementSettingsHistory,
+              supplementSettingsHistory.isInOverview,
+            );
+          }
+          await customStatement(
+            'UPDATE supplement_settings_history SET is_in_overview = '
+            '(SELECT is_in_overview FROM supplements WHERE supplements.id = supplement_settings_history.supplement_id) '
+            'WHERE EXISTS (SELECT 1 FROM supplements WHERE supplements.id = supplement_settings_history.supplement_id)',
+          );
+        }
+        if (from < 57) {
+          if (!await _columnExists(
+            this,
+            supplementLogs.actualTableName,
+            supplementLogs.unit.name,
+          )) {
+            await m.addColumn(supplementLogs, supplementLogs.unit);
+          }
+          if (!await _columnExists(
+            this,
+            supplementSettingsHistory.actualTableName,
+            supplementSettingsHistory.unit.name,
+          )) {
+            await m.addColumn(
+              supplementSettingsHistory,
+              supplementSettingsHistory.unit,
+            );
+          }
+          await backfillSupplementUnits();
+        }
+        if (from < 58 &&
+            !await _columnExists(
+              this,
+              supplementLogs.actualTableName,
+              supplementLogs.sourceFluidLogId.name,
+            )) {
+          await m.addColumn(supplementLogs, supplementLogs.sourceFluidLogId);
+          await backfillCaffeineSources();
         }
         unawaited(
           TelemetryService.instance.trackDbMigrationStatus(

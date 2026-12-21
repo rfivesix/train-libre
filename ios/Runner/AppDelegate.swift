@@ -250,6 +250,14 @@ import UserNotifications
       result(true)
     }
 
+    let appIconChannel = FlutterMethodChannel(
+      name: AppIconBridge.channelName,
+      binaryMessenger: messenger
+    )
+    appIconChannel.setMethodCallHandler { call, result in
+      AppIconBridge.handle(call: call, result: result)
+    }
+
     let liveActivityChannel = FlutterMethodChannel(
       name: WorkoutLiveActivityBridge.channelName,
       binaryMessenger: messenger
@@ -585,7 +593,13 @@ import UserNotifications
     case "getAvailability":
       result(HKHealthStore.isHealthDataAvailable())
     case "requestPermissions":
-      requestExportPermissions(result: result)
+      requestAppleHealthAccess(features: ["export"], result: result)
+    case "requestOnboardingPermissions":
+      guard let features = call.arguments as? [String], !features.isEmpty else {
+        result(false)
+        return
+      }
+      requestAppleHealthAccess(features: Set(features), result: result)
     case "writeMeasurement":
       writeMeasurement(call: call, result: result)
     case "writeNutrition":
@@ -849,11 +863,7 @@ import UserNotifications
     }
   }
 
-  private func requestExportPermissions(result: @escaping FlutterResult) {
-    guard HKHealthStore.isHealthDataAvailable() else {
-      result(false)
-      return
-    }
+  private func exportAuthorizationTypes() -> (share: Set<HKSampleType>, read: Set<HKObjectType>)? {
     guard
       let bodyMass = HKObjectType.quantityType(forIdentifier: .bodyMass),
       let bodyFat = HKObjectType.quantityType(forIdentifier: .bodyFatPercentage),
@@ -868,8 +878,7 @@ import UserNotifications
       let dietarySodium = HKObjectType.quantityType(forIdentifier: .dietarySodium),
       let hydration = HKObjectType.quantityType(forIdentifier: .dietaryWater)
     else {
-      result(false)
-      return
+      return nil
     }
     let workout = HKObjectType.workoutType()
 
@@ -886,6 +895,57 @@ import UserNotifications
 
     // Recovery queries need read access to find and validate this app's
     // previously written revisions before older objects can be removed.
+    return (shareTypes, readTypes)
+  }
+
+  private func requestAppleHealthAccess(features: Set<String>, result: @escaping FlutterResult) {
+    guard HKHealthStore.isHealthDataAvailable() else {
+      result(false)
+      return
+    }
+    var readTypes = Set<HKObjectType>()
+    var shareTypes = Set<HKSampleType>()
+    var quantities = Set<HKQuantityTypeIdentifier>()
+    for feature in features {
+      switch feature {
+      case "steps":
+        quantities.insert(.stepCount)
+      case "sleep":
+        guard let sleep = HKObjectType.categoryType(forIdentifier: .sleepAnalysis) else {
+          result(false)
+          return
+        }
+        readTypes.insert(sleep)
+        quantities.insert(.heartRate)
+      case "pulse":
+        quantities.formUnion([.heartRate, .restingHeartRate, .heartRateVariabilitySDNN])
+      case "measurements":
+        quantities.formUnion([.bodyMass, .bodyFatPercentage, .waistCircumference])
+      case "nutrition":
+        guard let types = appleHealthNutritionTypes() else {
+          result(false)
+          return
+        }
+        readTypes.formUnion(types.map { $0.0 as HKObjectType })
+      case "export":
+        guard let types = exportAuthorizationTypes() else {
+          result(false)
+          return
+        }
+        shareTypes = types.share
+        readTypes.formUnion(types.read)
+      default:
+        result(false)
+        return
+      }
+    }
+    for identifier in quantities {
+      guard let type = HKObjectType.quantityType(forIdentifier: identifier) else {
+        result(false)
+        return
+      }
+      readTypes.insert(type)
+    }
     healthStore.requestAuthorization(toShare: shareTypes, read: readTypes) { success, error in
       DispatchQueue.main.async {
         if let error {
@@ -1436,4 +1496,102 @@ import UserNotifications
     return aStart < bEnd && aEnd > bStart
   }
 
+}
+
+enum AppIconBridge {
+  static let channelName = "trainlibre.app/icon"
+
+  static let allowedAlternateIconNames: Set<String> = [
+    "trainlibre_blue",
+    "trainlibre_gold",
+    "trainlibre_gray",
+    "trainlibre_orange",
+    "trainlibre_purple",
+    "trainlibre_red",
+    "trainlibre_rose",
+    "trainlibre_teal",
+    "trainlibre_white",
+  ]
+
+  static func isValidIconName(_ iconName: String?) -> Bool {
+    guard let iconName else { return true }
+    return allowedAlternateIconNames.contains(iconName)
+  }
+
+  static func shouldSkipChange(current: String?, requested: String?) -> Bool {
+    return current == requested
+  }
+
+  static func handle(call: FlutterMethodCall, result: @escaping FlutterResult) {
+    switch call.method {
+    case "isSupported":
+      DispatchQueue.main.async {
+        result(UIApplication.shared.supportsAlternateIcons)
+      }
+    case "getCurrentIcon":
+      DispatchQueue.main.async {
+        result(UIApplication.shared.alternateIconName)
+      }
+    case "setIcon":
+      let args = call.arguments as? [String: Any]
+      let rawIconName = args?["iconName"]
+      if let rawIconName, !(rawIconName is NSNull), !(rawIconName is String) {
+        result(
+          FlutterError(
+            code: "invalid_icon",
+            message: "Expected a string or null iconName.",
+            details: nil
+          )
+        )
+        return
+      }
+      let requestedName = rawIconName as? String
+      guard isValidIconName(requestedName) else {
+        result(
+          FlutterError(
+            code: "invalid_icon",
+            message: "Unknown alternate app icon: \(requestedName ?? "nil")",
+            details: nil
+          )
+        )
+        return
+      }
+      DispatchQueue.main.async {
+        guard UIApplication.shared.supportsAlternateIcons else {
+          result(
+            FlutterError(
+              code: "unsupported",
+              message: "Alternate app icons are not supported on this device.",
+              details: nil
+            )
+          )
+          return
+        }
+        if shouldSkipChange(
+          current: UIApplication.shared.alternateIconName,
+          requested: requestedName
+        ) {
+          result(true)
+          return
+        }
+        UIApplication.shared.setAlternateIconName(requestedName) { error in
+          DispatchQueue.main.async {
+            if let error {
+              result(
+                FlutterError(
+                  code: "set_icon_failed",
+                  message: error.localizedDescription,
+                  details: nil
+                )
+              )
+            } else {
+              result(true)
+            }
+          }
+        }
+      }
+    default:
+      result(FlutterMethodNotImplemented)
+    }
+  }
 }

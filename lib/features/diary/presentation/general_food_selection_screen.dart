@@ -8,6 +8,7 @@ import '../../../widgets/common/seamless_loading_overlay.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/sources/product_local_data_source.dart';
+import '../../../services/base_food_language_service.dart';
 import '../../../generated/app_localizations.dart';
 import '../domain/models/food_item.dart';
 import 'food_detail_screen.dart';
@@ -48,7 +49,8 @@ class _GeneralFoodSelectionScreenState
   List<FoodItem> _customFoodItems = [];
   bool _isLoadingCustomFoods = false;
 
-  bool _hasSearchableFoods = false;
+  bool? _hasSearchableFoods;
+  BaseFoodLanguage _baseFoodChoice = BaseFoodLanguage.auto;
 
   Future<void> _checkDbStatus() async {
     final initialized = await ProductLocalDataSource.instance
@@ -63,6 +65,11 @@ class _GeneralFoodSelectionScreenState
   @override
   void initState() {
     super.initState();
+    _hasSearchableFoods = ProductLocalDataSource
+        .instance
+        .isKnownToHaveSearchableProducts
+        ? true
+        : null;
     _checkDbStatus();
     _loadBaseCategories();
     _loadCustomFoods();
@@ -161,9 +168,13 @@ class _GeneralFoodSelectionScreenState
   }
 
   Future<void> _loadBaseCategories() async {
-    _baseCategories = await ProductLocalDataSource.instance.getBaseCategories();
+    final choice = await BaseFoodLanguageService.readChoice();
+    final categories = await ProductLocalDataSource.instance.getBaseCategories();
     if (!mounted) return;
-    setState(() {});
+    setState(() {
+      _baseFoodChoice = choice;
+      _baseCategories = categories;
+    });
   }
 
   Future<void> _loadCategoryItems(String key) async {
@@ -247,7 +258,9 @@ class _GeneralFoodSelectionScreenState
 
     return Scaffold(
       appBar: GlobalAppBar(title: l10n.addFoodTitle),
-      body: !_hasSearchableFoods
+      body: _hasSearchableFoods == null
+          ? const Center(child: CircularProgressIndicator())
+          : _hasSearchableFoods == false
           ? DatabasePlaceholderWidget(
               title: l10n.offDownloadTitle,
               body: l10n.offPlaceholderText,
@@ -416,19 +429,22 @@ class _GeneralFoodSelectionScreenState
                                         final key = cat['key'] as String;
                                         final emoji = (cat['emoji'] as String?)
                                             ?.trim();
-                                        final locale = Localizations.localeOf(
-                                          context,
-                                        ).languageCode;
+                                        final resolvedLang =
+                                            BaseFoodLanguageService.resolveLanguageCode(
+                                              choice: _baseFoodChoice,
+                                              context: context,
+                                            );
+                                        final localized =
+                                            (cat['name_$resolvedLang']
+                                                    as String?)
+                                                ?.trim();
                                         final de = (cat['name_de'] as String?)
                                             ?.trim();
                                         final en = (cat['name_en'] as String?)
                                             ?.trim();
-                                        final title = locale == 'de'
-                                            ? (de?.isNotEmpty == true
-                                                  ? de!
-                                                  : (en?.isNotEmpty == true
-                                                        ? en!
-                                                        : key))
+                                        final title =
+                                            localized?.isNotEmpty == true
+                                            ? localized!
                                             : (en?.isNotEmpty == true
                                                   ? en!
                                                   : (de?.isNotEmpty == true

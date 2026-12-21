@@ -21,6 +21,12 @@ public enum TrainLibreLiveActivity {
   /// app can reconcile after a `-15s` / `+15s` / `Skip` that happened while it
   /// was suspended.
   public static let restEndsAtKey = "live_activity_rest_ends_at"
+
+  /// Darwin notification posted when the Live Activity extension adjusts or
+  /// cancels the rest deadline, so the background audio player in the main app
+  /// process can immediately reschedule or tear down its audio session.
+  public static let restSoundChangedDarwinNotification =
+    "com.rfivesix.trainlibre.rest_sound_changed"
 }
 
 #if canImport(ActivityKit)

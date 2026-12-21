@@ -115,10 +115,6 @@ class _AiSettingsScreenState extends State<AiSettingsScreen> {
         provider != AiProvider.ollama &&
         provider != AiProvider.custom &&
         provider != AiProvider.appleFoundation;
-    final isOffline =
-        provider == AiProvider.ollama ||
-        provider == AiProvider.custom ||
-        provider == AiProvider.appleFoundation;
     final meta = AiService.instance.getProviderMetadata(provider);
     final effectiveModel = savedModel.isNotEmpty
         ? savedModel
@@ -135,16 +131,11 @@ class _AiSettingsScreenState extends State<AiSettingsScreen> {
           effectiveModel,
           provider,
         );
-        _hasKey = isOffline || (key != null && key.isNotEmpty);
+        _hasKey = key != null && key.isNotEmpty;
         _timeoutSeconds = timeout;
         _mealNutritionMode = nutritionMode;
-        if (_hasKey &&
-            provider != AiProvider.ollama &&
-            provider != AiProvider.appleFoundation) {
-          _keyController.text = '••••••••••••••••••••';
-        } else {
-          _keyController.text = '';
-        }
+        _keyController.clear();
+        _obscureKey = true;
         _baseUrlController.text = customBaseUrl ?? '';
         _customModelController.text = customModel ?? '';
         _isLoadingModels = isCloud;
@@ -194,10 +185,6 @@ class _AiSettingsScreenState extends State<AiSettingsScreen> {
         provider != AiProvider.ollama &&
         provider != AiProvider.custom &&
         provider != AiProvider.appleFoundation;
-    final isOffline =
-        provider == AiProvider.ollama ||
-        provider == AiProvider.custom ||
-        provider == AiProvider.appleFoundation;
     final meta = AiService.instance.getProviderMetadata(provider);
     final savedModel = await AiService.instance.getSelectedModel(provider);
     final effectiveModel = savedModel.isNotEmpty
@@ -221,13 +208,9 @@ class _AiSettingsScreenState extends State<AiSettingsScreen> {
           provider,
         );
         _modelListError = null;
-        _hasKey = isOffline || (key != null && key.isNotEmpty);
-        _keyController.text =
-            _hasKey &&
-                provider != AiProvider.ollama &&
-                provider != AiProvider.appleFoundation
-            ? '••••••••••••••••••••'
-            : '';
+        _hasKey = key != null && key.isNotEmpty;
+        _keyController.clear();
+        _obscureKey = true;
         _baseUrlController.text = customBaseUrl ?? '';
         _customModelController.text = customModel ?? '';
         _isLoadingModels = isCloud;
@@ -262,8 +245,7 @@ class _AiSettingsScreenState extends State<AiSettingsScreen> {
       );
     }
 
-    // Don't save the masked placeholder
-    final isNewKey = key.isNotEmpty && !key.startsWith('••');
+    final isNewKey = key.isNotEmpty;
     if (isNewKey) {
       await AiService.instance.setApiKey(_selectedProvider, key);
     }
@@ -272,9 +254,7 @@ class _AiSettingsScreenState extends State<AiSettingsScreen> {
     if (mounted) {
       setState(() {
         _hasKey = isNewKey || _hasKey;
-        if (_hasKey && _selectedProvider != AiProvider.ollama) {
-          _keyController.text = '••••••••••••••••••••';
-        }
+        _keyController.clear();
         _obscureKey = true;
       });
       ScaffoldMessenger.of(context).showSnackBar(
@@ -292,6 +272,7 @@ class _AiSettingsScreenState extends State<AiSettingsScreen> {
     if (mounted) {
       setState(() {
         _hasKey = false;
+        _obscureKey = true;
         _keyController.clear();
       });
     }
@@ -708,17 +689,16 @@ class _AiSettingsScreenState extends State<AiSettingsScreen> {
                         TextField(
                           controller: _keyController,
                           obscureText: _obscureKey,
-                          onTap: () {
-                            if (_keyController.text.startsWith('••')) {
-                              _keyController.clear();
-                              setState(() => _obscureKey = false);
-                            }
-                          },
                           decoration: InputDecoration(
                             labelText: l10n.aiApiKeyLabel,
-                            hintText: AiService.instance
-                                .getProviderMetadata(_selectedProvider)
-                                .keyHint,
+                            floatingLabelBehavior: _hasKey
+                                ? FloatingLabelBehavior.always
+                                : FloatingLabelBehavior.auto,
+                            hintText: _hasKey
+                                ? l10n.aiStoredKeyHint
+                                : AiService.instance
+                                      .getProviderMetadata(_selectedProvider)
+                                      .keyHint,
                             border: const OutlineInputBorder(),
                             suffixIcon: Row(
                               mainAxisSize: MainAxisSize.min,
@@ -772,6 +752,8 @@ class _AiSettingsScreenState extends State<AiSettingsScreen> {
                               isLoading: _isTesting,
                               onPressed:
                                   ((_hasKey ||
+                                          _selectedProvider ==
+                                              AiProvider.custom ||
                                           _selectedProvider ==
                                               AiProvider.ollama ||
                                           _selectedProvider ==

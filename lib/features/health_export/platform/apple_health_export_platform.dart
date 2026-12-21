@@ -17,6 +17,13 @@ class AppleHealthExportPlatform {
     return granted == true;
   }
 
+  Future<bool> requestOnboardingPermissions(List<String> features) async =>
+      await _channel.invokeMethod<bool>(
+        'requestOnboardingPermissions',
+        features,
+      ) ==
+      true;
+
   Future<void> writeMeasurement(Map<String, dynamic> payload) async {
     await _channel.invokeMethod<void>('writeMeasurement', payload);
   }

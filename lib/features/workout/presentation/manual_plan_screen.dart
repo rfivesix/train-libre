@@ -11,6 +11,7 @@ import '../../../services/telemetry/telemetry_service.dart';
 import '../../../util/design_constants.dart';
 import '../../../widgets/common/app_button.dart';
 import '../../../widgets/common/app_link_row.dart';
+import '../../../widgets/common/app_scrollbar.dart';
 import '../../../widgets/common/card_morph_route.dart';
 import '../../../widgets/common/global_app_bar.dart';
 import '../../../widgets/common/morph_source.dart';
@@ -27,12 +28,14 @@ import '../domain/models/manual_training_plan.dart';
 import '../domain/models/workout_log.dart';
 import '../domain/services/workout_plan_notification_orchestrator.dart';
 import 'live_workout_screen.dart';
+import 'workout_morph_route.dart';
 import 'live_workout_view_model.dart';
 import 'edit_routine_screen.dart';
 import 'manual_plan_editor_screen.dart';
 import 'manual_plan_text.dart';
 import '../../sharing/share_service.dart';
 import '../../sharing/share_import_sheet.dart';
+import '../../exercise_catalog/presentation/exercise_mapping_screen.dart';
 import '../../sharing/share_link_repository.dart';
 import 'workout_log_detail_screen.dart';
 import 'widgets/manual_plan_ui.dart';
@@ -50,7 +53,7 @@ Future<void> startManualPlanDay(
   if (live.isActive) {
     final existing = live.workoutLog;
     if (existing != null && context.mounted) {
-      final route = CardMorphRoute<void>(
+      final route = WorkoutCardRoute(
         sourceRect: sourceRect,
         sourceBuilder: sourceBuilder,
         onSourceVisibilityChanged: onSourceVisibilityChanged,
@@ -79,7 +82,7 @@ Future<void> startManualPlanDay(
     startTime: started.log.startTime,
   );
   if (!context.mounted) return;
-  final route = CardMorphRoute<void>(
+  final route = WorkoutCardRoute(
     sourceRect: sourceRect,
     sourceBuilder: sourceBuilder,
     onSourceVisibilityChanged: onSourceVisibilityChanged,
@@ -97,7 +100,9 @@ Future<void> startManualPlanDay(
 
 class ManualPlanScreen extends StatefulWidget {
   final ManualTrainingPlanRepository? repository;
-  const ManualPlanScreen({super.key, this.repository});
+  const ManualPlanScreen({super.key, this.repository, this.initialPlanId});
+
+  final String? initialPlanId;
 
   @override
   State<ManualPlanScreen> createState() => _ManualPlanScreenState();
@@ -119,6 +124,7 @@ class _ManualPlanScreenState extends State<ManualPlanScreen> {
       ),
     );
     _repository = widget.repository ?? ManualTrainingPlanRepository();
+    _selectedId = widget.initialPlanId;
   }
 
   DateTime _day(DateTime date) => DateTime(date.year, date.month, date.day);
@@ -127,7 +133,8 @@ class _ManualPlanScreenState extends State<ManualPlanScreen> {
   void _reload() => setState(() {});
 
   Future<void> _syncReminders() =>
-      WorkoutPlanNotificationOrchestrator().synchronize();
+      WorkoutPlanNotificationOrchestrator(repository: _repository)
+          .synchronize();
 
   Future<void> _createOrEdit(ManualTrainingPlan? plan) async {
     final saved = await Navigator.of(context).push<bool>(
@@ -152,7 +159,9 @@ class _ManualPlanScreenState extends State<ManualPlanScreen> {
     );
     if (payload == null || !mounted) return;
     try {
-      await const ShareLinkRepository().import(payload);
+      await ShareLinkRepository(
+        reviewExercises: reviewWorkoutExercises(context),
+      ).import(payload);
       if (!mounted) return;
       _selectedId = null;
       _weekAnchor = null;
@@ -264,7 +273,114 @@ class _ManualPlanScreenState extends State<ManualPlanScreen> {
           context: context,
           plan: plan,
         );
+      case 'delete':
+        await _deletePlan(plan);
     }
+  }
+
+  Future<void> _deletePlan(ManualTrainingPlan plan) async {
+    final text = ManualPlanText(context);
+    final associated = await _repository.associatedRoutines(plan.id);
+    if (!mounted) return;
+    final result =
+        await showGlassBottomMenu<({bool confirmed, bool deleteRoutines})>(
+          context: context,
+          title: text.get('deletePlanTitle'),
+          contentBuilder: (ctx, _) {
+            var deleteRoutines = false;
+            return StatefulBuilder(
+              builder: (ctx, setSheetState) {
+                final theme = Theme.of(ctx);
+                return Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: DesignConstants.spacingS,
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        text.get('deletePlanBody'),
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodyMedium,
+                      ),
+                      if (associated.exclusive.isNotEmpty) ...[
+                        const SizedBox(height: DesignConstants.spacingM),
+                        SummaryCard(
+                          margin: EdgeInsets.zero,
+                          padding: EdgeInsets.zero,
+                          useSecondarySurface: true,
+                          disableShadow: true,
+                          child: CheckboxListTile(
+                            value: deleteRoutines,
+                            onChanged: (value) => setSheetState(
+                              () => deleteRoutines = value ?? false,
+                            ),
+                            title: Text(
+                              text.get('deleteAssociatedRoutines'),
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            subtitle: Text(
+                              associated.exclusive
+                                  .map((r) => r.name)
+                                  .join(', '),
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                            controlAffinity: ListTileControlAffinity.leading,
+                          ),
+                        ),
+                      ],
+                      if (associated.sharedWithOtherPlans.isNotEmpty) ...[
+                        const SizedBox(height: DesignConstants.spacingS),
+                        Text(
+                          text.get('sharedRoutinesKept'),
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                      const SizedBox(height: DesignConstants.spacingL),
+                      AppButton.danger(
+                        label: text.get('deletePermanently'),
+                        onPressed: () => Navigator.of(ctx).pop((
+                          confirmed: true,
+                          deleteRoutines: deleteRoutines,
+                        )),
+                      ),
+                      const SizedBox(height: DesignConstants.spacingS),
+                      AppButton.secondary(
+                        label: text.get('cancel'),
+                        onPressed: () =>
+                            Navigator.of(ctx)
+                                .pop((confirmed: false, deleteRoutines: false)),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            );
+          },
+        );
+    if (result?.confirmed != true || !mounted) return;
+    await _repository.deletePlan(
+      plan.id,
+      deleteRoutineLocalIds: result!.deleteRoutines
+          ? associated.exclusive.map((r) => r.localId).toSet()
+          : const {},
+    );
+    await _syncReminders();
+    if (!mounted) return;
+    _selectedId = null;
+    _weekAnchor = null;
+    _selectedDate = null;
+    _weekDirection = 0;
+    _reload();
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(text.get('planDeleted'))));
   }
 
   Future<void> _viewWorkout(int workoutLogId) async {
@@ -598,9 +714,9 @@ class _ManualPlanScreenState extends State<ManualPlanScreen> {
     double topPadding,
   ) {
     final selectedId =
-        _selectedId ??
-        rows.where((row) => row.isActive).firstOrNull?.id ??
-        rows.first.id;
+        (_selectedId != null && rows.any((row) => row.id == _selectedId))
+        ? _selectedId!
+        : (rows.where((row) => row.isActive).firstOrNull?.id ?? rows.first.id);
     return FutureBuilder<ManualTrainingPlan?>(
       future: _repository.loadPlan(selectedId),
       builder: (context, planSnapshot) {
@@ -621,66 +737,69 @@ class _ManualPlanScreenState extends State<ManualPlanScreen> {
             : plan.kind == TrainingPlanKind.week
             ? today.weekday - 1
             : null;
-        return ListView(
-          padding: EdgeInsets.only(
-            top: topPadding + DesignConstants.screenPaddingVertical,
-            bottom: 36,
-          ),
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: DesignConstants.screenPaddingHorizontal,
-              ),
-              child: _buildPlanHeader(
-                context,
-                plan,
-                canSwitch: rows.length > 1,
-                onSwitch: () => _selectPlan(rows, selectedId),
-              ),
+        return AppScrollbar(
+          builder: (context, scrollController) => ListView(
+            controller: scrollController,
+            padding: EdgeInsets.only(
+              top: topPadding + DesignConstants.screenPaddingVertical,
+              bottom: 36,
             ),
-            const SizedBox(height: DesignConstants.spacingL),
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: DesignConstants.screenPaddingHorizontal,
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: DesignConstants.screenPaddingHorizontal,
+                ),
+                child: _buildPlanHeader(
+                  context,
+                  plan,
+                  canSwitch: rows.length > 1,
+                  onSwitch: () => _selectPlan(rows, selectedId),
+                ),
               ),
-              child:
-                  FutureBuilder<
-                    ({
-                      List<PlannedCalendarDay> visible,
-                      PlannedCalendarDay? next,
-                    })
-                  >(
-                    future: _calendarData(plan, start, end),
-                    builder: (context, daySnapshot) {
-                      if (!daySnapshot.hasData) {
-                        return const Padding(
-                          padding: EdgeInsets.all(DesignConstants.spacingXL),
-                          child: Center(child: CircularProgressIndicator()),
+              const SizedBox(height: DesignConstants.spacingL),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: DesignConstants.screenPaddingHorizontal,
+                ),
+                child:
+                    FutureBuilder<
+                      ({
+                        List<PlannedCalendarDay> visible,
+                        PlannedCalendarDay? next,
+                      })
+                    >(
+                      future: _calendarData(plan, start, end),
+                      builder: (context, daySnapshot) {
+                        if (!daySnapshot.hasData) {
+                          return const Padding(
+                            padding: EdgeInsets.all(DesignConstants.spacingXL),
+                            child: Center(child: CircularProgressIndicator()),
+                          );
+                        }
+                        final next = daySnapshot.data!.next;
+                        return Column(
+                          children: [
+                            PlanOverviewCard(
+                              plan: plan,
+                              activeSlotIndex:
+                                  overviewActiveSlot ?? next?.slotIndex,
+                              onRoutineTap: _openRoutine,
+                            ),
+                            const SizedBox(height: DesignConstants.spacingL),
+                            _buildWeek(
+                              context,
+                              plan,
+                              start,
+                              daySnapshot.data!.visible,
+                              next,
+                            ),
+                          ],
                         );
-                      }
-                      final next = daySnapshot.data!.next;
-                      return Column(
-                        children: [
-                          PlanOverviewCard(
-                            plan: plan,
-                            activeSlotIndex:
-                                overviewActiveSlot ?? next?.slotIndex,
-                            onRoutineTap: _openRoutine,
-                          ),
-                          const SizedBox(height: DesignConstants.spacingL),
-                          _buildWeek(
-                            context,
-                            plan,
-                            start,
-                            daySnapshot.data!.visible,
-                            next,
-                          ),
-                        ],
-                      );
-                    },
-                  ),
-            ),
-          ],
+                      },
+                    ),
+              ),
+            ],
+          ),
         );
       },
     );
@@ -764,6 +883,13 @@ class _ManualPlanScreenState extends State<ManualPlanScreen> {
                       label: text.get('deactivate'),
                       icon: LucideIcons.pause,
                     ),
+                  PlatformAdaptivePopupMenuItem(
+                    value: 'delete',
+                    label: text.get('delete'),
+                    icon: LucideIcons.trash,
+                    isDestructive: true,
+                    showDividerAbove: true,
+                  ),
                 ],
               ),
             ],

@@ -17,8 +17,14 @@ The active plan’s eligible workout can be started from the Diary card or plan 
 
 Completed and partially completed occurrences with a linked workout can open that workout’s saved details. Rest days have no session to start. The plan does not add a replacement workout for an uncompleted day.
 
+## Template copies and plan deletion
+
+Saving a bundled plan creates an inactive personal plan and editable copies of its routines. The activation prompt can make it active immediately. The bundled template remains available. Full backups retain the template identity and version. See [Use a curated template](../user_guide/training_plans.md#use-a-curated-template).
+
+Deactivation preserves the plan for later use. Deletion removes the plan from the available plans and can also remove routines used exclusively by that plan. The app preserves routines shared with another plan, historical session days and linked workouts.
+
 ## Reminders and portability
 
-Workout plan reminders are optional and off until enabled in Settings. When enabled, the app schedules local reminders for unresolved workout days on the active plan from today through 28 days after today, at the selected local time (18:00 by default). Reminder times that have already passed are omitted. The notification scheduler requests exact Android delivery and falls back to inexact delivery if the platform rejects that request; actual delivery timing therefore depends on platform scheduling. Tapping a plan reminder opens the active plan, rather than a particular session. Editing, activating, deactivating, or resolving plan sessions triggers reminder synchronization.
+Workout plan reminders are optional and off until enabled in Settings. When enabled, the app schedules local reminders for unresolved workout days on the active plan from today through 28 days after today, at the selected local time (18:00 by default). Past times and times inside [quiet hours](../user_guide/notifications.md#set-diary-reminders-and-quiet-hours) are omitted. The notification scheduler requests exact Android delivery and falls back to inexact delivery if the platform rejects that request; actual delivery timing therefore depends on platform scheduling. Tapping a plan reminder opens the active plan, rather than a particular session. Editing, activating, deactivating, or resolving plan sessions triggers reminder synchronization.
 
 Backups include plan records, revisions, activations, occurrences, and routine/workout bindings; restore code remaps linked identifiers. The backup also includes user preference keys, which carry the plan reminder settings. Pending OS notification requests are not serialized as plan data.

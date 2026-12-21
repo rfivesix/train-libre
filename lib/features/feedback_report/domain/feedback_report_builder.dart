@@ -50,6 +50,7 @@ class FeedbackReportBuilder {
     if (options.includeUserNote && trimmedNote.isNotEmpty) {
       sections.add(
         FeedbackReportSection(
+          kind: FeedbackReportSectionKind.userNote,
           title: copy.userNoteSectionTitle,
           lines: [trimmedNote],
         ),
@@ -59,6 +60,7 @@ class FeedbackReportBuilder {
     if (options.includeAdaptiveNutritionDiagnostics) {
       sections.add(
         FeedbackReportSection(
+          kind: FeedbackReportSectionKind.adaptiveNutrition,
           title: copy.adaptiveSectionTitle,
           lines: await _safeDiagnosticsLines(
             provider: _adaptiveDiagnosticsProvider,
@@ -72,6 +74,7 @@ class FeedbackReportBuilder {
     if (options.includeBackupRestoreDiagnostics) {
       sections.add(
         FeedbackReportSection(
+          kind: FeedbackReportSectionKind.backupRestore,
           title: copy.backupRestoreSectionTitle,
           lines: await _safeDiagnosticsLines(
             provider: _backupRestoreDiagnosticsProvider,
@@ -86,6 +89,7 @@ class FeedbackReportBuilder {
     if (options.includePerformanceDiagnostics && performanceProvider != null) {
       sections.add(
         FeedbackReportSection(
+          kind: FeedbackReportSectionKind.performance,
           title: copy.performanceSectionTitle,
           lines: await _safeDiagnosticsLines(
             provider: performanceProvider,

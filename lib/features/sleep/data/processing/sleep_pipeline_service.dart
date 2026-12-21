@@ -102,28 +102,10 @@ class SleepPipelineService {
       if (sessions.isEmpty) return 0;
       final analyses = await _analysesDao.findAll();
       final segments = await _segmentsDao.findAll();
-      final stagedSessionIds = segments
-          .where(
-            (s) =>
-                s.stage == CanonicalSleepStage.awake.name ||
-                s.stage == CanonicalSleepStage.outOfBed.name ||
-                s.stage == CanonicalSleepStage.light.name ||
-                s.stage == CanonicalSleepStage.deep.name ||
-                s.stage == CanonicalSleepStage.rem.name,
-          )
-          .map((s) => s.sessionId)
-          .toSet();
-      final hasUnmigratedZeroWakeNight = analyses.any(
-        (row) =>
-            row.score != null &&
-            row.interruptionsWakeMinutes == null &&
-            stagedSessionIds.contains(row.sessionId),
-      );
       if (!force &&
-          !hasUnmigratedZeroWakeNight &&
           analyses.isNotEmpty &&
           analyses.every(
-            (row) => row.analysisVersion == 'sleep-health-score-v4',
+            (row) => row.analysisVersion == 'sleep-health-score-v5',
           ) &&
           sessions.every(
             (session) => analyses.any((a) => a.sessionId == session.id),
@@ -155,7 +137,7 @@ class SleepPipelineService {
         SleepPipelineBackgroundTaskParams(
           batch: batch,
           normalizationVersion: 'sleep-import-v1',
-          analysisVersion: 'sleep-health-score-v4',
+          analysisVersion: 'sleep-health-score-v5',
           importedAt: DateTime.now().toUtc(),
           lookbackSessions: sessions,
           lookbackSegments: segments,
@@ -178,7 +160,7 @@ class SleepPipelineService {
   Future<SleepPipelineRunResult> runImport({
     required SleepRawIngestionBatch batch,
     String normalizationVersion = 'sleep-import-v1',
-    String analysisVersion = 'sleep-health-score-v4',
+    String analysisVersion = 'sleep-health-score-v5',
     bool forceRecompute = false,
     DateTime? recomputeFromInclusive,
     DateTime? recomputeToExclusive,
@@ -768,11 +750,13 @@ class SleepPipelineService {
       final hasInBedObservation = sourceSegments.any(
         (s) => s.stage == CanonicalSleepStage.inBedOnly,
       );
-      final hasWakeObservation = sourceSegments.any(
-        (s) =>
-            s.stage == CanonicalSleepStage.awake ||
-            s.stage == CanonicalSleepStage.outOfBed,
-      );
+      final hasWakeObservation =
+          sourceSegments.any(
+            (s) =>
+                s.stage == CanonicalSleepStage.awake ||
+                s.stage == CanonicalSleepStage.outOfBed,
+          ) ||
+          _hasCompleteStageCoverage(combinedSession, combinedSegments);
       final coreScoreInput = SleepScoringInput(
         durationMinutes: combinedTotalSleepMinutes > 0
             ? combinedTotalSleepMinutes
@@ -1254,6 +1238,33 @@ class SleepPipelineService {
         stage == CanonicalSleepStage.deep ||
         stage == CanonicalSleepStage.rem ||
         stage == CanonicalSleepStage.asleepUnspecified;
+  }
+
+  // A missing wake segment implies zero only when every moment in the
+  // selected sleep interval has a known, specific stage.
+  static bool _hasCompleteStageCoverage(
+    SleepSession session,
+    List<SleepStageSegment> segments,
+  ) {
+    if (segments.isEmpty ||
+        segments.first.startAtUtc != session.startAtUtc ||
+        segments.last.endAtUtc != session.endAtUtc) {
+      return false;
+    }
+    for (var i = 0; i < segments.length; i++) {
+      final stage = segments[i].stage;
+      if (stage != CanonicalSleepStage.light &&
+          stage != CanonicalSleepStage.deep &&
+          stage != CanonicalSleepStage.rem &&
+          stage != CanonicalSleepStage.awake &&
+          stage != CanonicalSleepStage.outOfBed) {
+        return false;
+      }
+      if (i > 0 && segments[i - 1].endAtUtc != segments[i].startAtUtc) {
+        return false;
+      }
+    }
+    return true;
   }
 
   static DateTime _normalizeDay(DateTime value) =>

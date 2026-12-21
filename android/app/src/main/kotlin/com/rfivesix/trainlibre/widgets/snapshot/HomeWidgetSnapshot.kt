@@ -112,14 +112,8 @@ data class HomeWidgetRecoveryState(
 @Serializable
 data class HomeWidgetRecovery(
     val hasData: Boolean,
-    val headline: String,
-    /**
-     * Absent when the app would have used `colorScheme.outline` — the widget has
-     * its own scheme and resolves that itself rather than being handed a colour
-     * from the app's theme.
-     */
-    val headlineColorHex: String? = null,
     val states: List<HomeWidgetRecoveryState> = emptyList(),
+    val heatmapImageName: String? = null,
 )
 
 @Serializable

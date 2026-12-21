@@ -12,6 +12,7 @@ import 'package:timezone/timezone.dart' as tz;
 import '../features/profile/data/goal_repository_impl.dart';
 import '../features/profile/domain/models/goal_model.dart';
 import 'notification_navigation.dart';
+import 'diary_reminder_plan.dart';
 import '../features/workout/domain/workout_plan_notification_scheduler.dart';
 import '../features/workout/domain/live_workout_notification_preferences.dart';
 
@@ -48,6 +49,12 @@ class LocalNotificationService implements WorkoutPlanNotificationScheduler {
     final value = _pendingNotificationTap;
     _pendingNotificationTap = null;
     return value;
+  }
+
+  /// No permission prompt is needed to remove pending and delivered alerts.
+  Future<void> cancelForLocalReset() async {
+    _pendingNotificationTap = null;
+    await _plugin.cancelAll();
   }
 
   Future<void> initialize() async {
@@ -351,6 +358,11 @@ class LocalNotificationService implements WorkoutPlanNotificationScheduler {
     }
     if (!_isInitialized) await initialize();
     if (!_isInitialized) return false;
+    if (!ignorePreferences &&
+        QuietHours.read(prefs)
+            .blocks(DateTime.now().add(delay ?? Duration.zero))) {
+      return false;
+    }
     final texts = _localizedAdaptiveRecommendationDueTexts();
     final activeGoal = await GoalRepositoryImpl().getActiveGoal();
 
@@ -438,6 +450,11 @@ class LocalNotificationService implements WorkoutPlanNotificationScheduler {
     Duration? delay,
   }) async {
     final prefs = await SharedPreferences.getInstance();
+    if (!ignorePreferences &&
+        QuietHours.read(prefs)
+            .blocks(DateTime.now().add(delay ?? Duration.zero))) {
+      return false;
+    }
     final enabled = prefs.getBool('notify_weekly_goal_review') ?? true;
     if (!enabled && !ignorePreferences) return false;
 
@@ -535,6 +552,7 @@ class LocalNotificationService implements WorkoutPlanNotificationScheduler {
     final locale = WidgetsBinding.instance.platformDispatcher.locale;
     final l10n = lookupAppLocalizations(locale);
     final details = _weeklyGoalReviewNotificationDetails();
+    final quiet = QuietHours.read(await SharedPreferences.getInstance());
     final desiredIds = <int>{};
     final entries = <({int id, DateTime when, String reviewId})>[];
 
@@ -550,7 +568,7 @@ class LocalNotificationService implements WorkoutPlanNotificationScheduler {
         checkInDay.day,
         9,
       );
-      if (!when.isAfter(now)) continue;
+      if (!when.isAfter(now) || quiet.blocks(when)) continue;
       desiredIds.add(id);
       entries.add((id: id, when: when, reviewId: reviewId));
     }
@@ -641,6 +659,11 @@ class LocalNotificationService implements WorkoutPlanNotificationScheduler {
     Duration? delay,
   }) async {
     final prefs = await SharedPreferences.getInstance();
+    if (!ignorePreferences &&
+        QuietHours.read(prefs)
+            .blocks(DateTime.now().add(delay ?? Duration.zero))) {
+      return false;
+    }
     final enabled = prefs.getBool('notify_goal_target_date') ?? false;
     if (!enabled && !ignorePreferences) return false;
 
@@ -749,7 +772,10 @@ class LocalNotificationService implements WorkoutPlanNotificationScheduler {
         isDueToday: reminder.dueToday,
       );
       await _plugin.cancel(id: id);
-      if (!localWhen.isAfter(DateTime.now())) continue;
+      if (!localWhen.isAfter(DateTime.now()) ||
+          QuietHours.read(prefs).blocks(localWhen)) {
+        continue;
+      }
       final when = tz.TZDateTime.from(localWhen.toUtc(), tz.local);
       try {
         await _scheduleGoalNotification(
@@ -913,8 +939,10 @@ class LocalNotificationService implements WorkoutPlanNotificationScheduler {
     final l10n = lookupAppLocalizations(locale);
     final details = _workoutPlanNotificationDetails();
 
+    final quiet = QuietHours.read(await SharedPreferences.getInstance());
     for (final reminder in reminders) {
       final local = reminder.scheduledAt;
+      if (quiet.blocks(local)) continue;
       // `tz.local` is UTC until explicitly set by a timezone plugin. Build the
       // instant from Dart's device-local DateTime instead, so iOS receives the
       // user's intended wall-clock time (including the current DST offset).
@@ -976,6 +1004,80 @@ class LocalNotificationService implements WorkoutPlanNotificationScheduler {
       // Pending-request enumeration is unavailable on a few desktop targets.
     }
   }
+
+  NotificationDetails _diaryDetails(AppLocalizations l10n) =>
+      NotificationDetails(
+        android: AndroidNotificationDetails('diary_reminders', l10n.diary),
+        iOS: const DarwinNotificationDetails(
+          presentBanner: true,
+          presentList: true,
+          presentSound: true,
+        ),
+        macOS: const DarwinNotificationDetails(
+          presentAlert: true,
+          presentSound: true,
+        ),
+      );
+
+  Future<void> testDiaryReminder(AppLocalizations l10n) async {
+    if (!_isInitialized) await initialize();
+    await _plugin.show(
+      id: 8806,
+      title: l10n.notificationSettingsTitle,
+      body: l10n.reminderTestBody,
+      notificationDetails: _diaryDetails(l10n),
+    );
+  }
+
+  /// Replace only our own pending slots. IDs include the instant and kind,
+  /// so a diary edit normally needs at most one cancellation or insertion.
+  Future<void> replaceDiaryReminders(List<DiaryAlarm> alarms) async {
+    if (!_isInitialized) await initialize();
+    if (!_isInitialized) throw StateError('Notification service unavailable');
+    final locale = basicLocaleListResolution(
+      WidgetsBinding.instance.platformDispatcher.locales,
+      AppLocalizations.supportedLocales,
+    );
+    final l10n = lookupAppLocalizations(locale);
+    final details = _diaryDetails(l10n);
+    final payload = const AppNotificationPayload(
+      type: AppNotificationType.diaryReminder,
+    ).encode();
+    final pending = await _plugin.pendingNotificationRequests();
+    final desired = {for (final alarm in alarms) alarm.id: alarm};
+    for (final request in pending) {
+      if (AppNotificationPayload.tryParse(request.payload)?.type !=
+          AppNotificationType.diaryReminder) {
+        continue;
+      }
+      if (!desired.containsKey(request.id)) {
+        await _plugin.cancel(id: request.id);
+      } else if (request.title == l10n.diary &&
+          request.body == _diaryBody(l10n, desired[request.id]!.kind)) {
+        desired.remove(request.id);
+      }
+    }
+    for (final alarm in desired.values) {
+      if (!alarm.time.isAfter(DateTime.now())) continue;
+      await _plugin.zonedSchedule(
+        id: alarm.id,
+        title: l10n.diary,
+        body: _diaryBody(l10n, alarm.kind),
+        scheduledDate: tz.TZDateTime.from(alarm.time, tz.local),
+        notificationDetails: details,
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        payload: payload,
+      );
+    }
+  }
+
+  String _diaryBody(AppLocalizations l10n, DiaryReminder kind) =>
+      switch (kind) {
+        DiaryReminder.food => l10n.reminderFoodBody,
+        DiaryReminder.protein => l10n.reminderProteinBody,
+        DiaryReminder.water => l10n.reminderWaterBody,
+        DiaryReminder.weight => l10n.reminderWeightBody,
+      };
 
   static int notificationIdForReview(String reviewId) =>
       100000000 + (_stableHash(reviewId) % 100000000);

@@ -1,6 +1,7 @@
 import 'package:intl/intl.dart';
 
 import '../../generated/app_localizations.dart';
+import '../workout/domain/models/workout_exercise_notes.dart';
 import '../../services/unit_service.dart';
 import 'share_link_codec.dart';
 import '../../util/time_util.dart';
@@ -144,7 +145,7 @@ class ShareExportFormatter {
               (payload.data['exercise_notes_by_block']
                   as Map?)?['${first['exercise_block']}'];
           if (note is String && note.trim().isNotEmpty) {
-            buffer.writeln('  ${l10n.notesLabel}: ${note.trim()}');
+            buffer.writeln('  ${l10n.notesLabel}: ${WorkoutExerciseNotes.display(note).trim()}');
           }
           final pauses =
               group

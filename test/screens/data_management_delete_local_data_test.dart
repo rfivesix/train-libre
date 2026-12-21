@@ -131,8 +131,12 @@ void main() {
     await tester.tap(find.byKey(const Key('delete_all_local_app_data_button')));
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('health-platform records'), findsOneWidget);
-    expect(find.textContaining('It does not delete backups, exports'),
-        findsOneWidget);
+    expect(find.textContaining('Reminders will be cancelled.'), findsOneWidget);
+    expect(
+      find.textContaining(
+        'Saved backups, exported files and data held by health platforms or other providers will remain.',
+      ),
+      findsOneWidget,
+    );
   });
 }

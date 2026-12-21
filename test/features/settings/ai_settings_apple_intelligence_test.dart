@@ -90,24 +90,56 @@ void main() {
   );
 
   testWidgets(
-    'shows nutrition estimation method for external providers',
+    'saved API key stays out of the input and replacements stay obscured',
     (tester) async {
       tester.view.physicalSize = const Size(1200, 2400);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
-
       SharedPreferences.setMockInitialValues({
         'ai_enabled': true,
-        AiService.selectedProviderStorageKey: AiProvider.openai.name,
+        AiService.selectedProviderStorageKey: AiProvider.custom.name,
       });
-      setupChannels(selectedProvider: AiProvider.openai);
-
+      setupChannels(selectedProvider: AiProvider.custom);
+      final key = AiService.apiKeyStorageKeyFor(AiProvider.custom);
+      secureStore[key] = 'test-only';
       await tester.pumpWidget(buildApp());
       await tester.pumpAndSettle();
-
-      expect(find.text('Nutrition estimation method'), findsOneWidget);
-      expect(find.text('OpenAI'), findsWidgets);
+      final field = find.byWidgetPredicate(
+        (w) =>
+            w is TextField &&
+            w.decoration?.hintText == 'Saved. Leave blank to keep.',
+      );
+      expect(tester.widget<TextField>(field).controller!.text, isEmpty);
+      expect(
+        tester.widget<TextField>(field).decoration?.floatingLabelBehavior,
+        FloatingLabelBehavior.always,
+      );
+      await tester.tap(field);
+      await tester.pumpAndSettle();
+      expect(tester.widget<TextField>(field).obscureText, isTrue);
+      expect(secureStore[key], 'test-only');
     },
   );
+
+  testWidgets('shows nutrition estimation method for external providers', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 2400);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    SharedPreferences.setMockInitialValues({
+      'ai_enabled': true,
+      AiService.selectedProviderStorageKey: AiProvider.openai.name,
+    });
+    setupChannels(selectedProvider: AiProvider.openai);
+
+    await tester.pumpWidget(buildApp());
+    await tester.pumpAndSettle();
+
+    expect(find.text('Nutrition estimation method'), findsOneWidget);
+    expect(find.text('OpenAI'), findsWidgets);
+  });
 }

@@ -6,7 +6,25 @@ import 'package:train_libre/features/steps/presentation/statistics_steps_card.da
 import 'package:train_libre/features/steps/presentation/steps_module_screen.dart';
 import 'package:train_libre/generated/app_localizations.dart';
 
+import 'support/period_swipe_assertions.dart';
+
 void main() {
+  testWidgets('keeps navigation fixed while swiping', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: StepsModuleScreen(
+          repository: const InMemoryStepsAggregationRepository(),
+          initialDate: DateTime(2026, 3, 15),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await expectStationaryPeriodNavigation(tester);
+  });
+
   testWidgets(
     'shows one total for the selected period without the entry card',
     (tester) async {

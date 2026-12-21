@@ -17,6 +17,24 @@ Start a free workout or routine, record each exercise set, and finish with a sav
 
 The **Last Time** column can show your previous performance for that exercise. Tap its value to copy the displayed set values into the current row, then mark the current set complete when you are done.
 
+## Replace an exercise during a workout
+
+If the equipment you planned to use is busy, open the menu on the exercise card, choose **Replace exercise** and select a substitute from the catalog. The entire exercise changes, including sets you already completed. Your values, rest settings and workout notes stay in place. Check the columns if the replacement tracks different measurements. Switching to an exercise without a duration stops a running set timer for that exercise.
+
+## Add exercise notes
+
+Tap the note control on an exercise to add a note. You can keep several notes on one exercise. Tap the text to edit it, tap the icon beside it to change its type or swipe the note to remove it.
+
+- **Workout Note** applies to this workout only.
+- **Pinned Exercise Note** is prefilled when you next log the exercise.
+- **Pinned Routine Note**, when available, is prefilled for this exercise in this routine only.
+
+## Minimize and resume
+
+Use the back control to minimize the session while you browse the app. Tap the running workout bar to return. On detail screens with enough space, you can also tap the shortcut beside the screen title.
+
+The clock shows a running set timer first, then the rest countdown, or the total workout duration when neither timer is running. A red **+** and elapsed time show how long the rest has run over. For controls outside the app, see [Live Activities and workout updates](live_activities.md).
+
 ## Rest between sets
 
 When an exercise has a rest duration configured, completing a set starts the rest countdown where the workout sequence calls for a pause. The **Rest** bar shows the countdown; its **−15** and **+15** controls adjust the current timer, and tap **Skip** to end it early. Tap the timer beneath an exercise to change that exercise’s rest duration or turn it **Off**. Free workouts can have no rest duration until you set one.

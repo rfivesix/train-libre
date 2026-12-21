@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 
@@ -25,12 +27,23 @@ class ManualPlanDiaryCard extends StatefulWidget {
 
 class _ManualPlanDiaryCardState extends State<ManualPlanDiaryCard> {
   final _repository = ManualTrainingPlanRepository();
-  late Future<(ManualTrainingPlan, PlannedCalendarDay)?> _planFuture;
+  late Future<(ManualTrainingPlan, PlannedCalendarDay, bool)?> _planFuture;
+  late final StreamSubscription<void> _changes;
 
   @override
   void initState() {
     super.initState();
     _planFuture = _load();
+    _changes = _repository
+        .watchDiaryChanges()
+        .skip(1)
+        .listen((_) => _refreshPlan());
+  }
+
+  @override
+  void dispose() {
+    _changes.cancel();
+    super.dispose();
   }
 
   @override
@@ -48,18 +61,14 @@ class _ManualPlanDiaryCardState extends State<ManualPlanDiaryCard> {
     });
   }
 
-  Future<(ManualTrainingPlan, PlannedCalendarDay)?> _load() async {
-    final plan = await _repository.activePlan();
-    if (plan == null) return null;
-    final days = await _repository.calendar(plan.id, widget.date, widget.date);
-    if (days.isEmpty) return null;
-    return (plan, days.first);
+  Future<(ManualTrainingPlan, PlannedCalendarDay, bool)?> _load() async {
+    return _repository.diaryDay(widget.date);
   }
 
   @override
   Widget build(BuildContext context) {
     final text = ManualPlanText(context);
-    return FutureBuilder<(ManualTrainingPlan, PlannedCalendarDay)?>(
+    return FutureBuilder<(ManualTrainingPlan, PlannedCalendarDay, bool)?>(
       key: ValueKey(widget.date),
       future: _planFuture,
       builder: (context, snapshot) {
@@ -72,6 +81,7 @@ class _ManualPlanDiaryCardState extends State<ManualPlanDiaryCard> {
         }
         final plan = result.$1;
         final day = result.$2;
+        final deleted = result.$3;
         final today = DateUtils.isSameDay(widget.date, DateTime.now());
         final metadata = plannedDayMetadata(context, day.day);
         final subtitle = day.day.isRest
@@ -80,7 +90,10 @@ class _ManualPlanDiaryCardState extends State<ManualPlanDiaryCard> {
             ? text.get(day.status.name)
             : '$metadata · ${text.get(day.status.name)}';
         final canStart =
-            today && !day.day.isRest && day.status == PlannedDayStatus.planned;
+            today &&
+            plan.active &&
+            !day.day.isRest &&
+            day.status == PlannedDayStatus.planned;
         final workoutLogId = day.workoutLogId;
         final hasRecordedWorkout =
             workoutLogId != null &&
@@ -187,20 +200,22 @@ class _ManualPlanDiaryCardState extends State<ManualPlanDiaryCard> {
         return MorphSourceScope(
           builder: (context, setHidden) => Builder(
             builder: (cardContext) => buildCard(
-              onTap: () async {
-                final route = CardMorphRoute<void>(
-                  sourceContext: cardContext,
-                  sourceBuilder: (_) =>
-                      buildCard(onStart: canStart ? () {} : null),
-                  onSourceVisibilityChanged: setHidden,
-                  builder: (_) => hasRecordedWorkout
-                      ? WorkoutLogDetailScreen(logId: workoutLogId)
-                      : const ManualPlanScreen(),
-                );
-                await Navigator.of(context).push(route);
-                await route.completed;
-                _refreshPlan();
-              },
+              onTap: deleted && !hasRecordedWorkout
+                  ? null
+                  : () async {
+                      final route = CardMorphRoute<void>(
+                        sourceContext: cardContext,
+                        sourceBuilder: (_) =>
+                            buildCard(onStart: canStart ? () {} : null),
+                        onSourceVisibilityChanged: setHidden,
+                        builder: (_) => hasRecordedWorkout
+                            ? WorkoutLogDetailScreen(logId: workoutLogId)
+                            : const ManualPlanScreen(),
+                      );
+                      await Navigator.of(context).push(route);
+                      await route.completed;
+                      _refreshPlan();
+                    },
               onStart: canStart
                   ? () async {
                       await startManualPlanDay(

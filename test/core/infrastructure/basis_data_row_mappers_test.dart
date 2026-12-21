@@ -276,6 +276,48 @@ void main() {
       },
     );
 
+    test(
+      'Swedish region resolves catalog language and BLS falls back to English',
+      () {
+        expect(
+          BasisDataRowMappers.resolveBaseFoodLangCode(
+            choice: BaseFoodLanguage.auto,
+            offCountry: OffCatalogCountry.se,
+          ),
+          'sv',
+        );
+        expect(
+          BaseFoodLanguageService.resolveLanguageCodeFromLocale(
+            choice: BaseFoodLanguage.auto,
+            locale: 'en',
+            activeCountry: OffCatalogCountry.se,
+          ),
+          'sv',
+        );
+        final product = BasisDataRowMappers.mapProductRow(
+          {'id': 'test', 'name_de': 'Hafer', 'name_en': 'Oats'},
+          sourceLabel: 'bls_food_catalog',
+          preferredLanguage: 'sv',
+        );
+        expect(product.name.value, 'Oats');
+
+        final swedishProduct = BasisDataRowMappers.mapProductRow(
+          {
+            'id': 'test-sv',
+            'name_de': 'Hafer',
+            'name_en': 'Oats',
+            'name_sv': 'Havre',
+            'category_sv': 'Spannmål',
+          },
+          sourceLabel: 'bls_food_catalog',
+          preferredLanguage: 'sv',
+        );
+        expect(swedishProduct.name.value, 'Havre');
+        expect(swedishProduct.nameSv.value, 'Havre');
+        expect(swedishProduct.categorySv.value, 'Spannmål');
+      },
+    );
+
     test('resolveBaseFoodLangCode handles preferredLanguage and availableLanguages fallback', () {
       expect(
         BasisDataRowMappers.resolveBaseFoodLangCode(

@@ -75,6 +75,21 @@ class _AppButtonState extends State<AppButton>
     ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
   }
 
+  bool _reduceMotion = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _reduceMotion = MediaQuery.disableAnimationsOf(context);
+    if (_reduceMotion) _controller.reset();
+  }
+
+  @override
+  void didUpdateWidget(AppButton oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.isLoading || widget.onPressed == null) _controller.reset();
+  }
+
   @override
   void dispose() {
     _controller.dispose();
@@ -83,7 +98,7 @@ class _AppButtonState extends State<AppButton>
 
   void _handleTapDown(TapDownDetails _) {
     if (widget.onPressed != null && !widget.isLoading) {
-      _controller.forward();
+      if (!_reduceMotion) _controller.forward();
       if (widget.variant == AppButtonVariant.danger) {
         HapticFeedbackService.instance.chartSelectionFeedback();
       } else {
@@ -93,11 +108,11 @@ class _AppButtonState extends State<AppButton>
   }
 
   void _handleTapUp(TapUpDetails _) {
-    if (widget.onPressed != null && !widget.isLoading) _controller.reverse();
+    if (!_controller.isDismissed) _controller.reverse();
   }
 
   void _handleTapCancel() {
-    if (widget.onPressed != null && !widget.isLoading) _controller.reverse();
+    if (!_controller.isDismissed) _controller.reverse();
   }
 
   @override

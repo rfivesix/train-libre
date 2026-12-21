@@ -1,3 +1,4 @@
+import '../../../widgets/common/app_scrollbar.dart';
 // lib/screens/legal_screen.dart
 
 import 'package:flutter/gestures.dart';
@@ -18,7 +19,7 @@ import 'package:flutter_lucide/flutter_lucide.dart';
 import '../../../widgets/common/app_button.dart';
 
 /// Single source of truth for the active Privacy Policy & Terms of Service version.
-const String kCurrentLegalVersion = '1.9';
+const String kCurrentLegalVersion = '1.10';
 
 class LegalScreen extends StatefulWidget {
   const LegalScreen({super.key});
@@ -53,32 +54,37 @@ class _LegalScreenState extends State<LegalScreen> {
       body: Stack(
         children: [
           _buildBackground(theme),
-          CustomScrollView(
-            physics: const BouncingScrollPhysics(),
-            slivers: [
-              SliverPadding(
-                padding: EdgeInsets.fromLTRB(
-                  DesignConstants.screenPaddingHorizontal,
-                  topPadding + DesignConstants.spacingL,
-                  DesignConstants.screenPaddingHorizontal,
-                  DesignConstants.screenPaddingVertical,
+          AppScrollbar(
+            builder: (context, scrollController) => CustomScrollView(
+              controller: scrollController,
+              physics: const BouncingScrollPhysics(),
+              slivers: [
+                SliverPadding(
+                  padding: EdgeInsets.fromLTRB(
+                    DesignConstants.screenPaddingHorizontal,
+                    topPadding + DesignConstants.spacingL,
+                    DesignConstants.screenPaddingHorizontal,
+                    DesignConstants.screenPaddingVertical,
+                  ),
+                  sliver: SliverList(
+                    delegate: SliverChildListDelegate([
+                      _buildMetadataHeader(document, theme, l10n),
+                      const SizedBox(height: DesignConstants.spacingL),
+                      _buildLegalNotice(document, l10n),
+                      const SizedBox(height: DesignConstants.spacingXL),
+                      _buildPrivacyPolicy(document, l10n),
+                      const SizedBox(height: DesignConstants.spacingXL),
+                      _buildTermsOfService(document, l10n),
+                      const SizedBox(height: DesignConstants.spacingXXL),
+                      _buildBrowserButton(l10n),
+                      const SizedBox(
+                        height: DesignConstants.bottomContentSpacer,
+                      ),
+                    ]),
+                  ),
                 ),
-                sliver: SliverList(
-                  delegate: SliverChildListDelegate([
-                    _buildMetadataHeader(document, theme, l10n),
-                    const SizedBox(height: DesignConstants.spacingL),
-                    _buildLegalNotice(document, l10n),
-                    const SizedBox(height: DesignConstants.spacingXL),
-                    _buildPrivacyPolicy(document, l10n),
-                    const SizedBox(height: DesignConstants.spacingXL),
-                    _buildTermsOfService(document, l10n),
-                    const SizedBox(height: DesignConstants.spacingXXL),
-                    _buildBrowserButton(l10n),
-                    const SizedBox(height: DesignConstants.bottomContentSpacer),
-                  ]),
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ],
       ),
@@ -185,7 +191,20 @@ class _LegalScreenState extends State<LegalScreen> {
       children: [
         AppSectionHeader(title: l10n.privacy_policy),
         const SizedBox(height: DesignConstants.spacingS),
-        ...document.privacyPolicySections.map(_LegalAccordion.new),
+        for (
+          var index = 0;
+          index < document.privacyPolicySections.length;
+          index++
+        )
+          _LegalAccordion(
+            index == 5
+                ? _LegalSection(
+                    title: document.privacyPolicySections[index].title,
+                    content:
+                        '${document.privacyPolicySections[index].content}\n\n${l10n.feedbackReportPolicyDisclosure}',
+                  )
+                : document.privacyPolicySections[index],
+          ),
       ],
     );
   }
@@ -530,8 +549,8 @@ class _LegalSection {
 }
 
 const _germanLegalDocument = _LegalDocument(
-  version: '1.9',
-  date: '30. Oktober 2026',
+  version: kCurrentLegalVersion,
+  date: '4. Dezember 2026',
   legalNotice: '''
 Angaben gemäß § 5 DDG:
 
@@ -697,8 +716,8 @@ Der Quellcode von Train Libre wird unter der GNU General Public License v3.0 (GP
 );
 
 const _englishLegalDocument = _LegalDocument(
-  version: '1.9',
-  date: 'October 30, 2026',
+  version: kCurrentLegalVersion,
+  date: 'December 4, 2026',
   legalNotice: '''
 Information according to § 5 DDG:
 

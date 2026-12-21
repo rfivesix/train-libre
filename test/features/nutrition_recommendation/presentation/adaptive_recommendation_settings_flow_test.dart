@@ -89,9 +89,7 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    testWidgets('daily targets screen no longer exposes legacy goal controls', (
-      tester,
-    ) async {
+    Future<void> openDailyTargets(WidgetTester tester) async {
       await tester.pumpWidget(
         wrapWithProviders(
           MaterialApp(
@@ -107,6 +105,29 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+    }
+
+    testWidgets('daily targets save comma and dot values in whole units', (
+      tester,
+    ) async {
+      await dbHelper.saveUserProfile(name: 'Alex');
+      await openDailyTargets(tester);
+      final fields = find.byType(TextFormField);
+      await tester.enterText(fields.at(1), '125,5');
+      await tester.enterText(fields.at(2), '240.4');
+      await tester.enterText(fields.last, '3,9');
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+      final settings = await dbHelper.getAppSettings();
+      expect(settings?.targetProtein, 126);
+      expect(settings?.targetCarbs, 240);
+      expect((await SharedPreferences.getInstance()).getInt('targetSalt'), 4);
+    });
+
+    testWidgets('daily targets screen no longer exposes legacy goal controls', (
+      tester,
+    ) async {
+      await openDailyTargets(tester);
 
       final dailyGoalsSection = find.byKey(
         const Key('goals_daily_section_title'),

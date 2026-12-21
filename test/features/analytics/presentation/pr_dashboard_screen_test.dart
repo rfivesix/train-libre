@@ -10,6 +10,8 @@ import 'package:train_libre/l10n/app_localization_delegates.dart';
 import 'package:train_libre/services/unit_service.dart';
 import 'package:train_libre/widgets/common/empty_states/active_gap_overlay.dart';
 import 'package:train_libre/widgets/common/summary_card.dart';
+import 'package:train_libre/widgets/common/global_app_bar.dart';
+import 'package:train_libre/widgets/common/time_range_filter.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -32,6 +34,57 @@ void main() {
       ),
     );
   }
+
+  testWidgets(
+    'swipes between the rolling window and calendar months with fixed navigation',
+    (tester) async {
+      final starts = <DateTime>[];
+      await tester.pumpWidget(
+        buildApp(
+          loader: (start, end) async {
+            starts.add(start);
+            return PeriodPersonalRecordsResult(
+              hasAnyCompletedWorkouts: true,
+              recordsByMetric: {},
+            );
+          },
+        ),
+      );
+      await tester.pumpAndSettle();
+      final bar = find.byType(GlobalAppBar);
+      final barPosition = tester.getTopLeft(bar);
+      final initialLabel = tester
+          .widget<TimeRangeFilter>(find.byType(TimeRangeFilter))
+          .displayDate;
+      await tester.timedDrag(
+        find.byType(PageView),
+        const Offset(600, 0),
+        const Duration(milliseconds: 600),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.getTopLeft(bar), barPosition);
+      expect(
+        tester
+            .widget<TimeRangeFilter>(find.byType(TimeRangeFilter))
+            .displayDate,
+        isNot(initialLabel),
+      );
+      final now = DateTime.now();
+      expect(starts, contains(DateTime(now.year, now.month - 1, 1)));
+      await tester.timedDrag(
+        find.byType(PageView),
+        const Offset(-600, 0),
+        const Duration(milliseconds: 600),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<TimeRangeFilter>(find.byType(TimeRangeFilter))
+            .displayDate,
+        initialLabel,
+      );
+    },
+  );
 
   testWidgets(
     'renders record-type dropdown, individual 3-line cards, updated hint, and omits old overview',
@@ -96,9 +149,7 @@ void main() {
         },
       );
 
-      await tester.pumpWidget(
-        buildApp(loader: (_, _) async => sampleResult),
-      );
+      await tester.pumpWidget(buildApp(loader: (_, _) async => sampleResult));
       await tester.pumpAndSettle();
 
       // Subtitle hint removed

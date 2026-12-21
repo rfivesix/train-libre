@@ -10,16 +10,16 @@ Private Macro & Workout Log
 calorie tracker,calorie counter,macro tracker,workout tracker,food scanner,diet tracker,gym,privacy
 
 ## Promotional Text (Promotional Text (max 170 chars))
-Log workouts, calories and macros offline. No ads, no account, no commercial tracking. Optional usage stats are off by default. Open source — verify it yourself.
+Track workouts, meals and symptoms offline. Plan your supplements and save training templates. Now also available in Swedish.
 
 ## Description (Full App Store Description)
 Train Libre is a private, open-source workout and nutrition tracker for people who want to stay in control of their data. It is offline-first: you can log workouts and meals without an account or an internet connection. Your data is stored securely on your device.
 
-Track workouts, meals, calories, bodyweight and recovery in one app, with optional Apple Health or Health Connect sync.
+Track workouts, meals, calories, bodyweight and recovery in one app, with optional Apple Health sync.
 
 WHY TRAIN LIBRE IS DIFFERENT:
 • Offline-first: Log workouts and meals without an account or internet connection. Your data stays on your device.
-• Privacy by design: No ads, ad trackers, session recording, user profiles or data selling. Optional usage statistics are off by default and never include health data.
+• Privacy by design: No ads, ad trackers, session recording, user profiles or data selling. Optional usage statistics are off by default. If enabled, they can include workout duration and counts of food and weight entries.
 • Structured strength training: Train for progressive overload and keep precise records, without gamification or social feeds.
 • Clear insights: Follow longer-term changes in your training, nutrition and recovery with straightforward analytics.
 
@@ -40,6 +40,7 @@ KEY FEATURES:
 
 2. NUTRITION AND ADAPTIVE GOALS
 • Track meals, calories, macronutrients, fluids, caffeine, creatine and custom supplements.
+• Log symptoms and sleep quality in your diary. Choose a schedule for each supplement and record when you take it.
 • Follow bodyweight and nutrition. Adaptive estimates help you understand your approximate energy needs.
 • Set your own daily targets. Recommendations only change your active goals when you choose to apply them.
 
@@ -48,7 +49,7 @@ KEY FEATURES:
 • Track personal records, total volume, consistency, body measurements and other statistics.
 
 4. HEALTH SYNC
-• Optionally sync calories and macronutrients with Apple Health or Health Connect.
+• Optionally sync calories and macronutrients with Apple Health.
 • With your permission, steps, sleep and heart rate can inform your local recovery tracking.
 
 DISCLAIMER:
@@ -58,15 +59,21 @@ OPEN SOURCE AND OPEN DATA:
 Train Libre uses the community catalogs Open Food Facts and OpenExerciseDB. The complete source code is public, so you can verify our privacy commitments for yourself.
 
 ## Release Notes (What's New / Release Notes in this version)
-Statistics and progress analysis: The overview shows your key metrics and training days at a glance. Redesigned views help you track nutrition, progress and personal records in detail.
+Better workouts: Swap exercises mid-workout and keep your sets and notes. With 150 new exercises, you can now search over 1,000 by muscle group, movement and equipment. Organize routines in folders, set rep ranges like 8–12 and add multiple notes per exercise. Your set and rest timers stay visible when your workout is minimized.
 
-Live workouts and set management: See which sets are complete and which are still planned for each muscle group. Drag to reorder sets, display your estimated one-rep max if you like, and celebrate new records with animation and haptic feedback.
+New training library: Explore 7 training plans and 23 routines for different experience levels, put together by the developer of Train Libre. You’ll even find the developer’s own training plan. Save a copy and adapt it to your goals.
 
-Sleep analysis and heart rate: The new sleep overview shows sleep duration, sleep stages and heart rate. Your resting heart rate from Apple Health or Health Connect appears in the Diary and Statistics. Apple Health also provides heart rate variability.
+Easier food and drink logging: Choose from 11 drinks with preset serving sizes. Reuse your last food portion and see calories and nutrients as you adjust it. Narrow your search by category. Often eat yogurt with oats? When you log the yogurt, Train Libre can suggest the oats next.
 
-Customizable Liquid Glass appearance: Use the slider to adjust the glass appearance and see the result in the preview. Refined transitions make switching between views smoother.
+More ways to track supplements: Browse 40 catalog entries, from vitamins and minerals to amino acids. Build your list, schedule intakes and read about ingredients, studies and safety.
 
-Improved performance and reliability: The Statistics overview scrolls more smoothly, workout days display correctly around daylight saving time changes, and step counting and rest timers have been improved.
+Wellbeing in your diary: Track symptoms, digestion, hunger, fullness, energy and sleep quality. Look back to see when symptoms started and how long they lasted.
+
+Make it yours: Let the app icon match your favorite color automatically or pick an icon yourself.
+
+Reminders that adapt to your day: Get a nudge if you’re behind on water or haven’t logged your weight. Evening reminders can flag a day without food entries or a big gap to your protein goal. Choose your own quiet hours.
+
+Hello, Sweden: Train Libre and the entire exercise catalog are now available in Swedish. You can also choose Sweden as your region for food searches.
 
 ## Support URL (Support Web Page URL)
 https://trainlibre.com/support

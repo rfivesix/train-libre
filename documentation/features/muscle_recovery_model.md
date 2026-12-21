@@ -16,7 +16,7 @@ The tracker turns eligible logged workout sets into a muscle-specific training-l
 | Fresh | Score of 85 or more. |
 | Data confidence | Share of eligible sets in the latest session with an in-range logged RPE or legacy RIR. |
 
-The overall label summarizes how many tracked muscles are below the recovering boundary. It is a categorical summary, not an average across muscle scores. Muscles with no eligible history are shown as Fresh with no data confidence whenever some other muscle has data; if there is no eligible data at all, the analysis reports insufficient data.
+Each tracked muscle without eligible sets in the selected window starts at **Fresh** with a score of 100 and data confidence of **none**. Before the first workout or after a full window without eligible sets, all 13 groups appear green. This reflects zero recorded load. A failed query produces no readiness estimate.
 
 ## Inputs and eligibility
 

@@ -24,6 +24,9 @@ class NoOpTelemetryService implements TelemetryService {
   Future<void> resetLocalData() async {}
 
   @override
+  Future<void> forgetLocalIdentity() async {}
+
+  @override
   Future<void> track(
     String eventName, {
     Map<String, dynamic>? properties,
@@ -197,6 +200,14 @@ class NoOpTelemetryService implements TelemetryService {
     required String submissionMethod,
     Map<String, dynamic>? diagnosticsSummary,
   }) async {}
+
+  @override
+  Future<bool> sendFeedbackReport({
+    required String reportText,
+    required List<String> includedSections,
+    required int userNoteLength,
+    required Map<String, dynamic> reportProperties,
+  }) async => false;
 
   @override
   Future<void> trackPerformanceStall({

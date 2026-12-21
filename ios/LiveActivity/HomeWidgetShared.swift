@@ -186,23 +186,13 @@ public struct HomeWidgetRecoveryState: Codable, Hashable {
 
 public struct HomeWidgetRecovery: Codable, Hashable {
   public let hasData: Bool
-  public let headline: String
-
-  /// Absent when the app would have used `colorScheme.outline` — the widget has
-  /// its own scheme and resolves that itself rather than being handed a colour
-  /// from the app's theme.
-  public let headlineColorHex: String?
   public let states: [HomeWidgetRecoveryState]
 
-  public init(
-    hasData: Bool,
-    headline: String,
-    headlineColorHex: String?,
-    states: [HomeWidgetRecoveryState]
-  ) {
+  public let heatmapImageName: String?
+
+  public init(hasData: Bool, states: [HomeWidgetRecoveryState], heatmapImageName: String? = nil) {
+    self.heatmapImageName = heatmapImageName
     self.hasData = hasData
-    self.headline = headline
-    self.headlineColorHex = headlineColorHex
     self.states = states
   }
 }

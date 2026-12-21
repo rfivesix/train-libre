@@ -28,6 +28,41 @@ class SleepScoreRingSegment {
   final Color color;
 }
 
+class _SleepRingValues {
+  const _SleepRingValues({required this.score, required this.segments});
+  final double? score;
+  final List<SleepScoreRingSegment> segments;
+}
+
+class _SleepRingTween extends Tween<_SleepRingValues> {
+  _SleepRingTween({super.end});
+
+  @override
+  _SleepRingValues lerp(double t) {
+    final from = begin!;
+    final to = end!;
+    final oldScore = from.score;
+    final newScore = to.score;
+    return _SleepRingValues(
+      score: oldScore != null && newScore != null
+          ? oldScore + (newScore - oldScore) * t
+          : newScore,
+      segments: [
+        for (var index = 0; index < to.segments.length; index++)
+          SleepScoreRingSegment(
+            weight: to.segments[index].weight,
+            fillRatio:
+                from.segments[index].fillRatio +
+                (to.segments[index].fillRatio -
+                        from.segments[index].fillRatio) *
+                    t,
+            color: to.segments[index].color,
+          ),
+      ],
+    );
+  }
+}
+
 class SleepScoreCard extends StatelessWidget {
   const SleepScoreCard({super.key, required this.overview});
   final SleepDayOverviewData overview;
@@ -107,32 +142,41 @@ class SleepScoreCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Center(
-            child: SizedBox(
-              width: 240,
-              height: 240,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  SizedBox.expand(
-                    child: CustomPaint(
-                      painter: SleepScoreRingPainter(
-                        segments: segments,
-                        maxStrokeWidth: 38.0,
-                        cornerRadius: 10.0,
-                        gapPixels: 6.0,
+            child: TweenAnimationBuilder<_SleepRingValues>(
+              duration: MediaQuery.disableAnimationsOf(context)
+                  ? Duration.zero
+                  : const Duration(milliseconds: 300),
+              curve: Curves.easeInOut,
+              tween: _SleepRingTween(
+                end: _SleepRingValues(score: score, segments: segments),
+              ),
+              builder: (context, values, _) => SizedBox(
+                width: 240,
+                height: 240,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    SizedBox.expand(
+                      child: CustomPaint(
+                        painter: SleepScoreRingPainter(
+                          segments: values.segments,
+                          maxStrokeWidth: 38.0,
+                          cornerRadius: 10.0,
+                          gapPixels: 6.0,
+                        ),
                       ),
                     ),
-                  ),
-                  Text(
-                    score == null ? '–' : '${score.round()}',
-                    style: theme.textTheme.displayLarge?.copyWith(
-                      fontSize: 68,
-                      fontWeight: FontWeight.w800,
-                      height: 1.0,
-                      letterSpacing: -2.0,
+                    Text(
+                      values.score == null ? '–' : '${values.score!.round()}',
+                      style: theme.textTheme.displayLarge?.copyWith(
+                        fontSize: 68,
+                        fontWeight: FontWeight.w800,
+                        height: 1.0,
+                        letterSpacing: -2.0,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -316,8 +360,10 @@ class SleepScoreRingPainter extends CustomPainter {
       );
     }
 
-    Offset polar(double r, double angle) =>
-        Offset(center.dx + r * math.cos(angle), center.dy + r * math.sin(angle));
+    Offset polar(double r, double angle) => Offset(
+      center.dx + r * math.cos(angle),
+      center.dy + r * math.sin(angle),
+    );
 
     final vOutStart = polar(rOutCenter, aOutStart);
     final vOutEnd = polar(rOutCenter, aOutEnd);

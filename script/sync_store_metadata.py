@@ -10,6 +10,10 @@ import os
 import re
 from pathlib import Path
 
+# The release notes use sv-SE, while Fastlane requires sv for Swedish.
+FASTLANE_LOCALES = {"sv-SE": "sv"}
+MARKDOWN_LOCALES = {value: key for key, value in FASTLANE_LOCALES.items()}
+
 # Character limit constraints imposed by Apple App Store Connect
 LIMITS = {
     "name": 30,
@@ -123,7 +127,7 @@ def md_to_fastlane(md_dir: Path, fastlane_meta_dir: Path):
         print(f"\n--- Processing {locale} ---")
         check_limits(locale, fields)
 
-        loc_dir = fastlane_meta_dir / locale
+        loc_dir = fastlane_meta_dir / FASTLANE_LOCALES.get(locale, locale)
         loc_dir.mkdir(parents=True, exist_ok=True)
 
         for field_key, val in fields.items():
@@ -148,7 +152,7 @@ def fastlane_to_md(fastlane_meta_dir: Path, md_dir: Path):
 
     print(f"Converting {len(loc_dirs)} Fastlane locale directories to Markdown...")
     for loc_dir in loc_dirs:
-        locale = loc_dir.name
+        locale = MARKDOWN_LOCALES.get(loc_dir.name, loc_dir.name)
         fields = {}
 
         for txt_file in loc_dir.glob("*.txt"):

@@ -5,6 +5,9 @@ import 'package:train_libre/features/pulse/domain/pulse_models.dart';
 import 'package:train_libre/features/pulse/domain/hrv_models.dart';
 import 'package:train_libre/features/pulse/presentation/pulse_analysis_screen.dart';
 import 'package:train_libre/generated/app_localizations.dart';
+
+import '../../../support/period_swipe_assertions.dart';
+
 import 'package:train_libre/features/profile/presentation/widgets/measurement_chart_widget.dart';
 
 class _FakePulseRepository implements PulseAnalysisRepository {
@@ -66,6 +69,19 @@ PulseAnalysisSummary _summaryWithSamples(PulseAnalysisWindow window) {
 }
 
 void main() {
+  testWidgets('keeps navigation fixed while swiping', (tester) async {
+    await tester.pumpWidget(
+      _wrap(
+        PulseAnalysisScreen(
+          repository: _FakePulseRepository(_summaryWithSamples),
+          initialDate: DateTime(2026, 3, 15),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await expectStationaryPeriodNavigation(tester);
+  });
+
   testWidgets('shows SDNN value and chart when HRV is available', (
     tester,
   ) async {
@@ -168,14 +184,34 @@ void main() {
     await tester.tap(find.text('Week'));
     await tester.pumpAndSettle();
 
-    expect(repository.windows.last.startUtc, DateTime(2026, 4, 20).toUtc());
-    expect(repository.windows.last.endUtc, DateTime(2026, 4, 27).toUtc());
+    expect(
+      repository.windows
+          .firstWhere((w) => w.startUtc == DateTime(2026, 4, 20).toUtc())
+          .startUtc,
+      DateTime(2026, 4, 20).toUtc(),
+    );
+    expect(
+      repository.windows
+          .firstWhere((w) => w.startUtc == DateTime(2026, 4, 20).toUtc())
+          .endUtc,
+      DateTime(2026, 4, 27).toUtc(),
+    );
 
     await tester.tap(find.byKey(const Key('time-range-prev')));
     await tester.pumpAndSettle();
 
-    expect(repository.windows.last.startUtc, DateTime(2026, 4, 13).toUtc());
-    expect(repository.windows.last.endUtc, DateTime(2026, 4, 20).toUtc());
+    expect(
+      repository.windows
+          .firstWhere((w) => w.startUtc == DateTime(2026, 4, 13).toUtc())
+          .startUtc,
+      DateTime(2026, 4, 13).toUtc(),
+    );
+    expect(
+      repository.windows
+          .firstWhere((w) => w.startUtc == DateTime(2026, 4, 13).toUtc())
+          .endUtc,
+      DateTime(2026, 4, 20).toUtc(),
+    );
   });
 
   testWidgets('labels a fallback resting pulse as estimated', (tester) async {
@@ -245,7 +281,9 @@ void main() {
     await tester.pumpAndSettle();
     final afterBuild = DateTime.now().toUtc();
 
-    final window = repository.windows.single;
+    final window = repository.windows.singleWhere(
+      (w) => w.startUtc == expectedStartUtc,
+    );
     expect(window.startUtc, expectedStartUtc);
     expect(window.endUtc.isAfter(beforeBuild), isTrue);
     expect(

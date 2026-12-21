@@ -12,7 +12,7 @@ Both workflows use the same versioned JSON format that Train Libre accepts for s
 
 OpenExerciseDB IDs are exact strings, not necessarily UUID-formatted values. Train Libre imports each catalog `id` unchanged as its exercise identifier, and routine import resolves the exercise’s `uuid` against that same identifier. For example, catalog ID `"475"` is valid and remains `"475"` in `uuid`.
 
-For each matched exercise, copy the catalog `id` exactly into `uuid` and copy the catalog’s canonical English `name` exactly into `name`. Never generate an ID, alter an ID, rename a match, or silently replace a missing exercise with a similar one. If there is no suitable match, ask the user what they prefer. If they approve a custom/unmatched exercise, omit `uuid`, clearly label it as custom in its name, and include only user-confirmed details; do not present guessed catalog metadata as fact. Import first tries `uuid`, then an exact exercise name, and creates a custom exercise only when neither resolves.
+For each matched exercise, copy the catalog `id` exactly into `uuid` and copy the catalog’s canonical English `name` exactly into `name`. Never generate an ID, alter an ID, rename a match, or silently replace a missing exercise with a similar one. If there is no suitable match, ask the user what they prefer. If they approve a custom/unmatched exercise, omit `uuid`, clearly label it as custom in its name, and include only user-confirmed details; do not present guessed catalog metadata as fact. Import first tries `uuid`, then matches the name against reviewed aliases and catalog names. You can review unresolved names before Train Libre creates custom exercises for any left unmatched.
 
 ## Routine JSON format
 

@@ -186,12 +186,20 @@ class CloudChatTurnView extends StatelessWidget {
               padding: const EdgeInsets.only(left: 4, top: 12),
               child: AnimatedBuilder(
                 animation: loadingCloudAnimation,
-                builder: (context, _) {
+                child: turn.response.isEmpty
+                    ? _AssistantProgressLabel(
+                        status: turn.progressStatus,
+                        color: softColor,
+                      )
+                    : null,
+                builder: (context, label) {
                   // 0.0 -> 0.44: nichts -> Kreis (sizeFactor 0 -> 1, morph 0)
                   // 0.44 -> 1.0: Kreis -> Wolke (sizeFactor 1, morph 0 -> 1)
                   // Reverse runs Wolke -> Kreis -> nichts.
                   const split = 0.44;
-                  final progress = loadingCloudAnimation.value.clamp(0.0, 1.0);
+                  final progress = MediaQuery.disableAnimationsOf(context)
+                      ? 1.0
+                      : loadingCloudAnimation.value.clamp(0.0, 1.0);
                   final circleScale = progress <= split
                       ? Curves.easeInOutCubic.transform(
                           (progress / split).clamp(0.0, 1.0),
@@ -219,11 +227,7 @@ class CloudChatTurnView extends StatelessWidget {
                           enableInteraction: false,
                         ),
                         const SizedBox(width: 10),
-                        if (turn.response.isEmpty)
-                          _AssistantProgressLabel(
-                            status: turn.progressStatus,
-                            color: softColor,
-                          ),
+                        ?label,
                       ],
                     ),
                   );
@@ -626,7 +630,9 @@ class CloudChatTurnView extends StatelessWidget {
             final reps =
                 raw['reps'] ??
                 (raw['repMin'] != null
-                    ? '${raw['repMin']}-${raw['repMax']}'
+                    ? (raw['repMax'] == null || raw['repMin'] == raw['repMax']
+                          ? '${raw['repMin']}'
+                          : '${raw['repMin']}-${raw['repMax']}')
                     : null);
             final weight = raw['weight'];
             return [
@@ -665,7 +671,10 @@ class CloudChatTurnView extends StatelessWidget {
                             final reps =
                                 set['reps'] ??
                                 (set['repMin'] != null
-                                    ? '${set['repMin']}-${set['repMax']}'
+                                    ? (set['repMax'] == null ||
+                                              set['repMin'] == set['repMax']
+                                          ? '${set['repMin']}'
+                                          : '${set['repMin']}-${set['repMax']}')
                                     : null);
                             return [
                               reps?.toString(),
@@ -849,7 +858,17 @@ class _AssistantProgressLabelState extends State<_AssistantProgressLabel>
   late final AnimationController _controller = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1800),
-  )..repeat();
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _controller.stop();
+    } else if (!_controller.isAnimating) {
+      _controller.repeat();
+    }
+  }
 
   @override
   void dispose() {
@@ -872,7 +891,8 @@ class _AssistantProgressLabelState extends State<_AssistantProgressLabel>
     }
     return AnimatedBuilder(
       animation: _controller,
-      builder: (context, _) => ShaderMask(
+      child: Text(label, style: style),
+      builder: (context, child) => ShaderMask(
         blendMode: BlendMode.srcIn,
         shaderCallback: (bounds) {
           final shift = _controller.value * 2.4 - 1.2;
@@ -887,7 +907,7 @@ class _AssistantProgressLabelState extends State<_AssistantProgressLabel>
             stops: const [0.35, 0.5, 0.65],
           ).createShader(bounds);
         },
-        child: Text(label, style: style),
+        child: child,
       ),
     );
   }

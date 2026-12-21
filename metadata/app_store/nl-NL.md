@@ -10,16 +10,16 @@ Training, calorieën en macro's
 calorieën,calorieteller,macro's,voeding,krachttraining,maaltijdscanner,gewicht,offline,privacy
 
 ## Promotional Text (Promotional Text (max 170 chars))
-Registreer workouts, calorieën en macro's, ook offline. Geen advertenties of account. Optionele gebruiksstatistieken staan standaard uit. Open source.
+Houd trainingen, maaltijden en klachten offline bij. Plan je supplementen en ontdek trainingssjablonen. Nu ook in het Zweeds.
 
 ## Description (Full App Store Description)
 Train Libre is een privé en open-source trainings- en voedingsdagboek voor iedereen die zelf de controle over zijn gegevens wil houden. De app werkt offline als uitgangspunt: je kunt workouts en maaltijden registreren zonder account of internetverbinding. Je gegevens worden veilig op je apparaat opgeslagen.
 
-Houd workouts, maaltijden, calorieën, lichaamsgewicht en herstel bij in één app, met optionele synchronisatie met Apple Gezondheid of Health Connect.
+Houd workouts, maaltijden, calorieën, lichaamsgewicht en herstel bij in één app, met optionele synchronisatie met Apple Gezondheid.
 
 WAAROM TRAIN LIBRE ANDERS IS:
 • Offline als uitgangspunt: registreer workouts en maaltijden zonder account of internet. Je gegevens blijven op je apparaat.
-• Privacy vanaf het ontwerp: geen advertenties, advertentietrackers, sessie-opnames, gebruikersprofielen of verkoop van gegevens. Gebruiksstatistieken zijn optioneel, staan standaard uit en bevatten geen gezondheidsgegevens.
+• Privacy vanaf het ontwerp: geen advertenties, advertentietrackers, sessie-opnames, gebruikersprofielen of verkoop van gegevens. Gebruiksstatistieken zijn optioneel en staan standaard uit. Ze kunnen de duur van trainingen en het aantal voedings- en gewichtsregistraties bevatten.
 • Gestructureerde krachttraining: train met progressive overload en houd je prestaties precies bij, zonder gamificatie of sociale tijdlijn.
 • Heldere inzichten: volg je ontwikkeling in training, voeding en herstel op de lange termijn.
 
@@ -40,6 +40,7 @@ BELANGRIJKSTE FUNCTIES:
 
 2. VOEDING EN ADAPTIEVE DOELEN
 • Registreer maaltijden, calorieën, macronutriënten, vocht, cafeïne, creatine en eigen supplementen.
+• Noteer klachten en slaapkwaliteit in je dagboek. Plan per supplement wanneer je het neemt en houd elke inname bij.
 • Volg je gewicht en voeding. Adaptieve schattingen helpen je je geschatte energiebehoefte beter te begrijpen.
 • Stel je eigen dagelijkse doelen in. Aanbevelingen veranderen je actieve doelen pas wanneer jij ervoor kiest ze toe te passen.
 
@@ -48,7 +49,7 @@ BELANGRIJKSTE FUNCTIES:
 • Houd persoonlijke records, totaal trainingsvolume, regelmaat, lichaamsmetingen en andere statistieken bij.
 
 4. GEZONDHEIDSSYNCHRONISATIE
-• Synchroniseer calorieën en macronutriënten optioneel met Apple Gezondheid of Health Connect.
+• Synchroniseer calorieën en macronutriënten optioneel met Apple Gezondheid.
 • Met jouw toestemming kunnen stappen, slaap en hartslag worden meegenomen in je lokale hersteloverzicht.
 
 DISCLAIMER:
@@ -67,13 +68,19 @@ https://trainlibre.com
 https://trainlibre.com/privacy-policy/
 
 ## Release Notes (What's New / Release Notes in this version)
-Statistieken en voortgangsanalyse: Bekijk je belangrijkste cijfers en trainingsdagen in één oogopslag. Vernieuwde schermen helpen je om je voeding, voortgang en persoonlijke records in detail te volgen.
+Flexibeler trainen: Wissel tijdens je training van oefening zonder je sets en notities kwijt te raken. Met 150 nieuwe oefeningen heb je nu keuze uit meer dan 1.000 oefeningen. Zoek op spiergroep, beweging en materiaal. Orden routines in mappen, stel een bereik in van bijvoorbeeld 8 tot 12 herhalingen en voeg meerdere notities per oefening toe. Je set- en rusttimers blijven zichtbaar als je de training minimaliseert.
 
-Liveworkouts en setbeheer: Bekijk per spiergroep welke sets klaar zijn en welke nog op het programma staan. Versleep sets om ze te ordenen, toon desgewenst je geschatte maximumgewicht voor één herhaling en vier nieuwe records met animaties en haptische feedback.
+Nieuwe trainingsbibliotheek: Ontdek 7 trainingsschema’s en 23 routines voor verschillende niveaus, samengesteld door de ontwikkelaar van Train Libre. Ook zijn eigen trainingsschema zit erbij. Sla een kopie op en pas die aan je doelen aan.
 
-Slaapanalyse en hartslag: Het nieuwe slaapoverzicht toont je slaapduur, slaapfasen en hartslag. Je rusthartslag uit Apple Gezondheid of Health Connect staat in je dagboek en statistieken. Met Apple Gezondheid zie je ook je hartslagvariabiliteit.
+Makkelijker eten en drinken invoeren: Kies uit 11 dranken met vaste portiegroottes. Gebruik je vorige portie en bekijk de calorieën en voedingswaarden terwijl je de hoeveelheid aanpast. Filter de zoekresultaten op categorie. Eet je vaak yoghurt met havermout? Zodra je de yoghurt invoert, kan Train Libre voorstellen om ook de havermout toe te voegen.
 
-Aanpasbare Liquid Glass-weergave: Pas het glaseffect aan met de schuifregelaar en bekijk het resultaat direct in het voorbeeld. Vernieuwde overgangen maken wisselen tussen schermen vloeiender.
+Meer opties voor supplementen: Bekijk 40 vermeldingen in de catalogus, van vitaminen en mineralen tot aminozuren. Maak je eigen lijst, plan je innames en lees meer over ingrediënten, onderzoek en veiligheid.
 
-Betere prestaties en betrouwbaarheid: Het statistiekenoverzicht scrolt vloeiender, trainingsdagen worden ook rond de overgang tussen zomer- en wintertijd correct weergegeven, en de stappentelling en rusttimer zijn verbeterd.
+Je welzijn in het dagboek: Houd klachten, spijsvertering, honger, verzadiging, energie en slaapkwaliteit bij. Bekijk wanneer je klachten begonnen en hoelang ze aanhielden.
+
+Je eigen stijl: Laat het appicoon automatisch bij je favoriete kleur passen of kies zelf een icoon.
+
+Herinneringen die rekening houden met je dag: Krijg een seintje als je achterloopt op je waterdoel of je gewicht nog niet hebt ingevoerd. ’s Avonds kan Train Libre je laten weten dat je nog geen maaltijden hebt ingevoerd of ver onder je eiwitdoel zit. Stel zelf je stille uren in.
+
+Hallo, Zweden: Train Libre en de hele oefeningencatalogus zijn nu beschikbaar in het Zweeds. Je kunt ook Zweden als regio kiezen om voedingsmiddelen te zoeken.
 

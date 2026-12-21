@@ -11,7 +11,6 @@ import '../../app/presentation/widgets/glass_bottom_menu.dart';
 import '../../../widgets/common/app_button.dart';
 import '../../../widgets/common/long_running_operation_overlay.dart';
 import '../../exercise_catalog/presentation/exercise_mapping_screen.dart';
-import '../../workout/data/sources/workout_local_data_source.dart';
 
 Future<void> performWorkoutImport(BuildContext context) async {
   final l10n = AppLocalizations.of(context)!;
@@ -71,6 +70,7 @@ Future<void> performWorkoutImport(BuildContext context) async {
           isImperial: isImperial,
           defaultWorkoutTitle: l10n.importedWorkout,
           defaultExerciseName: l10n.unknownExercise,
+          reviewExercises: reviewWorkoutExercises(context),
           confirmImport: (workouts, duplicateCount) async {
             final setCount = workouts.fold<int>(
               0,
@@ -191,19 +191,6 @@ Future<void> performWorkoutImport(BuildContext context) async {
     );
     return;
   }
-
-  final unknown = await WorkoutLocalDataSource.instance
-      .findUnknownExerciseNames();
-
-  if (context.mounted && unknown.isNotEmpty) {
-    await Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => ExerciseMappingScreen(unknownNames: unknown),
-      ),
-    );
-  }
-
-  if (!context.mounted) return;
 
   ScaffoldMessenger.of(context)
       .showSnackBar(SnackBar(content: Text(l10n.workoutImportSuccess(count))));

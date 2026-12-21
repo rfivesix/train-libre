@@ -1,13 +1,18 @@
+import 'dart:convert';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:crypto/crypto.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_body_highlighter/flutter_body_highlighter.dart';
 
 import '../../exercise_catalog/domain/body_slug_mapper.dart';
 import '../../exercise_catalog/domain/models/exercise.dart';
+import '../../statistics/domain/recovery_domain_service.dart';
+import '../../statistics/domain/recovery_payload_models.dart';
 import '../data/home_widget_channel.dart';
+import '../domain/build_home_widget_snapshot.dart';
 
 /// Renders the muscle heatmap of the last workout into the App Group, where the
 /// Last Workout widget draws it.
@@ -36,9 +41,7 @@ import '../data/home_widget_channel.dart';
 class WorkoutHeatmapPublisher {
   final HomeWidgetChannel _channel;
 
-  const WorkoutHeatmapPublisher({
-    this._channel = const HomeWidgetChannel(),
-  });
+  const WorkoutHeatmapPublisher({this._channel = const HomeWidgetChannel()});
 
   /// Logical size of the render. Two silhouettes side by side are roughly
   /// square, and so is the medium widget's right-hand pane.
@@ -93,6 +96,39 @@ class WorkoutHeatmapPublisher {
     );
   }
 
+  /// Cache by the actual muscle states, since two snapshots with equal
+  /// totals can highlight entirely different muscles.
+  Future<String?> publishRecovery({
+    required List<RecoveryMusclePayload> muscles,
+    required BodyGender gender,
+  }) async {
+    try {
+      final highlights = <BodyPartHighlightData>[
+        for (final muscle in muscles)
+          if (!RecoveryDomainService.shouldHideMuscle(muscle.muscleGroup))
+            for (final slug in BodySlugMapper.fromRawName(muscle.muscleGroup))
+              BodyPartHighlightData(
+                slug: slug,
+                color: widgetRecoveryStateColor(muscle.state),
+              ),
+      ];
+      if (highlights.isEmpty) return null;
+      final key = jsonEncode([
+        gender.name,
+        for (final h in highlights) [h.slug.name, h.color!.toARGB32()],
+      ]);
+      final name = 'recovery_heatmap_${sha256.convert(utf8.encode(key))}.png';
+      if (await _channel.sharedFileExists(name)) return name;
+      final bytes = await _renderHighlights(highlights, gender);
+      if (bytes != null && await _channel.writeSharedFile(name, bytes)) {
+        return name;
+      }
+    } catch (e, st) {
+      debugPrint('WorkoutHeatmapPublisher.publishRecovery failed: $e\n$st');
+    }
+    return null;
+  }
+
   /// The PNG for [exercises], or null when there is nothing to draw.
   ///
   /// Separate from [publish] so the render — the part that runs its own build
@@ -106,13 +142,7 @@ class WorkoutHeatmapPublisher {
       final highlights = _highlights(exercises);
       if (highlights.isEmpty) return null;
 
-      return await _render(
-        _HeatmapCanvas(
-          gender: gender,
-          frontHighlights: BodySlugMapper.forSide(highlights, BodySide.front),
-          backHighlights: BodySlugMapper.forSide(highlights, BodySide.back),
-        ),
-      );
+      return await _renderHighlights(highlights, gender);
     } catch (e, st) {
       debugPrint('WorkoutHeatmapPublisher.renderPng failed: $e\n$st');
       return null;
@@ -151,6 +181,17 @@ class WorkoutHeatmapPublisher {
       );
     }).toList();
   }
+
+  Future<Uint8List?> _renderHighlights(
+    List<BodyPartHighlightData> highlights,
+    BodyGender gender,
+  ) => _render(
+    _HeatmapCanvas(
+      gender: gender,
+      frontHighlights: BodySlugMapper.forSide(highlights, BodySide.front),
+      backHighlights: BodySlugMapper.forSide(highlights, BodySide.back),
+    ),
+  );
 
   /// Rasterises [child] on a render tree of its own.
   ///

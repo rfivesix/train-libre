@@ -6,10 +6,14 @@ When preparing an AI-generated routine, use the external [OpenExerciseDB exercis
 
 ## Find an exercise
 
-1. Open **Workout**, scroll past **All routines**, and tap **Exercise Catalog**. If the catalog is not available yet, follow the on-screen prompt to download its database.
+1. Open **Workout**, scroll past your routines and tap **Exercise Catalog**. The app includes over 1,000 active exercises for offline use. You can refresh the catalog from [Update Databases](food_catalogs.md#update-the-databases-manually).
 2. Enter a name or term in **Search...**. Tap **Filter** to narrow results by **Body region**, **Equipment**, **Purpose**, **Difficulty**, **Mechanic**, or **Sides**. You can select more than one option in a section; selections within a section widen results, while selections across sections narrow them.
 3. Turn on **Previously performed** to show exercises that appear in your workout history. Use **Reset** to clear the filters.
 4. Tap an exercise to view its description, classification, and involved muscles. When you have recorded it before, its detail page can also show exercise-specific history, records, and a chart. Use the chart’s metric menu and **30D**, **90D**, or **MAX** range controls to change the view.
+
+## Search by movement, muscle or equipment
+
+Try **chest dumbbell** to combine a muscle and equipment or **pull cable** to combine a movement and equipment. Search checks translated exercise names, primary and secondary muscles, movement patterns and other catalog terms. You can type a name in another catalog language even when the displayed name is different. Small spelling errors can still match. If a broad search returns many results, add a term or use filters to narrow the first 200 matches.
 
 ## Create a custom exercise
 

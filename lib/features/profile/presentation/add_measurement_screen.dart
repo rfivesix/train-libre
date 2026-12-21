@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../domain/repositories/profile_repository.dart';
+import 'weight_confirmation.dart';
 import '../../../generated/app_localizations.dart';
 import '../domain/models/measurement.dart';
 import '../domain/models/measurement_session.dart';
@@ -68,7 +69,20 @@ class _AddMeasurementScreenState extends State<AddMeasurementScreen> {
     super.dispose();
   }
 
-  void _saveSession() async {
+  bool _savingSession = false;
+
+  Future<void> _saveSession() async {
+    if (_savingSession) return;
+    _savingSession = true;
+    try {
+      await _persistSession();
+    } finally {
+      _savingSession = false;
+    }
+  }
+
+  Future<void> _persistSession() async {
+    final date = _selectedDateTime;
     final unitService = context.read<UnitService>();
     final List<Measurement> measurements = [];
     _controllers.forEach((key, controller) {
@@ -91,9 +105,21 @@ class _AddMeasurementScreenState extends State<AddMeasurementScreen> {
       }
     });
 
+    final weight = measurements.where((m) => m.type == 'weight').firstOrNull;
+    if (weight != null) {
+      final confirmed = await confirmNewMeasurementWeight(
+        context,
+        units: unitService,
+        repository: _repository,
+        weightKg: weight.value,
+        date: date,
+      );
+      if (!mounted || !confirmed || date != _selectedDateTime) return;
+    }
+
     if (measurements.isNotEmpty) {
       final session = MeasurementSession(
-        timestamp: _selectedDateTime,
+        timestamp: date,
         measurements: measurements,
       );
       await _repository.insertMeasurementSession(session);

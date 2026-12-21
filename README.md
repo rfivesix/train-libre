@@ -42,43 +42,80 @@ Designed for lifters and health-conscious users who want serious tracking withou
 <div align="center">
   <table>
     <tr>
-      <td width="24%" align="center">
-        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_diary.png" alt="Diary Log" width="100%"><br>
-        <sub><b>Diary</b></sub>
+      <td width="25%" align="center">
+        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_diary.png" alt="Daily Diary" width="100%"><br>
+        <sub><b>Daily Diary</b></sub>
       </td>
-      <td width="24%" align="center">
-        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_ai.png" alt="AI Meal Capture" width="100%"><br>
-        <sub><b>AI Meal Capture</b></sub>
+      <td width="25%" align="center">
+        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_training_plan.png" alt="Training Plan" width="100%"><br>
+        <sub><b>Training Plan</b></sub>
       </td>
-      <td width="24%" align="center">
-        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_running_workout.png" alt="Workout Tracking" width="100%"><br>
-        <sub><b>Workout</b></sub>
+      <td width="25%" align="center">
+        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_running_workout.png" alt="Live Workout Tracking" width="100%"><br>
+        <sub><b>Live Workout</b></sub>
       </td>
-      <td width="24%" align="center">
-        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_nutrition.png" alt="Nutrition Tracking" width="100%"><br>
+      <td width="25%" align="center">
+        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_exercise_details.png" alt="Exercise Details & Personal Records" width="100%"><br>
+        <sub><b>Exercise Details</b></sub>
+      </td>
+    </tr>
+    <tr>
+      <td width="25%" align="center">
+        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_ai_meal_capture.png" alt="AI Meal Scanner" width="100%"><br>
+        <sub><b>AI Meal Scanner</b></sub>
+      </td>
+      <td width="25%" align="center">
+        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_ai.png" alt="AI Meal Review" width="100%"><br>
+        <sub><b>AI Meal Review</b></sub>
+      </td>
+      <td width="25%" align="center">
+        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_ai_assistant.png" alt="AI Assistant" width="100%"><br>
+        <sub><b>AI Assistant</b></sub>
+      </td>
+      <td width="25%" align="center">
+        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_nutrition.png" alt="Nutrition & Weight Goal" width="100%"><br>
         <sub><b>Nutrition</b></sub>
       </td>
     </tr>
     <tr>
-      <td width="24%" align="center">
-        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_weekly_goal_review.png" alt="Goal Review" width="100%"><br>
-        <sub><b>Goal Review</b></sub>
+      <td width="25%" align="center">
+        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_weekly_goal_review.png" alt="Weekly Goal Review" width="100%"><br>
+        <sub><b>Weekly Goal Review</b></sub>
       </td>
-      <td width="24%" align="center">
-        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_recovery.png" alt="Recovery Trends" width="100%"><br>
+      <td width="25%" align="center">
+        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_statistics_dashboard.png" alt="Statistics Dashboard" width="100%"><br>
+        <sub><b>Statistics</b></sub>
+      </td>
+      <td width="25%" align="center">
+        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_recovery.png" alt="Muscle Recovery Tracker" width="100%"><br>
         <sub><b>Recovery</b></sub>
       </td>
-      <td width="24%" align="center">
-        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_measurements.png" alt="Body Measurements" width="100%"><br>
-        <sub><b>Measurements</b></sub>
-      </td>
-      <td width="24%" align="center">
-        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_data.png" alt="Data Insights" width="100%"><br>
-        <sub><b>Data Insights</b></sub>
+      <td width="25%" align="center">
+        <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_sleep_analysis.png" alt="Sleep Analysis" width="100%"><br>
+        <sub><b>Sleep Analysis</b></sub>
       </td>
     </tr>
   </table>
 </div>
+
+<details>
+  <summary>More screenshots (Measurements &amp; Data Hub)</summary>
+  <br />
+  <div align="center">
+    <table>
+      <tr>
+        <td width="25%" align="center">
+          <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_measurements.png" alt="Body Measurements" width="100%"><br>
+          <sub><b>Measurements</b></sub>
+        </td>
+        <td width="25%" align="center">
+          <img src="assets/screenshots/iOS/en-US/dark/iOS_dark_data.png" alt="Data Hub & Backups" width="100%"><br>
+          <sub><b>Data Hub</b></sub>
+        </td>
+      </tr>
+    </table>
+  </div>
+</details>
 
 ## Download & Install
 
@@ -132,12 +169,16 @@ Train Libre is built with Flutter and natively supports:
 - **On-Device AI with Apple Foundation Models:** On compatible iPhones with iOS 26 or later, use Apple's on-device model without a third-party API key. Photo understanding through this provider requires iOS 27 or later and a build with the necessary compiler support; availability depends on the device and system configuration.
 - **AI Meal Capture & Provider Choice:** Capture meals from photos, dictated speech, or text using a compatible provider. Choose Apple Foundation Models, bring your own key for OpenAI, Google Gemini, Anthropic Claude, Mistral, xAI Grok, or DeepSeek, or configure Ollama or an OpenAI-compatible endpoint. Review estimates before saving; catalog matching and validation provide checks but cannot guarantee accuracy.
 - **AI Assistant:** Ask questions, log a described or photographed meal, or prepare drafts for routines, training plans, and recipes. Review and apply or discard proposed changes. Access to stored app data is controlled in the assistant, and chat history is stored locally. See the [AI assistant guide](documentation/user_guide/ai_chat.md) for permissions and provider behavior.
-- **Workout & Routine Tracker (Hypertrophy & Strength):** Built for progressive overload, bodybuilding, and serious lifting. Create saved workout templates, customizable routines, and flexible training splits (PPL, Upper/Lower, Full Body). Log sets with warm-ups, working sets, failure sets, dropsets, timed sets, and RPE (Rate of Perceived Exertion) alongside rest timers and live session tracking.
-- **400+ Offline Exercise Library:** Bundled offline exercise database derived from [OpenExerciseDB](https://github.com/rfivesix/OpenExerciseDB) and wger. Filter by primary and secondary muscle groups, equipment, and movement patterns, or create custom exercises.
+- **Workout and routine tracker** — [Discover seven plans and 23 routines](documentation/user_guide/training_plans.md#use-a-curated-template) by rfivesix, save editable copies and organize routines in folders. Set rep ranges, swap exercises while keeping logged sets, pin notes and follow timers even when the workout is minimized.
+- **1,000+ offline exercises** — Search the [OpenExerciseDB](https://github.com/rfivesix/OpenExerciseDB) and wger catalog by name, muscle, movement and equipment across languages. [Import workout history](documentation/user_guide/importing_data.md) from Hevy, Strong, CSV or Excel with automatic exercise matching.
 - **Progress Tracking & Analytics:** Real-time personal record (PR) detection, estimated 1-Rep Max (1RM) progression curves (Brzycki model), volume load trends per muscle group, and comprehensive body measurement tracking (arms, chest, waist, hips, calves, thighs) with trend smoothing.
 - **Wearable & Health Sync:** Optionally import selected health data, including steps, sleep, heart rate, measurements, and daily nutrition totals, from **Apple Health** or **Health Connect**. Export supported measurements, nutrition, hydration, and workouts; available data and permissions vary by platform.
 - **Muscle Recovery & Readiness:** Per-set effort-aware residual load model with muscle-specific recovery decay and readiness heatmaps, paired with an algorithmic Sleep Health Score across five domains.
 - **Calorie & Macro Tracker:** Track nutrition, hydration, caffeine, creatine, and custom supplements in a local diary with adaptive weekly guidance and a Bayesian TDEE Estimator. Log foods from a catalog or enter macros manually without creating a catalog item.
+- **Faster logging** — Reuse your last portion, review calories and macros before saving, add frequently paired foods and choose from 11 [drink presets](documentation/user_guide/water_and_drinks.md) or a custom drink.
+- **[Wellbeing diary](documentation/user_guide/wellbeing_diary.md)** — Record symptoms, digestion, hunger, fullness, energy and sleep quality. Set [optional reminders](documentation/user_guide/notifications.md) for water, food, weight and protein with quiet hours.
+- **[Supplement Tracker](documentation/user_guide/logging_supplements.md)** — Browse 40 offline catalog entries, choose weekdays or log as needed and keep intake history in its original units.
+- **Personalization** — Match the app icon to your accent or choose an included design on supported phones. The interface supports eight languages including Swedish. Sweden is available as a [food catalog region](documentation/user_guide/food_catalogs.md).
 - **Meal Logging, Four Ways:** Barcode scanning, offline food catalog search, saved meal templates, or the camera — barcodes are detected passively while the meal camera is open, so there is no mode to pick in advance.
 - **LiDAR Scale Hint:** On supported iPhones, optional depth measurements can provide scale information for meal estimates. Devices without suitable depth data continue without it; portions remain estimates.
 - **Privacy & Local-First:** Core data is stored locally. Optional health integrations, backups, AI providers, catalog downloads, and usage statistics have their own data flows. No ads, commercial tracking, or mandatory cloud accounts.
@@ -231,3 +272,9 @@ the [ODbL](https://opendatacommons.org/licenses/odbl/).
 
 
 The BLS catalog is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Train Libre distributes the converted catalog with translated names, search aliases, and app categories. Attribution is also available in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and in the app About screen. The compressed catalog is downloaded from [the catalog release repository](https://github.com/rfivesix/train-libre-bls-catalog/releases); it is not bundled in the app binary.
+
+### OpenSupplementDB
+
+The Supplement Tracker includes a searchable offline catalog from [OpenSupplementDB](https://github.com/rfivesix/OpenSupplementDB). The bundled database uses schema 2 and includes 40 published entries. The catalog is separate from personal supplements, logs, notes, and settings. Opening the tracker checks the [latest manifest](https://github.com/rfivesix/OpenSupplementDB/releases/latest/download/manifest.json) for a compatible catalog; a failed check leaves the installed catalog in place. The application verifies the SHA-256 digest and SQLite integrity before replacement. The app uses an available translation for the current language and otherwise falls back to English; current English entries are AI-generated and not human-reviewed.
+
+Catalog content is © OpenSupplementDB contributors and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The compiled database is distributed unchanged. Research sources are linked by the catalog; those links do not grant rights to reproduce the source publications. User tracking remains in Train Libre. Caffeine and creatine use existing Train Libre supplement codes; other catalog-backed entries use `opensupplementdb:<id>`. A catalog entry can also be linked to an existing personal supplement without replacing its logs.

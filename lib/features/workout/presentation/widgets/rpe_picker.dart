@@ -66,7 +66,7 @@ class _RpePickerState extends State<_RpePicker> {
     // Keep the control stack and the main panel aligned, including when the
     // system text scale makes the explanations taller.
     final panelHeight =
-        242.0 +
+        256.0 +
         (MediaQuery.textScalerOf(context).scale(16) - 16).clamp(0.0, 20.0) * 9;
 
     final buttonSize = (panelHeight - 18) / 4;
@@ -153,52 +153,82 @@ class _RpePickerState extends State<_RpePicker> {
             height: panelHeight,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                SizedBox(
-                  height: buttonSize,
-                  child: _SideButton(
-                    icon: LucideIcons.keyboard_off,
-                    label: l10n.rpeSave,
-                    color: buttonColor,
-                    onTap: () => Navigator.pop(context, RpePickerResult(value)),
-                  ),
-                ),
-                const SizedBox(height: 6),
-                SizedBox(
-                  height: buttonSize,
-                  child: _SideButton(
-                    icon: Icons.add,
-                    label: '${l10n.rpeEffortTitle} +',
-                    color: buttonColor,
-                    onTap: value < 10 ? () => _change(value + 0.5) : null,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                SizedBox(
-                  height: buttonSize,
-                  child: _SideButton(
-                    icon: Icons.remove,
-                    label: '${l10n.rpeEffortTitle} −',
-                    color: buttonColor,
-                    onTap: value > 6 ? () => _change(value - 0.5) : null,
-                  ),
-                ),
-                if (widget.allowComplete) ...[
-                  const SizedBox(height: 6),
-                  Expanded(
-                    child: _SideButton(
-                      icon: Icons.check,
-                      label: l10n.doneButtonLabel,
-                      color: theme.colorScheme.primary,
-                      foreground: theme.colorScheme.onPrimary,
-                      onTap: () => Navigator.pop(
-                        context,
-                        RpePickerResult(value, complete: true),
+              children: widget.allowComplete
+                  ? [
+                      SizedBox(
+                        height: buttonSize,
+                        child: _SideButton(
+                          icon: LucideIcons.keyboard_off,
+                          label: l10n.rpeSave,
+                          color: buttonColor,
+                          onTap: () =>
+                              Navigator.pop(context, RpePickerResult(value)),
+                        ),
                       ),
-                    ),
-                  ),
-                ],
-              ],
+                      const SizedBox(height: 6),
+                      SizedBox(
+                        height: buttonSize,
+                        child: _SideButton(
+                          icon: Icons.add,
+                          label: '${l10n.rpeEffortTitle} +',
+                          color: buttonColor,
+                          onTap: value < 10 ? () => _change(value + 0.5) : null,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      SizedBox(
+                        height: buttonSize,
+                        child: _SideButton(
+                          icon: Icons.remove,
+                          label: '${l10n.rpeEffortTitle} −',
+                          color: buttonColor,
+                          onTap: value > 6 ? () => _change(value - 0.5) : null,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Expanded(
+                        child: _SideButton(
+                          icon: Icons.check,
+                          label: l10n.doneButtonLabel,
+                          color: theme.colorScheme.primary,
+                          foreground: theme.colorScheme.onPrimary,
+                          onTap: () => Navigator.pop(
+                            context,
+                            RpePickerResult(value, complete: true),
+                          ),
+                        ),
+                      ),
+                    ]
+                  : [
+                      Expanded(
+                        child: _SideButton(
+                          icon: Icons.add,
+                          label: '${l10n.rpeEffortTitle} +',
+                          color: buttonColor,
+                          onTap: value < 10 ? () => _change(value + 0.5) : null,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Expanded(
+                        child: _SideButton(
+                          icon: Icons.remove,
+                          label: '${l10n.rpeEffortTitle} −',
+                          color: buttonColor,
+                          onTap: value > 6 ? () => _change(value - 0.5) : null,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Expanded(
+                        child: _SideButton(
+                          icon: Icons.check,
+                          label: l10n.rpeSave,
+                          color: theme.colorScheme.primary,
+                          foreground: theme.colorScheme.onPrimary,
+                          onTap: () =>
+                              Navigator.pop(context, RpePickerResult(value)),
+                        ),
+                      ),
+                    ],
             ),
           ),
         ],

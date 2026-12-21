@@ -134,7 +134,7 @@ void main() {
       expect(uk.legacyBundledAssetDbPath, 'assets/db/hypertrack_prep_uk.db');
     });
 
-    test('includes NL, ES, and AU release channels and manifest paths', () {
+    test('includes NL, ES, AU, and SE release channels and manifest paths', () {
       final cases = {
         OffCatalogCountry.nl: (
           'off-foods-nl-stable',
@@ -147,6 +147,10 @@ void main() {
         OffCatalogCountry.au: (
           'off-foods-au-stable',
           'off_catalog_manifest_au.json',
+        ),
+        OffCatalogCountry.se: (
+          'off-foods-se-stable',
+          'off_catalog_manifest_se.json',
         ),
       };
       for (final entry in cases.entries) {
@@ -165,11 +169,23 @@ void main() {
           OffCatalogCountry.nl,
           OffCatalogCountry.es,
           OffCatalogCountry.au,
+          OffCatalogCountry.se,
         ]),
       );
       expect(OffCatalogCountryCodec.parseOrDefault('nl'), OffCatalogCountry.nl);
       expect(OffCatalogCountryCodec.parseOrDefault('es'), OffCatalogCountry.es);
       expect(OffCatalogCountryCodec.parseOrDefault('au'), OffCatalogCountry.au);
+      expect(
+        OffCatalogCountryCodec.parseOrDefault(' SE '),
+        OffCatalogCountry.se,
+      );
+      final sweden = AppDataSources.offCatalogForCountry(OffCatalogCountry.se);
+      expect(sweden.defaultDbPath, 'train_libre_off_se.db');
+      expect(sweden.baseUrl, endsWith('/off-foods-se-stable/'));
+      expect(
+        sweden.localManifestFileName,
+        'off_catalog_manifest_se_cached.json',
+      );
     });
   });
 }

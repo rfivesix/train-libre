@@ -1,3 +1,5 @@
+import '../../../widgets/common/app_scrollbar.dart';
+
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -54,140 +56,143 @@ class _AboutScreenState extends State<AboutScreen> {
               final version = info?.version ?? '...';
               final buildNumber = info?.buildNumber ?? '...';
 
-              return ListView(
-                physics: const BouncingScrollPhysics(),
-                padding: EdgeInsets.fromLTRB(
-                  DesignConstants.spacingXL,
-                  topPadding + DesignConstants.spacingXL,
-                  DesignConstants.spacingXL,
-                  DesignConstants.bottomContentSpacer,
-                ),
-                children: [
-                  // App Logo Card
-                  SummaryCard(
-                    padding: const EdgeInsets.all(DesignConstants.spacingXL),
-                    child: Center(
-                      child: Column(
-                        children: [
-                          SvgPicture.asset(
-                            'assets/icon/train-libre_icon_dark_green_no_bg.svg',
-                            height: 100,
-                          ),
-                          const SizedBox(height: DesignConstants.spacingL),
-                          Text(
-                            l10n.appTitle,
-                            style: Theme.of(context).textTheme.headlineMedium
-                                ?.copyWith(fontWeight: FontWeight.bold),
-                          ),
-                          Text(
-                            'Version $version ($buildNumber)',
-                            style: Theme.of(context).textTheme.bodyMedium,
-                          ),
-                          const SizedBox(height: DesignConstants.spacingXS),
-                          Text(
-                            'GNU General Public License v3.0',
-                            style: Theme.of(context).textTheme.bodyMedium,
-                          ),
-                        ],
+              return AppScrollbar(
+                builder: (context, scrollController) => ListView(
+                  controller: scrollController,
+                  physics: const BouncingScrollPhysics(),
+                  padding: EdgeInsets.fromLTRB(
+                    DesignConstants.spacingXL,
+                    topPadding + DesignConstants.spacingXL,
+                    DesignConstants.spacingXL,
+                    DesignConstants.bottomContentSpacer,
+                  ),
+                  children: [
+                    // App Logo Card
+                    SummaryCard(
+                      padding: const EdgeInsets.all(DesignConstants.spacingXL),
+                      child: Center(
+                        child: Column(
+                          children: [
+                            SvgPicture.asset(
+                              'assets/icon/train-libre_icon_dark_green_no_bg.svg',
+                              height: 100,
+                            ),
+                            const SizedBox(height: DesignConstants.spacingL),
+                            Text(
+                              l10n.appTitle,
+                              style: Theme.of(context).textTheme.headlineMedium
+                                  ?.copyWith(fontWeight: FontWeight.bold),
+                            ),
+                            Text(
+                              'Version $version ($buildNumber)',
+                              style: Theme.of(context).textTheme.bodyMedium,
+                            ),
+                            const SizedBox(height: DesignConstants.spacingXS),
+                            Text(
+                              'GNU General Public License v3.0',
+                              style: Theme.of(context).textTheme.bodyMedium,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: DesignConstants.spacingXXL),
-                  AppSectionHeader(title: l10n.about_section),
+                    const SizedBox(height: DesignConstants.spacingXXL),
+                    AppSectionHeader(title: l10n.about_section),
 
-                  Column(
-                    children: [
-                      AppLinkRow(
-                        title: l10n.whatsNewAboutRow,
-                        subtitle: l10n.whatsNewAboutRowSubtitle,
-                        onTap: () => _openWhatsNew(context),
-                      ),
-                      AppLinkRow(
-                        title: l10n.used_libraries,
-                        onTap: () => _openUsedPackages(context),
-                      ),
-                      AppLinkRow(
-                        title: l10n.licensing_info,
-                        onTap: () => _launchURL(
-                          'https://github.com/rfivesix/train-libre/blob/main/LICENSE',
+                    Column(
+                      children: [
+                        AppLinkRow(
+                          title: l10n.whatsNewAboutRow,
+                          subtitle: l10n.whatsNewAboutRowSubtitle,
+                          onTap: () => _openWhatsNew(context),
                         ),
-                      ),
-                      AppLinkRow(
-                        title: l10n.project_website,
-                        onTap: () => _launchURL('https://trainlibre.com/'),
-                      ),
-                      AppLinkRow(
-                        title: l10n.github_repository,
-                        onTap: () => _launchURL(
-                          'https://github.com/rfivesix/train-libre',
+                        AppLinkRow(
+                          title: l10n.used_libraries,
+                          onTap: () => _openUsedPackages(context),
                         ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: DesignConstants.spacingXXL),
-                  AppSectionHeader(title: l10n.attribution_title),
+                        AppLinkRow(
+                          title: l10n.licensing_info,
+                          onTap: () => _launchURL(
+                            'https://github.com/rfivesix/train-libre/blob/main/LICENSE',
+                          ),
+                        ),
+                        AppLinkRow(
+                          title: l10n.project_website,
+                          onTap: () => _launchURL('https://trainlibre.com/'),
+                        ),
+                        AppLinkRow(
+                          title: l10n.github_repository,
+                          onTap: () => _launchURL(
+                            'https://github.com/rfivesix/train-libre',
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: DesignConstants.spacingXXL),
+                    AppSectionHeader(title: l10n.attribution_title),
 
-                  Column(
-                    children: [
-                      // CC BY-SA 4.0 asks for three things by name: credit
-                      // the source with a link back to it, name the licence
-                      // with a link to it, and keep the upstream derivation
-                      // visible. Hence three rows rather than one — the
-                      // wording follows ATTRIBUTION.md in the data repository.
-                      AppLinkRow(
-                        title: l10n.exerciseDataAttribution,
-                        subtitle: 'github.com/rfivesix/OpenExerciseDB',
-                        trailingIcon: LucideIcons.external_link,
-                        onTap: () => _launchURL(
-                          'https://github.com/rfivesix/OpenExerciseDB',
+                    Column(
+                      children: [
+                        // CC BY-SA 4.0 asks for three things by name: credit
+                        // the source with a link back to it, name the licence
+                        // with a link to it, and keep the upstream derivation
+                        // visible. Hence three rows rather than one — the
+                        // wording follows ATTRIBUTION.md in the data repository.
+                        AppLinkRow(
+                          title: l10n.exerciseDataAttribution,
+                          subtitle: 'github.com/rfivesix/OpenExerciseDB',
+                          trailingIcon: LucideIcons.external_link,
+                          onTap: () => _launchURL(
+                            'https://github.com/rfivesix/OpenExerciseDB',
+                          ),
                         ),
-                      ),
-                      AppLinkRow(
-                        title: l10n.exerciseDataLicense,
-                        subtitle: 'CC BY-SA 4.0',
-                        trailingIcon: LucideIcons.external_link,
-                        onTap: () => _launchURL(
-                          'https://creativecommons.org/licenses/by-sa/4.0/',
+                        AppLinkRow(
+                          title: l10n.exerciseDataLicense,
+                          subtitle: 'CC BY-SA 4.0',
+                          trailingIcon: LucideIcons.external_link,
+                          onTap: () => _launchURL(
+                            'https://creativecommons.org/licenses/by-sa/4.0/',
+                          ),
                         ),
-                      ),
-                      AppLinkRow(
-                        title: l10n.exerciseDataUpstream,
-                        subtitle: 'wger.de',
-                        trailingIcon: LucideIcons.external_link,
-                        onTap: () => _launchURL('https://wger.de/'),
-                      ),
-                      AppLinkRow(
-                        title: l10n.openFoodFactsSource,
-                        subtitle: 'openfoodfacts.org (ODbL 1.0)',
-                        trailingIcon: LucideIcons.external_link,
-                        onTap: () => _launchURL('https://openfoodfacts.org/'),
-                      ),
-                      AppLinkRow(
-                        title: l10n.blsFoodSource,
-                        subtitle: 'DOI: 10.25826/Data20251217-134202-0',
-                        trailingIcon: LucideIcons.external_link,
-                        onTap: () => _launchURL(
-                          'https://doi.org/10.25826/Data20251217-134202-0',
+                        AppLinkRow(
+                          title: l10n.exerciseDataUpstream,
+                          subtitle: 'wger.de',
+                          trailingIcon: LucideIcons.external_link,
+                          onTap: () => _launchURL('https://wger.de/'),
                         ),
-                      ),
-                      AppLinkRow(
-                        title: l10n.blsFoodLicense,
-                        subtitle: 'CC BY 4.0',
-                        trailingIcon: LucideIcons.external_link,
-                        onTap: () => _launchURL(
-                          'https://creativecommons.org/licenses/by/4.0/',
+                        AppLinkRow(
+                          title: l10n.openFoodFactsSource,
+                          subtitle: 'openfoodfacts.org (ODbL 1.0)',
+                          trailingIcon: LucideIcons.external_link,
+                          onTap: () => _launchURL('https://openfoodfacts.org/'),
                         ),
-                      ),
-                      AppLinkRow(
-                        title: l10n.blsFoodModifications,
-                        subtitle: l10n.blsModificationsDetail,
-                        onTap: () => _launchURL(
-                          'https://github.com/rfivesix/train-libre-bls-catalog',
+                        AppLinkRow(
+                          title: l10n.blsFoodSource,
+                          subtitle: 'DOI: 10.25826/Data20251217-134202-0',
+                          trailingIcon: LucideIcons.external_link,
+                          onTap: () => _launchURL(
+                            'https://doi.org/10.25826/Data20251217-134202-0',
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                ],
+                        AppLinkRow(
+                          title: l10n.blsFoodLicense,
+                          subtitle: 'CC BY 4.0',
+                          trailingIcon: LucideIcons.external_link,
+                          onTap: () => _launchURL(
+                            'https://creativecommons.org/licenses/by/4.0/',
+                          ),
+                        ),
+                        AppLinkRow(
+                          title: l10n.blsFoodModifications,
+                          subtitle: l10n.blsModificationsDetail,
+                          onTap: () => _launchURL(
+                            'https://github.com/rfivesix/train-libre-bls-catalog',
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               );
             },
           ),
@@ -239,40 +244,44 @@ class _UsedPackagesScreen extends StatelessWidget {
               }
 
               final packages = snapshot.data!;
-              return ListView.builder(
-                physics: const BouncingScrollPhysics(),
-                padding: EdgeInsets.fromLTRB(
-                  DesignConstants.spacingL,
-                  topPadding + DesignConstants.spacingXL,
-                  DesignConstants.spacingL,
-                  DesignConstants.bottomContentSpacer,
+              return AppScrollbar(
+                builder: (context, scrollController) => ListView.builder(
+                  controller: scrollController,
+                  physics: const BouncingScrollPhysics(),
+                  padding: EdgeInsets.fromLTRB(
+                    DesignConstants.spacingL,
+                    topPadding + DesignConstants.spacingXL,
+                    DesignConstants.spacingL,
+                    DesignConstants.bottomContentSpacer,
+                  ),
+                  itemCount: packages.length,
+                  itemBuilder: (context, index) {
+                    final package = packages[index];
+                    return SummaryCard(
+                      margin: const EdgeInsets.only(
+                        bottom: DesignConstants.spacingM,
+                      ),
+                      padding: EdgeInsets.zero,
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) =>
+                              _PackageLicenseScreen(bundle: package),
+                        ),
+                      ),
+                      child: ListTile(
+                        title: Text(
+                          package.name,
+                          style: Theme.of(context).textTheme.bodyLarge
+                              ?.copyWith(fontWeight: FontWeight.bold),
+                        ),
+                        subtitle: Text(
+                          '${package.entries.length} ${title.toLowerCase()}',
+                        ),
+                        trailing: const Icon(LucideIcons.chevron_right),
+                      ),
+                    );
+                  },
                 ),
-                itemCount: packages.length,
-                itemBuilder: (context, index) {
-                  final package = packages[index];
-                  return SummaryCard(
-                    margin: const EdgeInsets.only(
-                      bottom: DesignConstants.spacingM,
-                    ),
-                    padding: EdgeInsets.zero,
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => _PackageLicenseScreen(bundle: package),
-                      ),
-                    ),
-                    child: ListTile(
-                      title: Text(
-                        package.name,
-                        style: Theme.of(context).textTheme.bodyLarge
-                            ?.copyWith(fontWeight: FontWeight.bold),
-                      ),
-                      subtitle: Text(
-                        '${package.entries.length} ${title.toLowerCase()}',
-                      ),
-                      trailing: const Icon(LucideIcons.chevron_right),
-                    ),
-                  );
-                },
               );
             },
           ),
@@ -316,38 +325,42 @@ class _PackageLicenseScreen extends StatelessWidget {
       appBar: GlobalAppBar(title: bundle.name),
       body: Stack(
         children: [
-          ListView(
-            physics: const BouncingScrollPhysics(),
-            padding: EdgeInsets.fromLTRB(
-              DesignConstants.spacingL,
-              topPadding + DesignConstants.spacingXL,
-              DesignConstants.spacingL,
-              DesignConstants.bottomContentSpacer,
-            ),
-            children: [
-              for (final entry in bundle.entries)
-                SummaryCard(
-                  padding: const EdgeInsets.all(DesignConstants.spacingL),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      for (final paragraph in entry.paragraphs)
-                        Padding(
-                          padding: EdgeInsetsDirectional.only(
-                            start: paragraph.indent * DesignConstants.spacingL,
-                            bottom: DesignConstants.spacingM,
-                          ),
-                          child: SelectableText(
-                            paragraph.text,
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              height: 1.55,
+          AppScrollbar(
+            builder: (context, scrollController) => ListView(
+              controller: scrollController,
+              physics: const BouncingScrollPhysics(),
+              padding: EdgeInsets.fromLTRB(
+                DesignConstants.spacingL,
+                topPadding + DesignConstants.spacingXL,
+                DesignConstants.spacingL,
+                DesignConstants.bottomContentSpacer,
+              ),
+              children: [
+                for (final entry in bundle.entries)
+                  SummaryCard(
+                    padding: const EdgeInsets.all(DesignConstants.spacingL),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        for (final paragraph in entry.paragraphs)
+                          Padding(
+                            padding: EdgeInsetsDirectional.only(
+                              start:
+                                  paragraph.indent * DesignConstants.spacingL,
+                              bottom: DesignConstants.spacingM,
+                            ),
+                            child: SelectableText(
+                              paragraph.text,
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                height: 1.55,
+                              ),
                             ),
                           ),
-                        ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
         ],
       ),

@@ -60,8 +60,8 @@ object HomeWidgetStore {
     }
 
     fun clearSnapshot(context: Context): Boolean = try {
-        val file = snapshotFile(context)
-        if (file.exists()) file.delete() else true
+        // The widget directory also contains the last workout's heatmap.
+        directory(context).deleteRecursively()
     } catch (_: Exception) {
         false
     }

@@ -8,6 +8,7 @@ import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 import '../domain/repositories/profile_repository.dart';
+import 'weight_confirmation.dart';
 import '../../../generated/app_localizations.dart';
 import '../domain/models/measurement.dart';
 import '../domain/models/measurement_session.dart';
@@ -17,6 +18,8 @@ import '../../../widgets/common/common.dart';
 import '../../app/presentation/widgets/glass_bottom_menu.dart';
 import '../../../widgets/common/glass_fab.dart';
 import '../../../widgets/common/global_app_bar.dart';
+import '../../../widgets/common/period_page_view.dart';
+import '../../statistics/domain/calendar_period_sequence.dart';
 import '../../../widgets/common/seamless_loading_overlay.dart';
 import 'widgets/measurement_chart_widget.dart';
 import '../../../util/l10n_ext.dart';
@@ -68,7 +71,31 @@ class MeasurementsScreen extends StatefulWidget {
     this.repository,
     this.initialMeasurementType,
     this.initialBlock,
-  });
+  }) : _embedded = false,
+       _initialAnchor = null,
+       _initialRolling = true,
+       _revision = 0,
+       _onMetricChanged = null,
+       _onDataChanged = null;
+
+  const MeasurementsScreen._page({
+    required this.repository,
+    required this.initialMeasurementType,
+    required this.initialBlock,
+    required DateTime anchor,
+    required bool rolling,
+    required this._revision,
+    required this._onMetricChanged,
+    required this._onDataChanged,
+  }) : _embedded = true,
+       _initialAnchor = anchor,
+       _initialRolling = rolling;
+  final bool _embedded;
+  final DateTime? _initialAnchor;
+  final bool _initialRolling;
+  final int _revision;
+  final ValueChanged<String>? _onMetricChanged;
+  final VoidCallback? _onDataChanged;
 
   @override
   State<MeasurementsScreen> createState() => _MeasurementsScreenState();
@@ -79,6 +106,7 @@ class _MeasurementsScreenState extends State<MeasurementsScreen> {
   late final IProfileRepository _repository =
       widget.repository ?? context.read<IProfileRepository>();
 
+  int _revision = 0;
   bool _isLoading = true;
   List<MeasurementSession> _sessions = [];
   String? _selectedChartType;
@@ -97,12 +125,12 @@ class _MeasurementsScreenState extends State<MeasurementsScreen> {
   bool _isRolling = true;
 
   List<String> _timeRangeLabels(AppLocalizations l10n) => [
-        l10n.filter7DaysShort,
-        l10n.filter1MonthShort,
-        l10n.filter3MonthsShort,
-        l10n.filter6MonthsShort,
-        l10n.filterMax,
-      ];
+    l10n.filter7DaysShort,
+    l10n.filter1MonthShort,
+    l10n.filter3MonthsShort,
+    l10n.filter6MonthsShort,
+    l10n.filterMax,
+  ];
 
   DateTimeRange get _activeDateRange {
     if (_isRolling) return _activeBlock.getRollingBounds();
@@ -146,7 +174,8 @@ class _MeasurementsScreenState extends State<MeasurementsScreen> {
             previousAnchor,
             DateTime(2020),
           );
-          final isPreviousToOngoing = !_isRolling &&
+          final isPreviousToOngoing =
+              !_isRolling &&
               myBounds.start.isAtSameMomentAs(previousBounds.start);
 
           if (isPreviousToOngoing && _activeBlock != TimeframeBlock.day) {
@@ -186,15 +215,20 @@ class _MeasurementsScreenState extends State<MeasurementsScreen> {
   void initState() {
     super.initState();
     _selectedChartType = widget.initialMeasurementType;
+    _anchorDate = widget._initialAnchor ?? _anchorDate;
+    _isRolling = widget._initialRolling;
     final initialBlock = widget.initialBlock;
     if (initialBlock != null && _blocks.contains(initialBlock)) {
       _activeBlock = initialBlock;
     }
-    unawaited(
-      TelemetryService.instance.trackScreenView(
-        screenName: ScreenName.bodyMeasurements,
-      ),
-    );
+    if (_activeBlock == TimeframeBlock.maxBlock) _isRolling = false;
+    if (!widget._embedded) {
+      unawaited(
+        TelemetryService.instance.trackScreenView(
+          screenName: ScreenName.bodyMeasurements,
+        ),
+      );
+    }
     // Loads as soon as the first frame is out, so the push transition still
     // animates against the skeleton instead of waiting out a fixed delay.
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -202,6 +236,18 @@ class _MeasurementsScreenState extends State<MeasurementsScreen> {
         _loadMeasurements();
       }
     });
+  }
+
+  @override
+  void didUpdateWidget(MeasurementsScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget._embedded &&
+        widget.initialMeasurementType != oldWidget.initialMeasurementType) {
+      _selectedChartType = widget.initialMeasurementType;
+    }
+    if (widget._embedded && widget._revision != oldWidget._revision) {
+      _loadMeasurements();
+    }
   }
 
   @override
@@ -240,7 +286,12 @@ class _MeasurementsScreenState extends State<MeasurementsScreen> {
     } catch (e) {
       debugPrint('Error loading measurements: $e');
     } finally {
-      if (mounted) setState(() => _isLoading = false);
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+          if (!widget._embedded) _revision++;
+        });
+      }
     }
   }
 
@@ -253,7 +304,10 @@ class _MeasurementsScreenState extends State<MeasurementsScreen> {
     try {
       await _repository.deleteMeasurementSession(sessionId);
     } finally {
-      if (mounted) await _loadMeasurements();
+      if (mounted) {
+        await _loadMeasurements();
+        widget._onDataChanged?.call();
+      }
     }
   }
 
@@ -272,6 +326,7 @@ class _MeasurementsScreenState extends State<MeasurementsScreen> {
           onSaved: () {
             close();
             _loadMeasurements();
+            widget._onDataChanged?.call();
           },
         );
       },
@@ -280,12 +335,16 @@ class _MeasurementsScreenState extends State<MeasurementsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (widget._embedded && !_isLoading) PeriodPageReady.report(context);
     final l10n = AppLocalizations.of(context)!;
     final unitService = context.watch<UnitService>();
     final locale = Localizations.localeOf(context).toString();
     final dateFormat = DateFormat.yMMMMEEEEd(locale).add_Hm();
-    final double topPadding =
-        MediaQuery.of(context).padding.top + kToolbarHeight + 56;
+    final double topPadding = widget._embedded
+        ? MediaQuery.paddingOf(context).top
+        : MediaQuery.paddingOf(context).top + kToolbarHeight + 56;
+    final scrollController =
+        PeriodScrollController.maybeOf(context) ?? _scrollController;
 
     final chartType = _displayChartType;
     final hasNoData = !_isLoading && _filteredSessions.isEmpty;
@@ -316,14 +375,14 @@ class _MeasurementsScreenState extends State<MeasurementsScreen> {
       onTapDateDisplay: _activeBlock == TimeframeBlock.maxBlock
           ? null
           : () async {
-              final selected =
-                  await adaptive_pickers.showAdaptiveTimeframePicker(
-                context: context,
-                activeBlock: _activeBlock,
-                initialAnchor: _anchorDate,
-                initialIsRolling: _isRolling,
-                earliestAvailableDay: DateTime(2020),
-              );
+              final selected = await adaptive_pickers
+                  .showAdaptiveTimeframePicker(
+                    context: context,
+                    activeBlock: _activeBlock,
+                    initialAnchor: _anchorDate,
+                    initialIsRolling: _isRolling,
+                    earliestAvailableDay: DateTime(2020),
+                  );
               if (selected != null) {
                 setState(() {
                   _anchorDate = selected.anchorDate;
@@ -335,7 +394,7 @@ class _MeasurementsScreenState extends State<MeasurementsScreen> {
       showDateNavigation: _activeBlock != TimeframeBlock.maxBlock,
     );
 
-    return Scaffold(
+    final scaffold = Scaffold(
       extendBodyBehindAppBar: true,
       appBar: GlobalAppBar(
         title: l10n.measurementsScreenTitle,
@@ -363,13 +422,13 @@ class _MeasurementsScreenState extends State<MeasurementsScreen> {
         child: ScrollConfiguration(
           behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false),
           child: CupertinoScrollbar(
-            controller: _scrollController,
-            thumbVisibility: true,
+            controller: scrollController,
+            thumbVisibility: false,
             thickness: 4,
             thicknessWhileDragging: 8,
             mainAxisMargin: 0,
             child: CustomScrollView(
-              controller: _scrollController,
+              controller: scrollController,
               slivers: [
                 SliverPadding(
                   padding: EdgeInsets.only(
@@ -479,6 +538,37 @@ class _MeasurementsScreenState extends State<MeasurementsScreen> {
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
     );
+    if (widget._embedded) return scaffold.body!;
+    return Scaffold(
+      extendBodyBehindAppBar: true,
+      appBar: scaffold.appBar,
+      backgroundColor: scaffold.backgroundColor,
+      floatingActionButton: scaffold.floatingActionButton,
+      floatingActionButtonLocation: scaffold.floatingActionButtonLocation,
+      body: CalendarPeriodPageView(
+        waitForPageReady: true,
+        block: _activeBlock,
+        selection: CalendarPeriodSelection(
+          anchor: _anchorDate,
+          isRolling: _isRolling,
+        ),
+        onChanged: (selection) => setState(() {
+          _anchorDate = selection.anchor;
+          _isRolling = selection.isRolling;
+        }),
+        builder: (context, selection) => MeasurementsScreen._page(
+          repository: _repository,
+          initialMeasurementType: _selectedChartType,
+          initialBlock: _activeBlock,
+          anchor: selection.anchor,
+          rolling: selection.isRolling,
+          revision: _revision,
+          onMetricChanged: (value) =>
+              setState(() => _selectedChartType = value),
+          onDataChanged: () => _loadMeasurements(),
+        ),
+      ),
+    );
   }
 
   Widget _buildChartTypeSelector(AppLocalizations l10n) {
@@ -495,6 +585,7 @@ class _MeasurementsScreenState extends State<MeasurementsScreen> {
           selectedValue: chartType,
           onSelected: (String newValue) {
             setState(() => _selectedChartType = newValue);
+            widget._onMetricChanged?.call(newValue);
           },
           items: types
               .map(
@@ -587,9 +678,7 @@ class _MeasurementsScreenState extends State<MeasurementsScreen> {
             const SizedBox(width: DesignConstants.spacingM),
             Text(
               '$value $unit'.trim(),
-              style: Theme.of(context)
-                  .textTheme
-                  .bodyMedium
+              style: Theme.of(context).textTheme.bodyMedium
                   ?.copyWith(fontWeight: FontWeight.w600),
               textAlign: TextAlign.end,
             ),
@@ -738,7 +827,8 @@ class _MeasurementsScreenState extends State<MeasurementsScreen> {
     String chartType,
     DateTimeRange range,
   ) {
-    final key = '$chartType|${range.start.millisecondsSinceEpoch}'
+    final key =
+        '$chartType|${range.start.millisecondsSinceEpoch}'
         '|${range.end.millisecondsSinceEpoch}';
     final cached = _mockChartPoints;
     if (cached != null && _mockChartKey == key) return cached;
@@ -831,10 +921,11 @@ class _MeasurementFormSheetState extends State<MeasurementFormSheet> {
   void initState() {
     super.initState();
     _repository = widget.repository ?? context.read<IProfileRepository>();
-    _selectedDateTime = (widget.existingSession?.timestamp ??
-            widget.initialDate ??
-            DateTime.now())
-        .withCurrentTime;
+    _selectedDateTime =
+        (widget.existingSession?.timestamp ??
+                widget.initialDate ??
+                DateTime.now())
+            .withCurrentTime;
     for (var key in _measurementTypes.keys) {
       _controllers[key] = TextEditingController();
     }
@@ -928,7 +1019,20 @@ class _MeasurementFormSheetState extends State<MeasurementFormSheet> {
     }
   }
 
-  void _saveSession() async {
+  bool _savingSession = false;
+
+  Future<void> _saveSession() async {
+    if (_savingSession) return;
+    _savingSession = true;
+    try {
+      await _persistSession();
+    } finally {
+      _savingSession = false;
+    }
+  }
+
+  Future<void> _persistSession() async {
+    final date = _selectedDateTime;
     final unitService = context.read<UnitService>();
     final List<Measurement> measurements = [];
     _controllers.forEach((key, controller) {
@@ -951,15 +1055,24 @@ class _MeasurementFormSheetState extends State<MeasurementFormSheet> {
       }
     });
 
+    final weight = measurements.where((m) => m.type == 'weight').firstOrNull;
+    if (widget.existingSession == null && weight != null) {
+      final confirmed = await confirmNewMeasurementWeight(
+        context,
+        units: unitService,
+        repository: _repository,
+        weightKg: weight.value,
+        date: date,
+      );
+      if (!mounted || !confirmed || date != _selectedDateTime) return;
+    }
+
     if (widget.existingSession?.id != null) {
       await _repository.deleteMeasurementSession(widget.existingSession!.id!);
     }
     if (measurements.isNotEmpty) {
       await _repository.insertMeasurementSession(
-        MeasurementSession(
-          timestamp: _selectedDateTime,
-          measurements: measurements,
-        ),
+        MeasurementSession(timestamp: date, measurements: measurements),
       );
     }
     if (mounted) widget.onSaved();
@@ -981,18 +1094,12 @@ class _MeasurementFormSheetState extends State<MeasurementFormSheet> {
           children: [
             TextButton.icon(
               icon: const Icon(LucideIcons.calendar, size: 20),
-              label: Text(
-                formattedDate,
-                style: const TextStyle(fontSize: 16),
-              ),
+              label: Text(formattedDate, style: const TextStyle(fontSize: 16)),
               onPressed: _selectDate,
             ),
             TextButton.icon(
               icon: const Icon(LucideIcons.clock, size: 20),
-              label: Text(
-                formattedTime,
-                style: const TextStyle(fontSize: 16),
-              ),
+              label: Text(formattedTime, style: const TextStyle(fontSize: 16)),
               onPressed: _selectTime,
             ),
           ],

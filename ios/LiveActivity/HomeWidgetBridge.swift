@@ -29,9 +29,25 @@ final class HomeWidgetBridge {
       }
       result(FileManager.default.fileExists(atPath: url.path))
     case "clearSnapshot":
-      TrainLibreHomeWidget.defaults?.removeObject(forKey: TrainLibreHomeWidget.snapshotKey)
-      Self.reloadTimelines()
-      result(true)
+      guard let defaults = TrainLibreHomeWidget.defaults,
+            let directory = TrainLibreHomeWidget.containerURL else {
+        result(false)
+        return
+      }
+      defaults.removeObject(forKey: TrainLibreHomeWidget.snapshotKey)
+      defer { Self.reloadTimelines() }
+      do {
+        let files = try FileManager.default.contentsOfDirectory(
+          at: directory, includingPropertiesForKeys: nil)
+        for file in files where (file.lastPathComponent.hasPrefix("last_workout_heatmap_")
+          || file.lastPathComponent.hasPrefix("recovery_heatmap_"))
+          && file.pathExtension == "png" {
+          try FileManager.default.removeItem(at: file)
+        }
+        result(true)
+      } catch {
+        result(false)
+      }
     default:
       result(FlutterMethodNotImplemented)
     }
@@ -90,7 +106,8 @@ final class HomeWidgetBridge {
     do {
       try bytes.data.write(to: url, options: .atomic)
       Self.sweepSiblings(of: url)
-      Self.reloadTimelines()
+      // Recovery publishes its matching snapshot immediately after the image.
+      if !name.hasPrefix("recovery_heatmap_") { Self.reloadTimelines() }
       result(true)
     } catch {
       result(false)

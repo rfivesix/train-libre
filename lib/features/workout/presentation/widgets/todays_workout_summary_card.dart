@@ -2,17 +2,13 @@
 
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../util/design_constants.dart';
-
 import '../../../../generated/app_localizations.dart';
 
 import 'package:provider/provider.dart';
 
 import '../../../../services/unit_service.dart';
 import '../../../../util/time_util.dart';
-import '../../../../widgets/common/summary_card.dart';
-
-import 'package:flutter_lucide/flutter_lucide.dart';
+import '../../../../widgets/common/diary_summary_card.dart';
 
 /// A summary card specifically for displaying today's workout activity.
 ///
@@ -30,6 +26,9 @@ class TodaysWorkoutSummaryCard extends StatelessWidget {
   /// Total number of workout sessions logged today.
   final int workoutCount;
 
+  /// Names of the completed sessions, in display order.
+  final List<String?> workoutNames;
+
   /// Callback when the card is tapped.
   final VoidCallback onTap;
 
@@ -39,13 +38,13 @@ class TodaysWorkoutSummaryCard extends StatelessWidget {
     required this.volume,
     required this.sets,
     required this.workoutCount,
+    required this.workoutNames,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
 
     // Builds the subtitle text with all statistics.
     final unitService = Provider.of<UnitService>(context);
@@ -53,43 +52,18 @@ class TodaysWorkoutSummaryCard extends StatelessWidget {
       volume,
       UnitDimension.weight,
     );
-    final subtitleText =
+    final statsText =
         '${formatDuration(duration)}  •  ${displayVolume.toStringAsFixed(0)} ${unitService.suffixFor(UnitDimension.weight)}  •  ${l10n.setCount(sets)}';
 
-    return SummaryCard(
-      // Padding is handled by ListTile.
-      padding: EdgeInsets.zero,
-      margin: const EdgeInsets.symmetric(vertical: DesignConstants.spacingXS),
-      child: ListTile(
-        onTap: onTap,
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: DesignConstants.spacingM,
-          vertical: DesignConstants.screenPaddingVertical,
-        ),
-        title: Text(
-          workoutCount > 1
-              ? l10n
-                    .workoutsLabel // "Workouts"
-              : l10n.workout, // "Workout"
-          style: theme.textTheme.titleMedium?.copyWith(
-            color: theme.brightness == Brightness.dark
-                ? Colors.white
-                : Colors.black,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        subtitle: Text(
-          subtitleText,
-          style: theme.textTheme.bodyMedium?.copyWith(
-            color: theme.colorScheme.onSurface,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        trailing: Icon(
-          LucideIcons.chevron_right,
-          color: theme.colorScheme.onSurface,
-        ),
-      ),
-    );
+    String displayName(String? name) =>
+        name == null || name.trim().isEmpty ? l10n.freeWorkoutTitle : name;
+    final title = workoutCount > 1
+        ? l10n.workoutsLabel
+        : displayName(workoutNames.isEmpty ? null : workoutNames.first);
+    final subtitleText = workoutCount > 1
+        ? workoutNames.map(displayName).join(', ')
+        : statsText;
+
+    return DiarySummaryCard(title: title, subtitle: subtitleText, onTap: onTap);
   }
 }

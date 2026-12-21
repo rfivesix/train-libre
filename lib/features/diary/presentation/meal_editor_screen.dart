@@ -24,8 +24,10 @@ extension MealTypeTimeExtension on MealType {
   /// * 11:00 - 15:59 -> MealType.lunch
   /// * 16:00 - 20:59 -> MealType.dinner
   /// * 21:00 - 04:59 -> MealType.snack
-  static MealType fromCurrentTime() {
-    final hour = DateTime.now().hour;
+  static MealType fromCurrentTime() => fromDateTime(DateTime.now());
+
+  static MealType fromDateTime(DateTime time) {
+    final hour = time.hour;
     if (hour >= 5 && hour < 11) {
       return MealType.breakfast;
     } else if (hour >= 11 && hour < 16) {

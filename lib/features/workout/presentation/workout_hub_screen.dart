@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' show lerpDouble;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -6,8 +7,10 @@ import 'package:intl/intl.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 
 import '../data/sources/workout_local_data_source.dart';
+import '../data/workout_repository.dart';
 import '../../../generated/app_localizations.dart';
 import '../domain/models/routine.dart';
+import '../domain/models/routine_folder.dart';
 import '../domain/repositories/workout_repository.dart';
 import '../../../services/haptic_feedback_service.dart';
 import '../../../services/telemetry/telemetry_service.dart';
@@ -21,19 +24,24 @@ import '../../statistics/data/statistics_hub_data_adapter.dart';
 import '../../statistics/domain/recovery_payload_models.dart';
 import '../../statistics/domain/timeframe_block.dart';
 import 'live_workout_screen.dart';
+import 'workout_morph_route.dart';
 import 'live_workout_view_model.dart';
 import '../data/manual_training_plan_repository.dart';
 import '../domain/models/manual_training_plan.dart';
 import 'manual_plan_screen.dart';
+import 'curated_discovery_screen.dart';
 import 'manual_plan_text.dart';
 import 'widgets/manual_plan_ui.dart';
+import 'widgets/routine_folder_sheet.dart';
+import 'widgets/routine_folder_widgets.dart';
 import '../../../util/design_constants.dart';
 import '../../../widgets/common/app_button.dart';
+import '../../../widgets/common/app_card_grid.dart';
+import '../../../widgets/common/app_scrollbar.dart';
 import '../../../widgets/common/bottom_content_spacer.dart';
 import '../../../widgets/common/card_morph_route.dart';
 import '../../../widgets/common/common.dart';
 import '../../../widgets/common/summary_card.dart';
-import '../../../widgets/common/empty_states/card_empty_state_overlay.dart';
 import '../../app/presentation/widgets/glass_bottom_menu.dart';
 
 typedef _ManualPlanSummary = ({
@@ -57,7 +65,17 @@ class WorkoutHubScreen extends StatefulWidget {
 class _WorkoutHubScreenState extends State<WorkoutHubScreen> {
   final _manualPlans = ManualTrainingPlanRepository();
   late Future<_ManualPlanSummary?> _manualPlanFuture;
-  late final Stream<List<Routine>> _routinesStream;
+  late final RoutineFolderRepository _folderRepository;
+  StreamSubscription<List<Routine>>? _routinesSub;
+  StreamSubscription<List<RoutineFolder>>? _foldersSub;
+  List<RoutineFolder> _folders = const [];
+  List<Routine> _routines = const [];
+  List<RoutineFolder>? _pendingFolders;
+  List<Routine>? _pendingRoutines;
+  bool _isLoadingRoutines = true;
+  final Set<String> _collapsedFolderKeys = <String>{};
+  int? _draggingRoutineId;
+  int _activeReorderWrites = 0;
   late Future<RecoveryAnalyticsPayload> _recoveryFuture;
   late final l10n = AppLocalizations.of(context)!;
   static const ShareService _shareService = ShareService();
@@ -66,12 +84,40 @@ class _WorkoutHubScreenState extends State<WorkoutHubScreen> {
   @override
   void initState() {
     super.initState();
-    _routinesStream = Provider.of<IWorkoutRepository>(
-      context,
-      listen: false,
-    ).watchAllRoutinesWithDetails();
+    final repo = Provider.of<IWorkoutRepository>(context, listen: false);
+    _folderRepository = repo is RoutineFolderRepository
+        ? repo as RoutineFolderRepository
+        : WorkoutRepository(localDataSource: WorkoutLocalDataSource.instance);
+    _routinesSub = repo.watchAllRoutinesWithDetails().listen((routines) {
+      if (!mounted) return;
+      if (_activeReorderWrites > 0) {
+        _pendingRoutines = routines;
+        return;
+      }
+      setState(() {
+        _routines = routines;
+        _isLoadingRoutines = false;
+      });
+    });
+    _foldersSub = _folderRepository.watchRoutineFolders().listen((folders) {
+      if (!mounted) return;
+      if (_activeReorderWrites > 0) {
+        _pendingFolders = folders;
+        return;
+      }
+      setState(() {
+        _folders = folders;
+      });
+    });
     _recoveryFuture = _loadRecovery();
     _manualPlanFuture = _loadManualPlanSummary();
+  }
+
+  @override
+  void dispose() {
+    _routinesSub?.cancel();
+    _foldersSub?.cancel();
+    super.dispose();
   }
 
   Future<RecoveryAnalyticsPayload> _loadRecovery() {
@@ -118,7 +164,7 @@ class _WorkoutHubScreenState extends State<WorkoutHubScreen> {
     if (choice == ActiveWorkoutConflictResult.resume) {
       if (mounted && manager.workoutLog != null) {
         Navigator.of(context).push(
-          CardMorphRoute(
+          WorkoutCardRoute(
             builder: (context) => LiveWorkoutScreen(
               workoutLog: manager.workoutLog!,
               routine: null,
@@ -155,7 +201,7 @@ class _WorkoutHubScreenState extends State<WorkoutHubScreen> {
     if (mounted) {
       HapticFeedbackService.instance.confirmationFeedback();
       Navigator.of(context).push(
-        CardMorphRoute(
+        WorkoutCardRoute(
           sourceRect: sourceRect,
           sourceBuilder: sourceBuilder,
           onSourceVisibilityChanged: onSourceVisibilityChanged,
@@ -195,7 +241,7 @@ class _WorkoutHubScreenState extends State<WorkoutHubScreen> {
     if (mounted) {
       HapticFeedbackService.instance.confirmationFeedback();
       Navigator.of(context).push(
-        CardMorphRoute(
+        WorkoutCardRoute(
           sourceRect: sourceRect,
           sourceBuilder: sourceBuilder,
           onSourceVisibilityChanged: onSourceVisibilityChanged,
@@ -207,6 +253,7 @@ class _WorkoutHubScreenState extends State<WorkoutHubScreen> {
   }
 
   Future<void> _createNewRoutine({
+    String? folderId,
     BuildContext? sourceContext,
     WidgetBuilder? sourceBuilder,
     MorphSourceVisibilityCallback? onSourceVisibilityChanged,
@@ -216,11 +263,104 @@ class _WorkoutHubScreenState extends State<WorkoutHubScreen> {
         sourceContext: sourceContext,
         sourceBuilder: sourceBuilder,
         onSourceVisibilityChanged: onSourceVisibilityChanged,
-        builder: (context) => const EditRoutineScreen(),
+        builder: (context) => EditRoutineScreen(initialFolderId: folderId),
       ),
     );
     if (created == true) {
       HapticFeedbackService.instance.confirmationFeedback();
+    }
+  }
+
+  Future<void> _createFolder() async {
+    final name = await showRoutineFolderEditorSheet(
+      context: context,
+      existingFolderNames: _folders.map((f) => f.name),
+    );
+    if (name == null || !mounted) return;
+    await _folderRepository.createRoutineFolder(name);
+    HapticFeedbackService.instance.confirmationFeedback();
+  }
+
+  Future<void> _renameFolder(RoutineFolder folder) async {
+    final l10n = AppLocalizations.of(context)!;
+    final name = await showRoutineFolderEditorSheet(
+      context: context,
+      existingFolderNames: _folders.map((f) => f.name),
+      initialName: folder.name,
+      title: l10n.workoutRenameFolderTitle,
+    );
+    if (name == null || name == folder.name || !mounted) return;
+    await _folderRepository.renameRoutineFolder(folder.uuid, name);
+    HapticFeedbackService.instance.confirmationFeedback();
+  }
+
+  Future<void> _deleteFolder(RoutineFolder folder) async {
+    final confirmed = await showDeleteRoutineFolderConfirmation(context);
+    if (!confirmed || !mounted) return;
+    await _folderRepository.deleteRoutineFolder(folder.uuid);
+    if (mounted) {
+      setState(() {
+        _collapsedFolderKeys.remove(folder.uuid);
+      });
+      HapticFeedbackService.instance.confirmationFeedback();
+    }
+  }
+
+  void _toggleFolderCollapse(String folderKey) {
+    setState(() {
+      if (!_collapsedFolderKeys.add(folderKey)) {
+        _collapsedFolderKeys.remove(folderKey);
+      }
+    });
+  }
+
+  Future<void> _handleRoutineReorder(
+    List<RoutineHubItem> hubItems,
+    int oldIndex,
+    int newIndex,
+  ) async {
+    final drop = resolveRoutineDrop(
+      items: hubItems,
+      oldIndex: oldIndex,
+      newIndex: newIndex,
+    );
+    if (drop == null || drop.routine.id == null) return;
+
+    final targetFolderKey = drop.targetFolderId ?? kMyRoutinesFolderKey;
+    HapticFeedbackService.instance.selectionFeedback();
+    setState(() {
+      _collapsedFolderKeys.remove(targetFolderKey);
+      _routines = applyOptimisticRoutineMove(
+        routines: _routines,
+        routineId: drop.routine.id!,
+        targetFolderId: drop.targetFolderId,
+        targetIndex: drop.targetIndex,
+      );
+      _activeReorderWrites++;
+    });
+
+    try {
+      await _folderRepository.moveRoutineToFolder(
+        routineId: drop.routine.id!,
+        targetFolderId: drop.targetFolderId,
+        targetIndex: drop.targetIndex,
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          _activeReorderWrites = (_activeReorderWrites - 1).clamp(0, 999);
+          if (_activeReorderWrites == 0) {
+            if (_pendingRoutines != null) {
+              _routines = _pendingRoutines!;
+              _pendingRoutines = null;
+            }
+            if (_pendingFolders != null) {
+              _folders = _pendingFolders!;
+              _pendingFolders = null;
+            }
+          }
+        });
+      }
     }
   }
 
@@ -306,187 +446,328 @@ class _WorkoutHubScreenState extends State<WorkoutHubScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final double appBarHeight = MediaQuery.of(context).padding.top;
-
-    const EdgeInsets basePadding = DesignConstants.cardPadding;
-    final EdgeInsets finalPadding = basePadding.copyWith(
-      top: basePadding.top + appBarHeight,
+    final visibleRoutines = _routines
+        .where((r) => !_dismissedRoutineIds.contains(r.id))
+        .toList(growable: false);
+    final hubItems = buildRoutineHubItems(
+      folders: _folders,
+      routines: visibleRoutines,
+      collapsedFolderKeys: _collapsedFolderKeys,
     );
 
-    return SingleChildScrollView(
-      padding: finalPadding,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // 1. Trainingsplan (Hero)
-          AppSectionHeader(title: ManualPlanText(context).get('plan')),
-          FutureBuilder(
-            future: _manualPlanFuture,
-            builder: (context, snapshot) {
-              final summary = snapshot.data;
-              final plan = summary?.plan;
-              final today = summary?.today;
-              final next = summary?.next;
-              final text = ManualPlanText(context);
-              final locale = Localizations.localeOf(context).toString();
-              Future<void> openPlan({
-                BuildContext? sourceContext,
-                WidgetBuilder? sourceBuilder,
-                MorphSourceVisibilityCallback? onSourceVisibilityChanged,
-              }) async {
-                await Navigator.of(context).push(
-                  CardMorphRoute(
-                    sourceContext: sourceContext,
-                    sourceBuilder: sourceBuilder,
-                    onSourceVisibilityChanged: onSourceVisibilityChanged,
-                    builder: (_) => const ManualPlanScreen(),
-                  ),
-                );
-              }
-
-              if (plan == null) {
-                Widget buildCard({VoidCallback? onTap}) => WorkoutPlanHeroCard(
-                  eyebrow: text.get('plan'),
-                  title: text.get('noPlan'),
-                  subtitle: text.get('hubNoPlanDescription'),
-                  onTap: onTap,
-                );
-                return MorphSourceScope(
-                  builder: (context, setHidden) => Builder(
-                    builder: (cardContext) => buildCard(
-                      onTap: () => openPlan(
-                        sourceContext: cardContext,
-                        sourceBuilder: (_) => buildCard(),
-                        onSourceVisibilityChanged: setHidden,
-                      ),
-                    ),
-                  ),
-                );
-              }
-
-              final displayDay = today ?? next;
-              final isTodayWorkout = today != null && !today.day.isRest;
-              String subtitle;
-              if (displayDay == null) {
-                subtitle = text.get('hubNoUpcomingWorkout');
-              } else if (today?.day.isRest == true && next != null) {
-                subtitle =
-                    '${text.get('nextUp')}: ${next.day.routineName}'
-                    '${DesignConstants.metadataSeparator}'
-                    '${DateFormat.MMMEd(locale).format(next.date)}';
-              } else if (isTodayWorkout) {
-                subtitle = plannedDayMetadata(context, today.day);
-              } else {
-                final when =
-                    DateUtils.isSameDay(displayDay.date, DateTime.now())
-                    ? text.get('today')
-                    : DateFormat.MMMEd(locale).format(displayDay.date);
-                subtitle =
-                    '$when${DesignConstants.metadataSeparator}'
-                    '${plannedDayMetadata(context, displayDay.day)}';
-              }
-
-              final canStart =
-                  isTodayWorkout && today.status == PlannedDayStatus.planned;
-              Widget buildCard({VoidCallback? onTap, VoidCallback? onAction}) =>
-                  WorkoutPlanHeroCard(
-                    eyebrow: plan.name,
-                    title: displayDay?.day.routineName ?? text.get('rest'),
-                    subtitle: subtitle,
-                    status: displayDay?.status,
-                    onTap: onTap,
-                    actionLabel: canStart ? text.get('start') : null,
-                    onAction: onAction,
-                  );
-
-              return MorphSourceScope(
-                builder: (context, setHidden) => Builder(
-                  builder: (cardContext) => buildCard(
-                    onTap: () => openPlan(
-                      sourceContext: cardContext,
-                      sourceBuilder: (_) =>
-                          buildCard(onAction: canStart ? () {} : null),
-                      onSourceVisibilityChanged: setHidden,
-                    ),
-                    onAction: canStart
-                        ? () async {
-                            await startManualPlanDay(
-                              context,
-                              plan,
-                              today,
-                              sourceRect: CardMorphRoute.measureRect(
-                                cardContext,
-                              ),
-                              sourceBuilder: (_) => buildCard(onAction: () {}),
-                              onSourceVisibilityChanged: setHidden,
-                            );
-                            if (mounted) {
-                              setState(() {
-                                _manualPlanFuture = _loadManualPlanSummary();
-                              });
-                            }
-                          }
-                        : null,
-                  ),
-                ),
-              );
-            },
-          ),
-          const SizedBox(height: DesignConstants.spacingXL),
-
-          // 2. Recovery (Muscle Readiness)
-          AppSectionHeader(title: l10n.sectionRecovery),
-          _buildRecoveryCard(context, l10n),
-          const SizedBox(height: DesignConstants.spacingXL),
-
-          // 3. Schnellstart (Duo-Row)
-          AppSectionHeader(title: l10n.workoutSectionStart),
-          _buildQuickStartRow(context, l10n),
-          const SizedBox(height: DesignConstants.spacingXL),
-
-          // 4. Routinen (Vertikale Liste)
-          StreamBuilder<List<Routine>>(
-            stream: _routinesStream,
-            builder: (context, snapshot) {
-              if (snapshot.connectionState == ConnectionState.waiting) {
-                return const Center(
-                  child: Padding(
-                    padding: EdgeInsets.all(DesignConstants.spacingL),
-                    child: CircularProgressIndicator(),
-                  ),
-                );
-              }
-              final routines = (snapshot.data ?? [])
-                  .where((r) => !_dismissedRoutineIds.contains(r.id))
-                  .toList();
-
-              final routinesHeader = l10n.workoutAllRoutines;
-              final countBadge = routines.isNotEmpty
-                  ? ' (${routines.length})'
-                  : '';
-
-              return Column(
+    return AppScrollbar(
+      builder: (context, scrollController) => CustomScrollView(
+        controller: scrollController,
+        slivers: [
+          SliverPadding(
+            padding: EdgeInsets.fromLTRB(
+              DesignConstants.cardPaddingInternal,
+              DesignConstants.cardPaddingInternal + appBarHeight,
+              DesignConstants.cardPaddingInternal,
+              0,
+            ),
+            sliver: SliverToBoxAdapter(
+              child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  AppSectionHeader(title: '$routinesHeader$countBadge'),
-                  if (routines.isEmpty)
-                    _buildEmptyRoutinesCard(context, l10n)
-                  else
-                    for (final routine in routines)
-                      _buildVerticalRoutineCard(context, routine, l10n),
+                  // 1. Trainingsplan (Hero)
+                  AppSectionHeader(title: ManualPlanText(context).get('plan')),
+                  FutureBuilder(
+                    future: _manualPlanFuture,
+                    builder: (context, snapshot) {
+                      final summary = snapshot.data;
+                      final plan = summary?.plan;
+                      final today = summary?.today;
+                      final next = summary?.next;
+                      final text = ManualPlanText(context);
+                      final locale = Localizations.localeOf(context).toString();
+                      Future<void> openPlan({
+                        BuildContext? sourceContext,
+                        WidgetBuilder? sourceBuilder,
+                        MorphSourceVisibilityCallback?
+                        onSourceVisibilityChanged,
+                      }) async {
+                        await Navigator.of(context).push(
+                          CardMorphRoute(
+                            sourceContext: sourceContext,
+                            sourceBuilder: sourceBuilder,
+                            onSourceVisibilityChanged:
+                                onSourceVisibilityChanged,
+                            builder: (_) => const ManualPlanScreen(),
+                          ),
+                        );
+                        if (mounted) {
+                          setState(
+                            () => _manualPlanFuture = _loadManualPlanSummary(),
+                          );
+                        }
+                      }
+
+                      if (plan == null) {
+                        Widget buildCard({VoidCallback? onTap}) =>
+                            WorkoutPlanHeroCard(
+                              eyebrow: text.get('plan'),
+                              title: text.get('noPlan'),
+                              subtitle: text.get('hubNoPlanDescription'),
+                              onTap: onTap,
+                            );
+                        return MorphSourceScope(
+                          builder: (context, setHidden) => Builder(
+                            builder: (cardContext) => buildCard(
+                              onTap: () => openPlan(
+                                sourceContext: cardContext,
+                                sourceBuilder: (_) => buildCard(),
+                                onSourceVisibilityChanged: setHidden,
+                              ),
+                            ),
+                          ),
+                        );
+                      }
+
+                      final displayDay = today ?? next;
+                      final isTodayWorkout = today != null && !today.day.isRest;
+                      String subtitle;
+                      if (displayDay == null) {
+                        subtitle = text.get('hubNoUpcomingWorkout');
+                      } else if (today?.day.isRest == true && next != null) {
+                        subtitle =
+                            '${text.get('nextUp')}: ${next.day.routineName}'
+                            '${DesignConstants.metadataSeparator}'
+                            '${DateFormat.MMMEd(locale).format(next.date)}';
+                      } else if (isTodayWorkout) {
+                        subtitle = plannedDayMetadata(context, today.day);
+                      } else {
+                        final when =
+                            DateUtils.isSameDay(displayDay.date, DateTime.now())
+                            ? text.get('today')
+                            : DateFormat.MMMEd(locale).format(displayDay.date);
+                        subtitle =
+                            '$when${DesignConstants.metadataSeparator}'
+                            '${plannedDayMetadata(context, displayDay.day)}';
+                      }
+
+                      final canStart =
+                          isTodayWorkout &&
+                          today.status == PlannedDayStatus.planned;
+                      Widget buildCard({
+                        VoidCallback? onTap,
+                        VoidCallback? onAction,
+                      }) => WorkoutPlanHeroCard(
+                        eyebrow: plan.name,
+                        title: displayDay?.day.routineName ?? text.get('rest'),
+                        subtitle: subtitle,
+                        status: displayDay?.status,
+                        onTap: onTap,
+                        actionLabel: canStart ? text.get('start') : null,
+                        onAction: onAction,
+                      );
+
+                      return MorphSourceScope(
+                        builder: (context, setHidden) => Builder(
+                          builder: (cardContext) => buildCard(
+                            onTap: () => openPlan(
+                              sourceContext: cardContext,
+                              sourceBuilder: (_) =>
+                                  buildCard(onAction: canStart ? () {} : null),
+                              onSourceVisibilityChanged: setHidden,
+                            ),
+                            onAction: canStart
+                                ? () async {
+                                    await startManualPlanDay(
+                                      context,
+                                      plan,
+                                      today,
+                                      sourceRect: CardMorphRoute.measureRect(
+                                        cardContext,
+                                      ),
+                                      sourceBuilder: (_) =>
+                                          buildCard(onAction: () {}),
+                                      onSourceVisibilityChanged: setHidden,
+                                    );
+                                    if (mounted) {
+                                      setState(() {
+                                        _manualPlanFuture =
+                                            _loadManualPlanSummary();
+                                      });
+                                    }
+                                  }
+                                : null,
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                  const SizedBox(height: DesignConstants.spacingXL),
+
+                  // 2. Recovery (Muscle Readiness)
+                  AppSectionHeader(title: l10n.sectionRecovery),
+                  _buildRecoveryCard(context, l10n),
+                  const SizedBox(height: DesignConstants.spacingXL),
+
+                  // 3. Schnellstart (2x2 Grid)
+                  AppSectionHeader(title: l10n.workoutSectionStart),
+                  _buildQuickStartRow(context, l10n),
+                  const SizedBox(height: DesignConstants.spacingXL),
                 ],
-              );
-            },
+              ),
+            ),
+          ),
+
+          // 4. Ordner & Routinen (Vertikale Liste mit Drag & Drop)
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: DesignConstants.cardPaddingInternal,
+            ),
+            sliver: _isLoadingRoutines
+                ? const SliverToBoxAdapter(
+                    child: Center(
+                      child: Padding(
+                        padding: EdgeInsets.all(DesignConstants.spacingL),
+                        child: CircularProgressIndicator(),
+                      ),
+                    ),
+                  )
+                : SliverReorderableList(
+                    itemCount: hubItems.length,
+                    onReorderStart: (index) {
+                      HapticFeedbackService.mediumImpact();
+                      if (index >= 0 && index < hubItems.length) {
+                        final item = hubItems[index];
+                        if (item is RoutineCardItem) {
+                          setState(() => _draggingRoutineId = item.routine.id);
+                        }
+                      }
+                    },
+                    onReorderEnd: (_) {
+                      if (_draggingRoutineId != null) {
+                        setState(() => _draggingRoutineId = null);
+                      }
+                    },
+                    onReorderItem: (oldIndex, newIndex) {
+                      _handleRoutineReorder(hubItems, oldIndex, newIndex);
+                    },
+                    proxyDecorator: (child, index, animation) {
+                      return AnimatedBuilder(
+                        animation: animation,
+                        builder: (context, child) {
+                          final t = Curves.easeInOut.transform(animation.value);
+                          return Transform.scale(
+                            scale: lerpDouble(1.0, 1.02, t)!,
+                            child: Material(
+                              color: Colors.transparent,
+                              elevation: lerpDouble(0.0, 8.0, t)!,
+                              borderRadius: BorderRadius.circular(
+                                DesignConstants.borderRadiusL,
+                              ),
+                              shadowColor: Theme.of(
+                                context,
+                              ).shadowColor.withValues(alpha: 0.35),
+                              child: child,
+                            ),
+                          );
+                        },
+                        child: child,
+                      );
+                    },
+                    itemBuilder: (context, index) {
+                      final item = hubItems[index];
+                      switch (item) {
+                        case RoutineFolderHeaderItem():
+                          final folder = item.folder;
+                          return KeyedSubtree(
+                            key: ValueKey('folder_header_${item.folderKey}'),
+                            child: RoutineFolderHeader(
+                              title: folder?.name ?? l10n.workoutMyRoutines,
+                              routineCount: item.routineCount,
+                              isCollapsed: item.isCollapsed,
+                              isFirst: item.isFirst,
+                              folder: folder,
+                              onToggleCollapse: () =>
+                                  _toggleFolderCollapse(item.folderKey),
+                              onAddRoutine: folder == null
+                                  ? null
+                                  : () => _createNewRoutine(
+                                      folderId: folder.uuid,
+                                    ),
+                              onRenameFolder: folder == null
+                                  ? null
+                                  : () => _renameFolder(folder),
+                              onDeleteFolder: folder == null
+                                  ? null
+                                  : () => _deleteFolder(folder),
+                            ),
+                          );
+                        case EmptyFolderSlotItem():
+                          return KeyedSubtree(
+                            key: ValueKey('folder_empty_${item.folderKey}'),
+                            child: AnimatedCollapsibleHubItem(
+                              isExpanded: !item.isCollapsed,
+                              child: MorphSourceScope(
+                                builder: (context, setHidden) => Builder(
+                                  builder: (cardCtx) => EmptyFolderRoutineSlot(
+                                    onTap: () => _createNewRoutine(
+                                      folderId: item.folderId,
+                                      sourceContext: cardCtx,
+                                      sourceBuilder: (_) =>
+                                          EmptyFolderRoutineSlot(onTap: () {}),
+                                      onSourceVisibilityChanged: setHidden,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          );
+                        case EmptyDefaultRoutinesItem():
+                          return KeyedSubtree(
+                            key: const ValueKey('empty_default_routines'),
+                            child: AnimatedCollapsibleHubItem(
+                              isExpanded: !item.isCollapsed,
+                              child: _buildEmptyRoutinesCard(context, l10n),
+                            ),
+                          );
+                        case RoutineCardItem():
+                          return ReorderableDelayedDragStartListener(
+                            key: ValueKey('routine_${item.routine.id}'),
+                            index: index,
+                            enabled: !item.isCollapsed,
+                            child: AnimatedCollapsibleHubItem(
+                              isExpanded: !item.isCollapsed,
+                              child: _buildVerticalRoutineCard(
+                                context,
+                                item.routine,
+                                l10n,
+                                isDragging:
+                                    _draggingRoutineId == item.routine.id,
+                              ),
+                            ),
+                          );
+                      }
+                    },
+                  ),
           ),
 
           // 5. Übungskatalog (Dezent am Ende unterhalb der Routinenliste)
-          const SizedBox(height: DesignConstants.spacingL),
-          _buildNavigationTile(
-            context: context,
-            icon: LucideIcons.folder_open,
-            title: l10n.drawerExerciseCatalog,
-            destination: () => const ExerciseCatalogScreen(),
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(
+              DesignConstants.cardPaddingInternal,
+              DesignConstants.spacingL,
+              DesignConstants.cardPaddingInternal,
+              DesignConstants.cardPaddingInternal,
+            ),
+            sliver: SliverToBoxAdapter(
+              child: Column(
+                children: [
+                  _buildNavigationTile(
+                    context: context,
+                    icon: LucideIcons.folder_open,
+                    title: l10n.drawerExerciseCatalog,
+                    destination: () => const ExerciseCatalogScreen(),
+                  ),
+                  const BottomContentSpacer(),
+                ],
+              ),
+            ),
           ),
-          const BottomContentSpacer(),
         ],
       ),
     );
@@ -542,159 +823,127 @@ class _WorkoutHubScreenState extends State<WorkoutHubScreen> {
     );
   }
 
+  Widget _buildQuickActionCard({
+    required BuildContext context,
+    required IconData icon,
+    required String label,
+    VoidCallback? onTap,
+  }) {
+    final child = Padding(
+      padding: const EdgeInsets.symmetric(
+        vertical: DesignConstants.spacingL,
+        horizontal: DesignConstants.spacingM,
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            icon,
+            size: DesignConstants.iconSizeM,
+            color: Theme.of(context).colorScheme.primary,
+          ),
+          const SizedBox(width: DesignConstants.spacingS),
+          Flexible(
+            child: Text(
+              label,
+              style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ],
+      ),
+    );
+
+    return SummaryCard(
+      margin: EdgeInsets.zero,
+      padding: EdgeInsets.zero,
+      child: onTap == null
+          ? child
+          : InkWell(
+              onTap: onTap,
+              borderRadius: BorderRadius.circular(
+                DesignConstants.borderRadiusL,
+              ),
+              child: child,
+            ),
+    );
+  }
+
   Widget _buildQuickStartRow(BuildContext context, AppLocalizations l10n) {
-    Widget buildEmptyWorkoutContent() => SummaryCard(
-      margin: EdgeInsets.zero,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          vertical: 14.0,
-          horizontal: DesignConstants.spacingM,
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              LucideIcons.circle_plus,
-              size: 20,
-              color: Theme.of(context).colorScheme.primary,
-            ),
-            const SizedBox(width: DesignConstants.spacingS),
-            Flexible(
-              child: Text(
-                l10n.startEmptyWorkoutButton,
-                style: Theme.of(context).textTheme.titleSmall
-                    ?.copyWith(fontWeight: FontWeight.bold),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-
-    Widget buildCreateRoutineContent() => SummaryCard(
-      margin: EdgeInsets.zero,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          vertical: 14.0,
-          horizontal: DesignConstants.spacingM,
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              LucideIcons.folder_plus,
-              size: 20,
-              color: Theme.of(context).colorScheme.primary,
-            ),
-            const SizedBox(width: DesignConstants.spacingS),
-            Flexible(
-              child: Text(
-                l10n.addRoutineButton,
-                style: Theme.of(context).textTheme.titleSmall
-                    ?.copyWith(fontWeight: FontWeight.bold),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-
-    return Row(
+    return AppCardGrid(
       children: [
-        Expanded(
-          child: MorphSourceScope(
-            builder: (context, setHidden) => Builder(
-              builder: (cardCtx) => SummaryCard(
-                margin: EdgeInsets.zero,
-                child: InkWell(
-                  onTap: () => _startEmptyWorkout(
-                    sourceContext: cardCtx,
-                    sourceBuilder: (_) => buildEmptyWorkoutContent(),
-                    onSourceVisibilityChanged: setHidden,
-                  ),
-                  borderRadius: BorderRadius.circular(
-                    DesignConstants.borderRadiusM,
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 14.0,
-                      horizontal: DesignConstants.spacingM,
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          LucideIcons.circle_plus,
-                          size: 20,
-                          color: Theme.of(context).colorScheme.primary,
-                        ),
-                        const SizedBox(width: DesignConstants.spacingS),
-                        Flexible(
-                          child: Text(
-                            l10n.startEmptyWorkoutButton,
-                            style: Theme.of(context).textTheme.titleSmall
-                                ?.copyWith(fontWeight: FontWeight.bold),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+        MorphSourceScope(
+          builder: (context, setHidden) => Builder(
+            builder: (cardCtx) => _buildQuickActionCard(
+              context: context,
+              icon: LucideIcons.plus,
+              label: l10n.startEmptyWorkoutButton,
+              onTap: () => _startEmptyWorkout(
+                sourceContext: cardCtx,
+                sourceBuilder: (_) => _buildQuickActionCard(
+                  context: context,
+                  icon: LucideIcons.plus,
+                  label: l10n.startEmptyWorkoutButton,
                 ),
+                onSourceVisibilityChanged: setHidden,
               ),
             ),
           ),
         ),
-        const SizedBox(width: DesignConstants.spacingM),
-        Expanded(
-          child: MorphSourceScope(
-            builder: (context, setHidden) => Builder(
-              builder: (cardCtx) => SummaryCard(
-                margin: EdgeInsets.zero,
-                child: InkWell(
-                  onTap: () => _createNewRoutine(
-                    sourceContext: cardCtx,
-                    sourceBuilder: (_) => buildCreateRoutineContent(),
-                    onSourceVisibilityChanged: setHidden,
-                  ),
-                  borderRadius: BorderRadius.circular(
-                    DesignConstants.borderRadiusM,
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 14.0,
-                      horizontal: DesignConstants.spacingM,
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          LucideIcons.folder_plus,
-                          size: 20,
-                          color: Theme.of(context).colorScheme.primary,
-                        ),
-                        const SizedBox(width: DesignConstants.spacingS),
-                        Flexible(
-                          child: Text(
-                            l10n.addRoutineButton,
-                            style: Theme.of(context).textTheme.titleSmall
-                                ?.copyWith(fontWeight: FontWeight.bold),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+        MorphSourceScope(
+          builder: (context, setHidden) => Builder(
+            builder: (cardCtx) => _buildQuickActionCard(
+              context: context,
+              icon: LucideIcons.notepad_text,
+              label: l10n.addRoutineButton,
+              onTap: () => _createNewRoutine(
+                sourceContext: cardCtx,
+                sourceBuilder: (_) => _buildQuickActionCard(
+                  context: context,
+                  icon: LucideIcons.notepad_text,
+                  label: l10n.addRoutineButton,
                 ),
+                onSourceVisibilityChanged: setHidden,
               ),
             ),
           ),
+        ),
+        MorphSourceScope(
+          builder: (context, setHidden) => Builder(
+            builder: (cardContext) => _buildQuickActionCard(
+              context: context,
+              icon: LucideIcons.notepad_text_dashed,
+              label: l10n.curatedDiscover,
+              onTap: () async {
+                await Navigator.of(context).push(
+                  CardMorphRoute<void>(
+                    sourceContext: cardContext,
+                    sourceBuilder: (_) => _buildQuickActionCard(
+                      context: context,
+                      icon: LucideIcons.notepad_text_dashed,
+                      label: l10n.curatedDiscover,
+                    ),
+                    onSourceVisibilityChanged: setHidden,
+                    builder: (_) => const CuratedDiscoveryScreen(),
+                  ),
+                );
+                if (mounted) {
+                  setState(
+                    () => _manualPlanFuture = _loadManualPlanSummary(),
+                  );
+                }
+              },
+            ),
+          ),
+        ),
+        _buildQuickActionCard(
+          context: context,
+          icon: LucideIcons.folder_plus_corner,
+          label: l10n.workoutNewFolder,
+          onTap: _createFolder,
         ),
       ],
     );
@@ -756,8 +1005,9 @@ class _WorkoutHubScreenState extends State<WorkoutHubScreen> {
   Widget _buildVerticalRoutineCard(
     BuildContext context,
     Routine routine,
-    AppLocalizations l10n,
-  ) {
+    AppLocalizations l10n, {
+    bool isDragging = false,
+  }) {
     final exercisesSubtitle = _formatRoutineExercisesSubtitle(context, routine);
 
     Widget buildCardBody({VoidCallback? onStart}) => SummaryCard(
@@ -829,6 +1079,7 @@ class _WorkoutHubScreenState extends State<WorkoutHubScreen> {
             vertical: DesignConstants.spacingXS,
           ),
           padding: EdgeInsets.zero,
+          showShadow: isDragging,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

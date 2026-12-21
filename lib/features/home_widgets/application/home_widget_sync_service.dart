@@ -4,13 +4,14 @@ import 'package:flutter/foundation.dart';
 
 import '../../../core/infrastructure/user_preferences_repository.dart';
 import '../../../generated/app_localizations.dart';
+import '../../../services/profile_service.dart';
 import '../../../services/unit_service.dart';
+import '../../../util/date_util.dart';
 import '../../diary/domain/calculate_daily_nutrition_use_case.dart';
 import '../../diary/domain/models/food_item.dart';
 import '../../diary/domain/repositories/diary_repository.dart';
 import '../../exercise_catalog/domain/models/exercise.dart';
 import '../../profile/domain/repositories/profile_repository.dart';
-import '../../../services/profile_service.dart';
 import '../../statistics/domain/recovery_payload_models.dart';
 import '../../steps/data/steps_aggregation_repository.dart';
 import '../../supplements/domain/repositories/supplement_repository.dart';
@@ -77,7 +78,8 @@ class HomeWidgetSyncService {
            (() => WorkoutLocalDataSource.instance.getRecoveryAnalytics());
 
   Timer? _debounce;
-  bool _isRunning = false;
+  Completer<void>? _running;
+  bool _stopped = false;
   bool _needsReRun = false;
 
   /// How long the four statistics sections are reused before being recomputed.
@@ -126,13 +128,13 @@ class HomeWidgetSyncService {
     required bool isAiEnabled,
     bool forceStatistics = false,
   }) async {
-    if (!await _channel.isSupported()) return;
+    if (!await _channel.isSupported() || _stopped) return;
 
-    if (_isRunning) {
+    if (_running != null) {
       _needsReRun = true;
       return;
     }
-    _isRunning = true;
+    _running = Completer<void>();
     _needsReRun = false;
 
     try {
@@ -215,7 +217,8 @@ class HomeWidgetSyncService {
     } catch (e, st) {
       debugPrint('HomeWidgetSyncService.refresh failed: $e\n$st');
     } finally {
-      _isRunning = false;
+      _running!.complete();
+      _running = null;
       if (_needsReRun) {
         _needsReRun = false;
         unawaited(refresh(l10n: l10n, isAiEnabled: isAiEnabled));
@@ -262,9 +265,17 @@ class HomeWidgetSyncService {
 
   Future<HomeWidgetRecovery?> _buildRecovery(AppLocalizations l10n) async {
     try {
-      final raw = await _fetchRecoveryAnalytics();
+      final payload = RecoveryAnalyticsPayload.fromMap(
+        await _fetchRecoveryAnalytics(),
+      );
       return buildHomeWidgetRecovery(
-        payload: RecoveryAnalyticsPayload.fromMap(raw),
+        payload: payload,
+        heatmapImageName: payload.hasData
+            ? await _heatmapPublisher.publishRecovery(
+                muscles: payload.muscles,
+                gender: ProfileService().gender.toBodyGender(),
+              )
+            : null,
         l10n: l10n,
       );
     } catch (e) {
@@ -396,13 +407,24 @@ class HomeWidgetSyncService {
 
   Future<void> clear() => _channel.clearSnapshot();
 
+  Future<void> stopForReset() async {
+    _stopped = true;
+    _debounce?.cancel();
+    _needsReRun = false;
+    await _running?.future;
+    invalidateStatistics();
+    if (await _channel.isSupported() && !await _channel.clearSnapshot()) {
+      throw StateError('Could not clear home widget data');
+    }
+  }
+
   void dispose() {
     _debounce?.cancel();
   }
 
   /// Same rule as `resolveDiaryInitialDate`, applied to date-only.
   DateTime _logicalToday(DateTime now) {
-    final base = now.hour < 3 ? now.subtract(const Duration(days: 1)) : now;
+    final base = now.hour < 3 ? now.calendarDayOffset(-1) : now;
     return DateTime(base.year, base.month, base.day);
   }
 }

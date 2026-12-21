@@ -1,8 +1,28 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:train_libre/services/app_icon_service.dart';
 import 'package:train_libre/services/theme_service.dart';
 import 'package:train_libre/theme/app_color_choice.dart';
+import 'package:train_libre/theme/app_icon_choice.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+class _FakeAppIconPlatformBridge implements AppIconPlatformBridge {
+  final List<String?> appliedIcons = <String?>[];
+  bool nextSetIconResult = true;
+
+  @override
+  Future<String?> getCurrentIcon() async =>
+      appliedIcons.isEmpty ? null : appliedIcons.last;
+
+  @override
+  Future<bool> isSupported() async => true;
+
+  @override
+  Future<bool> setIcon(String? iconName) async {
+    appliedIcons.add(iconName);
+    return nextSetIconResult;
+  }
+}
 
 Future<void> _waitForThemeServiceInit() async {
   await Future<void>.delayed(const Duration(milliseconds: 10));
@@ -123,6 +143,69 @@ void main() {
       await service.setHapticsEnabled(true);
 
       expect(notifications, 0);
+    });
+
+    test('persists app icon settings and syncs native icon without startup call', () async {
+      SharedPreferences.setMockInitialValues(<String, Object>{
+        'app_color_choice': 'blue',
+      });
+      final bridge = _FakeAppIconPlatformBridge();
+      final service = ThemeService(
+        appIconService: AppIconService(bridge: bridge),
+      );
+      await _waitForThemeServiceInit();
+
+      // Startup restoration must never trigger a native icon switch prompt.
+      expect(bridge.appliedIcons, isEmpty);
+      expect(service.syncAppIconWithColor, isFalse);
+      expect(service.manualAppIcon, AppIconVariant.defaultLime);
+      expect(service.resolvedAppIcon, AppIconVariant.defaultLime);
+
+      // Selecting a manual icon while sync is off updates the native icon.
+      expect(
+        await service.setManualAppIcon(AppIconVariant.gold),
+        AppIconApplyStatus.applied,
+      );
+      expect(bridge.appliedIcons, ['trainlibre_gold']);
+      expect(service.resolvedAppIcon, AppIconVariant.gold);
+
+      // Changing app color while sync is off does not trigger an icon switch.
+      await service.setAppColorChoice(AppColorChoice.orange);
+      expect(bridge.appliedIcons, ['trainlibre_gold']);
+
+      // Turning sync on switches to the app-color-matched icon (orange).
+      expect(
+        await service.setSyncAppIconWithColor(true),
+        AppIconApplyStatus.applied,
+      );
+      expect(bridge.appliedIcons, ['trainlibre_gold', 'trainlibre_orange']);
+      expect(service.resolvedAppIcon, AppIconVariant.orange);
+
+      // Custom color matches closest bundled icon while sync is on.
+      await service.setCustomAppColor(const Color(0xFFCC2222));
+      expect(bridge.appliedIcons, [
+        'trainlibre_gold',
+        'trainlibre_orange',
+        'trainlibre_red',
+      ]);
+
+      // Turning sync off restores the saved manual icon (gold).
+      expect(
+        await service.setSyncAppIconWithColor(false),
+        AppIconApplyStatus.applied,
+      );
+      expect(bridge.appliedIcons.last, 'trainlibre_gold');
+      expect(service.resolvedAppIcon, AppIconVariant.gold);
+
+      // Reloading restores persisted settings without triggering native calls.
+      final reloadBridge = _FakeAppIconPlatformBridge();
+      final reloaded = ThemeService(
+        appIconService: AppIconService(bridge: reloadBridge),
+      );
+      await _waitForThemeServiceInit();
+      expect(reloaded.syncAppIconWithColor, isFalse);
+      expect(reloaded.manualAppIcon, AppIconVariant.gold);
+      expect(reloadBridge.appliedIcons, isEmpty);
     });
   });
 }

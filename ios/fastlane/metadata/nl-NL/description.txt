@@ -1,10 +1,10 @@
 Train Libre is een privé en open-source trainings- en voedingsdagboek voor iedereen die zelf de controle over zijn gegevens wil houden. De app werkt offline als uitgangspunt: je kunt workouts en maaltijden registreren zonder account of internetverbinding. Je gegevens worden veilig op je apparaat opgeslagen.
 
-Houd workouts, maaltijden, calorieën, lichaamsgewicht en herstel bij in één app, met optionele synchronisatie met Apple Gezondheid of Health Connect.
+Houd workouts, maaltijden, calorieën, lichaamsgewicht en herstel bij in één app, met optionele synchronisatie met Apple Gezondheid.
 
 WAAROM TRAIN LIBRE ANDERS IS:
 • Offline als uitgangspunt: registreer workouts en maaltijden zonder account of internet. Je gegevens blijven op je apparaat.
-• Privacy vanaf het ontwerp: geen advertenties, advertentietrackers, sessie-opnames, gebruikersprofielen of verkoop van gegevens. Gebruiksstatistieken zijn optioneel, staan standaard uit en bevatten geen gezondheidsgegevens.
+• Privacy vanaf het ontwerp: geen advertenties, advertentietrackers, sessie-opnames, gebruikersprofielen of verkoop van gegevens. Gebruiksstatistieken zijn optioneel en staan standaard uit. Ze kunnen de duur van trainingen en het aantal voedings- en gewichtsregistraties bevatten.
 • Gestructureerde krachttraining: train met progressive overload en houd je prestaties precies bij, zonder gamificatie of sociale tijdlijn.
 • Heldere inzichten: volg je ontwikkeling in training, voeding en herstel op de lange termijn.
 
@@ -25,6 +25,7 @@ BELANGRIJKSTE FUNCTIES:
 
 2. VOEDING EN ADAPTIEVE DOELEN
 • Registreer maaltijden, calorieën, macronutriënten, vocht, cafeïne, creatine en eigen supplementen.
+• Noteer klachten en slaapkwaliteit in je dagboek. Plan per supplement wanneer je het neemt en houd elke inname bij.
 • Volg je gewicht en voeding. Adaptieve schattingen helpen je je geschatte energiebehoefte beter te begrijpen.
 • Stel je eigen dagelijkse doelen in. Aanbevelingen veranderen je actieve doelen pas wanneer jij ervoor kiest ze toe te passen.
 
@@ -33,7 +34,7 @@ BELANGRIJKSTE FUNCTIES:
 • Houd persoonlijke records, totaal trainingsvolume, regelmaat, lichaamsmetingen en andere statistieken bij.
 
 4. GEZONDHEIDSSYNCHRONISATIE
-• Synchroniseer calorieën en macronutriënten optioneel met Apple Gezondheid of Health Connect.
+• Synchroniseer calorieën en macronutriënten optioneel met Apple Gezondheid.
 • Met jouw toestemming kunnen stappen, slaap en hartslag worden meegenomen in je lokale hersteloverzicht.
 
 DISCLAIMER:

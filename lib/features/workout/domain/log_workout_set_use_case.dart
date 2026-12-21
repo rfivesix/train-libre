@@ -56,7 +56,12 @@ class LogWorkoutSetUseCase {
           autoFilledNow = true;
         }
         if (currentReps == null && !clearReps) {
-          if (template.targetReps != null && template.targetReps!.isNotEmpty) {
+          final repMin = template.targetRepMin;
+          final repMax = template.targetRepMax;
+          if (repMin != null && repMax != null && repMin > 0 && repMax >= repMin) {
+            finalReps = repMin == repMax ? repMin : ((repMin + repMax) / 2).round();
+          } else if (template.targetReps != null &&
+              template.targetReps!.isNotEmpty) {
             if (template.targetReps!.contains('-')) {
               final parts = template.targetReps!.split('-');
               final min = int.tryParse(parts[0].trim()) ?? 0;

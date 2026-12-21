@@ -55,6 +55,19 @@ class SummaryCard extends StatelessWidget {
     this.borderWidth = 1,
   });
 
+  static const SmoothBorderRadius _squircleRadius = SmoothBorderRadius.all(
+    SmoothRadius(
+      cornerRadius: DesignConstants.borderRadiusL,
+      cornerSmoothing: 0.6,
+    ),
+  );
+  static const SmoothRectangleBorder _squircle = SmoothRectangleBorder(
+    borderRadius: _squircleRadius,
+  );
+  static const ShapeBorderClipper _clipper = ShapeBorderClipper(
+    shape: _squircle,
+  );
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -68,17 +81,6 @@ class SummaryCard extends StatelessWidget {
               ? DesignConstants.summaryCardSecondaryLightMode
               : Colors.white);
     final cardBg = backgroundColor ?? defaultBg;
-
-    // True Apple-style squircle using the figma_squircle package.
-    // smoothness: 0.6 matches iOS system cards exactly.
-    // Unlike Flutter's ContinuousRectangleBorder, this superellipse
-    // stays tight to the corner instead of creeping along the edge.
-    final squircleRadius = SmoothBorderRadius(
-      cornerRadius: DesignConstants.borderRadiusL,
-      cornerSmoothing: 0.6,
-    );
-    final squircle = SmoothRectangleBorder(borderRadius: squircleRadius);
-    final clipper = ShapeBorderClipper(shape: squircle);
 
     final Color inputFill;
     if (isDark) {
@@ -108,11 +110,26 @@ class SummaryCard extends StatelessWidget {
       ),
     );
 
+    final shape = borderColor == null
+        ? _squircle
+        : _squircle.copyWith(
+            side: BorderSide(color: borderColor!, width: borderWidth),
+          );
+
+    final content = Padding(
+      padding: padding,
+      child: Material(
+        color: Colors.transparent,
+        child: Theme(data: cardTheme, child: child),
+      ),
+    );
+
     final card = Padding(
       padding: margin,
-      child: Container(
+      child: DecoratedBox(
         decoration: ShapeDecoration(
-          shape: squircle,
+          color: cardBg,
+          shape: shape,
           shadows: showShadow && !disableShadow
               ? (isDark
                     ? [
@@ -126,39 +143,16 @@ class SummaryCard extends StatelessWidget {
               : null,
         ),
         child: ClipPath(
-          clipper: clipper,
-          child: Stack(
-            children: [
-              Positioned.fill(
-                child: DecoratedBox(
+          clipper: _clipper,
+          child: backgroundGradient == null
+              ? content
+              : DecoratedBox(
                   decoration: ShapeDecoration(
-                    color: cardBg,
-                    shape: squircle.copyWith(
-                      side: borderColor == null
-                          ? BorderSide.none
-                          : BorderSide(color: borderColor!, width: borderWidth),
-                    ),
+                    gradient: backgroundGradient,
+                    shape: _squircle,
                   ),
+                  child: content,
                 ),
-              ),
-              if (backgroundGradient != null)
-                Positioned.fill(
-                  child: DecoratedBox(
-                    decoration: ShapeDecoration(
-                      gradient: backgroundGradient,
-                      shape: squircle,
-                    ),
-                  ),
-                ),
-              Padding(
-                padding: padding,
-                child: Material(
-                  color: Colors.transparent,
-                  child: Theme(data: cardTheme, child: child),
-                ),
-              ),
-            ],
-          ),
         ),
       ),
     );

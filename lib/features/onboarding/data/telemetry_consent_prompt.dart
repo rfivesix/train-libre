@@ -26,9 +26,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// Deliberately mirrors the shape of `WhatsNewService`: a singleton over
 /// `SharedPreferences`, injectable clock for tests.
 ///
-/// The keys live in `SharedPreferences`, which the backup includes, so a
-/// restored backup carries the "already asked" state with it and a user who
-/// moves to a new device is not asked again.
+/// These keys are device-local. A successful restore has its own prompt.
 class TelemetryConsentPrompt {
   TelemetryConsentPrompt._();
 
@@ -90,7 +88,7 @@ class TelemetryConsentPrompt {
       final prefs = await SharedPreferences.getInstance();
       if (isOptedIn) {
         // Opted in at some point — through onboarding, through Settings, or
-        // through a restored backup. There is nothing left to ask.
+        // after a restore. There is nothing left to ask.
         await prefs.setBool(followUpDoneKey, true);
         return;
       }

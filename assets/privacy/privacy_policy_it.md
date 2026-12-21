@@ -1,7 +1,7 @@
 # Informativa sulla privacy per l'applicazione mobile «Train Libre» e il sito web
 
-**Versione 1.9**<br>
-**Aggiornato al: 30 ottobre 2026**
+**Versione 1.10**<br>
+**Aggiornato al: 4 dicembre 2026**
 
 Questa informativa sulla privacy vi informa, ai sensi degli articoli 13 e 14 del Regolamento generale sulla protezione dei dati (GDPR), sul trattamento dei dati personali e dei dati relativi alla salute nell'applicazione mobile "Train Libre" e durante la visita a questo sito web.
 
@@ -102,6 +102,8 @@ Puoi creare e condividere backup o esportazioni e attivare backup automatici in 
 Le statistiche d’uso sono disattivate per impostazione predefinita. Quando sono attive, l’app usa l’endpoint di raccolta PostHog EU per eventi pseudonimi. Gli eventi possono includere identificativi tecnici, contesto dell’app e del dispositivo, uso di schermate e funzioni, conteggi esatti e durata degli allenamenti, conteggi degli inserimenti alimentari, stato delle richieste IA e indicatori derivati da funzioni relative a nutrizione o peso. Anche senza nome, questi eventi possono essere dati personali o relativi alla salute. L’app configura opzioni relative a IP e geolocalizzazione, ma il trattamento di rete e server dipende anche dalla configurazione del servizio.
 
 Puoi disattivare la telemetria futura nelle Impostazioni. Il comando di cancellazione reimposta identificativi e contatori locali e tenta di inviare una richiesta di cancellazione; non conferma la cancellazione lato server e potrebbe non includere identificativi storici o backup. Per assistenza contatta feedback@schotte.me. Puoi inoltre condividere rapporti diagnostici con i metodi che scegli; l’invio diretto a PostHog richiede che la telemetria sia attiva. Controlla contenuto e destinatario prima della condivisione. Conservazione, accordi con responsabili, ubicazioni e trasferimenti internazionali devono essere confermati in base alla configurazione e agli accordi attuali del servizio.
+
+Un rapporto diagnostico può essere inviato volontariamente per intero allo sviluppatore tramite PostHog solo dopo una conferma esplicita per ogni invio. L’anteprima, inclusa un’eventuale nota, può contenere informazioni personali e dati sanitari ed è usata per esaminare i problemi. Puoi controllare il contenuto selezionato o annullare prima dell’invio.
 
 ## 7. Diritti dell’interessato (GDPR)
 

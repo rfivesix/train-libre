@@ -1,3 +1,4 @@
+import '../../diary/presentation/wellbeing_entry_sheet.dart';
 import '../../../util/glass_preferences.dart';
 
 import 'dart:async';
@@ -16,11 +17,8 @@ import '../../../data/database_helper.dart';
 import '../../workout/data/sources/workout_local_data_source.dart';
 import '../../diary/presentation/dialogs/fluid_dialog_content.dart';
 import '../../supplements/presentation/dialogs/log_supplement_menu.dart';
-import '../../diary/presentation/dialogs/quantity_dialog_content.dart';
+import '../../diary/presentation/dialogs/quantity_log_flow.dart';
 import '../../../generated/app_localizations.dart';
-import '../../diary/domain/models/food_entry.dart';
-import '../../diary/domain/models/fluid_entry.dart';
-import '../../diary/domain/models/food_item.dart';
 import '../../workout/domain/models/routine.dart';
 import '../../supplements/domain/models/supplement.dart';
 import '../../supplements/domain/models/supplement_log.dart';
@@ -47,7 +45,6 @@ import '../../../services/profile_service.dart';
 import '../../steps/data/steps_aggregation_repository.dart';
 import '../../../services/haptic_feedback_service.dart';
 import '../../../services/theme_service.dart';
-import '../../../services/base_food_language_service.dart';
 import '../../workout/presentation/live_workout_view_model.dart';
 import '../../whats_new/data/whats_new_service.dart';
 import '../../whats_new/data/ai_assistant_update_intro_service.dart';
@@ -125,6 +122,7 @@ class _MainScreenState extends State<MainScreen>
   bool _isRouteObserverAttached = false;
   int _tourStepIndex = 0;
   Rect? _tourTargetRect;
+  static const _menuDuration = Duration(milliseconds: 400);
   late final AnimationController _menuController;
   ThemeService? _observedThemeService;
   bool? _lastAiChatActionAvailable;
@@ -171,10 +169,7 @@ class _MainScreenState extends State<MainScreen>
     WidgetsBinding.instance.addObserver(this);
     _currentIndex = widget.initialTabIndex ?? 0;
     _pageController = PageController(initialPage: _currentIndex);
-    _menuController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 400),
-    );
+    _menuController = AnimationController(vsync: this, duration: _menuDuration);
     _menuController.addListener(_syncAiChatActionCenter);
     AiGlobalCloudPresentation.onQuickChatTap = _handleQuickChatTap;
     MainScreen.drainPendingWidgetAction = _drainPendingWidgetAction;
@@ -241,6 +236,9 @@ class _MainScreenState extends State<MainScreen>
         .resolve(payload);
     if (!mounted) return;
     switch (destination) {
+      case DiaryNotificationDestination():
+        _onNavigationTapped(0);
+        return;
       case WorkoutPlanNotificationDestination():
         _onNavigationTapped(1);
         await Navigator.of(context)
@@ -311,6 +309,9 @@ class _MainScreenState extends State<MainScreen>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _menuController.duration = MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : _menuDuration;
     final nextThemeService = Provider.of<ThemeService>(context, listen: false);
     if (!identical(_observedThemeService, nextThemeService)) {
       _observedThemeService?.removeListener(_handleAiChatAvailabilityChanged);
@@ -438,7 +439,7 @@ class _MainScreenState extends State<MainScreen>
       AiGlobalCloudPresentation.quickChatActionCenter.value = null;
     }
     _pendingQuickChatOpen?.cancel();
-    _pendingQuickChatOpen = Timer(const Duration(milliseconds: 400), () {
+    _pendingQuickChatOpen = Timer(_menuController.duration!, () {
       _pendingQuickChatOpen = null;
       if (mounted && _isAiChatActionAvailable) {
         AiGlobalCloudPresentation.requestOpenChat();
@@ -487,6 +488,12 @@ class _MainScreenState extends State<MainScreen>
       case 'add_liquid':
         await _showAddFluidMenu();
         break;
+      case 'log_wellbeing':
+        await showWellbeingEntrySheet(
+          context,
+          selectedDate: _currentActiveDate,
+        );
+        break;
       case 'log_supplement':
         _showLogSupplementMenu();
         break;
@@ -529,47 +536,18 @@ class _MainScreenState extends State<MainScreen>
         final fallbackMealType =
             MealTypeTimeExtension.fromCurrentTime().toMealTypeKey;
 
-        final result = await _showQuantityMenu(
-          foodItem,
-          initialDate: targetDate,
-          initialMealType: fallbackMealType,
-        );
-
-        if (result == null || !mounted) return;
-
-        final int quantity = result.quantity;
-        final DateTime timestamp = result.timestamp;
-        final String mealType = result.mealType;
-        final bool isLiquid = result.isLiquid;
-
-        final newFoodEntry = FoodEntry(
-          barcode: foodItem.barcode,
-          timestamp: timestamp,
-          quantityInGrams: quantity,
-          mealType: mealType,
-        );
-
         try {
-          final newFoodEntryId = await DatabaseHelper.instance.insertFoodEntry(
-            newFoodEntry,
-            telemetrySource: 'barcode_scanner',
+          final saved = await logFoodItemWithQuantity(
+            context,
+            foodItem,
+            initialDate: targetDate,
+            initialMealType: fallbackMealType,
+            telemetrySource: FoodLogSource.barcodeScan,
+            onCompanionLogged: () {
+              if (mounted) unawaited(_refreshHomeScreen());
+            },
           );
-          HapticFeedbackService.instance.confirmationFeedback();
-
-          if (isLiquid) {
-            final newFluidEntry = FluidEntry(
-              timestamp: timestamp,
-              quantityInMl: quantity,
-              name: foodItem.name,
-              kcal: (foodItem.calories / 100 * quantity).round(),
-              sugarPer100ml: result.sugarPer100ml,
-              carbsPer100ml: result.sugarPer100ml,
-              caffeinePer100ml: result.caffeinePer100ml,
-              linkedFoodEntryId: newFoodEntryId,
-            );
-            await DatabaseHelper.instance.insertFluidEntry(newFluidEntry);
-          }
-          _refreshHomeScreen();
+          if (saved && mounted) await _refreshHomeScreen();
         } catch (e, stack) {
           // The bare word "Error" gave no way to tell a failed write from a
           // failed lookup; the message is what makes a report actionable.
@@ -918,7 +896,7 @@ class _MainScreenState extends State<MainScreen>
       HapticFeedbackService.instance.confirmationFeedback();
       Navigator.of(context)
           .push(
-            MaterialPageRoute(
+            WorkoutMenuRoute(
               builder: (_) => LiveWorkoutScreen(
                 routine: result.routine,
                 workoutLog: result.log,
@@ -957,64 +935,18 @@ class _MainScreenState extends State<MainScreen>
     final selectedFoodItem = addFoodResult.selectedFoodItem;
     if (selectedFoodItem == null) return;
 
-    // FIX: Pass date and dynamic meal type.
-    final result = await _showQuantityMenu(
-      selectedFoodItem,
-      initialDate: targetDate,
-      initialMealType: fallbackMealType,
-    );
-
-    if (result == null || !mounted) return;
-
-    final int quantity = result.quantity;
-    final DateTime timestamp =
-        result.timestamp; // This now comes correctly from the dialog.
-    final String mealType = result.mealType;
-    final bool isLiquid = result.isLiquid;
-    final double? caffeinePer100 = result.caffeinePer100ml;
-
-    // ... (remaining logic: insertFoodEntry, insertFluidEntry, etc. stays the same) ...
-    // The timestamp here is already correct because it comes from the dialog,
-    // initialized with targetDate.
-
-    final newFoodEntry = FoodEntry(
-      barcode: selectedFoodItem.barcode,
-      timestamp: timestamp,
-      quantityInGrams: quantity,
-      mealType: mealType,
-    );
-
     try {
-      final newFoodEntryId = await DatabaseHelper.instance.insertFoodEntry(
-        newFoodEntry,
+      final saved = await logFoodItemWithQuantity(
+        context,
+        selectedFoodItem,
+        initialDate: targetDate,
+        initialMealType: fallbackMealType,
         telemetrySource: addFoodResult.source,
+        onCompanionLogged: () {
+          if (mounted) unawaited(_refreshHomeScreen());
+        },
       );
-      HapticFeedbackService.instance.confirmationFeedback();
-
-      if (isLiquid) {
-        // ... insertFluidEntry with timestamp ...
-        final newFluidEntry = FluidEntry(
-          timestamp: timestamp,
-          quantityInMl: quantity,
-          name: selectedFoodItem.name,
-          kcal: (selectedFoodItem.calories / 100 * quantity).round(),
-          sugarPer100ml: result.sugarPer100ml,
-          carbsPer100ml: result.sugarPer100ml,
-          caffeinePer100ml: result.caffeinePer100ml,
-          linkedFoodEntryId: newFoodEntryId,
-        );
-        await DatabaseHelper.instance.insertFluidEntry(newFluidEntry);
-      }
-
-      if (isLiquid && caffeinePer100 != null && caffeinePer100 > 0) {
-        // ... logCaffeineDose ...
-        final totalCaffeine = (caffeinePer100 / 100.0) * quantity;
-        await _logCaffeineDose(
-          totalCaffeine,
-          timestamp,
-          foodEntryId: newFoodEntryId,
-        );
-      }
+      if (saved && mounted) await _refreshHomeScreen();
     } catch (e, stack) {
       debugPrint('[Diary] food log failed: $e\n$stack');
       if (mounted) {
@@ -1025,224 +957,17 @@ class _MainScreenState extends State<MainScreen>
           ),
         );
       }
-    } finally {
-      _refreshHomeScreen();
     }
   }
 
   Future<void> _showAddFluidMenu() async {
-    final l10n = AppLocalizations.of(context)!;
-    final key = GlobalKey<FluidDialogContentState>();
-    final targetDate = _currentActiveDate; // <--- FIX
-
-    await showGlassBottomMenu(
-      context: context,
-      title: l10n.add_liquid_title,
-      contentBuilder: (ctx, close) {
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            FluidDialogContent(
-              key: key,
-              initialTimestamp: targetDate.withCurrentTime,
-            ),
-            const SizedBox(height: DesignConstants.spacingM),
-            Row(
-              children: [
-                Expanded(
-                  child: AppButton.secondary(
-                    onPressed: close,
-                    label: l10n.cancel,
-                    tooltip: l10n.cancel,
-                  ),
-                ),
-                const SizedBox(width: DesignConstants.spacingM),
-                Expanded(
-                  child: AppButton.primary(
-                    onPressed: () async {
-                      final state = key.currentState;
-                      if (state == null) return;
-                      final quantity = state.quantityInMl;
-                      if (quantity == null || quantity <= 0) return;
-
-                      final name = state.nameText;
-                      final sugarPer100ml = double.tryParse(
-                        state.sugarText.replaceAll(',', '.'),
-                      );
-                      final caffeinePer100ml = double.tryParse(
-                        state.caffeineText.replaceAll(',', '.'),
-                      );
-                      final kcal = (sugarPer100ml != null)
-                          ? ((sugarPer100ml / 100) * quantity * 4).round()
-                          : null;
-
-                      final newEntry = FluidEntry(
-                        timestamp: state.selectedDateTime,
-                        quantityInMl: quantity,
-                        name: name,
-                        kcal: kcal,
-                        sugarPer100ml: sugarPer100ml,
-                        carbsPer100ml: sugarPer100ml,
-                        caffeinePer100ml: caffeinePer100ml,
-                      );
-
-                      try {
-                        final newId = await DatabaseHelper.instance
-                            .insertFluidEntry(newEntry);
-                        HapticFeedbackService.instance.confirmationFeedback();
-
-                        if (caffeinePer100ml != null && caffeinePer100ml > 0) {
-                          final totalCaffeine =
-                              (caffeinePer100ml / 100.0) * quantity;
-                          await _logCaffeineDose(
-                            totalCaffeine,
-                            state.selectedDateTime,
-                            fluidEntryId: newId,
-                          );
-                        }
-                      } catch (e) {
-                        if (mounted) {
-                          ScaffoldMessenger.of(
-                            context,
-                          ).showSnackBar(SnackBar(content: Text(l10n.error)));
-                        }
-                      } finally {
-                        close();
-                        await _refreshDiaryForActiveDate(queueIfInFlight: true);
-                      }
-                    },
-                    label: l10n.add_button,
-                    tooltip: l10n.add_button,
-                  ),
-                ),
-              ],
-            ),
-          ],
-        );
-      },
+    final logged = await showDrinkMenu(
+      context,
+      timestamp: _currentActiveDate.withCurrentTime,
     );
-  }
-
-  Future<void> _logCaffeineDose(
-    double doseMg,
-    DateTime timestamp, {
-    int? foodEntryId,
-    int? fluidEntryId,
-  }) async {
-    if (doseMg <= 0) return;
-
-    final supplements = await DatabaseHelper.instance.getAllSupplements();
-    Supplement? caffeineSupplement;
-    for (final s in supplements) {
-      if (s.isCaffeine) {
-        caffeineSupplement = s;
-        break;
-      }
+    if (mounted && logged) {
+      await _refreshDiaryForActiveDate(queueIfInFlight: true);
     }
-
-    if (caffeineSupplement?.id == null) return;
-
-    await DatabaseHelper.instance.insertSupplementLog(
-      SupplementLog(
-        supplementId: caffeineSupplement!.id!,
-        dose: doseMg,
-        unit: 'mg',
-        timestamp: timestamp,
-        sourceFoodEntryId: foodEntryId,
-        sourceFluidEntryId: fluidEntryId,
-      ),
-    );
-  }
-
-  Future<
-    ({
-      int quantity,
-      DateTime timestamp,
-      String mealType,
-      bool isLiquid,
-      double? sugarPer100ml,
-      double? caffeinePer100ml,
-    })?
-  >
-  _showQuantityMenu(
-    FoodItem item, {
-    DateTime? initialDate, // <--- New parameter
-    String? initialMealType,
-  }) async {
-    final l10n = AppLocalizations.of(context)!;
-    final GlobalKey<QuantityDialogContentState> dialogStateKey = GlobalKey();
-
-    return showGlassBottomMenu(
-      context: context,
-      title: () {
-        final themeService = Provider.of<ThemeService>(context, listen: false);
-        final baseFoodLang = BaseFoodLanguageService.resolveLanguageCode(
-          choice: themeService.baseFoodLanguage,
-          context: context,
-        );
-        return item.source == FoodItemSource.base
-            ? item.getLocalizedName(context, languageCode: baseFoodLang)
-            : item.getLocalizedName(context);
-      }(),
-      contentBuilder: (ctx, close) {
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            QuantityDialogContent(
-              key: dialogStateKey,
-              item: item,
-              initialMealType: initialMealType,
-              initialTimestamp: (initialDate ?? DateTime.now()).withCurrentTime,
-            ),
-            const SizedBox(height: DesignConstants.spacingM),
-            Row(
-              children: [
-                Expanded(
-                  child: AppButton.secondary(
-                    onPressed: () {
-                      close();
-                      Navigator.of(ctx).pop(null);
-                    },
-                    label: l10n.cancel,
-                    tooltip: l10n.cancel,
-                  ),
-                ),
-                const SizedBox(width: DesignConstants.spacingM),
-                Expanded(
-                  child: AppButton.primary(
-                    onPressed: () {
-                      final state = dialogStateKey.currentState;
-                      if (state != null) {
-                        final quantity = int.tryParse(state.quantityText);
-                        final sugar = double.tryParse(
-                          state.sugarText.replaceAll(',', '.'),
-                        );
-                        final caffeine = double.tryParse(
-                          state.caffeineText.replaceAll(',', '.'),
-                        );
-                        if (quantity != null && quantity > 0) {
-                          close();
-                          Navigator.of(ctx).pop((
-                            quantity: quantity,
-                            timestamp: state.selectedDateTime,
-                            mealType: state.selectedMealType,
-                            isLiquid: state.isLiquid,
-                            sugarPer100ml: sugar,
-                            caffeinePer100ml: caffeine,
-                          ));
-                        }
-                      }
-                    },
-                    label: l10n.add_button,
-                    tooltip: l10n.add_button,
-                  ),
-                ),
-              ],
-            ),
-          ],
-        );
-      },
-    );
   }
 
   String localizeSupplementName(Supplement s, AppLocalizations l10n) {
@@ -1264,6 +989,7 @@ class _MainScreenState extends State<MainScreen>
     switch (index) {
       case 1: // Workout
         return GlobalAppBar(
+          showWorkoutShortcut: false,
           title: l10n.workout,
           actions: [
             const WorkoutHistoryAppBarButton(),
@@ -1272,6 +998,7 @@ class _MainScreenState extends State<MainScreen>
         );
       case 2: // Stats
         return GlobalAppBar(
+          showWorkoutShortcut: false,
           title: l10n.statistics,
           actions: [
             Padding(
@@ -1323,12 +1050,14 @@ class _MainScreenState extends State<MainScreen>
         );
       case 3: // Nutrition Hub
         return GlobalAppBar(
+          showWorkoutShortcut: false,
           title: l10n.nutritionHubTitle,
           actions: [_profileAppBarButton(context)],
         );
       case 0: // Diary
       default:
         return GlobalAppBar(
+          showWorkoutShortcut: false,
           automaticallyImplyLeading: false,
           titleSpacing: 0,
           titleWidget: DiaryAppBar(diaryKey: _tagebuchKey),
@@ -1369,6 +1098,11 @@ class _MainScreenState extends State<MainScreen>
         'icon': LucideIcons.utensils,
         'label': l10n.addFoodOption,
         'action': 'add_food',
+      },
+      {
+        'icon': LucideIcons.heart_pulse,
+        'label': l10n.wbLogTitle,
+        'action': 'log_wellbeing',
       },
       {
         'icon': LucideIcons.ruler,
@@ -1521,14 +1255,17 @@ class _MainScreenState extends State<MainScreen>
   /// explicit: app tour, release notes, then the AI introduction if due. The review prompt is reserved for
   /// the first completed-workout summary instead of interrupting app launch.
   Future<void> _runStartupPrompts() async {
+    if (await askAboutRestoredTelemetry(context) || !mounted) return;
     await _handlePendingAppTourEntry();
     if (!mounted || _isTourActive || _isTourOfferVisible) return;
 
+    // Read the previous version before the release notes advance it.
+    final introDue = await AiAssistantUpdateIntroService.instance.isDue();
+    if (!mounted) return;
     final showedWhatsNew = await _showWhatsNewIfPending();
     if (!mounted) return;
 
-    if (await AiAssistantUpdateIntroService.instance.isDue()) {
-      if (!mounted) return;
+    if (introDue) {
       await showAiAssistantUpdateIntroSheet(context);
       return;
     }
@@ -1722,35 +1459,14 @@ class _MainScreenState extends State<MainScreen>
     await AppTourService.instance.markCompleted();
   }
 
-  String _formatDuration(Duration d) {
-    final h = d.inHours;
-    final m = d.inMinutes.remainder(60);
-    final s = d.inSeconds.remainder(60);
-    if (h > 0) {
-      return '${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}:${s.toString().padLeft(2, '0')}';
-    }
-    return '${m.toString().padLeft(2, '0')}:${s.toString().padLeft(2, '0')}';
-  }
-
-  /// The remaining pause as `MM:SS`. Always minutes and seconds — a pause
-  /// never runs long enough to need an hours field.
-  String _formatRestDuration(int seconds) =>
-      _formatDuration(Duration(seconds: seconds));
-
   /// The minimized running workout bar.
   ///
   /// Built through one method because [WorkoutMorphRoute] renders a second
   /// instance of it as the thing the morph grows out of. The two have to be
   /// the same widget with the same data or the handoff shows.
   Widget _buildRunningWorkoutOverlay(BuildContext context) {
-    final manager = context.watch<LiveWorkoutViewModel>();
-    return RunningWorkoutOverlay(
-      elapsedDuration: _formatDuration(manager.elapsedDuration),
-      restDuration: _formatRestDuration(manager.remainingRestSeconds),
-      isResting: manager.isResting,
-      exerciseName: manager.currentExerciseNameFor(
-        Localizations.localeOf(context).languageCode,
-      ),
+    return RunningWorkoutOverlay.fromSession(
+      context,
       onExpand: () {
         final log = context.read<LiveWorkoutViewModel>().workoutLog;
         if (log != null) {
@@ -1858,12 +1574,15 @@ class _MainScreenState extends State<MainScreen>
             ),
           ),
         ),
-        // Soft bottom fade-out vignette shadow underneath bottom navigation & running workout overlay
+        // Keep the edge fade below most of the frosted bar. A tall scrim
+        // darkens the backdrop before the shader can refract its colours.
         Positioned(
           bottom: 0,
           left: 0,
           right: 0,
-          height: DesignConstants.bottomVignetteHeight,
+          height: GlassPreferences.platformSupportsFrost
+              ? DesignConstants.bottomNavigationBarHeight * 0.6
+              : DesignConstants.bottomVignetteHeight,
           child: IgnorePointer(
             child: Container(
               decoration: BoxDecoration(
@@ -2057,6 +1776,7 @@ class _MainScreenState extends State<MainScreen>
         SpeedDialMenuOverlay(
           animation: _menuController,
           actions: _getSpeedDialActions(l10n),
+          onScroll: _syncAiChatActionCenter,
           aiChatActionKey: _aiChatActionKey,
           onClose: () {
             setState(() {

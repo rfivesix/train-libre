@@ -11,6 +11,7 @@ import '../domain/classification/workout_set_position.dart';
 import '../domain/models/set_log.dart';
 import '../domain/models/set_template.dart';
 import '../domain/models/workout_log.dart';
+import '../domain/models/workout_exercise_notes.dart';
 import '../domain/models/prescription_enums.dart';
 import '../domain/parsers/rep_range_parser.dart' hide RepRange;
 import '../domain/progression/progression_models.dart';
@@ -158,12 +159,26 @@ class LiveWorkoutViewModel extends ChangeNotifier
   bool isFromTrainingPlan = false;
   List<RoutineExercise> _exercises = [];
   Map<int, String> workoutExerciseNotes = const {};
+  final Map<int, int> _exerciseBlocksById = {};
   final Map<int, int> _routineExerciseNoteTargetsByBlock = {};
   WorkoutLog? get currentWorkout => _workoutLog;
 
   String? workoutNoteFor(RoutineExercise exercise, [Map<int, String>? notes]) {
     final block = exerciseBlockFor(exercise);
-    return block == null ? null : (notes ?? workoutExerciseNotes)[block];
+    final stored = block == null
+        ? null
+        : (notes ?? workoutExerciseNotes)[block];
+    return stored == null ? null : WorkoutExerciseNotes.display(stored);
+  }
+
+  List<String> workoutNotesFor(
+    RoutineExercise exercise, [
+    Map<int, String>? notes,
+  ]) {
+    final block = exerciseBlockFor(exercise);
+    return WorkoutExerciseNotes.decode(
+      block == null ? null : (notes ?? workoutExerciseNotes)[block],
+    );
   }
 
   final Map<int, SetLog> _setLogs = {};
@@ -372,9 +387,7 @@ class LiveWorkoutViewModel extends ChangeNotifier
   @override
   bool isDurationSet(int templateId) => _isDurationSet(templateId);
 
-  /// Whether a pause is currently counting down. Flips back to false the
-  /// moment the countdown hits zero or is skipped, so the minimized bar can
-  /// switch back to the workout duration without a delay of its own.
+  /// Whether a pause is counting down, excluding overdue time.
   bool get isResting => _remainingRestSeconds > 0;
 
   /// The exercise the minimized workout bar should name: the one the next
@@ -457,11 +470,13 @@ class LiveWorkoutViewModel extends ChangeNotifier
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     _appLifecycleState = state;
+    if (state == AppLifecycleState.resumed) {
+      if (isActive) _cancelRestSound();
+      return;
+    }
     final end = _targetRestEndTime;
     if (end == null || !end.isAfter(DateTime.now())) return;
-    if (state == AppLifecycleState.resumed) {
-      _cancelRestSound();
-    } else if (state == AppLifecycleState.inactive ||
+    if (state == AppLifecycleState.inactive ||
         state == AppLifecycleState.hidden ||
         state == AppLifecycleState.paused) {
       _scheduleRestSound(end);
@@ -494,6 +509,12 @@ class LiveWorkoutViewModel extends ChangeNotifier
     _workoutLog = log;
     _exercises = normalizeSupersetGroups(List.from(routineExercises));
     workoutExerciseNotes = {};
+    _exerciseBlocksById
+      ..clear()
+      ..addEntries([
+        for (var i = 0; i < _exercises.length; i++)
+          if (_exercises[i].id != null) MapEntry(_exercises[i].id!, i),
+      ]);
     _routineExerciseNoteTargetsByBlock
       ..clear()
       ..addEntries([
@@ -616,6 +637,7 @@ class LiveWorkoutViewModel extends ChangeNotifier
     _overriddenTemplates.clear();
     final List<RoutineExercise> restoredExercises = [];
     _routineExerciseNoteTargetsByBlock.clear();
+    _exerciseBlocksById.clear();
     _exercises = restoredExercises;
     pauseTimes.clear();
     _totalSets = 0;
@@ -629,8 +651,12 @@ class LiveWorkoutViewModel extends ChangeNotifier
             for (var i = 0; i < _exercises.length; i++)
               if (_exercises[i].id != null) MapEntry(i, _exercises[i].id!),
           ]);
-          for (var re in _exercises) {
-            if (re.id != null) pauseTimes[re.id!] = re.pauseSeconds;
+          for (var i = 0; i < _exercises.length; i++) {
+            final re = _exercises[i];
+            if (re.id != null) {
+              pauseTimes[re.id!] = re.pauseSeconds;
+              _exerciseBlocksById[re.id!] = i;
+            }
           }
         }
       }
@@ -697,6 +723,7 @@ class LiveWorkoutViewModel extends ChangeNotifier
       // drop a set, because the map they key is the session's only copy of it.
       final syntheticReId = _nextSyntheticId(usedIds);
       usedIds.add(syntheticReId);
+      if (blockId != null) _exerciseBlocksById[syntheticReId] = blockId;
 
       // Every set of an exercise carries that exercise's pause, so the first
       // one that has a real pause defines the block's.
@@ -719,14 +746,16 @@ class LiveWorkoutViewModel extends ChangeNotifier
             setType: s.setType,
             // Restore the active row exactly. The authored comparison remains
             // immutable on the SetLog prescription snapshot.
-            targetWeight: s.weightKg,
+            targetWeight: s.weightKg ?? s.prescribedWeight,
             targetReps: s.prescribedRepMin != null && s.prescribedRepMax != null
-                ? '${s.prescribedRepMin}-${s.prescribedRepMax}'
+                ? (s.prescribedRepMin == s.prescribedRepMax
+                      ? '${s.prescribedRepMin}'
+                      : '${s.prescribedRepMin}-${s.prescribedRepMax}')
                 : s.reps?.toString(),
             targetRepMin: s.prescribedRepMin,
             targetRepMax: s.prescribedRepMax,
-            targetRir: s.rir,
-            targetRpe: s.rpe,
+            targetRir: s.rir ?? s.prescribedRir,
+            targetRpe: s.rpe ?? s.prescribedRpe,
           ),
         );
 
@@ -1242,7 +1271,14 @@ class LiveWorkoutViewModel extends ChangeNotifier
 
         // The user can edit while the history lookup above is in flight.
         // Re-check after awaiting so a late result never replaces their data.
-        if (_overriddenTemplates.contains(templateId)) continue;
+        if (_overriddenTemplates.contains(templateId) ||
+            !_exercises.any(
+              (current) =>
+                  current.id == re.id &&
+                  identical(current.exercise, re.exercise),
+            )) {
+          continue;
+        }
 
         if (suggestion == null ||
             (suggestion.targetWeight == null &&
@@ -1421,6 +1457,8 @@ class LiveWorkoutViewModel extends ChangeNotifier
         .where((e) => e.allNames.contains(exName))
         .firstOrNull;
 
+    // A replacement may have finished while the old exercise's PRs loaded.
+    if (!identical(_setLogs[templateId], setLog)) return;
     final prResult = _detectPRUseCase.execute(
       unitService: unitService,
       currentSet: setLog,
@@ -1458,16 +1496,6 @@ class LiveWorkoutViewModel extends ChangeNotifier
     if (reIndex == -1) return;
     final re = _exercises[reIndex];
     final noteBlock = exerciseBlockFor(re);
-    if (noteBlock != null && _workoutLog?.id != null) {
-      await _saveWorkoutExerciseNote(
-        workoutLogId: _workoutLog!.id!,
-        exerciseBlock: noteBlock,
-        exerciseName: re.exercise.canonicalName,
-        notes: null,
-      );
-      workoutExerciseNotes = Map<int, String>.from(workoutExerciseNotes)
-        ..remove(noteBlock);
-    }
 
     final existingTemplateIds = _allTemplateIds()..addAll(_setLogs.keys);
     final tempTemplateId = _nextSyntheticId(existingTemplateIds);
@@ -1532,6 +1560,9 @@ class LiveWorkoutViewModel extends ChangeNotifier
     final newSetLog = SetLog(
       workoutLogId: _workoutLog!.id!,
       exerciseId: re.exercise.uuid,
+      substitutedForExerciseId: re.setTemplates.isEmpty
+          ? null
+          : _setLogs[re.setTemplates.first.id]?.substitutedForExerciseId,
       exerciseName: re.exercise.canonicalName,
       setType: 'normal',
       progressionData: re.progressionData,
@@ -1547,7 +1578,7 @@ class LiveWorkoutViewModel extends ChangeNotifier
       // far used to put it — and that is what tore an exercise in two on the
       // next restore. _updateLogOrdersInDatabase below assigns the real one.
       logOrder: _setLogs.length,
-      exerciseBlock: reIndex,
+      exerciseBlock: noteBlock ?? _nextWorkoutExerciseBlock(),
       supersetGroup: re.supersetGroup,
       rir: null,
     );
@@ -1638,6 +1669,7 @@ class LiveWorkoutViewModel extends ChangeNotifier
       pauseSeconds: 0,
     );
     final exerciseBlock = _nextWorkoutExerciseBlock();
+    _exerciseBlocksById[tempReId] = exerciseBlock;
 
     // Insert directly after the lowest exercise that has at least 1 completed set
     int lastCompletedIndex = -1;
@@ -1699,10 +1731,124 @@ class LiveWorkoutViewModel extends ChangeNotifier
     unawaited(_syncLiveActivity());
   }
 
+  /// Replace only this occurrence. Its stable block, templates, typed values
+  /// and completed sets stay in place, even for adjacent identical exercises.
+  Future<void> replaceExercise(
+    int routineExerciseId,
+    Exercise replacement,
+  ) async {
+    final workoutId = _workoutLog?.id;
+    final current = _exercises
+        .where((e) => e.id == routineExerciseId)
+        .firstOrNull;
+    if (workoutId == null || !isActive || current == null) return;
+    final old = current.exercise;
+    if (old.uuid == replacement.uuid &&
+        (old.uuid != null || old.canonicalName == replacement.canonicalName)) {
+      return;
+    }
+    final block = exerciseBlockFor(current);
+    if (block == null) return;
+    final before = ExerciseLogMask.forExercise(old);
+    final after = ExerciseLogMask.forExercise(replacement);
+    final running = _activeSetTimerId;
+    if (!after.logsDuration &&
+        running != null &&
+        current.setTemplates.any((t) => t.id == running)) {
+      await stopSetTimer(running);
+    }
+    await _exerciseNoteWrites[block];
+    await _pendingProgressionUpdate;
+    if (_isDisposed ||
+        _workoutLog?.id != workoutId ||
+        !_exercises.contains(current)) {
+      return;
+    }
+
+    // Keep targets and the working-set policy. Equipment ladders, baselines
+    // and prescription keys refer to the former exercise and its routine.
+    final config = ProgressionConfig(
+      policy: current.progression.policy,
+      loadMode: LoadMode.fromString(replacement.loadMode),
+    ).encode();
+    final ids = current.setTemplates.map((t) => t.id!).toList();
+    final first = ids.isEmpty ? null : _setLogs[ids.first];
+    final original =
+        first?.substitutedForExerciseId ?? first?.exerciseId ?? old.uuid;
+    SetLog replace(SetLog log) => log.copyWith(
+      exerciseId: replacement.uuid,
+      clearExerciseId: replacement.uuid == null,
+      exerciseName: replacement.canonicalName,
+      substitutedForExerciseId: original,
+      clearSubstitution: original == replacement.uuid,
+      progressionData: config,
+      isMaxWeightPR: false,
+      isMaxVolumePR: false,
+      isMaxEst1RMPR: false,
+      isMaxDistancePR: false,
+      isMaxDurationPR: false,
+      isFastestPacePR: false,
+    );
+    final sets = [for (final id in ids) replace(_setLogs[id]!)];
+    final repo = _repository;
+    if (repo is WorkoutExerciseReplacementRepository) {
+      await (repo as WorkoutExerciseReplacementRepository).replaceExerciseBlock(
+        sets,
+      );
+    } else {
+      await repo.updateSetLogs(sets);
+    }
+    if (_isDisposed || _workoutLog?.id != workoutId) return;
+    final index = _exercises.indexWhere((e) => e.id == routineExerciseId);
+    if (index < 0) return;
+    _exercises = List.of(_exercises)
+      ..[index] = _exercises[index].copyWith(
+        exercise: replacement,
+        progressionData: config,
+        clearNotes: true,
+      );
+    _routineExerciseNoteTargetsByBlock.remove(block);
+    for (final id in ids) {
+      final log = _setLogs[id];
+      if (log == null) continue;
+      _setLogs[id] = replace(log);
+      _recentPrCelebrations.remove(id);
+      _suggestions.remove(id);
+      _suggestedTemplates.remove(id);
+      if (!after.logsDuration) _discardSetTimer(id);
+      // A distance must never be shown as kg, nor a duration as reps. Keep
+      // the original measurements on the log in case the user swaps back.
+      if (before.logsDistance != after.logsDistance ||
+          before.logsWeight != after.logsWeight ||
+          before.secondary != after.secondary) {
+        weightControllers[id]?.clear();
+        repsControllers[id]?.clear();
+        _fillControllersFromSet(id, _setLogs[id]!);
+      }
+    }
+    notifyListeners();
+    unawaited(_syncLiveActivity());
+  }
+
   Future<void> removeExercise(int routineExerciseId) async {
     final reIndex = _exercises.indexWhere((e) => e.id == routineExerciseId);
     if (reIndex == -1) return;
     final re = _exercises[reIndex];
+
+    final noteBlock = exerciseBlockFor(re);
+    if (noteBlock != null && _workoutLog?.id != null) {
+      final pending = _exerciseNoteWrites[noteBlock];
+      if (pending != null) await pending;
+      await _saveWorkoutExerciseNote(
+        workoutLogId: _workoutLog!.id!,
+        exerciseBlock: noteBlock,
+        exerciseName: re.exercise.canonicalName,
+        notes: null,
+      );
+      workoutExerciseNotes = Map<int, String>.from(workoutExerciseNotes)
+        ..remove(noteBlock);
+      _routineExerciseNoteTargetsByBlock.remove(noteBlock);
+    }
 
     final idsToDelete = <int>[];
     for (var t in re.setTemplates) {
@@ -1726,8 +1872,9 @@ class LiveWorkoutViewModel extends ChangeNotifier
     newExercises.removeAt(reIndex);
     _exercises = normalizeSupersetGroups(newExercises);
     pauseTimes.remove(routineExerciseId);
+    _exerciseBlocksById.remove(routineExerciseId);
 
-    // Every block after the removed one shifted down by one.
+    // Update display order while retaining each remaining exercise block.
     await _updateLogOrdersInDatabase();
 
     notifyListeners();
@@ -1803,16 +1950,33 @@ class LiveWorkoutViewModel extends ChangeNotifier
   /// disagreeing with the screen, and the next restore rebuilds the wrong
   /// session.
   Future<void> _updateLogOrdersInDatabase() async {
-    int globalOrderCounter = 0;
-    final List<SetLog> setsToUpdate = [];
-    for (var blockIndex = 0; blockIndex < _exercises.length; blockIndex++) {
-      final routineExercise = _exercises[blockIndex];
+    var globalOrderCounter = 0;
+    final setsToUpdate = <SetLog>[];
+    final reservedBlocks = _setLogs.values
+        .map((set) => set.exerciseBlock)
+        .whereType<int>()
+        .toSet();
+    final usedBlocks = <int>{};
+    var nextBlock = 0;
+    for (final routineExercise in _exercises) {
+      var block = exerciseBlockFor(routineExercise);
+      if (block == null || usedBlocks.contains(block)) {
+        while (reservedBlocks.contains(nextBlock) ||
+            usedBlocks.contains(nextBlock)) {
+          nextBlock++;
+        }
+        block = nextBlock++;
+      }
+      usedBlocks.add(block);
+      if (routineExercise.id != null) {
+        _exerciseBlocksById[routineExercise.id!] = block;
+      }
       for (final template in routineExercise.setTemplates) {
         final setLog = _setLogs[template.id];
         if (setLog != null) {
           final updatedLog = setLog.copyWith(
             logOrder: globalOrderCounter,
-            exerciseBlock: blockIndex,
+            exerciseBlock: block,
             supersetGroup: routineExercise.supersetGroup,
           );
           _setLogs[template.id!] = updatedLog;
@@ -1853,7 +2017,7 @@ class LiveWorkoutViewModel extends ChangeNotifier
       final block = _setLogs[template.id]?.exerciseBlock;
       if (block != null) return block;
     }
-    return null;
+    return exercise.id == null ? null : _exerciseBlocksById[exercise.id!];
   }
 
   bool canEditRoutineNoteFor(RoutineExercise exercise) {
@@ -1868,9 +2032,10 @@ class LiveWorkoutViewModel extends ChangeNotifier
   }
 
   int _nextWorkoutExerciseBlock() {
-    final blocks = _setLogs.values
-        .map((set) => set.exerciseBlock)
-        .whereType<int>();
+    final blocks = <int>{
+      ..._exerciseBlocksById.values,
+      ..._setLogs.values.map((set) => set.exerciseBlock).whereType<int>(),
+    };
     return blocks.isEmpty ? 0 : blocks.reduce((a, b) => a > b ? a : b) + 1;
   }
 
@@ -1919,6 +2084,111 @@ class LiveWorkoutViewModel extends ChangeNotifier
     }
     notifyListeners();
   }
+
+  List<WorkoutExerciseNote> workoutNoteItemsFor(
+    RoutineExercise exercise, [
+    Map<int, String>? notes,
+  ]) {
+    final block = exerciseBlockFor(exercise);
+    return WorkoutExerciseNotes.decodeItems(
+      block == null ? null : (notes ?? workoutExerciseNotes)[block],
+    );
+  }
+
+  final Map<int, Future<void>> _exerciseNoteWrites = {};
+
+  Future<void> _changeWorkoutNotes(
+    RoutineExercise exercise,
+    List<WorkoutExerciseNote> Function(List<WorkoutExerciseNote>) change,
+  ) async {
+    final block = exerciseBlockFor(exercise);
+    final logId = _workoutLog?.id;
+    if (block == null || logId == null) return;
+    final previous = _exerciseNoteWrites[block] ?? Future<void>.value();
+    final current = previous.catchError((_) {}).then((_) async {
+      if (_isDisposed || _workoutLog?.id != logId) return;
+      final notes = change(
+        WorkoutExerciseNotes.decodeItems(workoutExerciseNotes[block]),
+      );
+      final stored = WorkoutExerciseNotes.encodeItems(notes);
+      await _saveWorkoutExerciseNote(
+        workoutLogId: logId,
+        exerciseBlock: block,
+        exerciseName: exercise.exercise.canonicalName,
+        notes: stored,
+      );
+      if (_isDisposed || _workoutLog?.id != logId) return;
+      final updated = Map<int, String>.from(workoutExerciseNotes);
+      if (stored == null) {
+        updated.remove(block);
+      } else {
+        updated[block] = stored;
+      }
+      workoutExerciseNotes = updated;
+      notifyListeners();
+    });
+    _exerciseNoteWrites[block] = current;
+    try {
+      await current;
+    } finally {
+      if (identical(_exerciseNoteWrites[block], current)) {
+        _exerciseNoteWrites.remove(block);
+      }
+    }
+  }
+
+  Future<void> addWorkoutExerciseNote(RoutineExercise exercise, String note) {
+    final value = note.trim();
+    if (value.isEmpty) return Future<void>.value();
+    return _changeWorkoutNotes(
+      exercise,
+      (notes) => [...notes, (text: value, type: 'workout')],
+    );
+  }
+
+  Future<void> editWorkoutExerciseNote(
+    RoutineExercise exercise,
+    int index,
+    String note, {
+    String? expected,
+  }) {
+    return _changeWorkoutNotes(exercise, (notes) {
+      var actual = index;
+      if (expected != null &&
+          (actual < 0 ||
+              actual >= notes.length ||
+              notes[actual].text != expected)) {
+        actual = notes.indexWhere((note) => note.text == expected);
+      }
+      if (actual < 0 || actual >= notes.length) return notes;
+      final value = note.trim();
+      if (value.isEmpty) {
+        notes.removeAt(actual);
+      } else {
+        notes[actual] = (text: value, type: notes[actual].type);
+      }
+      return notes;
+    });
+  }
+
+  Future<void> deleteWorkoutExerciseNote(
+    RoutineExercise exercise,
+    int index, {
+    String? expected,
+  }) => editWorkoutExerciseNote(exercise, index, '', expected: expected);
+
+  Future<void> setWorkoutNoteType(
+    RoutineExercise exercise,
+    int index,
+    String expected,
+    String type,
+  ) => _changeWorkoutNotes(exercise, (notes) {
+    final actual = index < notes.length && notes[index].text == expected
+        ? index
+        : notes.indexWhere((note) => note.text == expected);
+    if (actual >= 0) notes[actual] = (text: notes[actual].text, type: type);
+    return notes;
+  });
 
   /// Backwards-compatible name-based entry point for older callers.
   /// New UI code should target a specific routine exercise instance instead.
@@ -2100,6 +2370,8 @@ class LiveWorkoutViewModel extends ChangeNotifier
 
   Future<void> finishWorkout({String? title, String? notes}) async {
     if (_workoutLog != null) {
+      await Future.wait(_exerciseNoteWrites.values.toList());
+      if (_workoutLog == null) return;
       // Finishing does not mark an open set complete, but its running timer is
       // still user input and must be saved before empty rows are discarded.
       final runningTimerId = _activeSetTimerId;
@@ -2254,6 +2526,7 @@ class LiveWorkoutViewModel extends ChangeNotifier
     _targetRestEndTime = null;
     _restStartedAt = null;
     _workoutLog = null;
+    _exerciseBlocksById.clear();
     _exercises.clear();
     _setLogs.clear();
     _completedWorkingOrder.clear();

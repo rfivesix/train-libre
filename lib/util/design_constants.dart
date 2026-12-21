@@ -150,7 +150,7 @@ class DesignConstants {
   /// Fill behind those pills — what makes them read as buttons. Single source
   /// of truth for the navigation indicator and the workout bar's affordances.
   static Color floatingBarPillColor(bool isDark) =>
-      Colors.black.withValues(alpha: isDark ? 0.32 : 0.12);
+      Colors.black.withValues(alpha: isDark ? 0.43 : 0.07);
 
   /// Label typography inside the floating bottom bars.
   static const TextStyle floatingBarLabelStyle = TextStyle(

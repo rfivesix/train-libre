@@ -3,11 +3,13 @@
 // right afterwards, so that agreeing to the obligatory part cannot be read as
 // agreeing to the optional one.
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:train_libre/core/infrastructure/backup_preferences.dart';
 import 'package:train_libre/features/onboarding/data/telemetry_consent_prompt.dart';
 import 'package:train_libre/features/onboarding/presentation/initial_consent_screen.dart';
+import 'package:train_libre/features/onboarding/presentation/telemetry_consent_sheet.dart';
 import 'package:train_libre/generated/app_localizations.dart';
 import 'package:train_libre/services/telemetry/telemetry_service.dart';
 import 'package:train_libre/services/telemetry/telemetry_service_noop.dart';
@@ -121,4 +123,35 @@ void main() {
     expect(prefs.getBool(TelemetryConsentPrompt.followUpDoneKey), isTrue);
     expect(find.text('next'), findsOneWidget);
   });
+
+  for (final acceptRestore in [false, true]) {
+    testWidgets('restore asks once with telemetry off, answer $acceptRestore', (
+      tester,
+    ) async {
+      await pumpConsent(tester);
+      final context = tester.element(find.byType(InitialConsentScreen));
+      final prefs = await SharedPreferences.getInstance();
+      await BackupPreferences.afterSuccessfulRestore(prefs);
+      if (!context.mounted) fail('Consent screen disappeared');
+      final choice = askAboutRestoredTelemetry(context);
+      await tester.pumpAndSettle();
+      expect(telemetry.calls, [false]);
+      final button = find.byKey(
+        Key(
+          acceptRestore
+              ? 'telemetry_consent_accept'
+              : 'telemetry_consent_decline',
+        ),
+      );
+      await tester.ensureVisible(button);
+      await tester.pumpAndSettle();
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      expect(await choice, isTrue);
+      expect(telemetry.calls, [false, if (acceptRestore) true]);
+      expect(prefs.getBool(TelemetryConsentPrompt.followUpDoneKey), isTrue);
+      if (!context.mounted) fail('Consent screen disappeared');
+      expect(await askAboutRestoredTelemetry(context), isFalse);
+    });
+  }
 }

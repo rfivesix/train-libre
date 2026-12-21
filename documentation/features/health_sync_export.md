@@ -4,6 +4,8 @@ Train Libre can read selected records from Apple Health on iOS or Health Connect
 
 > Fitness, nutrition, recovery, sleep, and pulse features are non-clinical heuristics for healthy individuals tracking performance, not medical advice. They do not apply to medical conditions, including eating or sleep disorders.
 
+During onboarding, including after a restore, the iOS app groups the requested Apple Health permissions for the selected features into one authorization request. Users can later manage each integration under [Health settings](../user_guide/health_data.md#connect-a-health-source). A request alone does not establish that the user granted access to every type.
+
 ## Imported data
 
 Health imports are opt-in by feature in Health settings. The app requests the corresponding platform permissions and stores imported records or derived aggregates in its local database. Platform authorization can be partial or unavailable, and HealthKit does not reveal whether read access was denied; a query can return an error or no visible data even after its authorization request succeeds.

@@ -6,6 +6,24 @@
   Newest version first. Regenerate with: python3 script/build_whats_new.py
 -->
 
+## 1.8.0
+
+{dumbbell} Better workouts: Swap exercises mid-workout and keep your sets and notes. With 150 new exercises, you can now search over 1,000 by muscle group, movement and equipment. Organise routines in folders, set rep ranges like 8–12 and add multiple notes per exercise. Your set and rest timers stay visible when your workout is minimised.
+
+{layout_grid} New training library: Explore 7 training plans and 23 routines for different experience levels, put together by the developer of Train Libre. You’ll even find the developer’s own training plan. Save a copy and adapt it to your goals.
+
+{utensils} Easier food and drink logging: Choose from 11 drinks with preset serving sizes. Reuse your last food portion and see calories and nutrients as you adjust it. Narrow your search by category. Often eat yoghurt with oats? When you log the yoghurt, Train Libre can suggest the oats next.
+
+{circle_check} More ways to track supplements: Browse 40 catalogue entries, from vitamins and minerals to amino acids. Build your list, schedule intakes and read about ingredients, studies and safety.
+
+{heart} Wellbeing in your diary: Track symptoms, digestion, hunger, fullness, energy and sleep quality. Look back to see when symptoms started and how long they lasted.
+
+{smartphone} Make it yours: Let the app icon match your favourite colour automatically or pick an icon yourself.
+
+{bell} Reminders that adapt to your day: Get a nudge if you’re behind on water or haven’t logged your weight. Evening reminders can flag a day without food entries or a big gap to your protein goal. Choose your own quiet hours.
+
+{sparkles} Hello, Sweden: Train Libre and the entire exercise catalogue are now available in Swedish. You can also choose Sweden as your region for food searches.
+
 ## 1.7.1
 
 {chart_line} Statistics and progress analysis: The overview shows your key metrics and training days at a glance. Redesigned views help you track nutrition, progress and personal records in detail.

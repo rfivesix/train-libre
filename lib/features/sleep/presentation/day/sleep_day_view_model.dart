@@ -13,11 +13,20 @@ class SleepDayViewModel extends ChangeNotifier {
     required this._repository,
     SleepImportService? syncService,
     DateTime? selectedDay,
+    this.disposeRepository = true,
+    this.disposeSyncService = true,
+    this.syncOnLoad = true,
   }) : _syncService = syncService ?? SleepSyncService(),
        _period = SleepPeriodSelection(anchorDate: selectedDay);
 
+  final bool syncOnLoad;
+  final bool disposeRepository;
+  final bool disposeSyncService;
   final SleepDayDataRepository _repository;
   final SleepImportService _syncService;
+
+  SleepDayDataRepository get repository => _repository;
+  SleepImportService get syncService => _syncService;
 
   final SleepPeriodSelection _period;
 
@@ -69,6 +78,7 @@ class SleepDayViewModel extends ChangeNotifier {
           },
         );
 
+    if (!syncOnLoad) return;
     try {
       await _syncService.importRecentIfDue();
     } catch (_) {
@@ -110,8 +120,8 @@ class SleepDayViewModel extends ChangeNotifier {
   @override
   void dispose() {
     _overviewSubscription?.cancel();
-    unawaited(_syncService.dispose());
-    unawaited(_repository.dispose());
+    if (disposeSyncService) unawaited(_syncService.dispose());
+    if (disposeRepository) unawaited(_repository.dispose());
     super.dispose();
   }
 }

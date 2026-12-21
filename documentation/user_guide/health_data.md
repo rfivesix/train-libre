@@ -2,6 +2,8 @@
 
 Connect Apple Health or Health Connect to view steps, sleep, pulse, and supported body measurements in Train Libre.
 
+During initial setup on iOS, select the features you want to use. Train Libre makes one combined Apple Health request for those selections, including after a backup restore. You can skip this step and enable individual features later.
+
 ## Connect a health source
 
 1. Open **Profile** > **Settings** > **Health**. On iOS, the page heading is **Apple Health**; on Android, it is **Health Connect**.

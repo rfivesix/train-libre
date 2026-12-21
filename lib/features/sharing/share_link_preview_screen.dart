@@ -5,6 +5,7 @@ import '../../generated/app_localizations.dart';
 import '../../widgets/common/app_button.dart';
 import '../../widgets/common/global_app_bar.dart';
 import '../app/presentation/widgets/glass_bottom_menu.dart';
+import '../exercise_catalog/presentation/exercise_mapping_screen.dart';
 import 'share_link_codec.dart';
 import 'share_link_repository.dart';
 
@@ -93,7 +94,9 @@ class _ShareLinkPreviewScreenState extends State<ShareLinkPreviewScreen> {
       _importFailed = false;
     });
     try {
-      await const ShareLinkRepository().import(payload);
+      await ShareLinkRepository(
+        reviewExercises: reviewWorkoutExercises(context),
+      ).import(payload);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -188,7 +191,8 @@ class _ShareLinkPreviewScreenState extends State<ShareLinkPreviewScreen> {
     if (payload.type == 'workout') {
       return (payload.data['sets'] as List).map((raw) {
         final set = raw as Map;
-        final rpe = set['rpe'] as num? ??
+        final rpe =
+            set['rpe'] as num? ??
             (set['rir'] is num ? 10 - (set['rir'] as num) : null);
         return '${set['exercise_name']} · ${set['weight_kg'] ?? '–'} kg × ${set['reps'] ?? '–'} · RPE ${rpe ?? '–'}';
       }).toList();

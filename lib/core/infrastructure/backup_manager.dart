@@ -21,7 +21,7 @@ import 'package:path/path.dart' as p;
 
 import 'backup_archive.dart';
 import '../media/app_media_store.dart';
-import 'catalog_state_prefs.dart';
+import 'backup_preferences.dart';
 import '../../data/database_helper.dart';
 import '../../data/drift_database.dart' as db;
 import '../../features/exercise_catalog/domain/exercise_alias_migration.dart';
@@ -173,6 +173,7 @@ class BackupManager {
             nameJa: row.nameJa ?? row.name,
             nameEs: row.nameEs ?? row.name,
             nameNl: row.nameNl ?? row.name,
+            nameSv: row.nameSv ?? row.name,
             brand: row.brand ?? '',
             calories: row.calories,
             protein: row.protein,
@@ -183,6 +184,16 @@ class BackupManager {
             fiber: row.fiber ?? 0.0,
             salt: row.salt ?? 0.0,
             isLiquid: row.isLiquid,
+            isFluid: row.isFluid,
+            caffeineMgPer100ml: row.caffeine,
+            caffeineMgPer100g: row.caffeineMgPer100g,
+            ingredientsText: row.ingredientsText,
+            ingredientsAnalysisTags: FoodItem.parseTags(
+              row.ingredientsAnalysisTags,
+            ),
+            additivesTags: FoodItem.parseTags(row.additivesTags),
+            productQuantity: row.productQuantity,
+            productQuantityUnit: row.productQuantityUnit,
             category: row.category,
           ),
         )
@@ -247,9 +258,12 @@ class BackupManager {
         'supplementId': sHistory.supplementId,
         'supplementLegacyLocalId': supplement?.localId,
         'isTracked': sHistory.isTracked,
+        'isInOverview': sHistory.isInOverview,
         'dose': sHistory.dose,
+        'unit': sHistory.unit,
         'dailyGoal': sHistory.dailyGoal,
         'dailyLimit': sHistory.dailyLimit,
+        'schedule': sHistory.schedule,
         'createdAt': sHistory.createdAt.toIso8601String(),
       };
     }).toList();
@@ -326,12 +340,10 @@ class BackupManager {
 
     final prefs = await _prefsLoader();
     // Catalog-state keys describe which catalog databases sit on *this* disk
-    // and must not travel to another device — see [CatalogStatePrefs].
+    // and must not travel to another device — see [BackupPreferences].
     final userPrefs = <String, dynamic>{
       for (String key in prefs.getKeys())
-        if (!key.startsWith('ai_api_key_') &&
-            !CatalogStatePrefs.isCatalogStateKey(key))
-          key: prefs.get(key),
+        if (!BackupPreferences.deviceOnly(key)) key: prefs.get(key),
     };
 
     final backup = TrainLibreBackup(
@@ -389,6 +401,10 @@ class BackupManager {
     // Immutable manual-plan revisions and occurrence history are exported
     // separately so older JSON backups continue to mean "no plan".
     payload['training_plans'] = await _fetchTable('training_plans');
+    payload['routine_folders'] = await _fetchTable('routine_folders');
+    payload['curated_template_imports'] = await _fetchTable(
+      'curated_template_imports',
+    );
     payload['training_plan_revisions'] = await _fetchTable(
       'training_plan_revisions',
     );
@@ -453,6 +469,7 @@ class BackupManager {
     // JSON document, and base64 images would multiply its size.
     onProgress?.call('meal_entries', 0.97);
     payload['meal_entries'] = await _fetchTable('meal_entries');
+    payload['wellbeing_entries'] = await _fetchTable('wellbeing_entries');
     payload['incomplete_nutrition_days'] = await _fetchTable(
       'incomplete_nutrition_days',
     );
@@ -626,6 +643,7 @@ class BackupManager {
   Future<bool> importFullBackupAuto(
     String filePath, {
     String? passphrase,
+    void Function()? onPassphraseRequired,
     CancellationToken? token,
     void Function(String tableName, double progress)? onProgress,
   }) async {
@@ -650,9 +668,12 @@ class BackupManager {
       final jsonMapRaw = await compute(jsonDecode, raw) as Map<String, dynamic>;
       Map<String, dynamic> payload;
       if (jsonMapRaw['enc'] != null) {
+        if (passphrase == null || passphrase.isEmpty) {
+          throw const BackupPassphraseRequired();
+        }
         final clearText = await EncryptionUtil.decryptToString(
           jsonMapRaw,
-          passphrase ?? "",
+          passphrase,
         );
         payload = await compute(jsonDecode, clearText) as Map<String, dynamic>;
       } else {
@@ -660,6 +681,9 @@ class BackupManager {
       }
       token?.throwIfCancelled();
       return await _importBackupPayload(payload, token, onProgress);
+    } on BackupPassphraseRequired {
+      onPassphraseRequired?.call();
+      return false;
     } catch (e) {
       if (e is OperationCanceledException) {
         rethrow;
@@ -867,10 +891,13 @@ class BackupManager {
     // of the backup. Carry the local values across `prefs.clear()` and ignore
     // any that older backups still contain, otherwise a restore convinces a
     // fresh install that it already has the wger/OFF catalogs and no download
-    // is ever offered. See [CatalogStatePrefs].
-    final deviceCatalogPrefs = <String, dynamic>{
+    // is ever offered. See [BackupPreferences].
+    final devicePrefs = <String, dynamic>{
       for (final key in originalPrefs.keys)
-        if (CatalogStatePrefs.isCatalogStateKey(key)) key: originalPrefs[key],
+        if (BackupPreferences.deviceOnly(key) &&
+            !key.startsWith('ai_api_key_') &&
+            key != 'telemetry_opt_in')
+          key: originalPrefs[key],
     };
 
     final dbInst = _dbHelper.dbInstance;
@@ -920,6 +947,7 @@ class BackupManager {
           await dbInst.delete(dbInst.cardioActivities).go();
 
           // Clear general user tables
+          await dbInst.delete(dbInst.wellbeingEntries).go();
           await dbInst.delete(dbInst.goalReviews).go();
           await dbInst.delete(dbInst.goalEvents).go();
           await dbInst.delete(dbInst.userGoals).go();
@@ -950,26 +978,36 @@ class BackupManager {
           )..where((t) => t.source.equals('user'))).go();
 
           // Clear workout tables
+          await dbInst.delete(dbInst.curatedTemplateImports).go();
           await dbInst.delete(dbInst.pinnedExerciseNotes).go();
           await dbInst.delete(dbInst.trainingPlanOccurrences).go();
           await dbInst.delete(dbInst.trainingPlanActivations).go();
           await dbInst.delete(dbInst.trainingPlanRevisions).go();
           await dbInst.delete(dbInst.trainingPlans).go();
+          await dbInst.delete(dbInst.workoutExerciseLogs).go();
           await dbInst.delete(dbInst.setLogs).go();
           await dbInst.delete(dbInst.workoutLogs).go();
           await dbInst.delete(dbInst.routineSetTemplates).go();
           await dbInst.delete(dbInst.routineExercises).go();
           await dbInst.delete(dbInst.routines).go();
+          await dbInst.delete(dbInst.routineFolders).go();
           await (dbInst.delete(
             dbInst.exercises,
           )..where((tbl) => tbl.isCustom.equals(true))).go();
+
+          // Cascades are disabled during restore. Remove stale translations
+          // before custom exercise IDs can be reused by the incoming backup.
+          await dbInst.customStatement(
+            'DELETE FROM exercise_translations '
+            'WHERE exercise_id NOT IN (SELECT id FROM exercises)',
+          );
 
           token?.throwIfCancelled();
           onProgress?.call('preferences', 0.25);
 
           for (final entry in backup.userPreferences.entries) {
             final k = entry.key, v = entry.value;
-            if (CatalogStatePrefs.isCatalogStateKey(k)) continue;
+            if (BackupPreferences.deviceOnly(k)) continue;
             if (v is bool) {
               await prefs.setBool(k, v);
             } else if (v is int) {
@@ -983,8 +1021,8 @@ class BackupManager {
             }
           }
 
-          // Re-apply this device's own catalog state after the wipe.
-          for (final entry in deviceCatalogPrefs.entries) {
+          // Re-apply this device's settings after the wipe.
+          for (final entry in devicePrefs.entries) {
             final k = entry.key, v = entry.value;
             if (v is bool) {
               await prefs.setBool(k, v);
@@ -1011,6 +1049,7 @@ class BackupManager {
           // restoring the logs first would leave the grouping dangling.
           onProgress?.call('meal_entries', 0.33);
           await _importTable('meal_entries', payload['meal_entries']);
+          await _importTable('wellbeing_entries', payload['wellbeing_entries']);
           await _importTable(
             'incomplete_nutrition_days',
             payload['incomplete_nutrition_days'],
@@ -1073,6 +1112,12 @@ class BackupManager {
                   isFluid: drift.Value(item.isFluid),
                   nameDe: drift.Value(item.nameDe),
                   nameEn: drift.Value(item.nameEn),
+                  nameFr: drift.Value(item.nameFr),
+                  nameIt: drift.Value(item.nameIt),
+                  nameJa: drift.Value(item.nameJa),
+                  nameEs: drift.Value(item.nameEs),
+                  nameNl: drift.Value(item.nameNl),
+                  nameSv: drift.Value(item.nameSv),
                   ingredientsText: drift.Value(item.ingredientsText),
                   ingredientsAnalysisTags: drift.Value(
                     item.ingredientsAnalysisTags != null
@@ -1100,6 +1145,11 @@ class BackupManager {
           onProgress?.call('custom_exercises', 0.70);
           await _workoutDb.importCustomExercises(backup.customExercises);
           token?.throwIfCancelled();
+
+          final rawRoutineFolders = payload['routine_folders'];
+          if (rawRoutineFolders is List && rawRoutineFolders.isNotEmpty) {
+            await _importTable('routine_folders', rawRoutineFolders);
+          }
 
           onProgress?.call('workouts', 0.80);
           await _workoutDb.importWorkoutData(
@@ -1160,7 +1210,7 @@ class BackupManager {
             final supplementRows = await dbInst
                 .select(dbInst.supplements)
                 .get();
-            final validSupplementIds = supplementRows.map((s) => s.id).toSet();
+            final supplementsById = {for (final s in supplementRows) s.id: s};
             final supplementIdByLegacyLocalId = <String, String>{
               for (final row in supplementRows) row.localId.toString(): row.id,
             };
@@ -1173,7 +1223,7 @@ class BackupManager {
                     legacyLocalIdRaw?.toString().trim();
                 final mappedId =
                     (supplementIdRaw != null &&
-                        validSupplementIds.contains(supplementIdRaw))
+                        supplementsById.containsKey(supplementIdRaw))
                     ? supplementIdRaw
                     : (legacyLocalId != null
                           ? supplementIdByLegacyLocalId[legacyLocalId]
@@ -1195,9 +1245,17 @@ class BackupManager {
                   db.SupplementSettingsHistoryCompanion(
                     supplementId: drift.Value(mappedId),
                     isTracked: drift.Value(isTracked),
+                    isInOverview: drift.Value(
+                      _asBool(row['isInOverview']) ??
+                          supplementsById[mappedId]!.isInOverview,
+                    ),
                     dose: drift.Value(dose),
+                    unit: drift.Value(
+                      row['unit'] as String? ?? supplementsById[mappedId]!.unit,
+                    ),
                     dailyGoal: drift.Value(_asDouble(row['dailyGoal'])),
                     dailyLimit: drift.Value(_asDouble(row['dailyLimit'])),
+                    schedule: drift.Value(row['schedule'] as String?),
                     createdAt: drift.Value(createdAt),
                   ),
                   mode: drift.InsertMode.insertOrReplace,
@@ -1423,6 +1481,7 @@ class BackupManager {
           token?.throwIfCancelled();
 
           await _sanitizeRestoredForeignKeys(dbInst);
+          await dbInst.checkRestoredReferences();
         }),
       );
       success = true;
@@ -1455,6 +1514,7 @@ class BackupManager {
     }
 
     if (success) {
+      await BackupPreferences.afterSuccessfulRestore(prefs);
       await _reapplyExerciseAliases();
       await LegacyGoalMigration(database: dbInst).run();
       if (restorePhotos != null) {
@@ -1561,8 +1621,7 @@ class BackupManager {
     Map<String, dynamic> payload,
     TrainLibreBackup backup,
   ) async {
-    final rawPlans = payload['training_plans'];
-    if (rawPlans is! List || rawPlans.isEmpty) return;
+    final rawPlans = payload['training_plans'] as List? ?? [];
 
     final dbInst = _dbHelper.dbInstance;
     final oldRoutines =
@@ -1663,6 +1722,26 @@ class BackupManager {
       mappedOccurrences.add(row);
     }
     await _importTable('training_plan_occurrences', mappedOccurrences);
+    final imports = (payload['curated_template_imports'] as List?) ?? [];
+    final planIds = (await dbInst.select(dbInst.trainingPlans).get())
+        .map((plan) => plan.id)
+        .toSet();
+    final mappedImports = <Map<String, dynamic>>[];
+    for (final original in imports) {
+      if (original is! Map) continue;
+      final row = Map<String, dynamic>.from(original);
+      final oldId = row['entity_id'];
+      if (oldId is! String) continue;
+      if (row['entity_type'] == 'routine') {
+        final newId = routineUuidMap[oldId];
+        if (newId == null) continue;
+        row['entity_id'] = newId;
+      } else if (row['entity_type'] != 'plan' || !planIds.contains(oldId)) {
+        continue;
+      }
+      mappedImports.add(row);
+    }
+    await _importTable('curated_template_imports', mappedImports);
   }
 
   Future<void> _importTable(String tableName, List<dynamic>? rows) async {
@@ -1779,6 +1858,13 @@ class BackupManager {
   }
 
   Future<void> _sanitizeRestoredForeignKeys(db.AppDatabase dbInst) async {
+    // Older backups may retain attachment metadata for deleted messages.
+    await dbInst.customStatement(
+      'DELETE FROM assistant_message_attachments '
+      'WHERE NOT EXISTS (SELECT 1 FROM assistant_messages '
+      'WHERE id = assistant_message_attachments.message_id)',
+    );
+
     // 1. Reconcile user_goals.baseline_measurement_id with measurements.
     try {
       final orphanGoals = await dbInst

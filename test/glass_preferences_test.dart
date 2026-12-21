@@ -89,40 +89,43 @@ void main() {
     expect(adjusted.lightIntensity, base.lightIntensity);
   });
 
-  test(
-    'navigation glass preserves color and sharp blur while detail fades',
-    () {
-      final base = DesignConstants.liquidGlassSettings(true);
-      final clear = const GlassPreferences(opacity: 0.3)
-          .apply(base, premium: true);
-      final middle = const GlassPreferences(opacity: 0.9)
-          .apply(base, premium: true);
-      final tinted = const GlassPreferences(opacity: 1.5)
-          .apply(base, premium: true);
-      expect(base.glassColor.r, closeTo(base.glassColor.g, 0.01));
-      expect(clear.glassColor.a, greaterThan(0));
-      expect(clear.glassColor, middle.glassColor);
-      expect(tinted.glassColor, middle.glassColor);
-      expect(clear.blur, middle.blur);
-      expect(tinted.blur, middle.blur);
-      expect(clear.frost, base.frost);
-      expect(tinted.frost, clear.frost);
-      expect(clear.frostOpacity, lessThan(middle.frostOpacity));
-      expect(middle.frostOpacity, lessThan(tinted.frostOpacity));
-      // A uniformly coloured background is unchanged by the cloud/ghost mix,
-      // while dark text is replaced progressively by the coloured cloud.
-      double mix(double ghost, double cloud, double opacity) =>
-          ghost * (1 - opacity) + cloud * opacity;
-      expect(mix(1, 1, clear.frostOpacity), closeTo(1, 0.001));
-      expect(mix(1, 1, tinted.frostOpacity), closeTo(1, 0.001));
-      expect(
-        mix(0, 1, tinted.frostOpacity),
-        greaterThan(mix(0, 1, clear.frostOpacity)),
-      );
-      expect(tinted.thickness, clear.thickness);
-      expect(tinted.refractiveIndex, clear.refractiveIndex);
-    },
-  );
+  for (final dark in [false, true]) {
+    test(
+      'navigation tint is continuous across the full slider (dark: $dark)',
+      () {
+        final base = DesignConstants.liquidGlassSettings(dark);
+        LiquidGlassSettings at(double level) =>
+            GlassPreferences(opacity: 0.3 + 1.2 * level)
+                .apply(base, premium: true);
+
+        var previous = at(0);
+        expect(previous.frostOpacity, closeTo(0, 0.0001));
+        expect(previous.frost, base.frost);
+        for (var i = 1; i <= 100; i++) {
+          final current = at(i / 100);
+          expect(
+            current.frostOpacity - previous.frostOpacity,
+            inInclusiveRange(0.001, 0.02),
+          );
+          expect(current.frost - previous.frost, inInclusiveRange(0.0, 0.11));
+          expect(current.frostClamp.isNegative, dark);
+          expect(current.frostWeight, greaterThan(0));
+          expect(
+            current.frostWeight,
+            dark
+                ? lessThan(previous.frostWeight)
+                : greaterThan(previous.frostWeight),
+          );
+          expect(current.glassColor, base.glassColor);
+          expect(current.blur, base.blur);
+          expect(current.thickness, base.thickness);
+          expect(current.refractiveIndex, base.refractiveIndex);
+          previous = current;
+        }
+        expect(previous.frostOpacity, closeTo(1, 0.0001));
+      },
+    );
+  }
 
   test('fallback renderer still responds to the glass slider', () {
     final base = DesignConstants.liquidGlassSettings(true);
@@ -150,7 +153,7 @@ void main() {
     service.dispose();
   });
 
-  test('midpoint glass is the package iOS 27 preset and default is 30%', () {
+  test('standard renderer keeps the iOS 27 baseline at 50%', () {
     for (final dark in [false, true]) {
       final expected = dark
           ? LiquidGlassSettings.ios27Dark
@@ -158,25 +161,10 @@ void main() {
       final base = DesignConstants.liquidGlassSettings(dark);
       expect(identical(base, expected), isTrue);
       expect(
-        identical(
-          const GlassPreferences(opacity: 0.9).apply(base, premium: true),
-          expected,
-        ),
-        isTrue,
-      );
-      expect(
         identical(const GlassPreferences(opacity: 0.9).apply(base), expected),
         isTrue,
       );
 
-      final defaultPremium = const GlassPreferences().apply(
-        base,
-        premium: true,
-      );
-      expect(
-        defaultPremium.frostOpacity,
-        closeTo(expected.frostOpacity * 0.7, 0.0001),
-      );
       final defaultFallback = const GlassPreferences().apply(base);
       expect(
         defaultFallback.glassColor.a,

@@ -10,9 +10,9 @@
   const TRANSLATIONS = {
     en: {
       nav_features: "Features",
-      nav_guidance: "Guidance & models",
+      nav_guidance: "AI",
       nav_privacy: "Privacy",
-      nav_showcase: "Showcase",
+      nav_showcase: "Gallery",
       nav_about: "About",
       comparison_nav: "Compare",
       comparison_kicker: "Compare fitness apps",
@@ -57,35 +57,35 @@
       comparison_table_region_home: "App comparison table, scroll horizontally to compare all apps",
       comparison_table_region_docs: "Comparison table, scroll horizontally to compare all apps",
       comparison_review_note: "Sources: public product pages and official app listings, reviewed 21 October 2026. Price shows the plan model; amounts vary by country and store. Missing documentation does not prove a feature is absent.",
-      hero_statement: "Own every rep, meal, calorie, and recovery signal.",
-      hero_copy: "An open-source, offline-first app for workout logging, routines and training plans, nutrition, body metrics, recovery, and reviewable AI meal capture. No ads or mandatory account.",
+      hero_statement: "Your workout and food diary",
+      hero_copy: "Plan your week, log each set at the gym and keep track of what you eat. It all works offline.",
       hero_cta_ios: "App Store",
       hero_cta_android: "Android (Obtainium)",
       hero_cta_android_download: "Android (F-Droid)",
-      feat_kicker: "Feature Highlights",
-      feat_heading: "Built for serious tracking without the noise.",
-      feat_copy: "Train Libre keeps the daily surface calm and the underlying data rich, so you can log precisely, review honestly, and understand progress over time.",
-      f1_title: "Plans and routines, tracked set by set.",
-      f1_copy: "Build weekly plans from routines, schedule rest days, and track workout history. Log reps, load, RIR, supersets, and rest periods set by set. Optional progression suggestions are off by default.",
-      f1_small: "Plans, routines, workout history",
-      f2_title: "Nutrition, hydration, and supplements together.",
-      f2_copy: "Track meals, macros, hydration, caffeine, and supplements, with a downloadable generic-food catalog for offline search.",
-      f2_small: "Food, water, macros, doses",
-      f3_title: "Training, nutrition, and body statistics.",
-      f3_copy: "Log bodyweight and measurements, set a weight goal, and review progress alongside nutrition and training trends.",
-      f3_small: "Measurements, trends, goals",
-      f4_title: "Recovery, sleep, steps, and pulse insights.",
-      f4_copy: "Review sleep, steps, heart-rate context, and training-load recovery estimates when available. Widgets and live workout updates keep selected information close at hand on supported devices.",
-      f4_small: "Training guidance, not diagnosis",
-      f5_title: "Import, back up, and share your data.",
-      f5_copy: "Import workout history from Hevy, Strong, or CSV. Back up your data and share routines, plans, recipes, and workouts in portable formats.",
-      f5_small: "Local-first control",
-      f6_title: "AI meal recognition that stays reviewable.",
-      f6_copy: "Capture meals from photos or text, then review portions, food matches, warnings, and locally computed nutrition before saving.",
-      f6_small: "Photo, text, grams, review",
-      intel_kicker: "AI, nutrition & training models",
-      intel_heading: "Useful estimates, with clear limits.",
-      intel_intro: "AI capture and training or nutrition estimates solve different problems. Each has its own inputs, limits, and review flow.",
+      feat_kicker: "Features",
+      feat_heading: "Workouts, meals and measurements",
+      feat_copy: "Look up the weight and reps from your last session, then see how your training, meals and body measurements have changed over time.",
+      f1_title: "Training plans",
+      f1_copy: "Build a week around your routines and rest days. Record the weight, reps and rest time for each set.",
+      f1_small: "Supersets and optional weight suggestions",
+      f2_title: "Food and drink",
+      f2_copy: "Log a meal and see how much protein you’ve had today. Download the food catalog to look up ingredients offline.",
+      f2_small: "Also tracks water, caffeine and supplements",
+      f3_title: "Weight and measurements",
+      f3_copy: "Set a weight goal and follow changes in your weight and measurements over weeks or months.",
+      f3_small: "Includes waist and arm measurements",
+      f4_title: "Sleep and recovery",
+      f4_copy: "Check how long you slept and which muscles worked hardest in recent sessions.",
+      f4_small: "Steps and heart rate from connected apps",
+      f5_title: "Import and backup",
+      f5_copy: "Bring your workout history over from Hevy, Strong or a CSV file. Share individual plans and recipes with friends.",
+      f5_small: "Encrypted backups",
+      f6_title: "Meal photos",
+      f6_copy: "AI suggests ingredients and amounts from a photo. You can change both before you save the meal.",
+      f6_small: "Also accepts text and voice input",
+      intel_kicker: "Optional AI",
+      intel_heading: "From photo to food diary",
+      intel_intro: "Take a photo or describe your meal, then check the ingredients and portions before saving. In the chat, you can also ask for a workout using the equipment you have at home.",
       intel_c1_label: "AI meal recognition",
       intel_c1_title: "From plate to log, with a checkpoint.",
       intel_c1_copy: "Describe or photograph a meal. Your selected AI provider proposes foods and portions; Train Libre matches them to catalog foods so you can review and edit the result before saving.",
@@ -95,7 +95,6 @@
       intel_c1_p4: "Review before saving",
       intel_c2_label: "Nutrition estimates and goals",
       intel_c2_title: "A trend-informed estimate. Targets stay yours.",
-      intel_c2_copy: "Train Libre estimates maintenance from logged intake and a smoothed weight trend. A separate weekly goal review can propose a change when its data and compatibility checks pass.",
       "intel_c2_copy": "The nutrition overview keeps daily intake in view. A separate weekly review shows goal progress and lets you decide whether to apply a suggested target change.",
       "nutrition_hub_caption": "Nutrition overview",
       "nutrition_review_caption": "Weekly goal review",
@@ -109,33 +108,29 @@
       step1: "Estimate maintenance from logged intake and smoothed weight observations over a 14-day window.",
       step2: "A separate weekly review checks goal progress and data sufficiency before proposing a target change.",
       step3: "Macro targets follow fixed app rules; recommendations do not replace active targets until you apply them.",
-      priv_kicker: "Privacy & Ownership",
-      priv_heading: "Your data starts local.",
-      priv_copy: "Train Libre is offline-first. Your tracking data is handled locally by default, and there is no mandatory Train Libre cloud account. Sharing, export, health integrations, catalog refreshes, AI meal recognition, and provider calls happen only through features you choose to use.",
-      priv_c1_title: "Local by default",
-      priv_c1_copy: "Workouts, meals, measurements, and app state are designed around device-local storage.",
-      priv_c2_title: "Portable when needed",
-      priv_c2_copy: "Backups, imports, exports, and share sheets make data movable without turning it into a hosted account.",
-      priv_c3_title: "Clear boundaries",
-      priv_c3_copy: "Optional AI and health features separate choices, with your API key and platform permissions in your control.",
-      show_kicker: "Product Showcase",
-      show_heading: "The actual app, framed with care.",
-      show_note: "Dark surfaces, bold typography, glass controls, and restrained color accents carry the same visual language from logging to AI capture to training review.",
-      show_c1_title: "Daily diary",
-      show_c1_copy: "Nutrition, hydration, supplements, steps, and meals in one calm view.",
-      show_c2_title: "Live workout",
-      show_c2_copy: "Set-level logging with RIR, rest timing, and session progress.",
-      show_c3_title: "AI meal capture",
-      show_c3_copy: "Photo or text input becomes reviewable food entries, not a black-box save.",
-      open_kicker: "Open & Transparent",
-      open_heading: "Public code. Public catalogs. Private logs.",
-      open_copy: "Train Libre is available on GitHub and built around understandable data flows rather than opaque tracking loops.",
-      open_l1_title: "Developed in public",
-      open_l1_copy: "The project source is available on GitHub, with app behavior, catalog tooling, backup logic, and privacy boundaries visible in the repository.",
-      open_l2_title: "Open catalog integrations",
-      open_l2_copy: "Food and exercise coverage is grounded in public sources, including Open Food Facts and wger-based catalog data.",
-      open_l3_title: "Transparent analytics",
-      open_l3_copy: "Progress, recovery, consistency, and nutrition insights are meant to be readable, practical, and grounded in the data you logged.",
+      priv_kicker: "Privacy",
+      priv_heading: "Your diary lives on your device",
+      priv_copy: "Train Libre saves your entries on your device by default. You don’t need an account.",
+      priv_c1_title: "Offline access",
+      priv_c1_copy: "Log workouts and meals or look up past entries without a connection.",
+      priv_c2_title: "Backups and exports",
+      priv_c2_copy: "Make an encrypted backup and take your diary with you to a new device.",
+      priv_c3_title: "Connected services",
+      priv_c3_copy: "You choose whether to sync health data or send requests to an external AI service.",
+      show_kicker: "Gallery",
+      show_heading: "Train Libre on iOS",
+      show_note: "Open a screenshot to switch between light and dark mode.",
+      shot_diary_title: "Diary",
+      shot_diary_copy: "Calories, protein, water and steps",
+      open_kicker: "Open source",
+      open_heading: "Inside Train Libre",
+      open_copy: "The code on GitHub shows how Train Libre stores your entries and uses them to estimate things like your daily calorie needs.",
+      open_l1_title: "Development on GitHub",
+      open_l1_copy: "Follow changes, report a bug or contribute code.",
+      open_l2_title: "Food and exercise catalogs",
+      open_l2_copy: "The catalogs draw on public projects such as Open Food Facts and wger.",
+      open_l3_title: "Documentation",
+      open_l3_copy: "The documentation explains the calculations in plain language.",
       footer_medical: "Fitness, nutrition, recovery, and pulse features are non-clinical heuristics for healthy individuals tracking performance, not medical advice. They do not apply to medical conditions (such as eating or sleep disorders).",
       footer_privacy: "Privacy Policy",
       footer_imprint: "Imprint",
@@ -165,8 +160,8 @@
       tos_p4_t: "4. Open Source Governing",
 
       // LEGAL & PRIVACY (Verbatim from assets/legal/privacy_policy.md)
-      legal_version: "Version 1.9",
-      legal_date: "30. Oktober 2026 / October 30, 2026",
+      legal_version: "Version 1.10",
+      legal_date: "4. Dezember 2026 / December 4, 2026",
 
       // Legal Notice (English)
       imp_angaben: "Information according to § 5 DDG:",
@@ -182,7 +177,7 @@
 
       // Privacy Policy (English)
       priv_hero_title: "Your data stays with you.",
-      priv_hero_copy: "Train Libre is offline-first. All sensitive health data remains exclusively on your device. This policy explains how we handle your data locally and when optional features interact with third-party services.",
+      priv_hero_copy: "Train Libre is offline-first. This policy explains how we handle your data locally and when optional features interact with third-party services.",
       p_1_t: "1. Controller",
       p_2_t: "2. Core Philosophy",
       p_3_t: "3. Locally Processed Data",
@@ -209,53 +204,50 @@
       nav_imp_provider: "Provider",
       nav_imp_contact: "Contact",
       nav_imp_representative: "Representative",
-      transparency_kicker: "How the models work",
-      transparency_title: "Algorithmic transparency",
-      "goal_review_link": "Goal review details",
+      transparency_kicker: "Calculations",
+      transparency_title: "How does the app get these numbers?",
+      "goal_review_link": "How the weekly review works",
       "macro_rules_link": "Macro target rules",
-      "transparency_intro": "These summaries describe what each feature uses and returns. The linked articles document implementation details and limits.",
-      "deep_ai_title": "AI meal capture",
-      "deep_ai_copy": "AI proposes foods and portions; the app matches them to catalog foods for your review.",
-      "deep_ai_b1": "Nutrition totals use matched food data.",
+      "transparency_intro": "See which entries each calculation uses. The documentation explains the formulas and where the estimates can fall short.",
+      "deep_ai_title": "Meal recognition",
+      "deep_ai_copy": "AI estimates what’s on your plate and how much. Train Libre looks for matching foods in the catalog.",
+      "deep_ai_b1": "The catalog supplies the nutrition data.",
       "deep_ai_b2": "Review and edit suggestions before saving.",
-      "deep_tdee_title": "Maintenance estimate",
-      "deep_tdee_copy": "A recursive estimate combines logged intake with a smoothed weight trend and a profile-based starting prior.",
-      "deep_tdee_b1": "Uses a 14-day input window.",
-      "deep_tdee_b2": "Sparse data can prevent an observation update.",
-      "deep_goals_title": "Weekly nutrition goal review",
-      "deep_goals_copy": "A review compares logged progress with the active weight goal and may propose next steps.",
-      "deep_goals_b1": "Data and compatibility checks gate adjustments.",
-      "deep_goals_b2": "Applying a recommendation requires user action.",
-      "deep_macros_title": "Macronutrient targets",
-      "deep_macros_copy": "A deterministic allocator divides a calorie target into protein, fat, and carbohydrate targets.",
-      "deep_macros_b1": "Uses body weight and the selected goal.",
-      "deep_macros_b2": "Fixed app rules, not an individualized prescription.",
-      "deep_progress_title": "Workout progression",
-      "deep_progress_copy": "When enabled, the workout can suggest a starting target from the latest comparable session.",
-      "deep_progress_b1": "Off by default; suggestions can be edited.",
-      "deep_progress_b2": "Only eligible load-and-repetition sets receive targets.",
-      "deep_1rm_title": "Estimated one-rep max",
-      "deep_1rm_copy": "A logged load and repetition count produce a formula-based strength estimate.",
-      "deep_1rm_b1": "Uses the Brzycki equation within its valid repetition range.",
-      "deep_1rm_b2": "An estimate, not a measured maximum or safety assessment.",
-      "deep_recovery_title": "Muscle recovery estimate",
-      "deep_recovery_copy": "Eligible completed sets contribute to a time-decaying load estimate for mapped muscles.",
-      "deep_recovery_b1": "Uses set details and exercise-to-muscle mappings.",
-      "deep_recovery_b2": "A training-load heuristic, not a measure of whole-body recovery.",
-      "deep_sleep_title": "Sleep Health Score (SHS v3)",
-      "deep_sleep_copy": "A 0–100 heuristic combines available sleep duration, continuity, stages, timing, and regularity.",
-      "deep_sleep_b1": "Missing inputs affect score completeness.",
-      "deep_sleep_b2": "Not a validated clinical score or diagnosis.",
-      "show_c4_title": "Weekly goal review",
-      "show_c4_copy": "Review weight-goal progress and nutrition recommendations before applying a change.",
-      "show_c4_alt": "Train Libre weekly nutrition goal review showing progress and a reviewable target recommendation.",
+      "deep_tdee_title": "Maintenance calories",
+      "deep_tdee_copy": "Your profile gives the app a starting estimate. It then uses your food diary and weight trend to refine it.",
+      "deep_tdee_b1": "The calculation uses the last 14 days.",
+      "deep_tdee_b2": "With too few entries, the estimate stays the same.",
+      "deep_goals_title": "Weekly review",
+      "deep_goals_copy": "If your weight changes faster or slower than planned, the app may suggest a new calorie target.",
+      "deep_goals_b1": "There must be enough recent entries to support a change.",
+      "deep_goals_b2": "You decide whether to accept it.",
+      "deep_macros_title": "Protein, fat and carbs",
+      "deep_macros_copy": "Train Libre divides your daily calories among these three nutrients.",
+      "deep_macros_b1": "The split depends on your weight and goal.",
+      "deep_macros_b2": "The calculation follows fixed rules and can’t replace individual nutrition advice.",
+      "deep_progress_title": "Targets for your next workout",
+      "deep_progress_copy": "If you turn on suggestions, the app uses your last comparable session to suggest a starting point.",
+      "deep_progress_b1": "Suggestions are off by default. You can edit each one.",
+      "deep_progress_b2": "Available for selected exercises that track weight and reps.",
+      "deep_1rm_title": "Estimated maximum for one rep",
+      "deep_1rm_copy": "The app uses the weight and reps you logged to estimate how much you could lift once.",
+      "deep_1rm_b1": "The Brzycki formula only applies within a limited rep range.",
+      "deep_1rm_b2": "An estimate can’t tell you how much you can safely lift.",
+      "deep_recovery_title": "Muscle recovery",
+      "deep_recovery_copy": "The app estimates how much each set worked the muscles involved. Older sets count less.",
+      "deep_recovery_b1": "The estimate uses the exercise and the set details you logged.",
+      "deep_recovery_b2": "It can’t tell how rested you feel overall.",
+      "deep_sleep_title": "Sleep score",
+      "deep_sleep_copy": "The app scores sleep out of 100 using duration, interruptions, sleep stages, timing and regularity.",
+      "deep_sleep_b1": "Missing data makes the score less informative.",
+      "deep_sleep_b2": "The score hasn’t been clinically validated and can’t diagnose sleep disorders.",
       "meal_example": "Example nutrition totals",
         },
     de: {
       nav_features: "Funktionen",
-      nav_guidance: "Modelle & Einblicke",
+      nav_guidance: "KI",
       nav_privacy: "Datenschutz",
-      nav_showcase: "Vorschau",
+      nav_showcase: "Galerie",
       nav_about: "Über das Projekt",
       comparison_nav: "Vergleich",
       comparison_kicker: "Fitness-Apps vergleichen",
@@ -300,35 +292,35 @@
       comparison_table_region_home: "App-Vergleichstabelle; horizontal scrollen, um alle Apps zu vergleichen",
       comparison_table_region_docs: "Vergleichstabelle; horizontal scrollen, um alle Apps zu vergleichen",
       comparison_review_note: "Quellen: öffentliche Produktseiten und offizielle App-Einträge, geprüft am 21. Oktober 2026. Der Preis zeigt das Tarifmodell; Beträge variieren nach Land und Store. Fehlende Angaben belegen nicht, dass eine Funktion fehlt.",
-      hero_statement: "Keine Werbung. Kein Kontozwang. Fundierte Analysen.",
-      hero_copy: "Eine Open-Source-App für Workouts, Trainingspläne, Ernährung und Erholung. Train Libre speichert deine Daten standardmäßig lokal und verzichtet auf Werbung und Kontozwang.",
+      hero_statement: "Dein Tagebuch für Training und Ernährung",
+      hero_copy: "Plane deine Woche, trag beim Training deine Sätze ein und halte fest, was du isst. Das geht auch offline.",
       hero_cta_ios: "App Store",
       hero_cta_android: "Android (Obtainium)",
       hero_cta_android_download: "Android (F-Droid)",
-      feat_kicker: "Highlights",
-      feat_heading: "Fokus auf das Wesentliche.",
-      feat_copy: "Train Libre konzentriert sich auf das Wesentliche: eine präzise Protokollierung, fundierte Analysen und sichtbaren Fortschritt.",
-      f1_title: "Trainingspläne und Routinen, Satz für Satz.",
-      f1_copy: "Erstelle Wochenpläne aus Routinen, plane Ruhetage und verfolge den Workout-Verlauf. Erfasse Wiederholungen, Gewicht, RIR, Supersätze und Pausen pro Satz. Optionale Progressionsvorschläge sind standardmäßig ausgeschaltet.",
-      f1_small: "Pläne, Routinen, Workout-Verlauf",
-      f2_title: "Ernährung, Makros und Hydration.",
-      f2_copy: "Protokolliere Mahlzeiten, Makros, Flüssigkeit und Supplemente. Ein herunterladbarer Lebensmittelkatalog ermöglicht auch die Offline-Suche nach Grundnahrungsmitteln.",
-      f2_small: "Kalorien, Wasser und Supplementierung",
-      f3_title: "Statistiken zu Training, Ernährung und Körperdaten.",
-      f3_copy: "Erfasse Gewicht und Körpermaße, setze ein Gewichtsziel und verfolge den Fortschritt neben Ernährungs- und Trainingstrends.",
-      f3_small: "Gewichtstrends, Umfänge und Ziele",
-      f4_title: "Vitalwerte und Schlafqualität.",
-      f4_copy: "Sieh Schlaf, Schritte, Herzfrequenz-Kontext und trainingslastbasierte Recovery-Schätzungen ein, sofern die Daten verfügbar sind. Widgets und Live-Workout-Ansichten halten ausgewählte Informationen auf unterstützten Geräten griffbereit.",
-      f4_small: "Gesundheitsdaten ohne medizinische Diagnose",
-      f5_title: "Daten importieren, sichern und teilen.",
-      f5_copy: "Importiere Trainingsverläufe aus Hevy, Strong oder CSV. Sichere deine Daten und teile Routinen, Pläne, Rezepte und Workouts in portablen Formaten.",
-      f5_small: "Lokale Offline-First-Speicherung",
-      f6_title: "Optionale KI-Mahlzeitenerkennung.",
-      f6_copy: "Erfasse Mahlzeiten zeitsparend über Fotos oder Beschreibungen und überprüfe jeden Eintrag lokal, bevor er in dein Tagebuch einfließt.",
-      f6_small: "Foto, Beschreibung, Kontrolle und Präzision",
-      intel_kicker: "KI, Ernährung und Trainingsmodelle",
-      intel_heading: "Nützliche Schätzungen, mit klaren Grenzen.",
-      intel_intro: "KI-Erfassung sowie Ernährungs- und Trainingsschätzungen lösen unterschiedliche Aufgaben. Jede Funktion hat eigene Eingaben, Grenzen und Prüfschritte.",
+      feat_kicker: "Funktionen",
+      feat_heading: "Training, Mahlzeiten und Messwerte",
+      feat_copy: "Vor dem ersten Satz kannst du nachsehen, wie viel Gewicht du beim letzten Mal aufgelegt hast. Im Tagebuch findest du auch deine Mahlzeiten, Messwerte und Schlafdaten.",
+      f1_title: "Trainingsplan",
+      f1_copy: "Stell dir aus deinen Routinen eine Trainingswoche zusammen und plane Ruhetage ein. Für jeden Satz kannst du Gewicht, Wiederholungen und Pausen festhalten.",
+      f1_small: "Supersätze und optionale Gewichtsvorschläge",
+      f2_title: "Essen und Trinken",
+      f2_copy: "Trag deine Mahlzeiten ein und sieh nach, wie viel Eiweiß du heute schon gegessen hast. Wenn du den Lebensmittelkatalog herunterlädst, kannst du auch offline suchen.",
+      f2_small: "Auch für Wasser, Koffein und Supplemente",
+      f3_title: "Gewicht und Körpermaße",
+      f3_copy: "Setz dir ein Gewichtsziel und verfolge, wie sich dein Gewicht und deine Körpermaße über Wochen und Monate verändern.",
+      f3_small: "Zum Beispiel Taille und Oberarm",
+      f4_title: "Schlaf und Erholung",
+      f4_copy: "Sieh nach, wie lange du geschlafen hast und welche Muskeln du in den letzten Einheiten besonders beansprucht hast.",
+      f4_small: "Schritte und Puls aus verknüpften Apps",
+      f5_title: "Daten mitnehmen",
+      f5_copy: "Importiere deine bisherigen Trainingseinheiten aus Hevy, Strong oder als CSV. Einzelne Pläne und Rezepte kannst du mit anderen teilen.",
+      f5_small: "Verschlüsselte Backups",
+      f6_title: "Mahlzeiten per Foto",
+      f6_copy: "Die KI schlägt anhand eines Fotos Zutaten und Mengen vor. Du kannst beides korrigieren, bevor du die Mahlzeit speicherst.",
+      f6_small: "Auch per Text oder Sprache",
+      intel_kicker: "Optionale KI",
+      intel_heading: "Vom Foto ins Tagebuch",
+      intel_intro: "Fotografiere dein Essen oder beschreibe es kurz. Prüfe die Zutaten und Mengen, bevor du sie übernimmst. Im Chat kannst du dir auch ein Training für die Geräte zusammenstellen lassen, die du zu Hause hast.",
       intel_c1_label: "Mahlzeitenerkennung",
       intel_c1_title: "Vom Teller direkt ins Tagebuch",
       intel_c1_copy: "Beschreibe oder fotografiere eine Mahlzeit. Dein gewählter KI-Anbieter schlägt Lebensmittel und Mengen vor. Train Libre ordnet sie Katalogeinträgen zu, die du vor dem Speichern prüfen und bearbeiten kannst.",
@@ -338,7 +330,6 @@
       intel_c1_p4: "Vor dem Speichern prüfen",
       intel_c2_label: "Ernährungsschätzungen und Ziele",
       intel_c2_title: "Eine Schätzung nach deinem Trend. Die Ziele bleiben deine.",
-      intel_c2_copy: "Train Libre schätzt den Erhaltungsbedarf aus protokollierter Energiezufuhr und einem geglätteten Gewichtsverlauf. Eine getrennte Wochenprüfung kann bei ausreichender und kompatibler Datenlage eine Änderung vorschlagen.",
       "intel_c2_copy": "Die Ernährungsübersicht zeigt deine tägliche Aufnahme. In einer separaten Wochenprüfung siehst du deinen Zielfortschritt und entscheidest selbst, ob du eine vorgeschlagene Änderung übernimmst.",
       "nutrition_hub_caption": "Ernährungsübersicht",
       "nutrition_review_caption": "Wöchentliche Zielprüfung",
@@ -352,33 +343,29 @@
       step1: "Die Schätzung nutzt protokollierte Energiezufuhr und geglättete Gewichtsbeobachtungen aus einem 14-Tage-Fenster.",
       step2: "Eine getrennte Wochenprüfung bewertet Zielverlauf und Datenlage, bevor sie eine Zieländerung vorschlägt.",
       step3: "Makroziele folgen festen App-Regeln. Empfehlungen ersetzen aktive Ziele erst, wenn du sie anwendest.",
-      priv_kicker: "Datenschutz & Eigentum",
-      priv_heading: "Deine Daten gehören dir.",
-      priv_copy: "Train Libre ist konsequent offline-first aufgebaut. Alle Daten verbleiben standardmäßig auf deinem Gerät, ganz ohne Cloud-Zwang, Werbung oder kommerzielles Tracking.",
-      priv_c1_title: "Lokaler Standard",
-      priv_c1_copy: "Workouts, Mahlzeiten und Messungen verbleiben vollständig im lokalen Speicher deines Smartphones.",
-      priv_c2_title: "Exportierbar und flexibel",
-      priv_c2_copy: "Über die Backup- und Exportfunktionen kannst du deine Daten jederzeit sichern, übertragen oder in andere Formate überführen.",
-      priv_c3_title: "Klare Grenzen",
-      priv_c3_copy: "Optionale KI-Dienste und System-Health-Schnittstellen arbeiten streng getrennt und unterliegen deiner vollen Kontrolle.",
-      show_kicker: "Vorschau",
-      show_heading: "Fokus auf das Wesentliche im Training.",
-      show_note: "Die Benutzeroberfläche kombiniert ein klares, dunkles Design mit strukturierter Typografie.",
-      show_c1_title: "Tagebuch",
-      show_c1_copy: "Eine strukturierte Übersicht über deine Ernährung, deine Trainingseinheiten und deine Vitalwerte.",
-      show_c2_title: "Live-Workout",
-      show_c2_copy: "Präzise Protokollierung während deines Trainings, ergänzt durch einen automatischen Pausentimer.",
-      show_c3_title: "KI-Erfassung",
-      show_c3_copy: "Mahlzeitenerfassung per Foto oder Beschreibung mit anschließender manueller Kontrolle.",
-      open_kicker: "Transparenz",
-      open_heading: "Offener Quellcode, private Daten.",
-      open_copy: "Train Libre ist Open Source. Wir setzen auf vollständige Transparenz statt auf undurchsichtige Datenströme.",
-      open_l1_title: "Öffentliche Entwicklung",
-      open_l1_copy: "Die gesamte Entwicklung findet öffentlich auf GitHub statt, sodass das Verhalten der App für jeden überprüfbar ist.",
-      open_l2_title: "Freie Datenbanken",
-      open_l2_copy: "Unsere Offline-Kataloge basieren auf freien, gemeinschaftlich gepflegten Projekten wie Open Food Facts und wger.",
-      open_l3_title: "Nachvollziehbare Modelle",
-      open_l3_copy: "Alle Analysen und Berechnungen basieren auf transparenten, logischen Modellen, die du selbst nachvollziehen kannst.",
+      priv_kicker: "Datenschutz",
+      priv_heading: "Ohne Konto nutzbar",
+      priv_copy: "Train Libre speichert deine Einträge standardmäßig auf deinem Gerät. Du entscheidest, wann du sie exportierst oder mit anderen teilst.",
+      priv_c1_title: "Offline nutzbar",
+      priv_c1_copy: "Auch ohne Empfang kannst du trainieren, Mahlzeiten eintragen und frühere Einträge nachschlagen.",
+      priv_c2_title: "Backups und Export",
+      priv_c2_copy: "Du kannst dein Tagebuch verschlüsselt sichern und auf ein neues Gerät übertragen.",
+      priv_c3_title: "Verbundene Dienste",
+      priv_c3_copy: "Du entscheidest, ob du Gesundheitsdaten synchronisierst oder Anfragen an einen externen KI-Dienst sendest.",
+      show_kicker: "Galerie",
+      show_heading: "Train Libre auf iOS",
+      show_note: "In der Großansicht kannst du zwischen hellem und dunklem Design wechseln.",
+      shot_diary_title: "Tagebuch",
+      shot_diary_copy: "Kalorien, Eiweiß, Wasser und Schritte",
+      open_kicker: "Open Source",
+      open_heading: "Quellcode und Dokumentation",
+      open_copy: "Auf GitHub kannst du nachlesen, wie Train Libre deine Einträge speichert und daraus zum Beispiel deinen Kalorienbedarf schätzt.",
+      open_l1_title: "Entwicklung auf GitHub",
+      open_l1_copy: "Dort kannst du Änderungen verfolgen, Fehler melden oder selbst etwas beitragen.",
+      open_l2_title: "Lebensmittel und Übungen",
+      open_l2_copy: "Die Einträge stammen unter anderem aus Open Food Facts und wger.",
+      open_l3_title: "Dokumentation",
+      open_l3_copy: "In der Dokumentation liest du zum Beispiel, welche Sätze bei der Schätzung der Muskelerholung zählen.",
       footer_medical: "Fitness-, Ernährungs-, Erholungs- und Pulsfunktionen sind nicht-klinische Heuristiken für gesunde Personen zur Leistungsmessung, keine medizinische Beratung. Sie gelten nicht bei Erkrankungen (wie Ess- oder Schlafstörungen).",
       footer_privacy: "Datenschutzerklärung",
       footer_imprint: "Impressum",
@@ -408,8 +395,8 @@
       tos_p4_t: "4. Open-Source-Regelung",
 
       // LEGAL & PRIVACY (Verbatim from assets/legal/privacy_policy.md)
-      legal_version: "Version 1.9",
-      legal_date: "30. Oktober 2026 / October 30, 2026",
+      legal_version: "Version 1.10",
+      legal_date: "4. Dezember 2026 / December 4, 2026",
 
       // Impressum (Deutsch)
       imp_angaben: "Angaben gemäß § 5 DDG:",
@@ -425,7 +412,7 @@
 
       // Datenschutzerklärung (Deutsch)
       priv_hero_title: "Deine Daten bleiben bei dir.",
-      priv_hero_copy: "Train Libre ist eine Offline-First-App. Alle sensiblen Gesundheitsdaten verbleiben ausschließlich lokal auf deinem Gerät. Diese Erklärung informiert dich über die Verarbeitung deiner Daten.",
+      priv_hero_copy: "Train Libre ist eine Offline-First-App. Hier erfährst du, welche Daten die App auf deinem Gerät verarbeitet und wann optionale Funktionen Daten an externe Dienste senden.",
       p_1_t: "1. Verantwortlicher",
       p_2_t: "2. Grundphilosophie",
       p_3_t: "3. Lokal verarbeitete Daten",
@@ -452,53 +439,50 @@
       nav_imp_provider: "Anbieter",
       nav_imp_contact: "Kontakt",
       nav_imp_representative: "Vertretung",
-      transparency_kicker: "So funktionieren die Modelle",
-      transparency_title: "Transparenz der Berechnungen",
-      "goal_review_link": "So funktioniert die Zielprüfung",
+      transparency_kicker: "Berechnungen",
+      transparency_title: "Wie kommt die App auf diese Werte?",
+      "goal_review_link": "Zum Wochenrückblick",
       "macro_rules_link": "Regeln für Makroziele",
-      "transparency_intro": "Die Kurzbeschreibungen zeigen Eingaben und Ergebnisse der Funktionen. Die verlinkten Artikel erläutern Umsetzung und Grenzen.",
-      "deep_ai_title": "KI-Mahlzeitenerfassung",
-      "deep_ai_copy": "Die KI schlägt Lebensmittel und Mengen vor. Die App ordnet sie Katalogeinträgen zu, die du prüfen kannst.",
-      "deep_ai_b1": "Nährwerte werden aus den zugeordneten Lebensmitteln berechnet.",
+      "transparency_intro": "Hier siehst du, welche Einträge in die Berechnung einfließen. In der Dokumentation findest du die Formeln und erfährst, wo die Schätzungen an ihre Grenzen stoßen.",
+      "deep_ai_title": "Mahlzeiten mit KI erfassen",
+      "deep_ai_copy": "Die KI schätzt, was auf deinem Teller liegt und wie viel davon. Train Libre sucht dazu passende Lebensmittel im Katalog.",
+      "deep_ai_b1": "Die Nährwerte stammen aus dem Katalog.",
       "deep_ai_b2": "Prüfe und bearbeite Vorschläge vor dem Speichern.",
-      "deep_tdee_title": "Schätzung des Erhaltungsbedarfs",
-      "deep_tdee_copy": "Eine rekursive Schätzung verbindet protokollierte Energiezufuhr mit einem geglätteten Gewichtsverlauf und einem profilbasierten Ausgangswert.",
-      "deep_tdee_b1": "Nutzt ein 14-Tage-Eingabefenster.",
-      "deep_tdee_b2": "Bei wenigen Daten kann eine Aktualisierung ausbleiben.",
-      "deep_goals_title": "Wöchentliche Prüfung der Ernährungsziele",
-      "deep_goals_copy": "Die Prüfung vergleicht den protokollierten Verlauf mit dem aktiven Gewichtsziel und kann nächste Schritte vorschlagen.",
-      "deep_goals_b1": "Daten- und Kompatibilitätsprüfungen begrenzen Anpassungen.",
-      "deep_goals_b2": "Eine Empfehlung wird erst durch deine Aktion angewendet.",
-      "deep_macros_title": "Makronährstoffziele",
-      "deep_macros_copy": "Ein deterministischer Verteiler teilt ein Kalorienziel auf Protein, Fett und Kohlenhydrate auf.",
-      "deep_macros_b1": "Berücksichtigt Körpergewicht und ausgewähltes Ziel.",
-      "deep_macros_b2": "Feste App-Regeln, keine individuelle Ernährungsberatung.",
-      "deep_progress_title": "Trainingsprogression",
-      "deep_progress_copy": "Wenn aktiviert, schlägt das Workout ausgehend von der letzten vergleichbaren Einheit einen Startwert vor.",
-      "deep_progress_b1": "Standardmäßig ausgeschaltet; Vorschläge bleiben bearbeitbar.",
-      "deep_progress_b2": "Nur geeignete Übungen mit Gewicht und Wiederholungen erhalten Vorschläge.",
-      "deep_1rm_title": "Geschätztes Einwiederholungsmaximum",
-      "deep_1rm_copy": "Aus protokolliertem Gewicht und Wiederholungen wird ein formelbasierter Kraftwert geschätzt.",
-      "deep_1rm_b1": "Nutzt die Brzycki-Formel innerhalb ihres gültigen Wiederholungsbereichs.",
-      "deep_1rm_b2": "Eine Schätzung, kein gemessener Maximalwert oder Sicherheitstest.",
-      "deep_recovery_title": "Schätzung der Muskelregeneration",
-      "deep_recovery_copy": "Geeignete abgeschlossene Sätze fließen zeitlich abklingend in die Belastungsschätzung zugeordneten Muskeln ein.",
-      "deep_recovery_b1": "Nutzt Satzdetails und Muskelzuordnungen der Übungen.",
-      "deep_recovery_b2": "Eine Trainingslast-Heuristik, keine Messung der Gesamterholung.",
-      "deep_sleep_title": "Sleep Health Score (SHS v3)",
-      "deep_sleep_copy": "Die Heuristik von 0 bis 100 verbindet verfügbare Angaben zu Schlafdauer, Kontinuität, Phasen, Timing und Regelmäßigkeit.",
-      "deep_sleep_b1": "Fehlende Eingaben beeinflussen die Vollständigkeit des Scores.",
-      "deep_sleep_b2": "Kein klinisch validierter Score und keine Diagnose.",
-      "show_c4_title": "Wöchentliche Zielprüfung",
-      "show_c4_copy": "Prüfe den Fortschritt deines Gewichtsziels und Ernährungsvorschläge, bevor du eine Änderung anwendest.",
-      "show_c4_alt": "Wöchentliche Ernährungszielprüfung in Train Libre mit Fortschritt und einem prüfbaren Zielvorschlag.",
+      "deep_tdee_title": "Kalorienbedarf",
+      "deep_tdee_copy": "Dein Profil liefert den ersten Schätzwert. Später berücksichtigt die App, wie viel du isst und wie sich dein Gewicht entwickelt.",
+      "deep_tdee_b1": "Dafür zählen die letzten 14 Tage.",
+      "deep_tdee_b2": "Bei zu wenigen Einträgen bleibt der bisherige Wert bestehen.",
+      "deep_goals_title": "Wöchentlicher Rückblick",
+      "deep_goals_copy": "Wenn sich dein Gewicht anders entwickelt als geplant, kann die App ein neues Kalorienziel vorschlagen.",
+      "deep_goals_b1": "Dafür braucht die App genügend passende Einträge.",
+      "deep_goals_b2": "Du entscheidest, ob du das Ziel übernimmst.",
+      "deep_macros_title": "Eiweiß, Fett und Kohlenhydrate",
+      "deep_macros_copy": "Train Libre teilt deine täglichen Kalorien auf die drei Nährstoffe auf.",
+      "deep_macros_b1": "Die Aufteilung hängt von deinem Gewicht und deinem Ziel ab.",
+      "deep_macros_b2": "Die Berechnung folgt festen Regeln und ersetzt keine Ernährungsberatung.",
+      "deep_progress_title": "Vorschläge fürs nächste Training",
+      "deep_progress_copy": "Auf Wunsch schlägt dir die App anhand der letzten vergleichbaren Einheit einen Startwert vor.",
+      "deep_progress_b1": "Die Funktion ist anfangs ausgeschaltet. Du kannst jeden Vorschlag ändern.",
+      "deep_progress_b2": "Das geht nur bei bestimmten Übungen mit Gewicht und Wiederholungen.",
+      "deep_1rm_title": "Maximalgewicht für eine Wiederholung",
+      "deep_1rm_copy": "Aus Gewicht und Wiederholungen schätzt die App, wie viel du bei einer einzelnen Wiederholung bewegen könntest.",
+      "deep_1rm_b1": "Die Formel von Brzycki gilt nur für einen begrenzten Bereich von Wiederholungen.",
+      "deep_1rm_b2": "Der Wert ist nur eine Schätzung und sagt nichts darüber aus, welches Gewicht du sicher bewegen kannst.",
+      "deep_recovery_title": "Muskelerholung",
+      "deep_recovery_copy": "Nach jedem erfassten Satz schätzt die App die Belastung der beteiligten Muskeln. Je länger der Satz zurückliegt, desto weniger zählt er.",
+      "deep_recovery_b1": "Die Schätzung berücksichtigt die Übung und deine Angaben zum Satz.",
+      "deep_recovery_b2": "Wie erholt du dich insgesamt fühlst, kann die App daraus nicht ableiten.",
+      "deep_sleep_title": "Schlafbewertung",
+      "deep_sleep_copy": "Die App vergibt bis zu 100 Punkte. Sie berücksichtigt Schlafdauer, Unterbrechungen, Schlafphasen, Schlafzeiten und deinen Schlafrhythmus.",
+      "deep_sleep_b1": "Fehlen Messwerte, ist die Bewertung weniger aussagekräftig.",
+      "deep_sleep_b2": "Der Wert ist klinisch nicht validiert und erlaubt keine Diagnose.",
       "meal_example": "Beispielhafte Nährwerte",
         },
     fr: {
       "nav_features": "Fonctionnalités",
-      "nav_guidance": "Modèles & analyses",
+      "nav_guidance": "IA",
       "nav_privacy": "Confidentialité",
-      "nav_showcase": "Présentation",
+      "nav_showcase": "Galerie",
       "comparison_nav": "Comparer",
       "comparison_kicker": "Comparer les applis fitness",
       "comparison_heading": "Comparez les fonctionnalités d’un coup d’œil.",
@@ -542,35 +526,35 @@
       "comparison_table_region_home": "Tableau comparatif des applis ; faites défiler horizontalement pour toutes les comparer",
       "comparison_table_region_docs": "Tableau comparatif ; faites défiler horizontalement pour comparer toutes les applis",
       "comparison_review_note": "Sources : pages produit publiques et fiches d’app officielles, vérifiées le 21 octobre 2026. Le prix indique le modèle d’offre ; les montants varient selon le pays et la boutique. Une information absente ne prouve pas l’absence d’une fonctionnalité.",
-      "hero_statement": "Prenez le contrôle de chaque répétition, repas, calorie et signal de récupération.",
-      "hero_copy": "Une application open source et hors ligne pour suivre les entraînements, les routines et les plans, la nutrition, les données corporelles et la récupération, avec une capture des repas par IA que vous pouvez vérifier. Sans publicité ni compte obligatoire.",
+      "hero_statement": "Votre carnet de sport et d’alimentation",
+      "hero_copy": "Planifiez votre semaine, notez vos séries à la salle et enregistrez vos repas, même sans connexion.",
       "hero_cta_ios": "App Store",
       "hero_cta_android": "Android (Obtainium)",
       "hero_cta_android_download": "Android (F-Droid)",
-      "feat_kicker": "Points forts",
-      "feat_heading": "Conçu pour un suivi sérieux, sans distraction.",
-      "feat_copy": "Train Libre simplifie l'interface quotidienne tout en conservant des données riches, pour vous permettre de noter avec précision, d'analyser honnêtement et de comprendre vos progrès au fil du temps.",
-      "f1_title": "Plans et routines, suivis série après série.",
-      "f1_copy": "Créez des plans hebdomadaires à partir de routines, planifiez des jours de repos et consultez l’historique. Notez répétitions, charge, RIR, supersets et repos série après série. Les suggestions de progression sont désactivées par défaut.",
-      "f1_small": "Plans, routines, historique des séances",
-      "f2_title": "Nutrition, hydratation et suppléments réunis.",
-      "f2_copy": "Suivez repas, macros, hydratation et suppléments. Un catalogue téléchargeable permet aussi de rechercher hors ligne des aliments génériques.",
-      "f2_small": "Alimentation, eau, macros, doses",
-      "f3_title": "Statistiques d’entraînement, de nutrition et de données corporelles.",
-      "f3_copy": "Notez votre poids et vos mensurations, définissez un objectif de poids et suivez son évolution avec les tendances nutritionnelles et d’entraînement.",
-      "f3_small": "Mesures, tendances, objectifs",
-      "f4_title": "Récupération, sommeil, pas et pouls.",
-      "f4_copy": "Consultez le sommeil, les pas, le contexte de fréquence cardiaque et les estimations de récupération liées à la charge lorsque les données sont disponibles. Widgets et activités en direct affichent certaines informations sur les appareils compatibles.",
-      "f4_small": "Guidage d'entraînement, sans diagnostic",
-      "f5_title": "Importez, sauvegardez et partagez vos données.",
-      "f5_copy": "Importez l’historique d’entraînement depuis Hevy, Strong ou un fichier CSV. Sauvegardez vos données et partagez routines, plans, recettes et séances dans des formats portables.",
-      "f5_small": "Contrôle local et souverain",
-      "f6_title": "Reconnaissance des repas par IA transparente.",
-      "f6_copy": "Capturez vos repas par photo ou texte, puis validez les portions, correspondances et macros calculées localement avant de sauvegarder.",
-      "f6_small": "Photo, texte, grammes, contrôle",
-      "intel_kicker": "IA, nutrition et modèles d’entraînement",
-      "intel_heading": "Des estimations utiles, avec des limites claires.",
-      "intel_intro": "La capture par IA et les estimations nutritionnelles ou d’entraînement répondent à des besoins différents. Chaque fonction a ses propres données, limites et étapes de vérification.",
+      "feat_kicker": "Fonctionnalités",
+      "feat_heading": "Quelle charge aviez-vous soulevée la dernière fois ?",
+      "feat_copy": "Retrouvez les charges et les répétitions de votre dernière séance. Suivez aussi l’évolution de votre poids et de votre alimentation.",
+      "f1_title": "Programme d’entraînement",
+      "f1_copy": "Organisez vos séances et vos jours de repos. Notez la charge, les répétitions et le temps de repos de chaque série.",
+      "f1_small": "Superséries et suggestions de charge en option",
+      "f2_title": "Repas et boissons",
+      "f2_copy": "Enregistrez vos repas et consultez votre apport en protéines du jour. Téléchargez le catalogue pour rechercher des aliments hors ligne.",
+      "f2_small": "Eau, caféine et compléments alimentaires",
+      "f3_title": "Poids et mensurations",
+      "f3_copy": "Fixez un objectif de poids et suivez votre poids et vos mensurations au fil des semaines.",
+      "f3_small": "Tour de taille et tour de bras",
+      "f4_title": "Sommeil et récupération",
+      "f4_copy": "Consultez votre durée de sommeil et repérez les muscles les plus sollicités lors de vos dernières séances.",
+      "f4_small": "Pas et fréquence cardiaque des apps connectées",
+      "f5_title": "Import et sauvegarde",
+      "f5_copy": "Importez vos séances depuis Hevy, Strong ou un fichier CSV. Partagez un programme ou une recette avec vos proches.",
+      "f5_small": "Sauvegardes chiffrées",
+      "f6_title": "Repas en photo",
+      "f6_copy": "L’IA propose des ingrédients et des quantités à partir d’une photo. Vous pouvez les corriger avant d’enregistrer le repas.",
+      "f6_small": "Saisie au clavier ou à la voix",
+      "intel_kicker": "IA en option",
+      "intel_heading": "De la photo au journal",
+      "intel_intro": "Photographiez ou décrivez votre repas, puis vérifiez les ingrédients et les quantités. Dans le chat, vous pouvez aussi demander une séance adaptée au matériel que vous avez chez vous.",
       "intel_c1_label": "Reconnaissance de repas par IA",
       "intel_c1_title": "De l'assiette au journal, avec vérification",
       "intel_c1_copy": "Décrivez ou photographiez un repas. Le fournisseur d’IA choisi propose des aliments et des portions. Train Libre les associe au catalogue pour que vous puissiez vérifier et modifier le résultat avant l’enregistrement.",
@@ -580,7 +564,6 @@
       "intel_c1_p4": "Vérification avant enregistrement",
       "intel_c2_label": "Estimations et objectifs nutritionnels",
       "intel_c2_title": "Une estimation basée sur la tendance. Les objectifs restent les vôtres.",
-      "intel_c2_copy": "Train Libre estime le maintien à partir des apports enregistrés et d’une tendance de poids lissée. Une revue hebdomadaire distincte peut proposer un changement si les données et les règles de compatibilité le permettent.",
       "intel_c2_copy": "La vue nutritionnelle rassemble vos apports quotidiens. Une revue hebdomadaire distincte présente la progression de vos objectifs et vous laisse décider si vous appliquez une proposition.",
       "nutrition_hub_caption": "Vue nutritionnelle",
       "nutrition_review_caption": "Revue hebdomadaire",
@@ -594,33 +577,29 @@
       "step1": "L’estimation utilise les apports enregistrés et les observations de poids lissées sur une fenêtre de 14 jours.",
       "step2": "Une revue hebdomadaire distincte vérifie la progression et les données avant de proposer un changement.",
       "step3": "Les objectifs de macros suivent des règles fixes de l’application. Une recommandation ne remplace pas vos objectifs actifs avant votre accord.",
-      "priv_kicker": "Confidentialité & Propriété",
-      "priv_heading": "Vos données restent locales.",
-      "priv_copy": "Train Libre est conçu pour fonctionner hors-ligne. Vos données de suivi sont stockées localement par défaut, sans compte cloud obligatoire. Le partage, l'exportation et les requêtes IA n'ont lieu que si vous choisissez de les activer.",
-      "priv_c1_title": "Local par défaut",
-      "priv_c1_copy": "Vos entraînements, repas, mesures et l'état de l'application sont stockés exclusivement sur votre appareil.",
-      "priv_c2_title": "Données portables",
-      "priv_c2_copy": "Exportez et importez vos fichiers de sauvegarde ou utilisez les feuilles de partage sans hébergement distant.",
-      "priv_c3_title": "Limites transparentes",
-      "priv_c3_copy": "Les fonctions d'IA et de santé sont facultatives. Vos clés API et autorisations système restent sous votre contrôle unique.",
-      "show_kicker": "Présentation du produit",
-      "show_heading": "L'application en action.",
-      "show_note": "L'interface utilise des surfaces sombres, une typographie soignée et des accents de couleur ciblés pour offrir la même clarté visuelle du journal à l'analyse.",
-      "show_c1_title": "Journal quotidien",
-      "show_c1_copy": "Vos repas, votre hydratation, vos suppléments et vos pas réunis dans une seule vue épurée.",
-      "show_c2_title": "Séance en direct",
-      "show_c2_copy": "Saisie des séries avec RIR, chronomètre de repos et historique de séance.",
-      "show_c3_title": "Saisie par IA",
-      "show_c3_copy": "La reconnaissance par photo ou texte génère des propositions modifiables, pas un enregistrement opaque.",
-      "open_kicker": "Ouvert & Transparent",
-      "open_heading": "Code public. Catalogues ouverts. Journal privé.",
-      "open_copy": "Train Libre est open source sur GitHub et s'appuie sur des flux de données transparents plutôt que sur un suivi invisible.",
-      "open_l1_title": "Développé en public",
-      "open_l1_copy": "Le code source du projet est disponible sur GitHub. Les algorithmes et la gestion de la confidentialité y sont entièrement vérifiables.",
-      "open_l2_title": "Catalogues ouverts",
-      "open_l2_copy": "Les données alimentaires et d'exercices proviennent de sources publiques et collaboratives comme Open Food Facts, BLS et wger.",
-      "open_l3_title": "Analyses transparentes",
-      "open_l3_copy": "Les indicateurs de progression et de récupération sont calculés sur votre appareil à partir des données que vous choisissez de saisir.",
+      "priv_kicker": "Confidentialité",
+      "priv_heading": "Votre journal reste sur votre appareil",
+      "priv_copy": "Par défaut, Train Libre enregistre vos données sur votre appareil. Aucun compte n’est nécessaire.",
+      "priv_c1_title": "Hors ligne",
+      "priv_c1_copy": "Même sans réseau, notez vos séances et vos repas ou consultez votre historique.",
+      "priv_c2_title": "Sauvegardes et export",
+      "priv_c2_copy": "Créez une sauvegarde chiffrée pour transférer votre journal sur un nouvel appareil.",
+      "priv_c3_title": "Services connectés",
+      "priv_c3_copy": "Vous choisissez de synchroniser ou non vos données de santé et d’envoyer ou non des requêtes à un service d’IA externe.",
+      "show_kicker": "Galerie",
+      "show_heading": "Train Libre sur iOS",
+      "show_note": "Ouvrez une capture pour passer du mode clair au mode sombre.",
+      "shot_diary_title": "Journal",
+      "shot_diary_copy": "Calories, protéines, eau et pas",
+      "open_kicker": "Open source",
+      "open_heading": "Le code de Train Libre",
+      "open_copy": "Le code sur GitHub montre comment Train Libre enregistre vos données et estime par exemple vos besoins caloriques.",
+      "open_l1_title": "Développement sur GitHub",
+      "open_l1_copy": "Suivez les modifications, signalez un problème ou proposez du code.",
+      "open_l2_title": "Aliments et exercices",
+      "open_l2_copy": "Les catalogues utilisent notamment les données d’Open Food Facts et de wger.",
+      "open_l3_title": "Documentation",
+      "open_l3_copy": "La documentation explique les calculs sans connaissances préalables en programmation.",
       "nav_about": "À propos",
       "footer_medical": "Les fonctions de fitness, nutrition, récupération et pouls sont des heuristiques non cliniques pour personnes en bonne santé, non des conseils médicaux. Elles ne s'appliquent pas aux troubles médicaux (troubles alimentaires/sommeil).",
       "footer_privacy": "Charte de confidentialité",
@@ -647,8 +626,8 @@
       "tos_p2_t": "2. Exclusion de garantie / Garantie « en l'état »",
       "tos_p3_t": "3. Autonomie des données",
       "tos_p4_t": "4. Licence open source",
-      "legal_version": "Version 1.9",
-      "legal_date": "30 octobre 2026",
+      "legal_version": "Version 1.10",
+      "legal_date": "4 décembre 2026",
       "imp_angaben": "Informations conformément à l'article 5 de la loi DDG Allemande :",
       "imp_service_provider": "Prestataire de services / Responsable de l'application Train Libre :",
       "imp_name": "Richard Georg Schotte",
@@ -660,7 +639,7 @@
       "imp_vat_label": "N° de TVA :",
       "imp_vat_val": "Non applicable",
       "priv_hero_title": "Vos données restent avec vous.",
-      "priv_hero_copy": "Train Libre fonctionne hors-ligne. Toutes vos données sensibles de santé restent exclusivement sur votre appareil. Cette politique détaille comment vos données sont traitées localement et comment les fonctions facultatives interagissent avec des services tiers.",
+      "priv_hero_copy": "Train Libre fonctionne hors-ligne. Cette politique détaille comment vos données sont traitées localement et comment les fonctions facultatives interagissent avec des services tiers.",
       "p_1_t": "1. Responsable du traitement",
       "p_2_t": "2. Philosophie fondamentale",
       "p_3_t": "3. Données traitées localement",
@@ -686,11 +665,11 @@
       "nav_imp_provider": "Prestataire",
       "nav_imp_contact": "Contact",
       "nav_imp_representative": "Représentant légal",
-      "transparency_kicker": "Fonctionnement des modèles",
-      "transparency_title": "Transparence des algorithmes",
+      "transparency_kicker": "Calculs",
+      "transparency_title": "Comment l’application obtient ces chiffres",
       "goal_review_link": "Détails de la revue des objectifs",
       "macro_rules_link": "Règles des objectifs de macros",
-      "transparency_intro": "Ces résumés présentent les données utilisées et les résultats. Les articles liés détaillent le fonctionnement et ses limites.",
+      "transparency_intro": "Découvrez les données utilisées pour chaque calcul. La documentation explique les formules et les limites des estimations.",
       "deep_ai_title": "Capture de repas par IA",
       "deep_ai_copy": "L’IA propose des aliments et des portions. L’application les associe au catalogue pour vérification.",
       "deep_ai_b1": "Les totaux nutritionnels utilisent les aliments associés.",
@@ -723,16 +702,13 @@
       "deep_sleep_copy": "Cette heuristique de 0 à 100 combine les données disponibles sur la durée, la continuité, les phases, l’horaire et la régularité du sommeil.",
       "deep_sleep_b1": "Les données manquantes réduisent la complétude du score.",
       "deep_sleep_b2": "Ce score n’est pas validé cliniquement et ne pose pas de diagnostic.",
-      "show_c4_title": "Revue hebdomadaire des objectifs",
-      "show_c4_copy": "Consultez la progression de votre objectif de poids et les propositions nutritionnelles avant d’appliquer un changement.",
-      "show_c4_alt": "Revue hebdomadaire des objectifs nutritionnels dans Train Libre, avec progression et proposition à vérifier.",
       "meal_example": "Exemple de valeurs nutritionnelles",
         },
     it: {
       "nav_features": "Funzionalità",
-      "nav_guidance": "Modelli e analisi",
+      "nav_guidance": "IA",
       "nav_privacy": "Privacy",
-      "nav_showcase": "Vetrina",
+      "nav_showcase": "Galleria",
       "comparison_nav": "Confronta",
       "comparison_kicker": "Confronta le app fitness",
       "comparison_heading": "Confronta le funzioni a colpo d’occhio.",
@@ -776,35 +752,35 @@
       "comparison_table_region_home": "Tabella comparativa delle app; scorri orizzontalmente per confrontarle tutte",
       "comparison_table_region_docs": "Tabella comparativa; scorri orizzontalmente per confrontare tutte le app",
       "comparison_review_note": "Fonti: pagine prodotto pubbliche e schede ufficiali delle app, verificate il 21 ottobre 2026. Il prezzo indica il modello tariffario; gli importi variano in base al paese e allo store. Un dato mancante non prova che una funzione sia assente.",
-      "hero_statement": "Prendi il controllo di ogni ripetizione, pasto, caloria e segnale di recupero.",
-      "hero_copy": "Un'app open source e offline-first per registrare allenamenti, routine e piani, alimentazione, dati corporei e recupero, con acquisizione dei pasti tramite IA sempre verificabile. Senza pubblicità né account obbligatorio.",
+      "hero_statement": "Il tuo diario di allenamento e alimentazione",
+      "hero_copy": "Organizza la settimana, annota le serie in palestra e registra i pasti anche senza connessione.",
       "hero_cta_ios": "App Store",
       "hero_cta_android": "Android (Obtainium)",
       "hero_cta_android_download": "Android (F-Droid)",
-      "feat_kicker": "Punti di forza",
-      "feat_heading": "Costruito per il tracciamento serio, senza distrazioni.",
-      "feat_copy": "Train Libre mantiene semplice l'interfaccia quotidiana preservando un database ricco, consentendo di registrare con precisione, analizzare onestamente e comprendere i progressi nel tempo.",
-      "f1_title": "Piani e routine, registrati serie dopo serie.",
-      "f1_copy": "Crea piani settimanali dalle routine, programma i giorni di riposo e consulta lo storico degli allenamenti. Registra ripetizioni, carico, RIR, superset e pause serie dopo serie. I suggerimenti di progressione sono disattivati di default.",
-      "f1_small": "Piani, routine, cronologia allenamenti",
-      "f2_title": "Nutrizione, idratazione e integratori insieme.",
-      "f2_copy": "Traccia pasti, macro, idratazione e integratori. Un catalogo scaricabile permette anche di cercare alimenti generici offline.",
-      "f2_small": "Cibo, acqua, macro, dosi",
-      "f3_title": "Statistiche su allenamento, nutrizione e dati corporei.",
-      "f3_copy": "Registra peso e misurazioni, imposta un obiettivo di peso e controlla i progressi insieme alle tendenze nutrizionali e di allenamento.",
-      "f3_small": "Misurazioni, tendenze, obiettivi",
-      "f4_title": "Recupero, sonno, passi e frequenza cardiaca.",
-      "f4_copy": "Consulta sonno, passi, dati contestuali sulla frequenza cardiaca e stime di recupero basate sul carico quando i dati sono disponibili. Widget e attività in tempo reale mostrano alcune informazioni sui dispositivi supportati.",
-      "f4_small": "Guida all'allenamento, non diagnosi medica",
-      "f5_title": "Importa, salva e condividi i tuoi dati.",
-      "f5_copy": "Importa la cronologia degli allenamenti da Hevy, Strong o CSV. Esegui backup e condividi routine, piani, ricette e allenamenti in formati portatili.",
-      "f5_small": "Controllo locale e sovrano",
-      "f6_title": "Riconoscimento pasti tramite IA trasparente.",
-      "f6_copy": "Cattura i pasti tramite foto o testo, quindi verifica porzioni, corrispondenze alimentari e macro calcolati localmente prima di salvare.",
-      "f6_small": "Foto, testo, grammi, verifica",
-      "intel_kicker": "IA, nutrizione e modelli di allenamento",
-      "intel_heading": "Stime utili, con limiti chiari.",
-      "intel_intro": "L’acquisizione con IA e le stime nutrizionali o di allenamento risolvono problemi diversi. Ogni funzione ha input, limiti e verifiche specifici.",
+      "feat_kicker": "Funzioni",
+      "feat_heading": "Quanto hai sollevato l’ultima volta?",
+      "feat_copy": "Ritrova i pesi e le ripetizioni dell’ultima seduta e segui nel tempo i cambiamenti del peso corporeo e dell’alimentazione.",
+      "f1_title": "Programma di allenamento",
+      "f1_copy": "Pianifica le sedute e i giorni di riposo. Annota peso, ripetizioni e recupero per ogni serie.",
+      "f1_small": "Superserie e suggerimenti di carico facoltativi",
+      "f2_title": "Cibo e bevande",
+      "f2_copy": "Registra i pasti e controlla quante proteine hai assunto oggi. Scarica il catalogo per cercare gli alimenti offline.",
+      "f2_small": "Anche acqua, caffeina e integratori",
+      "f3_title": "Peso e misure corporee",
+      "f3_copy": "Imposta un obiettivo di peso e segui l’andamento del peso e delle misure nel tempo.",
+      "f3_small": "Circonferenza della vita e delle braccia",
+      "f4_title": "Sonno e recupero",
+      "f4_copy": "Controlla quanto hai dormito e quali muscoli hai allenato di più nelle ultime sedute.",
+      "f4_small": "Passi e frequenza cardiaca dalle app collegate",
+      "f5_title": "Importazione e backup",
+      "f5_copy": "Importa lo storico da Hevy, Strong o un file CSV. Condividi singoli programmi e ricette con gli amici.",
+      "f5_small": "Backup cifrati",
+      "f6_title": "Foto dei pasti",
+      "f6_copy": "L’IA stima ingredienti e quantità da una foto. Puoi correggerli prima di salvare il pasto.",
+      "f6_small": "Anche con testo o voce",
+      "intel_kicker": "IA facoltativa",
+      "intel_heading": "Dalla foto al diario",
+      "intel_intro": "Fotografa o descrivi il pasto e controlla ingredienti e quantità prima di salvare. Nella chat puoi anche chiedere un allenamento con gli attrezzi che hai a casa.",
       "intel_c1_label": "Riconoscimento pasti tramite IA",
       "intel_c1_title": "Dal piatto al diario, con verifica",
       "intel_c1_copy": "Descrivi o fotografa un pasto. Il provider IA scelto propone alimenti e porzioni. Train Libre li abbina agli alimenti del catalogo, così puoi controllare e modificare il risultato prima di salvarlo.",
@@ -814,7 +790,6 @@
       "intel_c1_p4": "Controllo prima del salvataggio",
       "intel_c2_label": "Stime e obiettivi nutrizionali",
       "intel_c2_title": "Una stima basata sull’andamento. Gli obiettivi restano tuoi.",
-      "intel_c2_copy": "Train Libre stima il mantenimento dagli apporti registrati e da una tendenza del peso smussata. Una revisione settimanale separata può proporre una modifica quando i controlli sui dati e sulla compatibilità sono soddisfatti.",
       "intel_c2_copy": "La panoramica nutrizionale raccoglie i dati giornalieri. Una revisione settimanale separata mostra i progressi e ti lascia decidere se applicare una modifica suggerita.",
       "nutrition_hub_caption": "Panoramica nutrizionale",
       "nutrition_review_caption": "Revisione settimanale",
@@ -828,33 +803,29 @@
       "step1": "La stima usa gli apporti registrati e le osservazioni del peso smussate in una finestra di 14 giorni.",
       "step2": "Una revisione settimanale separata controlla i progressi e i dati prima di proporre una modifica.",
       "step3": "Gli obiettivi dei macronutrienti seguono regole fisse dell’app. Le raccomandazioni non sostituiscono gli obiettivi attivi finché non le applichi.",
-      "priv_kicker": "Privacy & Proprietà",
-      "priv_heading": "I tuoi dati rimangono locali.",
-      "priv_copy": "Train Libre è offline-first. I tuoi dati di tracciamento sono gestiti localmente per impostazione predefinita, senza account cloud obbligatorio. Condivisione, esportazione e chiamate IA avvengono solo se decidi di attivarle.",
-      "priv_c1_title": "Locale per impostazione predefinita",
-      "priv_c1_copy": "I tuoi allenamenti, pasti, misurazioni e lo stato dell'app sono memorizzati esclusivamente sul tuo dispositivo.",
-      "priv_c2_title": "Dati portabili",
-      "priv_c2_copy": "Esporta e importa i tuoi backup in formato JSON o usa le schede di condivisione del sistema senza server remoti.",
-      "priv_c3_title": "Limiti chiari",
-      "priv_c3_copy": "Le funzioni IA e di salute sono opzionali. Le chiavi API e i permessi del sistema rimangono sotto il tuo controllo esclusivo.",
-      "show_kicker": "Vetrina del prodotto",
-      "show_heading": "L'applicazione in azione.",
-      "show_note": "L'interfaccia utilizza sfondi scuri, tipografia curata e accenti di colore mirati per offrire la stessa chiarezza visiva dal diario all'analisi.",
-      "show_c1_title": "Diario quotidiano",
-      "show_c1_copy": "Pasti, idratazione, integratori e passi uniti in un'unica vista pulita.",
-      "show_c2_title": "Sessione in corso",
-      "show_c2_copy": "Registrazione delle serie con RIR, timer di recupero e cronologia delle sessioni.",
-      "show_c3_title": "Saisie par IA",
-      "show_c3_copy": "Il riconoscimento da foto o testo genera proposte modificabili, non un salvataggio automatico opaco.",
-      "open_kicker": "Aperto & Trasparente",
-      "open_heading": "Codice pubblico. Cataloghi aperti. Diario privato.",
-      "open_copy": "Train Libre è open source su GitHub e si basa su flussi di dati chiari piuttosto che su tracciamenti invisibili.",
-      "open_l1_title": "Sviluppato in pubblico",
-      "open_l1_copy": "Il codice sorgente del progetto è disponibile su GitHub. Gli algoritmi e la gestione della privacy sono completamente verificabili.",
-      "open_l2_title": "Cataloghi aperti",
-      "open_l2_copy": "I dati alimentari e degli esercizi provengono da fonti pubbliche e collaborative come Open Food Facts e wger.",
-      "open_l3_title": "Analisi trasparenti",
-      "open_l3_copy": "Gli indicatori di progresso e recupero sono calcolati sul tuo dispositivo in base ai dati che scegli di inserire.",
+      "priv_kicker": "Privacy",
+      "priv_heading": "Il diario resta sul tuo dispositivo",
+      "priv_copy": "Train Libre salva i dati sul dispositivo per impostazione predefinita. Non serve un account.",
+      "priv_c1_title": "Uso offline",
+      "priv_c1_copy": "Anche senza rete puoi registrare allenamenti e pasti o consultare lo storico.",
+      "priv_c2_title": "Backup ed esportazione",
+      "priv_c2_copy": "Crea un backup cifrato per trasferire il diario su un nuovo dispositivo.",
+      "priv_c3_title": "Servizi collegati",
+      "priv_c3_copy": "Scegli tu se sincronizzare i dati sanitari o inviare richieste a un servizio di IA esterno.",
+      "show_kicker": "Galleria",
+      "show_heading": "Train Libre su iOS",
+      "show_note": "Apri una schermata per passare dal tema chiaro a quello scuro.",
+      "shot_diary_title": "Diario",
+      "shot_diary_copy": "Calorie, proteine, acqua e passi",
+      "open_kicker": "Open source",
+      "open_heading": "Il codice di Train Libre",
+      "open_copy": "Su GitHub puoi vedere come Train Libre salva i dati e li usa, per esempio, per stimare il fabbisogno calorico.",
+      "open_l1_title": "Sviluppo su GitHub",
+      "open_l1_copy": "Segui le modifiche, segnala un problema o contribuisci al codice.",
+      "open_l2_title": "Alimenti ed esercizi",
+      "open_l2_copy": "I cataloghi usano anche i dati di Open Food Facts e wger.",
+      "open_l3_title": "Documentazione",
+      "open_l3_copy": "La documentazione spiega i calcoli anche a chi non programma.",
       "nav_about": "Informazioni",
       "footer_medical": "Le funzioni per fitness, nutrizione, recupero e pulsazioni sono euristiche non cliniche per soggetti sani, non consigli medici. Non si applicano a condizioni mediche (come disturbi alimentari/sonno).",
       "footer_privacy": "Informativa sulla privacy",
@@ -881,8 +852,8 @@
       "tos_p2_t": "2. Esclusione di garanzia / Garanzia «così com'è»",
       "tos_p3_t": "3. Autonomia dei dati",
       "tos_p4_t": "4. Licenza open source",
-      "legal_version": "Versione 1.9",
-      "legal_date": "30 ottobre 2026",
+      "legal_version": "Versione 1.10",
+      "legal_date": "4 dicembre 2026",
       "imp_angaben": "Informazioni ai sensi dell'art. 5 della legge tedesca DDG:",
       "imp_service_provider": "Fornitore di servizi / Responsabile dell'applicazione Train Libre:",
       "imp_name": "Richard Georg Schotte",
@@ -894,7 +865,7 @@
       "imp_vat_label": "P. IVA:",
       "imp_vat_val": "Non disponibile",
       "priv_hero_title": "I tuoi dati restano con te.",
-      "priv_hero_copy": "Train Libre funziona offline. Tutti i tuoi dati sanitari sensibili rimangono esclusivamente sul tuo dispositivo. Questa informativa spiega come gestiamo i tuoi dati localmente e come le funzioni opzionali interagiscono con servizi di terze parti.",
+      "priv_hero_copy": "Train Libre funziona offline. Questa informativa spiega come gestiamo i tuoi dati localmente e come le funzioni opzionali interagiscono con servizi di terze parti.",
       "p_1_t": "1. Titolare del trattamento",
       "p_2_t": "2. Filosofia fondamentale",
       "p_3_t": "3. Dati elaborati localmente",
@@ -920,11 +891,11 @@
       "nav_imp_provider": "Fornitore",
       "nav_imp_contact": "Contatto",
       "nav_imp_representative": "Rappresentante legale",
-      "transparency_kicker": "Come funzionano i modelli",
-      "transparency_title": "Trasparenza degli algoritmi",
+      "transparency_kicker": "Calcoli",
+      "transparency_title": "Come vengono calcolati i valori",
       "goal_review_link": "Dettagli revisione obiettivi",
       "macro_rules_link": "Regole degli obiettivi macro",
-      "transparency_intro": "Queste sintesi descrivono input e risultati di ogni funzione. Gli articoli collegati documentano implementazione e limiti.",
+      "transparency_intro": "Scopri quali dati usa ciascun calcolo. La documentazione spiega le formule e i limiti delle stime.",
       "deep_ai_title": "Acquisizione pasti con IA",
       "deep_ai_copy": "L’IA propone alimenti e porzioni; l’app li abbina al catalogo perché tu possa verificarli.",
       "deep_ai_b1": "I totali nutrizionali usano gli alimenti abbinati.",
@@ -957,15 +928,12 @@
       "deep_sleep_copy": "Un’euristica da 0 a 100 combina i dati disponibili su durata, continuità, fasi, orario e regolarità del sonno.",
       "deep_sleep_b1": "I dati mancanti influiscono sulla completezza del punteggio.",
       "deep_sleep_b2": "Non è un punteggio clinicamente validato né una diagnosi.",
-      "show_c4_title": "Revisione settimanale degli obiettivi",
-      "show_c4_copy": "Controlla i progressi dell’obiettivo di peso e le proposte nutrizionali prima di applicare una modifica.",
-      "show_c4_alt": "Revisione settimanale degli obiettivi nutrizionali in Train Libre, con progressi e proposta da verificare.",
       "meal_example": "Esempio di valori nutrizionali",
         },
     ja: {
       "nav_features": "機能",
       "nav_privacy": "プライバシー",
-      "nav_showcase": "ショーケース",
+      "nav_showcase": "ギャラリー",
       "comparison_nav": "比較",
       "comparison_kicker": "フィットネスアプリを比較",
       "comparison_heading": "機能をひと目で比較できます。",
@@ -1009,59 +977,55 @@
       "comparison_table_region_home": "アプリ比較表。左右にスクロールしてすべてのアプリを比較できます",
       "comparison_table_region_docs": "比較表。左右にスクロールしてすべてのアプリを比較できます",
       "comparison_review_note": "出典：各アプリの公開製品ページと公式ストア掲載情報。2026年10月21日に確認。価格欄は料金モデルを示します。金額は国やストアにより異なります。公開情報に記載がないことは、機能が存在しない証拠ではありません。",
-      "hero_statement": "すべてのレップ、食事、カロリー、回復シグナルを管理する。",
-      "hero_copy": "ワークアウト、ルーティンやトレーニングプラン、栄養、身体データ、回復を記録し、確認可能なAI食事記録も利用できるオープンソースのローカルファーストアプリ。広告や必須アカウントはありません。",
+      "hero_statement": "トレーニングと食事の記録",
+      "hero_copy": "週の予定を立て、ジムでセットごとの記録をつけ、食事を日記に残せます。オフラインでも使えます。",
       "hero_cta_ios": "App Store",
       "hero_cta_android": "Android (Obtainium)",
       "hero_cta_android_download": "Android (F-Droid)",
-      "feat_kicker": "主な特徴",
-      "feat_heading": "雑音のない、本格的な追跡のために。",
-      "feat_copy": "Train Libreは日常の操作面をシンプルに保ちつつ、詳細なデータベースを構築することで、正確に記録し、客観的に評価し、時間の経過とともに進歩を理解できるようにします。",
-      "f1_title": "プランとルーティンをセットごとに記録。",
-      "f1_small": "プラン、ルーティン、ワークアウト履歴",
-      "f2_title": "栄養、水分補給、サプリメントを一元管理。",
-      "f2_copy": "食事、マクロ、水分補給、サプリメントを記録できます。ダウンロード可能な食品カタログを使えば、一般食品をオフラインで検索できます。",
-      "f2_small": "食事、水分、マクロ、摂取量",
-      "f3_title": "トレーニング・栄養・身体データの統計。",
-      "f3_small": "測定値、トレンド、目標",
-      "f4_title": "回復、睡眠、歩数、脈拍のインサイト。",
-      "f4_small": "医療診断ではなく、トレーニングガイダンス",
-      "f5_title": "データを取り込み、保存し、共有。",
-      "f5_copy": "Hevy、Strong、CSVからトレーニング履歴を取り込めます。バックアップを作成し、ルーティン、プラン、レシピ、ワークアウトを共有できます。",
-      "f5_small": "ローカルファーストの制御",
-      "f6_title": "確認可能なAI食事認識。",
-      "f6_copy": "写真やテキストから食事をキャプチャし、保存する前にポーション、一致する食品、警告、ローカルで計算された栄養成分を確認します。",
-      "f6_small": "写真、テキスト、グラム数、確認",
+      "feat_kicker": "機能",
+      "feat_heading": "前回は何キロ挙げた？",
+      "feat_copy": "前回の重量や回数を振り返りながら、体重や食事の変化も確認できます。",
+      "f1_title": "トレーニングプラン",
+      "f1_small": "スーパーセットと任意の重量提案",
+      "f2_title": "食事と飲み物",
+      "f2_copy": "食事を記録すると、その日のたんぱく質の摂取量がわかります。食品カタログをダウンロードすれば、オフラインでも検索できます。",
+      "f2_small": "水分、カフェイン、サプリメントにも対応",
+      "f3_title": "体重とサイズ",
+      "f3_small": "ウエストや腕周りなど",
+      "f4_title": "睡眠と回復",
+      "f4_small": "連携アプリから歩数と心拍数を取得",
+      "f5_title": "データの移行",
+      "f5_copy": "Hevy、Strong、CSVファイルから過去の記録を取り込めます。プランやレシピは個別に共有できます。",
+      "f5_small": "暗号化バックアップ",
+      "f6_title": "食事の写真",
+      "f6_copy": "写真をもとにAIが食材と分量を提案します。保存する前にどちらも修正できます。",
+      "f6_small": "文字入力や音声入力にも対応",
       "intel_c1_label": "AI食事認識",
       "intel_c1_title": "お皿からログへ、チェックポイント付き",
       "intel_c1_p1": "写真とテキストのキャプチャ",
-      "priv_kicker": "プライバシーと所有権",
-      "priv_heading": "データはまずローカルに。",
-      "priv_copy": "Train Libreはオフラインファーストです。追跡データはデフォルトでデバイス内に保存され、アカウントの作成は不要です。エクスポート、ヘルスケア連携、AI meal機能はユーザーが選択した場合のみ実行されます。",
-      "priv_c1_title": "デフォルトでローカル",
-      "priv_c1_copy": "ワークアウト、食事、測定値、およびアプリの状態は、デバイス内のローカルストレージに保存されます。",
-      "priv_c2_title": "必要な時に持ち運び可能",
-      "priv_c2_copy": "JSON形式でのエクスポート、インポート、共有機能により、外部サーバーを介さずにデータを移動できます。",
-      "priv_c3_title": "明確な境界線",
-      "priv_c3_copy": "オプションのAIおよびヘルスケア機能は切り離されており、APIキーと権限はユーザー自身が制御します。",
-      "show_kicker": "ショーケース",
-      "show_heading": "実際のアプリ画面",
-      "show_note": "ダークな表面、洗練されたタイポグラフィ、透明感のあるコントロールが、記録からAIキャプチャ、トレーニングレビューまで一貫したビジュアル言語を構成します。",
-      "show_c1_title": "デイリーダイアリー",
-      "show_c1_copy": "栄養、水分、サプリメント、歩数を1つの落ち着いたビューに統合。",
-      "show_c2_title": "ライブワークアウト",
-      "show_c2_copy": "RIR、レストタイマー、セッション進行状況を含むセットレベルの記録。",
-      "show_c3_title": "AI食事認識",
-      "show_c3_copy": "写真やテキスト入力から編集可能な食事エントリーを提案（ブラックボックスでの自動保存は行いません）。",
-      "open_kicker": "オープン＆トランスペアレント",
-      "open_heading": "公開コード。オープンなカタログ。プライベートな記録。",
-      "open_copy": "Train LibreはGitHubで公開されており、不透明なトラッキングループではなく、透明なデータフローに基づいて構築されています。",
-      "open_l1_title": "オープンに開発",
-      "open_l1_copy": "プロジェクトのソースコードはGitHubで公開されており、アプリの挙動、プライバシー管理が完全に可視化されています。",
-      "open_l2_title": "オープンなカタログ統合",
-      "open_l2_copy": "食品およびエクササイズのデータは、Open Food Factsやwgerなどの公開コラボレーションソースに基づいています。",
-      "open_l3_title": "透明性の高いアナリティクス",
-      "open_l3_copy": "進捗、回復、一貫性、栄養のインサイトは、記録されたデータに基づいてデバイス内で計算されます。",
+      "priv_kicker": "プライバシー",
+      "priv_heading": "日記は端末に保存",
+      "priv_copy": "記録は初期設定で端末に保存されます。アカウントの登録は不要です。",
+      "priv_c1_title": "オフラインでも利用可能",
+      "priv_c1_copy": "電波が届かない場所でも、トレーニングや食事の記録と履歴の確認ができます。",
+      "priv_c2_title": "バックアップと書き出し",
+      "priv_c2_copy": "暗号化したバックアップで、新しい端末に日記を移せます。",
+      "priv_c3_title": "外部サービスとの連携",
+      "priv_c3_copy": "健康データの同期や外部AIサービスへの送信は自分で選べます。",
+      "show_kicker": "ギャラリー",
+      "show_heading": "iOS版の画面",
+      "show_note": "画像を拡大してライトモードとダークモードを切り替えられます。",
+      "shot_diary_title": "日記",
+      "shot_diary_copy": "カロリー、たんぱく質、水分、歩数",
+      "open_kicker": "オープンソース",
+      "open_heading": "Train Libreのソースコード",
+      "open_copy": "記録の保存方法や必要カロリーの推定方法をGitHubで確認できます。",
+      "open_l1_title": "GitHubでの開発",
+      "open_l1_copy": "変更履歴の確認、不具合の報告、コードの提案ができます。",
+      "open_l2_title": "食品と種目",
+      "open_l2_copy": "カタログにはOpen Food Factsやwgerなどのデータを使用しています。",
+      "open_l3_title": "ドキュメント",
+      "open_l3_copy": "プログラミングの知識がなくても計算方法を読めるように解説しています。",
       "nav_about": "プロジェクトについて",
       "footer_medical": "フィットネス、栄養、回復、脈拍機能は健康な方向けの非臨床的なヒューリスティックであり、医療的助言ではありません。疾患（摂食障害や睡眠障害など）には適用されません。",
       "footer_privacy": "プライバシーポリシー",
@@ -1088,8 +1052,8 @@
       "tos_p2_t": "2. 免責事項／現状有姿（As-Is）の保証否認",
       "tos_p3_t": "3. データの自主性",
       "tos_p4_t": "4. オープンソースによる統治",
-      "legal_version": "バージョン 1.9",
-      "legal_date": "2026年10月30日",
+      "legal_version": "バージョン 1.10",
+      "legal_date": "2026年12月4日",
       "imp_angaben": "ドイツDDG法第5条に基づく情報：",
       "imp_service_provider": "サービスプロバイダー/Train Libreアプリ責任者：",
       "imp_name": "Richard Georg Schotte",
@@ -1101,7 +1065,7 @@
       "imp_vat_label": "VAT-ID（売上税ID）：",
       "imp_vat_val": "なし（免除）",
       "priv_hero_title": "データはあなたの手元に留まります。",
-      "priv_hero_copy": "Train Libreはオフラインで動作します。機密性の高い健康データはデバイス内のみに保存されます。このポリシーでは、データがローカルでどのように処理されるか、またオプション機能がサードパーティサービスとどのように連携するかを説明します。",
+      "priv_hero_copy": "Train Libreはオフラインで動作します。このポリシーでは、データがローカルでどのように処理されるか、またオプション機能がサードパーティサービスとどのように連携するかを説明します。",
       "p_1_t": "1. データ管理者",
       "p_2_t": "2. 基本理念",
       "p_3_t": "3. ローカルで処理されるデータ",
@@ -1127,17 +1091,16 @@
       "nav_imp_provider": "プロバイダー",
       "nav_imp_contact": "連絡先",
       "nav_imp_representative": "代表者",
-      "nav_guidance": "モデルと分析",
-      "intel_kicker": "AI、栄養、トレーニングのモデル",
-      "intel_heading": "役立つ推定と、その明確な限界。",
-      "intel_intro": "AIによる食事記録と、栄養・トレーニングの推定は別の機能です。それぞれ入力データ、限界、確認手順が異なります。",
+      "nav_guidance": "AI",
+      "intel_kicker": "AI機能（任意）",
+      "intel_heading": "写真から食事を記録",
+      "intel_intro": "食事を撮影するか文章で説明し、食材と分量を確認してから保存します。チャットでは自宅にある器具でできるメニューも相談できます。",
       "intel_c1_copy": "食事を文章または写真で入力します。選択したAIプロバイダーが食品と量を提案し、Train Libreがカタログの食品に照合します。保存前に内容を確認・編集できます。",
       "intel_c1_p2": "量の提案",
       "intel_c1_p3": "カタログに基づく栄養値",
       "intel_c1_p4": "保存前に確認",
       "intel_c2_label": "栄養の推定と目標",
       "intel_c2_title": "傾向に基づく推定。目標はあなたが決めます。",
-      "intel_c2_copy": "Train Libreは記録された摂取量と平滑化した体重傾向から維持カロリーを推定します。別の週次目標レビューでは、データ量と互換性の条件を満たす場合に変更を提案します。",
       "intel_c2_copy": "栄養の概要画面で1日の摂取量を確認できます。週次レビューでは目標の進捗を確認し、提案された変更を適用するか自分で判断できます。",
       "nutrition_hub_caption": "栄養の概要",
       "nutrition_review_caption": "週次目標レビュー",
@@ -1153,12 +1116,12 @@
       "step3": "マクロ目標はアプリの固定ルールに従います。提案を適用するまで現在の目標は置き換わりません。",
       "goal_review_link": "目標レビューの詳細",
       "macro_rules_link": "マクロ目標のルール",
-      "transparency_kicker": "モデルの仕組み",
-      "transparency_title": "アルゴリズムの透明性",
-      "transparency_intro": "各機能が使うデータと返す結果を簡潔に紹介します。リンク先の記事で実装の詳細と制限を説明しています。",
-      "f1_copy": "ルーティンから週間プランを作り、休養日を設定してワークアウト履歴を確認できます。回数、重量、RIR、スーパーセット、休憩時間をセットごとに記録します。進行提案は初期設定でオフです。",
-      "f3_copy": "体重と身体測定値を記録し、体重目標を設定して、栄養やトレーニングの傾向と合わせて進捗を確認できます。",
-      "f4_copy": "データが利用可能な場合、睡眠、歩数、心拍数のコンテキスト、トレーニング負荷に基づく回復推定を確認できます。対応デバイスでは、ウィジェットやワークアウトのライブ表示で一部の情報を確認できます。",
+      "transparency_kicker": "計算方法",
+      "transparency_title": "数値の求め方",
+      "transparency_intro": "各計算に使う記録をまとめました。計算式や推定の限界はドキュメントで解説しています。",
+      "f1_copy": "トレーニングと休養日を週ごとに計画し、セットごとに重量、回数、休憩時間を記録できます。",
+      "f3_copy": "目標体重を設定し、数週間から数か月の体重やサイズの変化を確認できます。",
+      "f4_copy": "睡眠時間や、最近のトレーニングで負荷がかかった筋肉を確認できます。",
       "deep_ai_title": "AI食事記録",
       "deep_ai_copy": "AIが食品と量を提案し、アプリがカタログの食品に照合して確認できるようにします。",
       "deep_ai_b1": "栄養合計は照合された食品データを使います。",
@@ -1191,34 +1154,655 @@
       "deep_sleep_copy": "0〜100のヒューリスティックで、利用可能な睡眠時間、連続性、睡眠段階、タイミング、規則性を組み合わせます。",
       "deep_sleep_b1": "入力の欠落はスコアの完全性に影響します。",
       "deep_sleep_b2": "臨床的に検証されたスコアや診断ではありません。",
-      "show_c4_title": "週次目標レビュー",
-      "show_c4_copy": "体重目標の進捗と栄養の提案を確認してから、変更を適用できます。",
-      "show_c4_alt": "進捗と確認可能な目標提案を表示するTrain Libreの週次栄養目標レビュー。",
       "meal_example": "栄養値の表示例",
     }
   };
 
+
+  const EXTRA_TRANSLATIONS = {
+  "en": {
+    "shot_running_workout_title": "Workout in progress",
+    "shot_running_workout_copy": "Sets, reps and rest times",
+    "shot_ai_title": "Ingredient review",
+    "shot_ai_copy": "Suggested ingredients, portions and nutrients",
+
+    "nav_training": "Training",
+    "nav_analytics": "Analytics",
+    "nav_recovery": "Recovery",
+    "nav_menu_open": "Open navigation menu",
+    "nav_menu_close": "Close navigation menu",
+    "nav_menu_title": "Navigation",
+    "hero_trust_ads": "No ads",
+    "hero_trust_account": "No account needed",
+    "hero_trust_local": "Stored on your device",
+    "hero_trust_license": "GPL-3.0",
+    "hero_explore": "View screenshots",
+    "hero_stage_hint": "Select an image to enlarge it",
+    "training_kicker": "Training",
+    "training_heading": "What’s on the plan today?",
+    "training_intro": "Start today’s workout from your plan. Look up any of the 1,000+ exercises to see which muscles it works and check your personal best, even offline.",
+    "training_docs_link": "Training plans guide",
+    "training_1rm_link": "How we estimate your one rep max",
+    "ai_step_1": "1 · Capture",
+    "ai_step_2": "2 · Review",
+    "ai_step_3": "3 · Chat",
+    "ai_chip_apple": "Apple Foundation Models on your device (iOS 26+)",
+    "ai_chip_byok": "Use your own key for OpenAI, Gemini, Claude, Mistral, Grok or DeepSeek",
+    "ai_chip_local": "Ollama and services that support the OpenAI API",
+    "ai_chip_review": "Review before saving",
+    "ai_assistant_docs_link": "How the chat works",
+    "analytics_kicker": "Nutrition and statistics",
+    "analytics_heading": "How is your weight changing?",
+    "analytics_intro": "Weight varies from day to day. The chart shows the longer trend. Once a week, you can check whether your calorie target still fits your weight goal.",
+    "analytics_tdee_link": "How the maintenance estimate works",
+    "recovery_kicker": "Recovery",
+    "recovery_heading": "Between workouts",
+    "recovery_copy": "The body map shows which muscles you’ve worked recently. Connect Apple Health or Health Connect to see how you slept.",
+    "recovery_b1": "The recovery estimate takes into account how hard each set was and how long ago you did it.",
+    "recovery_b2": "The sleep chart shows your sleep stages and heart rate overnight.",
+    "recovery_b3": "These estimates are for planning workouts and can’t diagnose medical conditions.",
+    "recovery_model_link": "How recovery is estimated",
+    "sleep_model_link": "How sleep is scored",
+    "filter_group_label": "Filter screenshots by category",
+    "filter_all": "All (14)",
+    "filter_training": "Training (3)",
+    "filter_ai": "AI & food (5)",
+    "filter_health": "Health (4)",
+    "filter_core": "Diary & data (2)",
+    "carousel_controls_label": "Carousel controls",
+    "carousel_prev": "Previous screenshot",
+    "carousel_next": "Next screenshot",
+    "lightbox_close": "Close preview",
+    "lightbox_theme_toggle": "Toggle light and dark screenshot",
+    "cat_core": "Diary & Data",
+    "cat_training": "Training",
+    "cat_ai": "AI & food",
+    "cat_health": "Health",
+    "slide_of": "{current} of {total}",
+    "filter_announced": "Showing {count} screenshots",
+    "open_diary": "Enlarge diary",
+    "open_training_plan": "Enlarge training plan",
+    "open_running_workout": "Enlarge workout in progress",
+    "open_exercise_details": "Enlarge chest press details",
+    "open_ai_meal_capture": "Enlarge meal photos",
+    "open_ai": "Enlarge ingredient list",
+    "open_ai_assistant": "Enlarge chat",
+    "open_nutrition": "Enlarge weight goal",
+    "open_weekly_goal_review": "Enlarge weekly review",
+    "open_statistics_dashboard": "Enlarge statistics",
+    "open_recovery": "Enlarge muscle recovery map",
+    "open_sleep_analysis": "Enlarge sleep chart",
+    "open_measurements": "Enlarge measurements",
+    "open_data": "Enlarge backup settings",
+    "shot_diary_alt": "Diary showing daily calories, protein, water and steps.",
+    "shot_training_plan_title": "Training plan",
+    "shot_training_plan_copy": "A week of push, pull and leg days",
+    "shot_training_plan_alt": "Weekly muscle building plan with a rest day on Thursday.",
+    "shot_running_workout_alt": "Pull workout showing completed sets, reps and a rest timer.",
+    "shot_exercise_details_title": "Chest press",
+    "shot_exercise_details_copy": "Muscles worked and personal bests",
+    "shot_exercise_details_alt": "Chest press with highlighted muscles and personal records by rep range.",
+    "shot_ai_meal_capture_title": "Meal photos",
+    "shot_ai_meal_capture_copy": "One kebab from two angles",
+    "shot_ai_meal_capture_alt": "Camera view with two kebab photos and options for barcode, text and voice input.",
+    "shot_ai_alt": "Kebab photo with 13 suggested ingredients and an estimated 784 calories.",
+    "shot_ai_assistant_title": "Workout chat",
+    "shot_ai_assistant_copy": "40 minutes with a pair of dumbbells",
+    "shot_ai_assistant_alt": "Chat suggesting a chest and triceps workout with two dumbbells.",
+    "shot_nutrition_title": "Weight goal",
+    "shot_nutrition_copy": "Starting, current and target weight",
+    "shot_nutrition_alt": "Weight chart showing the starting weight and goal.",
+    "shot_weekly_goal_review_title": "Weekly review",
+    "shot_weekly_goal_review_copy": "Weight trend and suggested calorie target",
+    "shot_weekly_goal_review_alt": "Weekly review comparing current and suggested calorie targets.",
+    "shot_statistics_dashboard_title": "Statistics",
+    "shot_statistics_dashboard_copy": "Weight and calories on one chart",
+    "shot_statistics_dashboard_alt": "Training and nutrition statistics with a chart comparing weight and calories.",
+    "shot_recovery_title": "Muscle recovery",
+    "shot_recovery_copy": "Recovery estimates by muscle group",
+    "shot_recovery_alt": "Front and back views showing recovery by muscle group in different colors.",
+    "shot_sleep_analysis_title": "Sleep",
+    "shot_sleep_analysis_copy": "Sleep stages and overnight heart rate",
+    "shot_sleep_analysis_alt": "Sleep score of 82 with sleep stages and overnight heart rate.",
+    "shot_measurements_title": "Measurements",
+    "shot_measurements_copy": "Six months of weight data",
+    "shot_measurements_alt": "Weight chart covering six months with individual measurements below.",
+    "shot_data_title": "Backups",
+    "shot_data_copy": "Encrypted export and optional iCloud backup",
+    "shot_data_alt": "Settings for importing data, encrypted backups, iCloud and deleting local data."
+  },
+  "de": {
+    "shot_running_workout_title": "Laufendes Training",
+    "shot_running_workout_copy": "Sätze, Wiederholungen und Pausen",
+    "shot_ai_title": "Zutaten prüfen",
+    "shot_ai_copy": "Erkannte Zutaten, Mengen und Nährwerte",
+
+    "nav_training": "Training",
+    "nav_analytics": "Analysen",
+    "nav_recovery": "Erholung",
+    "nav_menu_open": "Navigationsmenü öffnen",
+    "nav_menu_close": "Navigationsmenü schließen",
+    "nav_menu_title": "Navigation",
+    "hero_trust_ads": "Keine Werbung",
+    "hero_trust_account": "Ohne Anmeldung",
+    "hero_trust_local": "Lokal gespeichert",
+    "hero_trust_license": "GPL-3.0",
+    "hero_explore": "Zur Galerie",
+    "hero_stage_hint": "Zum Vergrößern antippen",
+    "training_kicker": "Training",
+    "training_heading": "Was steht heute an?",
+    "training_intro": "Starte dein Training direkt aus dem Plan. Im Katalog findest du über 1.000 Übungen mit den beteiligten Muskeln und deinen persönlichen Rekorden. Der Katalog funktioniert auch offline.",
+    "training_docs_link": "Anleitung zu Trainingsplänen",
+    "training_1rm_link": "So schätzt die App dein Maximalgewicht",
+    "ai_step_1": "1 · Erfassen",
+    "ai_step_2": "2 · Prüfen",
+    "ai_step_3": "3 · Chat",
+    "ai_chip_apple": "Apple Foundation Models auf dem Gerät (ab iOS 26)",
+    "ai_chip_byok": "Dein eigener Schlüssel für OpenAI, Gemini, Claude, Mistral, Grok oder DeepSeek",
+    "ai_chip_local": "Ollama und Dienste, die das Format von OpenAI unterstützen",
+    "ai_chip_review": "Vor dem Speichern prüfen",
+    "ai_assistant_docs_link": "So funktioniert der Chat",
+    "analytics_kicker": "Ernährung und Statistik",
+    "analytics_heading": "Dein Gewichtsverlauf",
+    "analytics_intro": "Dein Gewicht schwankt von Tag zu Tag. Die Kurve zeigt dir, in welche Richtung es auf Dauer geht. Einmal pro Woche kannst du prüfen, ob dein Kalorienziel noch zu deinem Gewichtsziel passt.",
+    "analytics_tdee_link": "So funktioniert die Bedarfsschätzung",
+    "recovery_kicker": "Erholung",
+    "recovery_heading": "Zwischen zwei Trainingstagen",
+    "recovery_copy": "Die Körperansicht zeigt, welche Muskeln du zuletzt belastet hast. Wenn du Apple Health oder Health Connect verbindest, kannst du auch deinen Schlaf auswerten.",
+    "recovery_b1": "Für die Schätzung zählt, wie anstrengend jeder Satz war und wie lange er zurückliegt.",
+    "recovery_b2": "Die Schlafansicht zeigt deine Schlafphasen und deinen Puls in der Nacht.",
+    "recovery_b3": "Die Werte dienen zur Orientierung beim Training und ersetzen keine medizinische Diagnose.",
+    "recovery_model_link": "So wird die Erholung geschätzt",
+    "sleep_model_link": "So wird der Schlaf bewertet",
+    "filter_group_label": "Screenshots nach Kategorie filtern",
+    "filter_all": "Alle (14)",
+    "filter_training": "Training (3)",
+    "filter_ai": "KI & Essen (5)",
+    "filter_health": "Gesundheit (4)",
+    "filter_core": "Tagebuch & Daten (2)",
+    "carousel_controls_label": "Karussell-Steuerung",
+    "carousel_prev": "Vorheriger Screenshot",
+    "carousel_next": "Nächster Screenshot",
+    "lightbox_close": "Vorschau schließen",
+    "lightbox_theme_toggle": "Hellen und dunklen Screenshot umschalten",
+    "cat_core": "Tagebuch & Daten",
+    "cat_training": "Training",
+    "cat_ai": "KI & Essen",
+    "cat_health": "Gesundheit",
+    "slide_of": "{current} von {total}",
+    "filter_announced": "{count} Screenshots werden angezeigt",
+    "open_diary": "Tagebuch vergrößern",
+    "open_training_plan": "Trainingsplan vergrößern",
+    "open_running_workout": "Laufendes Training vergrößern",
+    "open_exercise_details": "Übungsdetails zur Brustpresse vergrößern",
+    "open_ai_meal_capture": "Aufnahme der Mahlzeit vergrößern",
+    "open_ai": "Zutatenliste vergrößern",
+    "open_ai_assistant": "Chat vergrößern",
+    "open_nutrition": "Gewichtsziel vergrößern",
+    "open_weekly_goal_review": "Wochenrückblick vergrößern",
+    "open_statistics_dashboard": "Statistik vergrößern",
+    "open_recovery": "Ansicht zur Muskelerholung vergrößern",
+    "open_sleep_analysis": "Schlafansicht vergrößern",
+    "open_measurements": "Messwerte vergrößern",
+    "open_data": "Datensicherung vergrößern",
+    "shot_diary_alt": "Tagebuch mit den Tageswerten für Kalorien, Eiweiß, Wasser und Schritte.",
+    "shot_training_plan_title": "Trainingsplan",
+    "shot_training_plan_copy": "Eine Woche mit Push, Pull und Beinen",
+    "shot_training_plan_alt": "Wochenplan für den Muskelaufbau mit einem Ruhetag am Donnerstag.",
+    "shot_running_workout_alt": "Training mit Klimmzügen, Wiederholungen und einem Pausentimer.",
+    "shot_exercise_details_title": "Brustpresse",
+    "shot_exercise_details_copy": "Beteiligte Muskeln und persönliche Rekorde",
+    "shot_exercise_details_alt": "Brustpresse mit markierten Muskeln und persönlichen Rekorden nach Wiederholungszahl.",
+    "shot_ai_meal_capture_title": "Mahlzeit erfassen",
+    "shot_ai_meal_capture_copy": "Ein Döner aus zwei Blickwinkeln",
+    "shot_ai_meal_capture_alt": "Kamera mit zwei Fotos eines Döners und Optionen für Barcode, Text und Sprache.",
+    "shot_ai_alt": "Foto eines Döners mit 13 erkannten Zutaten und geschätzten 784 Kilokalorien.",
+    "shot_ai_assistant_title": "KI im Chat",
+    "shot_ai_assistant_copy": "40 Minuten mit zwei Kurzhanteln",
+    "shot_ai_assistant_alt": "Der Chat schlägt ein Training für Brust und Trizeps mit zwei Kurzhanteln vor.",
+    "shot_nutrition_title": "Gewichtsziel",
+    "shot_nutrition_copy": "Startgewicht, aktuelles Gewicht und Ziel",
+    "shot_nutrition_alt": "Verlauf des Körpergewichts mit Startwert und Zielgewicht.",
+    "shot_weekly_goal_review_title": "Wochenrückblick",
+    "shot_weekly_goal_review_copy": "Gewichtstrend und Vorschlag fürs Kalorienziel",
+    "shot_weekly_goal_review_alt": "Wochenrückblick mit dem bisherigen und dem vorgeschlagenen Kalorienziel.",
+    "shot_statistics_dashboard_title": "Statistik",
+    "shot_statistics_dashboard_copy": "Gewicht und Kalorien im selben Diagramm",
+    "shot_statistics_dashboard_alt": "Statistik zu Training und Ernährung mit einem Diagramm für Gewicht und Kalorien.",
+    "shot_recovery_title": "Muskelerholung",
+    "shot_recovery_copy": "Geschätzte Erholung je Muskelgruppe",
+    "shot_recovery_alt": "Vorderansicht und Rückansicht des Körpers mit farblich markierten Muskelgruppen.",
+    "shot_sleep_analysis_title": "Schlaf",
+    "shot_sleep_analysis_copy": "Schlafphasen und nächtlicher Puls",
+    "shot_sleep_analysis_alt": "Schlafbewertung mit 82 Punkten, Schlafphasen und nächtlichem Puls.",
+    "shot_measurements_title": "Messwerte",
+    "shot_measurements_copy": "Körpergewicht über sechs Monate",
+    "shot_measurements_alt": "Gewichtskurve über sechs Monate mit den einzelnen Messwerten darunter.",
+    "shot_data_title": "Datensicherung",
+    "shot_data_copy": "Backups auf dem Gerät oder in iCloud",
+    "shot_data_alt": "Einstellungen für Import, verschlüsselte Backups, iCloud und das Löschen lokaler Daten."
+  },
+  "fr": {
+    "shot_running_workout_title": "Séance en cours",
+    "shot_running_workout_copy": "Séries, répétitions et temps de repos",
+    "shot_ai_title": "Vérification des ingrédients",
+    "shot_ai_copy": "Ingrédients, quantités et valeurs nutritives",
+
+    "nav_training": "Entraînement",
+    "nav_analytics": "Analyses",
+    "nav_recovery": "Récupération",
+    "nav_menu_open": "Ouvrir le menu de navigation",
+    "nav_menu_close": "Fermer le menu de navigation",
+    "nav_menu_title": "Navigation",
+    "hero_trust_ads": "Sans publicité",
+    "hero_trust_account": "Sans inscription",
+    "hero_trust_local": "Stockage local",
+    "hero_trust_license": "GPL-3.0",
+    "hero_explore": "Voir les captures d’écran",
+    "hero_stage_hint": "Touchez une image pour l’agrandir",
+    "training_kicker": "Entraînement",
+    "training_heading": "Quelle séance aujourd’hui ?",
+    "training_intro": "Lancez la séance du jour depuis votre programme. Consultez les muscles sollicités et vos records pour plus de 1 000 exercices, même hors ligne.",
+    "training_docs_link": "Guide des plans d’entraînement",
+    "training_1rm_link": "Estimation de la charge maximale",
+    "ai_step_1": "1 · Capturer",
+    "ai_step_2": "2 · Vérifier",
+    "ai_step_3": "3 · Discussion",
+    "ai_chip_apple": "Apple Foundation Models sur l’appareil (iOS 26+)",
+    "ai_chip_byok": "Votre clé pour OpenAI, Gemini, Claude, Mistral, Grok ou DeepSeek",
+    "ai_chip_local": "Ollama et services compatibles avec l’API OpenAI",
+    "ai_chip_review": "Vérification avant enregistrement",
+    "ai_assistant_docs_link": "Utiliser le chat",
+    "analytics_kicker": "Alimentation et statistiques",
+    "analytics_heading": "Comment évolue votre poids ?",
+    "analytics_intro": "Le poids varie d’un jour à l’autre. La courbe montre la tendance. Chaque semaine, vérifiez si votre objectif calorique correspond toujours à votre objectif de poids.",
+    "analytics_tdee_link": "Fonctionnement de l’estimation",
+    "recovery_kicker": "Récupération",
+    "recovery_heading": "Entre deux séances",
+    "recovery_copy": "Le schéma indique les muscles sollicités récemment. Connectez Apple Santé ou Health Connect pour consulter votre sommeil.",
+    "recovery_b1": "L’estimation tient compte de l’effort fourni à chaque série et du temps écoulé depuis.",
+    "recovery_b2": "Le graphique du sommeil indique les phases de sommeil et votre fréquence cardiaque nocturne.",
+    "recovery_b3": "Ces estimations servent à organiser vos séances et ne remplacent pas un diagnostic médical.",
+    "recovery_model_link": "Estimation de la récupération",
+    "sleep_model_link": "Calcul du score de sommeil",
+    "filter_group_label": "Filtrer les captures par catégorie",
+    "filter_all": "Tout (14)",
+    "filter_training": "Entraînement (3)",
+    "filter_ai": "IA et repas (5)",
+    "filter_health": "Santé (4)",
+    "filter_core": "Journal et données (2)",
+    "carousel_controls_label": "Contrôles du carrousel",
+    "carousel_prev": "Capture précédente",
+    "carousel_next": "Capture suivante",
+    "lightbox_close": "Fermer l’aperçu",
+    "lightbox_theme_toggle": "Basculer la capture claire/sombre",
+    "cat_core": "Journal & données",
+    "cat_training": "Entraînement",
+    "cat_ai": "IA et repas",
+    "cat_health": "Santé",
+    "slide_of": "{current} sur {total}",
+    "filter_announced": "{count} captures affichées",
+    "open_diary": "Agrandir le journal quotidien",
+    "open_training_plan": "Agrandir le plan d’entraînement",
+    "open_running_workout": "Agrandir la séance en direct",
+    "open_exercise_details": "Agrandir la fiche d’exercice",
+    "open_ai_meal_capture": "Agrandir le scanner IA",
+    "open_ai": "Agrandir la vérification de repas IA",
+    "open_ai_assistant": "Agrandir l’assistant IA",
+    "open_nutrition": "Agrandir la vue nutritionnelle",
+    "open_weekly_goal_review": "Agrandir la revue hebdomadaire",
+    "open_statistics_dashboard": "Agrandir le tableau des statistiques",
+    "open_recovery": "Agrandir le suivi de récupération",
+    "open_sleep_analysis": "Agrandir l’analyse du sommeil",
+    "open_measurements": "Agrandir les mensurations",
+    "open_data": "Agrandir le centre de données",
+    "shot_diary_alt": "Tableau de bord du journal quotidien Train Libre.",
+    "shot_training_plan_title": "Programme",
+    "shot_training_plan_copy": "Une semaine en push, pull et jambes",
+    "shot_training_plan_alt": "Plan d’entraînement hebdomadaire Push/Pull/Legs dans Train Libre.",
+    "shot_running_workout_alt": "Écran de séance en direct Train Libre avec séries, RPE et minuteur de repos.",
+    "shot_exercise_details_title": "Presse à pectoraux",
+    "shot_exercise_details_copy": "Muscles sollicités et records personnels",
+    "shot_exercise_details_alt": "Fiche d’exercice Train Libre avec carte musculaire et records personnels.",
+    "shot_ai_meal_capture_title": "Photos du repas",
+    "shot_ai_meal_capture_copy": "Un kebab sous deux angles",
+    "shot_ai_meal_capture_alt": "Caméra du scanner de repas IA Train Libre avec code-barres, micro et texte.",
+    "shot_ai_alt": "Vérification de repas IA Train Libre avec photo, calories, macros et ingrédients.",
+    "shot_ai_assistant_title": "Discussion avec l’IA",
+    "shot_ai_assistant_copy": "40 minutes avec deux haltères",
+    "shot_ai_assistant_alt": "Conversation avec l’assistant IA Train Libre proposant une séance aux haltères.",
+    "shot_nutrition_title": "Objectif de poids",
+    "shot_nutrition_copy": "Poids initial, actuel et visé",
+    "shot_nutrition_alt": "Vue nutritionnelle Train Libre avec progression d’objectif de poids.",
+    "shot_weekly_goal_review_title": "Bilan de la semaine",
+    "shot_weekly_goal_review_copy": "Évolution du poids et objectif calorique proposé",
+    "shot_weekly_goal_review_alt": "Revue hebdomadaire des objectifs nutritionnels dans Train Libre.",
+    "shot_statistics_dashboard_title": "Statistiques",
+    "shot_statistics_dashboard_copy": "Poids et calories sur un même graphique",
+    "shot_statistics_dashboard_alt": "Tableau des statistiques Train Libre avec volume et graphique corps-nutrition.",
+    "shot_recovery_title": "Récupération musculaire",
+    "shot_recovery_copy": "Estimation par groupe musculaire",
+    "shot_recovery_alt": "Carte thermique de récupération musculaire dans Train Libre.",
+    "shot_sleep_analysis_title": "Sommeil",
+    "shot_sleep_analysis_copy": "Phases de sommeil et pouls nocturne",
+    "shot_sleep_analysis_alt": "Analyse du sommeil Train Libre avec score de 82 et chronologie des phases.",
+    "shot_measurements_title": "Mesures",
+    "shot_measurements_copy": "Six mois de pesées",
+    "shot_measurements_alt": "Suivi du poids sur 6 mois dans Train Libre.",
+    "shot_data_title": "Sauvegardes",
+    "shot_data_copy": "Export chiffré et sauvegarde iCloud en option",
+    "shot_data_alt": "Centre de données Train Libre avec sauvegardes chiffrées et import JSON."
+  },
+  "it": {
+    "shot_running_workout_title": "Allenamento in corso",
+    "shot_running_workout_copy": "Serie, ripetizioni e pause",
+    "shot_ai_title": "Verifica degli ingredienti",
+    "shot_ai_copy": "Ingredienti, quantità e valori nutrizionali",
+
+    "nav_training": "Allenamento",
+    "nav_analytics": "Analisi",
+    "nav_recovery": "Recupero",
+    "nav_menu_open": "Apri menu di navigazione",
+    "nav_menu_close": "Chiudi menu di navigazione",
+    "nav_menu_title": "Navigazione",
+    "hero_trust_ads": "Nessuna pubblicità",
+    "hero_trust_account": "Senza registrazione",
+    "hero_trust_local": "Dati sul dispositivo",
+    "hero_trust_license": "GPL-3.0",
+    "hero_explore": "Vedi le schermate",
+    "hero_stage_hint": "Tocca una schermata per ingrandirla",
+    "training_kicker": "Allenamento",
+    "training_heading": "Che allenamento hai in programma oggi?",
+    "training_intro": "Avvia la seduta di oggi dal programma. Per ciascuno degli oltre 1.000 esercizi puoi vedere i muscoli coinvolti e i tuoi record anche offline.",
+    "training_docs_link": "Guida ai piani di allenamento",
+    "training_1rm_link": "Stima del massimale",
+    "ai_step_1": "1 · Acquisisci",
+    "ai_step_2": "2 · Verifica",
+    "ai_step_3": "3 · Chat",
+    "ai_chip_apple": "Apple Foundation Models sul dispositivo (iOS 26+)",
+    "ai_chip_byok": "La tua chiave per OpenAI, Gemini, Claude, Mistral, Grok o DeepSeek",
+    "ai_chip_local": "Ollama e servizi compatibili con le API di OpenAI",
+    "ai_chip_review": "Revisione prima del salvataggio",
+    "ai_assistant_docs_link": "Come funziona la chat",
+    "analytics_kicker": "Alimentazione e statistiche",
+    "analytics_heading": "Come cambia il tuo peso?",
+    "analytics_intro": "Il peso varia di giorno in giorno. Il grafico mostra la tendenza. Ogni settimana puoi controllare se le calorie previste sono ancora adatte al tuo obiettivo di peso.",
+    "analytics_tdee_link": "Come funziona la stima",
+    "recovery_kicker": "Recupero",
+    "recovery_heading": "Tra un allenamento e l’altro",
+    "recovery_copy": "La mappa mostra quali muscoli hai allenato di recente. Collega Apple Salute o Health Connect per analizzare il sonno.",
+    "recovery_b1": "La stima tiene conto dello sforzo di ogni serie e del tempo trascorso.",
+    "recovery_b2": "Il grafico mostra le fasi del sonno e la frequenza cardiaca notturna.",
+    "recovery_b3": "Le stime aiutano a pianificare gli allenamenti e non sostituiscono una diagnosi medica.",
+    "recovery_model_link": "Stima del recupero",
+    "sleep_model_link": "Calcolo del punteggio del sonno",
+    "filter_group_label": "Filtra gli screenshot per categoria",
+    "filter_all": "Tutti (14)",
+    "filter_training": "Allenamento (3)",
+    "filter_ai": "IA e pasti (5)",
+    "filter_health": "Salute (4)",
+    "filter_core": "Diario e dati (2)",
+    "carousel_controls_label": "Controlli carosello",
+    "carousel_prev": "Screenshot precedente",
+    "carousel_next": "Screenshot successivo",
+    "lightbox_close": "Chiudi anteprima",
+    "lightbox_theme_toggle": "Cambia screenshot chiaro/scuro",
+    "cat_core": "Diario e dati",
+    "cat_training": "Allenamento",
+    "cat_ai": "IA e pasti",
+    "cat_health": "Salute",
+    "slide_of": "{current} di {total}",
+    "filter_announced": "{count} screenshot visualizzati",
+    "open_diary": "Ingrandisci diario quotidiano",
+    "open_training_plan": "Ingrandisci piano di allenamento",
+    "open_running_workout": "Ingrandisci allenamento live",
+    "open_exercise_details": "Ingrandisci dettagli esercizio",
+    "open_ai_meal_capture": "Ingrandisci scanner pasti IA",
+    "open_ai": "Ingrandisci revisione pasti IA",
+    "open_ai_assistant": "Ingrandisci assistente IA",
+    "open_nutrition": "Ingrandisci panoramica nutrizionale",
+    "open_weekly_goal_review": "Ingrandisci revisione settimanale",
+    "open_statistics_dashboard": "Ingrandisci dashboard statistiche",
+    "open_recovery": "Ingrandisci recupero muscolare",
+    "open_sleep_analysis": "Ingrandisci analisi del sonno",
+    "open_measurements": "Ingrandisci misurazioni",
+    "open_data": "Ingrandisci Centro dati",
+    "shot_diary_alt": "Dashboard del diario quotidiano Train Libre.",
+    "shot_training_plan_title": "Programma",
+    "shot_training_plan_copy": "Una settimana di spinta, tirata e gambe",
+    "shot_training_plan_alt": "Piano settimanale Push/Pull/Legs in Train Libre.",
+    "shot_running_workout_alt": "Schermata di allenamento live Train Libre con serie, RPE e timer di recupero.",
+    "shot_exercise_details_title": "Chest press",
+    "shot_exercise_details_copy": "Muscoli coinvolti e record personali",
+    "shot_exercise_details_alt": "Dettagli esercizio Train Libre con mappa muscolare e record personali.",
+    "shot_ai_meal_capture_title": "Foto del pasto",
+    "shot_ai_meal_capture_copy": "Un kebab da due angolazioni",
+    "shot_ai_meal_capture_alt": "Fotocamera dello scanner pasti IA di Train Libre.",
+    "shot_ai_alt": "Revisione pasti IA di Train Libre con foto, calorie, macro e ingredienti.",
+    "shot_ai_assistant_title": "Chat con l’IA",
+    "shot_ai_assistant_copy": "40 minuti con due manubri",
+    "shot_ai_assistant_alt": "Conversazione con l’assistente IA di Train Libre.",
+    "shot_nutrition_title": "Obiettivo di peso",
+    "shot_nutrition_copy": "Peso iniziale, attuale e desiderato",
+    "shot_nutrition_alt": "Panoramica nutrizionale Train Libre con progresso obiettivo peso.",
+    "shot_weekly_goal_review_title": "Riepilogo settimanale",
+    "shot_weekly_goal_review_copy": "Andamento del peso e obiettivo calorico proposto",
+    "shot_weekly_goal_review_alt": "Revisione settimanale degli obiettivi nutrizionali in Train Libre.",
+    "shot_statistics_dashboard_title": "Statistiche",
+    "shot_statistics_dashboard_copy": "Peso e calorie nello stesso grafico",
+    "shot_statistics_dashboard_alt": "Dashboard statistiche di Train Libre con grafico corpo e nutrizione.",
+    "shot_recovery_title": "Recupero muscolare",
+    "shot_recovery_copy": "Stima per gruppo muscolare",
+    "shot_recovery_alt": "Heatmap di recupero muscolare in Train Libre.",
+    "shot_sleep_analysis_title": "Sonno",
+    "shot_sleep_analysis_copy": "Fasi del sonno e frequenza cardiaca notturna",
+    "shot_sleep_analysis_alt": "Analisi del sonno Train Libre con punteggio 82 e fasi del sonno.",
+    "shot_measurements_title": "Misurazioni",
+    "shot_measurements_copy": "Sei mesi di pesate",
+    "shot_measurements_alt": "Storico del peso su 6 mesi in Train Libre.",
+    "shot_data_title": "Backup",
+    "shot_data_copy": "Esportazione cifrata e backup iCloud facoltativo",
+    "shot_data_alt": "Centro dati Train Libre con backup cifrati e importazione JSON."
+  },
+  "ja": {
+    "shot_running_workout_title": "トレーニング中",
+    "shot_running_workout_copy": "セット数、回数、休憩時間",
+    "shot_ai_title": "食材の確認",
+    "shot_ai_copy": "推定した食材、分量、栄養価",
+
+    "nav_training": "トレーニング",
+    "nav_analytics": "分析",
+    "nav_recovery": "回復",
+    "nav_menu_open": "ナビゲーションメニューを開く",
+    "nav_menu_close": "ナビゲーションメニューを閉じる",
+    "nav_menu_title": "ナビゲーション",
+    "hero_trust_ads": "広告なし",
+    "hero_trust_account": "登録不要",
+    "hero_trust_local": "端末に保存",
+    "hero_trust_license": "GPL-3.0",
+    "hero_explore": "アプリ画面を見る",
+    "hero_stage_hint": "タップで拡大",
+    "training_kicker": "トレーニング",
+    "training_heading": "今日のメニューは？",
+    "training_intro": "プランから今日のトレーニングを開始できます。1,000種目以上の対象筋と自己ベストをオフラインでも確認できます。",
+    "training_docs_link": "トレーニングプランガイド",
+    "training_1rm_link": "最大挙上重量の推定方法",
+    "ai_step_1": "1 · キャプチャ",
+    "ai_step_2": "2 · 確認・編集",
+    "ai_step_3": "3 · チャット",
+    "ai_chip_apple": "端末上のApple Foundation Models（iOS 26以降）",
+    "ai_chip_byok": "OpenAI、Gemini、Claude、Mistral、Grok、DeepSeekのAPIキーに対応",
+    "ai_chip_local": "OllamaとOpenAI互換API",
+    "ai_chip_review": "保存前に確認",
+    "ai_assistant_docs_link": "チャットの使い方",
+    "analytics_kicker": "栄養と統計",
+    "analytics_heading": "体重はどう変わった？",
+    "analytics_intro": "日々の変動をならしたグラフで体重の傾向がわかります。週に一度、目標体重に合わせて摂取カロリーを見直せます。",
+    "analytics_tdee_link": "維持カロリー推定の仕組み",
+    "recovery_kicker": "回復",
+    "recovery_heading": "トレーニングの合間に",
+    "recovery_copy": "最近負荷がかかった筋肉を図で確認できます。AppleヘルスケアまたはHealth Connectと連携すると、睡眠も振り返れます。",
+    "recovery_b1": "各セットのきつさと経過時間から回復の目安を計算します。",
+    "recovery_b2": "睡眠のグラフには睡眠段階と夜間の心拍数が表示されます。",
+    "recovery_b3": "数値はトレーニングの目安であり、医学的な診断には使えません。",
+    "recovery_model_link": "回復の推定方法",
+    "sleep_model_link": "睡眠スコアの計算方法",
+    "filter_group_label": "カテゴリでスクリーンショットを絞り込む",
+    "filter_all": "すべて (14)",
+    "filter_training": "トレーニング (3)",
+    "filter_ai": "AIと食事 (5)",
+    "filter_health": "健康 (4)",
+    "filter_core": "日記とデータ (2)",
+    "carousel_controls_label": "カルーセル操作",
+    "carousel_prev": "前のスクリーンショット",
+    "carousel_next": "次のスクリーンショット",
+    "lightbox_close": "プレビューを閉じる",
+    "lightbox_theme_toggle": "ライト／ダーク表示を切り替え",
+    "cat_core": "記録・データ",
+    "cat_training": "トレーニング",
+    "cat_ai": "AIと食事",
+    "cat_health": "健康",
+    "slide_of": "{current} / {total}",
+    "filter_announced": "{count}件のスクリーンショットを表示中",
+    "open_diary": "デイリーダイアリーを拡大",
+    "open_training_plan": "トレーニングプランを拡大",
+    "open_running_workout": "ライブワークアウトを拡大",
+    "open_exercise_details": "種目詳細を拡大",
+    "open_ai_meal_capture": "AI食事スキャナーを拡大",
+    "open_ai": "AI食事レビューを拡大",
+    "open_ai_assistant": "AIアシスタントを拡大",
+    "open_nutrition": "栄養概要を拡大",
+    "open_weekly_goal_review": "週次目標レビューを拡大",
+    "open_statistics_dashboard": "統計ダッシュボードを拡大",
+    "open_recovery": "回復トラッカーを拡大",
+    "open_sleep_analysis": "睡眠分析を拡大",
+    "open_measurements": "身体測定を拡大",
+    "open_data": "データハブを拡大",
+    "shot_diary_alt": "Train Libreのデイリーダイアリー画面。",
+    "shot_training_plan_title": "トレーニングプラン",
+    "shot_training_plan_copy": "プッシュ、プル、脚に分けた1週間",
+    "shot_training_plan_alt": "Train Libreの週間トレーニングプラン画面。",
+    "shot_running_workout_alt": "Train Libreのライブワークアウト画面。",
+    "shot_exercise_details_title": "チェストプレス",
+    "shot_exercise_details_copy": "使う筋肉と自己ベスト",
+    "shot_exercise_details_alt": "Train Libreの種目詳細画面。",
+    "shot_ai_meal_capture_title": "食事の撮影",
+    "shot_ai_meal_capture_copy": "2方向から撮影したケバブ",
+    "shot_ai_meal_capture_alt": "Train LibreのAI食事スキャナーカメラ画面。",
+    "shot_ai_alt": "Train LibreのAI食事レビュー画面。",
+    "shot_ai_assistant_title": "AIとのチャット",
+    "shot_ai_assistant_copy": "ダンベル2個で40分のメニュー",
+    "shot_ai_assistant_alt": "Train LibreのAIアシスタント会話画面。",
+    "shot_nutrition_title": "目標体重",
+    "shot_nutrition_copy": "開始時、現在、目標の体重",
+    "shot_nutrition_alt": "Train Libreの栄養概要画面。",
+    "shot_weekly_goal_review_title": "週の振り返り",
+    "shot_weekly_goal_review_copy": "体重の推移と摂取カロリーの提案",
+    "shot_weekly_goal_review_alt": "Train Libreの週次目標レビュー画面。",
+    "shot_statistics_dashboard_title": "統計",
+    "shot_statistics_dashboard_copy": "体重と摂取カロリーの比較",
+    "shot_statistics_dashboard_alt": "Train Libreの統計ダッシュボード画面。",
+    "shot_recovery_title": "筋肉の回復",
+    "shot_recovery_copy": "筋肉ごとの回復の目安",
+    "shot_recovery_alt": "Train Libreの筋回復ヒートマップ画面。",
+    "shot_sleep_analysis_title": "睡眠",
+    "shot_sleep_analysis_copy": "睡眠段階と夜間の心拍数",
+    "shot_sleep_analysis_alt": "Train Libreの睡眠分析画面。",
+    "shot_measurements_title": "測定記録",
+    "shot_measurements_copy": "6か月間の体重の推移",
+    "shot_measurements_alt": "Train Libreの身体測定トレンド画面。",
+    "shot_data_title": "バックアップ",
+    "shot_data_copy": "暗号化した書き出しと任意のiCloudバックアップ",
+    "shot_data_alt": "Train Libreのデータハブ画面。"
+  }
+};
+  Object.entries(EXTRA_TRANSLATIONS).forEach(([lang, dict]) => {
+    if (TRANSLATIONS[lang]) Object.assign(TRANSLATIONS[lang], dict);
+  });
+
+  const SHOT_META = [
+    { id: "diary", category: "core", titleKey: "shot_diary_title", copyKey: "shot_diary_copy", altKey: "shot_diary_alt", catKey: "cat_core" },
+    { id: "training_plan", category: "training", titleKey: "shot_training_plan_title", copyKey: "shot_training_plan_copy", altKey: "shot_training_plan_alt", catKey: "cat_training" },
+    { id: "running_workout", category: "training", titleKey: "shot_running_workout_title", copyKey: "shot_running_workout_copy", altKey: "shot_running_workout_alt", catKey: "cat_training" },
+    { id: "exercise_details", category: "training", titleKey: "shot_exercise_details_title", copyKey: "shot_exercise_details_copy", altKey: "shot_exercise_details_alt", catKey: "cat_training" },
+    { id: "ai_meal_capture", category: "ai", titleKey: "shot_ai_meal_capture_title", copyKey: "shot_ai_meal_capture_copy", altKey: "shot_ai_meal_capture_alt", catKey: "cat_ai" },
+    { id: "ai", category: "ai", titleKey: "shot_ai_title", copyKey: "shot_ai_copy", altKey: "shot_ai_alt", catKey: "cat_ai" },
+    { id: "ai_assistant", category: "ai", titleKey: "shot_ai_assistant_title", copyKey: "shot_ai_assistant_copy", altKey: "shot_ai_assistant_alt", catKey: "cat_ai" },
+    { id: "nutrition", category: "ai", titleKey: "shot_nutrition_title", copyKey: "shot_nutrition_copy", altKey: "shot_nutrition_alt", catKey: "cat_ai" },
+    { id: "weekly_goal_review", category: "ai", titleKey: "shot_weekly_goal_review_title", copyKey: "shot_weekly_goal_review_copy", altKey: "shot_weekly_goal_review_alt", catKey: "cat_ai" },
+    { id: "statistics_dashboard", category: "health", titleKey: "shot_statistics_dashboard_title", copyKey: "shot_statistics_dashboard_copy", altKey: "shot_statistics_dashboard_alt", catKey: "cat_health" },
+    { id: "recovery", category: "health", titleKey: "shot_recovery_title", copyKey: "shot_recovery_copy", altKey: "shot_recovery_alt", catKey: "cat_health" },
+    { id: "sleep_analysis", category: "health", titleKey: "shot_sleep_analysis_title", copyKey: "shot_sleep_analysis_copy", altKey: "shot_sleep_analysis_alt", catKey: "cat_health" },
+    { id: "measurements", category: "health", titleKey: "shot_measurements_title", copyKey: "shot_measurements_copy", altKey: "shot_measurements_alt", catKey: "cat_health" },
+    { id: "data", category: "core", titleKey: "shot_data_title", copyKey: "shot_data_copy", altKey: "shot_data_alt", catKey: "cat_core" },
+  ];
+
+  const getLang = () => {
+    const stored = document.documentElement.getAttribute("lang") || localStorage.getItem("lang");
+    if (stored && TRANSLATIONS[stored]) return stored;
+    const nav = navigator.language || "en";
+    if (nav.startsWith("de")) return "de";
+    if (nav.startsWith("fr")) return "fr";
+    if (nav.startsWith("it")) return "it";
+    if (nav.startsWith("ja")) return "ja";
+    return "en";
+  };
+
+  const t = (key, vars = {}) => {
+    const lang = getLang();
+    let str = (TRANSLATIONS[lang] && TRANSLATIONS[lang][key]) || (TRANSLATIONS.en && TRANSLATIONS.en[key]) || key;
+    Object.entries(vars).forEach(([k, v]) => {
+      str = str.replaceAll(`{${k}}`, String(v));
+    });
+    return str;
+  };
+
+  const screenshotPath = (shotId) => {
+    const currentTheme = document.documentElement.getAttribute("data-theme") || "dark";
+    const langFolder = getLang() === "de" ? "de-DE" : "en-US";
+    return `assets/screenshots/iOS/${langFolder}/${currentTheme}/iOS_${currentTheme}_${shotId}.webp`;
+  };
+
+  let activeLightboxList = SHOT_META.map((s) => s.id);
+  let activeLightboxIndex = 0;
+
+  const renderLightbox = () => {
+    const dialog = document.getElementById("screenshot-lightbox");
+    if (!dialog) return;
+    const shotId = activeLightboxList[activeLightboxIndex];
+    const meta = SHOT_META.find((s) => s.id === shotId) || SHOT_META[0];
+    const img = document.getElementById("lightbox-img");
+    const title = document.getElementById("lightbox-title");
+    const desc = document.getElementById("lightbox-desc");
+    const counter = document.getElementById("lightbox-counter");
+    const cat = document.getElementById("lightbox-category");
+    if (img) {
+      img.setAttribute("data-screenshot", meta.id);
+      img.src = screenshotPath(meta.id);
+      img.alt = t(meta.altKey);
+    }
+    if (title) title.textContent = t(meta.titleKey);
+    if (desc) desc.textContent = t(meta.copyKey);
+    if (counter) counter.textContent = `${activeLightboxIndex + 1} / ${activeLightboxList.length}`;
+    if (cat) cat.textContent = t(meta.catKey);
+  };
+
   // Theme logic
   const updateScreenshots = () => {
-    const currentTheme = document.documentElement.getAttribute("data-theme") || "dark";
-    const currentLang = document.documentElement.getAttribute("lang") || localStorage.getItem("lang") || (navigator.language.startsWith("de") ? "de" : (navigator.language.startsWith("fr") ? "fr" : (navigator.language.startsWith("it") ? "it" : (navigator.language.startsWith("ja") ? "ja" : "en"))));
-    const langMap = {
-      de: "de-DE",
-      fr: "en-US",
-      it: "en-US",
-      ja: "en-US"
-    };
-    const langFolder = langMap[currentLang] || "en-US";
-
     document.querySelectorAll("img").forEach((img) => {
-      if (img.src.includes("assets/screenshots/iOS/")) {
-        const filenameMatch = img.src.match(/iOS_(dark|light)_(.+)$/);
-        if (filenameMatch) {
-          const baseName = filenameMatch[2]; // e.g. "diary.webp"
-          img.src = `assets/screenshots/iOS/${langFolder}/${currentTheme}/iOS_${currentTheme}_${baseName}`;
-        }
+      const shotId = img.getAttribute("data-screenshot");
+      if (shotId) {
+        img.src = screenshotPath(shotId);
+        return;
+      }
+      const rawSrc = img.getAttribute("src") || "";
+      if (rawSrc.includes("assets/screenshots/iOS/")) {
+        const match = rawSrc.match(/iOS_(?:dark|light)_(.+)\.webp$/);
+        if (match) img.src = screenshotPath(match[1]);
       }
     });
+    const lightbox = document.getElementById("screenshot-lightbox");
+    if (lightbox && lightbox.open) renderLightbox();
   };
 
   const updateTheme = (theme) => {
@@ -1229,60 +1813,249 @@
 
   const initTheme = () => {
     const themeToggle = document.getElementById("theme-toggle");
+    const lightboxToggle = document.getElementById("lightbox-theme-toggle");
     const currentTheme = localStorage.getItem("theme") || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
     updateTheme(currentTheme);
 
-    if (themeToggle) {
-      // Remove old listeners to avoid multiple attachments
-      const newToggle = themeToggle.cloneNode(true);
-      themeToggle.parentNode.replaceChild(newToggle, themeToggle);
+    const handleToggle = () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      updateTheme(next);
+    };
 
-      newToggle.addEventListener("click", () => {
-        const theme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        updateTheme(theme);
+    if (themeToggle) {
+      const fresh = themeToggle.cloneNode(true);
+      themeToggle.parentNode.replaceChild(fresh, themeToggle);
+      fresh.addEventListener("click", handleToggle);
+    }
+    if (lightboxToggle) {
+      lightboxToggle.addEventListener("click", handleToggle);
+    }
+  };
+
+  // Gallery / Carousel state
+  let currentFilter = "all";
+  let lastSettledSlideIndex = 0;
+
+  const getVisibleSlides = () => {
+    const track = document.getElementById("showcase-track");
+    if (!track) return [];
+    return Array.from(track.querySelectorAll(".showcase-phone")).filter((el) => !el.hidden);
+  };
+
+  const updateSlideLabels = () => {
+    const slides = getVisibleSlides();
+    const total = slides.length;
+    slides.forEach((slide, idx) => {
+      slide.setAttribute("aria-label", t("slide_of", { current: idx + 1, total }));
+    });
+  };
+
+  const getNearestSlideIndex = (track, slides) => {
+    if (!slides.length) return 0;
+    const trackLeft = track.scrollLeft;
+    let bestIdx = 0;
+    let bestDist = Infinity;
+    slides.forEach((slide, idx) => {
+      const dist = Math.abs(slide.offsetLeft - track.offsetLeft - trackLeft);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = idx;
+      }
+    });
+    return bestIdx;
+  };
+
+  const updateCarouselButtons = (announce = false) => {
+    const track = document.getElementById("showcase-track");
+    const prevBtn = document.getElementById("carousel-prev");
+    const nextBtn = document.getElementById("carousel-next");
+    const status = document.getElementById("carousel-status");
+    if (!track || !prevBtn || !nextBtn) return;
+
+    const slides = getVisibleSlides();
+    const atStart = track.scrollLeft <= 4;
+    const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    const idx = getNearestSlideIndex(track, slides);
+
+    const prevWasFocused = document.activeElement === prevBtn;
+    const nextWasFocused = document.activeElement === nextBtn;
+
+    prevBtn.disabled = atStart;
+    nextBtn.disabled = atEnd;
+
+    if (prevBtn.disabled && prevWasFocused && !nextBtn.disabled) nextBtn.focus();
+    if (nextBtn.disabled && nextWasFocused && !prevBtn.disabled) prevBtn.focus();
+
+    if (announce && status && slides.length && idx !== lastSettledSlideIndex) {
+      status.textContent = t("slide_of", { current: idx + 1, total: slides.length });
+    }
+    lastSettledSlideIndex = idx;
+  };
+
+  const initGallery = () => {
+    const track = document.getElementById("showcase-track");
+    const prevBtn = document.getElementById("carousel-prev");
+    const nextBtn = document.getElementById("carousel-next");
+    const filterButtons = document.querySelectorAll(".filter-pill");
+    const status = document.getElementById("carousel-status");
+    if (!track) return;
+
+    const scrollBehavior = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.getAttribute("data-filter") || "all";
+        currentFilter = filter;
+        filterButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        track.querySelectorAll(".showcase-phone").forEach((slide) => {
+          const cat = slide.getAttribute("data-category");
+          slide.hidden = !(filter === "all" || cat === filter);
+        });
+        updateSlideLabels();
+        lastSettledSlideIndex = 0;
+        track.scrollTo({ left: 0, behavior: scrollBehavior() });
+        updateCarouselButtons(false);
+        if (status) {
+          status.textContent = t("filter_announced", { count: getVisibleSlides().length });
+        }
+      });
+    });
+
+    const step = (dir) => {
+      const slides = getVisibleSlides();
+      if (!slides.length) return;
+      const cur = getNearestSlideIndex(track, slides);
+      const targetIdx = Math.max(0, Math.min(slides.length - 1, cur + dir));
+      const targetLeft = slides[targetIdx].offsetLeft - track.offsetLeft;
+      track.scrollTo({ left: targetLeft, behavior: scrollBehavior() });
+    };
+
+    if (prevBtn) prevBtn.addEventListener("click", () => step(-1));
+    if (nextBtn) nextBtn.addEventListener("click", () => step(1));
+
+    if ("onscrollend" in window) {
+      track.addEventListener("scrollend", () => updateCarouselButtons(true), { passive: true });
+    } else {
+      let timer;
+      track.addEventListener("scroll", () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => updateCarouselButtons(true), 120);
+      }, { passive: true });
+    }
+
+    window.addEventListener("resize", () => updateCarouselButtons(false), { passive: true });
+    updateSlideLabels();
+    updateCarouselButtons(false);
+  };
+
+  // Native <dialog> closedby fallback for browsers without native support (e.g. Safari)
+  const wireDialogClosedByFallback = (dialog) => {
+    if (!dialog || "closedBy" in HTMLDialogElement.prototype) return;
+    const isOutside = (e) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    dialog.addEventListener("pointerdown", (e) => {
+      pressedOutside = isOutside(e);
+    });
+    dialog.addEventListener("pointerup", (e) => {
+      if (pressedOutside && isOutside(e)) dialog.close();
+      pressedOutside = false;
+    });
+  };
+
+  const initDialogs = () => {
+    const mobileDialog = document.getElementById("mobile-nav-dialog");
+    const mobileToggle = document.getElementById("mobile-nav-toggle");
+    if (mobileDialog && mobileToggle) {
+      wireDialogClosedByFallback(mobileDialog);
+      mobileToggle.addEventListener("click", () => mobileDialog.showModal());
+      mobileDialog.addEventListener("close", () => { mobileDialog.returnValue = ""; });
+      mobileDialog.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => mobileDialog.close());
       });
     }
+
+    const lightbox = document.getElementById("screenshot-lightbox");
+    if (!lightbox) return;
+    wireDialogClosedByFallback(lightbox);
+    lightbox.addEventListener("close", () => { lightbox.returnValue = ""; });
+
+    const prevBtn = document.getElementById("lightbox-prev");
+    const nextBtn = document.getElementById("lightbox-next");
+    const navigate = (delta) => {
+      if (!activeLightboxList.length) return;
+      activeLightboxIndex = (activeLightboxIndex + delta + activeLightboxList.length) % activeLightboxList.length;
+      renderLightbox();
+    };
+    if (prevBtn) prevBtn.addEventListener("click", () => navigate(-1));
+    if (nextBtn) nextBtn.addEventListener("click", () => navigate(1));
+
+    lightbox.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        navigate(-1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        navigate(1);
+      }
+    });
+
+    document.querySelectorAll("[data-lightbox-open]").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const shotId = trigger.getAttribute("data-lightbox-open");
+        const inGallery = Boolean(trigger.closest("#showcase-track"));
+        if (inGallery && currentFilter !== "all") {
+          activeLightboxList = getVisibleSlides().map((el) => el.getAttribute("data-shot")).filter(Boolean);
+        } else {
+          activeLightboxList = SHOT_META.map((s) => s.id);
+        }
+        const idx = activeLightboxList.indexOf(shotId);
+        activeLightboxIndex = idx >= 0 ? idx : 0;
+        renderLightbox();
+        lightbox.showModal();
+      });
+    });
   };
 
   // Language logic
   const updateTranslations = (lang) => {
-    document.querySelectorAll("[data-i18n]").forEach(el => {
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
       const val = TRANSLATIONS[lang] ? TRANSLATIONS[lang][key] : null;
       if (val) {
-        // Use innerHTML if the content contains HTML tags
-        if (val.includes('<')) {
+        if (val.includes("<")) {
           el.innerHTML = val;
         } else {
           el.textContent = val;
         }
       }
     });
-    document.querySelectorAll("[data-i18n-alt]").forEach(el => {
+    document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
       const key = el.getAttribute("data-i18n-alt");
       const value = TRANSLATIONS[lang] ? TRANSLATIONS[lang][key] : null;
       if (value) el.setAttribute("alt", value);
     });
-    document.querySelectorAll("[data-i18n-aria-label]").forEach(el => {
+    document.querySelectorAll("[data-i18n-aria-label]").forEach((el) => {
       const key = el.getAttribute("data-i18n-aria-label");
       const value = TRANSLATIONS[lang] ? TRANSLATIONS[lang][key] : null;
       if (value) el.setAttribute("aria-label", value);
     });
     document.documentElement.setAttribute("lang", lang);
     updateScreenshots();
+    updateSlideLabels();
 
-    // Re-render KaTeX math elements after translation updates
     if (typeof renderMathInElement === "function") {
       renderMathInElement(document.body, {
         delimiters: [
-          { left: '$$', right: '$$', display: true },
-          { left: '$', right: '$', display: false }
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false }
         ],
         throwOnError: false
       });
     }
 
-    // Expose language change event to dynamic pages
     document.dispatchEvent(new CustomEvent("langChanged", { detail: { lang } }));
   };
 
@@ -1292,17 +2065,12 @@
     const menu = dropdown?.querySelector(".dropdown-menu");
     const items = dropdown?.querySelectorAll(".dropdown-item");
 
-    let currentLang = localStorage.getItem("lang") || (navigator.language.startsWith("de") ? "de" : (navigator.language.startsWith("fr") ? "fr" : (navigator.language.startsWith("it") ? "it" : (navigator.language.startsWith("ja") ? "ja" : "en"))));
+    let currentLang = getLang();
     updateTranslations(currentLang);
 
-    // Update active state in menu
     const updateActiveState = (lang) => {
-      items?.forEach(item => {
-        if (item.dataset.lang === lang) {
-          item.classList.add("is-active");
-        } else {
-          item.classList.remove("is-active");
-        }
+      items?.forEach((item) => {
+        item.classList.toggle("is-active", item.dataset.lang === lang);
       });
     };
 
@@ -1312,19 +2080,14 @@
       toggleBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         const isOpen = menu.classList.contains("is-open");
-        if (isOpen) {
-          menu.classList.remove("is-open");
-          toggleBtn.setAttribute("aria-expanded", "false");
-        } else {
-          menu.classList.add("is-open");
-          toggleBtn.setAttribute("aria-expanded", "true");
-        }
+        menu.classList.toggle("is-open", !isOpen);
+        toggleBtn.setAttribute("aria-expanded", String(!isOpen));
       });
 
-      items?.forEach(item => {
+      items?.forEach((item) => {
         item.addEventListener("click", () => {
           const lang = item.dataset.lang;
-          if (lang !== currentLang) {
+          if (lang && lang !== currentLang) {
             currentLang = lang;
             updateTranslations(currentLang);
             localStorage.setItem("lang", currentLang);
@@ -1342,32 +2105,27 @@
     }
   };
 
-  // Reveal logic (Now snappy/instant)
   const initReveal = () => {
-    const revealTargets = document.querySelectorAll(".reveal");
-    revealTargets.forEach((target) => target.classList.add("is-visible"));
+    document.querySelectorAll(".reveal").forEach((target) => target.classList.add("is-visible"));
   };
 
-  // Centralized dynamic links routing
   const initLinks = () => {
     document.querySelectorAll("[data-link]").forEach((el) => {
       const key = el.getAttribute("data-link");
       const url = APP_LINKS[key];
-      if (url) {
-        el.setAttribute("href", url);
-      }
+      if (url) el.setAttribute("href", url);
     });
   };
 
-  // Execution
   document.addEventListener("DOMContentLoaded", () => {
     initTheme();
     initLang();
+    initGallery();
+    initDialogs();
     initReveal();
     initLinks();
   });
 
-  // Early theme initialization to prevent flash
   const savedTheme = localStorage.getItem("theme") || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
   document.documentElement.setAttribute("data-theme", savedTheme);
 })();

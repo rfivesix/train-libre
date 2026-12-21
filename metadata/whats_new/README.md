@@ -23,6 +23,7 @@ One file per store locale:
 | `ja.md` | `ja` |
 | `es-ES.md` | `es` |
 | `nl-NL.md` | `nl` |
+| `sv-SE.md` | `sv` |
 
 ## Format
 

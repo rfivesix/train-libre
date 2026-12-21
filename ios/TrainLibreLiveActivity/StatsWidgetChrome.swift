@@ -109,9 +109,9 @@ struct StatsPalette {
 @available(iOS 18.0, *)
 extension View {
   /// Applies the frame, padding and background every statistics widget shares.
-  func statsWidgetContainer() -> some View {
+  func statsWidgetContainer(inset: CGFloat = StatsTheme.padding) -> some View {
     self
-      .padding(StatsTheme.padding)
+      .padding(inset)
       .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
       .containerBackground(.fill.tertiary, for: .widget)
   }

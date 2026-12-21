@@ -374,6 +374,19 @@ void main() {
         ),
       );
 
+      final earlier = await helper.getMuscleGroupAnalytics(
+        daysBack: 7,
+        startAt: now.subtract(const Duration(days: 14)),
+        endAt: now.subtract(const Duration(days: 7)),
+      );
+      expect(earlier['muscles'], isEmpty);
+      final included = await helper.getMuscleGroupAnalytics(
+        daysBack: 7,
+        startAt: now.subtract(const Duration(days: 1)),
+        endAt: now.add(const Duration(seconds: 1)),
+      );
+      expect(included['muscles'], isNotEmpty);
+
       final result = await helper.getMuscleGroupAnalytics(daysBack: 7);
 
       expect(result['muscles'], isNotEmpty);
@@ -1707,6 +1720,24 @@ void main() {
         expect(analytics['hasData'], isTrue);
         // Secondary exposure (0.3) with neutral missing-RIR effort (0.7).
         expect(muscles['back']!['lastEquivalentSets'], closeTo(0.21, 0.0001));
+      },
+    );
+
+    test(
+      'getRecoveryAnalytics shows fresh muscles without recent workouts',
+      () async {
+        final analytics = await helper.getRecoveryAnalytics();
+        expect(analytics['hasData'], isTrue);
+        expect(analytics['totals'], {
+          'recovering': 0,
+          'ready': 0,
+          'fresh': 13,
+          'tracked': 13,
+        });
+        expect(
+          _musclesByName(analytics).keys,
+          unorderedEquals(RecoveryDomainService.trackedMuscleGroups),
+        );
       },
     );
 

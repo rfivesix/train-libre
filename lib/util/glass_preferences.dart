@@ -22,44 +22,42 @@ class GlassPreferences {
   /// The full frost effect needs the premium Impeller renderer.
   final bool supportsFrost;
 
+  static bool get platformSupportsFrost =>
+      defaultTargetPlatform != TargetPlatform.android &&
+      ui.ImageFilter.isShaderFilterSupported;
+
   static GlassPreferences of(BuildContext context) {
     final service = context.watch<ThemeService?>();
     return GlassPreferences(
       blur: service?.glassBlur ?? ThemeService.defaultGlassBlur,
       opacity: service?.glassOpacity ?? ThemeService.defaultGlassOpacity,
-      supportsFrost:
-          defaultTargetPlatform != TargetPlatform.android &&
-          ui.ImageFilter.isShaderFilterSupported,
+      supportsFrost: platformSupportsFrost,
     );
   }
 
   Color tint(Color color) =>
       color.withValues(alpha: (color.a * opacity).clamp(0.0, 1.0));
 
-  // Opacity corresponding to the 50% slider midpoint where the iOS 27 preset
-  // is calibrated unmodified.
   static const double _calibratedPresetOpacity = 0.9;
 
   LiquidGlassSettings apply(LiquidGlassSettings base, {bool premium = false}) {
     final color = base.glassColor;
-    // Keep the library's calibrated material intact at the 50% midpoint.
-    // Its demo does not define presets for the intermediate levels:
-    // interpolate frost opacity around the supplied native-comparison value.
-    if (base.lensModel == GlassLensModel.paraxial && base.frost == 14) {
-      final level = ((opacity - 0.3) / 1.2).clamp(0.0, 1.0);
-      if ((level - 0.5).abs() < 0.000001) return base;
+    final level = ((opacity - 0.3) / 1.2).clamp(0.0, 1.0);
+    final dark = identical(base, LiquidGlassSettings.ios27Dark);
+    if (dark || identical(base, LiquidGlassSettings.ios27Light)) {
       if (premium && supportsFrost) {
-        final frostOpacity = level < 0.5
-            ? base.frostOpacity * (0.25 + 1.5 * level)
-            : base.frostOpacity +
-                  (0.98 - base.frostOpacity) * (level - 0.5) * 2;
+        // Match the falloff of background text in the iOS 27 Health tab bar.
+        // Leave the refracted copy sharp and fade it into a wider blur. Weight
+        // that blur towards the surface brightness to avoid text halos.
+        final clear = 1 - level;
         return base.copyWith(
-          frostOpacity: frostOpacity,
-          blur:
-              base.blur +
-              (blur - ThemeService.defaultGlassBlur).clamp(0.0, 2.0),
+          frost: base.frost + 5 * level * level,
+          frostOpacity: 1 - clear * (1 - 0.65 * level),
+          frostClamp: dark ? -0.36 - 0.09 * level : 0.21 + 0.19 * level,
+          frostWeight: dark ? 0.04 + 0.46 * clear * clear : 2 + 5 * level,
         );
       }
+      if ((level - 0.5).abs() < 0.000001) return base;
       return base.copyWith(
         blur:
             base.blur + (blur - ThemeService.defaultGlassBlur).clamp(0.0, 2.0),
@@ -75,7 +73,6 @@ class GlassPreferences {
     // spread too far into neighbouring parts of the backdrop.
     // Don't add a cloud to an indicator lens, whose base blur is deliberately 0.
     final hasSurface = premium && base.blur > 0 && color.a > 0;
-    final level = ((opacity - 0.3) / 1.2).clamp(0.0, 1.0);
     final tint = hasSurface && supportsFrost
         ? color
         : color.withValues(alpha: (color.a * opacity).clamp(0.0, 1.0));

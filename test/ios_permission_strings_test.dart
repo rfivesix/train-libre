@@ -12,6 +12,26 @@ void main() {
     'NSSpeechRecognitionUsageDescription',
   };
 
+  for (final locale in ['es', 'nl']) {
+    test(
+      'Runner bundles permission strings and shortcuts in $locale',
+      () async {
+        final path = '$locale.lproj/InfoPlist.strings';
+        final project = await File('ios/Runner.xcodeproj/project.pbxproj')
+            .readAsString();
+        expect(project, contains('path = $path;'));
+        final strings = await File('ios/Runner/$path').readAsString();
+        for (final key in {
+          ...permissionKeys,
+          'shortcut.addFood',
+          'shortcut.startWorkout',
+        }) {
+          expect(strings, contains('"$key" = "'));
+        }
+      },
+    );
+  }
+
   // Microphone and speech recognition were previously asserted to be absent.
   // Meal dictation now needs both, so they moved into [permissionKeys] and are
   // localized like every other usage string.

@@ -13,6 +13,7 @@ import '../../../../data/food_search_index.dart';
 import '../../../../config/app_data_sources.dart';
 import '../../domain/models/food_item.dart';
 import '../../domain/food_name_matching.dart';
+import '../../domain/food_relevance.dart';
 import '../../../../services/catalog_file_migration.dart';
 import '../../../../util/perf_debug_timer.dart';
 import '../../domain/use_cases/evaluate_food_source_use_case.dart';
@@ -75,6 +76,10 @@ class AiCatalogSearchSession {
 /// Provides methods for searching products, managing favorites, and retrieving
 /// base foods from the katalog.
 class ProductLocalDataSource {
+  static final Expando<bool> _knownSearchableByDb = Expando<bool>(
+    'has_searchable_products',
+  );
+
   final db.AppDatabase _dbInstance;
 
   ProductLocalDataSource(this._dbInstance);
@@ -83,6 +88,11 @@ class ProductLocalDataSource {
       DatabaseHelper.instance.productLocalDataSource;
 
   db.AppDatabase get dbInstance => _dbInstance;
+
+  /// Whether [hasSearchableProducts] has already confirmed products exist on
+  /// this database instance, avoiding a frame-1 placeholder flash.
+  bool get isKnownToHaveSearchableProducts =>
+      _knownSearchableByDb[_dbInstance] == true;
 
   AiCatalogSearchSession createAiSearchSession() =>
       AiCatalogSearchSession(this);
@@ -104,6 +114,7 @@ class ProductLocalDataSource {
     nameJa: food.nameJa,
     nameEs: food.nameEs,
     nameNl: food.nameNl,
+    nameSv: food.nameSv,
     brand: food.brand,
     calories: food.calories,
     protein: food.protein,
@@ -170,18 +181,8 @@ class ProductLocalDataSource {
 
   // --- MAPPING HELPERS ---
 
-  List<String>? _parseJsonList(String? json) {
-    if (json == null || json.isEmpty) return null;
-    if (json.startsWith('[') && json.endsWith(']')) {
-      return json
-          .substring(1, json.length - 1)
-          .split(',')
-          .map((e) => e.trim().replaceAll('"', '').replaceAll("'", ""))
-          .where((e) => e.isNotEmpty)
-          .toList();
-    }
-    return [json];
-  }
+  List<String>? _parseJsonList(String? json) =>
+      json == null || json.isEmpty ? null : FoodItem.parseTags(json);
 
   db.ProductsCompanion _mapModelToCompanion(FoodItem item) {
     return db.ProductsCompanion(
@@ -195,6 +196,7 @@ class ProductLocalDataSource {
       nameJa: Value(item.nameJa),
       nameEs: Value(item.nameEs),
       nameNl: Value(item.nameNl),
+      nameSv: Value(item.nameSv),
       brand: Value(item.brand),
       calories: Value(item.calories),
       protein: Value(item.protein),
@@ -219,7 +221,7 @@ class ProductLocalDataSource {
 
   String? _listToJson(List<String>? list) {
     if (list == null) return null;
-    return '[${list.map((e) => '"$e"').join(',')}]';
+    return jsonEncode(list);
   }
 
   String _sourceToString(FoodItemSource source) {
@@ -262,6 +264,7 @@ class ProductLocalDataSource {
       nameJa: overrideRow?.name ?? row.nameJa ?? row.name,
       nameEs: overrideRow?.name ?? row.nameEs ?? row.name,
       nameNl: overrideRow?.name ?? row.nameNl ?? row.name,
+      nameSv: overrideRow?.name ?? row.nameSv ?? row.name,
       brand: overrideRow?.brand ?? row.brand ?? '',
       calories: overrideRow?.calories ?? row.calories,
       protein: overrideRow?.protein ?? row.protein,
@@ -335,6 +338,7 @@ class ProductLocalDataSource {
       nameJa: row.productName,
       nameEs: row.productName,
       nameNl: row.productName,
+      nameSv: row.productName,
       brand: row.brand ?? '',
       calories: row.calories,
       protein: row.protein,
@@ -492,6 +496,7 @@ class ProductLocalDataSource {
           nameJa: prod.nameJa ?? item.nameJa,
           nameEs: prod.nameEs ?? item.nameEs,
           nameNl: prod.nameNl ?? item.nameNl,
+          nameSv: prod.nameSv ?? item.nameSv,
         );
       }
       result[row.localId] = item;
@@ -506,6 +511,79 @@ class ProductLocalDataSource {
     return result;
   }
 
+  /// Suggests foods for the selected meal and local time.
+  Future<List<FoodItem>> getRelevantProducts({
+    required DateTime target,
+    required String meal,
+    String? pairedWith,
+  }) async {
+    final dbInstance = await database;
+    final logs = dbInstance.nutritionLogs;
+    final today = DateTime.now();
+    final selected = DateTime(target.year, target.month, target.day);
+    final start = today.subtract(const Duration(days: 90));
+    final end = DateTime(today.year, today.month, today.day + 1);
+    final query = dbInstance.selectOnly(logs)
+      ..addColumns([logs.legacyBarcode, logs.consumedAt, logs.mealType])
+      ..where(
+        logs.deletedAt.isNull() &
+            logs.legacyBarcode.isNotNull() &
+            ((logs.consumedAt.isBiggerOrEqualValue(start) &
+                    logs.consumedAt.isSmallerThanValue(end)) |
+                (logs.consumedAt.isBiggerOrEqualValue(selected) &
+                    logs.consumedAt.isSmallerThanValue(
+                      DateTime(target.year, target.month, target.day + 1),
+                    ))),
+      )
+      ..orderBy([
+        OrderingTerm.desc(logs.consumedAt),
+        OrderingTerm.desc(logs.localId),
+      ]);
+    final history = await query
+        .map(
+          (row) => (
+            barcode: row.read(logs.legacyBarcode)!,
+            time: row.read(logs.consumedAt)!,
+            meal: row.read(logs.mealType)!,
+          ),
+        )
+        .get();
+    final ranked = rankFoods(
+      history,
+      target: target,
+      meal: meal,
+      pairedWith: pairedWith,
+    );
+    final keys = ranked
+        .where((r) => pairedWith == null || r.companion)
+        .map((r) => r.barcode)
+        .take(pairedWith == null ? 100 : 5)
+        .toList();
+    if (keys.isEmpty) return const [];
+    final products = await getProductsByBarcodes(keys);
+    final byCode = {for (final p in products) p.barcode: p};
+    return [for (final key in keys) ?byCode[key]];
+  }
+
+  Future<int?> lastPortion(String barcode) async {
+    final dbInstance = await database;
+    final logs = dbInstance.nutritionLogs;
+    final query = dbInstance.selectOnly(logs)
+      ..addColumns([logs.amount])
+      ..where(
+        logs.legacyBarcode.equals(barcode) &
+            logs.deletedAt.isNull() &
+            logs.amount.isBiggerThanValue(0),
+      )
+      ..orderBy([
+        OrderingTerm.desc(logs.consumedAt),
+        OrderingTerm.desc(logs.localId),
+      ])
+      ..limit(1);
+    final value = (await query.getSingleOrNull())?.read(logs.amount)?.round();
+    return value != null && value > 0 ? value : null;
+  }
+
   /// Retrieves recently used products based on the user's consumption history.
   Future<List<FoodItem>> getRecentProducts() async {
     final dbInstance = await database;
@@ -513,6 +591,7 @@ class ProductLocalDataSource {
     final maxDate = dbInstance.nutritionLogs.consumedAt.max();
     final query = dbInstance.selectOnly(dbInstance.nutritionLogs)
       ..addColumns([dbInstance.nutritionLogs.legacyBarcode, maxDate])
+      ..where(dbInstance.nutritionLogs.deletedAt.isNull())
       ..groupBy([dbInstance.nutritionLogs.legacyBarcode])
       ..orderBy([OrderingTerm(expression: maxDate, mode: OrderingMode.desc)])
       ..limit(100);
@@ -557,6 +636,7 @@ class ProductLocalDataSource {
         'name_ja': row.nameJa,
         'name_es': row.nameEs,
         'name_nl': row.nameNl,
+        'name_sv': row.nameSv,
         'emoji': row.emoji,
       };
     }).toList();
@@ -605,7 +685,11 @@ class ProductLocalDataSource {
           readsFrom: {_dbInstance.products},
         )
         .get();
-    return result.isNotEmpty;
+    final hasAny = result.isNotEmpty;
+    if (hasAny) {
+      _knownSearchableByDb[_dbInstance] = true;
+    }
+    return hasAny;
   }
 
   /// Manual search presents base, user and OFF sections, each with its own

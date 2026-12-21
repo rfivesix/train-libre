@@ -8,7 +8,7 @@ import '../../../generated/app_localizations.dart';
 import '../../../util/design_constants.dart';
 import '../../../widgets/common/common.dart';
 import '../../../widgets/common/global_app_bar.dart';
-import '../../../widgets/common/summary_card.dart';
+import '../../app/presentation/widgets/glass_bottom_menu.dart';
 import '../application/feedback_report_actions.dart';
 import '../data/adaptive_nutrition_diagnostics_provider.dart';
 import '../data/backup_restore_diagnostics_provider.dart';
@@ -18,6 +18,7 @@ import '../../../core/performance/jank_recorder.dart';
 import '../../../core/performance/performance_telemetry.dart';
 import '../domain/feedback_report_builder.dart';
 import '../domain/feedback_report_models.dart';
+import '../domain/feedback_report_properties.dart';
 
 import 'package:flutter_lucide/flutter_lucide.dart';
 
@@ -33,7 +34,8 @@ class FeedbackReportScreen extends StatefulWidget {
   State<FeedbackReportScreen> createState() => _FeedbackReportScreenState();
 }
 
-class _FeedbackReportScreenState extends State<FeedbackReportScreen> {
+class _FeedbackReportScreenState extends State<FeedbackReportScreen>
+    with WidgetsBindingObserver {
   late final FeedbackReportBuilder _reportBuilder;
   late final FeedbackReportActions _actions;
   final TextEditingController _noteController = TextEditingController();
@@ -48,13 +50,28 @@ class _FeedbackReportScreenState extends State<FeedbackReportScreen> {
   bool _isSaving = false;
   bool _isSharing = false;
   bool _isEmailing = false;
+  bool _isSendingDirect = false;
+  bool _telemetryEnabled = false;
+  bool _showPreview = false;
+  bool _previewGenerationFailed = false;
+  int _previewRevision = 0;
+  int _builtPreviewRevision = -1;
+  Locale? _previewLocale;
+  Timer? _previewDebounce;
+  Future<bool>? _previewFuture;
 
   String? _previewText;
   String? _savedFilePath;
+  Map<String, dynamic> _previewDiagnostics = {};
+  Map<String, dynamic> _previewReportProperties = {};
+  List<String> _previewSections = [];
+  String _previewNote = '';
+  bool _previewIncludesPerformance = false;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _reportBuilder =
         widget.reportBuilder ??
         FeedbackReportBuilder(
@@ -63,6 +80,7 @@ class _FeedbackReportScreenState extends State<FeedbackReportScreen> {
           performanceDiagnosticsProvider: PerformanceDiagnosticsProvider(),
         );
     _actions = widget.actions ?? FeedbackReportActions();
+    unawaited(_refreshTelemetryState());
     unawaited(
       TelemetryService.instance.trackScreenView(
         screenName: ScreenName.feedbackReport,
@@ -72,8 +90,32 @@ class _FeedbackReportScreenState extends State<FeedbackReportScreen> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _previewDebounce?.cancel();
     _noteController.dispose();
     super.dispose();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final locale = Localizations.localeOf(context);
+    if (_previewLocale != locale) {
+      _previewLocale = locale;
+      _invalidatePreview();
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) unawaited(_refreshTelemetryState());
+  }
+
+  Future<void> _refreshTelemetryState() async {
+    final enabled = await TelemetryService.instance.isOptedIn();
+    if (mounted && enabled != _telemetryEnabled) {
+      setState(() => _telemetryEnabled = enabled);
+    }
   }
 
   FeedbackReportLocalizedCopy _copy(AppLocalizations l10n) {
@@ -91,49 +133,106 @@ class _FeedbackReportScreenState extends State<FeedbackReportScreen> {
     );
   }
 
-  Future<void> _generatePreview() async {
-    if (_isGeneratingPreview) {
-      return;
-    }
-
+  Future<bool> _buildPreview() async {
     setState(() {
       _isGeneratingPreview = true;
+      _previewGenerationFailed = false;
     });
+
+    final revision = _previewRevision;
+    final note = _includeUserNote ? _noteController.text.trim() : '';
+    final sections = _activeIncludedSections;
+    final includePerformance = _includePerformanceDiagnostics;
 
     final l10n = AppLocalizations.of(context)!;
     final copy = _copy(l10n);
-    final report = await _reportBuilder.build(
-      options: FeedbackReportOptions(
-        includeAdaptiveNutritionDiagnostics: _includeAdaptiveDiagnostics,
-        includeBackupRestoreDiagnostics: _includeBackupRestoreDiagnostics,
-        includePerformanceDiagnostics: _includePerformanceDiagnostics,
-        includeUserNote: _includeUserNote,
-      ),
-      copy: copy,
-      userNote: _noteController.text,
-    );
+    try {
+      final report = await _reportBuilder.build(
+        options: FeedbackReportOptions(
+          includeAdaptiveNutritionDiagnostics: _includeAdaptiveDiagnostics,
+          includeBackupRestoreDiagnostics: _includeBackupRestoreDiagnostics,
+          includePerformanceDiagnostics: _includePerformanceDiagnostics,
+          includeUserNote: _includeUserNote,
+        ),
+        copy: copy,
+        userNote: note,
+      );
 
-    final previewText = FeedbackReportSerializer.toPlainText(
-      report: report,
-      copy: copy,
-    );
+      final previewText = FeedbackReportSerializer.toPlainText(
+        report: report,
+        copy: copy,
+      );
 
-    if (!mounted) {
-      return;
+      if (!mounted) {
+        return false;
+      }
+
+      setState(() {
+        _isGeneratingPreview = false;
+        if (revision != _previewRevision) return;
+        _builtPreviewRevision = revision;
+        _previewText = previewText;
+        _savedFilePath = null;
+        _previewSections = sections;
+        _previewNote = note;
+        _previewIncludesPerformance = includePerformance;
+        _previewReportProperties = FeedbackReportProperties.fromDocument(
+          report,
+        );
+        _previewDiagnostics = _buildDiagnosticsSummary(
+          report.sections
+              .where(
+                (section) => section.kind != FeedbackReportSectionKind.userNote,
+              )
+              .expand((section) => section.lines)
+              .join('\n'),
+        );
+      });
+      return true;
+    } catch (_) {
+      if (!mounted) return false;
+      setState(() {
+        _isGeneratingPreview = false;
+        _previewGenerationFailed = revision == _previewRevision;
+      });
+      return revision != _previewRevision;
     }
+  }
 
-    setState(() {
-      _isGeneratingPreview = false;
-      _previewText = previewText;
-      _savedFilePath = null;
+  Future<bool> _ensureCurrentPreview() async {
+    _previewDebounce?.cancel();
+    while (mounted && _builtPreviewRevision != _previewRevision) {
+      final future = _previewFuture ??= _buildPreview();
+      final success = await future;
+      if (identical(_previewFuture, future)) _previewFuture = null;
+      if (!success) return false;
+    }
+    return mounted && _previewText != null;
+  }
+
+  Future<bool> _ensurePreviewForAction() async {
+    final ready = await _ensureCurrentPreview();
+    if (!ready && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context)!.error)),
+      );
+    }
+    return ready;
+  }
+
+  void _invalidatePreview() {
+    _previewRevision++;
+    _savedFilePath = null;
+    _previewGenerationFailed = false;
+    _previewDebounce?.cancel();
+    _previewDebounce = Timer(const Duration(milliseconds: 250), () {
+      if (mounted) unawaited(_ensureCurrentPreview());
     });
   }
 
   Future<void> _copyReport() async {
-    final previewText = _previewText;
-    if (previewText == null || _isCopying) {
-      return;
-    }
+    if (_isCopying || !await _ensurePreviewForAction() || !mounted) return;
+    final previewText = _previewText!;
 
     setState(() => _isCopying = true);
     try {
@@ -162,10 +261,9 @@ class _FeedbackReportScreenState extends State<FeedbackReportScreen> {
   }
 
   Future<void> _saveReportFile() async {
-    final previewText = _previewText;
-    if (previewText == null || _isSaving) {
-      return;
-    }
+    if (_isSaving || !await _ensurePreviewForAction() || !mounted) return;
+    final previewText = _previewText!;
+    final revision = _builtPreviewRevision;
 
     setState(() => _isSaving = true);
     String? savedPath;
@@ -190,7 +288,9 @@ class _FeedbackReportScreenState extends State<FeedbackReportScreen> {
 
     _trackReportSubmission('saved_file');
     if (!mounted) return;
-    setState(() => _savedFilePath = savedPath);
+    if (revision == _previewRevision) {
+      setState(() => _savedFilePath = savedPath);
+    }
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -202,10 +302,8 @@ class _FeedbackReportScreenState extends State<FeedbackReportScreen> {
   }
 
   Future<void> _shareReport() async {
-    final previewText = _previewText;
-    if (previewText == null || _isSharing) {
-      return;
-    }
+    if (_isSharing || !await _ensurePreviewForAction() || !mounted) return;
+    final previewText = _previewText!;
 
     setState(() => _isSharing = true);
     final l10n = AppLocalizations.of(context)!;
@@ -242,13 +340,11 @@ class _FeedbackReportScreenState extends State<FeedbackReportScreen> {
   }
 
   Future<void> _openEmailDraft() async {
-    final previewText = _previewText;
-    if (previewText == null || _isEmailing) {
-      return;
-    }
+    if (_isEmailing || !await _ensurePreviewForAction() || !mounted) return;
+    final previewText = _previewText!;
 
     setState(() => _isEmailing = true);
-    final includeNote = _includeUserNote ? _noteController.text.trim() : null;
+    final includeNote = _previewNote;
     final l10n = AppLocalizations.of(context)!;
     var opened = false;
     try {
@@ -285,12 +381,12 @@ class _FeedbackReportScreenState extends State<FeedbackReportScreen> {
   ];
 
   /// Diagnostic keys whose values are body measurements or nutrition
-  /// quantities. They are never attached to the telemetry event.
+  /// quantities. They are excluded from ordinary share-action metadata.
   ///
   /// The report the user sends through email, share or file export still
   /// contains the full detail — those channels are under the user's own control
-  /// and go to the developer directly. The PostHog event only carries the
-  /// counters, confidence levels and state flags needed to reproduce a bug.
+  /// and go to the developer directly. The separately confirmed PostHog report
+  /// can contain the full preview; metadata for the other actions cannot.
   static bool _isSensitiveDiagnosticKey(String key) {
     // Pure counters keep their signal without revealing a measured value.
     if (key.endsWith('_count') || key.endsWith('_days')) return false;
@@ -307,9 +403,7 @@ class _FeedbackReportScreenState extends State<FeedbackReportScreen> {
   Map<String, dynamic> _buildDiagnosticsSummary(String? reportText) {
     if (reportText == null || reportText.isEmpty) return {};
     final summary = <String, dynamic>{};
-    // The free-text note is deliberately NOT included. It is unconstrained user
-    // input that can contain names, diagnoses or contact details; only its
-    // length is reported, via `userNoteLength`.
+    // Called with structured diagnostic sections only, never the note.
     final lines = reportText.split('\n');
     for (final rawLine in lines) {
       var line = rawLine.trim();
@@ -362,8 +456,8 @@ class _FeedbackReportScreenState extends State<FeedbackReportScreen> {
   }
 
   void _trackReportSubmission(String submissionMethod) {
-    final noteText = _noteController.text.trim();
-    final summary = _buildDiagnosticsSummary(_previewText);
+    final noteText = _previewNote;
+    final summary = Map<String, dynamic>.from(_previewDiagnostics);
 
     // Every submission says which platform it came from: the same screen can
     // be smooth on one and drop frames on the other.
@@ -374,6 +468,8 @@ class _FeedbackReportScreenState extends State<FeedbackReportScreen> {
         submissionMethod: submissionMethod,
         noteText: noteText,
         summary: summary,
+        sections: List.of(_previewSections),
+        includePerformance: _previewIncludesPerformance,
       ),
     );
   }
@@ -386,8 +482,10 @@ class _FeedbackReportScreenState extends State<FeedbackReportScreen> {
     required String submissionMethod,
     required String noteText,
     required Map<String, dynamic> summary,
+    required List<String> sections,
+    required bool includePerformance,
   }) async {
-    if (_includePerformanceDiagnostics) {
+    if (includePerformance) {
       try {
         summary.addAll(
           PerformanceTelemetry.feedbackProperties(
@@ -401,39 +499,110 @@ class _FeedbackReportScreenState extends State<FeedbackReportScreen> {
     }
 
     await TelemetryService.instance.trackFeedbackReportSubmitted(
-      includedSections: _activeIncludedSections,
-      hasUserNote: _includeUserNote && noteText.isNotEmpty,
-      userNoteLength: _includeUserNote ? noteText.length : 0,
+      includedSections: sections,
+      hasUserNote: noteText.isNotEmpty,
+      userNoteLength: noteText.length,
       submissionMethod: submissionMethod,
       diagnosticsSummary: summary,
     );
   }
 
-  Future<void> _sendAnonymousReportToPostHog() async {
-    final previewText = _previewText;
-    if (previewText == null) return;
+  Future<void> _sendReportToPostHog() async {
+    if (_isSendingDirect) return;
 
-    // Direct submission rides on the telemetry pipeline, which drops everything
-    // while the user is opted out. Reporting success in that case would claim a
-    // delivery that never happened, so check first and point at the channels
-    // that do work.
-    final canSubmit = await TelemetryService.instance.isOptedIn();
+    setState(() => _isSendingDirect = true);
+    try {
+      if (!await _ensurePreviewForAction() || !mounted) return;
+      final previewText = _previewText!;
+      final previewRevision = _previewRevision;
+      // Direct submission is available only while telemetry is opted in.
+      final canSubmit = await TelemetryService.instance.isOptedIn();
 
-    if (!mounted) return;
-    final l10n = AppLocalizations.of(context)!;
+      if (!mounted) return;
+      final l10n = AppLocalizations.of(context)!;
 
-    if (!canSubmit) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.feedbackReportDirectRequiresTelemetry)),
+      if (!canSubmit) {
+        setState(() => _telemetryEnabled = false);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(l10n.feedbackReportDirectRequiresTelemetry)),
+        );
+        return;
+      }
+
+      final approved = await showGlassBottomMenu<bool>(
+        context: context,
+        title: l10n.feedbackReportConfirmTitle,
+        contentBuilder: (ctx, close) => Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: DesignConstants.spacingS,
+              ),
+              child: Text(
+                l10n.feedbackReportConfirmBody,
+                textAlign: TextAlign.center,
+              ),
+            ),
+            const SizedBox(height: DesignConstants.spacingXL),
+            AppButton.primary(
+              key: const Key('feedback_report_confirm_send'),
+              label: l10n.feedbackReportConfirmSend,
+              onPressed: () => Navigator.of(ctx).pop(true),
+            ),
+            const SizedBox(height: DesignConstants.spacingS),
+            AppButton.secondary(
+              key: const Key('feedback_report_cancel_send'),
+              label: l10n.cancel,
+              onPressed: () => Navigator.of(ctx).pop(false),
+            ),
+          ],
+        ),
       );
-      return;
+      if (!mounted ||
+          approved != true ||
+          _previewRevision != previewRevision ||
+          _previewText != previewText) {
+        return;
+      }
+      final accepted = await TelemetryService.instance.sendFeedbackReport(
+        reportText: previewText,
+        includedSections: List.of(_previewSections),
+        userNoteLength: _previewNote.length,
+        reportProperties: Map.of(_previewReportProperties),
+      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).hideCurrentSnackBar();
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            accepted
+                ? l10n.feedbackReportDirectSent
+                : l10n.feedbackReportDirectFailed,
+          ),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _isSendingDirect = false);
     }
-
-    _trackReportSubmission('posthog_direct');
-
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(l10n.feedbackReportDirectSent)));
   }
+
+  Widget _sectionSwitch({
+    required Key key,
+    required String title,
+    required IconData icon,
+    required bool value,
+    required ValueChanged<bool> onChanged,
+  }) => AppSettingsRow.switchTile(
+    key: key,
+    title: title,
+    leading: Icon(icon, size: 24, color: Theme.of(context).colorScheme.primary),
+    value: value,
+    onChanged: (value) => setState(() {
+      onChanged(value);
+      _invalidatePreview();
+    }),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -456,156 +625,125 @@ class _FeedbackReportScreenState extends State<FeedbackReportScreen> {
           ),
           const SizedBox(height: DesignConstants.spacingXL),
           AppSectionHeader(title: l10n.feedbackReportOptionalNoteTitle),
-          SummaryCard(
-            child: Padding(
-              padding: const EdgeInsets.all(DesignConstants.spacingL),
-              child: TextField(
-                key: const Key('feedback_report_note_field'),
-                controller: _noteController,
-                minLines: 3,
-                maxLines: 6,
-                decoration: InputDecoration(
-                  labelText: l10n.feedbackReportOptionalNoteLabel,
-                  hintText: l10n.feedbackReportOptionalNoteHint,
-                  border: const OutlineInputBorder(),
-                ),
-              ),
+          TextField(
+            key: const Key('feedback_report_note_field'),
+            controller: _noteController,
+            onChanged: (_) => setState(_invalidatePreview),
+            minLines: 3,
+            maxLines: null,
+            decoration: InputDecoration(
+              labelText: l10n.feedbackReportOptionalNoteLabel,
+              hintText: l10n.feedbackReportOptionalNoteHint,
+              border: const OutlineInputBorder(),
             ),
           ),
           const SizedBox(height: DesignConstants.spacingXL),
           AppSectionHeader(title: l10n.feedbackReportIncludeSectionTitle),
-          SummaryCard(
-            child: Column(
-              children: [
-                PlatformAdaptiveSwitchListTile(
-                  key: const Key('feedback_report_toggle_adaptive'),
-                  secondary: const Icon(LucideIcons.activity),
-                  title: Text(
-                    l10n.feedbackReportIncludeAdaptiveNutrition,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  value: _includeAdaptiveDiagnostics,
-                  onChanged: (value) {
-                    setState(() => _includeAdaptiveDiagnostics = value);
-                  },
-                ),
-                const Divider(height: 1),
-                PlatformAdaptiveSwitchListTile(
-                  key: const Key('feedback_report_toggle_backup'),
-                  secondary: const Icon(LucideIcons.cloud_upload),
-                  title: Text(
-                    l10n.feedbackReportIncludeBackupRestore,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  value: _includeBackupRestoreDiagnostics,
-                  onChanged: (value) {
-                    setState(() => _includeBackupRestoreDiagnostics = value);
-                  },
-                ),
-                const Divider(height: 1),
-                PlatformAdaptiveSwitchListTile(
-                  key: const Key('feedback_report_toggle_performance'),
-                  secondary: const Icon(LucideIcons.gauge),
-                  title: Text(
-                    l10n.feedbackReportIncludePerformance,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  value: _includePerformanceDiagnostics,
-                  onChanged: (value) {
-                    setState(() => _includePerformanceDiagnostics = value);
-                  },
-                ),
-                const Divider(height: 1),
-                PlatformAdaptiveSwitchListTile(
-                  key: const Key('feedback_report_toggle_note'),
-                  secondary: const Icon(LucideIcons.sticky_note),
-                  title: Text(
-                    l10n.feedbackReportIncludeUserNote,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  value: _includeUserNote,
-                  onChanged: (value) {
-                    setState(() => _includeUserNote = value);
-                  },
-                ),
-              ],
-            ),
+          _sectionSwitch(
+            key: const Key('feedback_report_toggle_adaptive'),
+            title: l10n.feedbackReportIncludeAdaptiveNutrition,
+            icon: LucideIcons.activity,
+            value: _includeAdaptiveDiagnostics,
+            onChanged: (value) => _includeAdaptiveDiagnostics = value,
+          ),
+          _sectionSwitch(
+            key: const Key('feedback_report_toggle_backup'),
+            title: l10n.feedbackReportIncludeBackupRestore,
+            icon: LucideIcons.cloud_upload,
+            value: _includeBackupRestoreDiagnostics,
+            onChanged: (value) => _includeBackupRestoreDiagnostics = value,
+          ),
+          _sectionSwitch(
+            key: const Key('feedback_report_toggle_performance'),
+            title: l10n.feedbackReportIncludePerformance,
+            icon: LucideIcons.gauge,
+            value: _includePerformanceDiagnostics,
+            onChanged: (value) => _includePerformanceDiagnostics = value,
+          ),
+          _sectionSwitch(
+            key: const Key('feedback_report_toggle_note'),
+            title: l10n.feedbackReportIncludeUserNote,
+            icon: LucideIcons.sticky_note,
+            value: _includeUserNote,
+            onChanged: (value) => _includeUserNote = value,
           ),
           const SizedBox(height: DesignConstants.spacingL),
           SizedBox(
             width: double.infinity,
-            child: AppButton.primary(
+            child: AppButton.secondary(
               key: const Key('feedback_report_generate_preview_button'),
-              onPressed: _isGeneratingPreview ? null : _generatePreview,
-              label: l10n.feedbackReportGeneratePreview,
-              tooltip: l10n.feedbackReportGeneratePreview,
+              onPressed: () => setState(() => _showPreview = !_showPreview),
+              label: _showPreview
+                  ? l10n.feedbackReportHidePreview
+                  : l10n.feedbackReportGeneratePreview,
             ),
           ),
-          if (_previewText != null) ...[
-            const SizedBox(height: DesignConstants.spacingXL),
-            AppSectionHeader(title: l10n.feedbackReportPreviewTitle),
-            SummaryCard(
-              child: Padding(
-                padding: const EdgeInsets.all(DesignConstants.spacingL),
-                child: SizedBox(
-                  height: 280,
-                  child: SingleChildScrollView(
-                    child: SelectableText(
-                      _previewText!,
-                      key: const Key('feedback_report_preview_text'),
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
-                  ),
-                ),
-              ),
-            ),
+          if (_showPreview) ...[
             const SizedBox(height: DesignConstants.spacingL),
+            if (_previewGenerationFailed)
+              AppInfoRow(
+                title: l10n.feedbackReportPreviewTitle,
+                subtitle: l10n.error,
+              )
+            else if (_previewText == null ||
+                _builtPreviewRevision != _previewRevision ||
+                _isGeneratingPreview)
+              const Center(child: CircularProgressIndicator())
+            else
+              AppInfoRow(
+                key: const Key('feedback_report_preview_text'),
+                title: l10n.feedbackReportPreviewTitle,
+                subtitle: _previewText,
+              ),
+          ],
+          const SizedBox(height: DesignConstants.spacingL),
+          if (_telemetryEnabled) ...[
             SizedBox(
               width: double.infinity,
               child: AppButton.primary(
                 key: const Key('feedback_report_action_send_posthog'),
-                onPressed: _sendAnonymousReportToPostHog,
+                onPressed: _isSendingDirect ? null : _sendReportToPostHog,
                 label: l10n.feedbackReportDirectSend,
                 tooltip: l10n.feedbackReportDirectSend,
                 icon: LucideIcons.send,
               ),
             ),
             const SizedBox(height: DesignConstants.spacingM),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                AppButton.secondary(
-                  key: const Key('feedback_report_action_copy'),
-                  onPressed: _isCopying ? null : _copyReport,
-                  label: l10n.feedbackReportActionCopy,
-                  tooltip: l10n.feedbackReportActionCopy,
-                  icon: LucideIcons.copy,
-                ),
-                AppButton.secondary(
-                  key: const Key('feedback_report_action_save'),
-                  onPressed: _isSaving ? null : _saveReportFile,
-                  label: l10n.feedbackReportActionSave,
-                  tooltip: l10n.feedbackReportActionSave,
-                  icon: LucideIcons.download,
-                ),
-                AppButton.secondary(
-                  key: const Key('feedback_report_action_share'),
-                  onPressed: _isSharing ? null : _shareReport,
-                  label: l10n.feedbackReportActionShare,
-                  tooltip: l10n.feedbackReportActionShare,
-                  icon: DesignConstants.adaptiveShareIcon,
-                ),
-                AppButton.secondary(
-                  key: const Key('feedback_report_action_email'),
-                  onPressed: _isEmailing ? null : _openEmailDraft,
-                  label: l10n.feedbackReportActionEmail,
-                  tooltip: l10n.feedbackReportActionEmail,
-                  icon: LucideIcons.mail,
-                ),
-              ],
-            ),
           ],
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              AppButton.secondary(
+                key: const Key('feedback_report_action_copy'),
+                onPressed: _isCopying ? null : _copyReport,
+                label: l10n.feedbackReportActionCopy,
+                tooltip: l10n.feedbackReportActionCopy,
+                icon: LucideIcons.copy,
+              ),
+              AppButton.secondary(
+                key: const Key('feedback_report_action_save'),
+                onPressed: _isSaving ? null : _saveReportFile,
+                label: l10n.feedbackReportActionSave,
+                tooltip: l10n.feedbackReportActionSave,
+                icon: LucideIcons.download,
+              ),
+              AppButton.secondary(
+                key: const Key('feedback_report_action_share'),
+                onPressed: _isSharing ? null : _shareReport,
+                label: l10n.feedbackReportActionShare,
+                tooltip: l10n.feedbackReportActionShare,
+                icon: DesignConstants.adaptiveShareIcon,
+              ),
+              AppButton.secondary(
+                key: const Key('feedback_report_action_email'),
+                onPressed: _isEmailing ? null : _openEmailDraft,
+                label: l10n.feedbackReportActionEmail,
+                tooltip: l10n.feedbackReportActionEmail,
+                icon: LucideIcons.mail,
+              ),
+            ],
+          ),
         ],
       ),
     );

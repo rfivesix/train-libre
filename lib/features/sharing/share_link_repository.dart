@@ -9,15 +9,19 @@ import '../diary/data/sources/product_local_data_source.dart';
 import '../diary/domain/models/food_item.dart';
 import '../exercise_catalog/domain/models/exercise.dart';
 import '../workout/data/manual_training_plan_repository.dart';
+import '../workout/data/workout_exercise_matcher.dart';
 import '../workout/data/sources/workout_local_data_source.dart';
 import '../workout/domain/models/manual_training_plan.dart';
 import '../workout/domain/models/routine.dart';
 import '../workout/domain/models/set_template.dart';
 import '../workout/domain/models/set_log.dart';
+import '../workout/domain/parsers/rep_range_parser.dart';
 import 'share_link_codec.dart';
 
 class ShareLinkRepository {
-  const ShareLinkRepository();
+  const ShareLinkRepository({this.reviewExercises});
+
+  final ReviewWorkoutExercises? reviewExercises;
 
   Future<ShareLinkPayload> forRecipe(Map<String, dynamic> meal) async {
     final id = meal['id'] as int;
@@ -54,16 +58,19 @@ class ShareLinkRepository {
   /// Validates the payload before writing and imports under fresh local IDs.
   Future<void> import(ShareLinkPayload payload) async {
     payload = ShareLinkPayload.fromJson(payload.toJson());
+    // Resolve the entire file before opening the write transaction, including
+    // repeated exercises across plan days. Never wait for UI inside Drift.
+    final exercises = await _SharedExercises.resolve(payload, reviewExercises);
     await DatabaseHelper.instance.dbInstance.transaction(() async {
       switch (payload.type) {
         case 'routine':
-          await _importRoutine(payload);
+          await _importRoutine(payload, exercises: exercises);
         case 'plan':
-          await _importPlan(payload);
+          await _importPlan(payload, exercises: exercises);
         case 'recipe':
           await _importRecipe(payload);
         case 'workout':
-          await _importWorkout(payload);
+          await _importWorkout(payload, exercises);
         default:
           throw const FormatException('Unsupported share type');
       }
@@ -76,8 +83,21 @@ class ShareLinkRepository {
     if (payload.type != 'routine') {
       throw const FormatException('Expected a routine');
     }
+    final exercises = await _SharedExercises.resolve(payload, reviewExercises);
     return DatabaseHelper.instance.dbInstance.transaction(
-      () => _importRoutine(payload),
+      () => _importRoutine(payload, exercises: exercises),
+    );
+  }
+
+  /// Imports a plan as a new inactive local plan and returns its identity.
+  Future<String> importPlan(ShareLinkPayload payload) async {
+    payload = ShareLinkPayload.fromJson(payload.toJson());
+    if (payload.type != 'plan') {
+      throw const FormatException('Expected a training plan');
+    }
+    final exercises = await _SharedExercises.resolve(payload, reviewExercises);
+    return DatabaseHelper.instance.dbInstance.transaction(
+      () => _importPlan(payload, exercises: exercises),
     );
   }
 
@@ -108,6 +128,7 @@ class ShareLinkRepository {
     if (payload.type != 'routine') {
       throw const FormatException('Expected a routine');
     }
+    final exercises = await _SharedExercises.resolve(payload, reviewExercises);
     final database = DatabaseHelper.instance.dbInstance;
     await database.transaction(() async {
       final target = await (database.select(
@@ -117,7 +138,7 @@ class ShareLinkRepository {
 
       // Stage through the normal, validated importer so exercise matching,
       // set templates and metadata follow exactly the existing import rules.
-      final staged = await _importRoutine(payload);
+      final staged = await _importRoutine(payload, exercises: exercises);
       final stagedRow = await (database.select(
         database.routines,
       )..where((row) => row.localId.equals(staged.id!))).getSingle();
@@ -159,6 +180,7 @@ class ShareLinkRepository {
       throw const FormatException('Expected a training plan');
     }
     final kind = TrainingPlanKind.values.byName(payload.data['kind'] as String);
+    final exercises = await _SharedExercises.resolve(payload, reviewExercises);
     final database = DatabaseHelper.instance.dbInstance;
     return database.transaction(() async {
       final days = <TrainingPlanDay>[];
@@ -170,7 +192,7 @@ class ShareLinkRepository {
         final nested = ShareLinkPayload.fromJson(
           Map<String, dynamic>.from(raw as Map),
         );
-        final staged = await _importRoutine(nested);
+        final staged = await _importRoutine(nested, exercises: exercises);
         final snapshotExercises = staged.exercises.map((entry) {
           return {
             'exercise': entry.exercise.toMap(),
@@ -193,7 +215,10 @@ class ShareLinkRepository {
     });
   }
 
-  Future<Routine> _importRoutine(ShareLinkPayload payload) async {
+  Future<Routine> _importRoutine(
+    ShareLinkPayload payload, {
+    required _SharedExercises exercises,
+  }) async {
     final source = WorkoutLocalDataSource.instance;
     final rows = payload.data['exercises'] as List;
     final parsed = rows.map((raw) {
@@ -213,23 +238,24 @@ class ShareLinkRepository {
     for (final row in parsed) {
       final uuid = row['uuid'] as String?;
       final name = row['name'] as String;
-      Exercise? exercise = uuid == null
-          ? null
-          : await source.getExerciseByUuid(uuid);
-      exercise ??= await source.getExerciseByName(name);
-      exercise ??= await source.insertExercise(
-        Exercise.single(
-          languageCode: 'en',
-          name: name,
-          categoryName: row['category'] as String? ?? 'Strength',
-          primaryMuscles: (row['muscles'] as List?)?.cast<String>() ?? const [],
-          secondaryMuscles:
-              (row['secondaryMuscles'] as List?)?.cast<String>() ?? const [],
-          trackingType: row['tracking'] as String?,
-          loadMode: row['loadMode'] as String?,
-          primaryEquipment: row['equipment'] as String?,
-        ),
-      );
+      var exercise = exercises.find(uuid, name);
+      if (exercise == null) {
+        exercise = await source.insertExercise(
+          Exercise.single(
+            languageCode: 'en',
+            name: name,
+            categoryName: row['category'] as String? ?? 'Strength',
+            primaryMuscles:
+                (row['muscles'] as List?)?.cast<String>() ?? const [],
+            secondaryMuscles:
+                (row['secondaryMuscles'] as List?)?.cast<String>() ?? const [],
+            trackingType: row['tracking'] as String?,
+            loadMode: row['loadMode'] as String?,
+            primaryEquipment: row['equipment'] as String?,
+          ),
+        );
+        exercises.byName[name] = exercise;
+      }
       if (exercise.id == null) throw StateError('Exercise import failed');
       final entry = await source.addExerciseToRoutine(
         routine.id!,
@@ -241,14 +267,23 @@ class ShareLinkRepository {
       }
       final templates = (row['sets'] as List).map((raw) {
         final set = Map<String, dynamic>.from(raw as Map);
+        final rawReps = set['reps'] as String?;
+        final resolvedRange = resolveRepRange(
+          targetReps: rawReps,
+          targetRepMin: set['repMin'] as int?,
+          targetRepMax: set['repMax'] as int?,
+        );
+        final canonicalReps = resolvedRange != null
+            ? formatRepTarget(min: resolvedRange.min, max: resolvedRange.max)
+            : rawReps;
         return SetTemplate(
           setType: set['type'] as String? ?? 'normal',
-          targetReps: set['reps'] as String?,
+          targetReps: canonicalReps,
           targetWeight: (set['weight'] as num?)?.toDouble(),
           targetRir: (set['rir'] as num?)?.toInt(),
           targetRpe: (set['rpe'] as num?)?.toDouble(),
-          targetRepMin: set['repMin'] as int?,
-          targetRepMax: set['repMax'] as int?,
+          targetRepMin: resolvedRange?.min,
+          targetRepMax: resolvedRange?.max,
         );
       }).toList();
       await source.replaceSetTemplatesForExercise(entry.id!, templates);
@@ -269,9 +304,10 @@ class ShareLinkRepository {
     return (await source.getRoutineById(routine.id!))!;
   }
 
-  Future<void> _importPlan(
+  Future<String> _importPlan(
     ShareLinkPayload payload, {
     bool activate = false,
+    required _SharedExercises exercises,
   }) async {
     final kind = TrainingPlanKind.values.byName(payload.data['kind'] as String);
     final rows = payload.data['days'] as List;
@@ -297,12 +333,14 @@ class ShareLinkRepository {
       final key = jsonEncode(nested.toJson());
       var day = imported[key];
       if (day == null) {
-        day = await repository.dayFromRoutine(await _importRoutine(nested));
+        day = await repository.dayFromRoutine(
+          await _importRoutine(nested, exercises: exercises),
+        );
         imported[key] = day;
       }
       days.add(day);
     }
-    await repository.createPlan(
+    return repository.createPlan(
       name: payload.name,
       kind: kind,
       days: days,
@@ -401,7 +439,10 @@ class ShareLinkRepository {
     }
   }
 
-  Future<void> _importWorkout(ShareLinkPayload payload) async {
+  Future<void> _importWorkout(
+    ShareLinkPayload payload,
+    _SharedExercises exercises,
+  ) async {
     final database = DatabaseHelper.instance.dbInstance;
     final data = payload.data;
     final startedAt = DateTime.parse(data['start'] as String);
@@ -424,15 +465,13 @@ class ShareLinkRepository {
       final set = Map<String, dynamic>.from(raw as Map);
       final uuid = set['exercise_id'] as String?;
       final name = set['exercise_name'] as String;
-      final exercise =
-          (uuid == null ? null : await source.getExerciseByUuid(uuid)) ??
-          await source.getExerciseByName(name);
+      final exercise = exercises.find(uuid, name);
       set.remove('id');
       set.remove('workoutLogId');
       set.remove('exerciseId');
       set['workout_log_id'] = row.localId;
       set['exercise_id'] = exercise?.uuid;
-      await source.insertSetLog(SetLog.fromMap(set));
+      await source.insertSetLog(SetLog.fromMap(set), resolveByName: false);
     }
 
     final rawNotes = data['exercise_notes_by_block'];
@@ -456,5 +495,55 @@ class ShareLinkRepository {
         );
       }
     }
+  }
+}
+
+/// Explicit IDs are authoritative, even when two rows share a display name.
+/// Only rows without a locally resolvable ID participate in name review.
+class _SharedExercises {
+  final Map<String, Exercise> byId;
+  final Map<String, Exercise> byName;
+  _SharedExercises(this.byId, this.byName);
+
+  Exercise? find(String? id, String name) => byId[id] ?? byName[name];
+
+  static Iterable<(String?, String)> _references(
+    ShareLinkPayload payload,
+  ) sync* {
+    switch (payload.type) {
+      case 'plan':
+        for (final day in (payload.data['days'] as List).whereType<Map>()) {
+          yield* _references(
+            ShareLinkPayload.fromJson(Map<String, dynamic>.from(day)),
+          );
+        }
+      case 'routine':
+        for (final row in payload.data['exercises'] as List) {
+          yield (row['uuid'] as String?, row['name'] as String);
+        }
+      case 'workout':
+        for (final row in payload.data['sets'] as List) {
+          yield (row['exercise_id'] as String?, row['exercise_name'] as String);
+        }
+    }
+  }
+
+  static Future<_SharedExercises> resolve(
+    ShareLinkPayload payload,
+    ReviewWorkoutExercises? review,
+  ) async {
+    final refs = _references(payload).toSet();
+    if (refs.isEmpty) return _SharedExercises({}, {});
+    final source = WorkoutLocalDataSource.instance;
+    final byId = <String, Exercise>{};
+    for (final id in refs.map((r) => r.$1).nonNulls.toSet()) {
+      final exercise = await source.getExerciseByUuid(id);
+      if (exercise != null) byId[id] = exercise;
+    }
+    final matches = await WorkoutExerciseMatcher.match(await source.database, [
+      for (final (id, name) in refs)
+        if (!byId.containsKey(id)) name,
+    ]);
+    return _SharedExercises(byId, {...await matches.resolve(review)});
   }
 }

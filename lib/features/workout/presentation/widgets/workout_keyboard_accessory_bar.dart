@@ -77,30 +77,6 @@ class _WorkoutKeyboardAccessoryBarState
     if (height != _keyboardHeight) setState(() => _keyboardHeight = height);
   }
 
-  void _insertHyphen() {
-    final focusContext = FocusManager.instance.primaryFocus?.context;
-    final editable = focusContext
-        ?.findAncestorWidgetOfExactType<EditableText>();
-    if (editable == null ||
-        editable.keyboardType.index != TextInputType.number.index) {
-      return;
-    }
-
-    final controller = editable.controller;
-    final value = controller.value;
-    final selection = value.selection.isValid
-        ? value.selection
-        : TextSelection.collapsed(offset: value.text.length);
-    final start = selection.start;
-    final end = selection.end;
-    final text = value.text.replaceRange(start, end, '-');
-    controller.value = value.copyWith(
-      text: text,
-      selection: TextSelection.collapsed(offset: start + 1),
-      composing: TextRange.empty,
-    );
-  }
-
   bool _hasNextFocus() {
     final current = FocusManager.instance.primaryFocus;
     final currentContext = current?.context;
@@ -169,14 +145,6 @@ class _WorkoutKeyboardAccessoryBarState
               ),
               const SizedBox(width: 8),
             ],
-            _KeyboardGlassButton(
-              label: '-',
-              semanticLabel: l10n.workoutKeyboardInsertHyphen,
-              tooltip: l10n.workoutKeyboardInsertHyphen,
-              onPressed: _insertHyphen,
-              circular: true,
-            ),
-            const SizedBox(width: 8),
             if (_hasNextFocus()) ...[
               _KeyboardGlassButton(
                 label: '',
@@ -284,7 +252,7 @@ class _KeyboardGlassButton extends StatelessWidget {
       message: tooltip ?? semanticLabel ?? label,
       child: Semantics(
         button: true,
-        label: semanticLabel ?? (circular ? 'Insert hyphen' : label),
+        label: semanticLabel ?? label,
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () {

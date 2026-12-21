@@ -1,5 +1,12 @@
 # Third-party data notices
 
+## Website device frame
+
+The website shows Train Libre screenshots inside the Burgundy
+[iPhone 18 Pro frame by Hoverify](https://tryhoverify.com/tools/device-frames/iphone-18-pro/).
+The frame is copyright UnveelWorks Private Limited and is used under the
+[Hoverify Device Frames License](https://tryhoverify.com/tools/device-frames/license/).
+
 ## Bundled exercise catalog
 
 `assets/db/train_libre_training.db` is derived from

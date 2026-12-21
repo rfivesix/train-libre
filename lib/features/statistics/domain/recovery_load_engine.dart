@@ -106,12 +106,13 @@ class RecoveryMuscleLoadResult {
 }
 
 class RecoveryLoadAnalysis {
-  final bool hasData;
+  /// A completed analysis can show muscles even without recent sets.
+  /// Per-muscle dataConfidence still records the absence of training history.
+  bool get hasData => muscles.isNotEmpty;
   final String overallState;
   final List<RecoveryMuscleLoadResult> muscles;
 
   const RecoveryLoadAnalysis({
-    required this.hasData,
     required this.overallState,
     required this.muscles,
   });
@@ -131,18 +132,16 @@ class RecoveryLoadAnalysis {
 
     return {
       'hasData': hasData,
-      'overallState': hasData
-          ? overallState
-          : RecoveryDomainService.overallInsufficientData,
+      'overallState': overallState,
       'totals': {
-        RecoveryDomainService.stateRecovering: hasData ? recovering : 0,
-        RecoveryDomainService.stateReady: hasData ? ready : 0,
-        RecoveryDomainService.stateFresh: hasData ? fresh : 0,
-        'tracked': hasData ? muscles.length : 0,
+        RecoveryDomainService.stateRecovering: recovering,
+        RecoveryDomainService.stateReady: ready,
+        RecoveryDomainService.stateFresh: fresh,
+        'tracked': muscles.length,
       },
-      'muscles': hasData
-          ? muscles.map((muscle) => muscle.toMap()).toList(growable: false)
-          : <Map<String, dynamic>>[],
+      'muscles': muscles
+          .map((muscle) => muscle.toMap())
+          .toList(growable: false),
     };
   }
 }
@@ -215,14 +214,12 @@ class RecoveryLoadEngine {
       return a.readinessScore.compareTo(b.readinessScore);
     });
 
-    final hasData = sessionsByMuscle.isNotEmpty;
     final recovering = results
         .where(
           (result) => result.state == RecoveryDomainService.stateRecovering,
         )
         .length;
     return RecoveryLoadAnalysis(
-      hasData: hasData,
       overallState: RecoveryDomainService.overallState(
         totalTrackedMuscles: results.length,
         recoveringCount: recovering,

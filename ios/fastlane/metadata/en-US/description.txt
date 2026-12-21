@@ -1,10 +1,10 @@
 Train Libre is a private, open-source workout and nutrition tracker for people who want to stay in control of their data. It is offline-first: you can log workouts and meals without an account or an internet connection. Your data is stored securely on your device.
 
-Track workouts, meals, calories, bodyweight and recovery in one app, with optional Apple Health or Health Connect sync.
+Track workouts, meals, calories, bodyweight and recovery in one app, with optional Apple Health sync.
 
 WHY TRAIN LIBRE IS DIFFERENT:
 • Offline-first: Log workouts and meals without an account or internet connection. Your data stays on your device.
-• Privacy by design: No ads, ad trackers, session recording, user profiles or data selling. Optional usage statistics are off by default and never include health data.
+• Privacy by design: No ads, ad trackers, session recording, user profiles or data selling. Optional usage statistics are off by default. If enabled, they can include workout duration and counts of food and weight entries.
 • Structured strength training: Train for progressive overload and keep precise records, without gamification or social feeds.
 • Clear insights: Follow longer-term changes in your training, nutrition and recovery with straightforward analytics.
 
@@ -25,6 +25,7 @@ KEY FEATURES:
 
 2. NUTRITION AND ADAPTIVE GOALS
 • Track meals, calories, macronutrients, fluids, caffeine, creatine and custom supplements.
+• Log symptoms and sleep quality in your diary. Choose a schedule for each supplement and record when you take it.
 • Follow bodyweight and nutrition. Adaptive estimates help you understand your approximate energy needs.
 • Set your own daily targets. Recommendations only change your active goals when you choose to apply them.
 
@@ -33,7 +34,7 @@ KEY FEATURES:
 • Track personal records, total volume, consistency, body measurements and other statistics.
 
 4. HEALTH SYNC
-• Optionally sync calories and macronutrients with Apple Health or Health Connect.
+• Optionally sync calories and macronutrients with Apple Health.
 • With your permission, steps, sleep and heart rate can inform your local recovery tracking.
 
 DISCLAIMER:

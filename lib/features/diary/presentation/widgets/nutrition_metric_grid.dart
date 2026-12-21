@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../util/design_constants.dart';
 import '../../../../widgets/common/value_summary_card.dart';
+import '../../../../widgets/common/app_card_grid.dart';
 
 class NutritionMetricGrid extends StatelessWidget {
   final List<NutritionMetric> metrics;
@@ -50,27 +50,7 @@ class NutritionMetricGrid extends StatelessWidget {
       );
     }).toList();
 
-    final rows = <Widget>[];
-    for (var i = 0; i < cards.length; i += 2) {
-      rows.add(
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(child: cards[i]),
-              const SizedBox(width: DesignConstants.spacingS),
-              Expanded(
-                child: i + 1 < cards.length ? cards[i + 1] : const SizedBox(),
-              ),
-            ],
-          ),
-        ),
-      );
-      if (i + 2 < cards.length) {
-        rows.add(const SizedBox(height: DesignConstants.spacingS));
-      }
-    }
-    return Column(children: rows);
+    return AppCardGrid(children: cards);
   }
 }
 

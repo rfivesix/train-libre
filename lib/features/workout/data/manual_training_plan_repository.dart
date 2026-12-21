@@ -28,9 +28,23 @@ class ManualTrainingPlanRepository {
     b.day,
   ).difference(DateTime.utc(a.year, a.month, a.day)).inDays;
 
-  Future<List<db.TrainingPlan>> allPlans() => (_db.select(
-    _db.trainingPlans,
-  )..orderBy([(t) => drift.OrderingTerm.desc(t.createdAt)])).get();
+  Future<List<db.TrainingPlan>> allPlans() =>
+      (_db.select(_db.trainingPlans)
+            ..where((t) => t.deletedAt.isNull())
+            ..orderBy([(t) => drift.OrderingTerm.desc(t.createdAt)]))
+          .get();
+
+  Stream<void> watchDiaryChanges() => _db
+      .customSelect(
+        'SELECT 1',
+        readsFrom: {
+          _db.trainingPlans,
+          _db.trainingPlanActivations,
+          _db.workoutLogs,
+        },
+      )
+      .watch()
+      .map((_) {});
 
   Future<ManualTrainingPlan?> activePlan() async {
     final row = await (_db.select(
@@ -39,11 +53,16 @@ class ManualTrainingPlanRepository {
     return row == null ? null : loadPlan(row.id);
   }
 
-  Future<ManualTrainingPlan?> loadPlan(String planId) async {
+  Future<ManualTrainingPlan?> loadPlan(
+    String planId, {
+    bool includeDeleted = false,
+  }) async {
     final plan = await (_db.select(
       _db.trainingPlans,
     )..where((t) => t.id.equals(planId))).getSingleOrNull();
-    if (plan == null) return null;
+    if (plan == null || (!includeDeleted && plan.deletedAt != null)) {
+      return null;
+    }
     final revisions =
         await (_db.select(_db.trainingPlanRevisions)
               ..where((t) => t.planId.equals(planId))
@@ -295,6 +314,117 @@ class ManualTrainingPlanRepository {
     });
   }
 
+  Future<({List<db.Routine> exclusive, List<db.Routine> sharedWithOtherPlans})>
+  associatedRoutines(String planId) async {
+    final plan = await loadPlan(planId);
+    if (plan == null) {
+      return (exclusive: <db.Routine>[], sharedWithOtherPlans: <db.Routine>[]);
+    }
+    final uuids = <String>[];
+    final seen = <String>{};
+    for (final day in plan.days) {
+      final uuid = day.routineUuid;
+      if (uuid != null && seen.add(uuid)) {
+        uuids.add(uuid);
+      }
+    }
+    if (uuids.isEmpty) {
+      return (exclusive: <db.Routine>[], sharedWithOtherPlans: <db.Routine>[]);
+    }
+
+    final rows = await (_db.select(
+      _db.routines,
+    )..where((t) => t.id.isIn(uuids))).get();
+    final byUuid = {for (final row in rows) row.id: row};
+
+    final otherPlanRoutineIds = <String>{};
+    for (final other in await allPlans()) {
+      if (other.id == planId) continue;
+      final loaded = await loadPlan(other.id);
+      if (loaded == null) continue;
+      for (final day in loaded.days) {
+        if (day.routineUuid != null) {
+          otherPlanRoutineIds.add(day.routineUuid!);
+        }
+      }
+    }
+
+    final exclusive = <db.Routine>[];
+    final shared = <db.Routine>[];
+    for (final uuid in uuids) {
+      final routine = byUuid[uuid];
+      if (routine == null) continue;
+      if (otherPlanRoutineIds.contains(uuid)) {
+        shared.add(routine);
+      } else {
+        exclusive.add(routine);
+      }
+    }
+    return (exclusive: exclusive, sharedWithOtherPlans: shared);
+  }
+
+  Future<void> deletePlan(
+    String planId, {
+    Set<int> deleteRoutineLocalIds = const {},
+  }) async {
+    final deletedKind = await _db.transaction(() async {
+      final plan =
+          await (_db.select(_db.trainingPlans)
+                ..where((t) => t.id.equals(planId) & t.deletedAt.isNull()))
+              .getSingleOrNull();
+      if (plan == null) return null;
+      final today = _day(DateTime.now());
+      await (_db.update(
+        _db.trainingPlanActivations,
+      )..where((t) => t.planId.equals(planId) & t.endedOn.isNull())).write(
+        db.TrainingPlanActivationsCompanion(endedOn: drift.Value(today)),
+      );
+      await (_db.update(
+        _db.trainingPlans,
+      )..where((t) => t.id.equals(planId))).write(
+        db.TrainingPlansCompanion(
+          isActive: const drift.Value(false),
+          deletedAt: drift.Value(DateTime.now()),
+        ),
+      );
+      await (_db.delete(_db.curatedTemplateImports)..where(
+            (t) => t.entityType.equals('plan') & t.entityId.equals(planId),
+          ))
+          .go();
+
+      for (final localId in deleteRoutineLocalIds) {
+        final routine = await (_db.select(
+          _db.routines,
+        )..where((t) => t.localId.equals(localId))).getSingleOrNull();
+        if (routine == null) continue;
+        await _db.customStatement(
+          '''
+          UPDATE workout_logs
+          SET routine_id = NULL,
+              routine_name_snapshot = COALESCE(routine_name_snapshot, ?)
+          WHERE routine_id = ?
+          ''',
+          [routine.name, routine.id],
+        );
+        await (_db.delete(_db.curatedTemplateImports)..where(
+              (t) =>
+                  t.entityType.equals('routine') &
+                  t.entityId.equals(routine.id),
+            ))
+            .go();
+        await (_db.delete(
+          _db.routines,
+        )..where((t) => t.localId.equals(localId))).go();
+      }
+      return plan.kind;
+    });
+    if (deletedKind != null) {
+      unawaited(
+        TelemetryService.instance.trackTrainingPlanDeleted(kind: deletedKind),
+      );
+    }
+  }
+
   Future<List<db.TrainingPlanRevision>> revisions(String planId) =>
       (_db.select(_db.trainingPlanRevisions)
             ..where((t) => t.planId.equals(planId))
@@ -355,7 +485,7 @@ class ManualTrainingPlanRepository {
     DateTime first,
     DateTime last,
   ) async {
-    final plan = await loadPlan(planId);
+    final plan = await loadPlan(planId, includeDeleted: true);
     if (plan == null) return [];
     // Older app builds could leave an occurrence behind after deleting its
     // workout. Skips are the only valid occurrences without a workout link;
@@ -463,6 +593,43 @@ class ManualTrainingPlanRepository {
       );
     }
     return results;
+  }
+
+  /// Finds the plan that was followed on a civil date, including archived plans.
+  /// A recorded occurrence wins when plans were switched on the same day.
+  Future<(ManualTrainingPlan, PlannedCalendarDay, bool)?> diaryDay(
+    DateTime date,
+  ) async {
+    final day = _day(date);
+    final today = _day(DateTime.now());
+    final activations =
+        await (_db.select(_db.trainingPlanActivations)
+              ..where(
+                (t) =>
+                    t.startedOn.isSmallerOrEqualValue(day) &
+                    (t.endedOn.isNull() | t.endedOn.isBiggerOrEqualValue(day)),
+              )
+              ..orderBy([(t) => drift.OrderingTerm.desc(t.localId)]))
+            .get();
+    (ManualTrainingPlan, PlannedCalendarDay, bool)? candidate;
+    for (final activation in activations) {
+      final row = await (_db.select(
+        _db.trainingPlans,
+      )..where((t) => t.id.equals(activation.planId))).getSingleOrNull();
+      if (row == null) continue;
+      if (day.isAfter(today) && !row.isActive) continue;
+      final plan = await loadPlan(row.id, includeDeleted: true);
+      if (plan == null) continue;
+      final days = await calendar(row.id, day, day);
+      if (days.isEmpty) continue;
+      final calendarDay = days.single;
+      final recorded = calendarDay.workoutLogId != null;
+      if (day == today && !row.isActive && !recorded) continue;
+      final result = (plan, calendarDay, row.deletedAt != null);
+      if (recorded) return result;
+      candidate ??= result;
+    }
+    return candidate;
   }
 
   db.TrainingPlanRevision _revisionAt(

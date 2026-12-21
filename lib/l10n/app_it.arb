@@ -1,4 +1,63 @@
 {
+  "suppRemovedItems": "Integratori rimossi",
+  "suppRemove": "Rimuovi dai miei integratori",
+  "suppRemoved": "Rimosso dai miei integratori",
+  "suppRestore": "Aggiungi di nuovo",
+  "suppNotListedNote": "L’assenza di una sostanza dall’elenco non significa che sia consentita.",
+  "suppInformation": "Informazioni",
+  "suppFuture": "Futuro",
+  "suppExpired": "Scaduto",
+  "suppCurrent": "Attuale",
+  "suppExplorerTitle": "Aggiungi integratore",
+  "suppSearch": "Cerca integratori",
+  "suppFilters": "Filtri",
+  "suppCategory": "Categoria",
+  "suppAll": "Tutti",
+  "suppMyFilter": "I miei integratori",
+  "suppAdded": "Aggiunto",
+  "suppNotAdded": "Non aggiunto",
+  "suppAuthority": "Ente sportivo",
+  "suppSportStatus": "Stato in ambito sportivo",
+  "suppUnknown": "Sconosciuto",
+  "suppApply": "Applica",
+  "suppReset": "Reimposta",
+  "suppCreateCustom": "Crea integratore personalizzato",
+  "suppMySupplement": "Il mio integratore",
+  "suppAddMine": "Aggiungi",
+  "suppAbout": "Informazioni generali",
+  "suppEffects": "Effetti ed evidenze scientifiche",
+  "suppMedicalUse": "Uso medico",
+  "suppAmounts": "Quantità studiate",
+  "suppSafety": "Sicurezza",
+  "suppEvidence": "Qualità delle evidenze e fonti",
+  "suppLegal": "Regolamenti sportivi e stato giuridico",
+  "suppRelated": "Sostanze correlate",
+  "suppEvidenceCertainty": "Grado di certezza delle evidenze",
+  "suppPopulation": "Popolazione studiata",
+  "suppLastReviewed": "Ultima revisione",
+  "suppSourceList": "Fonti",
+  "suppOpenSource": "Apri fonte",
+  "suppReviewAi": "Generato dall’IA · Senza revisione umana",
+  "suppNoMedicalAdvice": "Solo a scopo informativo. Non sostituisce il parere medico.",
+  "suppLinkExisting": "Collega un integratore esistente",
+  "suppAlreadyLinked": "Questa voce del catalogo è già collegata.",
+  "suppNoCandidates": "Non ci sono integratori disponibili da collegare.",
+  "suppLinked": "Integratore collegato.",
+  "suppLinkError": "Impossibile collegare l’integratore.",
+  "suppNoResults": "Nessun risultato",
+  "suppCatalogError": "Impossibile aprire il catalogo.",
+  "suppNoValue": "Non impostato",
+  "suppOn": "Attivo",
+  "suppOff": "Disattivato",
+  "suppLastChecked": "Ultima verifica",
+  "suppEffective": "In vigore",
+  "suppConditions": "Condizioni",
+  "suppContentLanguage": "Lingua dei contenuti",
+  "suppAllSources": "Tutte le fonti",
+  "suppSourceUnavailable": "Dettagli della fonte non disponibili",
+  "suppOther": "Altre informazioni",
+  "suppFormulations": "Sostanze correlate",
+  "suppAddedAction": "Integratore aggiunto",
   "settingsWorkoutDisplay": "Visualizzazione allenamento",
   "settingsShowWorkoutE1rm": "Mostra il massimale stimato",
   "settingsShowWorkoutE1rmSubtitle": "Mostra il massimale stimato per serie e il confronto tra sessioni.",
@@ -43,11 +102,11 @@
   "mealtypeSnack": "Spuntino",
   "waterHeader": "Acqua e bevande",
   "openFoodFactsSource": "Dati da Open Food Facts",
-  "tabRecent": "Recente",
+  "tabRecent": "Rilevanza",
   "tabSearch": "Ricerca",
   "tabFavorites": "Preferiti",
   "fabCreateOwnFood": "Cibo personalizzato",
-  "recentEmptyState": "I tuoi prodotti alimentari usati di recente\napparirà qui.",
+  "recentEmptyState": "Qui vedrai gli alimenti pertinenti del diario.",
   "favoritesEmptyState": "Non hai ancora nessun preferito.\nContrassegna un alimento con l'icona del cuore per vederlo qui.",
   "searchInitialHint": "Inserisci un termine di ricerca.",
   "searchNoResults": "Nessun risultato trovato",
@@ -226,12 +285,30 @@
   "workoutImportTitle": "Importazione di allenamenti esterni",
   "workoutImportDescription": "Importa la cronologia dei tuoi allenamenti da un file di esportazione CSV o Excel.",
   "workoutImportPreviewSummary": "{workouts} allenamenti e {sets} serie sono pronti. {duplicates} allenamenti già presenti verranno ignorati.",
-  "@workoutImportPreviewSummary": { "placeholders": { "workouts": { "type": "int" }, "sets": { "type": "int" }, "duplicates": { "type": "int" } } },
+  "@workoutImportPreviewSummary": {
+    "placeholders": {
+      "workouts": {
+        "type": "int"
+      },
+      "sets": {
+        "type": "int"
+      },
+      "duplicates": {
+        "type": "int"
+      }
+    }
+  },
   "workoutImportHevyInstructions": "Rilevato export Hevy. Esportalo da Profilo > Impostazioni > Export & Import Data > Export Data > Export Workouts.",
   "workoutImportStrongInstructions": "Rilevato export Strong. In Impostazioni scegli Export Strong Data su iOS o Export Data su Android.",
   "workoutImportGenericInstructions": "Rilevato file CSV o Excel. Controlla l’unità di peso prima dell’importazione.",
   "workoutImportPreviewInvalidRows": "Verranno ignorate {count} righe senza una data valida.",
-  "@workoutImportPreviewInvalidRows": { "placeholders": { "count": { "type": "int" } } },
+  "@workoutImportPreviewInvalidRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "onboardingWorkoutImportHint": "Registri già gli allenamenti in un’altra app? Importa la cronologia al prossimo passaggio oppure in seguito da Impostazioni > Dati e backup.",
   "onboardingWorkoutImportTitle": "Vuoi portare con te la cronologia degli allenamenti?",
   "onboardingWorkoutImportDescription": "Importa la cronologia da Hevy, Strong o da un file CSV. Potrai controllare un’anteprima prima di aggiungere i dati.",
@@ -563,7 +640,7 @@
   "unit_kcal": "kcal",
   "delete_profile_picture_button": "Elimina l'immagine del profilo",
   "attribution_title": "Attribuzione",
-  "add_liquid_title": "Aggiungi fluido",
+  "add_liquid_title": "Registra bevanda",
   "add_button": "Aggiungere",
   "discard_button": "Scartare",
   "continue_workout_button": "Continuare",
@@ -656,7 +733,8 @@
   "performanceLogResetConfirm": "Azzera",
   "performanceLogResetDoneSnack": "Misurazioni azzerate.",
   "feedbackReportIncludeUserNote": "Nota per l'utente",
-  "feedbackReportGeneratePreview": "Genera anteprima",
+  "feedbackReportGeneratePreview": "Mostra anteprima",
+  "feedbackReportHidePreview": "Nascondi anteprima",
   "feedbackReportPreviewTitle": "Anteprima",
   "feedbackReportActionCopy": "Copia",
   "feedbackReportActionSave": "Salva",
@@ -873,10 +951,10 @@
   "snackbarAutoBackupSuccess": "Backup automatico completato.",
   "snackbarAutoBackupFailed": "Il backup automatico non è riuscito o è stato annullato.",
   "localDataDeletionCardTitle": "Dati dell'app locale",
-  "localDataDeletionCardDescription": "Rimuovi dati e impostazioni locali dell’app. Alcune copie possono rimanere.",
+  "localDataDeletionCardDescription": "Elimina voci, allegati, impostazioni e promemoria da questo dispositivo.",
   "deleteAllLocalAppData": "Elimina tutti i dati dell'app locale",
   "localDataDeletionConfirmTitle": "Eliminare tutti i dati dell'app locale?",
-  "localDataDeletionConfirmBody": "Il ripristino elimina molti dati e impostazioni locali. Alcuni allegati o configurazioni possono rimanere. Non elimina backup, esportazioni, dati nelle piattaforme sanitarie o presso fornitori esterni.",
+  "localDataDeletionConfirmBody": "Le voci locali, le foto, gli allegati, le impostazioni e le chiavi API salvate verranno eliminati definitivamente. I promemoria verranno annullati. I backup salvati, i file esportati e i dati presso piattaforme sanitarie o altri fornitori verranno conservati.",
   "localDataDeletionTypeDeleteLabel": "Digita CANCELLA per confermare",
   "localDataDeletionSuccessTitle": "Dati locali cancellati",
   "localDataDeletionSuccessBody": "Train Libre tornerà al suo stato di configurazione iniziale.",
@@ -998,20 +1076,44 @@
   "mealPreviewBasisLabel": "Modifica anteprima tramite",
   "mealTotalNutrientsLabel": "in totale",
   "mealTotalAmountHint": "Ricetta completa: {grams} g. Gli ingredienti vengono ridimensionati proporzionalmente.",
-  "@mealTotalAmountHint": {"placeholders": {"grams": {"type": "int"}}},
+  "@mealTotalAmountHint": {
+    "placeholders": {
+      "grams": {
+        "type": "int"
+      }
+    }
+  },
   "mealServingCountLabel": "Porzioni nella ricetta",
   "mealServingCountHint": "Numero di porzioni dell'intera ricetta.",
   "mealCookedWeightLabel": "Peso finale dopo la cottura",
   "mealCookedWeightHint": "Facoltativo: pesa la ricetta cotta per ridimensionare con precisione le porzioni in grammi.",
   "mealServingsSummary": "{count} porzioni",
-  "@mealServingsSummary": {"placeholders": {"count": {"type": "String"}}},
+  "@mealServingsSummary": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "mealCookedWeightSummary": "{weight} g cotti",
-  "@mealCookedWeightSummary": {"placeholders": {"weight": {"type": "String"}}},
+  "@mealCookedWeightSummary": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
   "mealPortionAmountLabel": "Porzioni consumate",
   "mealDecreasePortion": "Riduci di 0,5 porzioni",
   "mealIncreasePortion": "Aumenta di 0,5 porzioni",
   "mealPortionAmountHint": "Ricetta salvata: {count} porzioni",
-  "@mealPortionAmountHint": {"placeholders": {"count": {"type": "int"}}},
+  "@mealPortionAmountHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "mealDuplicate": "Duplica ricetta",
   "mealCopySuffix": "(copia)",
   "mealDeleteConfirmTitle": "Elimina ricetta",
@@ -1061,6 +1163,17 @@
   "appColorBrightnessLabel": "Luminosità",
   "appColorCancel": "Annulla",
   "appColorApply": "Applica",
+  "settingsAppIconSectionTitle": "Icona dell'app",
+  "settingsAppIconSyncTitle": "Sincronizza con il colore dell'app",
+  "settingsAppIconSyncSubtitle": "Abbina automaticamente l'icona al colore selezionato.",
+  "settingsAppIconChooseTitle": "Scegli icona dell'app",
+  "settingsAppIconPickerTitle": "Scegli icona dell'app",
+  "settingsAppIconDefaultBadge": "Predefinita",
+  "settingsAppIconSwitchFailed": "Impossibile aggiornare l'icona dell'app. Riprova.",
+  "appIconVariantWhite": "Bianco",
+  "appIconVariantRed": "Rosso",
+  "appIconVariantGold": "Oro",
+  "appIconVariantGray": "Grigio",
   "settingsFoodDbSectionTitle": "Banca dati alimentare",
   "settingsFoodDbRegionTitle": "Regione del database",
   "settingsFoodDbRegionSubtitle": "Seleziona la regione del catalogo prodotti Open Food Facts utilizzata.",
@@ -1080,6 +1193,7 @@
   "settingsFoodDbRegionNetherlands": "Paesi Bassi (NL)",
   "settingsFoodDbRegionSpain": "Spagna (ES)",
   "settingsFoodDbRegionAustralia": "Australia (AU)",
+  "settingsFoodDbRegionSweden": "Svezia (SE)",
   "settingsColorfulMacroBadgesTitle": "Distintivi macro colorati",
   "settingsColorfulMacroBadgesSubtitle": "Utilizza anche il design del badge con codice colore della verifica AI nel diario.",
   "settingsFoodDbRegionUnitedKingdom": "Regno Unito (UK)",
@@ -1193,6 +1307,9 @@
   "aiSaveKey": "Salva chiave",
   "aiTestConnection": "Test",
   "aiTestSuccess": "Connessione riuscita!",
+  "aiStoredKeyHint": "Salvata. Lascia vuoto per mantenerla.",
+  "foodOftenPaired": "Spesso con",
+  "foodViewSuggestion": "Vedi",
   "aiKeySaved": "Chiave API salvata in modo sicuro.",
   "aiPrivacySection": "Privacy AI",
   "aiPrivacyDisclosure": "Le funzioni IA possono inviare testo, immagini e contesto al modello utilizzato. La chat può passare a un altro fornitore configurato. L’accesso ai dati salvati richiede un’autorizzazione, salvo approvazione automatica attiva. Consulta i termini del fornitore; le chiavi API usano l’archivio protetto della piattaforma.",
@@ -1222,7 +1339,13 @@
   "aiReviewReplaceItem": "Sostituisci l'articolo",
   "aiReviewSaveToDiary": "Salva nel diario",
   "aiReviewTokensUsed": "{count} token",
-  "@aiReviewTokensUsed": {"placeholders": {"count": {"type": "int"}}},
+  "@aiReviewTokensUsed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "aiReviewTokensPending": "aggiornamento…",
   "aiReviewTokensUnknown": "Utilizzo IA: non disponibile",
   "aiReviewPreliminaryNutrition": "Valori nutrizionali provvisori – verifica in corso.",
@@ -1422,9 +1545,6 @@
   "metricsMuscleReadiness": "Prontezza muscolare",
   "recoveryTrackerTitle": "Monitoraggio del recupero",
   "recoveryTrackerComingSoon": "Prontezza muscolare e affaticamento (disponibile a breve)",
-  "recoveryOverallMostlyRecovered": "Per lo più recuperato",
-  "recoveryOverallMixed": "Stato di recupero misto",
-  "recoveryOverallSeveralRecovering": "Diversi gruppi muscolari ancora in recupero",
   "recoveryOverallInsufficientData": "Dati insufficienti per informazioni dettagliate sul recupero",
   "recoveryHubCountsSummary": "In recupero: {recovering} Pronto: {ready} Fresco: {fresh}",
   "@recoveryHubCountsSummary": {
@@ -1447,9 +1567,21 @@
   "recoveryStateFresh": "Fresco",
   "recoveryStateUnknown": "Sconosciuto",
   "recoveryReadyInHours": "Pronto tra circa {hours} h",
-  "@recoveryReadyInHours": {"placeholders": {"hours": {"type": "int"}}},
+  "@recoveryReadyInHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
   "recoveryFreshInHours": "Completamente recuperato tra circa {hours} h",
-  "@recoveryFreshInHours": {"placeholders": {"hours": {"type": "int"}}},
+  "@recoveryFreshInHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
   "recoveryStillRecovering": "Ancora in recupero",
   "recoveryReadyForNormalTraining": "Pronto per un allenamento normale",
   "recoveryFreshForFullTraining": "Fresco · pronto per un carico completo",
@@ -1467,13 +1599,46 @@
   "recoveryDetailForecast": "Previsione",
   "recoveryDetailRirData": "Dati RPE",
   "recoveryCompactHours": "≈ {hours} h",
-  "@recoveryCompactHours": {"placeholders": {"hours": {"type": "int"}}},
+  "@recoveryCompactHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
   "recoverySessionLoadAndAge": "{load} unità di carico · {hours} h fa",
-  "@recoverySessionLoadAndAge": {"placeholders": {"load": {"type": "String"}, "hours": {"type": "int"}}},
+  "@recoverySessionLoadAndAge": {
+    "placeholders": {
+      "load": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
   "recoveryLastSessionDetails": "Ultima sessione: {load} unità di carico · {hours} h fa",
-  "@recoveryLastSessionDetails": {"placeholders": {"load": {"type": "String"}, "hours": {"type": "int"}}},
+  "@recoveryLastSessionDetails": {
+    "placeholders": {
+      "load": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
   "recoveryRirCoverage": "RPE registrato per {covered} serie su {total}",
-  "@recoveryRirCoverage": {"placeholders": {"covered": {"type": "int"}, "total": {"type": "int"}}},
+  "@recoveryRirCoverage": {
+    "placeholders": {
+      "covered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "recoveryLastLoadedHours": "Ultimo caricamento significativo: {hours} h fa",
   "@recoveryLastLoadedHours": {
     "placeholders": {
@@ -1565,12 +1730,24 @@
   "statisticsAveragePerLoggedDay": "Media per giorno registrato",
   "statisticsMicronutrientsLoggedDays": "giorni registrati",
   "statisticsMicronutrientsNutrientCoverage": "Valore registrato in {count} giorni",
-  "@statisticsMicronutrientsNutrientCoverage": {"placeholders": {"count": {"type": "int"}}},
+  "@statisticsMicronutrientsNutrientCoverage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "diaryMicronutrientsAction": "Vedi i micronutrienti di questo giorno",
   "statisticsWaterDailyAverage": "Media giornaliera",
   "statisticsWaterNoData": "Nessuna bevanda registrata",
   "statisticsWaterGoalProgress": "{percent}% dell’obiettivo giornaliero",
-  "@statisticsWaterGoalProgress": {"placeholders": {"percent": {"type": "int"}}},
+  "@statisticsWaterGoalProgress": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "statisticsActivityCategory": "Attività",
   "statisticsPinnedEmptyHint": "Aggiungi qui sotto le statistiche da visualizzare.",
   "statisticsAllDataTitle": "Tutti i dati",
@@ -1632,7 +1809,9 @@
   "analyticsLastWeeks": "Ultime {weeks} settimane",
   "@analyticsLastWeeks": {
     "placeholders": {
-      "weeks": { "type": "int" }
+      "weeks": {
+        "type": "int"
+      }
     }
   },
   "analyticsMuscleGroups": "Gruppi muscolari",
@@ -1740,12 +1919,30 @@
   "analyticsUnclassified": "Non classificato",
   "analyticsPatternOther": "Altro",
   "analyticsAverageWorkingSetsPerWeek": "Ø {value} serie di lavoro a settimana",
-  "@analyticsAverageWorkingSetsPerWeek": {"placeholders": {"value": {"type": "String"}}},
+  "@analyticsAverageWorkingSetsPerWeek": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "analyticsFrequencyWorkingSetFooter": "La frequenza conta i giorni con almeno una serie di lavoro per quel muscolo.",
   "analyticsAverageFrequencyPerWeek": "Frequenza media: {value} / sett.",
-  "@analyticsAverageFrequencyPerWeek": {"placeholders": {"value": {"type": "String"}}},
+  "@analyticsAverageFrequencyPerWeek": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "analyticsTotalWorkingSets": "{value} serie di lavoro",
-  "@analyticsTotalWorkingSets": {"placeholders": {"value": {"type": "String"}}},
+  "@analyticsTotalWorkingSets": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
   "analyticsEquivalentSetsExplainer": "I set hard equivalenti utilizzano la ponderazione primaria x1.0 e secondaria x0.3. La frequenza conta solo i giorni che raggiungono >= 1,0 set equivalenti.",
   "analyticsWeeklySetsByMuscle": "Ø Serie settimanali per muscolo",
   "analyticsFrequencyByMuscle": "Frequenza per muscolo",
@@ -2397,13 +2594,31 @@
   "healthSettingsStepUnavailable": "I dati dei passi non sono disponibili",
   "healthSettingsSyncPulse": "Sincronizza il battito",
   "healthSettingsPulseSyncResult": "{count} misurazioni del battito lette nell’ultimo anno",
-  "@healthSettingsPulseSyncResult": {"placeholders": {"count": {"type": "int"}}},
+  "@healthSettingsPulseSyncResult": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "healthSettingsSyncSteps": "Sincronizza i passi",
   "healthSettingsSyncExport": "Esporta ora",
   "healthSettingsStepsSyncResult": "Aggiornati {count} segmenti di passi",
-  "@healthSettingsStepsSyncResult": {"placeholders": {"count": {"type": "int"}}},
+  "@healthSettingsStepsSyncResult": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "healthSettingsSleepSyncResult": "Importate {count} sessioni di sonno",
-  "@healthSettingsSleepSyncResult": {"placeholders": {"count": {"type": "int"}}},
+  "@healthSettingsSleepSyncResult": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "settingsStepsSubtitle": "Monitoraggio, policy di origine e fornitori",
   "settingsSleepSubtitle": "Importazione, autorizzazioni e stato di sospensione",
   "settingsPulseSubtitle": "Attiva l'analisi del polso e l'accesso alla frequenza cardiaca",
@@ -2486,7 +2701,16 @@
   "healthConnectWeightImportUnavailable": "Health Connect non è disponibile",
   "healthConnectWeightImportNow": "Importa ora",
   "healthConnectWeightImportResult": "{imported} importati, {updated} aggiornati",
-  "@healthConnectWeightImportResult": {"placeholders": {"imported": {"type": "int"}, "updated": {"type": "int"}}},
+  "@healthConnectWeightImportResult": {
+    "placeholders": {
+      "imported": {
+        "type": "int"
+      },
+      "updated": {
+        "type": "int"
+      }
+    }
+  },
   "settingsBaseFoodLanguageTitle": "Lingua di visualizzazione cibo",
   "settingsBaseFoodLanguageSubtitle": "Scegli la lingua per i nomi degli alimenti di base.",
   "settingsBaseFoodLanguageFollowApp": "Segui la lingua dell'applicazione",
@@ -2497,6 +2721,7 @@
   "settingsBaseFoodLanguageJapanese": "Giapponese",
   "settingsBaseFoodLanguageSpanish": "Spagnolo",
   "settingsBaseFoodLanguageDutch": "Olandese",
+  "settingsBaseFoodLanguageSwedish": "Svedese",
   "aiModelLabel": "Modello",
   "aiModelListFallbackTitle": "Viene mostrato l'elenco di modelli integrato",
   "aiModelListRetry": "Ricarica i modelli",
@@ -2597,6 +2822,7 @@
   "licensing_info": "Informazioni sulla licenza",
   "project_website": "Sito web del progetto",
   "github_repository": "Repository GitHub",
+  "appleHealthOnboardingPermissions": "Scegli le funzioni che desideri. Salute di Apple richiederà le autorizzazioni necessarie in una sola volta. I dati importati possono essere inclusi nei backup o condivisi con l’IA quando la usi. Puoi modificare l’accesso nelle impostazioni del dispositivo.",
   "health_permission_dialog_title": "Dati sanitari e privacy",
   "health_permission_dialog_body": "Train Libre usa i passi per le statistiche giornaliere e settimanali. I dati importati possono essere inclusi nei backup o condivisi con l’IA quando usi tale funzione. Gestisci l’accesso ai dati sanitari nelle impostazioni del dispositivo.",
   "health_permission_continue": "Continuare",
@@ -2772,6 +2998,7 @@
   "pinnedExerciseNoteDescription": "Precompilata ogni volta che registri questo esercizio.",
   "pinnedRoutineNoteTitle": "Nota routine fissata",
   "pinnedRoutineNoteDescription": "Precompilata solo per questo esercizio in questa routine.",
+  "workoutExerciseNotesLimit": "Le note per questo esercizio sono troppo lunghe. Accorcia una nota e riprova.",
   "workoutExerciseNoteTitle": "Nota allenamento",
   "workoutExerciseNoteDescription": "Si applica solo a questo esercizio in questo allenamento.",
   "deleteNoteTooltip": "Elimina nota",
@@ -3255,7 +3482,6 @@
   "progressionPolicy": "Progressione delle serie",
   "progressionToggleEnabled": "Progressione automatica attiva",
   "progressionToggleDisabled": "Progressione automatica disattivata",
-  "workoutKeyboardInsertHyphen": "Inserisci il segno meno",
   "workoutKeyboardNextField": "Vai al campo successivo",
   "workoutKeyboardClose": "Chiudi la tastiera",
   "progressionSetOutcome": "Valuta la serie come",
@@ -3384,7 +3610,16 @@
   "reviewStatusTargetReached": "Obiettivo raggiunto",
   "reviewStatusTargetDateNeedsReview": "Data obiettivo da rivedere",
   "reviewOverallSummary": "Andamento complessivo: {overall}. Ultimi 7 giorni: {momentum}.",
-  "@reviewOverallSummary": {"placeholders": {"overall": {"type": "String"}, "momentum": {"type": "String"}}},
+  "@reviewOverallSummary": {
+    "placeholders": {
+      "overall": {
+        "type": "String"
+      },
+      "momentum": {
+        "type": "String"
+      }
+    }
+  },
   "reviewMomentumMatchingPlan": "in linea con il piano",
   "reviewMomentumCatchingUp": "stai recuperando",
   "reviewMomentumFallingBehind": "stai perdendo altro terreno",
@@ -3408,9 +3643,27 @@
   "weeklyReviewCaloriesCurrent": "Attuale",
   "weeklyReviewCaloriesRecommended": "Consigliato",
   "weeklyReviewCaloriesChange": "{change} kcal al giorno",
-  "@weeklyReviewCaloriesChange": {"placeholders": {"change": {"type": "String"}}},
+  "@weeklyReviewCaloriesChange": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
   "weeklyReviewCaloriesComparison": "{current} → {recommended} kcal al giorno ({change})",
-  "@weeklyReviewCaloriesComparison": {"placeholders": {"current": {"type": "String"}, "recommended": {"type": "String"}, "change": {"type": "String"}}},
+  "@weeklyReviewCaloriesComparison": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "recommended": {
+        "type": "String"
+      },
+      "change": {
+        "type": "String"
+      }
+    }
+  },
   "weeklyReviewWeightProgressTitle": "Progressi verso l’obiettivo di peso",
   "weeklyReviewWeightPlannedLabel": "Previsto a oggi",
   "weeklyReviewWeightTrendLabel": "Andamento recente",
@@ -3447,13 +3700,28 @@
   "weeklyReviewApplyTargetsAction": "Applica obiettivi",
   "weeklyReviewDateExtensionTitle": "Data obiettivo posticipata",
   "weeklyReviewDateExtensionContent": "Il ritmo necessario per mantenere la data attuale non è fisiologicamente sicuro. Il tuo ritmo è stato limitato a {rate} e la data obiettivo è stata spostata al {date}.",
-  "@weeklyReviewDateExtensionContent": {"placeholders": {"rate": {"type": "String"}, "date": {"type": "String"}}},
+  "@weeklyReviewDateExtensionContent": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "weeklyReviewRateTitle": "Ritmo settimanale",
   "weeklyReviewDateTitle": "Data obiettivo",
   "weeklyReviewRateNoChange": "Invariato",
   "weeklyReviewDateOnTrack": "In tabella",
   "weeklyReviewDateDaysChange": "{days} giorni",
-  "@weeklyReviewDateDaysChange": {"placeholders": {"days": {"type": "String"}}},
+  "@weeklyReviewDateDaysChange": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
   "weeklyReviewPlanUpdatedSnack": "Obiettivi giornalieri e traiettoria aggiornati con successo.",
   "reviewActionAdjustTrajectory": "Adatta obiettivo e traiettoria",
   "reviewActionKeepCurrent": "Mantieni l’obiettivo e aggiorna gli obiettivi giornalieri",
@@ -3471,9 +3739,27 @@
   "adjustGoalAcceptRecommendationAndUpdatePlan": "Accetta il consiglio e aggiorna il piano",
   "adjustGoalRecommendedTitle": "Modifica consigliata",
   "adjustGoalRecommendedPlan": "Mantieni un ritmo realistico e sposta la data obiettivo al {date} ({rate}).",
-  "@adjustGoalRecommendedPlan": {"placeholders": {"date": {"type": "String"}, "rate": {"type": "String"}}},
+  "@adjustGoalRecommendedPlan": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
   "adjustGoalRecommendedKeepDatePlan": "Mantieni la data obiettivo del {date} e adegua il ritmo a {rate}.",
-  "@adjustGoalRecommendedKeepDatePlan": {"placeholders": {"date": {"type": "String"}, "rate": {"type": "String"}}},
+  "@adjustGoalRecommendedKeepDatePlan": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
   "adjustGoalSelectRecommendedPlan": "Seleziona consiglio",
   "adjustGoalConfirmButton": "Applica",
   "adjustGoalTargetWeightLabel": "Peso obiettivo",
@@ -3561,7 +3847,7 @@
   "goalNotifyPrivacyBody": "Le notifiche relative a obiettivi e revisioni vengono elaborate localmente e possono includere dettagli utili su obiettivo, peso o calorie. Gestisci anteprime nella schermata di blocco e orari silenziosi nelle impostazioni del sistema operativo.",
   "goalNotificationSettingsSubtitle": "Notifiche locali per bilanci e date obiettivo",
   "notificationSettingsTitle": "Notifiche",
-  "notificationSettingsSubtitle": "Promemoria per allenamenti, obiettivi e revisioni",
+  "notificationSettingsSubtitle": "Allenamenti, diario e obiettivi",
   "notificationExactAlarmTitle": "Consenti timer precisi",
   "notificationExactAlarmSubtitle": "Consenti sveglie e promemoria nelle impostazioni Android per riprodurre il suono di pausa in orario in background.",
   "notificationLiveWorkoutSectionTitle": "Allenamento in corso",
@@ -3577,14 +3863,32 @@
   "workoutPlanNotifyNoActivePlan": "I promemoria si attivano quando è attivo un piano di allenamento.",
   "notificationPermissionDenied": "Le notifiche sono disattivate nelle impostazioni di sistema.",
   "notificationPrivacyTitle": "Locale e sotto il tuo controllo",
-  "notificationPrivacyBody": "Questi promemoria sono programmati localmente. Gestisci anteprime e orari silenziosi nelle impostazioni del sistema operativo.",
+  "notificationPrivacyBody": "I promemoria sono programmati sul dispositivo e aggiornati quando apri l’app o modifichi il diario.",
   "workoutPlanReminderTitle": "Il tuo allenamento è pianificato",
   "workoutPlanReminderBody": "{routineName} è il prossimo allenamento di {planName}.",
-  "@workoutPlanReminderBody": {"placeholders": {"routineName": {"type": "String"}, "planName": {"type": "String"}}},
+  "@workoutPlanReminderBody": {
+    "placeholders": {
+      "routineName": {
+        "type": "String"
+      },
+      "planName": {
+        "type": "String"
+      }
+    }
+  },
   "weeklyGoalReviewNotificationTitle": "Bilancio settimanale pronto",
   "weeklyGoalReviewNotificationBody": "La nuova analisi a 7 giorni è disponibile nell'hub Nutrizione.",
   "weeklyGoalReviewNotificationDetailedBody": "{goalTitle}: la raccomandazione aggiornata è di {calories} kcal al giorno. Apri la revisione per la spiegazione completa.",
-  "@weeklyGoalReviewNotificationDetailedBody": {"placeholders": {"goalTitle": {"type": "String"}, "calories": {"type": "int"}}},
+  "@weeklyGoalReviewNotificationDetailedBody": {
+    "placeholders": {
+      "goalTitle": {
+        "type": "String"
+      },
+      "calories": {
+        "type": "int"
+      }
+    }
+  },
   "goalTargetDateReminderTitle": "Data obiettivo raggiunta",
   "goalTargetDateReachedBody": "La data stabilita per '{goalTitle}' è oggi.",
   "@goalTargetDateReachedBody": {
@@ -3638,20 +3942,44 @@
   "goalTrackingModeTargetWeight": "Peso obiettivo",
   "goalTrackingModeTargetWeightDescription": "Imposta un peso obiettivo e, facoltativamente, una data.",
   "goalTrackingModeDefaultRateInfo": "Nelle raccomandazioni viene usato e mostrato il valore sicuro predefinito di {rate}.",
-  "@goalTrackingModeDefaultRateInfo": {"placeholders": {"rate": {"type": "String"}}},
+  "@goalTrackingModeDefaultRateInfo": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
   "goalTrackingOpenReady": "Il tuo obiettivo aperto è pronto. Le raccomandazioni usano il valore sicuro predefinito per questa direzione.",
   "goalTargetDateOptional": "Data obiettivo (facoltativa)",
   "goalReplaceActiveTitle": "Sostituire l’obiettivo nutrizionale attivo?",
   "goalReplaceActiveBody": "L’obiettivo nutrizionale attuale verrà completato e sostituito. Gli obiettivi giornalieri cambiano solo quando applichi una raccomandazione.",
   "goalReplaceActiveConfirm": "Sostituisci obiettivo",
   "goalCreateError": "Impossibile salvare l’obiettivo: {error}",
-  "@goalCreateError": {"placeholders": {"error": {"type": "String"}}},
+  "@goalCreateError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "goalAdjustError": "Impossibile modificare l’obiettivo: {error}",
-  "@goalAdjustError": {"placeholders": {"error": {"type": "String"}}},
+  "@goalAdjustError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "reviewKeepAndApplyTitle": "Mantenere l’obiettivo e aggiornare gli obiettivi giornalieri?",
   "reviewKeepAndApplyBody": "L’obiettivo resta invariato. La raccomandazione viene ricalcolata e i relativi obiettivi calorici e nutrizionali vengono applicati subito.",
   "reviewActionError": "L’azione di revisione non è riuscita: {error}",
-  "@reviewActionError": {"placeholders": {"error": {"type": "String"}}},
+  "@reviewActionError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "calculationBasisTitle": "Base di calcolo",
   "calculationBasisSubtitle": "Attività quotidiana e cardio aggiuntivo",
   "estimatedOneRepMaxInfoTitle": "Stima del massimale (formula di Brzycki)",
@@ -3666,7 +3994,13 @@
   "aiScanLogsPrivacy": "Salvati solo su questo dispositivo. Nessun testo del pasto, foto o chiave. Fino a 20 scansioni.",
   "aiScanLogsEmpty": "Nessuna scansione pasto registrata.",
   "aiScanLogsCount": "{count} scansioni",
-  "@aiScanLogsCount": {"placeholders": {"count": {"type": "int"}}},
+  "@aiScanLogsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "aiScanLogsCopyAll": "Copia tutti",
   "aiScanLogsClear": "Cancella log",
   "aiScanLogsCopy": "Copia log",
@@ -3785,7 +4119,13 @@
   "appleFoundationEnableTitle": "Attiva nelle impostazioni di iOS",
   "appleFoundationNoTransferSubtitle": "Nessun trasferimento di dati e nessun costo API.",
   "telemetryDeleteSuccess": "È stato tentato il ripristino della telemetria. La cancellazione sul server non è stata confermata.",
-  "@blsNutrientCount": {"placeholders": {"count": {"type": "int"}}},
+  "@blsNutrientCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "aiAssistantAskModelHint": "Chiedi a {model}",
   "aiStarterCheckNutritionTitle": "Verifica valori nutrizionali di oggi",
   "aiStarterCheckNutritionPrompt": "Come si presenta il mio bilancio nutrizionale e dei macro per oggi? Mostrami calorie, proteine, carboidrati e grassi già assunti rispetto ai miei obiettivi giornalieri e cosa mi manca ancora.",
@@ -3825,7 +4165,12 @@
   "macroEntryDeleteConfirm": "Questa bevanda è collegata a una voce macro. Eliminandola verrà rimossa anche la voce macro.",
   "recoveryMixedReadyZoneTitle": "Misto / pronto",
   "feedbackReportDirectRequiresTelemetry": "L’invio diretto richiede l’attivazione delle statistiche d’uso pseudonime. Attivale nelle Impostazioni oppure usa l’e-mail o la condivisione.",
-  "feedbackReportDirectSent": "Rapporto diagnostico inviato direttamente allo sviluppatore. Grazie!",
+  "feedbackReportDirectSent": "PostHog ha accettato il rapporto. Grazie!",
+  "feedbackReportConfirmTitle": "Inviare il rapporto diagnostico?",
+  "feedbackReportConfirmBody": "L’intera anteprima può contenere informazioni personali e dati sanitari. Con il tuo consenso sarà inviata allo sviluppatore tramite PostHog per esaminare il problema. Controlla l’anteprima ed evita nomi, indirizzi, recapiti e altre informazioni personali nella nota. L’invio è facoltativo.",
+  "feedbackReportConfirmSend": "Acconsento e invio",
+  "feedbackReportDirectFailed": "Impossibile confermare la ricezione. Il rapporto resta disponibile. Controlla la connessione oppure usa copia, salva, condividi o email. Rapporti molto grandi non possono essere inviati direttamente.",
+  "feedbackReportPolicyDisclosure": "Un rapporto diagnostico può essere inviato volontariamente per intero allo sviluppatore tramite PostHog solo dopo una conferma esplicita per ogni invio. L’anteprima, inclusa un’eventuale nota, può contenere informazioni personali e dati sanitari ed è usata per esaminare i problemi. Puoi controllare il contenuto selezionato o annullare prima dell’invio.",
   "feedbackReportDirectSend": "Invia direttamente allo sviluppatore",
   "aiAssistantThinking": "Sto ragionando…",
   "aiAssistantProcessingData": "Analisi dei dati approvati…",
@@ -3837,8 +4182,7 @@
   "aiAssistantUpdateIntroAiEnabled": "Attiva le funzioni IA",
   "aiAssistantUpdateIntroAiEnabledHint": "Controlla la chat IA e le altre funzioni IA.",
   "aiAssistantUpdateIntroLauncherEnabled": "Mostra la chat IA flottante",
-  "aiAssistantUpdateIntroLauncherEnabledHint": "Mostra o nascondi la nuvola della chat. Puoi comunque aprire la chat dal menu Aggiungi."
-,
+  "aiAssistantUpdateIntroLauncherEnabledHint": "Mostra o nascondi la nuvola della chat. Puoi comunque aprire la chat dal menu Aggiungi.",
   "aiAssistantIntroAboutRow": "Prova la chat IA",
   "aiAssistantIntroAboutRowSubtitle": "Riapri la presentazione della nuova chat IA quando vuoi.",
   "aiFailureTitle": "Analisi non riuscita",
@@ -3927,7 +4271,13 @@
   "statisticsOverviewProtein": "Proteine / giorno",
   "statisticsOverviewTrackedDays": "30 giorni · giorni registrati",
   "statisticsOverviewSince": "Dal {date}",
-  "@statisticsOverviewSince": {"placeholders": {"date": {"type": "String"}}},
+  "@statisticsOverviewSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "statisticsEmptySteps": "Nessun passo registrato negli ultimi 7 giorni.",
   "statisticsEmptySleep": "Nessun sonno registrato negli ultimi 7 giorni.",
   "statisticsEmptyPulse": "Nessun dato sul battito negli ultimi 7 giorni.",
@@ -3943,20 +4293,28 @@
   "analyticsSlopePerWeekUnit": "{value} {unit}/sett.",
   "@analyticsSlopePerWeekUnit": {
     "placeholders": {
-      "value": {"type": "String"},
-      "unit": {"type": "String"}
+      "value": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
     }
   },
   "analyticsThisWeekSummary": "Questa settimana: {count}",
   "@analyticsThisWeekSummary": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "analyticsTrainingDaysCompact": "Giorni attivi: {days}/sett.",
   "@analyticsTrainingDaysCompact": {
     "placeholders": {
-      "days": {"type": "String"}
+      "days": {
+        "type": "String"
+      }
     }
   },
   "analyticsAtLeast2PerWeekCompact": "≥ 2 allenamenti / sett.",
@@ -3973,21 +4331,29 @@
   "sleepHubNightsLogged": "{count, plural, =1{1 notte registrata} other{{count} notti registrate}}",
   "@sleepHubNightsLogged": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "statisticsMicronutrientsHubSummary": "{days} giorni · {count} nutrienti",
   "@statisticsMicronutrientsHubSummary": {
     "placeholders": {
-      "days": {"type": "int"},
-      "count": {"type": "int"}
+      "days": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
     }
   },
   "statisticsResetDefaults": "Ripristina predefiniti",
   "statisticsBestPerformancesCount": "{count, plural, =0{Nessun nuovo record} =1{1 nuovo record} other{{count} nuovi record}}",
   "@statisticsBestPerformancesCount": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "diaryNutritionDayOptions": "Opzioni del diario alimentare del giorno",
@@ -4009,5 +4375,236 @@
   "rpeInvalid": "Inserisci un RPE da 6 a 10 a intervalli di 0,5.",
   "rpeMaximumEffort": "Sforzo massimo",
   "rpeHardEffort": "Difficile",
-  "rpeModerateEffort": "Moderato"
+  "rpeModerateEffort": "Moderato",
+  "wbTitle": "Benessere",
+  "wbAdd": "Aggiungi",
+  "wbEdit": "Modifica",
+  "wbSave": "Salva",
+  "wbDelete": "Elimina",
+  "wbKind": "Cosa vuoi registrare?",
+  "wbComplaint": "Sintomo",
+  "wbBowel": "Evacuazione",
+  "wbAppetite": "Fame e sazietà",
+  "wbEnergy": "Energia",
+  "wbSleep": "Qualità del sonno",
+  "wbSymptom": "Quale sintomo?",
+  "wbCustom": "Sintomo personalizzato",
+  "wbMore": "Altri sintomi",
+  "wbStrength": "Intensità",
+  "wbUnknown": "Non specificata",
+  "wbMild": "Lieve",
+  "wbModerate": "Moderata",
+  "wbSevere": "Forte",
+  "wbStart": "Inizio",
+  "wbStatus": "Stato",
+  "wbOngoing": "In corso",
+  "wbEnded": "Terminato",
+  "wbDetails": "Altri dettagli",
+  "wbNote": "Nota",
+  "wbDuration": "Durata in minuti",
+  "wbEnd": "Fine",
+  "wbConsistency": "Consistenza",
+  "wbUrgent": "Urgenza",
+  "wbStraining": "Sforzo",
+  "wbExact": "Esatto",
+  "wbApproximate": "Approssimativo",
+  "wbPartOfDay": "Momento della giornata",
+  "wbDateOnly": "Solo data",
+  "wbMorning": "Mattina",
+  "wbNoon": "Mezzogiorno",
+  "wbAfternoon": "Pomeriggio",
+  "wbEvening": "Sera",
+  "wbNight": "Notte",
+  "wbHunger": "Fame",
+  "wbFullness": "Sazietà",
+  "wbNoHunger": "Nessuna fame",
+  "wbLittle": "Poca",
+  "wbHigh": "Alta",
+  "wbVeryHigh": "Molto alta",
+  "wbVeryLow": "Molto bassa",
+  "wbNotRested": "Per niente riposato",
+  "wbSlightlyRested": "Poco riposato",
+  "wbPartlyRested": "Parzialmente riposato",
+  "wbWellRested": "Riposato",
+  "wbVeryRested": "Molto riposato",
+  "wbHard": "Dura",
+  "wbFormed": "Formata",
+  "wbSoft": "Morbida",
+  "wbLiquid": "Liquida",
+  "wbBloating": "Gonfiore",
+  "wbAbdominalPain": "Dolore addominale",
+  "wbDiscomfort": "Senso di pienezza",
+  "wbNausea": "Nausea",
+  "wbHeartburn": "Bruciore di stomaco",
+  "wbDiarrhea": "Diarrea",
+  "wbConstipation": "Stitichezza",
+  "wbHeadache": "Mal di testa",
+  "wbError": "Impossibile salvare",
+  "wbRequired": "Seleziona un valore",
+  "wbInvalidEnd": "La fine deve seguire l’inizio",
+  "wellbeingTitle": "Benessere",
+  "wellbeingActiveTitle": "Sintomi in corso",
+  "wellbeingAdd": "Aggiungi",
+  "wellbeingHistory": "Mostra cronologia",
+  "wellbeingEmpty": "Nessuna voce",
+  "wellbeingOngoing": "In corso",
+  "wellbeingEnded": "Terminato",
+  "wellbeingEndNow": "Termina ora",
+  "wellbeingUndo": "Annulla",
+  "wellbeingEdit": "Modifica",
+  "wellbeingAll": "Tutti",
+  "wellbeingPeriod": "Periodo",
+  "wellbeingType": "Tipo di voce",
+  "wellbeingAllTime": "Tutto il periodo",
+  "wellbeingNoResults": "Nessuna voce per questa selezione",
+  "wellbeingSince": "Da {date}",
+  "wellbeingFinishSuccess": "{name} terminato",
+  "wellbeingLoadError": "Impossibile caricare le voci sul benessere.",
+  "wellbeingSaveError": "Impossibile salvare",
+  "wellbeingDelete": "Elimina",
+  "wbSleepAlreadyExists": "Esiste già una voce sul sonno per questo giorno. Modifica la voce esistente.",
+  "wbEditConflict": "La voce è cambiata. Aprila di nuovo.",
+  "wbFutureDate": "Scegli un momento nel passato o nel presente.",
+  "wbLogTitle": "Registra benessere",
+  "wbNow": "Adesso",
+  "wbTime": "Ora",
+  "wbWholeDay": "Tutto il giorno",
+  "wbQuestionHunger": "Quanta fame hai?",
+  "wbQuestionSatiety": "Quanto ti senti sazio?",
+  "wbQuestionEnergy": "Com’è la tua energia?",
+  "wbQuestionSleep": "Quanto ti sei svegliato riposato?",
+  "wbSelectRating": "Scegli un livello",
+  "wbWhenBowel": "Quando sei andato di corpo?",
+  "wbWhenFeeling": "Quando ti sei sentito così?",
+  "wbWhenSleep": "Quando ti sei svegliato?",
+  "wbTapToChange": "Tocca per modificare",
+  "wbQuestionWhen": "Quando è iniziato?",
+  "wbQuestionWhenItem": "Quando è iniziato {name}?",
+  "wbQuestionSeverity": "Quanto è intenso il tuo sintomo?",
+  "wbQuestionStatus": "Il tuo sintomo è ancora presente?",
+  "wbQuestionBowel": "Qual era la consistenza delle tue feci?",
+  "wbQuestionKind": "Cosa vuoi annotare su come ti senti?",
+  "wbRecent": "Recenti",
+  "wbSearchSymptom": "Cerca o inserisci un sintomo…",
+  "wbCreateSymptom": "+ Crea “{name}”",
+  "wbNone": "Nessuna",
+  "wbAssociatedFeatures": "Caratteristiche",
+  "wbRating": "Valutazione",
+  "wbAddNote": "Aggiungi una nota…",
+  "wbPartShort": "Fascia",
+  "wbApply": "Fine",
+  "wbApproximateShort": "circa",
+  "exerciseDetailTabSummary": "Riepilogo",
+  "exerciseDetailTabHistory": "Cronologia",
+  "exerciseDetailTabHowTo": "Come si fa",
+  "repModeReps": "Ripetizioni",
+  "repModeRange": "Intervallo rip.",
+  "repRangeShortLabel": "Intervallo",
+  "repRangeSeparator": "a",
+  "repRangeInvalidError": "Le ripetizioni minime non possono superare quelle massime.",
+  "curatedFilterType": "Tipo",
+  "curatedDiscover": "Scopri i modelli",
+  "curatedPlans": "Piani di allenamento",
+  "curatedRoutines": "Routine",
+  "curatedBy": "Selezionato da {author}",
+  "curatedSavePlan": "Salva piano",
+  "curatedSaveRoutine": "Salva routine",
+  "curatedOpenPlan": "Apri piano salvato",
+  "curatedOpenRoutine": "Apri routine salvata",
+  "curatedPlanSaved": "Salvato nei tuoi piani di allenamento.",
+  "curatedRoutineSaved": "Salvato nelle tue routine.",
+  "curatedSaveError": "Impossibile salvare il modello. Riprova.",
+  "curatedEmpty": "Nessun modello disponibile.",
+  "curatedCopySaved": "Copia salvata",
+  "curatedSaveAnother": "Salva un’altra copia",
+  "curatedPlanInactive": "Il piano viene salvato inattivo. Puoi modificarlo e attivarlo nei tuoi piani.",
+  "curatedEquipment": "Attrezzatura",
+  "curatedSource": "Fonte",
+  "curatedSchedule": "Programma",
+  "curatedExercises": "Esercizi",
+  "curatedUpdateAvailable": "È disponibile una nuova versione. Puoi salvarla come nuova copia.",
+  "curatedActivatePlanTitle": "Attivare il piano di allenamento?",
+  "curatedActivatePlanBody": "Il piano è stato salvato. Vuoi impostarlo subito come piano di allenamento attivo?",
+  "curatedActivatePlanReplaceBody": "Il piano è stato salvato. Attivandolo ora verrà messo in pausa il tuo piano attuale «{planName}».",
+  "curatedActivateNow": "Attiva ora",
+  "curatedNotNow": "Non ora",
+  "curatedPlanActivated": "Piano di allenamento attivato.",
+  "workoutMyRoutines": "Le mie routine",
+  "workoutNewFolder": "Nuova cartella",
+  "workoutCreateFolderTitle": "Crea nuova cartella",
+  "workoutRenameFolderTitle": "Rinomina cartella",
+  "workoutNewFolderHint": "Nuova cartella",
+  "workoutFolderNameExists": "Esiste già una cartella con questo nome.",
+  "workoutFolderAddRoutine": "Aggiungi routine",
+  "workoutRenameFolder": "Rinomina cartella",
+  "workoutDeleteFolder": "Elimina cartella",
+  "workoutDeleteFolderTitle": "Elimina cartella",
+  "workoutDeleteFolderConfirmContent": "Eliminando questa cartella, tutte le routine verranno spostate in \"Le mie routine\".",
+  "suppSchedule": "Programma",
+  "suppScheduleDaily": "Ogni giorno",
+  "suppScheduleWeekdays": "Giorni selezionati",
+  "suppScheduleInterval": "Ogni N giorni",
+  "suppScheduleAsNeeded": "Al bisogno",
+  "suppScheduleEveryDays": "Ripeti ogni (giorni)",
+  "suppScheduleStartDate": "Data di inizio",
+  "suppScheduleSelectDay": "Seleziona almeno un giorno",
+  "suppSchedulePositiveInteger": "Inserisci un numero intero maggiore di zero",
+  "suppRecommendationUnverified": "Lo stato legale o l’idoneità medica non è stato verificato per il tuo luogo di residenza. Non assumere senza consultare un medico. Non è disponibile una dose automatica.",
+  "suppCreatineCalculate": "Calculate creatine dose (0.1 g/kg)",
+  "suppCreatineNoWeight": "Please record your body weight in measurements first.",
+  "suppMedicalAdvice": "Usa questa sostanza solo su consiglio e sotto controllo medico. Non è disponibile una dose automatica.",
+  "suppAdviceUnknown": "Le informazioni non consentono di classificare questa sostanza. Consulta un medico prima dell’uso.",
+  "suppExtraSettings": "Impostazioni aggiuntive",
+  "suppOverviewGoal": "Obiettivo giornaliero",
+  "suppOverviewLimit": "Limite giornaliero",
+  "suppRecommendationRegion": "Select country",
+  "suppRecommendationRegionHelp": "Which country should the recommendation apply to? Your location is not detected automatically.",
+  "suppRecommendationAdult": "I confirm that I am an adult.",
+  "suppBasisConfirmTitle": "Confirm quantity basis",
+  "suppBasisConfirmHelp": "Were your existing amounts and goals recorded on the same basis? Existing values will not be converted. If not, cancel.",
+  "suppStack": "La mia selezione",
+  "suppAllCatalog": "Tutti gli integratori",
+  "suppAddStack": "Aggiungi alla selezione",
+  "suppRemoveConfirm": "Rimuovere questo integratore dalla tua selezione? Le registrazioni precedenti saranno conservate.",
+  "liveReplaceExercise": "Sostituisci esercizio",
+  "checkWeightTitle": "Verifica il peso",
+  "checkWeightMessage": "Peso precedente {previous}, nuovo peso {current}. Salvare questo valore?",
+  "reminderTest": "Invia notifica di prova",
+  "reminderTestBody": "Le notifiche sono attive.",
+  "reminderQuiet": "Orario di silenzio",
+  "reminderQuietHint": "Salta i promemoria in queste ore. Il timer di recupero resta attivo.",
+  "reminderQuietConflict": "Durante l’orario di silenzio",
+  "reminderFrom": "Dalle",
+  "reminderUntil": "Alle",
+  "reminderSpacing": "Intervallo minimo",
+  "reminderMinutes": "{count} min",
+  "reminderWindowError": "Controlla gli orari di inizio e fine.",
+  "reminderWater": "Promemoria per bere",
+  "reminderWaterHint": "Solo se ti manca almeno un bicchiere rispetto all’obiettivo per questa ora.",
+  "reminderWaterBody": "Ti va un bicchiere d’acqua?",
+  "reminderFood": "Promemoria serale",
+  "reminderFoodHint": "Solo nei giorni senza cibi registrati.",
+  "reminderFoodBody": "Vuoi registrare i pasti di oggi?",
+  "reminderWeight": "Peso del mattino",
+  "reminderWeightHint": "Solo se oggi non hai ancora registrato il peso.",
+  "reminderWeightBody": "Vuoi registrare il tuo peso?",
+  "reminderProtein": "Controllo serale delle proteine",
+  "reminderProteinHint": "Solo se hai registrato cibo e sei ancora lontano dall’obiettivo proteico.",
+  "reminderProteinBody": "Controlla le proteine registrate oggi.",
+  "drinkSparkling": "Frizzante",
+  "drinkTea": "Tè",
+  "drinkCoffee": "Caffè",
+  "drinkSoda": "Bibita",
+  "drinkZero": "Zero",
+  "drinkJuice": "Succo",
+  "drinkEnergy": "Energy",
+  "drinkBeer": "Birra",
+  "drinkWine": "Vino",
+  "drinkSpirits": "Liquore",
+  "drinkCustom": "Altro",
+  "drinkAlcohol": "Alcol",
+  "drinkEstimate": "Valori stimati",
+  "drinkLogAmount": "Registra {amount}",
+  "drinkEdit": "Modifica bevanda",
+  "drinkInvalidVolume": "Inserisci una quantità fino a {amount}."
 }

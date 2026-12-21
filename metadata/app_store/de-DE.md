@@ -10,16 +10,16 @@ Abnehmen & Training, offline
 kalorienzähler,kalorientracker,abnehm app,ernährungstracker,trainingstagebuch,offline,datenschutz
 
 ## Promotional Text (Promotional Text (max 170 chars))
-Workouts, Kalorien und Makros offline tracken. Ohne Werbung, ohne Konto, ohne kommerzielles Tracking. Nutzungsstatistiken sind optional und standardmäßig aus.
+Erfasse Training, Mahlzeiten und Beschwerden offline. Plane deine Supplement-Einnahme und entdecke Trainingsvorlagen. Jetzt auch auf Schwedisch.
 
 ## Description (Full App Store Description)
 Train Libre ist ein privater, quelloffener Trainings- und Ernährungstracker für alle, die ihre Daten selbst unter Kontrolle behalten wollen. Die App ist offline-first: Workouts und Mahlzeiten kannst du ohne Konto und ohne Internetverbindung erfassen. Deine Daten werden sicher auf deinem Gerät gespeichert.
 
-Tracke Workouts, Mahlzeiten, Kalorien, Körpergewicht und Regeneration in einer App – mit optionaler Synchronisierung mit Apple Health oder Health Connect.
+Tracke Workouts, Mahlzeiten, Kalorien, Körpergewicht und Regeneration in einer App – mit optionaler Synchronisierung mit Apple Health.
 
 WARUM TRAIN LIBRE ANDERS IST:
 • Offline-first: Erfasse Training und Mahlzeiten ohne Konto und Internetverbindung. Deine Daten bleiben auf deinem Gerät.
-• Datenschutz by Design: Keine Werbung, Werbe-Tracker, Session-Aufzeichnung, Nutzerprofile oder Datenverkäufe. Optionale Nutzungsstatistiken sind standardmäßig ausgeschaltet und enthalten keine Gesundheitsdaten.
+• Datenschutz by Design: Keine Werbung, Werbe-Tracker, Session-Aufzeichnung, Nutzerprofile oder Datenverkäufe. Optionale Nutzungsstatistiken sind standardmäßig aus. Wenn du sie aktivierst, können sie Trainingsdauer und die Anzahl deiner Essens- und Gewichtseinträge enthalten.
 • Strukturiertes Krafttraining: Trainiere mit dem Ziel progressiver Überlastung und halte deine Leistungen präzise fest – ohne Gamification und Social Feeds.
 • Verständliche Analysen: Verfolge deine Entwicklung bei Training, Ernährung und Regeneration mit klaren Auswertungen.
 
@@ -40,6 +40,7 @@ KERN-FEATURES:
 
 2. ERNÄHRUNG UND ADAPTIVE ZIELE
 • Tracke Mahlzeiten, Kalorien, Makronährstoffe, Flüssigkeit, Koffein, Kreatin und eigene Supplemente.
+• Halte Beschwerden und Schlafqualität im Tagebuch fest. Plane für jedes Supplement die Einnahme und dokumentiere sie.
 • Verfolge Körpergewicht und Ernährung. Adaptive Schätzungen helfen dir, deinen ungefähren Energiebedarf besser einzuordnen.
 • Lege deine Tagesziele selbst fest. Empfehlungen ändern deine aktiven Ziele erst, wenn du sie übernimmst.
 
@@ -48,7 +49,7 @@ KERN-FEATURES:
 • Verfolge Bestleistungen, Gesamtvolumen, Trainingskontinuität, Körpermaße und weitere Statistiken.
 
 4. HEALTH-SYNCHRONISIERUNG
-• Synchronisiere Kalorien und Makronährstoffe optional mit Apple Health oder Health Connect.
+• Synchronisiere Kalorien und Makronährstoffe optional mit Apple Health.
 • Schritte, Schlaf und Puls können mit deiner Zustimmung in dein lokales Regenerations-Tracking einfließen.
 
 RECHTLICHER HINWEIS:
@@ -58,15 +59,21 @@ OPEN SOURCE UND OFFENE DATEN:
 Train Libre nutzt die Community-Kataloge Open Food Facts und OpenExerciseDB. Der vollständige Quellcode ist öffentlich einsehbar – so kannst du unsere Datenschutzversprechen selbst überprüfen.
 
 ## Release Notes (What's New / Release Notes in this version)
-Statistiken und Fortschrittsanalyse: Die Übersicht zeigt deine wichtigsten Kennzahlen und Trainingstage auf einen Blick. Überarbeitete Ansichten helfen dir, Ernährung, Fortschritt und persönliche Bestleistungen im Detail zu verfolgen.
+Noch besser trainieren: Tausche im Training Übungen aus, ohne Sätze oder Notizen zu verlieren. Mit 150 neuen Übungen hast du jetzt über 1.000 zur Auswahl. Suche nach Muskelgruppe, Bewegung und Gerät. Sortiere Routinen in Ordner, lege Wiederholungsbereiche wie 8–12 fest und ergänze mehrere Notizen pro Übung. Auch im minimierten Workout bleiben Satz- und Pausentimer sichtbar.
 
-Live-Workout und Satzverwaltung: Sieh, welche Sätze pro Muskelgruppe erledigt sind und welche noch anstehen. Sortiere Sätze per Ziehen, blende auf Wunsch dein geschätztes Maximalgewicht für eine Wiederholung ein und feiere neue Rekorde mit Animation und haptischem Feedback.
+Neue Trainingsbibliothek: Entdecke 7 Trainingspläne und 23 Routinen für unterschiedliche Trainingslevel, zusammengestellt vom Entwickler von Train Libre. Auch sein persönlicher Trainingsplan ist dabei. Übernimm deine Favoriten und passe sie an deine Ziele an.
 
-Schlafanalyse und Herzfrequenz: Die neue Schlafübersicht zeigt Schlafdauer, Schlafphasen und Herzfrequenz. Dein Ruhepuls aus Apple Health oder Health Connect erscheint im Tagebuch und in der Statistik. Mit Apple Health siehst du zusätzlich deine Herzfrequenzvariabilität.
+Essen und Getränke einfacher erfassen: Wähle aus 11 Getränken mit passenden Portionsgrößen. Beim Essen kannst du die letzte Portion übernehmen und siehst schon beim Anpassen die Kalorien und Nährwerte. Die Suche bietet neue Kategoriefilter. Isst du oft Joghurt mit Haferflocken? Wenn du den Joghurt einträgst, kann Train Libre dir direkt die Haferflocken vorschlagen.
 
-Anpassbare Liquid-Glass-Darstellung: Passe die Glasdarstellung mit einem Regler an und sieh das Ergebnis direkt in der Vorschau. Überarbeitete Übergänge machen den Wechsel zwischen Ansichten flüssiger.
+Mehr Möglichkeiten für Supplemente: Entdecke 40 Katalogeinträge, von Vitaminen und Mineralstoffen bis hin zu Aminosäuren. Stelle deine eigene Liste zusammen, plane deine Einnahmen und informiere dich über Inhaltsstoffe, Studien und Sicherheitshinweise.
 
-Verbesserte Leistung und Zuverlässigkeit: Die Statistikübersicht scrollt flüssiger, Trainingstage erscheinen auch rund um die Zeitumstellung korrekt, und Schrittzählung sowie Pausentimer wurden verbessert.
+Dein Befinden im Tagebuch: Halte Beschwerden, Verdauung, Hunger, Sättigung, Energie und Schlafqualität fest. Sieh im Verlauf, wann Beschwerden auftreten und wie lange sie anhalten.
+
+Mehr Individualität: Dein App-Icon kann sich automatisch an deine Lieblingsfarbe anpassen. Du kannst dein bevorzugtes Icon auch selbst auswählen.
+
+Erinnerungen, die mitdenken: Lass dich ans Trinken und Wiegen erinnern. Abends kann Train Libre dich benachrichtigen, wenn du noch keine Mahlzeit eingetragen hast oder deutlich unter deinem Proteinziel liegst. Deine Ruhezeiten legst du selbst fest.
+
+Hallo, Schweden: Train Libre und der gesamte Übungskatalog sind jetzt auf Schwedisch verfügbar. Bei der Lebensmittelsuche kannst du Schweden als Region auswählen.
 
 ## Support URL (Support Web Page URL)
 https://trainlibre.com/support

@@ -45,6 +45,7 @@ import '../../exercise_catalog/domain/body_slug_mapper.dart';
 import 'edit_routine_screen.dart';
 import 'reorder_scroll_anchor.dart';
 import 'widgets/exercise_notes_dialog.dart';
+import '../domain/models/workout_exercise_notes.dart';
 import 'widgets/routine_pause_time_dialog.dart';
 import 'widgets/reorder_drag_proxy.dart';
 
@@ -559,7 +560,7 @@ class _WorkoutLogDetailScreenState extends State<WorkoutLogDetailScreen> {
       final note = key.exerciseBlock == null
           ? null
           : savedExerciseNotes[key.exerciseBlock!];
-      if (note != null) notesByBlock[key] = note;
+      if (note != null) notesByBlock[key] = WorkoutExerciseNotes.display(note);
     }
 
     setState(() {
@@ -972,6 +973,11 @@ class _WorkoutLogDetailScreenState extends State<WorkoutLogDetailScreen> {
           final note = _exerciseNotes[key];
           final block = key.exerciseBlock;
           if (block == null) continue;
+          // Preserve individual live notes when another workout field is edited.
+          final original = _log!.exerciseNotesByBlock[block];
+          if (original != null && note == WorkoutExerciseNotes.display(original)) {
+            continue;
+          }
           await dbHelper.saveWorkoutExerciseNote(
             workoutLogId: widget.logId,
             exerciseBlock: block,
@@ -1529,12 +1535,9 @@ class _WorkoutLogDetailScreenState extends State<WorkoutLogDetailScreen> {
                   ),
                 ],
                 if (_heartRateSummary?.hasData == true)
-                  Padding(
-                    padding: DesignConstants.cardPadding.copyWith(top: 0),
-                    child: WorkoutHeartRateSection(
-                      summary: _heartRateSummary!,
-                      pulseTrackingEnabled: _pulseTrackingEnabled,
-                    ),
+                  WorkoutHeartRateSection(
+                    summary: _heartRateSummary!,
+                    pulseTrackingEnabled: _pulseTrackingEnabled,
                   ),
 
                 // NEW RECORDS SECTION
@@ -1828,6 +1831,11 @@ class _WorkoutLogDetailScreenState extends State<WorkoutLogDetailScreen> {
                                                   context,
                                                   key,
                                                 ),
+                                            onDeleteNote: () async {
+                                              setState(() {
+                                                _exerciseNotes.remove(key);
+                                              });
+                                            },
                                             onDeleteExercise: (_) =>
                                                 _onDeleteExercise(key, sets),
                                             onAddSet: () {

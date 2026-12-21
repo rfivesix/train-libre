@@ -137,7 +137,7 @@ void main() {
     expect(segments.read<int>('c'), greaterThan(0));
     expect(hrs.read<int>('c'), greaterThan(0));
     expect(analyses.readNullable<double>('score'), isNotNull);
-    // No wake samples were imported; zero interruptions cannot be inferred.
+    // Incomplete stage coverage cannot establish zero interruptions.
     expect(analyses.readNullable<int>('interruptions_count'), isNull);
     await db.close();
   });

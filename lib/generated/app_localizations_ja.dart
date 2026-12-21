@@ -10,6 +10,183 @@ class AppLocalizationsJa extends AppLocalizations {
   AppLocalizationsJa([String locale = 'ja']) : super(locale);
 
   @override
+  String get suppRemovedItems => '削除したサプリメント';
+
+  @override
+  String get suppRemove => 'マイサプリメントから削除';
+
+  @override
+  String get suppRemoved => 'マイサプリメントから削除しました';
+
+  @override
+  String get suppRestore => 'もう一度追加';
+
+  @override
+  String get suppNotListedNote => 'リストに記載がなくても、使用が認められているとは限りません。';
+
+  @override
+  String get suppInformation => '情報';
+
+  @override
+  String get suppFuture => '今後';
+
+  @override
+  String get suppExpired => '期限切れ';
+
+  @override
+  String get suppCurrent => '現在';
+
+  @override
+  String get suppExplorerTitle => 'サプリメントを追加';
+
+  @override
+  String get suppSearch => 'サプリメントを検索';
+
+  @override
+  String get suppFilters => 'フィルター';
+
+  @override
+  String get suppCategory => 'カテゴリー';
+
+  @override
+  String get suppAll => 'すべて';
+
+  @override
+  String get suppMyFilter => 'マイサプリメント';
+
+  @override
+  String get suppAdded => '追加済み';
+
+  @override
+  String get suppNotAdded => '未追加';
+
+  @override
+  String get suppAuthority => '競技団体';
+
+  @override
+  String get suppSportStatus => 'スポーツでの使用可否';
+
+  @override
+  String get suppUnknown => '不明';
+
+  @override
+  String get suppApply => '適用';
+
+  @override
+  String get suppReset => 'リセット';
+
+  @override
+  String get suppCreateCustom => '独自のサプリメントを作成';
+
+  @override
+  String get suppMySupplement => 'マイサプリメント';
+
+  @override
+  String get suppAddMine => '追加';
+
+  @override
+  String get suppAbout => '概要';
+
+  @override
+  String get suppEffects => '効果と科学的根拠';
+
+  @override
+  String get suppMedicalUse => '医療用途';
+
+  @override
+  String get suppAmounts => '研究で用いられた量';
+
+  @override
+  String get suppSafety => '安全性';
+
+  @override
+  String get suppEvidence => '根拠の質と出典';
+
+  @override
+  String get suppLegal => '競技規則と法的な扱い';
+
+  @override
+  String get suppRelated => '関連物質';
+
+  @override
+  String get suppEvidenceCertainty => '根拠の確実性';
+
+  @override
+  String get suppPopulation => '研究対象者';
+
+  @override
+  String get suppLastReviewed => '最終レビュー日';
+
+  @override
+  String get suppSourceList => '出典';
+
+  @override
+  String get suppOpenSource => '出典を開く';
+
+  @override
+  String get suppReviewAi => 'AIが生成・人による確認は未実施';
+
+  @override
+  String get suppNoMedicalAdvice => '情報提供のみを目的としています。医学的な助言ではありません。';
+
+  @override
+  String get suppLinkExisting => '既存のサプリメントにリンク';
+
+  @override
+  String get suppAlreadyLinked => 'このカタログ項目はすでにリンクされています。';
+
+  @override
+  String get suppNoCandidates => 'リンクできるサプリメントがありません。';
+
+  @override
+  String get suppLinked => 'サプリメントをリンクしました。';
+
+  @override
+  String get suppLinkError => 'サプリメントをリンクできませんでした。';
+
+  @override
+  String get suppNoResults => '検索結果がありません';
+
+  @override
+  String get suppCatalogError => 'カタログを開けませんでした。';
+
+  @override
+  String get suppNoValue => '未設定';
+
+  @override
+  String get suppOn => 'オン';
+
+  @override
+  String get suppOff => 'オフ';
+
+  @override
+  String get suppLastChecked => '最終確認日';
+
+  @override
+  String get suppEffective => '発効日';
+
+  @override
+  String get suppConditions => '条件';
+
+  @override
+  String get suppContentLanguage => 'コンテンツの言語';
+
+  @override
+  String get suppAllSources => 'すべての出典';
+
+  @override
+  String get suppSourceUnavailable => '出典の詳細を確認できません';
+
+  @override
+  String get suppOther => 'その他の情報';
+
+  @override
+  String get suppFormulations => '関連物質';
+
+  @override
+  String get suppAddedAction => 'サプリメントを追加しました';
+
+  @override
   String get settingsWorkoutDisplay => 'ワークアウト表示';
 
   @override
@@ -120,7 +297,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get openFoodFactsSource => 'オープンな食品事実から得たデータ';
 
   @override
-  String get tabRecent => '最近の';
+  String get tabRecent => '関連度';
 
   @override
   String get tabSearch => '検索';
@@ -132,7 +309,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get fabCreateOwnFood => 'カスタムフード';
 
   @override
-  String get recentEmptyState => '最近使用した食品\nここに表示されます。';
+  String get recentEmptyState => '日記に基づいた食品がここに表示されます。';
 
   @override
   String get favoritesEmptyState =>
@@ -1431,7 +1608,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get attribution_title => '帰属';
 
   @override
-  String get add_liquid_title => '液体を追加する';
+  String get add_liquid_title => '飲み物を記録';
 
   @override
   String get add_button => '追加';
@@ -1698,7 +1875,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get feedbackReportIncludeUserNote => 'ユーザーメモ';
 
   @override
-  String get feedbackReportGeneratePreview => 'プレビューの生成';
+  String get feedbackReportGeneratePreview => 'プレビューを表示';
+
+  @override
+  String get feedbackReportHidePreview => 'プレビューを非表示';
 
   @override
   String get feedbackReportPreviewTitle => 'プレビュー';
@@ -2077,7 +2257,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get localDataDeletionCardDescription =>
-      'アプリのローカルデータと設定を削除します。一部のコピーが残る場合があります。';
+      'この端末の記録、添付ファイル、設定、リマインダーを削除します。';
 
   @override
   String get deleteAllLocalAppData => 'ローカルアプリのデータをすべて削除する';
@@ -2087,7 +2267,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get localDataDeletionConfirmBody =>
-      'リセットは多くのローカルデータと設定を削除しますが、一部の添付ファイルや設定が残る場合があります。バックアップ、エクスポート、ヘルスサービス上のデータ、外部プロバイダーのデータは削除しません。';
+      'この端末の記録、写真、添付ファイル、設定、保存済みのAPIキーが完全に削除され、リマインダーが解除されます。保存済みのバックアップ、エクスポートしたファイル、ヘルスケアサービスやその他の外部サービスに保存されたデータは残ります。';
 
   @override
   String get localDataDeletionTypeDeleteLabel => '「DELETE」と入力して確認します';
@@ -2628,6 +2808,39 @@ class AppLocalizationsJa extends AppLocalizations {
   String get appColorApply => '適用';
 
   @override
+  String get settingsAppIconSectionTitle => 'アプリアイコン';
+
+  @override
+  String get settingsAppIconSyncTitle => 'アプリカラーと同期';
+
+  @override
+  String get settingsAppIconSyncSubtitle => '選択したアプリカラーにアイコンを自動で合わせます。';
+
+  @override
+  String get settingsAppIconChooseTitle => 'アプリアイコンを選択';
+
+  @override
+  String get settingsAppIconPickerTitle => 'アプリアイコンを選択';
+
+  @override
+  String get settingsAppIconDefaultBadge => 'デフォルト';
+
+  @override
+  String get settingsAppIconSwitchFailed => 'アプリアイコンを更新できませんでした。もう一度お試しください。';
+
+  @override
+  String get appIconVariantWhite => 'ホワイト';
+
+  @override
+  String get appIconVariantRed => 'レッド';
+
+  @override
+  String get appIconVariantGold => 'ゴールド';
+
+  @override
+  String get appIconVariantGray => 'グレー';
+
+  @override
   String get settingsFoodDbSectionTitle => '食品データベース';
 
   @override
@@ -2686,6 +2899,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsFoodDbRegionAustralia => 'オーストラリア (AU)';
+
+  @override
+  String get settingsFoodDbRegionSweden => 'スウェーデン (SE)';
 
   @override
   String get settingsColorfulMacroBadgesTitle => 'カラフルなマクロバッジ';
@@ -3002,6 +3218,15 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get aiTestSuccess => '接続成功！';
+
+  @override
+  String get aiStoredKeyHint => '保存済み。空欄で変更なし。';
+
+  @override
+  String get foodOftenPaired => 'よく一緒に食べる食品';
+
+  @override
+  String get foodViewSuggestion => '見る';
 
   @override
   String get aiKeySaved => 'API キーは安全に保存されています。';
@@ -3459,15 +3684,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get recoveryTrackerComingSoon => '筋肉の準備と疲労 (近日公開予定)';
-
-  @override
-  String get recoveryOverallMostlyRecovered => 'ほとんど回復しました';
-
-  @override
-  String get recoveryOverallMixed => '混合回復状態';
-
-  @override
-  String get recoveryOverallSeveralRecovering => 'いくつかの筋肉群はまだ回復中';
 
   @override
   String get recoveryOverallInsufficientData => '回復に関する洞察を得るにはまだ十分なデータがありません';
@@ -5571,6 +5787,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsBaseFoodLanguageDutch => 'オランダ語';
 
   @override
+  String get settingsBaseFoodLanguageSwedish => 'スウェーデン語';
+
+  @override
   String get aiModelLabel => 'モデル';
 
   @override
@@ -5787,6 +6006,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get github_repository => 'GitHub リポジトリ';
+
+  @override
+  String get appleHealthOnboardingPermissions =>
+      '使いたい機能を選択してください。Appleのヘルスケアで必要なアクセス権をまとめて確認できます。読み込んだデータはバックアップに含まれたり、AIの使用時にAIと共有されたりする場合があります。アクセス権はデバイスの設定で変更できます。';
 
   @override
   String get health_permission_dialog_title => '健康データとプライバシー';
@@ -6174,6 +6397,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get pinnedRoutineNoteDescription => 'このルーティン内のこのエクササイズだけに表示されます。';
+
+  @override
+  String get workoutExerciseNotesLimit =>
+      'このエクササイズのメモが長すぎます。メモを短くしてもう一度お試しください。';
 
   @override
   String get workoutExerciseNoteTitle => 'ワークアウトメモ';
@@ -7425,9 +7652,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get progressionToggleDisabled => '自動進行をオフ';
 
   @override
-  String get workoutKeyboardInsertHyphen => 'マイナス記号を挿入';
-
-  @override
   String get workoutKeyboardNextField => '次の入力欄へ移動';
 
   @override
@@ -8360,7 +8584,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get notificationSettingsTitle => '通知';
 
   @override
-  String get notificationSettingsSubtitle => 'ワークアウト、目標、レビューのリマインダー';
+  String get notificationSettingsSubtitle => 'トレーニング、日記、目標';
 
   @override
   String get notificationExactAlarmTitle => '正確なタイマーを許可';
@@ -8410,8 +8634,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get notificationPrivacyTitle => '端末内で管理';
 
   @override
-  String get notificationPrivacyBody =>
-      'これらの通知は端末内で予定されます。ロック画面のプレビューと通知を控える時間帯はOSの設定で管理できます。';
+  String get notificationPrivacyBody => '通知は端末内で予約され、アプリの起動時や日記の変更時に更新されます。';
 
   @override
   String get workoutPlanReminderTitle => 'ワークアウトの予定があります';
@@ -9052,7 +9275,25 @@ class AppLocalizationsJa extends AppLocalizations {
       '直接送信には仮名化された利用統計を有効にする必要があります。設定で有効にするか、メールまたは共有を利用してください。';
 
   @override
-  String get feedbackReportDirectSent => '診断レポートを開発者に直接送信しました。ありがとうございます！';
+  String get feedbackReportDirectSent => 'PostHogがレポートを受け付けました。ありがとうございます。';
+
+  @override
+  String get feedbackReportConfirmTitle => '診断レポートを送信しますか？';
+
+  @override
+  String get feedbackReportConfirmBody =>
+      'プレビュー全体には個人情報や健康データが含まれる場合があります。同意すると、問題を調査するためPostHogを通じて開発者に送信されます。プレビューを確認し、メモには氏名、住所、連絡先などの個人情報を記載しないでください。送信は任意です。';
+
+  @override
+  String get feedbackReportConfirmSend => '同意して送信';
+
+  @override
+  String get feedbackReportDirectFailed =>
+      '受信を確認できませんでした。レポートは引き続き利用できます。接続を確認するか、コピー、保存、共有、メールをご利用ください。非常に大きなレポートは直接送信できません。';
+
+  @override
+  String get feedbackReportPolicyDisclosure =>
+      '診断レポートは任意で、送信のたびに明示的に確認した場合に限り、PostHogを通じて全体が開発者に送信されます。任意のメモを含むプレビューには個人情報や健康データが含まれる場合があり、問題の調査に使用されます。送信前に選択した内容を確認するか、キャンセルできます。';
 
   @override
   String get feedbackReportDirectSend => '開発者に直接送信';
@@ -9508,4 +9749,723 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get rpeModerateEffort => '中程度';
+
+  @override
+  String get wbTitle => '体調';
+
+  @override
+  String get wbAdd => '記録を追加';
+
+  @override
+  String get wbEdit => '記録を編集';
+
+  @override
+  String get wbSave => '保存';
+
+  @override
+  String get wbDelete => '削除';
+
+  @override
+  String get wbKind => '何を記録しますか？';
+
+  @override
+  String get wbComplaint => '症状';
+
+  @override
+  String get wbBowel => '排便';
+
+  @override
+  String get wbAppetite => '空腹と満腹';
+
+  @override
+  String get wbEnergy => 'エネルギー';
+
+  @override
+  String get wbSleep => '睡眠の感じ';
+
+  @override
+  String get wbSymptom => 'どの症状ですか？';
+
+  @override
+  String get wbCustom => '独自の症状';
+
+  @override
+  String get wbMore => 'その他の症状';
+
+  @override
+  String get wbStrength => '強さ';
+
+  @override
+  String get wbUnknown => '未指定';
+
+  @override
+  String get wbMild => '軽い';
+
+  @override
+  String get wbModerate => '中程度';
+
+  @override
+  String get wbSevere => '強い';
+
+  @override
+  String get wbStart => '開始';
+
+  @override
+  String get wbStatus => '状態';
+
+  @override
+  String get wbOngoing => '継続中';
+
+  @override
+  String get wbEnded => '終了';
+
+  @override
+  String get wbDetails => '詳細';
+
+  @override
+  String get wbNote => 'メモ';
+
+  @override
+  String get wbDuration => '継続時間（分）';
+
+  @override
+  String get wbEnd => '終了';
+
+  @override
+  String get wbConsistency => '便の状態';
+
+  @override
+  String get wbUrgent => '切迫感';
+
+  @override
+  String get wbStraining => 'いきみ';
+
+  @override
+  String get wbExact => '正確';
+
+  @override
+  String get wbApproximate => 'おおよそ';
+
+  @override
+  String get wbPartOfDay => '時間帯';
+
+  @override
+  String get wbDateOnly => '日付のみ';
+
+  @override
+  String get wbMorning => '朝';
+
+  @override
+  String get wbNoon => '昼';
+
+  @override
+  String get wbAfternoon => '午後';
+
+  @override
+  String get wbEvening => '夕方';
+
+  @override
+  String get wbNight => '夜';
+
+  @override
+  String get wbHunger => '空腹';
+
+  @override
+  String get wbFullness => '満腹';
+
+  @override
+  String get wbNoHunger => '空腹なし';
+
+  @override
+  String get wbLittle => '少ない';
+
+  @override
+  String get wbHigh => '高い';
+
+  @override
+  String get wbVeryHigh => '非常に高い';
+
+  @override
+  String get wbVeryLow => '非常に低い';
+
+  @override
+  String get wbNotRested => '全く休めていない';
+
+  @override
+  String get wbSlightlyRested => 'あまり休めていない';
+
+  @override
+  String get wbPartlyRested => '少し休めた';
+
+  @override
+  String get wbWellRested => 'よく休めた';
+
+  @override
+  String get wbVeryRested => '十分に休めた';
+
+  @override
+  String get wbHard => '硬い';
+
+  @override
+  String get wbFormed => '形がある';
+
+  @override
+  String get wbSoft => '柔らかい';
+
+  @override
+  String get wbLiquid => '液状';
+
+  @override
+  String get wbBloating => '膨満感';
+
+  @override
+  String get wbAbdominalPain => '腹痛';
+
+  @override
+  String get wbDiscomfort => '満腹感';
+
+  @override
+  String get wbNausea => '吐き気';
+
+  @override
+  String get wbHeartburn => '胸やけ';
+
+  @override
+  String get wbDiarrhea => '下痢';
+
+  @override
+  String get wbConstipation => '便秘';
+
+  @override
+  String get wbHeadache => '頭痛';
+
+  @override
+  String get wbError => '保存できませんでした';
+
+  @override
+  String get wbRequired => '値を選択してください';
+
+  @override
+  String get wbInvalidEnd => '終了は開始より後にしてください';
+
+  @override
+  String get wellbeingTitle => '体調';
+
+  @override
+  String get wellbeingActiveTitle => '継続中の症状';
+
+  @override
+  String get wellbeingAdd => '記録を追加';
+
+  @override
+  String get wellbeingHistory => '履歴を見る';
+
+  @override
+  String get wellbeingEmpty => '記録なし';
+
+  @override
+  String get wellbeingOngoing => '継続中';
+
+  @override
+  String get wellbeingEnded => '終了';
+
+  @override
+  String get wellbeingEndNow => '今終了する';
+
+  @override
+  String get wellbeingUndo => '元に戻す';
+
+  @override
+  String get wellbeingEdit => '編集';
+
+  @override
+  String get wellbeingAll => 'すべて';
+
+  @override
+  String get wellbeingPeriod => '期間';
+
+  @override
+  String get wellbeingType => '記録の種類';
+
+  @override
+  String get wellbeingAllTime => '全期間';
+
+  @override
+  String get wellbeingNoResults => '該当する記録はありません';
+
+  @override
+  String wellbeingSince(String date) {
+    return '$dateから';
+  }
+
+  @override
+  String wellbeingFinishSuccess(String name) {
+    return '$nameを終了しました';
+  }
+
+  @override
+  String get wellbeingLoadError => '体調の記録を読み込めませんでした。';
+
+  @override
+  String get wellbeingSaveError => '記録を保存できませんでした';
+
+  @override
+  String get wellbeingDelete => '削除';
+
+  @override
+  String get wbSleepAlreadyExists => 'この日の睡眠の記録は既にあります。既存の記録を編集してください。';
+
+  @override
+  String get wbEditConflict => '記録が変更されました。もう一度開いてください。';
+
+  @override
+  String get wbFutureDate => '現在または過去の時刻を選択してください。';
+
+  @override
+  String get wbLogTitle => '体調を記録';
+
+  @override
+  String get wbNow => '今';
+
+  @override
+  String get wbTime => '時刻';
+
+  @override
+  String get wbWholeDay => '終日';
+
+  @override
+  String get wbQuestionHunger => '空腹感はどのくらいですか？';
+
+  @override
+  String get wbQuestionSatiety => '満腹感はどのくらいですか？';
+
+  @override
+  String get wbQuestionEnergy => 'エネルギーはどのくらいですか？';
+
+  @override
+  String get wbQuestionSleep => '目覚めのすっきり感は？';
+
+  @override
+  String get wbSelectRating => 'レベルを選択';
+
+  @override
+  String get wbWhenBowel => '排便はいつでしたか？';
+
+  @override
+  String get wbWhenFeeling => 'いつそのように感じましたか？';
+
+  @override
+  String get wbWhenSleep => 'いつ目が覚めましたか？';
+
+  @override
+  String get wbTapToChange => 'タップして変更';
+
+  @override
+  String get wbQuestionWhen => 'いつ始まりましたか？';
+
+  @override
+  String wbQuestionWhenItem(String name) {
+    return '$nameはいつ始まりましたか？';
+  }
+
+  @override
+  String get wbQuestionSeverity => '症状の強さはどのくらいですか？';
+
+  @override
+  String get wbQuestionStatus => '症状はまだ続いていますか？';
+
+  @override
+  String get wbQuestionBowel => '便の硬さはどのくらいでしたか？';
+
+  @override
+  String get wbQuestionKind => '体調について何を記録しますか？';
+
+  @override
+  String get wbRecent => '最近';
+
+  @override
+  String get wbSearchSymptom => '検索または入力…';
+
+  @override
+  String wbCreateSymptom(String name) {
+    return '+「$name」を作成';
+  }
+
+  @override
+  String get wbNone => 'なし';
+
+  @override
+  String get wbAssociatedFeatures => '関連する特徴';
+
+  @override
+  String get wbRating => '評価';
+
+  @override
+  String get wbAddNote => 'メモを追加…';
+
+  @override
+  String get wbPartShort => '時間帯';
+
+  @override
+  String get wbApply => '完了';
+
+  @override
+  String get wbApproximateShort => '約';
+
+  @override
+  String get exerciseDetailTabSummary => '概要';
+
+  @override
+  String get exerciseDetailTabHistory => '履歴';
+
+  @override
+  String get exerciseDetailTabHowTo => 'やり方';
+
+  @override
+  String get repModeReps => 'レップ数';
+
+  @override
+  String get repModeRange => 'レップ範囲';
+
+  @override
+  String get repRangeShortLabel => 'レップ範囲';
+
+  @override
+  String get repRangeSeparator => '〜';
+
+  @override
+  String get repRangeInvalidError => '最小レップ数は最大レップ数を超えることはできません。';
+
+  @override
+  String get curatedFilterType => '種類';
+
+  @override
+  String get curatedDiscover => 'テンプレートを探す';
+
+  @override
+  String get curatedPlans => 'トレーニングプラン';
+
+  @override
+  String get curatedRoutines => 'ルーティン';
+
+  @override
+  String curatedBy(String author) {
+    return '$author が選定';
+  }
+
+  @override
+  String get curatedSavePlan => 'プランを保存';
+
+  @override
+  String get curatedSaveRoutine => 'ルーティンを保存';
+
+  @override
+  String get curatedOpenPlan => '保存したプランを開く';
+
+  @override
+  String get curatedOpenRoutine => '保存したルーティンを開く';
+
+  @override
+  String get curatedPlanSaved => 'トレーニングプランに保存しました。';
+
+  @override
+  String get curatedRoutineSaved => 'ルーティンに保存しました。';
+
+  @override
+  String get curatedSaveError => 'テンプレートを保存できませんでした。もう一度お試しください。';
+
+  @override
+  String get curatedEmpty => 'テンプレートはありません。';
+
+  @override
+  String get curatedCopySaved => 'コピーを保存しました';
+
+  @override
+  String get curatedSaveAnother => '別のコピーを保存';
+
+  @override
+  String get curatedPlanInactive => 'プランは無効な状態で保存されます。プラン画面で編集して有効にできます。';
+
+  @override
+  String get curatedEquipment => '器具';
+
+  @override
+  String get curatedSource => '出典';
+
+  @override
+  String get curatedSchedule => 'スケジュール';
+
+  @override
+  String get curatedExercises => 'エクササイズ';
+
+  @override
+  String get curatedUpdateAvailable => '新しいバージョンがあります。新しいコピーとして保存できます。';
+
+  @override
+  String get curatedActivatePlanTitle => 'トレーニングプランを有効化しますか？';
+
+  @override
+  String get curatedActivatePlanBody => 'プランを保存しました。今すぐアクティブなトレーニングプランに設定しますか？';
+
+  @override
+  String curatedActivatePlanReplaceBody(String planName) {
+    return 'プランを保存しました。今すぐ有効化すると、現在のプラン「$planName」は一時停止されます。';
+  }
+
+  @override
+  String get curatedActivateNow => '今すぐ有効化';
+
+  @override
+  String get curatedNotNow => 'あとで';
+
+  @override
+  String get curatedPlanActivated => 'トレーニングプランを有効化しました。';
+
+  @override
+  String get workoutMyRoutines => 'マイルーチン';
+
+  @override
+  String get workoutNewFolder => '新しいフォルダ';
+
+  @override
+  String get workoutCreateFolderTitle => '新しいフォルダを作成';
+
+  @override
+  String get workoutRenameFolderTitle => 'フォルダ名を変更';
+
+  @override
+  String get workoutNewFolderHint => '新しいフォルダ';
+
+  @override
+  String get workoutFolderNameExists => 'この名前のフォルダはすでに存在します。';
+
+  @override
+  String get workoutFolderAddRoutine => 'ルーチンを追加';
+
+  @override
+  String get workoutRenameFolder => 'フォルダ名を変更';
+
+  @override
+  String get workoutDeleteFolder => 'フォルダを削除';
+
+  @override
+  String get workoutDeleteFolderTitle => 'フォルダを削除';
+
+  @override
+  String get workoutDeleteFolderConfirmContent =>
+      'このフォルダを削除すると、すべてのルーチンが「マイルーチン」に移動されます。';
+
+  @override
+  String get suppSchedule => '摂取スケジュール';
+
+  @override
+  String get suppScheduleDaily => '毎日';
+
+  @override
+  String get suppScheduleWeekdays => '指定した曜日';
+
+  @override
+  String get suppScheduleInterval => 'N日ごと';
+
+  @override
+  String get suppScheduleAsNeeded => '必要に応じて';
+
+  @override
+  String get suppScheduleEveryDays => '繰り返す間隔（日）';
+
+  @override
+  String get suppScheduleStartDate => '開始日';
+
+  @override
+  String get suppScheduleSelectDay => '曜日を1つ以上選択してください';
+
+  @override
+  String get suppSchedulePositiveInteger => '1以上の整数を入力してください';
+
+  @override
+  String get suppRecommendationUnverified =>
+      'お住まいの地域での法的状況または医学的な適合性は確認されていません。医療専門家に相談せずに摂取しないでください。自動的な用量の推奨はありません。';
+
+  @override
+  String get suppCreatineCalculate => 'Calculate creatine dose (0.1 g/kg)';
+
+  @override
+  String get suppCreatineNoWeight =>
+      'Please record your body weight in measurements first.';
+
+  @override
+  String get suppMedicalAdvice =>
+      'この物質は医師に相談し、医学的管理のもとでのみ使用してください。自動的な用量の推奨はありません。';
+
+  @override
+  String get suppAdviceUnknown => 'この物質を分類するための情報が不足しています。使用前に医療専門家に相談してください。';
+
+  @override
+  String get suppExtraSettings => '追加設定';
+
+  @override
+  String get suppOverviewGoal => '1日の目標';
+
+  @override
+  String get suppOverviewLimit => '1日の上限';
+
+  @override
+  String get suppRecommendationRegion => 'Select country';
+
+  @override
+  String get suppRecommendationRegionHelp =>
+      'Which country should the recommendation apply to? Your location is not detected automatically.';
+
+  @override
+  String get suppRecommendationAdult => 'I confirm that I am an adult.';
+
+  @override
+  String get suppBasisConfirmTitle => 'Confirm quantity basis';
+
+  @override
+  String get suppBasisConfirmHelp =>
+      'Were your existing amounts and goals recorded on the same basis? Existing values will not be converted. If not, cancel.';
+
+  @override
+  String get suppStack => 'マイスタック';
+
+  @override
+  String get suppAllCatalog => 'すべてのサプリメント';
+
+  @override
+  String get suppAddStack => 'スタックに追加';
+
+  @override
+  String get suppRemoveConfirm => 'このサプリメントをスタックから削除しますか？これまでの記録は保持されます。';
+
+  @override
+  String get liveReplaceExercise => '種目を変更';
+
+  @override
+  String get checkWeightTitle => '体重を確認';
+
+  @override
+  String checkWeightMessage(String previous, String current) {
+    return '前回は$previous、今回は$currentです。この値を保存しますか？';
+  }
+
+  @override
+  String get reminderTest => 'テスト通知を送信';
+
+  @override
+  String get reminderTestBody => '通知は有効です。';
+
+  @override
+  String get reminderQuiet => '通知の休止時間';
+
+  @override
+  String get reminderQuietHint => 'この時間帯は通知を休止します。休憩タイマーは動作します。';
+
+  @override
+  String get reminderQuietConflict => '通知の休止時間内です';
+
+  @override
+  String get reminderFrom => '開始';
+
+  @override
+  String get reminderUntil => '終了';
+
+  @override
+  String get reminderSpacing => '最短間隔';
+
+  @override
+  String reminderMinutes(int count) {
+    return '$count 分';
+  }
+
+  @override
+  String get reminderWindowError => '開始時刻と終了時刻を確認してください。';
+
+  @override
+  String get reminderWater => '水分補給';
+
+  @override
+  String get reminderWaterHint => 'その時点の目標よりコップ1杯分以上少ない場合のみ。';
+
+  @override
+  String get reminderWaterBody => '水を一杯飲みませんか？';
+
+  @override
+  String get reminderFood => '夜のリマインダー';
+
+  @override
+  String get reminderFoodHint => '食事の記録がない日のみ。';
+
+  @override
+  String get reminderFoodBody => '今日の食事を記録しませんか？';
+
+  @override
+  String get reminderWeight => '朝の体重測定';
+
+  @override
+  String get reminderWeightHint => '今日の体重が未記録の場合のみ。';
+
+  @override
+  String get reminderWeightBody => '体重を記録しませんか？';
+
+  @override
+  String get reminderProtein => '夜のたんぱく質チェック';
+
+  @override
+  String get reminderProteinHint => '食事の記録があり、たんぱく質の目標を大きく下回る場合のみ。';
+
+  @override
+  String get reminderProteinBody => '今日のたんぱく質の記録を確認しましょう。';
+
+  @override
+  String get drinkSparkling => '炭酸水';
+
+  @override
+  String get drinkTea => 'お茶';
+
+  @override
+  String get drinkCoffee => 'コーヒー';
+
+  @override
+  String get drinkSoda => 'ソーダ';
+
+  @override
+  String get drinkZero => 'ゼロ';
+
+  @override
+  String get drinkJuice => 'ジュース';
+
+  @override
+  String get drinkEnergy => 'エナジー';
+
+  @override
+  String get drinkBeer => 'ビール';
+
+  @override
+  String get drinkWine => 'ワイン';
+
+  @override
+  String get drinkSpirits => '蒸留酒';
+
+  @override
+  String get drinkCustom => 'その他';
+
+  @override
+  String get drinkAlcohol => 'アルコール';
+
+  @override
+  String get drinkEstimate => '推定値';
+
+  @override
+  String drinkLogAmount(String amount) {
+    return '$amountを記録';
+  }
+
+  @override
+  String get drinkEdit => '飲み物を編集';
+
+  @override
+  String drinkInvalidVolume(String amount) {
+    return '$amount以下の量を入力してください。';
+  }
 }

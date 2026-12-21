@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:train_libre/util/cancellation_token.dart';
@@ -94,7 +96,7 @@ void main() {
       ''').getSingle();
       expect(
         analysis.read<String>('analysis_version'),
-        'sleep-health-score-v4',
+        'sleep-health-score-v5',
       );
       expect(analysis.readNullable<double>('score'), isNotNull);
       expect(analysis.readNullable<int>('interruptions_count'), 1);
@@ -164,11 +166,11 @@ void main() {
 
     final score = analysis.readNullable<double>('score');
     expect(score, isNotNull);
-    // Asleep-only stages do not establish wake time or time in bed, so
-    // continuity is unavailable along with architecture and heart rate.
+    // Staged sleep without wake segments still scores WASO as 0, while REM
+    // (10%), regularity (10%) and heart rate are missing (completeness = 0.80).
     expect(
       analysis.readNullable<double>('score_completeness'),
-      closeTo(0.55, 0.0001),
+      closeTo(0.80, 0.0001),
     );
 
     await db.close();
@@ -700,7 +702,7 @@ void main() {
           .getSingle();
       expect(
         migrated.read<String>('analysis_version'),
-        'sleep-health-score-v4',
+        'sleep-health-score-v5',
       );
       expect(
         migrated.readNullable<double>('score_completeness'),
@@ -782,6 +784,250 @@ void main() {
           )
           .getSingle();
       expect(scored.read<int>('total_sleep_minutes'), 480);
+      await db.close();
+    },
+  );
+
+  test(
+    'staged sleep without awakenings scores WASO as 0 instead of unavailable',
+    () async {
+      final db = AppDatabase(
+        NativeDatabase.memory(
+          setup: (rawDb) => rawDb.execute('PRAGMA foreign_keys = ON;'),
+        ),
+      );
+      final service = SleepPipelineService(database: db);
+
+      final start = DateTime.utc(2026, 3, 1, 22);
+      final batch = SleepRawIngestionBatch(
+        sessions: [
+          SleepIngestionSession(
+            recordId: 'staged-zero-wake',
+            startAtUtc: start,
+            endAtUtc: start.add(const Duration(hours: 8)),
+            platformSessionType: 'sleep',
+            sourcePlatform: 'healthkit',
+          ),
+        ],
+        stageSegments: [
+          SleepIngestionStageSegment(
+            recordId: 'seg-light',
+            sessionRecordId: 'staged-zero-wake',
+            startAtUtc: start,
+            endAtUtc: start.add(const Duration(hours: 5)),
+            platformStage: 'core',
+            sourcePlatform: 'healthkit',
+          ),
+          SleepIngestionStageSegment(
+            recordId: 'seg-deep',
+            sessionRecordId: 'staged-zero-wake',
+            startAtUtc: start.add(const Duration(hours: 5)),
+            endAtUtc: start.add(const Duration(hours: 6, minutes: 30)),
+            platformStage: 'deep',
+            sourcePlatform: 'healthkit',
+          ),
+          SleepIngestionStageSegment(
+            recordId: 'seg-rem',
+            sessionRecordId: 'staged-zero-wake',
+            startAtUtc: start.add(const Duration(hours: 6, minutes: 30)),
+            endAtUtc: start.add(const Duration(hours: 8)),
+            platformStage: 'rem',
+            sourcePlatform: 'healthkit',
+          ),
+        ],
+        heartRateSamples: const [],
+      );
+
+      await service.runImport(batch: batch);
+
+      final analysis = await db.customSelect('''
+        SELECT
+          score,
+          interruptions_count,
+          interruptions_wake_minutes,
+          score_completeness,
+          score_breakdown_json
+        FROM sleep_nightly_analyses
+        WHERE session_id = 'staged-zero-wake'
+        LIMIT 1
+      ''').getSingle();
+
+      expect(analysis.readNullable<double>('score'), isNotNull);
+      expect(analysis.readNullable<int>('interruptions_count'), 0);
+      expect(analysis.readNullable<int>('interruptions_wake_minutes'), 0);
+      expect(
+        analysis.readNullable<double>('score_completeness'),
+        closeTo(0.90, 0.0001),
+      );
+
+      final breakdown = jsonDecode(
+        analysis.read<String>('score_breakdown_json'),
+      ) as Map<String, dynamic>;
+      expect(
+        (breakdown['wasoScore'] as num?)?.toDouble(),
+        closeTo(100.0, 0.0001),
+      );
+      expect(
+        (breakdown['continuityScore'] as num?)?.toDouble(),
+        closeTo(100.0, 0.0001),
+      );
+      expect(breakdown['seScore'], isNull);
+
+      await db.close();
+    },
+  );
+
+  test('recomputeStoredHistory migrates staged zero-wake nights with null WASO once and is idempotent', () async {
+    final db = AppDatabase(
+      NativeDatabase.memory(
+        setup: (rawDb) => rawDb.execute('PRAGMA foreign_keys = ON;'),
+      ),
+    );
+    final service = SleepPipelineService(database: db);
+
+    final start = DateTime.utc(2026, 3, 2, 22);
+    final batch = SleepRawIngestionBatch(
+      sessions: [
+        SleepIngestionSession(
+          recordId: 'legacy-zero-wake',
+          startAtUtc: start,
+          endAtUtc: start.add(const Duration(hours: 8)),
+          platformSessionType: 'sleep',
+          sourcePlatform: 'healthkit',
+        ),
+      ],
+      stageSegments: [
+        SleepIngestionStageSegment(
+          recordId: 'legacy-seg-light',
+          sessionRecordId: 'legacy-zero-wake',
+          startAtUtc: start,
+          endAtUtc: start.add(const Duration(hours: 5)),
+          platformStage: 'core',
+          sourcePlatform: 'healthkit',
+        ),
+        SleepIngestionStageSegment(
+          recordId: 'legacy-seg-deep',
+          sessionRecordId: 'legacy-zero-wake',
+          startAtUtc: start.add(const Duration(hours: 5)),
+          endAtUtc: start.add(const Duration(hours: 6, minutes: 30)),
+          platformStage: 'deep',
+          sourcePlatform: 'healthkit',
+        ),
+        SleepIngestionStageSegment(
+          recordId: 'legacy-seg-rem',
+          sessionRecordId: 'legacy-zero-wake',
+          startAtUtc: start.add(const Duration(hours: 6, minutes: 30)),
+          endAtUtc: start.add(const Duration(hours: 8)),
+          platformStage: 'rem',
+          sourcePlatform: 'healthkit',
+        ),
+      ],
+      heartRateSamples: const [],
+    );
+
+    await service.runImport(batch: batch);
+
+    // Simulate legacy stored v4 row affected by the bug where WASO/interruptions
+    // were stored as NULL despite staged sleep segments.
+    await db.customUpdate('''
+        UPDATE sleep_nightly_analyses
+        SET
+          analysis_version = 'sleep-health-score-v4',
+          interruptions_count = NULL,
+          interruptions_wake_minutes = NULL,
+          score_breakdown_json = '{"score":98.0,"state":"good","completeness":0.65,"durationScore":100.0,"deepScore":100.0,"remScore":90.0,"regularityValidDays":1,"regularityUsed":false,"regularityStable":false}'
+        WHERE session_id = 'legacy-zero-wake'
+        ''');
+
+    expect(await service.recomputeStoredHistory(), 1);
+
+    final migrated = await db.customSelect('''
+        SELECT
+          interruptions_count,
+          interruptions_wake_minutes,
+          score_completeness,
+          score_breakdown_json
+        FROM sleep_nightly_analyses
+        WHERE session_id = 'legacy-zero-wake'
+        LIMIT 1
+      ''').getSingle();
+
+    expect(migrated.readNullable<int>('interruptions_count'), 0);
+    expect(migrated.readNullable<int>('interruptions_wake_minutes'), 0);
+    expect(
+      migrated.readNullable<double>('score_completeness'),
+      closeTo(0.90, 0.0001),
+    );
+    final breakdown = jsonDecode(
+      migrated.read<String>('score_breakdown_json'),
+    ) as Map<String, dynamic>;
+    expect(
+      (breakdown['wasoScore'] as num?)?.toDouble(),
+      closeTo(100.0, 0.0001),
+    );
+    expect(
+      (breakdown['continuityScore'] as num?)?.toDouble(),
+      closeTo(100.0, 0.0001),
+    );
+
+    expect(await service.recomputeStoredHistory(), 0);
+
+    await db.close();
+  });
+  test(
+    'incomplete staged timelines remain unknown after v4 migration',
+    () async {
+      final db = AppDatabase(NativeDatabase.memory());
+      final service = SleepPipelineService(database: db);
+      final start = DateTime.utc(2026, 3, 3, 22);
+      final batch = SleepRawIngestionBatch(
+        sessions: [
+          SleepIngestionSession(
+            recordId: 'gap',
+            startAtUtc: start,
+            endAtUtc: start.add(const Duration(hours: 8)),
+            platformSessionType: 'sleep',
+            sourcePlatform: 'healthkit',
+          ),
+        ],
+        stageSegments: [
+          SleepIngestionStageSegment(
+            recordId: 'before-gap',
+            sessionRecordId: 'gap',
+            startAtUtc: start,
+            endAtUtc: start.add(const Duration(hours: 3)),
+            platformStage: 'core',
+            sourcePlatform: 'healthkit',
+          ),
+          SleepIngestionStageSegment(
+            recordId: 'after-gap',
+            sessionRecordId: 'gap',
+            startAtUtc: start.add(const Duration(hours: 4)),
+            endAtUtc: start.add(const Duration(hours: 8)),
+            platformStage: 'rem',
+            sourcePlatform: 'healthkit',
+          ),
+        ],
+        heartRateSamples: const [],
+      );
+      await service.runImport(
+        batch: batch,
+        analysisVersion: 'sleep-health-score-v4',
+      );
+      expect(await service.recomputeStoredHistory(), 1);
+      final analysis = await db
+          .customSelect(
+            "SELECT interruptions_count, interruptions_wake_minutes, analysis_version "
+            "FROM sleep_nightly_analyses WHERE session_id = 'gap'",
+          )
+          .getSingle();
+      expect(analysis.readNullable<int>('interruptions_count'), isNull);
+      expect(analysis.readNullable<int>('interruptions_wake_minutes'), isNull);
+      expect(
+        analysis.read<String>('analysis_version'),
+        'sleep-health-score-v5',
+      );
+      expect(await service.recomputeStoredHistory(), 0);
       await db.close();
     },
   );

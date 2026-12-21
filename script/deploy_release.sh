@@ -70,6 +70,31 @@ VERSION_NUMBER=${FULL_VERSION%+*}
 
 echo "Active version: $VERSION_NUMBER"
 
+# The build number advances independently. Reusing the marketing version
+# would collide with an existing release even when the binary has a new build.
+if [[ ! "$FULL_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.-]+)?\+[0-9]+$ ]]; then
+  echo "Error: Expected a version with a numeric build number, e.g. 1.8.0+1008011." >&2
+  exit 1
+fi
+RELEASE_TAG="v$VERSION_NUMBER"
+git check-ref-format "refs/tags/$RELEASE_TAG"
+if git show-ref --verify --quiet "refs/tags/$RELEASE_TAG"; then
+  echo "Error: Local tag $RELEASE_TAG exists. Choose a new version in pubspec.yaml." >&2
+  exit 1
+fi
+REMOTE_TAG=$(git ls-remote --tags --refs origin "refs/tags/$RELEASE_TAG")
+if [ -n "$REMOTE_TAG" ]; then
+  echo "Error: Remote tag $RELEASE_TAG exists. Choose a new version in pubspec.yaml." >&2
+  exit 1
+fi
+# Include draft releases without a tag. An auth/network error must stop the
+# preflight, so don't interpret a failed API request as an available version.
+RELEASES=$(gh api --paginate 'repos/{owner}/{repo}/releases?per_page=100' --jq '.[].tag_name')
+if grep -Fxq "$RELEASE_TAG" <<< "$RELEASES"; then
+  echo "Error: GitHub release $RELEASE_TAG exists. Choose a new version in pubspec.yaml." >&2
+  exit 1
+fi
+
 if [[ "$VERSION_NUMBER" =~ [a-zA-Z] ]]; then
   IS_PRERELEASE=true
   echo "Pre-release version detected."
@@ -145,7 +170,7 @@ echo "Running core build preparation pipeline..."
 run_flutter clean
 
 OLD_BUILD_NUMBER=${FULL_VERSION#*+}
-NEW_BUILD_NUMBER=$((OLD_BUILD_NUMBER + 1))
+NEW_BUILD_NUMBER=$((10#$OLD_BUILD_NUMBER + 1))
 
 echo "Preparing the next build number: $OLD_BUILD_NUMBER -> $NEW_BUILD_NUMBER"
 
@@ -200,33 +225,23 @@ else
   echo "No changes to commit for release."
 fi
 
-if git rev-parse "v$VERSION_NUMBER" >/dev/null 2>&1; then
-  echo "Tag v$VERSION_NUMBER already exists. Overwriting tag..."
-  git tag -d "v$VERSION_NUMBER" || true
-  git push origin :refs/tags/"v$VERSION_NUMBER" || true
-fi
-
 git tag -a "v$VERSION_NUMBER" -m "Release v$VERSION_NUMBER"
 git push origin "$CURRENT_BRANCH"
-git push origin --tags
+git push origin "refs/tags/$RELEASE_TAG"
 
 # ------------------------------------------------------------------------------
 # STEP 6: GitHub Release & Asset Upload
 # ------------------------------------------------------------------------------
 echo "Generating GitHub Release Container as Draft..."
-if gh release view "v$VERSION_NUMBER" >/dev/null 2>&1; then
-  gh release delete "v$VERSION_NUMBER" --yes
-fi
-
 if [ "$IS_PRERELEASE" = "true" ]; then
   gh release create "v$VERSION_NUMBER" \
-    --draft \
+    --draft --verify-tag \
     --title "Release v$VERSION_NUMBER" \
     --notes-file "$CHANGELOG_TEMP_FILE" \
     --prerelease
 else
   gh release create "v$VERSION_NUMBER" \
-    --draft \
+    --draft --verify-tag \
     --title "Release v$VERSION_NUMBER" \
     --notes-file "$CHANGELOG_TEMP_FILE"
 fi

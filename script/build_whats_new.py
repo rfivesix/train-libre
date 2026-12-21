@@ -59,6 +59,7 @@ LOCALE_TO_LANG = {
     "ja": "ja",
     "es-ES": "es",
     "nl-NL": "nl",
+    "sv-SE": "sv",
     "en-GB": None,
 }
 

@@ -100,6 +100,7 @@ class RegionSelectionSlide extends StatelessWidget {
       OffCatalogCountry.nl => l10n.settingsFoodDbRegionNetherlands,
       OffCatalogCountry.es => l10n.settingsFoodDbRegionSpain,
       OffCatalogCountry.au => l10n.settingsFoodDbRegionAustralia,
+      OffCatalogCountry.se => l10n.settingsFoodDbRegionSweden,
     };
   }
 }

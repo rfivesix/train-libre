@@ -3,7 +3,6 @@
 
 import 'dart:async';
 
-import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/rendering.dart' show RenderAbstractViewport;
 import 'package:material_ui/material_ui.dart';
 
@@ -21,6 +20,8 @@ import '../domain/models/set_log.dart';
 import '../../../services/haptic_feedback_service.dart';
 import '../domain/live_activity/workout_live_activity_strings.dart';
 import 'live_workout_view_model.dart';
+import 'workout_morph_route.dart';
+import '../../app/presentation/widgets/running_workout_overlay.dart';
 import 'reorder_scroll_anchor.dart';
 import '../domain/detect_personal_record_use_case.dart';
 import '../../../services/unit_service.dart';
@@ -33,6 +34,7 @@ import 'package:provider/provider.dart';
 
 import 'workout_summary_screen.dart';
 import 'widgets/add_set_button.dart';
+import 'widgets/set_row_style.dart';
 import 'widgets/workout_card.dart';
 import 'widgets/reorder_drag_proxy.dart';
 import 'widgets/reorderable_set_list.dart';
@@ -43,7 +45,8 @@ import 'widgets/exercise_e1rm_summary.dart';
 import 'widgets/log_mask_labels.dart';
 import 'widgets/live_workout_set_row.dart';
 import 'widgets/workout_keyboard_accessory_bar.dart';
-import 'widgets/exercise_notes_dialog.dart';
+import 'widgets/workout_exercise_notes_editor.dart';
+import 'widgets/live_workout_exercise_details.dart';
 import 'widgets/live_workout_fab.dart';
 import 'widgets/live_workout_rest_bar.dart';
 import 'widgets/routine_pause_time_dialog.dart';
@@ -52,7 +55,6 @@ import 'package:flutter_lucide/flutter_lucide.dart';
 
 import '../../../widgets/common/platform_adaptive_dropdown.dart';
 
-import '../../../util/time_util.dart';
 import '../../../widgets/common/app_button.dart';
 import '../../../widgets/common/empty_states/cold_start_empty_state.dart';
 import '../../../services/telemetry/telemetry_service.dart';
@@ -63,8 +65,7 @@ import '../../diary/presentation/widgets/ai_neural_cloud_orb_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../domain/models/workout_log.dart';
-
-String _formatPauseTime(int? seconds) => formatPauseDuration(seconds);
+import '../domain/models/workout_exercise_notes.dart';
 
 /// The active workout tracking screen, managing the real-time session state.
 ///
@@ -278,12 +279,19 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
     _scrollToActiveExercise(attempt: attempt + 1, request: request);
   }
 
-  void _handleBack() {
+  void _handleBack({bool minimize = true}) {
+    if (_canPop) return;
     setState(() {
       _canPop = true;
     });
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) Navigator.of(context).pop();
+      if (!mounted) return;
+      final route = ModalRoute.of(context);
+      if (minimize && route is WorkoutMinimization) {
+        route.minimize(RunningWorkoutOverlay.inFlight);
+      } else {
+        Navigator.of(context).pop();
+      }
     });
   }
 
@@ -481,39 +489,6 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
     return re.exercise.isCardio;
   }
 
-  Widget _buildPauseTimerRow({
-    required int? pauseSeconds,
-    required AppLocalizations l10n,
-    required TextTheme textTheme,
-    required ColorScheme colorScheme,
-    required VoidCallback onTap,
-  }) {
-    final textColor = textTheme.titleLarge?.color ?? colorScheme.onSurface;
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(8),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(LucideIcons.timer, size: 20, color: textColor),
-            const SizedBox(width: 8),
-            Text(
-              pauseSeconds != null && pauseSeconds > 0
-                  ? _formatPauseTime(pauseSeconds)
-                  : l10n.timerOffLabel.toUpperCase(),
-              style: textTheme.bodyMedium?.copyWith(
-                color: textColor,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   Widget _buildExerciseCardHeader(
     BuildContext context,
     RoutineExercise routineExercise,
@@ -542,9 +517,7 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
         routineExercise.exercise.getLocalizedName(context),
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
-        style: textTheme.titleLarge?.copyWith(
-          fontWeight: FontWeight.bold,
-        ),
+        style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
       ),
     );
     final titleContent = membership == null
@@ -607,7 +580,7 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
             ),
           );
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 2),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -642,8 +615,14 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
                             ? l10n.disconnectSuperset
                             : l10n.connectSuperset,
                         icon: isConnectedBelow
-                            ? LucideIcons.unlink
+                            ? LucideIcons.link_off
                             : LucideIcons.link,
+                      ),
+                    if (routineExercise.id != null)
+                      PlatformAdaptivePopupMenuItem(
+                        value: 'replace',
+                        label: l10n.liveReplaceExercise,
+                        icon: LucideIcons.arrow_left_right,
                       ),
                     PlatformAdaptivePopupMenuItem(
                       value: 'remove',
@@ -664,6 +643,9 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
                         break;
                       case 'superset':
                         manager.toggleSupersetAfter(index);
+                        break;
+                      case 'replace':
+                        _addExercise(replacing: routineExercise);
                         break;
                       case 'remove':
                         _removeExercise(routineExercise);
@@ -710,7 +692,7 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
           await WorkoutLocalDataSource.instance.deleteWorkoutLog(logId);
         }
         await manager.clearLocalSessionState();
-        if (mounted) _handleBack();
+        if (mounted) _handleBack(minimize: false);
         return;
       }
       await manager.finishWorkout(
@@ -756,103 +738,117 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
     });
   }
 
-  void _editExerciseNotes(BuildContext context, RoutineExercise re) async {
+  Future<void> _editExerciseNotes(
+    BuildContext context,
+    RoutineExercise exercise, {
+    int? index,
+  }) async {
+    final manager = context.read<LiveWorkoutViewModel>();
+    final notes = manager.workoutNotesFor(exercise);
+    final items = manager.workoutNoteItemsFor(exercise);
+    if (index != null && (index < 0 || index >= notes.length)) return;
+    final existing = index == null ? null : notes[index];
     final l10n = AppLocalizations.of(context)!;
-    final manager = Provider.of<LiveWorkoutViewModel>(context, listen: false);
-
-    final canEditRoutineNote = manager.canEditRoutineNoteFor(re);
-    final scope = await showGlassBottomMenu<String>(
-      context: context,
-      title: l10n.noteTypeTitle,
-      contentBuilder: (ctx, close) {
-        Widget option({
-          required String key,
-          required IconData icon,
-          required String title,
-          required String description,
-        }) => ListTile(
-          leading: Icon(icon),
-          title: Text(title),
-          subtitle: Text(description),
-          onTap: () {
-            close();
-            Navigator.of(ctx).pop(key);
-          },
-        );
-
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            option(
-              key: 'exercise',
-              icon: LucideIcons.pin,
-              title: l10n.pinnedExerciseNoteTitle,
-              description: l10n.pinnedExerciseNoteDescription,
-            ),
-            if (canEditRoutineNote)
-              option(
-                key: 'routine',
-                icon: LucideIcons.bookmark,
-                title: l10n.pinnedRoutineNoteTitle,
-                description: l10n.pinnedRoutineNoteDescription,
-              ),
-            option(
-              key: 'workout',
-              icon: LucideIcons.file_text,
-              title: l10n.workoutExerciseNoteTitle,
-              description: l10n.workoutExerciseNoteDescription,
-            ),
-          ],
-        );
+    final result = await showWorkoutExerciseNoteEditor(
+      context,
+      initialNote: existing,
+      validate: (value) {
+        final updated = List<String>.of(notes);
+        if (index == null) {
+          if (value.isNotEmpty) updated.add(value);
+        } else if (value.isEmpty) {
+          updated.removeAt(index);
+        } else {
+          updated[index] = value;
+        }
+        final encoded = WorkoutExerciseNotes.encode(updated);
+        return encoded != null && encoded.length > 10000
+            ? l10n.workoutExerciseNotesLimit
+            : null;
       },
-    );
-    if (scope == null || !context.mounted) return;
-
-    final initialNotes = switch (scope) {
-      'exercise' => re.exercise.pinnedNote,
-      'routine' => re.notes,
-      _ => manager.workoutNoteFor(re),
-    };
-    final result = await showGlassBottomMenu<String?>(
-      context: context,
-      title: switch (scope) {
-        'exercise' => l10n.pinnedExerciseNoteTitle,
-        'routine' => l10n.pinnedRoutineNoteTitle,
-        _ => l10n.workoutExerciseNoteTitle,
-      },
-      contentBuilder: (ctx, close) => ExerciseNotesDialog(
-        initialNotes: initialNotes,
-        onSave: (notes) {
-          close();
-          Navigator.of(ctx).pop(notes);
-        },
-        onDelete: () {
-          close();
-          Navigator.of(ctx).pop('');
-        },
-        onCancel: () {
-          close();
-          Navigator.of(ctx).pop(null);
-        },
-      ),
     );
     if (result == null) return;
-    switch (scope) {
-      case 'exercise':
-        await manager.updatePinnedExerciseNote(re, result);
-      case 'routine':
-        await manager.updateRoutineExerciseNote(re, result);
-      default:
-        await manager.updateWorkoutExerciseNote(re, result);
+    if (index == null) {
+      await manager.addWorkoutExerciseNote(exercise, result);
+    } else {
+      final type = items[index].type;
+      if (type == 'exercise' && exercise.exercise.pinnedNote == existing) {
+        await manager.updatePinnedExerciseNote(exercise, result);
+      } else if (type == 'routine' && exercise.notes == existing) {
+        await manager.updateRoutineExerciseNote(exercise, result);
+      }
+      await manager.editWorkoutExerciseNote(
+        exercise,
+        index,
+        result,
+        expected: existing,
+      );
     }
   }
 
+  Future<void> _deleteExerciseNote(
+    LiveWorkoutViewModel manager,
+    RoutineExercise exercise,
+    int index,
+    String note,
+  ) async {
+    final items = manager.workoutNoteItemsFor(exercise);
+    if (index < items.length && items[index].text == note) {
+      if (items[index].type == 'exercise' &&
+          exercise.exercise.pinnedNote == note) {
+        await manager.updatePinnedExerciseNote(exercise, null);
+      } else if (items[index].type == 'routine' && exercise.notes == note) {
+        await manager.updateRoutineExerciseNote(exercise, null);
+      }
+    }
+    await manager.deleteWorkoutExerciseNote(exercise, index, expected: note);
+  }
+
+  Future<void> _changeExerciseNoteType(
+    BuildContext context,
+    RoutineExercise exercise,
+    int index,
+  ) async {
+    final manager = context.read<LiveWorkoutViewModel>();
+    final items = manager.workoutNoteItemsFor(exercise);
+    if (index >= items.length) return;
+    final item = items[index];
+    final pinned = exercise.exercise.pinnedNote?.trim();
+    final routine = exercise.notes?.trim();
+    final scope = await showWorkoutExerciseNoteTypeMenu(
+      context,
+      currentType: item.type,
+      canPinExercise: exercise.exercise.uuid != null,
+      canPinRoutine: manager.canEditRoutineNoteFor(exercise),
+      exerciseAvailable:
+          pinned == null || pinned.isEmpty || pinned == item.text,
+      routineAvailable:
+          routine == null || routine.isEmpty || routine == item.text,
+    );
+    if (scope == null || scope == item.type) return;
+    if (scope == 'exercise') {
+      await manager.updatePinnedExerciseNote(exercise, item.text);
+    }
+    if (scope == 'routine') {
+      await manager.updateRoutineExerciseNote(exercise, item.text);
+    }
+    if (item.type == 'exercise' && pinned == item.text) {
+      await manager.updatePinnedExerciseNote(exercise, null);
+    }
+    if (item.type == 'routine' && routine == item.text) {
+      await manager.updateRoutineExerciseNote(exercise, null);
+    }
+    await manager.setWorkoutNoteType(exercise, index, item.text, scope);
+  }
+
   void _addExercise({
+    RoutineExercise? replacing,
     BuildContext? sourceContext,
     WidgetBuilder? sourceBuilder,
     void Function(bool hidden)? onSourceVisibilityChanged,
   }) async {
     final manager = Provider.of<LiveWorkoutViewModel>(context, listen: false);
+    final workout = manager.currentWorkout?.id;
     final selectedExercise = await Navigator.of(context).push<Exercise>(
       CardMorphRoute(
         sourceContext: sourceContext,
@@ -864,16 +860,28 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
       ),
     );
 
-    if (selectedExercise != null) {
+    if (selectedExercise != null &&
+        mounted &&
+        manager.currentWorkout?.id == workout) {
       final lastSets = await WorkoutLocalDataSource.instance
           .getLastSetsForExercise(
             exerciseId: selectedExercise.uuid,
             exerciseNameSnapshot: selectedExercise.canonicalName,
           );
-      if (mounted) {
-        setState(() {
-          manager.lastPerformances[selectedExercise.canonicalName] = lastSets;
-        });
+      if (!mounted || manager.currentWorkout?.id != workout) return;
+      manager.lastPerformances[selectedExercise.canonicalName] = lastSets;
+      if (replacing != null) {
+        try {
+          await manager.replaceExercise(replacing.id!, selectedExercise);
+        } catch (error) {
+          debugPrint('[LiveWorkout] Could not replace exercise: $error');
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(AppLocalizations.of(context)!.error)),
+            );
+          }
+        }
+        return;
       }
       await manager.addExercise(selectedExercise);
       if (mounted) {
@@ -1331,6 +1339,7 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
           extendBody: true,
           extendBodyBehindAppBar: true,
           appBar: GlobalAppBar(
+            showWorkoutShortcut: false,
             automaticallyImplyLeading: false,
             // Down, not back: this does not leave the workout, it minimizes
             // it into the running workout bar above the bottom navigation.
@@ -1353,11 +1362,7 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
               ),
             ],
             bottomHeight: LiveWorkoutSummaryBar.preferredHeight,
-            bottom: Consumer<LiveWorkoutViewModel>(
-              builder: (context, vm, _) {
-                return LiveWorkoutSummaryBar(workout: vm);
-              },
-            ),
+            bottom: LiveWorkoutSummaryBar(workout: manager),
           ),
           body: isLoading
               ? const Center(child: CircularProgressIndicator())
@@ -1409,94 +1414,37 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
                                                 .bottomContentSpacer) +
                                       MediaQuery.paddingOf(context).bottom,
                                 ),
-                                      onReorderStart: (index) {
-                                        _isDragActive = true;
-                                        ReorderHapticFeedback.onDragStart(
-                                          index,
-                                        );
-                                        _scrollAnchor.discard();
-                                        _collapseTimer?.cancel();
-                                        _expandTimer?.cancel();
-                                        if (!_isDragging) {
-                                          setState(() {
-                                            _isDragging = true;
-                                          });
-                                        }
-                                      },
-                                      onReorderEnd: (index) {
-                                        _isDragActive = false;
-                                        ReorderHapticFeedback.onDragEnd();
-                                        _scheduleExpandAfterDrop();
-                                      },
-                                      proxyDecorator:
-                                          (
-                                            Widget child,
-                                            int index,
-                                            Animation<double> animation,
-                                          ) {
-                                            final l10n = AppLocalizations.of(
-                                              context,
-                                            )!;
-                                            final theme = Theme.of(context);
-                                            if (index >= 0 &&
-                                                index < exercises.length) {
-                                              final routineExercise =
-                                                  exercises[index];
-                                              final membership =
-                                                  supersetMembershipAt(
-                                                    exercises,
-                                                    index,
-                                                  );
-                                              final supersetColor =
-                                                  membership == null
-                                                  ? null
-                                                  : DesignConstants
-                                                        .supersetColors[membership
-                                                            .groupIndex %
-                                                        DesignConstants
-                                                            .supersetColors
-                                                            .length];
-                                              final proxyChild = WorkoutCard(
-                                                accentColor: supersetColor,
-                                                child: _buildExerciseCardHeader(
-                                                  context,
-                                                  routineExercise,
-                                                  index,
-                                                  l10n,
-                                                  theme.textTheme,
-                                                  theme.colorScheme,
-                                                  onEditPauseTime: null,
-                                                  isProxy: true,
-                                                ),
-                                              );
-                                              return buildReorderDragProxy(
-                                                context,
-                                                proxyChild,
-                                                animation,
-                                              );
-                                            }
-                                            return buildReorderDragProxy(
-                                              context,
-                                              child,
-                                              animation,
-                                            );
-                                          },
-                                      onReorderItem: _onReorderItem,
-                                      itemCount: exercises.length,
-                                      itemBuilder: (context, index) {
+                                onReorderStart: (index) {
+                                  _isDragActive = true;
+                                  ReorderHapticFeedback.onDragStart(index);
+                                  _scrollAnchor.discard();
+                                  _collapseTimer?.cancel();
+                                  _expandTimer?.cancel();
+                                  if (!_isDragging) {
+                                    setState(() {
+                                      _isDragging = true;
+                                    });
+                                  }
+                                },
+                                onReorderEnd: (index) {
+                                  _isDragActive = false;
+                                  ReorderHapticFeedback.onDragEnd();
+                                  _scheduleExpandAfterDrop();
+                                },
+                                proxyDecorator:
+                                    (
+                                      Widget child,
+                                      int index,
+                                      Animation<double> animation,
+                                    ) {
+                                      final l10n = AppLocalizations.of(
+                                        context,
+                                      )!;
+                                      final theme = Theme.of(context);
+                                      if (index >= 0 &&
+                                          index < exercises.length) {
                                         final routineExercise =
                                             exercises[index];
-                                        final exerciseNote = manager
-                                            .workoutNoteFor(
-                                              routineExercise,
-                                              workoutNotes,
-                                            )
-                                            ?.trim();
-                                        final hasExerciseNote =
-                                            exerciseNote?.isNotEmpty == true;
-                                        final showE1rmSummary = !_isCardio(
-                                          routineExercise,
-                                        );
                                         final membership = supersetMembershipAt(
                                           exercises,
                                           index,
@@ -1509,314 +1457,322 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
                                                   DesignConstants
                                                       .supersetColors
                                                       .length];
-
-                                        final isDeleting = _deletingExerciseIds
-                                            .contains(routineExercise.id);
-
-                                        return KeyedSubtree(
-                                          key: _scrollAnchor.keyFor(
-                                            routineExercise.id ?? index,
-                                          ),
-                                          child: AnimatedSize(
-                                            duration:
-                                                kReorderCardResizeDuration,
-                                            curve: Curves.easeInOutCubic,
-                                            alignment: Alignment.topCenter,
-                                            child: isDeleting
-                                                ? const SizedBox(
-                                                    width: double.infinity,
-                                                    height: 0,
-                                                  )
-                                                : AnimatedOpacity(
-                                                    duration: const Duration(
-                                                      milliseconds: 180,
-                                                    ),
-                                                    curve: Curves.easeOut,
-                                                    opacity: isDeleting
-                                                        ? 0.0
-                                                        : 1.0,
-                                                    child: RepaintBoundary(
-                                                      key: ValueKey(
-                                                        routineExercise.id,
-                                                      ),
-                                                      child: WorkoutCard(
-                                                        accentColor:
-                                                            supersetColor,
-                                                        continuesSupersetAbove:
-                                                            !(membership
-                                                                    ?.isFirst ??
-                                                                true),
-                                                        continuesSupersetBelow:
-                                                            !(membership
-                                                                    ?.isLast ??
-                                                                true),
-                                                        child: Column(
-                                                          crossAxisAlignment:
-                                                              CrossAxisAlignment
-                                                                  .start,
-                                                          children: [
-                                                            _buildExerciseCardHeader(
-                                                              context,
-                                                              routineExercise,
-                                                              index,
-                                                              l10n,
-                                                              textTheme,
-                                                              colorScheme,
-                                                              onEditPauseTime:
-                                                                  editPauseTime,
-                                                            ),
-                                                            Selector<
-                                                              LiveWorkoutViewModel,
-                                                              int?
-                                                            >(
-                                                              selector: (_, vm) =>
-                                                                  vm.pauseTimes[routineExercise
-                                                                      .id!],
-                                                              builder: (context, pauseSeconds, _) {
-                                                                if (_isDragging) {
-                                                                  return const SizedBox.shrink();
-                                                                }
-                                                                final noteRow = InkWell(
-                                                                  onTap: () =>
-                                                                      _editExerciseNotes(
-                                                                        context,
-                                                                        routineExercise,
-                                                                      ),
-                                                                  borderRadius:
-                                                                      BorderRadius.circular(
-                                                                        8,
-                                                                      ),
-                                                                  child: Padding(
-                                                                    padding:
-                                                                        const EdgeInsets.symmetric(
-                                                                          vertical:
-                                                                              4,
-                                                                        ),
-                                                                    child: Text(
-                                                                      hasExerciseNote
-                                                                          ? exerciseNote!
-                                                                          : l10n.workoutNoteAddHint,
-                                                                      maxLines:
-                                                                          hasExerciseNote
-                                                                          ? null
-                                                                          : 1,
-                                                                      overflow:
-                                                                          hasExerciseNote
-                                                                          ? TextOverflow.visible
-                                                                          : TextOverflow.ellipsis,
-                                                                      style: textTheme
-                                                                          .bodyMedium
-                                                                          ?.copyWith(
-                                                                            color:
-                                                                                colorScheme.onSurfaceVariant,
-                                                                          ),
-                                                                    ),
-                                                                  ),
-                                                                );
-                                                                final timerRow = _buildPauseTimerRow(
-                                                                  pauseSeconds:
-                                                                      pauseSeconds,
-                                                                  l10n: l10n,
-                                                                  textTheme:
-                                                                      textTheme,
-                                                                  colorScheme:
-                                                                      colorScheme,
-                                                                  onTap: () =>
-                                                                      editPauseTime(
-                                                                        routineExercise,
-                                                                      ),
-                                                                );
-
-                                                                return Padding(
-                                                                  padding:
-                                                                      const EdgeInsets.fromLTRB(
-                                                                        16,
-                                                                        0,
-                                                                        16,
-                                                                        12,
-                                                                      ),
-                                                                  child:
-                                                                      hasExerciseNote
-                                                                      ? Column(
-                                                                          crossAxisAlignment:
-                                                                              CrossAxisAlignment.start,
-                                                                          children: [
-                                                                            noteRow,
-                                                                            const SizedBox(
-                                                                              height: 2,
-                                                                            ),
-                                                                            timerRow,
-                                                                          ],
-                                                                        )
-                                                                      : Row(
-                                                                          children: [
-                                                                            timerRow,
-                                                                            const SizedBox(
-                                                                              width: 16,
-                                                                            ),
-                                                                            Expanded(
-                                                                              child: Align(
-                                                                                alignment: Alignment.centerRight,
-                                                                                child: noteRow,
-                                                                              ),
-                                                                            ),
-                                                                          ],
-                                                                        ),
-                                                                );
-                                                              },
-                                                            ),
-                                                            _isDragging
-                                                                ? const SizedBox.shrink()
-                                                                : AnimatedSize(
-                                                                    duration: const Duration(
-                                                                      milliseconds:
-                                                                          250,
-                                                                    ),
-                                                                    curve: Curves
-                                                                        .easeInOut,
-                                                                    alignment:
-                                                                        Alignment
-                                                                            .topCenter,
-                                                                    child: Column(
-                                                                      crossAxisAlignment:
-                                                                          CrossAxisAlignment
-                                                                              .start,
-                                                                      children: [
-                                                                        if (showE1rmSummary)
-                                                                          ExerciseE1rmSummary(
-                                                                            routineExercise:
-                                                                                routineExercise,
-                                                                            manager:
-                                                                                manager,
-                                                                          ),
-                                                                        Padding(
-                                                                          padding: const EdgeInsets.symmetric(
-                                                                            horizontal:
-                                                                                0.0,
-                                                                          ),
-                                                                          child: Selector<LiveWorkoutViewModel, Map<int, SetLog>>(
-                                                                            selector: (context, vm) {
-                                                                              final map = <int, SetLog>{};
-                                                                              for (final template in routineExercise.setTemplates) {
-                                                                                final log = vm.setLogs[template.id];
-                                                                                if (log != null) {
-                                                                                  map[template.id!] = log;
-                                                                                }
-                                                                              }
-                                                                              return map;
-                                                                            },
-                                                                            shouldRebuild: (prev, next) {
-                                                                              if (prev.length != next.length) {
-                                                                                return true;
-                                                                              }
-                                                                              if (!listEquals(prev.keys.toList(), next.keys.toList())) {
-                                                                                return true;
-                                                                              }
-                                                                              for (final key in prev.keys) {
-                                                                                final prevLog = prev[key];
-                                                                                final nextLog = next[key];
-                                                                                if (prevLog == null || nextLog == null) {
-                                                                                  return true;
-                                                                                }
-                                                                                if (prevLog.setType != nextLog.setType ||
-                                                                                    prevLog.isCompleted != nextLog.isCompleted ||
-                                                                                    prevLog.weightKg != nextLog.weightKg ||
-                                                                                    prevLog.reps != nextLog.reps ||
-                                                                                    prevLog.prescribedWeight != nextLog.prescribedWeight ||
-                                                                                    prevLog.prescribedRepMin != nextLog.prescribedRepMin ||
-                                                                                    prevLog.progressionData != nextLog.progressionData) {
-                                                                                  return true;
-                                                                                }
-                                                                              }
-                                                                              return false;
-                                                                            },
-                                                                            builder: (context, selection, child) {
-                                                                              final exerciseSetLogs = selection;
-                                                                              return AnimatedSize(
-                                                                                duration: const Duration(milliseconds: 260),
-                                                                                curve: Curves.easeInOutCubic,
-                                                                                alignment: Alignment.topCenter,
-                                                                                child: Column(
-                                                                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                                                                  children: [
-                                                                                    // FIX: Insert header row dynamically.
-                                                                                    _buildHeaderRow(routineExercise, l10n),
-
-                                                                                    // Set Rows
-                                                                                    ReorderableSetList(
-                                                                                      itemCount: routineExercise.setTemplates.length,
-                                                                                      enabled: routineExercise.id != null,
-                                                                                      onReorderSet: routineExercise.id == null
-                                                                                          ? null
-                                                                                          : (oldIndex, newIndex) => manager.reorderSet(
-                                                                                              routineExercise.id!,
-                                                                                              oldIndex,
-                                                                                              newIndex,
-                                                                                            ),
-                                                                                      itemBuilder: (context, setIndex) {
-                                                                                        final template = routineExercise.setTemplates[setIndex];
-                                                                                        final templateId = template.id!;
-                                                                                        final setLog = exerciseSetLogs[templateId];
-
-                                                                                        if (setLog == null) {
-                                                                                          return SizedBox.shrink(
-                                                                                            key: ValueKey('live_set_$templateId'),
-                                                                                          );
-                                                                                        }
-                                                                                        final currentSetTypes = routineExercise.setTemplates
-                                                                                            .map(
-                                                                                              (currentTemplate) =>
-                                                                                                  exerciseSetLogs[currentTemplate.id]?.setType ??
-                                                                                                  currentTemplate.setType,
-                                                                                            )
-                                                                                            .toList();
-                                                                                        final position = WorkoutSetPositionMapper.positionAt(
-                                                                                          currentSetTypes,
-                                                                                          setIndex,
-                                                                                        );
-
-                                                                                        return LiveWorkoutSetRow(
-                                                                                          key: ValueKey('live_set_$templateId'),
-                                                                                          setIndex: position.ordinal,
-                                                                                          rowIndex: setIndex,
-                                                                                          templateId: templateId,
-                                                                                          setLog: setLog,
-                                                                                          lastPerfSets:
-                                                                                              manager.lastPerformances[routineExercise.exercise.canonicalName] ??
-                                                                                              [],
-                                                                                          currentSetTypes: currentSetTypes,
-                                                                                          template: template,
-                                                                                          manager: manager,
-                                                                                          mask: ExerciseLogMask.forExercise(routineExercise.exercise),
-                                                                                          bodyweightKg: manager.bodyweightKg,
-                                                                                        );
-                                                                                      },
-                                                                                    ),
-                                                                                    Padding(
-                                                                                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                                                                                      child: AddSetButton(
-                                                                                        onPressed: () => _addSet(routineExercise),
-                                                                                      ),
-                                                                                    ),
-                                                                                  ],
-                                                                                ),
-                                                                              );
-                                                                            },
-                                                                          ),
-                                                                        ),
-                                                                      ],
-                                                                    ),
-                                                                  ),
-                                                          ],
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ),
+                                        final proxyChild = WorkoutCard(
+                                          accentColor: supersetColor,
+                                          child: _buildExerciseCardHeader(
+                                            context,
+                                            routineExercise,
+                                            index,
+                                            l10n,
+                                            theme.textTheme,
+                                            theme.colorScheme,
+                                            onEditPauseTime: null,
+                                            isProxy: true,
                                           ),
                                         );
-                                      },
+                                        return buildReorderDragProxy(
+                                          context,
+                                          proxyChild,
+                                          animation,
+                                        );
+                                      }
+                                      return buildReorderDragProxy(
+                                        context,
+                                        child,
+                                        animation,
+                                      );
+                                    },
+                                onReorderItem: _onReorderItem,
+                                itemCount: exercises.length,
+                                itemBuilder: (context, index) {
+                                  final routineExercise = exercises[index];
+                                  final showE1rmSummary = !_isCardio(
+                                    routineExercise,
+                                  );
+                                  final membership = supersetMembershipAt(
+                                    exercises,
+                                    index,
+                                  );
+                                  final supersetColor = membership == null
+                                      ? null
+                                      : DesignConstants
+                                            .supersetColors[membership
+                                                .groupIndex %
+                                            DesignConstants
+                                                .supersetColors
+                                                .length];
+
+                                  final isDeleting = _deletingExerciseIds
+                                      .contains(routineExercise.id);
+
+                                  return KeyedSubtree(
+                                    key: _scrollAnchor.keyFor(
+                                      routineExercise.id ?? index,
                                     ),
-                                  ),
+                                    child: AnimatedSize(
+                                      duration: kReorderCardResizeDuration,
+                                      curve: Curves.easeInOutCubic,
+                                      alignment: Alignment.topCenter,
+                                      child: isDeleting
+                                          ? const SizedBox(
+                                              width: double.infinity,
+                                              height: 0,
+                                            )
+                                          : AnimatedOpacity(
+                                              duration: const Duration(
+                                                milliseconds: 180,
+                                              ),
+                                              curve: Curves.easeOut,
+                                              opacity: isDeleting ? 0.0 : 1.0,
+                                              child: RepaintBoundary(
+                                                key: ValueKey(
+                                                  routineExercise.id,
+                                                ),
+                                                child: WorkoutCard(
+                                                  accentColor: supersetColor,
+                                                  continuesSupersetAbove:
+                                                      !(membership?.isFirst ??
+                                                          true),
+                                                  continuesSupersetBelow:
+                                                      !(membership?.isLast ??
+                                                          true),
+                                                  child: Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    children: [
+                                                      _buildExerciseCardHeader(
+                                                        context,
+                                                        routineExercise,
+                                                        index,
+                                                        l10n,
+                                                        textTheme,
+                                                        colorScheme,
+                                                        onEditPauseTime:
+                                                            editPauseTime,
+                                                      ),
+                                                      if (!_isDragging)
+                                                        Selector<
+                                                          LiveWorkoutViewModel,
+                                                          int?
+                                                        >(
+                                                          selector: (_, vm) =>
+                                                              vm.pauseTimes[routineExercise
+                                                                  .id],
+                                                          builder: (context, pauseSeconds, _) => LiveWorkoutExerciseDetails(
+                                                            pauseSeconds:
+                                                                pauseSeconds,
+                                                            notes: manager
+                                                                .workoutNotesFor(
+                                                                  routineExercise,
+                                                                  workoutNotes,
+                                                                ),
+                                                            noteTypes: manager
+                                                                .workoutNoteItemsFor(
+                                                                  routineExercise,
+                                                                  workoutNotes,
+                                                                )
+                                                                .map(
+                                                                  (note) =>
+                                                                      note.type,
+                                                                )
+                                                                .toList(),
+                                                            onChangeNoteType:
+                                                                (
+                                                                  index,
+                                                                ) => _changeExerciseNoteType(
+                                                                  context,
+                                                                  routineExercise,
+                                                                  index,
+                                                                ),
+                                                            onEditPause: () =>
+                                                                editPauseTime(
+                                                                  routineExercise,
+                                                                ),
+                                                            onAddNote: () =>
+                                                                _editExerciseNotes(
+                                                                  context,
+                                                                  routineExercise,
+                                                                ),
+                                                            onEditNote: (index) =>
+                                                                _editExerciseNotes(
+                                                                  context,
+                                                                  routineExercise,
+                                                                  index: index,
+                                                                ),
+                                                            onDeleteNote:
+                                                                (
+                                                                  index,
+                                                                  note,
+                                                                ) => _deleteExerciseNote(
+                                                                  manager,
+                                                                  routineExercise,
+                                                                  index,
+                                                                  note,
+                                                                ),
+                                                          ),
+                                                        ),
+                                                      _isDragging
+                                                          ? const SizedBox.shrink()
+                                                          : AnimatedSize(
+                                                              duration:
+                                                                  const Duration(
+                                                                    milliseconds:
+                                                                        250,
+                                                                  ),
+                                                              curve: Curves
+                                                                  .easeInOut,
+                                                              alignment:
+                                                                  Alignment
+                                                                      .topCenter,
+                                                              child: Column(
+                                                                crossAxisAlignment:
+                                                                    CrossAxisAlignment
+                                                                        .start,
+                                                                children: [
+                                                                  if (showE1rmSummary)
+                                                                    ExerciseE1rmSummary(
+                                                                      routineExercise:
+                                                                          routineExercise,
+                                                                      manager:
+                                                                          manager,
+                                                                    ),
+                                                                  Padding(
+                                                                    padding: const EdgeInsets.symmetric(
+                                                                      horizontal:
+                                                                          0.0,
+                                                                    ),
+                                                                    child: Selector<LiveWorkoutViewModel, Map<int, SetLog>>(
+                                                                      selector: (context, vm) {
+                                                                        final map =
+                                                                            <
+                                                                              int,
+                                                                              SetLog
+                                                                            >{};
+                                                                        for (final template
+                                                                            in routineExercise.setTemplates) {
+                                                                          final log =
+                                                                              vm.setLogs[template.id];
+                                                                          if (log !=
+                                                                              null) {
+                                                                            map[template.id!] =
+                                                                                log;
+                                                                          }
+                                                                        }
+                                                                        return map;
+                                                                      },
+                                                                      shouldRebuild: (prev, next) {
+                                                                        if (prev.length !=
+                                                                            next.length) {
+                                                                          return true;
+                                                                        }
+                                                                        for (final entry
+                                                                            in prev.entries) {
+                                                                          final prevLog =
+                                                                              entry.value;
+                                                                          final nextLog =
+                                                                              next[entry.key];
+                                                                          if (nextLog ==
+                                                                              null) {
+                                                                            return true;
+                                                                          }
+                                                                          if (prevLog.setType != nextLog.setType ||
+                                                                              prevLog.isCompleted != nextLog.isCompleted ||
+                                                                              prevLog.weightKg != nextLog.weightKg ||
+                                                                              prevLog.reps != nextLog.reps ||
+                                                                              prevLog.prescribedWeight != nextLog.prescribedWeight ||
+                                                                              prevLog.prescribedRepMin != nextLog.prescribedRepMin ||
+                                                                              prevLog.progressionData != nextLog.progressionData) {
+                                                                            return true;
+                                                                          }
+                                                                        }
+                                                                        return false;
+                                                                      },
+                                                                      builder: (context, selection, child) {
+                                                                        final exerciseSetLogs =
+                                                                            selection;
+                                                                        return AnimatedSize(
+                                                                          duration: const Duration(
+                                                                            milliseconds:
+                                                                                260,
+                                                                          ),
+                                                                          curve:
+                                                                              Curves.easeInOutCubic,
+                                                                          alignment:
+                                                                              Alignment.topCenter,
+                                                                          child: Column(
+                                                                            crossAxisAlignment:
+                                                                                CrossAxisAlignment.start,
+                                                                            children: [
+                                                                              // FIX: Insert header row dynamically.
+                                                                              _buildHeaderRow(
+                                                                                routineExercise,
+                                                                                l10n,
+                                                                              ),
+
+                                                                              // Set Rows
+                                                                              ReorderableSetList(
+                                                                                itemCount: routineExercise.setTemplates.length,
+                                                                                enabled: routineExercise.id != null,
+                                                                                onReorderSet: routineExercise.id == null
+                                                                                    ? null
+                                                                                    : (oldIndex, newIndex) => manager.reorderSet(routineExercise.id!, oldIndex, newIndex),
+                                                                                itemBuilder: (context, setIndex) {
+                                                                                  final template = routineExercise.setTemplates[setIndex];
+                                                                                  final templateId = template.id!;
+                                                                                  final setLog = exerciseSetLogs[templateId];
+
+                                                                                  if (setLog == null) {
+                                                                                    return SizedBox.shrink(key: ValueKey('live_set_$templateId'));
+                                                                                  }
+                                                                                  final currentSetTypes = routineExercise.setTemplates
+                                                                                      .map(
+                                                                                        (currentTemplate) => exerciseSetLogs[currentTemplate.id]?.setType ?? currentTemplate.setType,
+                                                                                      )
+                                                                                      .toList();
+                                                                                  final position = WorkoutSetPositionMapper.positionAt(currentSetTypes, setIndex);
+
+                                                                                  return LiveWorkoutSetRow(
+                                                                                    key: ValueKey('live_set_$templateId'),
+                                                                                    setIndex: position.ordinal,
+                                                                                    rowIndex: setIndex,
+                                                                                    templateId: templateId,
+                                                                                    setLog: setLog,
+                                                                                    lastPerfSets: manager.lastPerformances[routineExercise.exercise.canonicalName] ?? [],
+                                                                                    currentSetTypes: currentSetTypes,
+                                                                                    template: template,
+                                                                                    manager: manager,
+                                                                                    mask: ExerciseLogMask.forExercise(routineExercise.exercise),
+                                                                                    bodyweightKg: manager.bodyweightKg,
+                                                                                  );
+                                                                                },
+                                                                              ),
+                                                                              Padding(
+                                                                                padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                                                                                child: AddSetButton(
+                                                                                  labelStyle: workoutActionTextStyle(context),
+                                                                                  onPressed: () => _addSet(routineExercise),
+                                                                                ),
+                                                                              ),
+                                                                            ],
+                                                                          ),
+                                                                        );
+                                                                      },
+                                                                    ),
+                                                                  ),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
                     ),
 
                     // Soft bottom fade-out vignette shadow underneath rest timer, FAB & attribution
@@ -1849,15 +1805,34 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
                               mainAxisAlignment: MainAxisAlignment.end,
                               children: [
                                 HiddenWhileKeyboardVisible(
-                                  child: AnimatedBuilder(
-                                    animation: manager,
-                                    builder: (context, _) {
-                                      final activeTimerId =
-                                          manager.activeSetTimerId;
+                                  child: Selector<
+                                    LiveWorkoutViewModel,
+                                    ({
+                                      int? activeTimerId,
+                                      int setTimerElapsed,
+                                      int remainingRest,
+                                      bool showRestDone,
+                                    })
+                                  >(
+                                    selector: (_, vm) {
+                                      final activeTimerId = vm.activeSetTimerId;
+                                      return (
+                                        activeTimerId: activeTimerId,
+                                        setTimerElapsed: activeTimerId != null
+                                            ? vm.setTimerElapsedSeconds(
+                                                activeTimerId,
+                                              )
+                                            : 0,
+                                        remainingRest: vm.remainingRestSeconds,
+                                        showRestDone: vm.showRestDone,
+                                      );
+                                    },
+                                    builder: (context, state, _) {
+                                      final activeTimerId = state.activeTimerId;
                                       final isRestRunning =
-                                          manager.remainingRestSeconds > 0;
+                                          state.remainingRest > 0;
                                       final showRest =
-                                          isRestRunning || manager.showRestDone;
+                                          isRestRunning || state.showRestDone;
                                       return AnimatedSize(
                                         duration: const Duration(
                                           milliseconds: 320,
@@ -1874,10 +1849,8 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
                                                 ),
                                                 isRunning: true,
                                                 isDoneBanner: false,
-                                                remainingRestSeconds: manager
-                                                    .setTimerElapsedSeconds(
-                                                      activeTimerId,
-                                                    ),
+                                                remainingRestSeconds:
+                                                    state.setTimerElapsed,
                                                 onAdjustRestTime:
                                                     manager.adjustSetTimer,
                                                 onCancelRest: () =>
@@ -1895,8 +1868,8 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
                                                 ),
                                                 isRunning: isRestRunning,
                                                 isDoneBanner: !isRestRunning,
-                                                remainingRestSeconds: manager
-                                                    .remainingRestSeconds,
+                                                remainingRestSeconds:
+                                                    state.remainingRest,
                                                 onAdjustRestTime:
                                                     manager.adjustRestTime,
                                                 onCancelRest:
@@ -1915,13 +1888,13 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
                       ),
                     ),
 
-                    Consumer<LiveWorkoutViewModel>(
-                      builder: (context, vm, child) {
-                        final barCount =
-                            (vm.remainingRestSeconds > 0 || vm.showRestDone
-                                ? 1
-                                : 0) +
-                            (vm.activeSetTimerId != null ? 1 : 0);
+                    Selector<LiveWorkoutViewModel, int>(
+                      selector: (_, vm) =>
+                          (vm.remainingRestSeconds > 0 || vm.showRestDone
+                              ? 1
+                              : 0) +
+                          (vm.activeSetTimerId != null ? 1 : 0),
+                      builder: (context, barCount, child) {
                         return AnimatedPositioned(
                           duration: const Duration(milliseconds: 320),
                           curve: Curves.easeInOutCubic,
@@ -1932,13 +1905,14 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
                                             8.0)
                               : (12.0 + MediaQuery.paddingOf(context).bottom),
                           right: 16.0,
-                          child: RepaintBoundary(
-                            child: HiddenWhileKeyboardVisible(
-                              child: LiveWorkoutFab(onPressed: _addExercise),
-                            ),
-                          ),
+                          child: child!,
                         );
                       },
+                      child: RepaintBoundary(
+                        child: HiddenWhileKeyboardVisible(
+                          child: LiveWorkoutFab(onPressed: _addExercise),
+                        ),
+                      ),
                     ),
 
                     // --- Top Celebration Banner ---

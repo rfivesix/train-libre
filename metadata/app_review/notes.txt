@@ -1,28 +1,28 @@
 Dear App Review Team,
 
-Train Libre 1.7.1 is a private, open-source workout and nutrition tracker. Core logging works without an account, subscription, or purchase. The app is available in English, German, French, Italian, Japanese, Spanish, and Dutch.
+Train Libre 1.8.0 is an open-source workout and nutrition diary. No account, subscription, purchase or external service is required for core logging. The app supports English, German, French, Italian, Japanese, Spanish, Dutch and Swedish.
 
 REVIEW PATHS
 
-1. Complete onboarding with an age of at least 16. Health permissions and optional usage statistics are not required to use the core app.
+1. Complete onboarding with an age of at least 16. You can skip health access, notifications and optional usage statistics.
 
-2. Workout logging: Open Workout to start a session or create a routine. Log sets, finish the session, and review the saved workout and training history. Routines and training plans can be created and edited without an account.
+2. In Diary, scroll to Wellbeing and tap Add entry. Choose a symptom, add a time and note, then save. An ongoing symptom can be edited or ended from the diary. View history shows entries by type and period. Other categories include bowel movements, hunger, fullness, energy and sleep quality.
 
-3. Nutrition logging: Open Diary, tap +, then choose add Food to search for foods or enter a meal. Core food logging does not require AI. The downloadable BLS food catalog can be searched offline after installation; Open Food Facts provides branded-product data when online.
+3. Open Nutrition > Supplement Tracker. Tap a catalog item to view its information and sources, or use the plus button to add it to My stack. Set an amount and schedule, then record an intake in Diary. The bundled catalog works offline. Catalog text is in English and marked as AI-generated and unreviewed. Logging does not require an AI account.
 
-4. AI Meal Capture: Enable AI Features in Profile > Settings > AI Features. From Diary, tap + > add Food and use the AI action beside the food search field. Capture a meal photo, enter or dictate a description, and review the suggested foods and portions before saving. Barcodes can also be scanned from the capture screen. On supported iPhones, Apple Intelligence can analyse meals on device without an API key. Other providers require the user to configure their own API key. AI features are optional.
+4. In Diary, use the plus button to add food or a drink. Choose a portion and check the preview before saving. The downloadable BLS catalog works offline after installation. Branded product lookup via Open Food Facts uses a network connection. In Profile > Settings > Notifications, users can enable local diary reminders and set quiet hours.
 
-5. AI Chat: Open AI Chat from the Add menu. The assistant can answer questions and prepare reviewable drafts for meals, routines, training plans, and recipes. When a request needs personal app data, the app presents the requested data scope for approval. Proposed changes are not saved until the user reviews and applies them.
+5. Open Workout > Discover templates to preview a training plan or routine and save an editable copy. Users can organize routines in folders. Start a workout and open an exercise menu to try Replace exercise. Finish the workout to review it in history.
 
-6. Health and recovery: Open Statistics to review workout and recovery summaries, including the redesigned sleep overview. With Apple Health permission and available data, heart rate and heart rate variability are shown in sleep and pulse statistics. Profile > Settings > Health contains optional Apple Health or Health Connect permissions and nutrition sync controls. Health access is requested only through the system permission flow.
+6. Optional AI features can be enabled in Profile > Settings > AI Features. From the food search screen, open AI meal capture to take a photo or describe a meal by voice or text. Users review foods and portions before saving. Apple Intelligence can analyze meals on supported iPhones without an API key. External providers require the user’s own API key and receive the content submitted for analysis. Open AI Chat from the Add menu to draft a routine, plan, recipe or meal. The app asks for approval before sharing requested personal app data with the chat. Users review drafts before applying them.
 
-7. Data and backups: Profile > Settings > Data backup & import opens the Data Hub. Users can create or restore a backup and import supported workout exports. Import previews are shown before changes are applied.
+7. Profile > Settings > Health offers optional Apple Health integration. With permission and available data, Statistics shows sleep, pulse and recovery information. Profile > Settings > Data backup & import opens backup, restore and workout import tools.
 
-PRIVACY AND HEALTH CONTEXT
+PRIVACY AND HEALTH
 
-Core workout and nutrition data is stored locally. AI requests are sent only to the provider selected by the user; the selected provider receives the content needed for that request. Apple Intelligence meal analysis runs on device on supported iPhones. Personal app data is shared with AI Chat only after user approval. Health access and usage statistics are optional; usage statistics are off by default and do not contain health data. Train Libre has no ads, IDFA access, or cross-app tracking.
+Core diary and workout records are stored locally. Usage statistics are off by default. With consent, pseudonymous events can include workout duration, food entry counts and the number of weight records used in an estimate. A separate, voluntary feedback report may contain personal or health information. Users preview the report and confirm each submission before it is sent through PostHog. The app has no ads, IDFA access or cross-app tracking.
 
-Train Libre is for personal fitness logging. Nutrition, recovery, sleep, and physical metrics are for general training guidance, not medical diagnosis or treatment.
+Wellbeing records and supplement schedules are for personal tracking. Train Libre does not diagnose or treat medical conditions. Users should consult a qualified healthcare professional for medical decisions.
 
 Best regards,
 Richard

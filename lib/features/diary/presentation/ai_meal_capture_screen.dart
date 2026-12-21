@@ -100,7 +100,7 @@ class AiMealCaptureScreen extends StatefulWidget {
 }
 
 class _AiMealCaptureScreenState extends State<AiMealCaptureScreen>
-    with SingleTickerProviderStateMixin, WidgetsBindingObserver, RouteAware {
+    with WidgetsBindingObserver, RouteAware {
   static const double _scannerControlSideInset = 24;
   static const double _scannerPreviewTopInset = 12;
   static const double _scannerPreviewBottomInset = 18;
@@ -185,7 +185,6 @@ class _AiMealCaptureScreenState extends State<AiMealCaptureScreen>
   bool _aiWaitingHapticActive = false;
   bool _showTextInput = false;
 
-  late AnimationController _analyzeButtonAnimationController;
   bool _isOffDbInitialized = false;
 
   // Interactive Tour State & Global Keys
@@ -231,11 +230,6 @@ class _AiMealCaptureScreenState extends State<AiMealCaptureScreen>
     _checkDbStatus();
     unawaited(_loadSelectedProvider());
     unawaited(_prepareCamera());
-
-    _analyzeButtonAnimationController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1500),
-    )..repeat();
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
@@ -346,7 +340,6 @@ class _AiMealCaptureScreenState extends State<AiMealCaptureScreen>
     _preProcessor.dispose();
     _textController.dispose();
     _textFocusNode.dispose();
-    _analyzeButtonAnimationController.dispose();
     super.dispose();
   }
 
@@ -986,9 +979,16 @@ class _AiMealCaptureScreenState extends State<AiMealCaptureScreen>
     final sourceRect = MealAnalysisMorphRoute.measureRect(
       _keyAnalyze.currentContext,
     );
+    final l10n = AppLocalizations.of(context)!;
     _analysisRoute = MealAnalysisScreen.route(
+      reduceMotion: MediaQuery.disableAnimationsOf(context),
+      sourceLabel: _images.isNotEmpty
+          ? l10n.aiCaptureAnalyzeMeal(_images.length)
+          : l10n.aiCaptureAnalyzeText,
       controller: controller,
-      activeModelName: widget.analysisOverride != null ? 'Demo · synthetisch' : null,
+      activeModelName: widget.analysisOverride != null
+          ? 'Demo · synthetisch'
+          : null,
       sourceContext: _keyAnalyze.currentContext,
       sourceRect: sourceRect,
       previewImage: _images.isNotEmpty ? _images.first : null,
@@ -1041,7 +1041,9 @@ class _AiMealCaptureScreenState extends State<AiMealCaptureScreen>
       if (isAppleProvider) {
         hasLidar = false;
       }
-      provider = widget.analysisOverride != null ? 'demo' : selectedProvider.name;
+      provider = widget.analysisOverride != null
+          ? 'demo'
+          : selectedProvider.name;
       unawaited(scanLog.setProvider(requestId, provider));
       unawaited(() async {
         try {
@@ -1090,7 +1092,8 @@ class _AiMealCaptureScreenState extends State<AiMealCaptureScreen>
           : _images.indexWhere(
               (image) => image.path == _lastDepthCapture!.imageFile.path,
             );
-      final depthLegend = isAppleProvider || depthMap == null || depthPhotoIndex < 0
+      final depthLegend =
+          isAppleProvider || depthMap == null || depthPhotoIndex < 0
           ? null
           : 'This depth map corresponds to meal photo ${depthPhotoIndex + 1} '
                 '(counting meal photos in order). ${depthMap.describeForPrompt()}';
@@ -1146,7 +1149,8 @@ class _AiMealCaptureScreenState extends State<AiMealCaptureScreen>
         // Let the living cloud return to its calm circle, then hold that shape
         // briefly before the reveal route disperses it into vapor. The startup
         // initializer has its own contraction timing and does not use this path.
-        await controller.contractToCircle();
+        final reduceMotion = MediaQuery.disableAnimationsOf(context);
+        await controller.contractToCircle(reduceMotion: reduceMotion);
         if (!mounted || cancelled()) return;
 
         if (mounted) {
@@ -1154,6 +1158,7 @@ class _AiMealCaptureScreenState extends State<AiMealCaptureScreen>
         }
 
         // Hide the orb and its UI beneath the review route after the contraction.
+        final orbBounds = controller.orbBounds;
         controller.isFinished.value = true;
 
         final detectedType = _detectMealTypeFromText(text);
@@ -1164,6 +1169,8 @@ class _AiMealCaptureScreenState extends State<AiMealCaptureScreen>
 
         var retryFailedReview = false;
         final reviewRoute = AiMealReviewRevealRoute<bool>(
+          originCenter: orbBounds?.center,
+          duration: reduceMotion ? Duration.zero : null,
           builder: (context) => AiMealReviewScreen(
             suggestions: items
                 .map(
@@ -1315,39 +1322,41 @@ class _AiMealCaptureScreenState extends State<AiMealCaptureScreen>
                 ),
               );
             },
-        analyze: widget.analysisOverride ?? () => useDirectNutrition
-            ? (_images.isNotEmpty
-                  ? AiService.instance.analyzeDirectNutritionImages(
-                      _images,
-                      textHint: text.isNotEmpty ? text : null,
-                      languageCode: matchingContext.appLanguage,
-                      depthFacts: depthFacts,
-                      depthPhotoIndex: depthPhotoIndex,
-                      depthMap: depthMap?.file,
-                      depthMapLegend: depthLegend,
-                      usageCollector: usageCollector,
-                    )
-                  : AiService.instance.analyzeDirectNutritionText(
-                      text,
-                      languageCode: matchingContext.appLanguage,
-                      usageCollector: usageCollector,
-                    ))
-            : _images.isNotEmpty
-            ? AiService.instance.analyzeImages(
-                _images,
-                textHint: text.isNotEmpty ? text : null,
-                matchingContext: matchingContext,
-                depthFacts: depthFacts,
-                depthPhotoIndex: depthPhotoIndex,
-                depthMap: depthMap?.file,
-                depthMapLegend: depthLegend,
-                usageCollector: usageCollector,
-              )
-            : AiService.instance.analyzeText(
-                text,
-                matchingContext: matchingContext,
-                usageCollector: usageCollector,
-              ),
+        analyze:
+            widget.analysisOverride ??
+            () => useDirectNutrition
+                ? (_images.isNotEmpty
+                      ? AiService.instance.analyzeDirectNutritionImages(
+                          _images,
+                          textHint: text.isNotEmpty ? text : null,
+                          languageCode: matchingContext.appLanguage,
+                          depthFacts: depthFacts,
+                          depthPhotoIndex: depthPhotoIndex,
+                          depthMap: depthMap?.file,
+                          depthMapLegend: depthLegend,
+                          usageCollector: usageCollector,
+                        )
+                      : AiService.instance.analyzeDirectNutritionText(
+                          text,
+                          languageCode: matchingContext.appLanguage,
+                          usageCollector: usageCollector,
+                        ))
+                : _images.isNotEmpty
+                ? AiService.instance.analyzeImages(
+                    _images,
+                    textHint: text.isNotEmpty ? text : null,
+                    matchingContext: matchingContext,
+                    depthFacts: depthFacts,
+                    depthPhotoIndex: depthPhotoIndex,
+                    depthMap: depthMap?.file,
+                    depthMapLegend: depthLegend,
+                    usageCollector: usageCollector,
+                  )
+                : AiService.instance.analyzeText(
+                    text,
+                    matchingContext: matchingContext,
+                    usageCollector: usageCollector,
+                  ),
         repairer: (candidate, validation, attempt) {
           controller.value = MealAnalysisPhase.repairing;
           return useDirectNutrition
@@ -2316,7 +2325,7 @@ class _AiMealCaptureScreenState extends State<AiMealCaptureScreen>
                       tint: 0.24,
                       tintEnergyGain: 0.2,
                       flowSpeed: 0.55,
-                      animate: true,
+                      animate: _isDictating,
                       enableInteraction: false,
                     ),
                   ),

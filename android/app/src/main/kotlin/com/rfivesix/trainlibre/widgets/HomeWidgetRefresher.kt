@@ -24,6 +24,7 @@ object HomeWidgetRefresher {
         get() = listOf(
             StepsWidget(),
             RecoveryWidget(),
+            RecoveryMapWidget(),
             LastWorkoutWidget(),
             TodayGlanceWidget(),
             MeasurementsWidget(),

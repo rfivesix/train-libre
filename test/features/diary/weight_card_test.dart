@@ -1,4 +1,5 @@
 import 'package:train_libre/l10n/app_localization_delegates.dart';
+
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -17,6 +18,7 @@ import 'package:train_libre/features/profile/data/sources/profile_local_data_sou
 import 'package:train_libre/features/profile/presentation/measurements_screen.dart';
 import 'package:train_libre/generated/app_localizations.dart';
 import 'package:train_libre/services/unit_service.dart';
+import 'package:train_libre/features/profile/presentation/weight_confirmation.dart';
 import 'package:train_libre/util/design_constants.dart';
 import 'package:train_libre/widgets/common/card_morph_route.dart';
 
@@ -306,9 +308,14 @@ void main() {
         await mount(tester, observer: observer);
         await tester.tap(find.text('Gewicht'));
         final route = observer.lastRoute! as CardMorphRoute<void>;
-        final destination = route.builder(tester.element(find.byType(WeightCard)));
+        final destination = route.builder(
+          tester.element(find.byType(WeightCard)),
+        );
         expect(destination, isA<MeasurementsScreen>());
-        expect((destination as MeasurementsScreen).initialMeasurementType, 'weight');
+        expect(
+          (destination as MeasurementsScreen).initialMeasurementType,
+          'weight',
+        );
         await tester.pumpWidget(const SizedBox.shrink());
       },
     );
@@ -439,6 +446,46 @@ void main() {
     );
     expect(button.onPressed, isNull);
   });
+
+  test(
+    'weight checks use a recent, earlier baseline and a strict 15% threshold',
+    () {
+      bool check(double kg, int days) => needsWeightConfirmation(
+        date: today,
+        weightKg: kg,
+        previousKg: 80,
+        previousDate: today.subtract(Duration(days: days)),
+      );
+      expect(check(92, 1), isFalse);
+      expect(check(92.1, 1), isTrue);
+      expect(check(67.9, 1), isTrue);
+      expect(check(110, 31), isFalse);
+      expect(check(110, -1), isFalse);
+    },
+  );
+
+  cardTest(
+    'unusual weight requires confirmation and cancel retains the draft',
+    (tester) async {
+      await seed(tester, 78, today.subtract(const Duration(days: 1)));
+      await mount(tester);
+      await tester.tap(find.text('Eintragen'));
+      await tester.pumpAndSettle();
+      tester.widget<WeightRuler>(find.byType(WeightRuler)).onChanged(98);
+      await tester.pumpAndSettle();
+      await save(tester);
+      expect(find.text('Gewicht prüfen'), findsOneWidget);
+      expect(find.textContaining('78 kg'), findsOneWidget);
+      expect(await rows(tester), hasLength(1));
+      await tester.tap(find.text('Abbrechen').last);
+      await tester.pumpAndSettle();
+      expect(tester.widget<WeightRuler>(find.byType(WeightRuler)).value, 98);
+      await save(tester);
+      await tester.tap(find.text('Speichern').last);
+      await tester.pumpAndSettle();
+      expect((await rows(tester)).map((row) => row.value), contains(98));
+    },
+  );
 
   cardTest('save failure retains the draft and allows retry', (tester) async {
     await mount(tester, dataSource: _FailingSource(database));

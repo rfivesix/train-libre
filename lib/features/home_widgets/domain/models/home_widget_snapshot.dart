@@ -127,34 +127,26 @@ class HomeWidgetRecoveryState {
 /// The Muscle Readiness widget's payload — a flattened `RecoveryAnalyticsPayload`.
 class HomeWidgetRecovery {
   final bool hasData;
-
-  /// Already localized headline (`recoveryOverallLabel`).
-  final String headline;
-
-  /// `recoveryOverallColor` as `#RRGGBB`, or null when the app would fall back
-  /// to `colorScheme.outline` — the widget resolves that against its own scheme.
-  final String? headlineColorHex;
   final List<HomeWidgetRecoveryState> states;
+
+  final String? heatmapImageName;
 
   const HomeWidgetRecovery({
     required this.hasData,
-    required this.headline,
-    required this.headlineColorHex,
     required this.states,
+    this.heatmapImageName,
   });
 
   Map<String, dynamic> toJson() => {
     'hasData': hasData,
-    'headline': headline,
-    if (headlineColorHex != null) 'headlineColorHex': headlineColorHex,
+    if (heatmapImageName != null) 'heatmapImageName': heatmapImageName,
     'states': states.map((s) => s.toJson()).toList(),
   };
 
   factory HomeWidgetRecovery.fromJson(Map<String, dynamic> json) =>
       HomeWidgetRecovery(
         hasData: json['hasData'] as bool,
-        headline: json['headline'] as String,
-        headlineColorHex: json['headlineColorHex'] as String?,
+        heatmapImageName: json['heatmapImageName'] as String?,
         states: (json['states'] as List<dynamic>)
             .map(
               (e) =>
@@ -167,13 +159,12 @@ class HomeWidgetRecovery {
   bool operator ==(Object other) =>
       other is HomeWidgetRecovery &&
       other.hasData == hasData &&
-      other.headline == headline &&
-      other.headlineColorHex == headlineColorHex &&
+      other.heatmapImageName == heatmapImageName &&
       _listEquals(other.states, states);
 
   @override
   int get hashCode =>
-      Object.hash(hasData, headline, headlineColorHex, Object.hashAll(states));
+      Object.hash(hasData, heatmapImageName, Object.hashAll(states));
 }
 
 /// One bar of the seven-day steps chart.

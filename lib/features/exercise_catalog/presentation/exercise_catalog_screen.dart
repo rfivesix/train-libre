@@ -79,19 +79,54 @@ class _ExerciseCatalogScreenState extends State<ExerciseCatalogScreen> {
   final List<String> _selectedLateralities = [];
 
   Timer? _searchDebounce;
+  bool _suppressNextDebounce = false;
+  bool _didStartInitialLoad = false;
+  bool _promptedForMissingDb = false;
 
-  bool _isWgerDbInitialized = false;
+  bool? _isWgerDbInitialized;
 
-  Future<void> _checkDbStatus() async {
+  Future<void> _checkDbStatusAndLoad(String languageCode) async {
     final initialized = await BasisDataManager.instance
         .isExerciseCatalogInitialized();
-    if (mounted) {
+    if (!mounted) return;
+    if (initialized) {
       setState(() {
-        _isWgerDbInitialized = initialized;
+        _isWgerDbInitialized = true;
       });
-      if (initialized) {
-        _loadCategories();
+      await _loadInitialData(languageCode);
+      return;
+    }
+
+    setState(() {
+      _isWgerDbInitialized = false;
+    });
+    if (!_promptedForMissingDb) {
+      _promptedForMissingDb = true;
+      await BasisDataManager.instance.promptOffDatabaseDownloadIfFirstTime(
+        context,
+      );
+      if (!mounted) return;
+      final rechecked = await BasisDataManager.instance
+          .isExerciseCatalogInitialized();
+      if (!mounted) return;
+      if (rechecked) {
+        setState(() {
+          _isWgerDbInitialized = true;
+        });
+        await _loadInitialData(languageCode);
       }
+    }
+  }
+
+  Future<void> _recheckDbStatusAfterManualDownload() async {
+    final initialized = await BasisDataManager.instance
+        .isExerciseCatalogInitialized();
+    if (!mounted) return;
+    setState(() {
+      _isWgerDbInitialized = initialized;
+    });
+    if (initialized) {
+      await _loadInitialData(Localizations.localeOf(context).languageCode);
     }
   }
 
@@ -103,14 +138,25 @@ class _ExerciseCatalogScreenState extends State<ExerciseCatalogScreen> {
         screenName: ScreenName.exerciseCatalog,
       ),
     );
+    _isWgerDbInitialized =
+        BasisDataManager.instance.isExerciseCatalogKnownInitialized
+        ? true
+        : null;
     _searchController.addListener(_onSearchChanged);
-    _checkDbStatus();
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      await BasisDataManager.instance.promptOffDatabaseDownloadIfFirstTime(
-        context,
-      );
-      await _checkDbStatus();
-    });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_didStartInitialLoad) {
+      _didStartInitialLoad = true;
+      final languageCode = Localizations.localeOf(context).languageCode;
+      if (_isWgerDbInitialized == true) {
+        unawaited(_loadInitialData(languageCode));
+      } else {
+        unawaited(_checkDbStatusAndLoad(languageCode));
+      }
+    }
   }
 
   @override
@@ -121,33 +167,63 @@ class _ExerciseCatalogScreenState extends State<ExerciseCatalogScreen> {
   }
 
   void _onSearchChanged() {
-    if (_searchDebounce?.isActive ?? false) _searchDebounce?.cancel();
-    _searchDebounce = Timer(const Duration(milliseconds: 300), () {
+    if (_suppressNextDebounce) {
+      _suppressNextDebounce = false;
+      return;
+    }
+    _searchDebounce?.cancel();
+    _searchDebounce = Timer(const Duration(milliseconds: 120), () {
       _runFilter(_searchController.text);
     });
   }
 
-  Future<void> _loadCategories() async {
-    final languageCode = Localizations.localeOf(context).languageCode;
-    final categories = await _repository.getAllCategories();
-    final equipment = await _repository.getPrimaryEquipment(languageCode);
-    final usageTags = await _repository.getUsageTags();
-    final axes = await _repository.getClassificationAxes();
+  void _clearSearch() {
+    _searchDebounce?.cancel();
+    if (_searchController.text.isEmpty) return;
+    _suppressNextDebounce = true;
+    _searchController.clear();
+    _runFilter('');
+  }
+
+  Future<void> _loadInitialData(String languageCode) async {
+    await Future.wait([
+      _runFilter(_searchController.text, languageCode: languageCode),
+      _loadFilterMetadata(languageCode),
+    ]);
+  }
+
+  Future<void> _loadFilterMetadata(String languageCode) async {
+    final results = await Future.wait([
+      _repository.getAllCategories(),
+      _repository.getPrimaryEquipment(languageCode),
+      _repository.getUsageTags(),
+      _repository.getClassificationAxes(),
+    ]);
     if (!mounted) return;
+    final axes =
+        results[3]
+            as ({
+              List<String> difficulties,
+              List<String> mechanics,
+              List<String> lateralities,
+            });
     setState(() {
-      _allCategories = categories;
-      _allEquipment = equipment;
-      _allUsageTags = usageTags;
+      _allCategories = results[0] as List<String>;
+      _allEquipment = results[1] as List<({String id, String name})>;
+      _allUsageTags = results[2] as List<String>;
       _allDifficulties = axes.difficulties;
       _allMechanics = axes.mechanics;
       _allLateralities = axes.lateralities;
-      _isLoading = false;
     });
-    _runFilter(_searchController.text);
   }
 
-  void _runFilter(String enteredKeyword) async {
+  Future<void> _runFilter(
+    String enteredKeyword, {
+    String? languageCode,
+  }) async {
     final generation = ++_searchGeneration;
+    final effectiveLang =
+        languageCode ?? Localizations.localeOf(context).languageCode;
     final results = await _repository.searchExercises(
       query: enteredKeyword,
       categories: _selectedCategories,
@@ -156,12 +232,13 @@ class _ExerciseCatalogScreenState extends State<ExerciseCatalogScreen> {
       difficulties: _selectedDifficulties,
       mechanics: _selectedMechanics,
       lateralities: _selectedLateralities,
-      languageCode: Localizations.localeOf(context).languageCode,
+      languageCode: effectiveLang,
       onlyPerformed: _onlyPerformed,
     );
     if (mounted && generation == _searchGeneration) {
       setState(() {
         _foundExercises = results;
+        _isLoading = false;
       });
     }
   }
@@ -172,7 +249,14 @@ class _ExerciseCatalogScreenState extends State<ExerciseCatalogScreen> {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
-    if (!_isWgerDbInitialized) {
+    if (_isWgerDbInitialized == null) {
+      return Scaffold(
+        appBar: GlobalAppBar(title: l10n.exerciseCatalogTitle),
+        body: const Center(child: CircularProgressIndicator()),
+      );
+    }
+
+    if (_isWgerDbInitialized == false) {
       return Scaffold(
         appBar: GlobalAppBar(title: l10n.shareExercisesLabel),
         body: DatabasePlaceholderWidget(
@@ -182,7 +266,7 @@ class _ExerciseCatalogScreenState extends State<ExerciseCatalogScreen> {
           onDownloadPressed: () async {
             await BasisDataManager.instance
                 .promptOffDatabaseDownloadIfFirstTime(context);
-            await _checkDbStatus();
+            await _recheckDbStatusAfterManualDownload();
           },
         ),
       );
@@ -223,26 +307,28 @@ class _ExerciseCatalogScreenState extends State<ExerciseCatalogScreen> {
                     Row(
                       children: [
                         Expanded(
-                          child: TextField(
-                            controller: _searchController,
-                            decoration: InputDecoration(
-                              hintText: l10n.searchHintText,
-                              prefixIcon: Icon(
-                                LucideIcons.search,
-                                color: colorScheme.onSurfaceVariant,
-                                size: 20,
+                          child: ValueListenableBuilder<TextEditingValue>(
+                            valueListenable: _searchController,
+                            builder: (context, value, _) => TextField(
+                              controller: _searchController,
+                              decoration: InputDecoration(
+                                hintText: l10n.searchHintText,
+                                prefixIcon: Icon(
+                                  LucideIcons.search,
+                                  color: colorScheme.onSurfaceVariant,
+                                  size: 20,
+                                ),
+                                suffixIcon: value.text.isNotEmpty
+                                    ? IconButton(
+                                        tooltip: l10n.clearSearch,
+                                        icon: Icon(
+                                          LucideIcons.x,
+                                          color: colorScheme.onSurfaceVariant,
+                                        ),
+                                        onPressed: _clearSearch,
+                                      )
+                                    : null,
                               ),
-                              suffixIcon: _searchController.text.isNotEmpty
-                                  ? IconButton(
-                                      tooltip: l10n.clearSearch,
-                                      icon: Icon(
-                                        LucideIcons.x,
-                                        color: colorScheme.onSurfaceVariant,
-                                      ),
-                                      onPressed: () =>
-                                          _searchController.clear(),
-                                    )
-                                  : null,
                             ),
                           ),
                         ),

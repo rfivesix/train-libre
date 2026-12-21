@@ -4,6 +4,119 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.8.0] - 2026-12-21
+
+### Added
+- Resume a minimized workout from the title bar on detail screens. The shortcut and workout bar show the running set timer, rest countdown, overdue rest time in red or total duration.
+- Added a square Muscle Readiness widget with front and back maps on iOS and Android. The medium layout places the map beside three recovery counts.
+- Bundled OpenExerciseDB `202612200211` with 150 additional exercises (1,018 active in total) and corrected recumbent bike translations. Reviewed all 452 Hevy exercises across 17 name variants per exercise. The offline import index includes 439 compatible mappings and suggestions for 13 tracking mismatches. The raw reference files remain local under `tool/hevy_catalog/`.
+- Customizable app icon settings under Appearance → App color with a "Sync with app color" switch (matching presets including iOS Icon Composer light/dark appearances, plus closest bundled icon matching for custom and Android system colors), a vertical Glass Bottom Menu picker for manual icon selection when sync is off, and native icon switching on iOS (`UIApplication.setAlternateIconName`) and Android (adaptive launcher `<activity-alias>` components).
+- Adaptive drink logging glass bottom menu with 11 beverage presets plus custom drinks (and optional caffeine on Zero), pill-shaped serving chips (including 20/40 ml shots for spirits), integrated full-width +/- volume steppers with inline units, colorful `NutritionMetricGrid` calorie/sugar/caffeine/alcohol previews, BLS catalog linking, and a dynamic submit button showing the selected drink icon and volume.
+- Local diary reminders (water behind-pace nudges, evening missing-food reminder, morning weigh-in, evening protein check) with global quiet hours, schedule conflict hints, Android boot/scheduled notification receivers, and automatic rescheduling on diary or goal updates.
+- In-place exercise replacement (`Replace exercise`) in the live workout exercise menu, preserving existing sets, entered values, rest settings, and workout notes while recording `substitutedForExerciseId`.
+- Confirmation prompt before saving a manually entered body weight that differs by more than 15% from a measurement within the past 30 days.
+- Local "Often paired with" snackbar shortcut after logging foods based on co-occurrence history.
+- Expanded the bundled OpenSupplementDB catalog to 40 entries, including vitamins and minerals, amino acids, botanical supplements, melatonin, and probiotics, with source-linked evidence, safety information, and substance-specific tracking bases. Catalog text remains AI-generated and unreviewed.
+- Added data-driven supplement recommendation templates with clinical and legal review gates, explicit country and adult confirmation where applicable, and support for daily, weekday, interval, and as-needed schedules. Unreviewed templates remain inactive. The manual editor offers daily, weekday and as-needed schedules.
+- Added a routine folder system in the Workout Hub: a 2x2 Start grid with a `New Folder` action, a glass bottom sheet for creating and renaming folders with empty/duplicate name validation, smoothly animated collapsible folder sections with vertical menus above `My Routines`, dashed `Add Routine` slots inside empty folders, cross-folder and intra-folder drag-and-drop reordering, safe folder deletion moving routines back to `My Routines`, and full backup/restore persistence (Drift schema v54).
+- Added privacy-limited telemetry for curated training library views and saves, training plan deletion, and AI assistant data-access requests and draft outcomes.
+- Added training plan deletion from the plan menu, with optional permanent deletion of exclusive associated routines while preserving workout history and keeping routines shared with other plans.
+- Added an offline library by rfivesix with seven plans for two to six days per week and 23 standalone routines. It covers Minimalist Full Body, Full Body Foundations, Dumbbell Home, Upper / Lower, Upper / Lower / PPL, Push / Pull / Legs and Arnold / Upper Lower. Filter by type, difficulty and equipment, preview sets and coaching notes, save editable copies and optionally activate a plan immediately. Full backups keep template source information.
+- Added a Reps / Rep Range selector (`PlatformAdaptivePopupMenu`) on routine exercise rep headers with dual `min` / `max` inputs in edit mode, compact `min-max` display in view mode, and preserved rep-range bounds when toggling between modes before saving.
+- Added horizontal swiping between statistics periods, keeping the current rolling window between the adjacent calendar periods.
+- Added Swedish App Store and Google Play listing metadata.
+- Added complete Swedish (`sv`) app localization (`app_sv.arb`), including base-food language selection (`settingsBaseFoodLanguageSwedish`), manual training plan text, 24-hour pickers, Swedish carb abbreviations, iOS `InfoPlist.strings` and Live Activity strings, and Android widget strings.
+- Added Swedish base-food schema, search, and catalog import support (`products.name_sv`, `products.category_sv`, `food_categories.name_sv` in Drift schema v52, `food_search_v2` FTS5 index including `name_es`/`name_nl`/`name_sv` and `\u030a` folding, optional Swedish `food_translations` validation/import in BLS schema v3, and Swedish exercise search tokenization/synonyms).
+- Added Sweden to the Open Food Facts catalog pipeline and food database region selection, with Swedish product names and English fallback.
+- Added a wellbeing and symptom diary for recording symptoms, bowel movements, hunger, fullness, energy and sleep quality, with optional timing and notes.
+- Added ongoing-symptom actions and a filterable wellbeing history, plus local backup and restore, database migration, translations and a user guide.
+
+### Changed
+- Display all 13 tracked muscle groups as Fresh when a successful query finds no eligible sets. Query failures remain separate.
+- Removed the overall Muscle Readiness summary from the tracker, shared report, statistics card and widgets.
+- Reduced clipping, layout and repaint work in summary cards, recovery views and live workouts. Timer ticks update only the affected controls and labels.
+- Workout imports now skip Exercise Mapping when every new exercise resolves. Partial imports show unresolved names first with editable matches already filled in. Hevy, Strong, generic CSV and Excel files, shared workouts, routines and plans use the same lookup. Existing history is left untouched, and numeric superset groups are preserved.
+- On iOS, onboarding now requests Apple Health access once for the selected features, including after a backup restore. Individual permissions can still be managed later in Settings.
+- Refined Liquid Glass in light and dark modes. The tint slider now fades background text more smoothly while preserving colors behind the navigation bar. Adjusted the selected tab’s contrast and shortened the fade at the bottom of the screen.
+- Matched diary wellbeing cards to workout summaries with the same typography, spacing and right chevron.
+- Moved personalized food suggestions into the Catalog tab in Nutrition Explorer. Suggestions and frequent pairings now account for local time across midnight, alongside meal type, weekday, frequency and recency. When no suggestions fit, the catalog shows food categories.
+- Unified food quantity logging across the diary, global quick-add, barcode scanner, and AI capture flows with last-logged portion defaults, quick-amount pill chips for both grams and liquids, integrated full-width +/- steppers with inline units, live 4-macro previews (`NutritionMetricGrid`), live calories on the submit button, and closed keyboard on open.
+- Updated `AddFoodScreen` base-food category search chips to toggle an inline colored category filter directly inside the search view instead of opening a separate bottom sheet.
+- Added `useSecondarySurface` contrast styling to supplement log cards inside the diary supplement detail glass bottom sheet.
+- Improved `AiMealReviewScreen` and `AiMealReviewRevealRoute` rendering performance by caching photo decode widths, avoiding synchronous file existence checks in `build`, replacing per-frame `ShaderMask`/`MaskFilter.blur` passes with gradient layers/shaders, and isolating repaints with `RepaintBoundary`.
+- Updated the AI Settings API key field to keep saved keys out of the text field and display a persistent saved hint ("Saved. Leave blank to keep.") while keeping new input obscured.
+- Redesigned the Supplement Tracker as a searchable stack and catalog on one screen, with direct add and edit actions, glass setup sheets, weekday chips, optional on-demand tracking, and confirmation before removing an item from the stack.
+- Aligned supplement search and filters with the exercise catalog: dietary supplements are shown by default, other substance categories require an explicit filter change, and the search can be cleared while dismissing the keyboard.
+- Refined Supplement Tracker card spacing, empty search states, and the scroll indicator.
+- Show product and active-ingredient quantity guidance in supplement details and editing, and require confirmation of the quantity basis before linking an existing personal supplement.
+- Added microgram and serving units to supplement tracking and preserve unfamiliar existing units instead of silently interpreting them as milligrams.
+- Highlight applicable jurisdiction-specific prohibitions and expand relevant safety information in supplement details.
+- Refined hub and diary UI polish: switched Diary protocol meal/fluid add icons to `LucideIcons.plus`, aligned the Workout Hub Start 2x2 grid with the Statistics Hub `AppCardGrid` spacing and compact card padding with updated Lucide icons (`plus`, `notepad_text`, `notepad_text_dashed`, `folder_plus_corner`), and aligned the Nutrition Hub Supplement Tracker navigation card and recipe cards' spacing, padding, and menu icon styling with the Workout Hub routine cards.
+- Updated the feedback screen with an expanding note, settings-style section switches, a live optional preview and immediately available sharing actions; direct sending is shown only when telemetry is enabled. Updated the privacy policy version to 1.10.
+- Added scroll indicators to the Workout hub, training plans, routines and curated template discovery and previews, as well as exercise history, catalog suggestions and favorite foods, the PR Dashboard, Settings, About and its library licenses, Legal, and the Nutrition hub; indicators appear while scrolling and fade out afterward.
+- Reduced work while scrolling curated templates by building list entries on demand and allowing the body illustrations to be raster-cached.
+- Improved exercise catalog search with an in-memory `ExerciseSearchIndex` and `ExerciseSearchEngine` that matches across all 23 catalog languages, body regions/categories, primary and secondary muscles, force vectors (`push`/`pull`/`static`), movement patterns, equipment, classification axes, usage tags, compositional multi-token queries (e.g., `Brust Kurzhantel`, `Pull Kabel`), and bounded typo tolerance, while raising the search result cap to 200 and replacing per-exercise correlated `set_logs` subqueries with a single bulk aggregation.
+- Reduced `ExerciseCatalogScreen` search debounce from 300 ms to 120 ms, added immediate search clearing, and added multilingual base-food category quick-match chips when searching in `AddFoodScreen`.
+- Aligned the routine editor/view and workout detail cards with the updated Live Workout layout, including rest and note `SetRowTile` controls, swipe-to-delete for notes, updated `AddSetButton` and set-input typography, compact RPE picker buttons (`showRpePicker` with `+`/`-`/confirm), and consistent row alignment while keeping set deletion. Exercise notes in live workouts and routine views and previews use the controls' typography and secondary text color for both text and icon.
+- Removed the `-` button from `WorkoutKeyboardAccessoryBar` on both Live Workout and Routine Edit screens.
+- Added horizontal period swiping to wellbeing history and aligned the entry editor’s app bar with the app’s scroll-under transition.
+- Refined live workout header spacing and control typography, and aligned the compact iOS Live Activity set timer with the rest timer.
+- Updated the live workout header with compact rest and note controls. Add multiple notes per exercise, change their type from the note icon, and remove individual notes by swiping.
+- Animated macro chart bars and the sleep score ring when their values update within an existing view.
+- Decoupled iOS rest timer sound playback from notification banners by playing the timer chime via an active-rest background audio session (`AVAudioSession` playback with `.mixWithOthers`) when silent-mode bypass is enabled, syncing Live Activity adjustments via Darwin notifications and falling back to notification sound on audio interruptions.
+- Made empty diary days editable and refreshed the diary card layout and quick-action menu.
+- Updated Flutter dependency versions and generated documentation navigation.
+- Reduced animation work in the quick-action menu, AI cloud, generated workout values and progress indicators, and stopped unused camera and hidden status animations.
+- Improved support for the system's reduced-motion setting across the AI cloud, quick actions, workout suggestions, buttons and decorative loading states.
+- Refreshed the German and English iOS screenshots and website images in light and dark modes, adding views of the AI assistant, sleep analysis, training plans, exercise details, statistics, and AI meal capture.
+- Expanded the German and English App Store screenshot sets from eight to ten images across four iPhone sizes. Training plans, sleep analysis, an AI coaching conversation, and the statistics dashboard replace the Data Hub and measurements screens.
+- Expanded the `README.md` screenshot gallery to display all 14 refreshed iOS dark-mode screens with corrected labels (12 in the main 3×4 grid plus Measurements and Data Hub in a collapsible section).
+- Redesigned the `docs/` landing page around all 14 refreshed screenshots (with live light/dark and EN/DE switching), adding a vivid 3-phone split hero, dedicated Training, AI flow (scanner → review → assistant), Nutrition & Analytics, Recovery & Sleep, and Data Hub spotlights, a category-filterable carousel gallery, a native full-screen `<dialog>` lightbox with theme toggle and keyboard navigation, a mobile navigation drawer, adaptive light/dark phone bezels, frosted glass header, improved light-mode contrast, and complete 5-language translations (`en`, `de`, `fr`, `it`, `ja`).
+
+### Fixed
+- Workouts started from a routine, plan or quick-start menu now minimize into the running workout bar on the first tap.
+- Restricted the one-time AI assistant introduction to upgrades from earlier versions to 1.7.0 so later updates no longer prompt users to enable AI.
+- Apply the selected custom app color exactly in both light and dark modes, and show a single color swatch for it in the settings.
+- Supplement stack and catalog details now expand from the tapped card and collapse back into it. Wellbeing entries now animate the entire card when opening and closing the editor.
+- Fixed `DiaryLocalDataSource.hasWeightMeasurementForDate` to query the Drift `measurements` table columns (`type`, `date`).
+- Balanced the spacing around the pending weekly review card in the diary.
+- Preserve the original unit for supplement logs and historical settings across later unit changes, backups, and restores; convert compatible units when calculating daily totals and retain the original unit when editing a historical entry. Existing records migrate using their currently stored supplement unit.
+- Protect installed supplement catalogs from older updates and validate bundled replacements before installation.
+- Harden supplement database migrations against already-present columns and update history tests to preserve past tracking states.
+- Removed personal weight targets from the Discover training plan, while keeping 0 kg of added weight for pull-ups.
+- Restored structured PostHog feedback fields, including the selected user note, complete diagnostics and performance metrics from the reviewed preview.
+- Fixed direct feedback submissions rejected by PostHog because the request omitted its required creation timestamp.
+- Send the complete reviewed feedback preview, including its selected note and diagnostics, only after an explicit per-submission confirmation, with localized privacy disclosures and truthful delivery status.
+- Preserved historical training plan days and linked workouts after deactivation or plan deletion, and improved diary workout names, navigation and card spacing.
+- Restored card morph transitions when opening curated training plans and routines, including routines inside a plan preview.
+- Corrected initial content spacing in curated template and routine previews, aligned the diary overview with the Workout hub, and fixed the scroll indicator's top position in catalog suggestions and favorite foods.
+- Prevented the diary from briefly jumping when switching days while health and wellbeing data load.
+- Eliminated the ~2-second startup delay, frame-1 database placeholder flash, premature "No exercises found" flash, and redundant remote catalog update checks when opening `ExerciseCatalogScreen`, and removed the frame-1 database placeholder flash in `AddFoodScreen` and `GeneralFoodSelectionScreen`.
+- Preserved `targetRepMin` and `targetRepMax` across workout-to-routine sync, routine-from-workout creation, backup restore, share imports, and session restoration (formatting equal bounds as a single rep number rather than `N-N`), and allowed `SetTemplate.copyWith` to clear target fields back to `null`.
+- Kept workout exercise notes with their exercise when adding or removing sets, reordering exercises, and restoring an active workout.
+- Localized the exercise detail tabs across supported languages.
+- Restored editing workout exercise notes by preserving the selected note type when opening its editor.
+- Kept the current statistics and health period visible while another timeframe or period loads, including arrow and swipe navigation.
+- Restored card morph transitions when opening personal records and wellbeing entries or history.
+- Fixed WASO and sleep interruptions being marked unavailable on staged sleep nights without awakenings; fully recorded sleep-stage timelines without wake segments now score 0 minutes WASO and automatically recalculate on read.
+- Accepted BLS catalog schema 4 and displayed Swedish nutrient names when available.
+- Preserved the selected diary day for retrospective wellbeing entries and rejected contradictory start and end times.
+- Protected wellbeing edits and undo actions from stale updates, and distinguished loading errors from an empty diary.
+- Updated glass preset handling and iOS slider keyboard focus for the current dependencies.
+- Dismissed the wellbeing completion message automatically and made its undo action visible against the snackbar background.
+- Aligned the empty wellbeing diary card with the other diary cards, placing its entry action inside the card.
+- Aligned the startup and meal-analysis cloud transitions with the displayed cloud position and corrected the reveal transition's completion callback.
+- Prevented interrupted AI loading animations from leaving waiting operations unfinished.
+- Restored button scale after an interrupted press and kept larger glass menus' staggered animations within their timeline.
+- Removed the blank phase when a generated workout value first appears and preserved input focus while values change.
+- File and iCloud restores ask again before enabling telemetry. Backups exclude device-specific consent, identifiers and upload settings.
+- Local reset clears reminders, widget snapshots, personal media, private notes, chat attachments and saved AI credentials. Saved backups and exports are preserved.
+- Food and daily target editors accept both decimal commas and decimal points. Food backups preserve caffeine, localized names and product details.
+- Restoring an older iCloud snapshot recovers supplement units and unambiguous drink links. Restores roll back on broken database references.
+- Calendar navigation follows local days across daylight saving changes.
+- Completed the supplement interface translations and added Spanish and Dutch iOS permission descriptions.
+- Release automation checks for existing tags and GitHub releases before building.
+
 ## [1.7.1] - 2026-11-27
 
 ### Fixed

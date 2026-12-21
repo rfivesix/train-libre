@@ -14,8 +14,15 @@ import 'package:uuid/uuid.dart';
 import 'telemetry_service.dart';
 
 /// PostHog EU TelemetryService implementation with strict opt-in,
-/// IP anonymization, 2-ID strategy (DAU/MAU vs in-app events), and no PII capture.
+/// IP anonymization and separated identifiers. Explicitly submitted feedback
+/// reports may contain personal or health data.
 class PostHogTelemetryService implements TelemetryService {
+  PostHogTelemetryService({this.feedbackClient, this.feedbackDistinctId});
+
+  @visibleForTesting
+  final http.Client? feedbackClient;
+  @visibleForTesting
+  final Future<String> Function()? feedbackDistinctId;
   static const String _prefOptInKey = 'telemetry_opt_in';
   static const String _prefDeviceIdKey = 'telemetry_persistent_device_id';
   static const String _prefFoodLogCountKey = 'telemetry_daily_food_count';
@@ -31,7 +38,7 @@ class PostHogTelemetryService implements TelemetryService {
   /// Reported as `$lib_version` on the direct-HTTP `app_launched` payload so it
   /// lines up with what the SDK stamps on its own events. Keep in sync with the
   /// `posthog_flutter` constraint in pubspec.yaml.
-  static const String _libVersion = '5.36.0';
+  static const String _libVersion = '6.4.1';
 
   /// Events that must never leave the device. All of these are emitted by the
   /// native iOS/Android SDKs or by PostHog's own subsystems and would carry
@@ -83,6 +90,25 @@ class PostHogTelemetryService implements TelemetryService {
         'country_code': meta.countryCode,
       },
     };
+  }
+
+  @visibleForTesting
+  PostHogEvent? filterSdkEvent(PostHogEvent event) {
+    if (_deniedEvents.contains(event.event) ||
+        event.event.startsWith(r'$rage') ||
+        event.event.startsWith(r'$auto') ||
+        event.event.startsWith('survey ')) {
+      return null;
+    }
+    // SDK 6 supplies merged properties and separate processing options.
+    // Direct HTTP requests still use the legacy property.
+    event.properties = {...?event.properties, ..._privacyProperties}
+      ..remove(r'$process_person_profile');
+    event.options = {
+      ...?event.options,
+      'process_person_profile': event.event == r'$delete_person',
+    };
+    return event;
   }
 
   @override
@@ -143,24 +169,7 @@ class PostHogTelemetryService implements TelemetryService {
         ..capturePushNotificationSubscriptions = false
         ..capturePushNotificationOpened = false
         ..debug = kDebugMode
-        ..beforeSend = [
-          (event) {
-            if (_deniedEvents.contains(event.event) ||
-                event.event.startsWith(r'$rage') ||
-                event.event.startsWith(r'$auto') ||
-                event.event.startsWith('survey ')) {
-              return null;
-            }
-            final props = _privacyProperties;
-            if (event.event == r'$delete_person') {
-              // Person processing is what performs the deletion — suppressing
-              // it here would make the deletion request a no-op.
-              props.remove(r'$process_person_profile');
-            }
-            (event.properties ??= <String, Object>{}).addAll(props);
-            return event;
-          },
-        ];
+        ..beforeSend = [filterSdkEvent];
 
       // iOS/macCatalyst rage-click autocapture is ON by default in the native
       // SDK and emits `$rageclick` with raw touch coordinates through a channel
@@ -179,6 +188,19 @@ class PostHogTelemetryService implements TelemetryService {
       await Posthog().optIn();
     } catch (e) {
       debugPrint('PostHogTelemetryService _configureSdk error: $e');
+    }
+  }
+
+  @override
+  Future<void> forgetLocalIdentity() async {
+    await optOut();
+    await _serializeFoodLog(() async {});
+    await _serializeHealthExport(() async {});
+    _persistentDeviceId = null;
+    _initialized = false;
+    if (_sdkConfigured) {
+      await Posthog().reset();
+      await Posthog().optOut();
     }
   }
 
@@ -886,6 +908,90 @@ class PostHogTelemetryService implements TelemetryService {
         ...?diagnosticsSummary,
       },
     );
+  }
+
+  @override
+  Future<bool> sendFeedbackReport({
+    required String reportText,
+    required List<String> includedSections,
+    required int userNoteLength,
+    required Map<String, dynamic> reportProperties,
+  }) async {
+    if (!_optedIn || reportText.isEmpty) return false;
+    String distinctId;
+    try {
+      if (feedbackDistinctId == null && !_sdkConfigured) return false;
+      distinctId =
+          await (feedbackDistinctId?.call() ?? Posthog().getDistinctId());
+    } catch (_) {
+      return false;
+    }
+    if (!_optedIn || distinctId.trim().isEmpty) return false;
+    final now = DateTime.now().toUtc().toIso8601String();
+    final eventId = const Uuid().v7();
+    final body = jsonEncode({
+      'created_at': now,
+      'batch': [
+        {
+          'event': 'feedback_report_submitted',
+          'uuid': eventId,
+          'distinct_id': distinctId,
+          'timestamp': now,
+          'options': {'process_person_profile': false},
+          'properties': {
+            for (final entry in reportProperties.entries)
+              if (entry.key.startsWith('diag_') ||
+                  entry.key.startsWith('perf_') ||
+                  const {
+                    'user_note',
+                    'report_generated_at',
+                    'app_version',
+                    'build_number',
+                    'platform',
+                    'os_version',
+                  }.contains(entry.key))
+                entry.key: entry.value,
+            ..._privacyProperties,
+            'submission_method': 'posthog_direct',
+            'included_sections': includedSections,
+            'has_user_note': userNoteLength > 0,
+            'user_note_length': userNoteLength,
+          },
+        },
+      ],
+    });
+    // Leave room for server-side metadata. Never silently truncate a report.
+    if (utf8.encode(body).length > 850000) return false;
+    final client = feedbackClient ?? http.Client();
+    try {
+      final response = await client
+          .post(
+            Uri.parse('$_postHogEuHost/i/v1/analytics/events'),
+            headers: {
+              'Authorization': 'Bearer $_defaultApiKey',
+              'Content-Type': 'application/json',
+              'User-Agent': 'train-libre-feedback/1.0',
+              'PostHog-Sdk-Info': 'train-libre-feedback/1.0',
+              'PostHog-Request-Id': const Uuid().v4(),
+              'PostHog-Attempt': '1',
+              'PostHog-Request-Timestamp': now,
+            },
+            body: body,
+          )
+          .timeout(const Duration(seconds: 20));
+      if (response.statusCode != 200) return false;
+      final decoded = jsonDecode(response.body);
+      final result = decoded is Map ? decoded['results'] : null;
+      final event = result is Map ? result[eventId] : null;
+      return event is Map &&
+          (event['result'] == 'ok' ||
+              (event['result'] == 'warning' &&
+                  event['details'] == 'person_processing_disabled'));
+    } catch (_) {
+      return false;
+    } finally {
+      if (feedbackClient == null) client.close();
+    }
   }
 
   @override

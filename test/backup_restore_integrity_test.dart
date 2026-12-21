@@ -1,32 +1,44 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:drift/drift.dart' as drift;
 import 'package:drift/native.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
-import 'package:train_libre/core/media/app_media_store.dart';
-import 'package:train_libre/features/diary/data/meal_photo_store.dart';
-import 'package:train_libre/features/workout/data/workout_photo_store.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:train_libre/core/infrastructure/backup_manager.dart';
+import 'package:train_libre/core/infrastructure/backup_preferences.dart';
+import 'package:train_libre/core/media/app_media_store.dart';
 import 'package:train_libre/data/database_helper.dart';
 import 'package:train_libre/data/drift_database.dart'
-    show AppDatabase, ProductsCompanion, ExercisesCompanion;
+    show
+        AppDatabase,
+        ProductsCompanion,
+        ExercisesCompanion,
+        WorkoutLogsCompanion,
+        WellbeingEntriesCompanion;
+import 'package:train_libre/features/diary/data/meal_photo_store.dart';
 import 'package:train_libre/features/diary/data/sources/product_local_data_source.dart';
-import 'package:train_libre/features/workout/data/sources/workout_local_data_source.dart';
-import 'package:train_libre/features/workout/data/manual_training_plan_repository.dart';
-import 'package:train_libre/features/workout/domain/models/manual_training_plan.dart';
+import 'package:train_libre/features/diary/data/wellbeing_repository.dart';
+import 'package:train_libre/features/diary/domain/models/fluid_entry.dart';
 import 'package:train_libre/features/diary/domain/models/food_entry.dart';
 import 'package:train_libre/features/diary/domain/models/meal_entry.dart';
-import 'package:train_libre/features/profile/domain/models/measurement.dart';
-import 'package:train_libre/features/profile/domain/models/measurement_session.dart';
-import 'package:train_libre/features/workout/domain/models/set_log.dart';
-import 'package:train_libre/features/workout/domain/models/workout_log.dart';
-import 'package:train_libre/features/supplements/domain/models/supplement.dart';
 import 'package:train_libre/features/profile/data/goal_repository_impl.dart';
 import 'package:train_libre/features/profile/domain/models/goal_model.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:drift/drift.dart' as drift;
+import 'package:train_libre/features/profile/domain/models/measurement.dart';
+import 'package:train_libre/features/profile/domain/models/measurement_session.dart';
+import 'package:train_libre/features/supplements/domain/models/supplement.dart';
+import 'package:train_libre/features/supplements/domain/models/supplement_log.dart';
+import 'package:train_libre/features/workout/data/manual_training_plan_repository.dart';
+import 'package:train_libre/features/workout/data/sources/workout_local_data_source.dart';
+import 'package:train_libre/features/workout/data/workout_photo_store.dart';
+import 'package:train_libre/features/workout/domain/models/manual_training_plan.dart';
+import 'package:train_libre/features/workout/domain/models/set_log.dart';
+import 'package:train_libre/features/workout/domain/models/workout_log.dart';
+import 'package:train_libre/services/ai_service.dart';
+import 'package:train_libre/services/local_app_data_reset_service.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -75,6 +87,217 @@ void main() {
       await db.close();
     });
 
+    test('reset with private records', () async {
+      await db.customStatement(
+        "INSERT INTO meal_entries(id,consumed_at,meal_type,title,source,voice_transcript) VALUES ('m',1,'Lunch','Meal','aiVoice','private')",
+      );
+      await db.customStatement(
+        "INSERT INTO exercises(id,is_custom) VALUES ('a',0)",
+      );
+      await db.customStatement(
+        "INSERT INTO pinned_exercise_notes(id,exercise_id,notes) VALUES ('p','a','private')",
+      );
+      await db.customStatement(
+        "CREATE TABLE system_preferences (key TEXT PRIMARY KEY, value TEXT)",
+      );
+      await db.customStatement(
+        "INSERT INTO system_preferences VALUES ('unit_system','s:imperial')",
+      );
+      await db.customStatement(
+        "INSERT INTO assistant_conversations VALUES ('a','title','1','1')",
+      );
+      await db.customStatement(
+        "INSERT INTO assistant_messages(id,conversation_id,role,content,created_at,status) VALUES ('m','a','user','example','1','ok')",
+      );
+      await db.customStatement(
+        "INSERT INTO assistant_message_attachments(id,message_id,file_path,mime_type,created_at) VALUES ('p','m','fake.png','image/png','1')",
+      );
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('unit_system', 'imperial');
+      FlutterSecureStorage.setMockInitialValues({
+        for (final key in AiService.allStorageKeys) key: 'test',
+      });
+      final privateFiles = [
+        'profile_image.jpg',
+        'media/meals/meal.jpg',
+        'media/workouts/photo.jpg',
+        'media/assistant_chats/chat.jpg',
+        'meal_photos/old.jpg',
+        'assistant_attachments/old.jpg',
+        'ai_analysis/scaled.jpg',
+        'backups/icloud_backup.zip',
+        'nutrition_history.csv',
+      ].map((name) => File(p.join(tempSupportDir.path, name))).toList();
+      for (final file in privateFiles) {
+        await file.create(recursive: true);
+      }
+      final savedBackup = File(
+        p.join(tempSupportDir.path, 'backups', 'saved.zip'),
+      );
+      await savedBackup.create();
+      var cancelled = false;
+      await LocalAppDataResetService(
+        databaseHelper: dbHelper,
+        workoutDatabaseHelper: workoutDb,
+        cancelNotifications: () async {
+          cancelled = true;
+        },
+      ).deleteAllLocalAppData();
+      expect(cancelled, isTrue);
+      expect(prefs.getKeys(), isEmpty);
+      expect(await AiService.deviceOnlySecureStorage.readAll(), isEmpty);
+      for (final file in privateFiles) {
+        expect(file.existsSync(), isFalse, reason: file.path);
+      }
+      expect(savedBackup.existsSync(), isTrue);
+      expect(await db.customSelect('PRAGMA foreign_key_check').get(), isEmpty);
+      final remaining = <String, int>{};
+      for (final name in [
+        'meal_entries',
+        'pinned_exercise_notes',
+        'assistant_message_attachments',
+        'system_preferences',
+        'assistant_messages',
+      ]) {
+        if ((await db
+                .customSelect(
+                  "SELECT name FROM sqlite_master WHERE type='table' AND name='$name'",
+                )
+                .get())
+            .isEmpty) {
+          continue;
+        }
+        final n =
+            (await db
+                    .customSelect('SELECT COUNT(*) AS n FROM $name')
+                    .getSingle())
+                .read<int>('n');
+        if (n > 0) remaining[name] = n;
+      }
+      expect(remaining, isEmpty);
+    });
+    test('restore clears stale translations and retains catalog translations', () async {
+      final payload = await backupManager.generateBackupPayloadForTesting();
+      await db.customStatement('PRAGMA foreign_keys = OFF');
+      await db.customStatement(
+        "INSERT INTO exercises(id,is_custom) VALUES ('catalog',0),('custom',1)",
+      );
+      await db.customStatement('''
+        INSERT INTO exercise_translations(id,exercise_id,language_code,name)
+        VALUES ('1','catalog','de','A'),('2','custom','de','B'),('3','missing','de','C')
+      ''');
+      await db.customStatement('PRAGMA foreign_keys = ON');
+
+      expect(
+        await backupManager.importBackupPayloadForTesting(payload),
+        isTrue,
+      );
+      final translations = await db
+          .customSelect('SELECT exercise_id FROM exercise_translations')
+          .get();
+      expect(translations.single.read<String>('exercise_id'), 'catalog');
+      expect(await db.customSelect('PRAGMA foreign_key_check').get(), isEmpty);
+    });
+
+    test('legacy restore removes attachments without a message', () async {
+      final payload = await backupManager.generateBackupPayloadForTesting();
+      payload.remove('assistant_conversations');
+      await db.customStatement('PRAGMA foreign_keys = OFF');
+      await db.customStatement('''
+        INSERT INTO assistant_message_attachments(id,message_id,file_path,mime_type,created_at)
+        VALUES ('a','missing','a.jpg','image/jpeg','2026-01-01')
+      ''');
+      await db.customStatement('PRAGMA foreign_keys = ON');
+      expect(
+        await backupManager.importBackupPayloadForTesting(payload),
+        isTrue,
+      );
+      expect(await db.customSelect('PRAGMA foreign_key_check').get(), isEmpty);
+    });
+
+    test('only encrypted backups request a password', () async {
+      final file = File(p.join(tempSupportDir.path, 'backup.json'));
+      var prompts = 0;
+      Future<bool> restore() => backupManager.importFullBackupAuto(
+        file.path,
+        onPassphraseRequired: () => prompts++,
+      );
+      await file.writeAsString('invalid JSON');
+      expect(await restore(), isFalse);
+      expect(prompts, 0);
+      await file.writeAsString(jsonEncode({'enc': 'encrypted'}));
+      expect(await restore(), isFalse);
+      expect(prompts, 1);
+    });
+
+    test('restore different backup with workout notes on device', () async {
+      final payload = await backupManager.generateBackupPayloadForTesting();
+      await db.customStatement(
+        "INSERT INTO workout_logs (id,start_time,status) VALUES ('a',1,'completed')",
+      );
+      await db.customStatement(
+        "INSERT INTO workout_exercise_logs(id, workout_log_id, exercise_block, notes) VALUES ('p','a',1,'private')",
+      );
+      expect(
+        await backupManager.importBackupPayloadForTesting(payload),
+        isTrue,
+      );
+      expect(
+        (await db.customSelect("PRAGMA foreign_key_check").get()).map(
+          (e) => e.data,
+        ),
+        isEmpty,
+      );
+    });
+    test('backup preference transfer', () async {
+      final p = await SharedPreferences.getInstance();
+      await p.setBool('telemetry_opt_in', true);
+      await p.setBool('is_icloud_sync_enabled', true);
+      final payload = await backupManager.generateBackupPayloadForTesting();
+      final exported = payload['userPreferences'] as Map<String, dynamic>;
+      expect(exported.keys, isNot(contains('telemetry_opt_in')));
+      expect(exported.keys, isNot(contains('is_icloud_sync_enabled')));
+      // Older backup versions did carry these keys.
+      exported.addAll({
+        'telemetry_opt_in': true,
+        'is_icloud_sync_enabled': true,
+        'telemetry_persistent_device_id': 'old-device',
+      });
+      await p.setBool('telemetry_opt_in', false);
+      await p.setBool('is_icloud_sync_enabled', false);
+      expect(
+        await backupManager.importBackupPayloadForTesting(payload),
+        isTrue,
+      );
+      expect(p.getString('telemetry_persistent_device_id'), isNull);
+      expect(p.getBool(BackupPreferences.pendingTelemetryChoice), isTrue);
+      expect(
+        [
+          p.getBool('telemetry_opt_in'),
+          p.getBool('is_icloud_sync_enabled') ?? false,
+        ],
+        [false, false],
+      );
+    });
+    test('custom food backup', () async {
+      await db.customStatement(
+        "INSERT INTO products(id, barcode, name,name_sv, calories,protein,carbs,fat,caffeine_mg_per_100g,source) VALUES ('user_1','user_1','Energy Bar','Energibar',70,10,5,1,55,'user')",
+      );
+      final payload = await backupManager.generateBackupPayloadForTesting();
+      expect(
+        await backupManager.importBackupPayloadForTesting(payload),
+        isTrue,
+      );
+      final restored = await db
+          .customSelect(
+            "SELECT name_sv, caffeine_mg_per_100g FROM products WHERE barcode='user_1'",
+          )
+          .getSingle();
+      expect(restored.data, {
+        'name_sv': 'Energibar',
+        'caffeine_mg_per_100g': 55.0,
+      });
+    });
     test('HRV measurements survive a backup restore', () async {
       await db.customStatement(
         "INSERT INTO pulse_hrv_samples (native_id, source_id, start_ms, end_ms, sdnn_ms) VALUES ('sample', 'watch', 1, 2, 42.5)",
@@ -90,6 +313,192 @@ void main() {
           .getSingle();
       expect(restored.read<String>('native_id'), 'sample');
       expect(restored.read<double>('sdnn_ms'), 42.5);
+    });
+
+    test(
+      'curated origins follow restored plans and remapped routines',
+      () async {
+        final routine = await workoutDb.createRoutine('Example');
+        final routineRow = await (db.select(
+          db.routines,
+        )..where((row) => row.localId.equals(routine.id!))).getSingle();
+        final planId = await ManualTrainingPlanRepository(database: db)
+            .createPlan(
+              name: 'Example plan',
+              kind: TrainingPlanKind.sequence,
+              days: const [
+                TrainingPlanDay(
+                  routineSnapshot: {'name': 'Example', 'exercises': []},
+                ),
+              ],
+              activate: false,
+            );
+        await db.customStatement(
+          "INSERT INTO curated_template_imports VALUES (?, ?, ?, ?, ?, ?)",
+          ['routine-template', 2, 'routine', routineRow.id, 'r56', 1000],
+        );
+        await db.customStatement(
+          "INSERT INTO curated_template_imports VALUES (?, ?, ?, ?, ?, ?)",
+          ['plan-template', 1, 'plan', planId, 'r56', 1000],
+        );
+
+        final payload = await backupManager.generateBackupPayloadForTesting();
+        expect(
+          await backupManager.importBackupPayloadForTesting(payload),
+          isTrue,
+        );
+        final restoredRoutine = await db.select(db.routines).getSingle();
+        final origins = await db.select(db.curatedTemplateImports).get();
+        expect(origins, hasLength(2));
+        expect(
+          origins.singleWhere((row) => row.entityType == 'routine').entityId,
+          restoredRoutine.id,
+        );
+        expect(
+          origins.singleWhere((row) => row.entityType == 'plan').entityId,
+          planId,
+        );
+        expect(
+          origins
+              .singleWhere((row) => row.entityType == 'routine')
+              .templateVersion,
+          2,
+        );
+
+        await (db.delete(
+          db.routines,
+        )..where((row) => row.id.equals(restoredRoutine.id))).go();
+        await (db.delete(
+          db.trainingPlanRevisions,
+        )..where((row) => row.planId.equals(planId))).go();
+        await (db.delete(
+          db.trainingPlans,
+        )..where((row) => row.id.equals(planId))).go();
+        expect(await db.select(db.curatedTemplateImports).get(), isEmpty);
+      },
+    );
+
+    test(
+      'a standalone curated routine keeps its origin without any plans',
+      () async {
+        final routine = await workoutDb.createRoutine('Standalone');
+        final row = await (db.select(
+          db.routines,
+        )..where((row) => row.localId.equals(routine.id!))).getSingle();
+        await db.customStatement(
+          "INSERT INTO curated_template_imports VALUES (?, ?, ?, ?, ?, ?)",
+          ['routine-template', 1, 'routine', row.id, 'r56', 1000],
+        );
+
+        final payload = await backupManager.generateBackupPayloadForTesting();
+        expect(
+          await backupManager.importBackupPayloadForTesting(payload),
+          isTrue,
+        );
+        final restoredRoutine = await db.select(db.routines).getSingle();
+        final origin = await db.select(db.curatedTemplateImports).getSingle();
+        expect(origin.entityId, restoredRoutine.id);
+        expect(origin.templateId, 'routine-template');
+      },
+    );
+
+    test(
+      'wellbeing entries and active state survive backup and restore',
+      () async {
+        final repository = WellbeingRepository(db);
+        final start = DateTime(2026, 11, 26, 14, 30);
+        await repository.save(
+          WellbeingEntriesCompanion.insert(
+            kind: 'complaint',
+            occurredAt: start,
+            timePrecision: 'approx',
+            symptom: const drift.Value('custom symptom'),
+            severity: const drift.Value(2),
+            status: const drift.Value('active'),
+            note: const drift.Value('personal note'),
+          ),
+        );
+        final original = (await repository.watchAll().first).single;
+        final payload = await backupManager.generateBackupPayloadForTesting();
+        expect(payload['wellbeing_entries'], hasLength(1));
+        expect(
+          await backupManager.importBackupPayloadForTesting(payload),
+          isTrue,
+        );
+        final restored = (await repository.watchActive().first).single;
+        expect(restored.id, original.id);
+        expect(restored.symptom, 'custom symptom');
+        expect(restored.occurredAt, start);
+        expect(restored.timePrecision, 'approx');
+        expect(restored.severity, 2);
+        expect(restored.note, 'personal note');
+        final end = DateTime(2026, 11, 27, 15);
+        final revision = await repository.finish(restored.id, end);
+        expect(revision, isNotNull);
+        expect(await repository.finish(restored.id, end), isNull);
+        expect(
+          await repository.undoFinish(restored.id, end, revision!),
+          isTrue,
+        );
+        expect((await repository.watchActive().first).single.id, original.id);
+      },
+    );
+
+    test(
+      'wellbeing time precision, end and duration survive a backup',
+      () async {
+        final repo = WellbeingRepository(db);
+        final day = DateTime(2025, 3, 12);
+        await repo.save(
+          WellbeingEntriesCompanion.insert(
+            kind: 'complaint',
+            symptom: const drift.Value('headache'),
+            occurredAt: day,
+            timePrecision: 'part',
+            dayPart: const drift.Value('morning'),
+            status: const drift.Value('ended'),
+            endedAt: drift.Value(DateTime(2025, 3, 12, 15)),
+            endPrecision: const drift.Value('part'),
+          ),
+        );
+        await repo.save(
+          WellbeingEntriesCompanion.insert(
+            kind: 'complaint',
+            symptom: const drift.Value('nausea'),
+            occurredAt: day,
+            timePrecision: 'day',
+            status: const drift.Value('ended'),
+            durationMinutes: const drift.Value(35),
+          ),
+        );
+        final before = await repo.watchAll().first;
+        final payload = await backupManager.generateBackupPayloadForTesting();
+        expect(
+          await backupManager.importBackupPayloadForTesting(payload),
+          isTrue,
+        );
+        final after = await repo.watchAll().first;
+        expect(after.toSet(), before.toSet());
+      },
+    );
+
+    test('older backups without wellbeing restore successfully', () async {
+      final repo = WellbeingRepository(db);
+      await repo.save(
+        WellbeingEntriesCompanion.insert(
+          kind: 'hunger',
+          occurredAt: DateTime(2025, 3, 12),
+          timePrecision: 'day',
+          value: const drift.Value(3),
+        ),
+      );
+      final payload = await backupManager.generateBackupPayloadForTesting();
+      payload.remove('wellbeing_entries');
+      expect(
+        await backupManager.importBackupPayloadForTesting(payload),
+        isTrue,
+      );
+      expect(await repo.watchAll().first, isEmpty);
     });
 
     test(
@@ -127,6 +536,51 @@ void main() {
           today,
         )).single;
         expect(restoredDay.status, PlannedDayStatus.skipped);
+      },
+    );
+
+    test(
+      'deleted plan and its linked workout survive backup restore',
+      () async {
+        final plans = ManualTrainingPlanRepository(database: db);
+        final planId = await plans.createPlan(
+          name: 'Archived plan',
+          kind: TrainingPlanKind.sequence,
+          days: const [
+            TrainingPlanDay(
+              routineSnapshot: {'name': 'Push', 'exercises': <Object>[]},
+            ),
+          ],
+        );
+        final today = DateTime.now();
+        final plan = (await plans.activePlan())!;
+        final day = (await plans.calendar(planId, today, today)).single;
+        final started = await plans.start(plan, day);
+        await (db.update(
+          db.workoutLogs,
+        )..where((t) => t.id.equals(started.log.id))).write(
+          WorkoutLogsCompanion(
+            status: const drift.Value('completed'),
+            endTime: drift.Value(today),
+          ),
+        );
+        await plans.reconcileWorkout(started.log.localId);
+        await plans.deletePlan(planId);
+        final payload = await backupManager.generateBackupPayloadForTesting();
+        expect(
+          await backupManager.importBackupPayloadForTesting(payload),
+          isTrue,
+        );
+        expect(await plans.allPlans(), isEmpty);
+        final restored = (await plans.diaryDay(today))!;
+        expect(restored.$3, isTrue);
+        expect(restored.$2.status, PlannedDayStatus.partial);
+        expect(restored.$2.workoutLogId, isNotNull);
+        final log =
+            await (db.select(db.workoutLogs)
+                  ..where((t) => t.localId.equals(restored.$2.workoutLogId!)))
+                .getSingle();
+        expect(log.routineNameSnapshot, 'Push');
       },
     );
 
@@ -171,24 +625,24 @@ void main() {
       final otherDay = DateTime(2026, 4, 2);
       await dbHelper.setIncompleteNutritionDay(otherDay, true);
 
-        final imported = await backupManager.importBackupPayloadForTesting(
-          payload,
-        );
-        expect(imported, isTrue);
+      final imported = await backupManager.importBackupPayloadForTesting(
+        payload,
+      );
+      expect(imported, isTrue);
 
-        final restoredMeals = await dbHelper.getMeals();
-        expect(restoredMeals.length, 1);
-        expect(restoredMeals.first['name'], 'Lunch Bowl');
-        expect(restoredMeals.first['notes'], 'High-carb pre-workout');
-        expect(restoredMeals.first['serving_count'], 2);
-        expect(restoredMeals.first['cooked_weight_in_grams'], 320);
+      final restoredMeals = await dbHelper.getMeals();
+      expect(restoredMeals.length, 1);
+      expect(restoredMeals.first['name'], 'Lunch Bowl');
+      expect(restoredMeals.first['notes'], 'High-carb pre-workout');
+      expect(restoredMeals.first['serving_count'], 2);
+      expect(restoredMeals.first['cooked_weight_in_grams'], 320);
 
-        final restoredItems = await dbHelper.getMealItems(
-          restoredMeals.first['id'] as int,
-        );
-        expect(restoredItems.length, 1);
-        expect(restoredItems.first['barcode'], 'base-apple');
-        expect(restoredItems.first['quantity_in_grams'], 180);
+      final restoredItems = await dbHelper.getMealItems(
+        restoredMeals.first['id'] as int,
+      );
+      expect(restoredItems.length, 1);
+      expect(restoredItems.first['barcode'], 'base-apple');
+      expect(restoredItems.first['quantity_in_grams'], 180);
 
       final restoredEntries = await dbHelper.getEntriesForDate(day);
       expect(restoredEntries.length, 1);
@@ -1015,6 +1469,56 @@ void main() {
       expect(historyRows.first.targetSteps, 9500);
     });
 
+    test(
+      'restored drinks retain their own supplement log references',
+      () async {
+        await dbHelper.ensureStandardSupplements();
+        final caffeine = (await dbHelper.getAllSupplements()).firstWhere(
+          (s) => s.isCaffeine,
+        );
+        final timestamp = DateTime(2026, 12, 12, 12);
+        final drink = await dbHelper.insertFluidEntry(
+          FluidEntry(
+            timestamp: timestamp,
+            quantityInMl: 250,
+            name: 'Coffee',
+            kcal: null,
+            sugarPer100ml: null,
+            carbsPer100ml: null,
+            caffeinePer100ml: 32,
+          ),
+        );
+        for (final source in [drink, null]) {
+          await dbHelper.insertSupplementLog(
+            SupplementLog(
+              supplementId: caffeine.id!,
+              dose: 80,
+              unit: 'mg',
+              timestamp: timestamp,
+              sourceFluidEntryId: source,
+            ),
+          );
+        }
+        final payload = await backupManager.generateBackupPayloadForTesting();
+        expect(
+          await backupManager.importBackupPayloadForTesting(payload),
+          isTrue,
+        );
+        final restored = await db.select(db.fluidLogs).getSingle();
+        final logs = await dbHelper.supplementLocalDataSource
+            .getSupplementLogsForDate(timestamp);
+        expect(
+          logs.map((log) => log.sourceFluidEntryId),
+          unorderedEquals([restored.localId, null]),
+        );
+        await dbHelper.deleteFluidEntry(restored.localId);
+        expect(
+          (await db.select(db.supplementLogs).getSingle()).sourceFluidLogId,
+          isNull,
+        );
+      },
+    );
+
     test('restore maps supplement settings history via legacy local id and tolerates string-typed values', () async {
       final payload = <String, dynamic>{
         'schemaVersion': BackupManager.currentSchemaVersion,
@@ -1049,9 +1553,12 @@ void main() {
             'supplementId': 'legacy-uuid-not-present-anymore',
             'supplementLegacyLocalId': '1',
             'isTracked': 'true',
+            'isInOverview': false,
             'dose': '5.5',
             'dailyGoal': '4.0',
             'dailyLimit': '9.5',
+            'schedule': '{"kind":"daily"}',
+            'unit': 'g',
             'createdAt': '2026-03-06T10:00:00.000Z',
           },
         ],
@@ -1079,9 +1586,12 @@ void main() {
       expect(rows.length, 1);
       expect(rows.first.supplementId, '1');
       expect(rows.first.isTracked, isTrue);
+      expect(rows.first.isInOverview, isFalse);
       expect(rows.first.dose, closeTo(5.5, 0.0001));
       expect(rows.first.dailyGoal, closeTo(4.0, 0.0001));
       expect(rows.first.dailyLimit, closeTo(9.5, 0.0001));
+      expect(rows.first.schedule, '{"kind":"daily"}');
+      expect(rows.first.unit, 'g');
     });
 
     test('malformed health segments are skipped during restore', () async {
@@ -1157,6 +1667,7 @@ void main() {
           defaultDose: 3.2,
           unit: 'g',
           isTracked: false,
+          isInOverview: false,
         );
         final customTrackedSupplement = Supplement(
           id: 102,
@@ -1184,6 +1695,7 @@ void main() {
           (s) => s.name == 'Tracked Citrulline',
         );
         expect(untrackedInDb.isTracked, isFalse);
+        expect(untrackedInDb.isInOverview, isFalse);
         expect(trackedInDb.isTracked, isTrue);
 
         // 2. Generate backup
@@ -1198,6 +1710,7 @@ void main() {
           (s) => s['name'] == 'Tracked Citrulline',
         );
         expect(rawUntracked['is_tracked'], 0);
+        expect(rawUntracked['is_in_overview'], 0);
         expect(rawTracked['is_tracked'], 1);
 
         // 3. Clear database and restore
@@ -1216,6 +1729,7 @@ void main() {
           (s) => s.name == 'Tracked Citrulline',
         );
         expect(restoredUntracked.isTracked, isFalse);
+        expect(restoredUntracked.isInOverview, isFalse);
         expect(restoredTracked.isTracked, isTrue);
 
         // 5. Test compatibility with legacy/boolean/null formats

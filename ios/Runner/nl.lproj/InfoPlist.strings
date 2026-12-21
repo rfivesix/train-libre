@@ -1,0 +1,8 @@
+"NSCameraUsageDescription" = "Train Libre gebruikt de camera om barcodes te scannen en desgewenst foto’s van maaltijden met AI te analyseren.";
+"NSHealthShareUsageDescription" = "Als je de bijbehorende import inschakelt, leest Train Libre je stappen, slaap, hartslag, rusthartslag, hartslagvariabiliteit, lichaamsmetingen en voedingsgegevens uit Apple Gezondheid. De app leest ook eerder door Train Libre opgeslagen gegevens om ze na wijzigingen te kunnen vervangen.";
+"NSHealthUpdateUsageDescription" = "Als je export inschakelt, slaat Train Libre je lichaamsmetingen, voeding, vochtinname en trainingen op in Apple Gezondheid.";
+"NSMicrophoneUsageDescription" = "Train Libre gebruikt de microfoon alleen terwijl je de dicteerknop ingedrukt houdt om een maaltijd te beschrijven.";
+"NSPhotoLibraryUsageDescription" = "Train Libre gebruikt je fotobibliotheek om je een profielfoto te laten kiezen en desgewenst maaltijdfoto’s met AI te analyseren.";
+"NSSpeechRecognitionUsageDescription" = "Train Libre zet je gesproken beschrijving van een maaltijd om in tekst. Spraakherkenning gebeurt op je apparaat als dit wordt ondersteund.";
+"shortcut.addFood" = "Voedingsmiddel toevoegen";
+"shortcut.startWorkout" = "Training starten";

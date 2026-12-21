@@ -14,6 +14,7 @@ import '../../../../widgets/common/glass_actionable_card.dart';
 import '../../../../widgets/common/morph_source.dart';
 import '../../../profile/data/sources/profile_local_data_source.dart';
 import '../../../profile/presentation/measurements_screen.dart';
+import '../../../profile/presentation/weight_confirmation.dart';
 import 'weight_ruler.dart';
 
 class WeightCard extends StatefulWidget {
@@ -114,7 +115,7 @@ class _WeightCardState extends State<WeightCard>
     _controller.reverse();
   }
 
-  Future<void> _save(UnitService units) async {
+  Future<void> _save(UnitService units, db.Measurement? latest) async {
     if (_saving) return;
     final day = _day;
     final display = units.convertDisplayValue(_draftKg!, UnitDimension.weight);
@@ -138,6 +139,21 @@ class _WeightCardState extends State<WeightCard>
       _saveFailed = false;
     });
     try {
+      if (latest != null &&
+          needsWeightConfirmation(
+            date: date,
+            weightKg: kg,
+            previousDate: latest.date,
+            previousKg: latest.value,
+          )) {
+        final confirmed = await confirmWeightChange(
+          context,
+          units: units,
+          weightKg: kg,
+          previousKg: latest.value,
+        );
+        if (!confirmed || !mounted || day != _day) return;
+      }
       await _source.saveWeightKg(kg, date: date);
       if (!mounted) return;
       if (day == _day) {
@@ -406,7 +422,9 @@ class _WeightCardState extends State<WeightCard>
               ),
               FilledButton(
                 style: buttonStyle,
-                onPressed: valid && !_saving ? () => _save(units) : null,
+                onPressed: valid && !_saving
+                    ? () => _save(units, latest)
+                    : null,
                 child: Text(l10n.save),
               ),
             ],

@@ -6,6 +6,8 @@ import 'dart:ui';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 
+import '../../../generated/app_localizations.dart';
+
 /// Slow-motion debugging switch:
 /// Set to 10.0 for 10x slow-motion. Set back to 1.0 for normal speed.
 const double kMealAnalysisMorphDebugSlowdown = 1.0;
@@ -17,12 +19,16 @@ class MealAnalysisMorphRoute<T> extends PageRoute<T> {
   final WidgetBuilder builder;
   final Rect? sourceRect;
   final BuildContext? sourceContext;
+  final String? sourceLabel;
+  final GlobalKey? targetKey;
   final Duration _duration;
 
   MealAnalysisMorphRoute({
     required this.builder,
     this.sourceRect,
     this.sourceContext,
+    this.sourceLabel,
+    this.targetKey,
     super.settings,
     Duration? duration,
   }) : _duration =
@@ -50,7 +56,13 @@ class MealAnalysisMorphRoute<T> extends PageRoute<T> {
   Duration get transitionDuration => _duration;
 
   @override
-  Duration get reverseTransitionDuration => const Duration(milliseconds: 260);
+  Duration get reverseTransitionDuration => _duration == Duration.zero
+      ? Duration.zero
+      : const Duration(milliseconds: 260);
+
+  // The offstage layout pass can report a completed proxy animation before
+  // the actual flight starts. Use this clock for the orb hand-off.
+  Animation<double> get flightAnimation => controller!.view;
 
   Rect? _cachedSourceRect;
 
@@ -80,9 +92,10 @@ class MealAnalysisMorphRoute<T> extends PageRoute<T> {
     Animation<double> secondaryAnimation,
     Widget child,
   ) {
+    if (MediaQuery.disableAnimationsOf(context)) return child;
     if (animation.status == AnimationStatus.reverse) {
       return FadeTransition(
-        opacity: CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
+        opacity: animation.drive(CurveTween(curve: Curves.easeOutCubic)),
         child: child,
       );
     }
@@ -95,8 +108,10 @@ class MealAnalysisMorphRoute<T> extends PageRoute<T> {
         Rect.fromLTWH(16, screen.height - 70, screen.width - 32, 46);
 
     return _MealAnalysisMorphTransition(
-      animation: animation,
+      animation: flightAnimation,
       sourceRect: startRect,
+      sourceLabel: sourceLabel,
+      targetKey: targetKey,
       child: child,
     );
   }
@@ -105,11 +120,15 @@ class MealAnalysisMorphRoute<T> extends PageRoute<T> {
 class _MealAnalysisMorphTransition extends StatelessWidget {
   final Animation<double> animation;
   final Rect sourceRect;
+  final String? sourceLabel;
+  final GlobalKey? targetKey;
   final Widget child;
 
   const _MealAnalysisMorphTransition({
     required this.animation,
     required this.sourceRect,
+    required this.sourceLabel,
+    required this.targetKey,
     required this.child,
   });
 
@@ -120,7 +139,7 @@ class _MealAnalysisMorphTransition extends StatelessWidget {
     final Size screen = MediaQuery.sizeOf(context);
 
     final double orbSize = (screen.width * 0.78).clamp(260.0, 360.0);
-    final Offset cloudCenter = Offset(screen.width / 2, screen.height * 0.40);
+    final fallback = Offset(screen.width / 2, screen.height * 0.40);
     final double circleDiameter = 124.0 * (orbSize / 280.0);
 
     final Color accentColor = theme.colorScheme.primary;
@@ -131,10 +150,12 @@ class _MealAnalysisMorphTransition extends StatelessWidget {
       child: child,
       builder: (context, page) {
         final double raw = animation.value.clamp(0.0, 1.0);
-        // Only reveal the actual destination page when the flight reaches 1.0
-        // This guarantees strictly ONE circle is visible during the entire flight.
-        if (raw >= 1.0) return page!;
-
+        // Lay out the page offstage so safe areas, model labels and font
+        // scaling are already reflected in the destination on the next tick.
+        final cloudCenter =
+            MealAnalysisMorphRoute.measureRect(targetKey?.currentContext)
+                ?.center ??
+            fallback;
         final double t = Curves.easeInOutCubic.transform(raw);
 
         // Position: glides smoothly from sourceRect.center to cloudCenter
@@ -168,75 +189,81 @@ class _MealAnalysisMorphTransition extends StatelessWidget {
         return Stack(
           fit: StackFit.expand,
           children: [
-            // 1. Atmosphere backdrop fading in
-            Opacity(
-              opacity: t,
-              child: ColoredBox(
-                color: isDark
-                    ? const Color(0xFF07090E)
-                    : const Color(0xFFF8FAFC),
+            Offstage(offstage: raw < 1, child: page),
+            if (raw < 1)
+              ColoredBox(
+                color:
+                    (isDark ? const Color(0xFF07090E) : const Color(0xFFF8FAFC))
+                        .withValues(alpha: t),
               ),
-            ),
 
             // 2. The ONLY morphing button-to-circle shape gliding from bottom to center
-            Positioned(
-              left: currentCenter.dx - (currentWidth / 2),
-              top: currentCenter.dy - (currentHeight / 2),
-              width: currentWidth,
-              height: currentHeight,
-              child: Stack(
-                fit: StackFit.expand,
-                alignment: Alignment.center,
-                children: [
-                  // Base circle / pill
-                  Container(
-                    decoration: BoxDecoration(
-                      color: currentColor,
-                      borderRadius: BorderRadius.circular(currentRadius),
-                      boxShadow: [
-                        BoxShadow(
-                          color: accentColor.withValues(
-                            alpha: (1.0 - t) * 0.35,
-                          ),
-                          blurRadius: 16,
-                          spreadRadius: 2,
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  // Button Text & Icon (fades out as it contracts into circle)
-                  if (buttonContentOpacity > 0.0)
-                    Opacity(
-                      opacity: buttonContentOpacity,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            LucideIcons.sparkles,
-                            size: 18,
-                            color: isDark
-                                ? const Color(0xFF12120F)
-                                : Colors.white,
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            'Analysieren',
-                            style: TextStyle(
-                              fontFamily: 'Inter',
-                              fontWeight: FontWeight.w800,
-                              fontSize: 15,
-                              color: isDark
-                                  ? const Color(0xFF12120F)
-                                  : Colors.white,
+            if (raw < 1)
+              Positioned(
+                left: currentCenter.dx - (currentWidth / 2),
+                top: currentCenter.dy - (currentHeight / 2),
+                width: currentWidth,
+                height: currentHeight,
+                child: Stack(
+                  fit: StackFit.expand,
+                  alignment: Alignment.center,
+                  children: [
+                    // Base circle / pill
+                    Container(
+                      decoration: BoxDecoration(
+                        color: currentColor,
+                        borderRadius: BorderRadius.circular(currentRadius),
+                        boxShadow: [
+                          BoxShadow(
+                            color: accentColor.withValues(
+                              alpha: (1.0 - t) * 0.35,
                             ),
+                            blurRadius: 16,
+                            spreadRadius: 2,
                           ),
                         ],
                       ),
                     ),
-                ],
+
+                    // Button Text & Icon (fades out as it contracts into circle)
+                    if (buttonContentOpacity > 0.0)
+                      Opacity(
+                        opacity: buttonContentOpacity,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              LucideIcons.sparkles,
+                              size: 18,
+                              color: isDark
+                                  ? const Color(0xFF12120F)
+                                  : Colors.white,
+                            ),
+                            const SizedBox(width: 8),
+                            Flexible(
+                              child: Text(
+                                sourceLabel ??
+                                    AppLocalizations.of(context)
+                                        ?.aiCaptureAnalyzeText ??
+                                    '',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontFamily: 'Inter',
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 15,
+                                  color: isDark
+                                      ? const Color(0xFF12120F)
+                                      : Colors.white,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
               ),
-            ),
           ],
         );
       },

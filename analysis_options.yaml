@@ -11,6 +11,8 @@ analyzer:
   errors:
     experimental_member_use: ignore
   exclude:
+    # Generated localization delegates are maintained by Flutter gen-l10n.
+    - lib/generated/app_localizations*.dart
     - build/**
     - android/**
     - ios/**

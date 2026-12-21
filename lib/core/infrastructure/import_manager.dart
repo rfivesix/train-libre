@@ -12,9 +12,9 @@ import 'package:intl/intl.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 import '../../features/workout/data/sources/workout_local_data_source.dart';
+import '../../features/workout/data/workout_exercise_matcher.dart';
 import '../../data/drift_database.dart' as db;
 import '../../features/workout/domain/models/set_log.dart';
-import '../../features/exercise_catalog/domain/models/exercise.dart';
 import '../../services/unit_service.dart';
 
 class WorkoutImportData {
@@ -68,6 +68,7 @@ class ImportManager {
     String? defaultExerciseName,
     Future<bool> Function(List<WorkoutImportData> workouts, int duplicateCount)?
     confirmImport,
+    ReviewWorkoutExercises? reviewExercises,
   }) async {
     try {
       // 1. Select file
@@ -96,142 +97,105 @@ class ImportManager {
         ),
       );
 
-      if (workoutGroups.isEmpty) return -1;
-
-      // 3. Query existing completed workouts for deduplication
-      final workoutHelper = WorkoutLocalDataSource.instance;
-      final database = await workoutHelper.database;
-
-      final existingLogs = await (database.select(
-        database.workoutLogs,
-      )..where((tbl) => tbl.status.equals('completed'))).get();
-
-      final existingSignatures = <String>{
-        for (final log in existingLogs)
-          '${log.startTime.millisecondsSinceEpoch}_${log.routineNameSnapshot}',
-      };
-
-      // Filter out duplicate workouts that already exist
-      final newWorkoutGroups = workoutGroups.where((group) {
-        final sig = '${group.startTime.millisecondsSinceEpoch}_${group.title}';
-        return !existingSignatures.contains(sig);
-      }).toList();
-
-      if (newWorkoutGroups.isEmpty) return 0;
-      if (confirmImport != null &&
-          !await confirmImport(
-            newWorkoutGroups,
-            workoutGroups.length - newWorkoutGroups.length,
-          )) {
-        return -2;
-      }
-
-      int importedWorkouts = 0;
-      final exerciseCache = <String, Exercise?>{};
-
-      // Pre-seed exercise cache for all unique exercise names in this import
-      final uniqueExerciseNames = newWorkoutGroups
-          .expand((g) => g.sets)
-          .map((s) => s.exerciseName)
-          .toSet();
-
-      for (final exName in uniqueExerciseNames) {
-        exerciseCache[exName] = await workoutHelper.getExactExerciseByName(
-          exName,
-        );
-      }
-
-      await database.transaction(() async {
-        for (var workoutData in newWorkoutGroups) {
-          final newLog = await workoutHelper.startWorkout(
-            routineName: workoutData.title,
-          );
-
-          if (newLog.id == null) continue;
-
-          await (database.update(
-            database.workoutLogs,
-          )..where((tbl) => tbl.localId.equals(newLog.id!))).write(
-            db.WorkoutLogsCompanion(
-              startTime: drift.Value(workoutData.startTime),
-              endTime: drift.Value(workoutData.endTime),
-              status: const drift.Value('completed'),
-              notes: drift.Value(workoutData.notes),
-            ),
-          );
-
-          for (var set in workoutData.sets) {
-            final cachedExercise = exerciseCache[set.exerciseName];
-            final setWithCorrectId = set.copyWith(workoutLogId: newLog.id!);
-            await _insertSetLogWithCachedExercise(
-              database,
-              setWithCorrectId,
-              cachedExercise,
-            );
-          }
-          for (final entry in workoutData.exerciseNotesByBlock.entries) {
-            await workoutHelper.saveWorkoutExerciseNote(
-              workoutLogId: newLog.id!,
-              exerciseBlock: entry.key,
-              exerciseName: workoutData.sets
-                  .firstWhere((set) => set.exerciseBlock == entry.key)
-                  .exerciseName,
-              notes: entry.value,
-            );
-          }
-          importedWorkouts++;
-        }
-      });
-
-      return importedWorkouts;
+      return await importWorkouts(
+        workoutGroups,
+        confirmImport: confirmImport,
+        reviewExercises: reviewExercises,
+      );
     } catch (e) {
       debugPrint("External Import Error: $e");
       return -1;
     }
   }
 
-  static Future<void> _insertSetLogWithCachedExercise(
-    db.AppDatabase database,
-    SetLog setLog,
-    Exercise? cachedExercise,
-  ) async {
-    final workoutLogUuid =
-        await (database.select(database.workoutLogs)
-              ..where((tbl) => tbl.localId.equals(setLog.workoutLogId))
-              ..limit(1))
-            .getSingleOrNull();
+  Future<int> importWorkouts(
+    List<WorkoutImportData> workoutGroups, {
+    Future<bool> Function(List<WorkoutImportData> workouts, int duplicateCount)?
+    confirmImport,
+    ReviewWorkoutExercises? reviewExercises,
+  }) async {
+    if (workoutGroups.isEmpty) return -1;
 
-    if (workoutLogUuid == null) return;
+    // Query existing completed workouts for deduplication.
+    final workoutHelper = WorkoutLocalDataSource.instance;
+    final database = await workoutHelper.database;
 
-    final companion = db.SetLogsCompanion(
-      workoutLogId: drift.Value(workoutLogUuid.id),
-      exerciseId: drift.Value(cachedExercise?.uuid),
-      exerciseNameSnapshot: drift.Value(setLog.exerciseName),
-      weight: drift.Value(setLog.weightKg),
-      reps: drift.Value(setLog.reps),
-      setType: drift.Value(setLog.setType),
-      restTimeSeconds: drift.Value(setLog.restTimeSeconds),
-      isCompleted: drift.Value(setLog.isCompleted ?? false),
-      logOrder: drift.Value(setLog.logOrder ?? 0),
-      exerciseBlock: drift.Value(setLog.exerciseBlock),
-      notes: drift.Value(setLog.notes),
-      distance: drift.Value(setLog.distanceKm),
-      durationSeconds: drift.Value(setLog.durationSeconds),
-      rpe: drift.Value(setLog.rpe),
-      rir: drift.Value(setLog.rir),
-    );
+    final existingLogs = await (database.select(
+      database.workoutLogs,
+    )..where((tbl) => tbl.status.equals('completed'))).get();
 
-    await database.into(database.setLogs).insert(companion);
+    final existingSignatures = <String>{
+      for (final log in existingLogs)
+        '${log.startTime.millisecondsSinceEpoch}_${log.routineNameSnapshot}',
+    };
 
-    if (cachedExercise?.uuid != null) {
-      try {
-        await database.customUpdate(
-          'UPDATE exercises SET usage_count = usage_count + 1 WHERE id = ?',
-          variables: [drift.Variable.withString(cachedExercise!.uuid!)],
-          updates: {database.exercises},
-        );
-      } catch (_) {}
+    // Filter out duplicate workouts that already exist
+    final newWorkoutGroups = workoutGroups.where((group) {
+      final sig = '${group.startTime.millisecondsSinceEpoch}_${group.title}';
+      return !existingSignatures.contains(sig);
+    }).toList();
+
+    if (newWorkoutGroups.isEmpty) return 0;
+    if (confirmImport != null &&
+        !await confirmImport(
+          newWorkoutGroups,
+          workoutGroups.length - newWorkoutGroups.length,
+        )) {
+      return -2;
     }
+
+    int importedWorkouts = 0;
+    final matches = await WorkoutExerciseMatcher.match(
+      database,
+      newWorkoutGroups.expand((g) => g.sets).map((s) => s.exerciseName),
+    );
+    final exerciseCache = await matches.resolve(reviewExercises);
+
+    await database.transaction(() async {
+      for (var workoutData in newWorkoutGroups) {
+        final newLog = await workoutHelper.startWorkout(
+          routineName: workoutData.title,
+        );
+
+        if (newLog.id == null) continue;
+
+        await (database.update(
+          database.workoutLogs,
+        )..where((tbl) => tbl.localId.equals(newLog.id!))).write(
+          db.WorkoutLogsCompanion(
+            startTime: drift.Value(workoutData.startTime),
+            endTime: drift.Value(workoutData.endTime),
+            status: const drift.Value('completed'),
+            notes: drift.Value(workoutData.notes),
+          ),
+        );
+
+        for (var set in workoutData.sets) {
+          final id = exerciseCache[set.exerciseName]?.uuid;
+          await workoutHelper.insertSetLog(
+            set.copyWith(
+              workoutLogId: newLog.id!,
+              exerciseId: id,
+              clearExerciseId: id == null,
+            ),
+            resolveByName: false,
+          );
+        }
+        for (final entry in workoutData.exerciseNotesByBlock.entries) {
+          await workoutHelper.saveWorkoutExerciseNote(
+            workoutLogId: newLog.id!,
+            exerciseBlock: entry.key,
+            exerciseName: workoutData.sets
+                .firstWhere((set) => set.exerciseBlock == entry.key)
+                .exerciseName,
+            notes: entry.value,
+          );
+        }
+        importedWorkouts++;
+      }
+    });
+
+    return importedWorkouts;
   }
 
   @visibleForTesting
@@ -442,6 +406,7 @@ class ImportManager {
             rir: _parseNumber(row['rir'])?.round(),
             logOrder: setOrder++,
             exerciseBlock: exerciseBlock,
+            supersetGroup: int.tryParse(row['superset_id']?.toString() ?? ''),
             notes: row['set_notes']?.toString(),
             isCompleted: true,
           ),
@@ -565,6 +530,8 @@ class ImportManager {
         map['set_notes'] = i;
       } else if (['exercise_workout_note'].contains(h)) {
         map['workout_exercise_note'] = i;
+      } else if (h == 'superset_id' || h == 'superset_group') {
+        map['superset_id'] = i;
       } else if (['exercise_block'].contains(h)) {
         map['exercise_block'] = i;
       }

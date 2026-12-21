@@ -43,6 +43,7 @@ abstract final class FoodNameMatching {
     '\u0302': '',
     '\u0303': '',
     '\u0308': '',
+    '\u030a': '',
     '\u0327': '',
   };
 
@@ -120,6 +121,7 @@ abstract final class FoodNameMatching {
       food.nameJa,
       food.nameEs,
       food.nameNl,
+      food.nameSv,
     }..removeWhere((name) => name.trim().isEmpty);
     if (includeBrand && food.brand.trim().isNotEmpty) {
       return {

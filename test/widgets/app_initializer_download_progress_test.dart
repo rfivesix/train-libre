@@ -26,6 +26,51 @@ void main() {
   });
 
   testWidgets(
+    'status dots only update on visible steps and pause with motion disabled',
+    (tester) async {
+      Widget host({
+        bool reduced = false,
+        bool visible = true,
+        String? detail = 'Import...',
+      }) => _buildApp(
+        Scaffold(
+          body: MediaQuery(
+            data: MediaQueryData(disableAnimations: reduced),
+            child: TickerMode(
+              enabled: visible,
+              child: OperationProgressWidget(
+                icon: LucideIcons.download,
+                title: 'Update',
+                progress: 0.5,
+                detail: detail,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpWidget(host());
+      final first = tester.widget<Text>(find.text('Import'));
+      await tester.pump(const Duration(milliseconds: 299));
+      expect(tester.widget<Text>(find.text('Import')), same(first));
+      await tester.pump(const Duration(milliseconds: 1));
+      expect(find.text('Import.'), findsOneWidget);
+      await tester.pumpWidget(host(reduced: true));
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(find.text('Import'), findsOneWidget);
+      await tester.pumpWidget(host(visible: false));
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(find.text('Import'), findsOneWidget);
+      await tester.pumpWidget(host());
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(find.text('Import..'), findsOneWidget);
+      await tester.pumpWidget(host(detail: null));
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(find.textContaining('Import'), findsNothing);
+      expect(find.text('50%'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
     'AppInitializerScreen in modal mode uses OperationProgressWidget and no AI cloud orb',
     (tester) async {
       await tester.pumpWidget(

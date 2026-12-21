@@ -78,16 +78,9 @@ void main() {
       expect(StatisticsPresentationFormatter.isOtherCategoryLabel(null), false);
     });
 
-    test('maps recovery overall labels and state labels', () {
+    test('maps recovery state labels', () {
       final l10n = AppLocalizationsEn();
 
-      expect(
-        StatisticsPresentationFormatter.recoveryOverallLabel(
-          l10n,
-          RecoveryDomainService.overallMostlyRecovered,
-        ),
-        l10n.recoveryOverallMostlyRecovered,
-      );
       expect(
         StatisticsPresentationFormatter.recoveryStateLabel(
           l10n,
@@ -213,9 +206,9 @@ void main() {
         Colors.orange,
       );
       expect(
-        StatisticsPresentationFormatter.recoveryOverallColor(
+        StatisticsPresentationFormatter.recoveryStateColor(
           context,
-          RecoveryDomainService.overallMostlyRecovered,
+          RecoveryDomainService.stateFresh,
         ),
         Colors.green,
       );

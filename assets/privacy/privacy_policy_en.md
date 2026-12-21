@@ -1,7 +1,7 @@
 # Privacy Policy for the App "Train Libre"
 
-**Version:** 1.9<br>
-**As of:** October 30, 2026<br>
+**Version:** 1.10<br>
+**As of:** December 4, 2026<br>
 
 This privacy policy informs you in accordance with Articles 13 and 14 of the General Data Protection Regulation (GDPR) about the processing of personal data and health-related data in the mobile application "Train Libre". 
 
@@ -140,6 +140,8 @@ You can create and share backups or exports, and can enable automatic backups to
 Usage statistics are disabled by default. When enabled, the app uses the PostHog EU ingestion endpoint for pseudonymous events. Events can include technical identifiers, app and device context, screen and feature use, exact workout counts and duration, food-entry counts, AI request status, and indicators derived from nutrition or weight-related features. These events can be personal or health-related even without your name. The app configures IP and geographic-processing controls, but network and server handling depend on the service configuration.
 
 You can turn off future telemetry in Settings. The deletion control resets local identifiers and counters and attempts a deletion request; it does not confirm server-side deletion, and historical identifiers or backups may not be covered. Contact feedback@schotte.me for help. A diagnostic report can also be shared by methods you choose; direct PostHog submission requires telemetry to be enabled. Review the report and its destination before sharing. Details of retention, processor arrangements, locations and international-transfer safeguards require confirmation with the service operator and applicable agreements.
+
+A diagnostic report may be sent voluntarily in full through PostHog to the developer only after explicit confirmation for each submission. The preview, including an optional note, may contain personal information and health data and is used to investigate issues. You can review the selected content or cancel before sending.
 
 ---
 

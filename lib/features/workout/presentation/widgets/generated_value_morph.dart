@@ -1,4 +1,6 @@
 import 'dart:math' as math;
+import 'dart:typed_data';
+import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
 
@@ -49,81 +51,81 @@ class _GeneratedValueMorphState extends State<GeneratedValueMorph>
   late final AnimationController _controller;
   _PixelField? _outgoingPixels;
   _PixelField? _incomingPixels;
-  var _captureGeneration = 0;
+  bool? _reduceMotion;
 
   bool get _isGenerated => widget.suggestionKey != null;
 
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 760),
-    );
-    if (_isGenerated) {
-      // A first render has no old number, only a cloud resolving into the new
-      // generated value.
-      _capturePixelFields(outgoing: '', incoming: widget.value);
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _controller.forward(from: 0);
-      });
-    } else {
+    _controller =
+        AnimationController(
+          vsync: this,
+          duration: const Duration(milliseconds: 760),
+          value: 1,
+        )..addStatusListener((status) {
+          if (status == AnimationStatus.completed) _releasePixels();
+        });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final initial = _reduceMotion == null;
+    _reduceMotion = MediaQuery.disableAnimationsOf(context);
+    if (_reduceMotion!) {
       _controller.value = 1;
+    } else if (initial && _isGenerated) {
+      _startMorph('');
     }
   }
 
   @override
   void didUpdateWidget(GeneratedValueMorph oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (_isGenerated && oldWidget.suggestionKey != widget.suggestionKey) {
-      // [oldWidget.value] is frozen from the previous build, before the
-      // TextEditingController received the new suggestion.
-      _capturePixelFields(outgoing: oldWidget.value, incoming: widget.value);
-      _controller.forward(from: 0);
-    } else if (!_isGenerated) {
-      _controller.value = 1;
+    if (!_isGenerated || _reduceMotion!) {
+      if (!_controller.isCompleted) _controller.value = 1;
+    } else if (oldWidget.suggestionKey != widget.suggestionKey) {
+      _startMorph(oldWidget.value);
     }
   }
 
-  void _capturePixelFields({
-    required String outgoing,
-    required String incoming,
-  }) {
-    final generation = ++_captureGeneration;
-    final fields = [
-      _PixelField.fromText(outgoing, widget.morphTextStyle, widget.accentColor),
-      _PixelField.fromText(
-        incoming,
-        widget.morphTextStyle,
-        widget.restingColor,
-      ),
-    ];
-    // Picture rasterisation can complete in the middle of layout. Defer the
-    // state swap to the next frame; changing a semantics-bearing subtree while
-    // its parent data is being calculated corrupts the workout screen's render
-    // pass on iOS.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || generation != _captureGeneration) {
-        for (final field in fields) {
-          field?.dispose();
-        }
-        return;
-      }
+  void _startMorph(String outgoing) {
+    _releasePixels();
+    final scale = MediaQuery.devicePixelRatioOf(context).ceil().clamp(1, 4);
+    final textScaler = MediaQuery.textScalerOf(context);
+    _outgoingPixels = _PixelField.fromText(
+      outgoing,
+      widget.morphTextStyle,
+      scale,
+      textScaler,
+    );
+    _incomingPixels = _PixelField.fromText(
+      widget.value,
+      widget.morphTextStyle,
+      scale,
+      textScaler,
+    );
+    if (_incomingPixels == null) {
+      _controller.value = 1;
+      _releasePixels();
+      return;
+    }
+    // With no previous number, start at the shared circle instead of leaving
+    // the field blank throughout the outgoing phase.
+    _controller.forward(from: _outgoingPixels == null ? 0.28 : 0);
+  }
 
-      setState(() {
-        _outgoingPixels?.dispose();
-        _incomingPixels?.dispose();
-        _outgoingPixels = fields[0];
-        _incomingPixels = fields[1];
-      });
-    });
+  void _releasePixels() {
+    _outgoingPixels?.dispose();
+    _incomingPixels?.dispose();
+    _outgoingPixels = null;
+    _incomingPixels = null;
   }
 
   @override
   void dispose() {
-    _captureGeneration++;
-    _outgoingPixels?.dispose();
-    _incomingPixels?.dispose();
+    _releasePixels();
     _controller.dispose();
     super.dispose();
   }
@@ -132,7 +134,10 @@ class _GeneratedValueMorphState extends State<GeneratedValueMorph>
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: _controller,
-      builder: (context, _) {
+      // The field is hidden while the pixels move. Keep its element and
+      // focus node mounted without rebuilding the input on every tick.
+      child: widget.childBuilder(widget.restingColor),
+      builder: (context, field) {
         final timeline = _controller.value;
         // Number -> theme-contrast circle, circle -> cloud, cloud -> circle, circle
         // -> number. The circle windows overlap so every transition has a
@@ -154,7 +159,6 @@ class _GeneratedValueMorphState extends State<GeneratedValueMorph>
                   )
             : 1.0;
         final cloudVisible = timeline >= 0.28 && timeline <= 0.72;
-        final textColor = _incomingColor(incomingProgress);
 
         return Stack(
           alignment: Alignment.center,
@@ -171,7 +175,7 @@ class _GeneratedValueMorphState extends State<GeneratedValueMorph>
               // disposes its EditableText and ejects the user from the
               // keyboard on the first deleted character.
               opacity: _isGenerated && incomingProgress < 1 ? 0 : 1,
-              child: widget.childBuilder(textColor),
+              child: field,
             ),
             if (_isGenerated)
               if (_outgoingPixels case final outgoingPixels?
@@ -235,86 +239,76 @@ class _GeneratedValueMorphState extends State<GeneratedValueMorph>
       },
     );
   }
-
-  Color _incomingColor(double progress) {
-    // The new number first uses the theme-contrast cloud colour, then settles
-    // into the ordinary input colour without a separate fade-in stage.
-    final accentPhase = (progress / 0.42).clamp(0.0, 1.0);
-    if (accentPhase < 1) {
-      return widget.accentColor;
-    }
-    return Color.lerp(
-          widget.accentColor,
-          widget.restingColor,
-          ((progress - 0.42) / 0.58).clamp(0.0, 1.0),
-        ) ??
-        widget.restingColor;
-  }
 }
 
 class _PixelField {
-  static const _circleRadius = _cloudRestingRadius;
   static const _goldenAngle = 2.399963229728653;
 
-  final TextPainter textPainter;
-  final Size size;
-  final List<_GlyphPixel> pixels;
+  final ui.Image glyph;
+  final Float32List sources;
+  final Float32List transforms;
+  final Float32List positions;
 
-  const _PixelField({
-    required this.textPainter,
-    required this.size,
-    required this.pixels,
-  });
+  const _PixelField(this.glyph, this.sources, this.transforms, this.positions);
 
-  static _PixelField? fromText(String text, TextStyle style, Color color) {
+  static _PixelField? fromText(
+    String text,
+    TextStyle style,
+    int scale,
+    TextScaler textScaler,
+  ) {
     if (text.isEmpty) return null;
-
-    final textPainter = TextPainter(
+    final painter = TextPainter(
       text: TextSpan(
         text: text,
-        style: style.copyWith(color: color),
+        style: style.copyWith(color: Colors.white),
       ),
       textDirection: TextDirection.ltr,
+      textScaler: textScaler,
     )..layout();
-    final width = math.max(1, textPainter.width.ceil() + 2);
-    final height = math.max(1, textPainter.height.ceil() + 2);
-    // Moving every cell is safe: empty cells remain empty, while the visible
-    // glyph pixels travel with their own clipped 1×1 source cells.
-    final sources = <Rect>[
-      for (var y = 0; y < height; y++)
-        for (var x = 0; x < width; x++)
-          Rect.fromLTWH(x.toDouble(), y.toDouble(), 1, 1),
-    ];
-    final pixels = <_GlyphPixel>[];
-    for (var index = 0; index < sources.length; index++) {
-      final fraction = (index + 0.5) / sources.length;
-      final radius = math.sqrt(fraction) * _circleRadius;
-      final angle = index * _goldenAngle;
-      pixels.add(
-        _GlyphPixel(
-          source: sources[index],
-          circlePoint: Offset(
-            math.cos(angle) * radius,
-            math.sin(angle) * radius,
-          ),
-        ),
-      );
+    final width = painter.width.ceil() + 2;
+    final height = painter.height.ceil() + 2;
+    // A long pasted value can exceed the field by orders of magnitude.
+    // Leave it to the real, scrollable input instead of allocating an atlas.
+    if (width > 512 || height > 128) {
+      painter.dispose();
+      return null;
     }
-    return _PixelField(
-      textPainter: textPainter,
-      size: Size(width.toDouble(), height.toDouble()),
-      pixels: pixels,
-    );
+    // Rasterise the glyph once at display resolution. Each logical pixel
+    // becomes a sprite, so the entire field needs one draw call per frame.
+    final recorder = ui.PictureRecorder();
+    final canvas = Canvas(recorder)..scale(scale.toDouble());
+    painter.paint(canvas, const Offset(1, 1));
+    painter.dispose();
+    final picture = recorder.endRecording();
+    final glyph = picture.toImageSync(width * scale, height * scale);
+    picture.dispose();
+
+    final count = width * height;
+    final sources = Float32List(4 * count);
+    final transforms = Float32List(4 * count);
+    final positions = Float32List(4 * count);
+    for (var index = 0; index < count; index++) {
+      final i = index * 4;
+      final x = index % width;
+      final y = index ~/ width;
+      sources[i] = (x * scale).toDouble();
+      sources[i + 1] = (y * scale).toDouble();
+      sources[i + 2] = ((x + 1) * scale).toDouble();
+      sources[i + 3] = ((y + 1) * scale).toDouble();
+      transforms[i] = 1 / scale;
+      final radius = math.sqrt((index + 0.5) / count) * _cloudRestingRadius;
+      final angle = index * _goldenAngle;
+      // Top left of each 1x1 cell in the text and in the spiral.
+      positions[i] = x - width / 2 + _inputGlyphAlignmentOffset.dx;
+      positions[i + 1] = y - height / 2 + _inputGlyphAlignmentOffset.dy;
+      positions[i + 2] = math.cos(angle) * radius - 0.5;
+      positions[i + 3] = math.sin(angle) * radius - 0.5;
+    }
+    return _PixelField(glyph, sources, transforms, positions);
   }
 
-  void dispose() => textPainter.dispose();
-}
-
-class _GlyphPixel {
-  final Rect source;
-  final Offset circlePoint;
-
-  const _GlyphPixel({required this.source, required this.circlePoint});
+  void dispose() => glyph.dispose();
 }
 
 class _PixelCirclePainter extends CustomPainter {
@@ -334,47 +328,30 @@ class _PixelCirclePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final origin = Offset(size.width / 2, size.height / 2);
-    final sourceOrigin = Offset(field.size.width / 2, field.size.height / 2);
-    canvas.saveLayer(
+    final t = towardCircle ? progress : 1 - progress;
+    final positions = field.positions;
+    final transforms = field.transforms;
+    for (var i = 0; i < transforms.length; i += 4) {
+      transforms[i + 2] =
+          size.width / 2 + positions[i] * (1 - t) + positions[i + 2] * t;
+      transforms[i + 3] =
+          size.height / 2 + positions[i + 1] * (1 - t) + positions[i + 3] * t;
+    }
+    canvas.drawRawAtlas(
+      field.glyph,
+      transforms,
+      field.sources,
+      null,
+      null,
       null,
       Paint()
+        ..filterQuality = FilterQuality.none
+        ..isAntiAlias = false
         ..colorFilter = ColorFilter.mode(
-          Color.lerp(fromColor, toColor, progress) ?? toColor,
+          Color.lerp(fromColor, toColor, progress)!,
           BlendMode.srcIn,
         ),
     );
-
-    for (final pixel in field.pixels) {
-      final sourceCenter =
-          pixel.source.center - sourceOrigin + _inputGlyphAlignmentOffset;
-      final localCenter = towardCircle
-          ? Offset.lerp(sourceCenter, pixel.circlePoint, progress) ??
-                pixel.circlePoint
-          : Offset.lerp(pixel.circlePoint, sourceCenter, progress) ??
-                sourceCenter;
-      // Source and destination use the same hard pixel size. The pixels are
-      // genuinely re-positioned into the cloud's circle; they do not inflate
-      // into a different, larger circle while travelling there.
-      const pixelSize = 1.0;
-      final destination = Rect.fromCenter(
-        center: origin + localCenter,
-        width: pixelSize,
-        height: pixelSize,
-      );
-      canvas.save();
-      canvas.clipRect(destination, doAntiAlias: false);
-      // Translate the original glyph so the selected source cell lands in the
-      // destination cell. The glyph is never blurred, scaled or redrawn as a
-      // different shape; its existing pixels physically travel across canvas.
-      canvas.translate(
-        destination.left - pixel.source.left,
-        destination.top - pixel.source.top,
-      );
-      field.textPainter.paint(canvas, const Offset(1, 1));
-      canvas.restore();
-    }
-    canvas.restore();
   }
 
   @override

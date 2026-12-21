@@ -182,6 +182,7 @@ HomeWidgetTile _buildExtraTile(
 /// the card can never disagree about a number.
 HomeWidgetRecovery buildHomeWidgetRecovery({
   required RecoveryAnalyticsPayload payload,
+  String? heatmapImageName,
   required AppLocalizations l10n,
 }) {
   final totals = payload.totals;
@@ -194,18 +195,13 @@ HomeWidgetRecovery buildHomeWidgetRecovery({
       count: count,
       // Same rounding as the card's `(count / total * 100).round()`.
       percent: total > 0 ? (count / total * 100).round() : 0,
-      colorHex: homeWidgetColorHex(_recoveryStateColor(state)),
+      colorHex: homeWidgetColorHex(widgetRecoveryStateColor(state)),
     );
   }
 
-  final overallColor = _recoveryOverallColor(payload.overallState);
-
   return HomeWidgetRecovery(
     hasData: payload.hasData,
-    headline: _recoveryOverallLabel(l10n, payload.overallState),
-    headlineColorHex: overallColor == null
-        ? null
-        : homeWidgetColorHex(overallColor),
+    heatmapImageName: payload.hasData ? heatmapImageName : null,
     states: payload.hasData
         ? [
             pill(RecoveryDomainService.stateRecovering, totals.recovering),
@@ -214,30 +210,6 @@ HomeWidgetRecovery buildHomeWidgetRecovery({
           ]
         : const [],
   );
-}
-
-/// Mirrors `StatisticsPresentationFormatter.recoveryOverallLabel`.
-String _recoveryOverallLabel(AppLocalizations l10n, String? state) {
-  return switch (state) {
-    RecoveryDomainService.overallMostlyRecovered =>
-      l10n.recoveryOverallMostlyRecovered,
-    RecoveryDomainService.overallMixedRecovery => l10n.recoveryOverallMixed,
-    RecoveryDomainService.overallSeveralRecovering =>
-      l10n.recoveryOverallSeveralRecovering,
-    _ => l10n.recoveryOverallInsufficientData,
-  };
-}
-
-/// Mirrors `StatisticsPresentationFormatter.recoveryOverallColor`, except that
-/// the theme-dependent fallback becomes null: the widget resolves that against
-/// its own colour scheme rather than being handed the app's.
-Color? _recoveryOverallColor(String? state) {
-  return switch (state) {
-    RecoveryDomainService.overallSeveralRecovering => Colors.orange,
-    RecoveryDomainService.overallMixedRecovery => Colors.blue,
-    RecoveryDomainService.overallMostlyRecovered => Colors.green,
-    _ => null,
-  };
 }
 
 /// Mirrors `StatisticsPresentationFormatter.recoveryStateLabel`.
@@ -252,7 +224,7 @@ String _recoveryStateLabel(AppLocalizations l10n, String state) {
 
 /// Mirrors `StatisticsPresentationFormatter.recoveryStateColor`. The three
 /// states the widget draws are all covered, so there is no theme fallback here.
-Color _recoveryStateColor(String state) {
+Color widgetRecoveryStateColor(String state) {
   return switch (state) {
     RecoveryDomainService.stateRecovering => Colors.orange,
     RecoveryDomainService.stateReady => Colors.blue,

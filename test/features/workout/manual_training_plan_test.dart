@@ -226,4 +226,194 @@ void main() {
       isEmpty,
     );
   });
+
+  test('deletePlan removes plan data while optionally keeping routines', () async {
+    final routineA = await database
+        .into(database.routines)
+        .insertReturning(const RoutinesCompanion(name: drift.Value('Push')));
+    final routineShared = await database
+        .into(database.routines)
+        .insertReturning(const RoutinesCompanion(name: drift.Value('Legs')));
+
+    final planId = await repository.createPlan(
+      name: 'To Delete',
+      kind: TrainingPlanKind.sequence,
+      days: [
+        TrainingPlanDay(
+          routineUuid: routineA.id,
+          routineSnapshot: {'id': routineA.localId, 'name': 'Push', 'exercises': []},
+        ),
+        TrainingPlanDay(
+          routineUuid: routineShared.id,
+          routineSnapshot: {
+            'id': routineShared.localId,
+            'name': 'Legs',
+            'exercises': [],
+          },
+        ),
+      ],
+    );
+    await repository.createPlan(
+      name: 'Keeper Plan',
+      kind: TrainingPlanKind.sequence,
+      days: [
+        TrainingPlanDay(
+          routineUuid: routineShared.id,
+          routineSnapshot: {
+            'id': routineShared.localId,
+            'name': 'Legs',
+            'exercises': [],
+          },
+        ),
+      ],
+      activate: false,
+    );
+
+    await database.customStatement(
+      'INSERT INTO curated_template_imports '
+      '(template_id, template_version, entity_type, entity_id, author_id, imported_at) '
+      'VALUES (?, ?, ?, ?, ?, ?)',
+      ['t1', 1, 'plan', planId, 'r56', 1000],
+    );
+    await database.customStatement(
+      'INSERT INTO curated_template_imports '
+      '(template_id, template_version, entity_type, entity_id, author_id, imported_at) '
+      'VALUES (?, ?, ?, ?, ?, ?)',
+      ['t2', 1, 'routine', routineA.id, 'r56', 1000],
+    );
+
+    final log = await database
+        .into(database.workoutLogs)
+        .insertReturning(
+          WorkoutLogsCompanion(
+            startTime: drift.Value(DateTime.now()),
+            routineId: drift.Value(routineA.id),
+            routineNameSnapshot: const drift.Value('Push'),
+          ),
+        );
+
+    final associated = await repository.associatedRoutines(planId);
+    expect(associated.exclusive.map((r) => r.localId), [routineA.localId]);
+    expect(associated.sharedWithOtherPlans.map((r) => r.localId), [
+      routineShared.localId,
+    ]);
+
+    await repository.deletePlan(planId);
+    expect(await repository.loadPlan(planId), isNull);
+    expect(await database.select(database.routines).get(), hasLength(2));
+    expect(
+      await (database.select(database.curatedTemplateImports)
+            ..where((t) => t.entityType.equals('plan')))
+          .get(),
+      isEmpty,
+    );
+
+    final secondPlanId = await repository.createPlan(
+      name: 'Delete With Routine',
+      kind: TrainingPlanKind.sequence,
+      days: [
+        TrainingPlanDay(
+          routineUuid: routineA.id,
+          routineSnapshot: {'id': routineA.localId, 'name': 'Push', 'exercises': []},
+        ),
+      ],
+    );
+    await repository.deletePlan(
+      secondPlanId,
+      deleteRoutineLocalIds: {routineA.localId},
+    );
+
+    final remainingRoutines = await database.select(database.routines).get();
+    expect(remainingRoutines.map((r) => r.localId), [routineShared.localId]);
+    expect(
+      await (database.select(database.curatedTemplateImports)
+            ..where((t) => t.entityType.equals('routine')))
+          .get(),
+      isEmpty,
+    );
+    final updatedLog = await (database.select(database.workoutLogs)
+          ..where((t) => t.localId.equals(log.localId)))
+        .getSingle();
+    expect(updatedLog.routineId, isNull);
+    expect(updatedLog.routineNameSnapshot, 'Push');
+  });
+  test('diary retains recorded plan day after deactivation, switching and deletion', () async {
+    final now = DateTime.now();
+    final yesterday = DateTime(now.year, now.month, now.day - 1);
+    final id = await repository.createPlan(
+      name: 'Original',
+      kind: TrainingPlanKind.week,
+      days: List.filled(7, workout),
+    );
+    final activation = await database
+        .select(database.trainingPlanActivations)
+        .getSingle();
+    await (database.update(
+      database.trainingPlanActivations,
+    )..where((t) => t.id.equals(activation.id))).write(
+      TrainingPlanActivationsCompanion(startedOn: drift.Value(yesterday)),
+    );
+    final plan = (await repository.activePlan())!;
+    final day = (await repository.calendar(id, yesterday, yesterday)).single;
+    final started = await repository.start(plan, day);
+    await (database.update(
+      database.workoutLogs,
+    )..where((t) => t.id.equals(started.log.id))).write(
+      WorkoutLogsCompanion(
+        status: const drift.Value('completed'),
+        endTime: drift.Value(now),
+      ),
+    );
+    await repository.reconcileWorkout(started.log.localId);
+    await repository.deactivate(id);
+    expect(
+      (await repository.diaryDay(yesterday))?.$2.workoutLogId,
+      started.log.localId,
+    );
+    expect(await repository.diaryDay(now), isNull);
+    await repository.createPlan(
+      name: 'New',
+      kind: TrainingPlanKind.week,
+      days: List.filled(7, rest)..[0] = workout,
+    );
+    expect((await repository.diaryDay(yesterday))?.$1.id, id);
+    await repository.deletePlan(id);
+    expect(await repository.loadPlan(id), isNull);
+    expect((await repository.allPlans()).any((plan) => plan.id == id), isFalse);
+    final archived = (await repository.diaryDay(yesterday))!;
+    expect(archived.$3, isTrue);
+    expect(archived.$2.workoutLogId, started.log.localId);
+    expect(archived.$2.status, PlannedDayStatus.partial);
+  });
+
+  test('recorded workout wins when plans change on the same day', () async {
+    final id = await repository.createPlan(
+      name: 'First',
+      kind: TrainingPlanKind.sequence,
+      days: [workout],
+    );
+    final plan = (await repository.activePlan())!;
+    final day = (await repository.calendar(
+      id,
+      DateTime.now(),
+      DateTime.now(),
+    )).single;
+    final started = await repository.start(plan, day);
+    await (database.update(
+      database.workoutLogs,
+    )..where((t) => t.id.equals(started.log.id))).write(
+      WorkoutLogsCompanion(
+        status: const drift.Value('completed'),
+        endTime: drift.Value(DateTime.now()),
+      ),
+    );
+    await repository.createPlan(
+      name: 'Second',
+      kind: TrainingPlanKind.sequence,
+      days: [workout],
+    );
+    final result = (await repository.diaryDay(DateTime.now()))!;
+    expect(result.$1.id, id);
+    expect(result.$2.workoutLogId, started.log.localId);
+  });
 }

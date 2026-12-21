@@ -136,6 +136,7 @@
 <li><a href="../workout-history/index.html" class="sidebar-link">Review workout history</a></li>
 <li><a href="../training-plans/index.html" class="sidebar-link">Create and follow a training plan</a></li>
 <li><a href="../logging-food/index.html" class="sidebar-link">Log food and review calories and macronutrients</a></li>
+<li><a href="../wellbeing-diary/index.html" class="sidebar-link">Record wellbeing and symptoms</a></li>
 <li><a href="../food-catalogs/index.html" class="sidebar-link">Choose food catalog settings</a></li>
 <li><a href="../saved-meals/index.html" class="sidebar-link">Create and reuse recipes</a></li>
 <li><a href="../ai-meal-capture/index.html" class="sidebar-link">Configure and use AI Meal Capture</a></li>
@@ -180,18 +181,20 @@
 <h2 id="add-water-or-a-drink" class="doc-h2">Add water or a drink<a href="#add-water-or-a-drink" class="header-anchor" aria-label="Link to section">#</a></h2>
 <ol class="doc-list">
 <li>In <strong>Diary</strong>, open <strong>Water & Drinks</strong> and tap <strong>+</strong>. You can also open the app’s <strong>+</strong> menu and choose <strong>add Liquid</strong>.</li>
-<li>In <strong>Add fluid</strong>, enter a <strong>Name</strong> and an <strong>Amount</strong>. The name starts as <strong>Water</strong>; change it for another drink. The amount field's unit follows <strong>Profile > Settings > Unit System</strong>, and Train Libre converts it to milliliters when saving.</li>
-<li>For a drink with known values, enter <strong>Sugar (g / 100ml)</strong> and <strong>Caffeine (optional)</strong>. These fields describe the drink per 100 ml, not the whole amount.</li>
-<li>Check the date and time, then tap <strong>Add</strong>. The amount is added to the selected day’s water total.</li>
+<li>In <strong>Log a drink</strong>, choose Water, Sparkling, Tea, Coffee, Soda, Zero, Juice, Energy, Beer, Wine or Spirits. Choose <strong>Custom</strong> to enter a name and your own values.</li>
+<li>Tap a serving size, use <strong>−</strong> or <strong>+</strong>, or type the volume. The unit follows your settings. For <strong>Custom</strong>, enter sugar in grams and optional caffeine in milligrams per 100 ml. <strong>Zero</strong> also accepts a caffeine value.</li>
+<li>For drinks other than still or sparkling water, check the preview for the selected volume. It shows calories and, where applicable, sugar, caffeine or estimated alcohol. Check the date and time, then tap <strong>Log</strong> with the selected amount.</li>
 </ol>
-<p>Entries logged in <strong>Imperial</strong> before this conversion was fixed may have a saved volume that is too low. Train Libre cannot identify those entries reliably; review and correct any affected amounts manually.</p>
-<p>Plain water can be logged with just its name and volume. The form has no separate calorie or other nutrient fields; calories are calculated from the sugar value. For a catalog drink with nutrition information, add it through <strong>Nutrition Explorer</strong> instead: select <strong>Add to water intake</strong> in its quantity sheet to count its volume toward water as well. See <a href="../logging-food/index.html">Log food and review calories and macronutrients</a>.</p>
+<h2 id="how-the-values-are-calculated" class="doc-h2">How the values are calculated<a href="#how-the-values-are-calculated" class="header-anchor" aria-label="Link to section">#</a></h2>
+<p>A preset uses a matching <a href="../food-catalogs/index.html">BLS base food</a> when one is available on the device. The linked food supplies the nutrients and the drink supplies the volume. Other presets use estimates that can differ from your product. For a new custom drink, calories are estimated from the sugar you enter. If you have the exact product in food search, you can instead select <strong>Add to water intake</strong> in its quantity sheet. See <a href="../logging-food/index.html">Log food</a>.</p>
+<p>A drink with caffeine also records a linked intake in <a href="../logging-supplements/index.html#log-caffeine-from-a-drink-or-food">Caffeine</a>. For example, 250 ml at 32 mg per 100 ml adds 80 mg. Logging a second dose manually would count it twice.</p>
 <h2 id="review-or-correct-an-entry" class="doc-h2">Review or correct an entry<a href="#review-or-correct-an-entry" class="header-anchor" aria-label="Link to section">#</a></h2>
 <ol class="doc-list">
-<li>Expand <strong>Water & Drinks</strong> in <strong>Diary</strong> to see that day’s entries and their volume. Where values were entered, the row also shows calories, sugar, and caffeine.</li>
-<li>Tap a manually added drink to edit its name, amount, date, time, sugar, or caffeine, then tap <strong>Save</strong>. Swipe the entry to delete it and confirm. For a catalog drink, edit it through its food entry in <strong>Diary</strong>.</li>
+<li>Expand <strong>Water & Drinks</strong> in <strong>Diary</strong> and find the entry.</li>
+<li>Tap a standalone drink to change it in <strong>Edit drink</strong> and save. If the drink has a linked food entry, open that entry to edit it. Swipe to delete an entry and confirm.</li>
+<li>Check the updated diary totals. Changing or removing a drink updates its linked caffeine intake. A separately logged dose stays in your diary.</li>
 </ol>
-<p>Entered sugar contributes to the day’s sugar and carbohydrate totals, and its quantity is used to calculate calories. Entered caffeine is also logged in the <strong>Caffeine</strong> supplement tracker; avoid logging the same drink’s caffeine again manually. For supplement tracking details, see <a href="../logging-supplements/index.html">Log caffeine and other supplements</a>.</p>
+<p>Some older entries saved in Imperial units may have a volume that is too low. Train Libre cannot identify these reliably. Review and correct affected entries manually.</p>
         </article>
 
         <nav class="docs-pager" aria-label="Documentation navigation">
@@ -203,6 +206,7 @@
       <!-- Right Table of Contents -->
       <aside class="docs-toc" aria-label="Table of contents"><div class="toc-sticky-box"><div class="toc-heading">On this page</div><ul class="toc-list">
 <li class="toc-item toc-item-l2"><a href="#add-water-or-a-drink">Add water or a drink</a></li>
+<li class="toc-item toc-item-l2"><a href="#how-the-values-are-calculated">How the values are calculated</a></li>
 <li class="toc-item toc-item-l2"><a href="#review-or-correct-an-entry">Review or correct an entry</a></li>
 </ul></div></aside>
     </div>

@@ -136,9 +136,10 @@ class _GradientStepSliderState extends State<GradientStepSlider> {
                       colors[colorIndex + 1],
                       colorPosition - colorIndex,
                     )!;
-                    final vivid = HSVColor.fromColor(base)
-                        .withSaturation(1)
-                        .toColor();
+                    final hsv = HSVColor.fromColor(base);
+                    final vivid = hsv.saturation < 0.05
+                        ? base
+                        : hsv.withSaturation(1).toColor();
                     return Stack(
                       children: [
                         Positioned.fill(
@@ -161,8 +162,8 @@ class _GradientStepSliderState extends State<GradientStepSlider> {
                           ),
                         ),
                         Positioned(
-                        left: (width - _thumbDiameter) * fraction,
-                        top: 0,
+                          left: (width - _thumbDiameter) * fraction,
+                          top: 0,
                           child: IgnorePointer(
                             child: GlassAdaptiveScope(
                               maxQuality: DesignConstants.defaultGlassQuality,
@@ -170,8 +171,8 @@ class _GradientStepSliderState extends State<GradientStepSlider> {
                               child: RepaintBoundary(
                                 child: GlassContainer(
                                   useOwnLayer: true,
-                                width: _thumbDiameter,
-                                height: _thumbDiameter,
+                                  width: _thumbDiameter,
+                                  height: _thumbDiameter,
                                   shape: const LiquidOval(),
                                   quality: DesignConstants.defaultGlassQuality,
                                   settings: GlassPreferences.of(context)

@@ -3,6 +3,8 @@
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/workout/presentation/workout_app_bar_title.dart';
+
 /// A standardized AppBar for the application with a top-to-bottom
 /// [ProgressiveBlur] and soft fade vignette.
 ///
@@ -37,6 +39,9 @@ class GlobalAppBar extends StatelessWidget implements PreferredSizeWidget {
   /// it visually and receive its pointer events.
   final bool hidden;
 
+  /// Disable on screens that already contain the workout or its full bar.
+  final bool showWorkoutShortcut;
+
   /// Space between the leading widget and the title.
   final double? titleSpacing;
 
@@ -54,6 +59,7 @@ class GlobalAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.leading,
     this.automaticallyImplyLeading = true,
     this.hidden = false,
+    this.showWorkoutShortcut = true,
     this.titleSpacing,
     this.bottom,
     this.bottomHeight = 56,
@@ -75,6 +81,14 @@ class GlobalAppBar extends StatelessWidget implements PreferredSizeWidget {
     final scaffoldBg = theme.scaffoldBackgroundColor;
     final vignetteBase = isDark ? Colors.black : scaffoldBg;
 
+    final content =
+        titleWidget ??
+        Text(
+          title ?? '',
+          style: Theme.of(context).textTheme.titleLarge
+              ?.copyWith(fontWeight: FontWeight.w900),
+        );
+
     // Visible AppBar content (title, icons, etc.)
     final appBarContent = AppBar(
       backgroundColor: Colors.transparent,
@@ -85,13 +99,7 @@ class GlobalAppBar extends StatelessWidget implements PreferredSizeWidget {
       leading: leading,
       automaticallyImplyLeading: automaticallyImplyLeading,
       titleSpacing: titleSpacing,
-      title:
-          titleWidget ??
-          Text(
-            title ?? '',
-            style: Theme.of(context).textTheme.titleLarge
-                ?.copyWith(fontWeight: FontWeight.w900),
-          ),
+      title: showWorkoutShortcut ? WorkoutAppBarTitle(title: content) : content,
       actions: actions,
     );
 
@@ -132,9 +140,15 @@ class GlobalAppBar extends StatelessWidget implements PreferredSizeWidget {
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
                           colors: [
-                            vignetteBase.withValues(alpha: isDark ? 0.38 : 0.54),
-                            vignetteBase.withValues(alpha: isDark ? 0.20 : 0.28),
-                            vignetteBase.withValues(alpha: isDark ? 0.06 : 0.08),
+                            vignetteBase.withValues(
+                              alpha: isDark ? 0.38 : 0.54,
+                            ),
+                            vignetteBase.withValues(
+                              alpha: isDark ? 0.20 : 0.28,
+                            ),
+                            vignetteBase.withValues(
+                              alpha: isDark ? 0.06 : 0.08,
+                            ),
                             vignetteBase.withValues(alpha: 0.0),
                           ],
                           stops: const [0.0, 0.44, 0.80, 1.0],

@@ -2,6 +2,7 @@ package com.rfivesix.trainlibre.widgets.theme
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.ColorFilter
@@ -57,12 +58,12 @@ enum class RoundedShape(val drawableRes: Int) {
  * on Android 12+; without it a widget draws into the corners the system is about
  * to round off.
  */
-fun GlanceModifier.statsWidgetContainer(palette: StatsPalette): GlanceModifier =
+fun GlanceModifier.statsWidgetContainer(palette: StatsPalette, padding: Dp = StatsTheme.padding): GlanceModifier =
     this
         .fillMaxSize()
         .appWidgetBackground()
         .roundedBackground(palette.surface, RoundedShape.Card)
-        .padding(StatsTheme.padding)
+        .padding(padding)
 
 /** Title and optional chip — the header every hub card in the app has. */
 @Composable

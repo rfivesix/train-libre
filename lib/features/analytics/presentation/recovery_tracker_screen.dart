@@ -47,6 +47,7 @@ class _RecoveryTrackerScreenState extends State<RecoveryTrackerScreen> {
   bool _isFreshExpanded = false;
 
   bool _isLoading = true;
+  bool _loadFailed = false;
   RecoveryAnalyticsPayload _recovery = const RecoveryAnalyticsPayload(
     hasData: false,
     overallState: '',
@@ -77,17 +78,26 @@ class _RecoveryTrackerScreenState extends State<RecoveryTrackerScreen> {
   }
 
   Future<void> _loadRecovery() async {
-    setState(() => _isLoading = true);
-    final data = await WorkoutLocalDataSource.instance.getRecoveryAnalytics();
-    if (!mounted) return;
     setState(() {
-      _recovery = RecoveryAnalyticsPayload.fromMap(data);
-      _isLoading = false;
+      _isLoading = true;
+      _loadFailed = false;
     });
-  }
-
-  String _overallLabel(AppLocalizations l10n, String? state) {
-    return StatisticsPresentationFormatter.recoveryOverallLabel(l10n, state);
+    try {
+      final data = await WorkoutLocalDataSource.instance.getRecoveryAnalytics();
+      if (!mounted) return;
+      final recovery = RecoveryAnalyticsPayload.fromMap(data);
+      setState(() {
+        _recovery = recovery;
+        _isLoading = false;
+      });
+    } catch (error, stack) {
+      debugPrint('Failed to load muscle readiness: $error\n$stack');
+      if (!mounted) return;
+      setState(() {
+        _loadFailed = true;
+        _isLoading = false;
+      });
+    }
   }
 
   String _stateLabel(AppLocalizations l10n, String state) {
@@ -138,7 +148,6 @@ class _RecoveryTrackerScreenState extends State<RecoveryTrackerScreen> {
     final lines = <String>[
       l10n.recoveryTrackerTitle,
       DateFormat.yMMMd(localeName).add_Hm().format(DateTime.now()),
-      _overallLabel(l10n, _recovery.overallState),
       '',
       for (final muscle in muscles) ...[
         '${StatisticsPresentationFormatter.muscleGroupLabel(l10n, muscle.muscleGroup)} — ${_stateLabel(l10n, muscle.state)} · ${_readinessScore(muscle).toStringAsFixed(0)}%',
@@ -169,19 +178,6 @@ class _RecoveryTrackerScreenState extends State<RecoveryTrackerScreen> {
   int _hoursUntil(RecoveryMusclePayload muscle, int targetHour) {
     final remaining = targetHour - muscle.hoursSinceLastSignificantLoad;
     return remaining <= 0 ? 0 : remaining.ceil();
-  }
-
-  Color _overallStateColor(BuildContext context, String overallState) {
-    switch (overallState) {
-      case RecoveryDomainService.overallMostlyRecovered:
-        return _stateColor(context, RecoveryDomainService.stateFresh);
-      case RecoveryDomainService.overallMixedRecovery:
-        return _stateColor(context, RecoveryDomainService.stateReady);
-      case RecoveryDomainService.overallSeveralRecovering:
-        return _stateColor(context, RecoveryDomainService.stateRecovering);
-      default:
-        return Theme.of(context).colorScheme.outline;
-    }
   }
 
   Widget _buildReadinessPill(
@@ -804,6 +800,21 @@ class _RecoveryTrackerScreenState extends State<RecoveryTrackerScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
+    if (_loadFailed) {
+      return Scaffold(
+        appBar: GlobalAppBar(title: l10n.recoveryTrackerTitle),
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(l10n.error),
+              TextButton(onPressed: _loadRecovery, child: Text(l10n.retry)),
+            ],
+          ),
+        ),
+      );
+    }
+
     final recovering = _recovery.totals.recovering;
     final ready = _recovery.totals.ready;
     final fresh = _recovery.totals.fresh;
@@ -878,15 +889,7 @@ class _RecoveryTrackerScreenState extends State<RecoveryTrackerScreen> {
                   bottom: 6,
                 ),
               ),
-              Text(
-                _overallLabel(l10n, _recovery.overallState),
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: _overallStateColor(context, _recovery.overallState),
-                ),
-              ),
               if (hasData && tracked > 0) ...[
-                const SizedBox(height: DesignConstants.spacingL),
                 ClipRRect(
                   borderRadius: BorderRadius.circular(999),
                   child: SizedBox(
@@ -955,7 +958,14 @@ class _RecoveryTrackerScreenState extends State<RecoveryTrackerScreen> {
                     ),
                   ],
                 ),
-              ],
+              ] else
+                Text(
+                  l10n.recoveryOverallInsufficientData,
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: Theme.of(context).colorScheme.outline,
+                  ),
+                ),
               const SizedBox(height: DesignConstants.spacingS),
               Text(
                 l10n.recoveryHeuristicDisclaimer,

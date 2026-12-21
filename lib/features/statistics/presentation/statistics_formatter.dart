@@ -69,26 +69,6 @@ class StatisticsPresentationFormatter implements StatisticsFormatter {
     return n.toStringAsFixed(n % 1 == 0 ? 0 : 1);
   }
 
-  static String recoveryOverallLabel(AppLocalizations l10n, String? state) {
-    return switch (state) {
-      RecoveryDomainService.overallMostlyRecovered =>
-        l10n.recoveryOverallMostlyRecovered,
-      RecoveryDomainService.overallMixedRecovery => l10n.recoveryOverallMixed,
-      RecoveryDomainService.overallSeveralRecovering =>
-        l10n.recoveryOverallSeveralRecovering,
-      _ => l10n.recoveryOverallInsufficientData,
-    };
-  }
-
-  static Color recoveryOverallColor(BuildContext context, String? state) {
-    return switch (state) {
-      RecoveryDomainService.overallSeveralRecovering => Colors.orange,
-      RecoveryDomainService.overallMixedRecovery => Colors.blue,
-      RecoveryDomainService.overallMostlyRecovered => Colors.green,
-      _ => Theme.of(context).colorScheme.outline,
-    };
-  }
-
   static String recoveryStateLabel(AppLocalizations l10n, String state) {
     return switch (state) {
       RecoveryDomainService.stateRecovering => l10n.recoveryStateRecovering,

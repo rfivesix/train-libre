@@ -163,11 +163,13 @@ class AiNeuralCloudOrbWidgetState extends State<AiNeuralCloudOrbWidget>
   /// harmonics are not whole multiples of the loop the shape jumped every time
   /// it did. Integrating the delta keeps the motion continuous *and* lets the
   /// speed change mid-flight.
-  final ValueNotifier<double> _flow = ValueNotifier<double>(0);
+  final _flow = ValueNotifier((time: 0.0, energy: 0.0));
+  bool _reduceMotion = false;
+  bool _resumed = true;
   double _internalFlow = 0;
   Duration _lastRepaintElapsed = Duration.zero;
   late final Ticker _ticker;
-  Duration _lastTick = Duration.zero;
+  Duration? _lastTick;
 
   /// Smoothed [AiNeuralCloudOrbWidget.energy].
   double _energy = 0;
@@ -176,10 +178,8 @@ class AiNeuralCloudOrbWidgetState extends State<AiNeuralCloudOrbWidget>
   late final Animation<double> _rippleAnimation;
 
   late final AnimationController _morphController;
-  late final Animation<double> _morphAnimation;
 
   late final AnimationController _chargeController;
-  late Animation<double> _chargeAnimation;
 
   int _tapCount = 0;
 
@@ -191,7 +191,8 @@ class AiNeuralCloudOrbWidgetState extends State<AiNeuralCloudOrbWidget>
     WidgetsBinding.instance.addObserver(this);
 
     _ticker = createTicker(_onTick);
-    if (widget.animate) _ticker.start();
+    final lifecycle = WidgetsBinding.instance.lifecycleState;
+    _resumed = lifecycle == null || lifecycle == AppLifecycleState.resumed;
 
     // Gentle organic ripple wave controller (750ms soft wave)
     _rippleController = AnimationController(
@@ -209,80 +210,100 @@ class AiNeuralCloudOrbWidgetState extends State<AiNeuralCloudOrbWidget>
       duration: const Duration(milliseconds: 620),
       value: widget.morph.clamp(0.0, 1.0),
     );
-    _morphAnimation = CurvedAnimation(
-      parent: _morphController,
-      curve: Curves.easeOutCubic,
-      reverseCurve: Curves.easeInCubic,
-    );
+    _morphController.addStatusListener((_) => _syncFlow());
 
-    // Color charging animation controller
     _chargeController = AnimationController(
       vsync: this,
+      upperBound: 5,
+      value: (widget.tint ?? 0).clamp(0.0, 1.0) * 5,
       duration: const Duration(milliseconds: 450),
     );
+  }
 
-    final initialCharge = (widget.tint ?? 0) * 5.0;
-    _chargeAnimation = Tween<double>(begin: initialCharge, end: initialCharge)
-        .animate(
-          CurvedAnimation(
-            parent: _chargeController,
-            curve: Curves.easeOutCubic,
-          ),
-        );
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _reduceMotion = MediaQuery.disableAnimationsOf(context);
+    if (_reduceMotion) {
+      _rippleController.reset();
+      _morphController.value = widget.morph.clamp(0.0, 1.0);
+      _chargeController.value =
+          (widget.tint == null ? _tapCount.toDouble() : widget.tint! * 5).clamp(
+            0.0,
+            5.0,
+          );
+      _energy = 0;
+      _flow.value = (time: _internalFlow, energy: 0.0);
+    }
+    _syncFlow();
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) {
-      if (widget.animate && !_ticker.isActive) {
-        _lastTick = Duration.zero;
-        _lastRepaintElapsed = Duration.zero;
-        _ticker.start();
-      }
+    _resumed = state == AppLifecycleState.resumed;
+    _syncFlow();
+  }
+
+  void _syncFlow() {
+    // At rest the microphone is a stationary circle. Its rotation is invisible.
+    final moving =
+        (widget.instantaneousMorph ?? _morphController.value) > 0 ||
+        _morphController.isAnimating ||
+        widget.energy > 0 ||
+        widget.frameMorph > 0 ||
+        widget.frameMorphAnimation != null;
+    if (!moving && _energy != 0) {
+      _energy = 0;
+      _flow.value = (time: _internalFlow, energy: 0.0);
+    }
+    final run = _resumed && !_reduceMotion && widget.animate && moving;
+    if (run == _ticker.isActive) return;
+    if (run) {
+      _lastTick = null;
+      _lastRepaintElapsed = Duration.zero;
+      _ticker.start();
     } else {
-      if (_ticker.isActive) {
-        _ticker.stop();
-      }
+      _ticker.stop();
     }
   }
 
   @override
   void didUpdateWidget(AiNeuralCloudOrbWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
-
-    if (widget.instantaneousMorph == null && oldWidget.morph != widget.morph) {
-      _morphController.animateTo(widget.morph.clamp(0.0, 1.0));
+    if (widget.instantaneousMorph == null &&
+        (oldWidget.morph != widget.morph ||
+            oldWidget.instantaneousMorph != null)) {
+      final target = widget.morph.clamp(0.0, 1.0);
+      if (_reduceMotion) {
+        _morphController.value = target;
+      } else {
+        _morphController.animateTo(target, curve: Curves.easeOutCubic);
+      }
     }
 
     final tint = widget.tint;
     if (tint != oldWidget.tint) {
       if (tint == null) {
-        _chargeController.stop();
-        _chargeAnimation = const AlwaysStoppedAnimation<double>(0);
+        _tapCount = 0;
+        _chargeController.reset();
       } else {
         _animateChargeTo(tint.clamp(0.0, 1.0) * 5.0);
       }
     }
-
-    if (widget.animate != oldWidget.animate) {
-      if (widget.animate) {
-        _lastTick = Duration.zero;
-        _lastRepaintElapsed = Duration.zero;
-        _ticker.start();
-      } else {
-        _ticker.stop();
-      }
-    }
+    _syncFlow();
   }
 
   void _onTick(Duration elapsed) {
     // Capped: the ticker is muted while the route is not current, and without
     // a cap the first frame after coming back would jump the flow forward by
     // however long the sheet sat in the background.
-    final dt = _lastTick == Duration.zero
-        ? 1 / 60
-        : math.min((elapsed - _lastTick).inMicroseconds / 1000000.0, 1 / 20);
+    final previous = _lastTick;
     _lastTick = elapsed;
+    if (previous == null) return;
+    final dt = math.min(
+      (elapsed - previous).inMicroseconds / 1000000.0,
+      1 / 20,
+    );
     if (dt <= 0) return;
 
     // Exponential approach: loud syllables arrive as spikes, and following them
@@ -305,13 +326,10 @@ class AiNeuralCloudOrbWidgetState extends State<AiNeuralCloudOrbWidget>
         (widget.frameMorphAnimation != null &&
             widget.frameMorphAnimation!.isAnimating);
 
-    if (isHighFrameRate) {
+    if (isHighFrameRate ||
+        elapsed - _lastRepaintElapsed >= const Duration(milliseconds: 32)) {
       _lastRepaintElapsed = elapsed;
-      _flow.value = _internalFlow;
-    } else if (elapsed - _lastRepaintElapsed >=
-        const Duration(milliseconds: 32)) {
-      _lastRepaintElapsed = elapsed;
-      _flow.value = _internalFlow;
+      _flow.value = (time: _internalFlow, energy: _energy);
     }
   }
 
@@ -331,36 +349,34 @@ class AiNeuralCloudOrbWidgetState extends State<AiNeuralCloudOrbWidget>
 
   @override
   void triggerRipple() {
-    if (!mounted) return;
+    if (!mounted || _reduceMotion) return;
     _rippleController.forward(from: 0.0);
   }
 
   @override
   void incrementCharge() {
-    if (_externallyTinted) return;
+    if (!mounted || _externallyTinted || _tapCount >= 5) return;
     _tapCount++;
-    _animateChargeTo(math.min(_tapCount.toDouble(), 5.0));
+    _animateChargeTo(_tapCount.toDouble());
   }
 
   void _animateChargeTo(double target) {
-    _chargeAnimation = Tween<double>(begin: _chargeAnimation.value, end: target)
-        .animate(
-          CurvedAnimation(
-            parent: _chargeController,
-            curve: Curves.easeOutCubic,
-          ),
-        );
-    _chargeController.forward(from: 0.0);
+    if (_reduceMotion) {
+      _chargeController.value = target;
+    } else {
+      _chargeController.animateTo(
+        target,
+        duration: _chargeController.duration,
+        curve: Curves.easeOutCubic,
+      );
+    }
   }
 
   void _handleTap() {
     if (!widget.enableInteraction) return;
     // The colour is the caller's business when it hands one in; charging on tap
     // as well would fight whatever it is trying to say.
-    if (!_externallyTinted) {
-      _tapCount++;
-      _animateChargeTo(math.min(_tapCount.toDouble(), 5.0));
-    }
+    incrementCharge();
     HapticFeedbackService.instance.selectionFeedback();
     triggerRipple();
     widget.onTap?.call();
@@ -379,50 +395,34 @@ class AiNeuralCloudOrbWidgetState extends State<AiNeuralCloudOrbWidget>
           ? HitTestBehavior.deferToChild
           : HitTestBehavior.opaque,
       onTap: widget.enableInteraction ? _handleTap : null,
-      child: AnimatedBuilder(
-        animation: Listenable.merge([
-          _flow,
-          _rippleAnimation,
-          _morphAnimation,
-          _chargeController,
-          if (widget.frameMorphAnimation != null) widget.frameMorphAnimation!,
-        ]),
-        builder: (context, child) {
-          return RepaintBoundary(
-            child: CustomPaint(
-              size: widget.canvasSize ?? Size(widget.size, widget.size),
-              painter: _OrganicLivingCloudPainter(
-                cloudSize: widget.size,
-                canvasSize: widget.canvasSize ?? Size(widget.size, widget.size),
-                sizeFactor: widget.sizeFactor.clamp(0.0, 1.0).toDouble(),
-                rotation: widget.rotation,
-                cloudCenter: widget.cloudCenter,
-                frameRect: widget.frameRect,
-                frameMorph:
-                    (widget.frameMorphAnimation?.value ?? widget.frameMorph)
-                        .clamp(0.0, 1.0)
-                        .toDouble(),
-                time: _flow.value,
-                ripple: _rippleAnimation.value,
-                charge:
-                    (_chargeAnimation.value +
-                            widget.tintEnergyGain * _energy * 5.0)
-                        .clamp(0.0, 5.0),
-                morph: (widget.instantaneousMorph ?? _morphAnimation.value)
-                    .clamp(0.0, 1.0),
-                energy: _energy,
-                showAmbientGlow: widget.showAmbientGlow,
-                edgeBlurSigma: widget.edgeBlurSigma,
-                showDetachedSatellite: widget.showDetachedSatellite,
-                hitTestCloudShape: widget.hitTestCloudShape,
-                cloudHitTestPadding: widget.cloudHitTestPadding,
-                baseColor: effectiveBase,
-                accentColor: effectiveAccent,
-                isDark: isDark,
-              ),
-            ),
-          );
-        },
+      child: RepaintBoundary(
+        child: CustomPaint(
+          size: widget.canvasSize ?? Size.square(widget.size),
+          painter: _OrganicLivingCloudPainter(
+            cloudSize: widget.size,
+            canvasSize: widget.canvasSize ?? Size.square(widget.size),
+            sizeFactor: widget.sizeFactor.clamp(0.0, 1.0),
+            rotation: widget.rotation,
+            cloudCenter: widget.cloudCenter,
+            frameRect: widget.frameRect,
+            frameProgress: widget.frameMorph,
+            frameAnimation: widget.frameMorphAnimation,
+            flow: _flow,
+            rippleAnimation: _rippleAnimation,
+            chargeAnimation: _chargeController,
+            tintEnergyGain: widget.tintEnergyGain,
+            instantaneousMorph: widget.instantaneousMorph,
+            morphAnimation: _morphController,
+            showAmbientGlow: widget.showAmbientGlow,
+            edgeBlurSigma: widget.edgeBlurSigma,
+            showDetachedSatellite: widget.showDetachedSatellite,
+            hitTestCloudShape: widget.hitTestCloudShape,
+            cloudHitTestPadding: widget.cloudHitTestPadding,
+            baseColor: effectiveBase,
+            accentColor: effectiveAccent,
+            isDark: isDark,
+          ),
+        ),
       ),
     );
   }
@@ -435,16 +435,24 @@ class _OrganicLivingCloudPainter extends CustomPainter {
   final double rotation;
   final Offset? cloudCenter;
   final Rect? frameRect;
-  final double frameMorph;
-  final double time;
-  final double ripple;
-  final double charge;
+  final double frameProgress;
+  final Animation<double>? frameAnimation;
+  final ValueNotifier<({double time, double energy})> flow;
+  final Animation<double> rippleAnimation;
+  final Animation<double> chargeAnimation;
+  final Animation<double> morphAnimation;
+  final double tintEnergyGain;
+  final double? instantaneousMorph;
 
-  /// 0 draws a single calm circle, 1 the full lobed cloud.
-  final double morph;
-
-  /// Smoothed input level, 0 to 1.
-  final double energy;
+  double get frameMorph =>
+      (frameAnimation?.value ?? frameProgress).clamp(0.0, 1.0);
+  double get time => flow.value.time;
+  double get energy => flow.value.energy;
+  double get ripple => rippleAnimation.value;
+  double get charge =>
+      (chargeAnimation.value + tintEnergyGain * energy * 5).clamp(0.0, 5.0);
+  double get morph =>
+      (instantaneousMorph ?? morphAnimation.value).clamp(0.0, 1.0);
 
   final bool showAmbientGlow;
   final double edgeBlurSigma;
@@ -462,12 +470,14 @@ class _OrganicLivingCloudPainter extends CustomPainter {
     required this.rotation,
     required this.cloudCenter,
     required this.frameRect,
-    required this.frameMorph,
-    required this.time,
-    required this.ripple,
-    required this.charge,
-    required this.morph,
-    required this.energy,
+    required this.frameProgress,
+    required this.frameAnimation,
+    required this.flow,
+    required this.rippleAnimation,
+    required this.chargeAnimation,
+    required this.morphAnimation,
+    required this.tintEnergyGain,
+    required this.instantaneousMorph,
     required this.showAmbientGlow,
     required this.edgeBlurSigma,
     required this.showDetachedSatellite,
@@ -476,7 +486,15 @@ class _OrganicLivingCloudPainter extends CustomPainter {
     required this.baseColor,
     required this.accentColor,
     required this.isDark,
-  });
+  }) : super(
+         repaint: Listenable.merge([
+           flow,
+           rippleAnimation,
+           chargeAnimation,
+           morphAnimation,
+           frameAnimation,
+         ]),
+       );
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -1056,18 +1074,17 @@ class _OrganicLivingCloudPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _OrganicLivingCloudPainter oldDelegate) {
-    return oldDelegate.time != time ||
+    return oldDelegate.flow != flow ||
         oldDelegate.cloudSize != cloudSize ||
         oldDelegate.canvasSize != canvasSize ||
         oldDelegate.sizeFactor != sizeFactor ||
         oldDelegate.rotation != rotation ||
         oldDelegate.cloudCenter != cloudCenter ||
         oldDelegate.frameRect != frameRect ||
-        oldDelegate.frameMorph != frameMorph ||
-        oldDelegate.ripple != ripple ||
-        oldDelegate.charge != charge ||
-        oldDelegate.morph != morph ||
-        oldDelegate.energy != energy ||
+        oldDelegate.frameProgress != frameProgress ||
+        oldDelegate.frameAnimation != frameAnimation ||
+        oldDelegate.instantaneousMorph != instantaneousMorph ||
+        oldDelegate.tintEnergyGain != tintEnergyGain ||
         oldDelegate.showAmbientGlow != showAmbientGlow ||
         oldDelegate.edgeBlurSigma != edgeBlurSigma ||
         oldDelegate.showDetachedSatellite != showDetachedSatellite ||
