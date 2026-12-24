@@ -107,13 +107,112 @@ extension AiNetwork on AiService {
     return null;
   }
 
+  static const Set<int> _retryableHttpStatusCodes = {500, 502, 503, 504};
+
+  Future<http.Response> _postWithTransientRetry({
+    required Uri uri,
+    required Map<String, String> headers,
+    required String body,
+    required int timeoutSeconds,
+    int maxRetries = 2,
+  }) async {
+    final deadline = DateTime.now().add(Duration(seconds: timeoutSeconds));
+    var attempt = 0;
+    while (true) {
+      if (AiCancellation.current?.isCancelled ?? false) {
+        throw const AiCancelledException();
+      }
+      final remaining = deadline.difference(DateTime.now());
+      if (remaining <= Duration.zero) {
+        throw TimeoutException('AI request timed out');
+      }
+
+      try {
+        final response = await _httpPost(
+          uri,
+          headers: headers,
+          body: body,
+        ).timeout(remaining);
+
+        if (_retryableHttpStatusCodes.contains(response.statusCode) &&
+            attempt < maxRetries) {
+          final delay = attempt == 0
+              ? const Duration(seconds: 1)
+              : const Duration(milliseconds: 2500);
+          final leftAfterDelay = deadline.difference(DateTime.now()) - delay;
+          if (leftAfterDelay < const Duration(seconds: 3)) {
+            return response;
+          }
+          await _retryDelay(delay);
+          attempt++;
+          continue;
+        }
+        return response;
+      } on SocketException {
+        if (attempt >= 1 || maxRetries <= 0) rethrow;
+        const delay = Duration(seconds: 1);
+        final leftAfterDelay = deadline.difference(DateTime.now()) - delay;
+        if (leftAfterDelay < const Duration(seconds: 3)) rethrow;
+        await _retryDelay(delay);
+        attempt++;
+      } on http.ClientException {
+        if (attempt >= 1 || maxRetries <= 0) rethrow;
+        const delay = Duration(seconds: 1);
+        final leftAfterDelay = deadline.difference(DateTime.now()) - delay;
+        if (leftAfterDelay < const Duration(seconds: 3)) rethrow;
+        await _retryDelay(delay);
+        attempt++;
+      }
+    }
+  }
+
+  Never _throwForHttpStatus(
+    http.Response response, {
+    AiProvider? provider,
+  }) {
+    final status = response.statusCode;
+    final message = _extractProviderErrorMessage(response.body);
+    final lower = (message ?? '').toLowerCase();
+    final formatted = message != null
+        ? 'API returned status $status: $message'
+        : 'API returned status $status';
+
+    if (status == 401 || status == 403) {
+      throw const AiAuthException();
+    }
+    if (status == 400 &&
+        provider == AiProvider.gemini &&
+        (lower.contains('api key not valid') ||
+            lower.contains('api_key_invalid') ||
+            lower.contains('permission denied') ||
+            lower.contains('unregistered callers'))) {
+      throw const AiAuthException();
+    }
+    if (status == 429) {
+      throw const AiRateLimitException();
+    }
+    if (status == 404) {
+      throw AiModelNotFoundException(formatted);
+    }
+    if (status == 503) {
+      throw AiServerOverloadedException(formatted);
+    }
+    if (status >= 500 && status <= 599) {
+      throw AiServerException(formatted);
+    }
+    if (status >= 400 && status <= 499) {
+      throw AiBadRequestException(formatted);
+    }
+    throw AiNetworkException(formatted);
+  }
+
   List<String> _geminiModelCandidates(String model) {
     final normalized = _normalizeGeminiModelId(model);
     final candidates = <String>[normalized];
 
     const aliasFallbacks = <String, List<String>>{
-      'gemini-flash-latest': ['gemini-2.5-flash', 'gemini-2.0-flash'],
-      'gemini-pro-latest': ['gemini-2.5-pro', 'gemini-1.5-pro'],
+      'gemini-flash-latest': ['gemini-2.5-flash'],
+      'gemini-pro-latest': ['gemini-2.5-pro'],
       'gemini-flash-lite-latest': ['gemini-2.5-flash-lite'],
     };
     final mapped = aliasFallbacks[normalized];
@@ -126,10 +225,25 @@ extension AiNetwork on AiService {
     return candidates.toSet().toList(growable: false);
   }
 
+  Map<String, dynamic>? _geminiThinkingConfig(String model) {
+    final id = _normalizeGeminiModelId(model).toLowerCase();
+    if (id == 'gemini-flash-latest' ||
+        id == 'gemini-flash-lite-latest' ||
+        id.startsWith('gemini-2.5-flash')) {
+      return const {'thinkingBudget': 0};
+    }
+    if (id == 'gemini-pro-latest' ||
+        id.startsWith('gemini-2.5-pro') ||
+        id.startsWith('gemini-3')) {
+      return const {'thinkingBudget': 1024};
+    }
+    return null;
+  }
+
   Future<http.Response> _postGeminiGenerateContent({
     required String apiKey,
     required String model,
-    required String body,
+    required Map<String, dynamic> requestPayload,
   }) async {
     http.Response? lastResponse;
     final candidates = _geminiModelCandidates(model);
@@ -141,14 +255,25 @@ extension AiNetwork on AiService {
           if ((candidate, version) != cachedRoute) (candidate, version),
     ];
 
+    final timeoutSeconds = await getAiTimeoutSeconds();
+    final headers = <String, String>{
+      'Content-Type': 'application/json',
+      'x-goog-api-key': apiKey,
+    };
+
     for (final (candidate, version) in routes) {
       final uri = Uri.parse(
-        'https://generativelanguage.googleapis.com/$version/models/$candidate:generateContent?key=$apiKey',
+        'https://generativelanguage.googleapis.com/$version/models/$candidate:generateContent',
       );
-      final timeoutSeconds = await getAiTimeoutSeconds();
-      final response = await http
-          .post(uri, headers: {'Content-Type': 'application/json'}, body: body)
-          .timeout(Duration(seconds: timeoutSeconds));
+      final payloadForVersion = version == 'v1'
+          ? _stripBetaOnlyGeminiFields(requestPayload)
+          : requestPayload;
+      final response = await _postWithTransientRetry(
+        uri: uri,
+        headers: headers,
+        body: jsonEncode(payloadForVersion),
+        timeoutSeconds: timeoutSeconds,
+      );
 
       if (response.statusCode == 200) {
         _geminiResolvedRoutes[model] = (candidate, version);
@@ -158,6 +283,14 @@ extension AiNetwork on AiService {
 
       final message = (_extractProviderErrorMessage(response.body) ?? '')
           .toLowerCase();
+      final isAuthError =
+          response.statusCode == 400 &&
+          (message.contains('api key not valid') ||
+              message.contains('api_key_invalid') ||
+              message.contains('permission denied'));
+      if (isAuthError) {
+        return response;
+      }
       final retryAnotherRoute =
           response.statusCode == 404 ||
           (response.statusCode == 400 &&
@@ -172,6 +305,17 @@ extension AiNetwork on AiService {
           '{"error":{"message":"Gemini request failed before any response was received."}}',
           400,
         );
+  }
+
+  Map<String, dynamic> _stripBetaOnlyGeminiFields(
+    Map<String, dynamic> requestPayload,
+  ) {
+    final generationConfig = requestPayload['generationConfig'];
+    if (generationConfig is! Map<String, dynamic>) return requestPayload;
+    final copiedConfig = Map<String, dynamic>.from(generationConfig)
+      ..remove('responseJsonSchema')
+      ..remove('thinkingConfig');
+    return {...requestPayload, 'generationConfig': copiedConfig};
   }
 
   Future<_AiRawResponse> _callAnthropicRaw(
@@ -208,41 +352,32 @@ extension AiNetwork on AiService {
 
     try {
       final timeoutSeconds = await getAiTimeoutSeconds();
-      var response = await http
-          .post(
-            Uri.parse('https://api.anthropic.com/v1/messages'),
-            headers: {
-              'Content-Type': 'application/json',
-              'x-api-key': apiKey,
-              'anthropic-version': '2023-06-01',
-            },
-            body: jsonEncode(request),
-          )
-          .timeout(Duration(seconds: timeoutSeconds));
+      final headers = {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01',
+      };
+      var response = await _postWithTransientRetry(
+        uri: Uri.parse('https://api.anthropic.com/v1/messages'),
+        headers: headers,
+        body: jsonEncode(request),
+        timeoutSeconds: timeoutSeconds,
+      );
       if (structuredOutput && response.statusCode == 400) {
         final message = (_extractProviderErrorMessage(response.body) ?? '')
             .toLowerCase();
         if (message.contains('output_config') || message.contains('schema')) {
           request.remove('output_config');
-          response = await http
-              .post(
-                Uri.parse('https://api.anthropic.com/v1/messages'),
-                headers: {
-                  'Content-Type': 'application/json',
-                  'x-api-key': apiKey,
-                  'anthropic-version': '2023-06-01',
-                },
-                body: jsonEncode(request),
-              )
-              .timeout(Duration(seconds: timeoutSeconds));
+          response = await _postWithTransientRetry(
+            uri: Uri.parse('https://api.anthropic.com/v1/messages'),
+            headers: headers,
+            body: jsonEncode(request),
+            timeoutSeconds: timeoutSeconds,
+          );
         }
       }
-      if (response.statusCode == 401 || response.statusCode == 403) {
-        throw const AiAuthException();
-      }
-      if (response.statusCode == 429) throw const AiRateLimitException();
       if (response.statusCode != 200) {
-        throw AiNetworkException('API returned status ${response.statusCode}');
+        _throwForHttpStatus(response, provider: AiProvider.anthropic);
       }
       final json = jsonDecode(response.body) as Map<String, dynamic>;
       final contentList = json['content'] as List<dynamic>?;
@@ -345,39 +480,31 @@ extension AiNetwork on AiService {
 
     try {
       final timeoutSeconds = await getAiTimeoutSeconds();
-      var response = await http
-          .post(
-            Uri.parse(endpoint),
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': authHeader,
-            },
-            body: jsonEncode(request),
-          )
-          .timeout(Duration(seconds: timeoutSeconds));
+      final headers = {
+        'Content-Type': 'application/json',
+        'Authorization': authHeader,
+      };
+      var response = await _postWithTransientRetry(
+        uri: Uri.parse(endpoint),
+        headers: headers,
+        body: jsonEncode(request),
+        timeoutSeconds: timeoutSeconds,
+      );
       if (structuredOutput && response.statusCode == 400) {
         final message = (_extractProviderErrorMessage(response.body) ?? '')
             .toLowerCase();
         if (message.contains('response_format') || message.contains('schema')) {
           request.remove('response_format');
-          response = await http
-              .post(
-                Uri.parse(endpoint),
-                headers: {
-                  'Content-Type': 'application/json',
-                  'Authorization': authHeader,
-                },
-                body: jsonEncode(request),
-              )
-              .timeout(Duration(seconds: timeoutSeconds));
+          response = await _postWithTransientRetry(
+            uri: Uri.parse(endpoint),
+            headers: headers,
+            body: jsonEncode(request),
+            timeoutSeconds: timeoutSeconds,
+          );
         }
       }
-      if (response.statusCode == 401 || response.statusCode == 403) {
-        throw const AiAuthException();
-      }
-      if (response.statusCode == 429) throw const AiRateLimitException();
       if (response.statusCode != 200) {
-        throw AiNetworkException('API returned status ${response.statusCode}');
+        _throwForHttpStatus(response);
       }
       final json = jsonDecode(response.body) as Map<String, dynamic>;
       final choices = json['choices'] as List<dynamic>?;
@@ -599,9 +726,8 @@ extension AiNetwork on AiService {
 
   Future<AiModelIdsFetch> _loadGeminiModels(String apiKey) {
     return _fetchModelIds(
-      uri: Uri.parse(
-        'https://generativelanguage.googleapis.com/v1beta/models?key=$apiKey',
-      ),
+      uri: Uri.parse('https://generativelanguage.googleapis.com/v1beta/models'),
+      headers: {'x-goog-api-key': apiKey},
       parse: (json) {
         final data = json['models'] as List<dynamic>? ?? const [];
         return data
@@ -758,9 +884,17 @@ extension AiNetwork on AiService {
 
     try {
       final timeoutSeconds = await getAiTimeoutSeconds();
-      var response = await http
-          .post(Uri.parse(endpoint), headers: headers, body: body)
-          .timeout(Duration(seconds: timeoutSeconds));
+      final maxRetries =
+          (provider == AiProvider.ollama || provider == AiProvider.custom)
+          ? 0
+          : 2;
+      var response = await _postWithTransientRetry(
+        uri: Uri.parse(endpoint),
+        headers: headers,
+        body: body,
+        timeoutSeconds: timeoutSeconds,
+        maxRetries: maxRetries,
+      );
 
       // Automatic fallback retry for any model rejecting custom temperature
       if (response.statusCode == 400 && requestMap.containsKey('temperature')) {
@@ -768,13 +902,13 @@ extension AiNetwork on AiService {
         if (message != null && message.toLowerCase().contains('temperature')) {
           final retryMap = Map<String, dynamic>.from(requestMap)
             ..remove('temperature');
-          response = await http
-              .post(
-                Uri.parse(endpoint),
-                headers: headers,
-                body: jsonEncode(retryMap),
-              )
-              .timeout(Duration(seconds: timeoutSeconds));
+          response = await _postWithTransientRetry(
+            uri: Uri.parse(endpoint),
+            headers: headers,
+            body: jsonEncode(retryMap),
+            timeoutSeconds: timeoutSeconds,
+            maxRetries: maxRetries,
+          );
         }
       }
 
@@ -789,13 +923,13 @@ extension AiNetwork on AiService {
                 ))) {
           final retryMap = Map<String, dynamic>.from(requestMap)
             ..remove('reasoning_effort');
-          response = await http
-              .post(
-                Uri.parse(endpoint),
-                headers: headers,
-                body: jsonEncode(retryMap),
-              )
-              .timeout(Duration(seconds: timeoutSeconds));
+          response = await _postWithTransientRetry(
+            uri: Uri.parse(endpoint),
+            headers: headers,
+            body: jsonEncode(retryMap),
+            timeoutSeconds: timeoutSeconds,
+            maxRetries: maxRetries,
+          );
         }
       }
 
@@ -805,25 +939,18 @@ extension AiNetwork on AiService {
         if (message.contains('response_format') || message.contains('schema')) {
           final retryMap = Map<String, dynamic>.from(requestMap)
             ..remove('response_format');
-          response = await http
-              .post(
-                Uri.parse(endpoint),
-                headers: headers,
-                body: jsonEncode(retryMap),
-              )
-              .timeout(Duration(seconds: timeoutSeconds));
+          response = await _postWithTransientRetry(
+            uri: Uri.parse(endpoint),
+            headers: headers,
+            body: jsonEncode(retryMap),
+            timeoutSeconds: timeoutSeconds,
+            maxRetries: maxRetries,
+          );
         }
       }
 
-      if (response.statusCode == 401) throw const AiAuthException();
-      if (response.statusCode == 429) throw const AiRateLimitException();
       if (response.statusCode != 200) {
-        final message = _extractProviderErrorMessage(response.body);
-        throw AiNetworkException(
-          message != null
-              ? 'API returned status ${response.statusCode}: $message'
-              : 'API returned status ${response.statusCode}',
-        );
+        _throwForHttpStatus(response, provider: provider);
       }
 
       final json = jsonDecode(response.body) as Map<String, dynamic>;
@@ -833,6 +960,8 @@ extension AiNetwork on AiService {
         choices[0]['message']['content'] as String? ?? '',
         _openAiUsage(json),
       );
+    } on TimeoutException {
+      throw const AiTimeoutException();
     } on SocketException catch (e) {
       if (provider == AiProvider.ollama) {
         throw const AiNetworkException(
@@ -880,15 +1009,15 @@ extension AiNetwork on AiService {
     }
     parts.add({'text': '$systemPrompt\n\n$userContent'});
 
+    final thinkingConfig = _geminiThinkingConfig(model);
     final request = <String, dynamic>{
       'contents': [
         {'parts': parts},
       ],
-      'generationConfig': {
+      'generationConfig': <String, dynamic>{
         'temperature': temperature,
         'maxOutputTokens': 8192,
-        if (model.toLowerCase().startsWith('gemini-2.5-flash'))
-          'thinkingConfig': {'thinkingBudget': 0},
+        'thinkingConfig': ?thinkingConfig,
         if (structuredOutput) ...{
           'responseMimeType': 'application/json',
           'responseJsonSchema': _AiPrompts.mealSchema,
@@ -900,7 +1029,7 @@ extension AiNetwork on AiService {
       var response = await _postGeminiGenerateContent(
         apiKey: apiKey,
         model: model,
-        body: jsonEncode(request),
+        requestPayload: request,
       );
       if (response.statusCode == 400 &&
           (request['generationConfig'] as Map<String, dynamic>).containsKey(
@@ -919,7 +1048,7 @@ extension AiNetwork on AiService {
           response = await _postGeminiGenerateContent(
             apiKey: apiKey,
             model: model,
-            body: jsonEncode(request),
+            requestPayload: request,
           );
         }
       }
@@ -927,28 +1056,22 @@ extension AiNetwork on AiService {
         final message = (_extractProviderErrorMessage(response.body) ?? '')
             .toLowerCase();
         if (message.contains('responsejsonschema') ||
-            message.contains('schema')) {
+            message.contains('schema') ||
+            message.contains('additionalproperties') ||
+            message.contains('unknown name') ||
+            message.contains('invalid json payload')) {
           (request['generationConfig'] as Map<String, dynamic>)
             ..remove('responseMimeType')
             ..remove('responseJsonSchema');
           response = await _postGeminiGenerateContent(
             apiKey: apiKey,
             model: model,
-            body: jsonEncode(request),
+            requestPayload: request,
           );
         }
       }
-      if (response.statusCode == 401 || response.statusCode == 403) {
-        throw const AiAuthException();
-      }
-      if (response.statusCode == 429) throw const AiRateLimitException();
       if (response.statusCode != 200) {
-        final message = _extractProviderErrorMessage(response.body);
-        throw AiNetworkException(
-          message != null
-              ? 'API returned status ${response.statusCode}: $message'
-              : 'API returned status ${response.statusCode}',
-        );
+        _throwForHttpStatus(response, provider: AiProvider.gemini);
       }
 
       final json = jsonDecode(response.body) as Map<String, dynamic>;

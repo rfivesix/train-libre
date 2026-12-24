@@ -10949,4 +10949,26 @@ class AppLocalizationsDe extends AppLocalizations {
   String drinkInvalidVolume(String amount) {
     return 'Gib eine Menge bis $amount ein.';
   }
+
+  @override
+  String get aiFailureServerOverloadedTitle =>
+      'KI-Anbieter vorübergehend ausgelastet';
+
+  @override
+  String get aiFailureServerOverloadedBody =>
+      'Der KI-Anbieter ist momentan überlastet oder nicht erreichbar. Warte einen Moment und versuche es erneut, oder wähle ein anderes Modell.';
+
+  @override
+  String get aiFailureProviderUnsupportedImage =>
+      'Der gewählte KI-Anbieter unterstützt keine Fotoanalyse. Beschreibe die Mahlzeit als Text oder wähle einen anderen Anbieter.';
+
+  @override
+  String get developerInternalDeviceTitle => 'Internes Testgerät';
+
+  @override
+  String get developerInternalDeviceSubtitle =>
+      'Markiert alle Telemetrie-Events dieses Geräts als intern, damit sie in Auswertungen herausgefiltert werden können.';
+
+  @override
+  String get feedbackReportDirectAlreadySent => 'Bericht gesendet';
 }

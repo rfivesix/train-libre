@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 
 import '../../../generated/app_localizations.dart';
+import '../../../services/telemetry/telemetry_service.dart';
 import '../../../util/design_constants.dart';
 import '../../../widgets/common/common.dart';
 import '../../../widgets/common/global_app_bar.dart';
@@ -33,6 +34,8 @@ class DeveloperSettingsScreen extends StatelessWidget {
           DesignConstants.spacingXL,
         ),
         children: [
+          const _InternalDeviceToggleRow(),
+          const SizedBox(height: DesignConstants.spacingS),
           AppSettingsRow.navigation(
             key: const Key('developer_nutrition_lab'),
             title: 'Nutrition Lab',
@@ -140,6 +143,57 @@ class DeveloperSettingsScreen extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _InternalDeviceToggleRow extends StatefulWidget {
+  const _InternalDeviceToggleRow();
+
+  @override
+  State<_InternalDeviceToggleRow> createState() =>
+      _InternalDeviceToggleRowState();
+}
+
+class _InternalDeviceToggleRowState extends State<_InternalDeviceToggleRow> {
+  bool _isInternal = false;
+  bool _loaded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final value = await TelemetryService.instance.isInternalUser();
+    if (!mounted) return;
+    setState(() {
+      _isInternal = value;
+      _loaded = true;
+    });
+  }
+
+  Future<void> _onChanged(bool value) async {
+    setState(() => _isInternal = value);
+    await TelemetryService.instance.setInternalUser(value);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    return AppSettingsRow.switchTile(
+      key: const Key('developer_internal_device_switch'),
+      title: l10n.developerInternalDeviceTitle,
+      subtitle: l10n.developerInternalDeviceSubtitle,
+      leading: Icon(
+        LucideIcons.shield,
+        size: 24,
+        color: theme.colorScheme.primary,
+      ),
+      value: _isInternal,
+      onChanged: _loaded ? _onChanged : null,
     );
   }
 }

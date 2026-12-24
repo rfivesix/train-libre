@@ -766,6 +766,9 @@ class AiOverlayLiveChatService {
         },
       ];
 
+      final thinkingConfig = includeThinkingConfig
+          ? _geminiThinkingConfig(candidate)
+          : null;
       return <String, dynamic>{
         if (useSystemInstruction)
           'systemInstruction': {
@@ -776,9 +779,7 @@ class AiOverlayLiveChatService {
         'contents': contents,
         'generationConfig': {
           'maxOutputTokens': 4096,
-          if (includeThinkingConfig &&
-              candidate.toLowerCase().startsWith('gemini-2.5-flash'))
-            'thinkingConfig': {'thinkingBudget': 0},
+          'thinkingConfig': ?thinkingConfig,
         },
       };
     }
@@ -791,24 +792,26 @@ class AiOverlayLiveChatService {
 
       for (final (candidate, version) in routes) {
         final uri = Uri.parse(
-          'https://generativelanguage.googleapis.com/$version/models/$candidate:streamGenerateContent?alt=sse&key=$apiKey',
+          'https://generativelanguage.googleapis.com/$version/models/$candidate:streamGenerateContent?alt=sse',
         );
         final headers = <String, String>{
           'Content-Type': 'application/json',
           'Accept': 'text/event-stream',
+          'x-goog-api-key': apiKey,
         };
 
-        var response = await _sendStreamingPost(
+        final bodyPayload = jsonEncode(
+          buildRequest(
+            candidate: candidate,
+            includeThinkingConfig: version == 'v1beta',
+            useSystemInstruction: version == 'v1beta',
+          ),
+        );
+        var response = await _sendStreamingPostWithRetry(
           client: client,
           uri: uri,
           headers: headers,
-          body: jsonEncode(
-            buildRequest(
-              candidate: candidate,
-              includeThinkingConfig: true,
-              useSystemInstruction: version == 'v1beta',
-            ),
-          ),
+          body: bodyPayload,
           timeout: timeout,
           onDispatch: onDispatch,
         );
@@ -819,6 +822,11 @@ class AiOverlayLiveChatService {
           );
           final lower = (_extractErrorMessage(errBody) ?? errBody)
               .toLowerCase();
+          if (lower.contains('api key not valid') ||
+              lower.contains('api_key_invalid') ||
+              lower.contains('permission denied')) {
+            throw const AiAuthException();
+          }
           if (lower.contains('thinking') ||
               lower.contains('systeminstruction') ||
               lower.contains('unknown field')) {
@@ -962,14 +970,66 @@ class AiOverlayLiveChatService {
     return modelId;
   }
 
+  Future<http.StreamedResponse> _sendStreamingPostWithRetry({
+    required http.Client client,
+    required Uri uri,
+    required Map<String, String> headers,
+    required String body,
+    required Duration timeout,
+    Future<void> Function()? onDispatch,
+    int maxRetries = 2,
+  }) async {
+    const retryable = {500, 502, 503, 504};
+    var attempt = 0;
+    while (true) {
+      final response = await _sendStreamingPost(
+        client: client,
+        uri: uri,
+        headers: headers,
+        body: body,
+        timeout: timeout,
+        onDispatch: attempt == 0 ? onDispatch : null,
+      );
+      if (retryable.contains(response.statusCode) && attempt < maxRetries) {
+        await response.stream.drain<void>();
+        await Future<void>.delayed(
+          attempt == 0
+              ? const Duration(seconds: 1)
+              : const Duration(milliseconds: 2500),
+        );
+        attempt++;
+        continue;
+      }
+      return response;
+    }
+  }
+
+  Map<String, dynamic>? _geminiThinkingConfig(String model) {
+    final id = (model.startsWith('models/')
+            ? model.substring('models/'.length)
+            : model)
+        .toLowerCase();
+    if (id == 'gemini-flash-latest' ||
+        id == 'gemini-flash-lite-latest' ||
+        id.startsWith('gemini-2.5-flash')) {
+      return const {'thinkingBudget': 0};
+    }
+    if (id == 'gemini-pro-latest' ||
+        id.startsWith('gemini-2.5-pro') ||
+        id.startsWith('gemini-3')) {
+      return const {'thinkingBudget': 1024};
+    }
+    return null;
+  }
+
   List<String> _geminiModelCandidates(String model) {
     final normalized = model.startsWith('models/')
         ? model.substring('models/'.length)
         : model;
     final candidates = <String>[normalized];
     const aliasFallbacks = <String, List<String>>{
-      'gemini-flash-latest': ['gemini-2.5-flash', 'gemini-2.0-flash'],
-      'gemini-pro-latest': ['gemini-2.5-pro', 'gemini-1.5-pro'],
+      'gemini-flash-latest': ['gemini-2.5-flash'],
+      'gemini-pro-latest': ['gemini-2.5-pro'],
       'gemini-flash-lite-latest': ['gemini-2.5-flash-lite'],
     };
     final mapped = aliasFallbacks[normalized];
@@ -997,17 +1057,35 @@ class AiOverlayLiveChatService {
   }
 
   Never _throwForStatus(int statusCode, String body) {
+    final message = _extractErrorMessage(body);
+    final lower = (message ?? body).toLowerCase();
+    final formatted = message != null
+        ? 'API returned status $statusCode: $message'
+        : 'API returned status $statusCode';
     if (statusCode == 401 || statusCode == 403) {
+      throw const AiAuthException();
+    }
+    if (statusCode == 400 &&
+        (lower.contains('api key not valid') ||
+            lower.contains('api_key_invalid') ||
+            lower.contains('permission denied'))) {
       throw const AiAuthException();
     }
     if (statusCode == 429) {
       throw const AiRateLimitException();
     }
-    final message = _extractErrorMessage(body);
-    throw AiNetworkException(
-      message != null
-          ? 'API returned status $statusCode: $message'
-          : 'API returned status $statusCode',
-    );
+    if (statusCode == 404) {
+      throw AiModelNotFoundException(formatted);
+    }
+    if (statusCode == 503) {
+      throw AiServerOverloadedException(formatted);
+    }
+    if (statusCode >= 500 && statusCode <= 599) {
+      throw AiServerException(formatted);
+    }
+    if (statusCode >= 400 && statusCode <= 499) {
+      throw AiBadRequestException(formatted);
+    }
+    throw AiNetworkException(formatted);
   }
 }

@@ -3,6 +3,7 @@ import "../../../services/unit_service.dart";
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:uuid/uuid.dart';
 
 import '../../exercise_catalog/domain/models/exercise.dart';
 import '../domain/models/routine_exercise.dart';
@@ -200,6 +201,8 @@ class LiveWorkoutViewModel extends ChangeNotifier
 
   Timer? _workoutDurationTimer;
   Duration _elapsedDuration = Duration.zero;
+  bool _isFinishing = false;
+  String? _activeWorkoutSessionId;
 
   int _totalSets = 0;
 
@@ -507,6 +510,7 @@ class LiveWorkoutViewModel extends ChangeNotifier
     }
 
     _workoutLog = log;
+    _activeWorkoutSessionId = const Uuid().v4();
     _exercises = normalizeSupersetGroups(List.from(routineExercises));
     workoutExerciseNotes = {};
     _exerciseBlocksById
@@ -554,6 +558,13 @@ class LiveWorkoutViewModel extends ChangeNotifier
 
     await _createInitialSetLogs();
     _startWorkoutTimer();
+    unawaited(
+      TelemetryService.instance.trackWorkoutStarted(
+        workoutSessionId: _activeWorkoutSessionId!,
+        workoutType: log.routineId != null ? 'routine' : 'custom',
+        fromTrainingPlan: isFromTrainingPlan,
+      ),
+    );
     notifyListeners();
     unawaited(_syncLiveActivity());
   }
@@ -804,6 +815,7 @@ class LiveWorkoutViewModel extends ChangeNotifier
     await _pendingProgressionUpdate;
 
     _startWorkoutTimer();
+    _activeWorkoutSessionId ??= const Uuid().v4();
     notifyListeners();
     unawaited(_syncLiveActivity());
   }
@@ -2369,7 +2381,9 @@ class LiveWorkoutViewModel extends ChangeNotifier
   }
 
   Future<void> finishWorkout({String? title, String? notes}) async {
-    if (_workoutLog != null) {
+    if (_workoutLog == null || _isFinishing) return;
+    _isFinishing = true;
+    try {
       await Future.wait(_exerciseNoteWrites.values.toList());
       if (_workoutLog == null) return;
       // Finishing does not mark an open set complete, but its running timer is
@@ -2428,34 +2442,54 @@ class LiveWorkoutViewModel extends ChangeNotifier
         await _repository.finishWorkout(logId, title: title, notes: notes);
       }
 
-      final duration = _elapsedDuration;
+      final now = DateTime.now();
+      final rawDuration = now.difference(_workoutLog!.startTime);
+      final duration = rawDuration.isNegative ? Duration.zero : rawDuration;
+      final startDate = DateTime(
+        _workoutLog!.startTime.year,
+        _workoutLog!.startTime.month,
+        _workoutLog!.startTime.day,
+      );
+      final todayDate = DateTime(now.year, now.month, now.day);
+      final isBackdated =
+          startDate.isBefore(todayDate) && duration.inHours >= 12;
       final workoutType = (_workoutLog?.routineId != null)
           ? 'routine'
           : 'custom';
+      final sessionId = _activeWorkoutSessionId;
       // BOLT OPTIMIZATION: Replaced multiple .where(), .any(), .map() passes with a single loop
       int totalSetCount = 0;
+      int completedExerciseCount = 0;
       int rirSetsCount = 0;
       bool hasWarmupSets = false;
       bool hasDropSets = false;
       bool hasFailureSets = false;
       final supersetIds = <int>{};
 
-      for (final s in _setLogs.values) {
-        if (s.isCompleted == true) {
-          totalSetCount++;
+      for (final routineExercise in _exercises) {
+        var exerciseHasCompletedSet = false;
+        for (final template in routineExercise.setTemplates) {
+          final s = _setLogs[template.id];
+          if (s != null && s.isCompleted == true) {
+            exerciseHasCompletedSet = true;
+            totalSetCount++;
 
-          if (s.rir != null || s.rpe != null) {
-            rirSetsCount++;
+            if (s.rir != null || s.rpe != null) {
+              rirSetsCount++;
+            }
+
+            final type = s.setType.toLowerCase();
+            if (!hasWarmupSets && type.contains('warm')) hasWarmupSets = true;
+            if (!hasDropSets && type.contains('drop')) hasDropSets = true;
+            if (!hasFailureSets && type.contains('fail')) hasFailureSets = true;
+
+            if (s.supersetGroup != null) {
+              supersetIds.add(s.supersetGroup!);
+            }
           }
-
-          final type = s.setType.toLowerCase();
-          if (!hasWarmupSets && type.contains('warm')) hasWarmupSets = true;
-          if (!hasDropSets && type.contains('drop')) hasDropSets = true;
-          if (!hasFailureSets && type.contains('fail')) hasFailureSets = true;
-
-          if (s.supersetGroup != null) {
-            supersetIds.add(s.supersetGroup!);
-          }
+        }
+        if (exerciseHasCompletedSet) {
+          completedExerciseCount++;
         }
       }
 
@@ -2477,9 +2511,12 @@ class LiveWorkoutViewModel extends ChangeNotifier
       unawaited(
         TelemetryService.instance.trackWorkoutCompleted(
           workoutType: workoutType,
+          workoutSessionId: sessionId,
           exerciseCount: _exercises.length,
+          completedExerciseCount: completedExerciseCount,
           setCount: totalSetCount,
           durationMinutes: duration.inMinutes,
+          isBackdated: isBackdated,
           hasRestTimer: pauseTimes.isNotEmpty,
           restTimerCount: pauseTimes.length,
           hasRir: rirSetsCount > 0,
@@ -2495,6 +2532,7 @@ class LiveWorkoutViewModel extends ChangeNotifier
       );
 
       _workoutLog = null;
+      _activeWorkoutSessionId = null;
       isFromTrainingPlan = false;
       _setLogs.clear();
       _completedWorkingOrder.clear();
@@ -2506,10 +2544,51 @@ class LiveWorkoutViewModel extends ChangeNotifier
       disposeControllers();
 
       notifyListeners();
+    } finally {
+      _isFinishing = false;
     }
   }
 
-  Future<void> clearLocalSessionState() async {
+  Future<void> clearLocalSessionState({
+    bool recordDiscardTelemetry = false,
+  }) async {
+    if (recordDiscardTelemetry && _workoutLog != null) {
+      final rawDuration = DateTime.now().difference(_workoutLog!.startTime);
+      final duration = rawDuration.isNegative ? Duration.zero : rawDuration;
+      final workoutType = _workoutLog!.routineId != null ? 'routine' : 'custom';
+      var completedSetCount = 0;
+      var completedExerciseCount = 0;
+      for (final routineExercise in _exercises) {
+        var exerciseHasCompletedSet = false;
+        for (final template in routineExercise.setTemplates) {
+          final s = _setLogs[template.id];
+          if (s != null && s.isCompleted == true) {
+            exerciseHasCompletedSet = true;
+            completedSetCount++;
+          }
+        }
+        if (exerciseHasCompletedSet) {
+          completedExerciseCount++;
+        }
+      }
+      final sessionId = _activeWorkoutSessionId ?? const Uuid().v4();
+      unawaited(
+        TelemetryService.instance.trackWorkoutDiscarded(
+          workoutSessionId: sessionId,
+          workoutType: workoutType,
+          durationMinutes: duration.inMinutes,
+          completedSetCount: completedSetCount,
+          completedExerciseCount: completedExerciseCount,
+        ),
+      );
+      unawaited(
+        TelemetryService.instance.trackWorkoutDeleted(
+          source: 'active_discard',
+          wasCompleted: false,
+        ),
+      );
+    }
+
     _workoutDurationTimer?.cancel();
     _setTimerTicker?.cancel();
     _activeSetTimerId = null;
@@ -2526,6 +2605,8 @@ class LiveWorkoutViewModel extends ChangeNotifier
     _targetRestEndTime = null;
     _restStartedAt = null;
     _workoutLog = null;
+    _activeWorkoutSessionId = null;
+    isFromTrainingPlan = false;
     _exerciseBlocksById.clear();
     _exercises.clear();
     _setLogs.clear();

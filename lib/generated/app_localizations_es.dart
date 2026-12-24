@@ -11026,4 +11026,26 @@ class AppLocalizationsEs extends AppLocalizations {
   String drinkInvalidVolume(String amount) {
     return 'Introduce una cantidad de hasta $amount.';
   }
+
+  @override
+  String get aiFailureServerOverloadedTitle =>
+      'Proveedor de IA ocupado temporalmente';
+
+  @override
+  String get aiFailureServerOverloadedBody =>
+      'El proveedor de IA está sobrecargado o no disponible en este momento. Espera un momento e inténtalo de nuevo, o cambia de modelo.';
+
+  @override
+  String get aiFailureProviderUnsupportedImage =>
+      'El proveedor de IA seleccionado no admite el análisis de fotos. Describe la comida con texto o elige otro proveedor.';
+
+  @override
+  String get developerInternalDeviceTitle => 'Dispositivo de prueba interno';
+
+  @override
+  String get developerInternalDeviceSubtitle =>
+      'Marca todos los eventos de telemetría de este dispositivo como internos para filtrarlos en los análisis.';
+
+  @override
+  String get feedbackReportDirectAlreadySent => 'Informe enviado';
 }

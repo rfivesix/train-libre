@@ -1,8 +1,11 @@
 // test/services/telemetry_service_test.dart
 
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:posthog_flutter/posthog_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:train_libre/core/infrastructure/icloud_sync_service.dart';
@@ -750,6 +753,116 @@ void main() {
         isFalse,
       );
       expect(recorder.recorded.last.properties?.containsKey('weight'), isFalse);
+    });
+
+    test(
+      'internal test device flag, build_mode, and 30-day active action day buckets attach to app_launched',
+      () async {
+        var now = DateTime(2026, 12, 24, 10);
+        Map<String, dynamic>? capturedPayload;
+        final mockClient = MockClient((request) async {
+          capturedPayload = jsonDecode(request.body) as Map<String, dynamic>;
+          return http.Response('{"status":1}', 200);
+        });
+
+        final service = PostHogTelemetryService(
+          launchClient: mockClient,
+          allowDebugTelemetryOverride: true,
+          nowProvider: () => now,
+        );
+        await service.init();
+        await service.optIn();
+
+        expect(await service.isInternalUser(), isFalse);
+        await service.setInternalUser(true);
+        expect(await service.isInternalUser(), isTrue);
+
+        // Record 4 distinct active days within 30 days + 1 stale day (>30d ago)
+        await service.recordActiveActionDay(at: DateTime(2026, 11, 10));
+        await service.recordActiveActionDay(at: DateTime(2026, 12, 1));
+        await service.recordActiveActionDay(at: DateTime(2026, 12, 10));
+        await service.recordActiveActionDay(at: DateTime(2026, 12, 20));
+        await service.recordActiveActionDay(at: DateTime(2026, 12, 24));
+        // Duplicate day should not inflate count
+        await service.recordActiveActionDay(at: DateTime(2026, 12, 24));
+
+        await service.trackAppLaunched(
+          appVersion: '1.8.0',
+          osVersion: 'iOS 18.0',
+          platform: 'ios',
+          locale: 'de_DE',
+          country: 'DE',
+        );
+
+        expect(capturedPayload, isNotNull);
+        final props = capturedPayload!['properties'] as Map<String, dynamic>;
+        expect(props['is_internal_user'], isTrue);
+        expect(props['build_mode'], 'debug');
+        expect(props['active_action_days_30d_bucket'], '4-9');
+        expect(props['is_regular_active_user'], isTrue);
+
+        // Reset clears active days but keeps internal device flag
+        await service.resetLocalData();
+        expect(await service.isInternalUser(), isTrue);
+        await service.trackAppLaunched(
+          appVersion: '1.8.0',
+          osVersion: 'iOS 18.0',
+          platform: 'ios',
+          locale: 'de_DE',
+          country: 'DE',
+        );
+        final resetProps =
+            capturedPayload!['properties'] as Map<String, dynamic>;
+        expect(resetProps['active_action_days_30d_bucket'], '0');
+        expect(resetProps['is_regular_active_user'], isFalse);
+      },
+    );
+
+    test('tracks workout lifecycle events with session id and completed counts', () async {
+      final recorder = TestRecordingPostHogService();
+      await recorder.optIn();
+
+      await recorder.trackWorkoutStarted(
+        workoutSessionId: 'session-1',
+        workoutType: 'My Secret Plan',
+        fromTrainingPlan: true,
+      );
+      expect(recorder.recorded.last.event, 'workout_started');
+      expect(recorder.recorded.last.properties?['workout_session_id'], 'session-1');
+      expect(recorder.recorded.last.properties?['workout_type'], 'custom');
+      expect(recorder.recorded.last.properties?['from_training_plan'], isTrue);
+
+      await recorder.trackWorkoutCompleted(
+        workoutType: 'routine',
+        workoutSessionId: 'session-1',
+        exerciseCount: 5,
+        completedExerciseCount: 4,
+        setCount: 16,
+        durationMinutes: 52,
+        isBackdated: false,
+      );
+      expect(recorder.recorded.last.event, 'workout_completed');
+      expect(recorder.recorded.last.properties?['workout_session_id'], 'session-1');
+      expect(recorder.recorded.last.properties?['completed_exercise_count'], 4);
+      expect(recorder.recorded.last.properties?['is_backdated'], isFalse);
+
+      await recorder.trackWorkoutDiscarded(
+        workoutSessionId: 'session-2',
+        workoutType: 'routine',
+        durationMinutes: 3,
+        completedSetCount: 1,
+        completedExerciseCount: 1,
+      );
+      expect(recorder.recorded.last.event, 'workout_discarded');
+      expect(recorder.recorded.last.properties?['completed_set_count'], 1);
+
+      await recorder.trackWorkoutDeleted(
+        source: 'history',
+        wasCompleted: true,
+      );
+      expect(recorder.recorded.last.event, 'workout_deleted');
+      expect(recorder.recorded.last.properties?['source'], 'history');
+      expect(recorder.recorded.last.properties?['was_completed'], isTrue);
     });
   });
 }

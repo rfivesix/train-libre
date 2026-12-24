@@ -4606,5 +4606,11 @@
   "drinkEstimate": "推定値",
   "drinkLogAmount": "{amount}を記録",
   "drinkEdit": "飲み物を編集",
-  "drinkInvalidVolume": "{amount}以下の量を入力してください。"
+  "drinkInvalidVolume": "{amount}以下の量を入力してください。",
+  "aiFailureServerOverloadedTitle": "AIプロバイダーが一時的に混雑しています",
+  "aiFailureServerOverloadedBody": "AIプロバイダーが現在過負荷または利用できない状態です。しばらく待ってから再試行するか、別のモデルを選択してください。",
+  "aiFailureProviderUnsupportedImage": "選択されたAIプロバイダーは写真分析に対応していません。テキストで食事を説明するか、別のプロバイダーを選択してください。",
+  "developerInternalDeviceTitle": "社内テストデバイス",
+  "developerInternalDeviceSubtitle": "このデバイスからのすべてのテレメトリイベントに内部フラグを付け、分析から除外できるようにします。",
+  "feedbackReportDirectAlreadySent": "レポート送信済み"
 }

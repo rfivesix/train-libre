@@ -19228,6 +19228,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter an amount up to {amount}.'**
   String drinkInvalidVolume(String amount);
+
+  /// No description provided for @aiFailureServerOverloadedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI provider temporarily busy'**
+  String get aiFailureServerOverloadedTitle;
+
+  /// No description provided for @aiFailureServerOverloadedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI provider is currently overloaded or unavailable. Wait a moment and try again, or switch to another model.'**
+  String get aiFailureServerOverloadedBody;
+
+  /// No description provided for @aiFailureProviderUnsupportedImage.
+  ///
+  /// In en, this message translates to:
+  /// **'The selected AI provider does not support photo analysis. Describe the meal in text or choose another provider.'**
+  String get aiFailureProviderUnsupportedImage;
+
+  /// No description provided for @developerInternalDeviceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Internal test device'**
+  String get developerInternalDeviceTitle;
+
+  /// No description provided for @developerInternalDeviceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all telemetry events from this device as internal so they can be filtered out in analytics.'**
+  String get developerInternalDeviceSubtitle;
+
+  /// No description provided for @feedbackReportDirectAlreadySent.
+  ///
+  /// In en, this message translates to:
+  /// **'Report sent'**
+  String get feedbackReportDirectAlreadySent;
 }
 
 class _AppLocalizationsDelegate

@@ -4921,5 +4921,11 @@
         "type": "String"
       }
     }
-  }
+  },
+  "aiFailureServerOverloadedTitle": "AI provider temporarily busy",
+  "aiFailureServerOverloadedBody": "The AI provider is currently overloaded or unavailable. Wait a moment and try again, or switch to another model.",
+  "aiFailureProviderUnsupportedImage": "The selected AI provider does not support photo analysis. Describe the meal in text or choose another provider.",
+  "developerInternalDeviceTitle": "Internal test device",
+  "developerInternalDeviceSubtitle": "Mark all telemetry events from this device as internal so they can be filtered out in analytics.",
+  "feedbackReportDirectAlreadySent": "Report sent"
 }

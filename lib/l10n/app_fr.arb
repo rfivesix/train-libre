@@ -4606,5 +4606,11 @@
   "drinkEstimate": "Valeurs estimées",
   "drinkLogAmount": "Ajouter {amount}",
   "drinkEdit": "Modifier la boisson",
-  "drinkInvalidVolume": "Saisis une quantité de {amount} maximum."
+  "drinkInvalidVolume": "Saisis une quantité de {amount} maximum.",
+  "aiFailureServerOverloadedTitle": "Fournisseur d’IA temporairement saturé",
+  "aiFailureServerOverloadedBody": "Le fournisseur d’IA est momentanément surchargé ou indisponible. Patiente un instant et réessaie, ou choisis un autre modèle.",
+  "aiFailureProviderUnsupportedImage": "Le fournisseur d’IA sélectionné ne prend pas en charge l’analyse de photos. Décris le repas par texte ou choisis un autre fournisseur.",
+  "developerInternalDeviceTitle": "Appareil de test interne",
+  "developerInternalDeviceSubtitle": "Marque tous les événements de télémétrie de cet appareil comme internes afin de les filtrer dans les analyses.",
+  "feedbackReportDirectAlreadySent": "Rapport envoyé"
 }

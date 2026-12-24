@@ -4837,5 +4837,11 @@
   "drinkEstimate": "Geschatte waarden",
   "drinkLogAmount": "{amount} toevoegen",
   "drinkEdit": "Drank bewerken",
-  "drinkInvalidVolume": "Voer een hoeveelheid tot {amount} in."
+  "drinkInvalidVolume": "Voer een hoeveelheid tot {amount} in.",
+  "aiFailureServerOverloadedTitle": "AI-provider tijdelijk overbelast",
+  "aiFailureServerOverloadedBody": "De AI-provider is momenteel overbelast of niet beschikbaar. Wacht even en probeer het opnieuw, of kies een ander model.",
+  "aiFailureProviderUnsupportedImage": "De geselecteerde AI-provider ondersteunt geen fotoanalyse. Beschrijf de maaltijd met tekst of kies een andere provider.",
+  "developerInternalDeviceTitle": "Intern testapparaat",
+  "developerInternalDeviceSubtitle": "Markeer alle telemetrie-events van dit apparaat als intern zodat ze in analyses kunnen worden uitgefilterd.",
+  "feedbackReportDirectAlreadySent": "Rapport verzonden"
 }

@@ -4876,5 +4876,11 @@
   "drinkEstimate": "Uppskattade värden",
   "drinkLogAmount": "Logga {amount}",
   "drinkEdit": "Redigera dryck",
-  "drinkInvalidVolume": "Ange en mängd upp till {amount}."
+  "drinkInvalidVolume": "Ange en mängd upp till {amount}.",
+  "aiFailureServerOverloadedTitle": "AI-leverantören är tillfälligt överbelastad",
+  "aiFailureServerOverloadedBody": "AI-leverantören är för närvarande överbelastad eller otillgänglig. Vänta en stund och försök igen, eller välj en annan modell.",
+  "aiFailureProviderUnsupportedImage": "Den valda AI-leverantören stöder inte fotoanalys. Beskriv måltiden i text eller välj en annan leverantör.",
+  "developerInternalDeviceTitle": "Intern testenhet",
+  "developerInternalDeviceSubtitle": "Markerar alla telemetrihändelser från den här enheten som interna så att de kan filtreras bort i analyser.",
+  "feedbackReportDirectAlreadySent": "Rapport skickad"
 }

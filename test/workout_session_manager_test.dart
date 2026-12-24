@@ -12,6 +12,8 @@ import 'package:train_libre/features/exercise_catalog/domain/models/exercise.dar
     as model;
 import 'package:train_libre/features/workout/presentation/live_workout_view_model.dart';
 import 'package:train_libre/features/workout/data/workout_repository.dart';
+import 'package:train_libre/services/telemetry/telemetry_service.dart';
+import 'package:train_libre/services/telemetry/telemetry_service_noop.dart';
 
 Future<void> _waitFor(
   bool Function() condition, {
@@ -1231,5 +1233,156 @@ void main() {
       expect(manager.remainingRestSeconds, 0);
       expect(manager.showRestDone, isTrue);
     });
+
+    test('concurrent finishWorkout calls emit workout_completed only once and track lifecycle', () async {
+      final events = <String>[];
+      int? completedExercises;
+      String? startedSessionId;
+      String? completedSessionId;
+      final recorder = _WorkoutLifecycleTelemetryRecorder(
+        onStarted: (sessionId) {
+          events.add('started');
+          startedSessionId = sessionId;
+        },
+        onCompleted: (sessionId, completedEx) {
+          events.add('completed');
+          completedSessionId = sessionId;
+          completedExercises = completedEx;
+        },
+        onDiscarded: (_) => events.add('discarded'),
+        onDeleted: () => events.add('deleted'),
+      );
+      TelemetryService.instance = recorder;
+      addTearDown(() => TelemetryService.instance = const NoOpTelemetryService());
+
+      final log = await workoutDb.startWorkout(routineName: 'Push');
+      final exerciseA = const model.Exercise(
+        id: 1,
+        texts: {
+          'de': model.ExerciseText(name: 'A', description: ''),
+          'en': model.ExerciseText(name: 'Exercise A', description: ''),
+        },
+        categoryName: 'Strength',
+        primaryMuscles: ['chest'],
+        secondaryMuscles: [],
+      );
+      final exerciseB = const model.Exercise(
+        id: 2,
+        texts: {
+          'de': model.ExerciseText(name: 'B', description: ''),
+          'en': model.ExerciseText(name: 'Exercise B', description: ''),
+        },
+        categoryName: 'Strength',
+        primaryMuscles: ['triceps'],
+        secondaryMuscles: [],
+      );
+      await manager.startWorkout(log, [
+        RoutineExercise(
+          id: 500,
+          exercise: exerciseA,
+          pauseSeconds: 60,
+          setTemplates: [SetTemplate(id: 5001, setType: 'normal')],
+        ),
+        RoutineExercise(
+          id: 501,
+          exercise: exerciseB,
+          pauseSeconds: 60,
+          setTemplates: [SetTemplate(id: 5002, setType: 'normal')],
+        ),
+      ]);
+      await _waitFor(() => manager.setLogs.length == 2);
+      await manager.updateSet(5001, isCompleted: true);
+
+      // Fire two concurrent finishWorkout calls to simulate double-tap race
+      await Future.wait([
+        manager.finishWorkout(title: 'Push'),
+        manager.finishWorkout(title: 'Push'),
+      ]);
+
+      expect(events, ['started', 'completed']);
+      expect(startedSessionId, isNotNull);
+      expect(completedSessionId, startedSessionId);
+      expect(completedExercises, 1);
+
+      // Discard path emits workout_discarded and workout_deleted
+      final log2 = await workoutDb.startWorkout(routineName: 'Pull');
+      await manager.startWorkout(log2, [
+        RoutineExercise(
+          id: 502,
+          exercise: exerciseA,
+          pauseSeconds: 60,
+          setTemplates: [SetTemplate(id: 5003, setType: 'normal')],
+        ),
+      ]);
+      await manager.clearLocalSessionState(recordDiscardTelemetry: true);
+      expect(events, ['started', 'completed', 'started', 'discarded', 'deleted']);
+    });
   });
+}
+
+class _WorkoutLifecycleTelemetryRecorder extends NoOpTelemetryService {
+  _WorkoutLifecycleTelemetryRecorder({
+    required this.onStarted,
+    required this.onCompleted,
+    required this.onDiscarded,
+    required this.onDeleted,
+  });
+
+  final void Function(String sessionId) onStarted;
+  final void Function(String? sessionId, int? completedExerciseCount) onCompleted;
+  final void Function(String sessionId) onDiscarded;
+  final void Function() onDeleted;
+
+  @override
+  Future<void> trackWorkoutStarted({
+    required String workoutSessionId,
+    required String workoutType,
+    bool fromTrainingPlan = false,
+  }) async {
+    onStarted(workoutSessionId);
+  }
+
+  @override
+  Future<void> trackWorkoutCompleted({
+    required String workoutType,
+    required int exerciseCount,
+    required int setCount,
+    required int durationMinutes,
+    String? workoutSessionId,
+    int? completedExerciseCount,
+    bool isBackdated = false,
+    bool hasRestTimer = false,
+    int restTimerCount = 0,
+    bool hasRir = false,
+    int rirSetsCount = 0,
+    bool hasSupersets = false,
+    int supersetCount = 0,
+    bool hasWarmupSets = false,
+    bool hasDropSets = false,
+    bool hasFailureSets = false,
+    bool usedPlateCalculator = false,
+    bool hasWorkoutNotes = false,
+    bool fromTrainingPlan = false,
+  }) async {
+    onCompleted(workoutSessionId, completedExerciseCount);
+  }
+
+  @override
+  Future<void> trackWorkoutDiscarded({
+    required String workoutSessionId,
+    required String workoutType,
+    required int durationMinutes,
+    required int completedSetCount,
+    required int completedExerciseCount,
+  }) async {
+    onDiscarded(workoutSessionId);
+  }
+
+  @override
+  Future<void> trackWorkoutDeleted({
+    required String source,
+    required bool wasCompleted,
+  }) async {
+    onDeleted();
+  }
 }

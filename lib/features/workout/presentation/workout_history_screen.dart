@@ -57,6 +57,12 @@ class _WorkoutHistoryScreenState extends State<WorkoutHistoryScreen> {
 
   Future<void> _deleteLog(int logId) async {
     await WorkoutLocalDataSource.instance.deleteWorkoutLog(logId);
+    unawaited(
+      TelemetryService.instance.trackWorkoutDeleted(
+        source: 'history',
+        wasCompleted: true,
+      ),
+    );
   }
 
   @override

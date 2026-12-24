@@ -56,6 +56,7 @@ class _FeedbackReportScreenState extends State<FeedbackReportScreen>
   bool _previewGenerationFailed = false;
   int _previewRevision = 0;
   int _builtPreviewRevision = -1;
+  int? _lastDirectSubmittedRevision;
   Locale? _previewLocale;
   Timer? _previewDebounce;
   Future<bool>? _previewFuture;
@@ -507,8 +508,12 @@ class _FeedbackReportScreenState extends State<FeedbackReportScreen>
     );
   }
 
+  bool get _alreadySentCurrentPreview =>
+      _lastDirectSubmittedRevision != null &&
+      _lastDirectSubmittedRevision == _previewRevision;
+
   Future<void> _sendReportToPostHog() async {
-    if (_isSendingDirect) return;
+    if (_isSendingDirect || _alreadySentCurrentPreview) return;
 
     setState(() => _isSendingDirect = true);
     try {
@@ -572,6 +577,9 @@ class _FeedbackReportScreenState extends State<FeedbackReportScreen>
         reportProperties: Map.of(_previewReportProperties),
       );
       if (!mounted) return;
+      if (accepted) {
+        setState(() => _lastDirectSubmittedRevision = previewRevision);
+      }
       ScaffoldMessenger.of(context).hideCurrentSnackBar();
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -702,10 +710,18 @@ class _FeedbackReportScreenState extends State<FeedbackReportScreen>
               width: double.infinity,
               child: AppButton.primary(
                 key: const Key('feedback_report_action_send_posthog'),
-                onPressed: _isSendingDirect ? null : _sendReportToPostHog,
-                label: l10n.feedbackReportDirectSend,
-                tooltip: l10n.feedbackReportDirectSend,
-                icon: LucideIcons.send,
+                onPressed: (_isSendingDirect || _alreadySentCurrentPreview)
+                    ? null
+                    : _sendReportToPostHog,
+                label: _alreadySentCurrentPreview
+                    ? l10n.feedbackReportDirectAlreadySent
+                    : l10n.feedbackReportDirectSend,
+                tooltip: _alreadySentCurrentPreview
+                    ? l10n.feedbackReportDirectAlreadySent
+                    : l10n.feedbackReportDirectSend,
+                icon: _alreadySentCurrentPreview
+                    ? LucideIcons.check
+                    : LucideIcons.send,
               ),
             ),
             const SizedBox(height: DesignConstants.spacingM),

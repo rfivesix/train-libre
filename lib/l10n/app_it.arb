@@ -4606,5 +4606,11 @@
   "drinkEstimate": "Valori stimati",
   "drinkLogAmount": "Registra {amount}",
   "drinkEdit": "Modifica bevanda",
-  "drinkInvalidVolume": "Inserisci una quantità fino a {amount}."
+  "drinkInvalidVolume": "Inserisci una quantità fino a {amount}.",
+  "aiFailureServerOverloadedTitle": "Provider IA temporaneamente occupato",
+  "aiFailureServerOverloadedBody": "Il provider IA è al momento sovraccarico o non disponibile. Attendi un momento e riprova, oppure scegli un altro modello.",
+  "aiFailureProviderUnsupportedImage": "Il provider IA selezionato non supporta l’analisi delle foto. Descrivi il pasto con il testo o scegli un altro provider.",
+  "developerInternalDeviceTitle": "Dispositivo di test interno",
+  "developerInternalDeviceSubtitle": "Contrassegna tutti gli eventi di telemetria di questo dispositivo come interni per escluderli dalle analisi.",
+  "feedbackReportDirectAlreadySent": "Report inviato"
 }

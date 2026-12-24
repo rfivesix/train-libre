@@ -676,38 +676,46 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
     });
   }
 
+  bool _isFinishingWorkout = false;
+
   Future<void> _finishWorkout() async {
-    final l10n = AppLocalizations.of(context)!;
-    final manager = Provider.of<LiveWorkoutViewModel>(context, listen: false);
+    if (_isFinishingWorkout) return;
+    _isFinishingWorkout = true;
+    try {
+      final l10n = AppLocalizations.of(context)!;
+      final manager = Provider.of<LiveWorkoutViewModel>(context, listen: false);
 
-    // Pre-fill the title with the routine name or "Free Workout"
-    final defaultTitle =
-        manager.workoutLog?.routineName ?? l10n.freeWorkoutTitle;
-    final result = await showFinishWorkoutMenu(context, defaultTitle);
+      // Pre-fill the title with the routine name or "Free Workout"
+      final defaultTitle =
+          manager.workoutLog?.routineName ?? l10n.freeWorkoutTitle;
+      final result = await showFinishWorkoutMenu(context, defaultTitle);
 
-    if (result != null && mounted) {
-      final logId = manager.workoutLog?.id;
-      if (result.discard) {
-        if (logId != null) {
-          await WorkoutLocalDataSource.instance.deleteWorkoutLog(logId);
+      if (result != null && mounted) {
+        final logId = manager.workoutLog?.id;
+        if (result.discard) {
+          if (logId != null) {
+            await WorkoutLocalDataSource.instance.deleteWorkoutLog(logId);
+          }
+          await manager.clearLocalSessionState(recordDiscardTelemetry: true);
+          if (mounted) _handleBack(minimize: false);
+          return;
         }
-        await manager.clearLocalSessionState();
-        if (mounted) _handleBack(minimize: false);
-        return;
-      }
-      await manager.finishWorkout(
-        title: result.title.isNotEmpty ? result.title : null,
-        notes: result.notes.isNotEmpty ? result.notes : null,
-      );
-      if (mounted && logId != null) {
-        HapticFeedbackService.instance.confirmationFeedback();
-        Navigator.of(context).pushReplacement(
-          MaterialPageRoute(
-            builder: (context) =>
-                WorkoutSummaryScreen(logId: logId, requestReviewOnClose: true),
-          ),
+        await manager.finishWorkout(
+          title: result.title.isNotEmpty ? result.title : null,
+          notes: result.notes.isNotEmpty ? result.notes : null,
         );
+        if (mounted && logId != null) {
+          HapticFeedbackService.instance.confirmationFeedback();
+          Navigator.of(context).pushReplacement(
+            MaterialPageRoute(
+              builder: (context) =>
+                  WorkoutSummaryScreen(logId: logId, requestReviewOnClose: true),
+            ),
+          );
+        }
       }
+    } finally {
+      _isFinishingWorkout = false;
     }
   }
 

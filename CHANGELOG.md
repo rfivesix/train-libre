@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.8.1] - 2026-12-24
+
+### Added
+- Added an "Internal test device" toggle in Developer Settings (`telemetry_is_internal_user`, excluded from backups) that attaches `is_internal_user` and `build_mode` to telemetry events, plus privacy-preserving local 30-day active-action-day buckets (`active_action_days_30d_bucket`, `is_regular_active_user`) on `app_launched` and workout lifecycle telemetry (`workout_started`, `workout_discarded`, `workout_deleted`, plus `workout_session_id`, `completed_exercise_count`, and `is_backdated` on `workout_completed`).
+
+### Changed
+- Changed the default Gemini model to `gemini-flash-latest` with bounded `thinkingBudget` (`0` for Flash variants, `1024` for Pro/Gemini-3 variants), sent Gemini API keys via the `x-goog-api-key` header, and updated DeepSeek defaults to `deepseek-chat` / `deepseek-reasoner` with `supportsVision: false`.
+- Suppressed telemetry transmission in `kDebugMode` builds by default (overridable via `--dart-define=ENABLE_DEBUG_TELEMETRY=true`).
+
+### Fixed
+- Fixed Gemini and AI provider meal-scan reliability by adding bounded exponential-backoff retries on transient HTTP 500/502/503/504 and socket drops, mapping Gemini HTTP 400 invalid-API-key responses to authentication errors, expanding `responseJsonSchema` HTTP 400 fallbacks, separating provider error codes (`server_overloaded`, `server_error`, `bad_request`, `model_not_found`, `unsupported`) from `network`, catching `TimeoutException` in `_callOpenAiRaw`, and rejecting unsupported photo inputs before making HTTP calls.
+- Fixed a race condition where double-tapping finish on an active workout could persist and report duplicate workout completions, and computed completed workout duration directly from `startTime`.
+- Prevented duplicate direct feedback report submissions in `FeedbackReportScreen` by locking the send action after a successful delivery until the note or selected sections change.
+
 ## [1.8.0] - 2026-12-21
 
 ### Added

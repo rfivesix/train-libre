@@ -4606,5 +4606,11 @@
   "drinkEstimate": "Geschätzte Werte",
   "drinkLogAmount": "{amount} eintragen",
   "drinkEdit": "Getränk bearbeiten",
-  "drinkInvalidVolume": "Gib eine Menge bis {amount} ein."
+  "drinkInvalidVolume": "Gib eine Menge bis {amount} ein.",
+  "aiFailureServerOverloadedTitle": "KI-Anbieter vorübergehend ausgelastet",
+  "aiFailureServerOverloadedBody": "Der KI-Anbieter ist momentan überlastet oder nicht erreichbar. Warte einen Moment und versuche es erneut, oder wähle ein anderes Modell.",
+  "aiFailureProviderUnsupportedImage": "Der gewählte KI-Anbieter unterstützt keine Fotoanalyse. Beschreibe die Mahlzeit als Text oder wähle einen anderen Anbieter.",
+  "developerInternalDeviceTitle": "Internes Testgerät",
+  "developerInternalDeviceSubtitle": "Markiert alle Telemetrie-Events dieses Geräts als intern, damit sie in Auswertungen herausgefiltert werden können.",
+  "feedbackReportDirectAlreadySent": "Bericht gesendet"
 }

@@ -21,6 +21,15 @@ class NoOpTelemetryService implements TelemetryService {
   Future<bool> isOptedIn() async => false;
 
   @override
+  Future<bool> isInternalUser() async => false;
+
+  @override
+  Future<void> setInternalUser(bool value) async {}
+
+  @override
+  Future<void> recordActiveActionDay({DateTime? at}) async {}
+
+  @override
   Future<void> resetLocalData() async {}
 
   @override
@@ -43,11 +52,36 @@ class NoOpTelemetryService implements TelemetryService {
   }) async {}
 
   @override
+  Future<void> trackWorkoutStarted({
+    required String workoutSessionId,
+    required String workoutType,
+    bool fromTrainingPlan = false,
+  }) async {}
+
+  @override
+  Future<void> trackWorkoutDiscarded({
+    required String workoutSessionId,
+    required String workoutType,
+    required int durationMinutes,
+    required int completedSetCount,
+    required int completedExerciseCount,
+  }) async {}
+
+  @override
+  Future<void> trackWorkoutDeleted({
+    required String source,
+    required bool wasCompleted,
+  }) async {}
+
+  @override
   Future<void> trackWorkoutCompleted({
     required String workoutType,
     required int exerciseCount,
     required int setCount,
     required int durationMinutes,
+    String? workoutSessionId,
+    int? completedExerciseCount,
+    bool isBackdated = false,
     bool hasRestTimer = false,
     int restTimerCount = 0,
     bool hasRir = false,

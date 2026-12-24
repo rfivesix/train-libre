@@ -10963,4 +10963,26 @@ class AppLocalizationsNl extends AppLocalizations {
   String drinkInvalidVolume(String amount) {
     return 'Voer een hoeveelheid tot $amount in.';
   }
+
+  @override
+  String get aiFailureServerOverloadedTitle =>
+      'AI-provider tijdelijk overbelast';
+
+  @override
+  String get aiFailureServerOverloadedBody =>
+      'De AI-provider is momenteel overbelast of niet beschikbaar. Wacht even en probeer het opnieuw, of kies een ander model.';
+
+  @override
+  String get aiFailureProviderUnsupportedImage =>
+      'De geselecteerde AI-provider ondersteunt geen fotoanalyse. Beschrijf de maaltijd met tekst of kies een andere provider.';
+
+  @override
+  String get developerInternalDeviceTitle => 'Intern testapparaat';
+
+  @override
+  String get developerInternalDeviceSubtitle =>
+      'Markeer alle telemetrie-events van dit apparaat als intern zodat ze in analyses kunnen worden uitgefilterd.';
+
+  @override
+  String get feedbackReportDirectAlreadySent => 'Rapport verzonden';
 }

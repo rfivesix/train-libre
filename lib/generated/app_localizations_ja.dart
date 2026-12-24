@@ -10468,4 +10468,25 @@ class AppLocalizationsJa extends AppLocalizations {
   String drinkInvalidVolume(String amount) {
     return '$amount以下の量を入力してください。';
   }
+
+  @override
+  String get aiFailureServerOverloadedTitle => 'AIプロバイダーが一時的に混雑しています';
+
+  @override
+  String get aiFailureServerOverloadedBody =>
+      'AIプロバイダーが現在過負荷または利用できない状態です。しばらく待ってから再試行するか、別のモデルを選択してください。';
+
+  @override
+  String get aiFailureProviderUnsupportedImage =>
+      '選択されたAIプロバイダーは写真分析に対応していません。テキストで食事を説明するか、別のプロバイダーを選択してください。';
+
+  @override
+  String get developerInternalDeviceTitle => '社内テストデバイス';
+
+  @override
+  String get developerInternalDeviceSubtitle =>
+      'このデバイスからのすべてのテレメトリイベントに内部フラグを付け、分析から除外できるようにします。';
+
+  @override
+  String get feedbackReportDirectAlreadySent => 'レポート送信済み';
 }

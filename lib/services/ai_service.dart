@@ -32,6 +32,12 @@ typedef AiHttpGet = Future<http.Response> Function(
   Uri url, {
   Map<String, String>? headers,
 });
+typedef AiHttpPost = Future<http.Response> Function(
+  Uri url, {
+  Map<String, String>? headers,
+  Object? body,
+});
+typedef AiRetryDelay = Future<void> Function(Duration delay);
 
 /// Provider-agnostic AI service for meal analysis.
 ///
@@ -42,8 +48,12 @@ class AiService {
     FlutterSecureStorage? secureStorage,
     this._dynamicModelIdsLoader,
     AiHttpGet? httpGet,
+    AiHttpPost? httpPost,
+    AiRetryDelay? retryDelay,
   })  : _secureStorage = secureStorage ?? deviceOnlySecureStorage,
-        _httpGet = httpGet ?? http.get;
+        _httpGet = httpGet ?? http.get,
+        _httpPost = httpPost ?? http.post,
+        _retryDelay = retryDelay ?? Future<void>.delayed;
   static final AiService instance = AiService._();
 
   @visibleForTesting
@@ -51,17 +61,23 @@ class AiService {
     FlutterSecureStorage? secureStorage,
     DynamicModelIdsLoader? dynamicModelIdsLoader,
     AiHttpGet? httpGet,
+    AiHttpPost? httpPost,
+    AiRetryDelay? retryDelay,
   }) {
     return AiService._(
       secureStorage: secureStorage,
       dynamicModelIdsLoader: dynamicModelIdsLoader,
       httpGet: httpGet,
+      httpPost: httpPost,
+      retryDelay: retryDelay,
     );
   }
 
   final FlutterSecureStorage _secureStorage;
   final DynamicModelIdsLoader? _dynamicModelIdsLoader;
   final AiHttpGet _httpGet;
+  final AiHttpPost _httpPost;
+  final AiRetryDelay _retryDelay;
   final Map<String, (String, String)> _geminiResolvedRoutes = {};
 
   /// Increments whenever the selected AI provider or model configuration changes.
@@ -172,18 +188,19 @@ class AiService {
       provider: AiProvider.gemini,
       displayName: 'Google Gemini',
       keyHint: 'AIza...',
-      defaultModel: 'gemini-pro-latest',
+      defaultModel: 'gemini-flash-latest',
       rankingHints: [
-        'gemini-pro-latest',
         'gemini-flash-latest',
-        'gemini-flash-lite-latest',
-        'gemini-2.5-pro',
         'gemini-2.5-flash',
+        'gemini-flash-lite-latest',
+        'gemini-2.5-flash-lite',
+        'gemini-pro-latest',
+        'gemini-2.5-pro',
       ],
       emergencyFallbackModels: [
-        'gemini-pro-latest',
         'gemini-flash-latest',
         'gemini-2.5-flash',
+        'gemini-2.5-pro',
       ],
       supportsVision: true,
       supportsDynamicModelLoading: true,
@@ -248,10 +265,10 @@ class AiService {
       provider: AiProvider.deepseek,
       displayName: 'DeepSeek',
       keyHint: 'sk-...',
-      defaultModel: 'deepseek-flash',
-      rankingHints: ['deepseek-flash', 'deepseek-v4-pro'],
-      emergencyFallbackModels: ['deepseek-flash', 'deepseek-v4-pro'],
-      supportsVision: true,
+      defaultModel: 'deepseek-chat',
+      rankingHints: ['deepseek-chat', 'deepseek-reasoner'],
+      emergencyFallbackModels: ['deepseek-chat', 'deepseek-reasoner'],
+      supportsVision: false,
       supportsDynamicModelLoading: true,
     ),
     AiProvider.ollama: AiProviderMetadata(
@@ -723,7 +740,11 @@ class AiService {
       return true;
     }
     return provider == AiProvider.gemini &&
-        (model.startsWith('gemini-2.5') || model.startsWith('gemini-3'));
+        (model.startsWith('gemini-2.5') ||
+            model.startsWith('gemini-3') ||
+            model == 'gemini-flash-latest' ||
+            model == 'gemini-flash-lite-latest' ||
+            model == 'gemini-pro-latest');
   }
 
   /// Analyzes one or more meal images and returns suggested food items.
@@ -1348,6 +1369,13 @@ Use only the candidate IDs supplied for that particular item. If none are suppli
           !await AppleFoundationService.instance.supportsImageInput()) {
         throw const AiUnsupportedFeatureException();
       }
+      if (images != null &&
+          images.isNotEmpty &&
+          !getProviderMetadata(providerEnum).supportsVision) {
+        throw const AiUnsupportedFeatureException(
+          'The selected AI provider does not support image inputs.',
+        );
+      }
       String? apiKey;
       final isOfflineProvider = providerEnum == AiProvider.ollama ||
           providerEnum == AiProvider.custom ||
@@ -1507,12 +1535,15 @@ Use only the candidate IDs supplied for that particular item. If none are suppli
       return rawResult.text;
     } catch (e) {
       usageCollector?.finishRequest(null, requestId: usageRequestId);
-      if (!modelRefreshAttempted &&
-          e is AiNetworkException &&
-          RegExp(
-            r'(model not found|model does not exist|unknown model|invalid model|model is not supported)',
-            caseSensitive: false,
-          ).hasMatch(e.message)) {
+      final isModelMissingError =
+          e is AiModelNotFoundException ||
+          (e is AiServiceException &&
+              (e is AiNetworkException || e is AiBadRequestException) &&
+              RegExp(
+                r'(model not found|model does not exist|unknown model|invalid model|model is not supported)',
+                caseSensitive: false,
+              ).hasMatch(e.message));
+      if (!modelRefreshAttempted && isModelMissingError) {
         final provider = await getSelectedProvider();
         if (provider != AiProvider.ollama && provider != AiProvider.custom) {
           final rejected = await getSelectedModel(provider);
@@ -1529,6 +1560,8 @@ Use only the candidate IDs supplied for that particular item. If none are suppli
               temperature: temperature,
               usageCollector: usageCollector,
               structuredOutput: structuredOutput,
+              directNutritionGuided: directNutritionGuided,
+              greedy: greedy,
               modelRefreshAttempted: true,
             );
           }

@@ -288,7 +288,7 @@ void main() {
       );
 
       expect(await service.getSelectedProvider(), AiProvider.gemini);
-      expect(resolvedGemini, 'gemini-pro-latest');
+      expect(resolvedGemini, 'gemini-flash-latest');
       expect(resolvedGemini, isNot('gpt-4o'));
     });
   });

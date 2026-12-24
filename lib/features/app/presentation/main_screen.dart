@@ -718,7 +718,7 @@ class _MainScreenState extends State<MainScreen>
         if (logId != null) {
           await WorkoutLocalDataSource.instance.deleteWorkoutLog(logId);
         }
-        await manager.clearLocalSessionState();
+        await manager.clearLocalSessionState(recordDiscardTelemetry: true);
       } else {
         return; // Cancelled
       }
@@ -1498,7 +1498,7 @@ class _MainScreenState extends State<MainScreen>
           // it again and leave the in-memory session visible over the Diary.
           // Discarding only clears the local session after the database row is
           // gone, exactly like the conflict dialogs elsewhere in the app.
-          await wsm.clearLocalSessionState();
+          await wsm.clearLocalSessionState(recordDiscardTelemetry: true);
         }
       },
     );

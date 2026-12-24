@@ -601,6 +601,15 @@ abstract class TelemetryService {
   /// Returns true if telemetry is currently opted in.
   Future<bool> isOptedIn();
 
+  /// Returns true if this device is explicitly marked as an internal test device.
+  Future<bool> isInternalUser();
+
+  /// Marks or unmarks this device as an internal test device for analytics filtering.
+  Future<void> setInternalUser(bool value);
+
+  /// Records today's local calendar date as an active tracking day (rolling 30d window).
+  Future<void> recordActiveActionDay({DateTime? at});
+
   /// Resets and clears all local persistent telemetry IDs and cached data.
   Future<void> resetLocalData();
 
@@ -620,6 +629,28 @@ abstract class TelemetryService {
     String? installSource,
   });
 
+  /// Event 2a: workout_started
+  Future<void> trackWorkoutStarted({
+    required String workoutSessionId,
+    required String workoutType,
+    bool fromTrainingPlan = false,
+  });
+
+  /// Event 2b: workout_discarded
+  Future<void> trackWorkoutDiscarded({
+    required String workoutSessionId,
+    required String workoutType,
+    required int durationMinutes,
+    required int completedSetCount,
+    required int completedExerciseCount,
+  });
+
+  /// Event 2c: workout_deleted
+  Future<void> trackWorkoutDeleted({
+    required String source,
+    required bool wasCompleted,
+  });
+
   /// Event 2: workout_completed (Aggregated counts and subfeature usage flags, ZERO PII)
   Future<void> trackWorkoutCompleted({
     required String
@@ -627,6 +658,9 @@ abstract class TelemetryService {
     required int exerciseCount,
     required int setCount,
     required int durationMinutes,
+    String? workoutSessionId,
+    int? completedExerciseCount,
+    bool isBackdated = false,
     bool hasRestTimer = false,
     int restTimerCount = 0,
     bool hasRir = false,

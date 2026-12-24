@@ -17,7 +17,7 @@ We collect aggregate usage statistics for three primary reasons:
 
 ## 2. Strict Opt-In Consent Architecture
 
-* **Disabled by Default:** Telemetry is strictly **OFF** when Train Libre is first installed.
+* **Disabled by Default & Silent in Debug Builds:** Telemetry is strictly **OFF** when Train Libre is first installed. In addition, debug builds (`kDebugMode`) suppress all telemetry transmission by default (unless explicitly overridden at compile time with `--dart-define=ENABLE_DEBUG_TELEMETRY=true`) so local development does not pollute aggregate metrics. For physical release/TestFlight test devices, Developer Settings provides an *"Internal test device"* switch (`telemetry_is_internal_user`, excluded from backups) that tags events with `is_internal_user: true` for server-side filtering.
 * **No Pre-Consent Connection:** The PostHog SDK is not even *initialized* before consent. `Posthog().setup()` is deferred out of `init()` and into `optIn()`, because the native SDK's `PostHogRemoteConfig.preloadRemoteConfig()` runs unconditionally at setup — it is gated only by a testing flag and ignores the opt-out state — so merely setting the SDK up would open a connection to PostHog EU and expose the device's IP address. An install that never opts in performs zero network activity toward PostHog and sends zero events, `app_launched` included. A local device UUID is still generated on first launch so DAU counting can start the moment a user does opt in; generating it involves no transmission.
 * **Asked Separately From the Mandatory Consent:** The telemetry question is deliberately *not* a checkbox on the initial consent screen. That screen carries only the consent a user must give to use the app at all; bundling an optional choice into the same form makes it far harder to argue the optional one was freely given. Once the obligatory part is settled, a separate bottom sheet asks about anonymous usage statistics, with the accept and the decline as two equally sized buttons in the same row, nothing pre-selected, and the decline exactly one tap away. Telemetry is written to the *off* state before the sheet opens, so a force-quit mid-question can never leave it silently enabled.
 * **One onboarding follow-up.** After a decline during onboarding, the app may ask once more after both 14 calendar days and 5 launches. The startup prompt runs after the app tour, release notes and review prompt. Dismissing it counts as an answer. Older installations start the waiting period on the first launch after updating.
@@ -114,6 +114,10 @@ The following exclusions describe ordinary usage telemetry. **Exception:** an ex
   * `locale` (string: e.g., `"de_DE"`, `"en_US"`)
   * `country` (string: 2-letter ISO code e.g., `"DE"`, `"US"`)
   * `install_source` (optional string)
+  * `is_internal_user` (bool: `true` on emulators, debug builds, or devices marked as internal test devices in Developer Settings; attached to all events alongside `build_mode`)
+  * `build_mode` (string: `"release"`, `"profile"`, or `"debug"`)
+  * `active_action_days_30d_bucket` (string enum: `"0"`, `"1"`, `"2-3"`, `"4-9"`, `"10+"` — locally counted distinct calendar days in the trailing 30 days with at least one logged meal, completed workout, or body measurement; cleared on telemetry reset and excluded from backups)
+  * `is_regular_active_user` (bool: `true` when the device recorded at least 4 active action days within the trailing 30 days)
   * Environment metadata mirroring the SDK's own events: `$app_build`, `$app_name`, `$app_version`, `$app_namespace`, `$device_type`, `$is_emulator`, `$lib`, `$lib_version`, `$os`, `$os_name`, `$os_version`, `$sent_at`, `$timezone`
 
   > Device manufacturer, model and name, plus the TestFlight/sideload flags, are **not** sent. They were previously guessed from `platform` and reported fabricated hardware (`"Apple"`/`"arm64"`/`"iPhone"` for every iOS device, `"Android"`/`"Mobile"` for every Android one), which polluted analytics with values no device actually had.
@@ -163,12 +167,28 @@ The closed set of values lives in `FeatureKey` (`lib/services/telemetry/telemetr
   * `count` (int: number of food items logged since the last flush)
   * `sources` (list of strings, closed set from `FoodLogSource`): `"manual_search"` (search / favourites / recents), `"barcode_scan"`, `"ai_capture"` (AI meal scanner), `"meal"` (saved meal or recipe logged in bulk)
 
-### 6. Workout Completion (`workout_completed`)
+### 6. Workout Lifecycle (`workout_started`, `workout_discarded`, `workout_completed`, `workout_deleted`)
+* **`workout_started`**:
+  * `workout_session_id` (ephemeral RAM UUID scoped to a single active workout session; discarded when the workout finishes or is discarded)
+  * `workout_type` (string: `"routine"` or `"custom"` ONLY)
+  * `from_training_plan` (bool)
+* **`workout_discarded`**:
+  * `workout_session_id` (ephemeral RAM UUID)
+  * `workout_type` (string: `"routine"` or `"custom"` ONLY)
+  * `duration_minutes` (int)
+  * `completed_set_count` (int)
+  * `completed_exercise_count` (int)
+* **`workout_deleted`**:
+  * `source` (string enum: `"history"` or `"active_discard"`)
+  * `was_completed` (bool)
 * **`workout_completed`**:
   * `workout_type` (string: `"routine"` or `"custom"` ONLY)
-  * `exercise_count` (int)
+  * `workout_session_id` (optional ephemeral RAM UUID)
+  * `exercise_count` (int: total exercises in the workout)
+  * `completed_exercise_count` (optional int: exercises with at least one completed set)
   * `set_count` (int)
   * `duration_minutes` (int)
+  * `is_backdated` (bool)
   * `has_rest_timer` (bool)
   * `rest_timer_count` (int)
   * `has_rir` (bool)
@@ -218,7 +238,7 @@ The closed set of values lives in `FeatureKey` (`lib/services/telemetry/telemetr
   **Excluded from other submission-method metadata by `_isSensitiveDiagnosticKey`:** any key carrying a body measurement or a nutrition quantity — `diag_latest_logged_weight_kg`, `diag_input_weight_reference_kg`, `diag_*_kcal`, `diag_*_protein_g` / `_carbs_g` / `_fat_g`, `diag_*maintenance*`, `diag_target_rate_kg_per_week` and anything else matching `weight` / `_kg` / `kcal` / `calorie` / `protein` / `carbs` / `fat` / `maintenance` (pure `*_count` and `*_days` keys are kept, since a count reveals no measured value). The user-authored note is not parsed into other submission-method metadata. Direct submission includes the note and selected diagnostics as structured fields only after separate confirmation; no `report_text` property is sent.
 
 * **`ai_meal_scan_requested`**: `request_id`, `provider`, `input_mode` (`"photo"`, `"text_only"`, `"multimodal"`), `photo_count`, `has_lidar`, `has_voice_input`, `has_text_input`
-* **`ai_meal_scan_completed`**: `request_id`, `provider`, `duration_seconds` (tap to completed automatic validation and repair, failure, or cancellation), `review_visible_seconds` (tap to first review frame when shown), `preliminary_nutrition_seconds` (tap to first local nutrition estimate when available), `success`, closed `error_code` (including `timeout`), `input_mode`, `photo_count`, `has_lidar`, `has_voice_input`, `has_text_input`, `validation_passed`, `repair_rounds_count` (0–3), `suggested_items_count_bucket`, `preparation_seconds`, `provider_seconds`, `validation_seconds`, `repair_seconds`, `reveal_seconds` (review transition only), `primary_first_pass_accepted`, `selected_validation_rounds_count` (1–4), `validation_runs_total_count`, `repair_limit_reached`, `first_pass_issue_categories` (only `semantic_match`, `quantity_or_anchor`, `other_validation`), `fast_mode`, `hedge_started`. Exactly one completion is emitted per user scan. Provider and validation phases may overlap during background validation while the review screen is progressively revealed. Missing milestones are omitted rather than reported as zero. The schema properties `fast_mode` and `hedge_started` are retained for dashboard compatibility (defaulting to false as speculative hedging was retired).
+* **`ai_meal_scan_completed`**: `request_id`, `provider`, `duration_seconds` (tap to completed automatic validation and repair, failure, or cancellation), `review_visible_seconds` (tap to first review frame when shown), `preliminary_nutrition_seconds` (tap to first local nutrition estimate when available), `success`, closed `error_code` (`key_missing`, `auth`, `network`, `timeout`, `parse`, `empty_meal`, `apple_unavailable`, `apple_generation`, `cancelled`, `rate_limit`, `server_overloaded`, `server_error`, `bad_request`, `model_not_found`, `unsupported`, `unexpected`), `input_mode`, `photo_count`, `has_lidar`, `has_voice_input`, `has_text_input`, `validation_passed`, `repair_rounds_count` (0–3), `suggested_items_count_bucket`, `preparation_seconds`, `provider_seconds`, `validation_seconds`, `repair_seconds`, `reveal_seconds` (review transition only), `primary_first_pass_accepted`, `selected_validation_rounds_count` (1–4), `validation_runs_total_count`, `repair_limit_reached`, `first_pass_issue_categories` (only `semantic_match`, `quantity_or_anchor`, `other_validation`), `fast_mode`, `hedge_started`. Exactly one completion is emitted per user scan. Provider and validation phases may overlap during background validation while the review screen is progressively revealed. Missing milestones are omitted rather than reported as zero. The schema properties `fast_mode` and `hedge_started` are retained for dashboard compatibility (defaulting to false as speculative hedging was retired).
 * **`ai_assistant_prompt_sent`**: `mode` (`live` or `demo`), `input_mode` (`text`, `image`, or `multimodal`), and `image_count`. Prompt text, image data, filenames, model identifiers, and conversation content are never sent.
 * **`ai_assistant_data_access_requested`**: `mode` (`live` or `demo`), emitted for each new permission request including additional requests; reopening an existing request is not counted.
 * **`ai_assistant_data_access_decided`**: `decision` (`approved` or `denied`) and `mode` (`live` or `demo`). Requested data categories and records are excluded.
