@@ -98,6 +98,9 @@ abstract class IGoalRepository {
   /// Closes unresolved reviews when their goal stops being the active goal.
   Future<void> closePendingReviews(String goalId);
 
+  /// Updates the personal note without creating a new goal revision.
+  Future<void> updateGoalNote(String goalId, String? note);
+
   /// Updates the target weekly rate of an active goal.
   Future<void> updateGoalWeeklyRate(String goalId, double weeklyRateKg);
 

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -120,6 +121,51 @@ class _GoalDetailScreenState extends State<GoalDetailScreen> {
     if (mounted) _loadData();
   }
 
+  Future<void> _editNote(Goal goal) async {
+    final strings = AppLocalizations.of(context)!;
+    var draft = goal.reason ?? '';
+    final result = await showGlassBottomMenu<String>(
+      context: context,
+      title: strings.notesLabel,
+      contentBuilder: (ctx, close) => SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextFormField(
+              initialValue: draft,
+              autofocus: true,
+              minLines: 3,
+              maxLines: 6,
+              textCapitalization: TextCapitalization.sentences,
+              onChanged: (value) => draft = value,
+            ),
+            const SizedBox(height: DesignConstants.spacingS),
+            Text(
+              strings.goalReasonPrivacyNotice,
+              style: Theme.of(ctx).textTheme.bodySmall,
+            ),
+            const SizedBox(height: DesignConstants.spacingM),
+            AppButton.primary(
+              label: strings.save,
+              onPressed: () => Navigator.of(ctx).pop(draft.trim()),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (result == null || !mounted || result == (goal.reason ?? '')) return;
+    try {
+      await _goalRepository.updateGoalNote(goal.id, result);
+      if (mounted) _loadData();
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(strings.error)));
+      }
+    }
+  }
+
   Future<void> _retireGoal(Goal goal) async {
     final l10n = AppLocalizations.of(context)!;
     final confirmed = await showDeleteConfirmation(
@@ -175,7 +221,24 @@ class _GoalDetailScreenState extends State<GoalDetailScreen> {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: GlobalAppBar(title: l10n.goalDetailScreenTitle),
+      extendBodyBehindAppBar: true,
+      appBar: GlobalAppBar(
+        titleWidget: FutureBuilder<Map<String, dynamic>>(
+          future: _dataFuture,
+          builder: (context, snapshot) {
+            final title = (snapshot.data?['goal'] as Goal?)?.title.trim();
+            return Text(
+              title == null || title.isEmpty
+                  ? l10n.goalDetailScreenTitle
+                  : title,
+              style: Theme.of(context).textTheme.titleLarge
+                  ?.copyWith(fontWeight: FontWeight.w900),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            );
+          },
+        ),
+      ),
       body: FutureBuilder<Map<String, dynamic>>(
         future: _dataFuture,
         builder: (context, snapshot) {
@@ -207,9 +270,12 @@ class _GoalDetailScreenState extends State<GoalDetailScreen> {
           return RefreshIndicator(
             onRefresh: () async => _loadData(),
             child: ListView(
-              padding: const EdgeInsets.symmetric(
-                horizontal: DesignConstants.screenPaddingHorizontal,
-                vertical: DesignConstants.spacingM,
+              padding: EdgeInsets.only(
+                top:
+                    MediaQuery.paddingOf(context).top +
+                    DesignConstants.spacingM,
+                left: DesignConstants.screenPaddingHorizontal,
+                right: DesignConstants.screenPaddingHorizontal,
               ),
               children: [
                 ActiveGoalDashboardWidget(
@@ -250,6 +316,16 @@ class _GoalDetailScreenState extends State<GoalDetailScreen> {
                               )
                             : null),
                 ),
+                if (isActive || goal.reason?.trim().isNotEmpty == true)
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(l10n.notesLabel),
+                    subtitle: goal.reason?.trim().isNotEmpty == true
+                        ? Text(goal.reason!.trim())
+                        : null,
+                    trailing: isActive ? const Icon(LucideIcons.pencil) : null,
+                    onTap: isActive ? () => _editNote(goal) : null,
+                  ),
                 const BottomContentSpacer(),
               ],
             ),

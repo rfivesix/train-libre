@@ -110,6 +110,36 @@ abstract class AppLocalizations {
     Locale('sv'),
   ];
 
+  /// No description provided for @goalDistanceToTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'{distance} to go to {target}'**
+  String goalDistanceToTarget(String distance, String target);
+
+  /// No description provided for @goalTrendLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight trend'**
+  String get goalTrendLegend;
+
+  /// No description provided for @goalTargetLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Target line'**
+  String get goalTargetLegend;
+
+  /// No description provided for @goalNewAction.
+  ///
+  /// In en, this message translates to:
+  /// **'New goal'**
+  String get goalNewAction;
+
+  /// No description provided for @goalPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous goals'**
+  String get goalPrevious;
+
   /// No description provided for @suppRemovedItems.
   ///
   /// In en, this message translates to:
@@ -19264,6 +19294,695 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Report sent'**
   String get feedbackReportDirectAlreadySent;
+
+  /// No description provided for @anyChartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Any-Chart'**
+  String get anyChartTitle;
+
+  /// No description provided for @anyChartCategoryExplore.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore'**
+  String get anyChartCategoryExplore;
+
+  /// No description provided for @anyChartEmptyStateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Track data for the selected metrics to compare them here.'**
+  String get anyChartEmptyStateHint;
+
+  /// No description provided for @anyChartAddSecondMetric.
+  ///
+  /// In en, this message translates to:
+  /// **'Add 2nd metric'**
+  String get anyChartAddSecondMetric;
+
+  /// No description provided for @anyChartRemoveSecondMetric.
+  ///
+  /// In en, this message translates to:
+  /// **'Single metric only'**
+  String get anyChartRemoveSecondMetric;
+
+  /// No description provided for @anyChartSwapMetrics.
+  ///
+  /// In en, this message translates to:
+  /// **'Swap metrics'**
+  String get anyChartSwapMetrics;
+
+  /// No description provided for @anyChartPrimaryMetric.
+  ///
+  /// In en, this message translates to:
+  /// **'Metric 1'**
+  String get anyChartPrimaryMetric;
+
+  /// No description provided for @anyChartSecondaryMetric.
+  ///
+  /// In en, this message translates to:
+  /// **'Metric 2'**
+  String get anyChartSecondaryMetric;
+
+  /// No description provided for @anyChartSelectMetricTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select metric'**
+  String get anyChartSelectMetricTitle;
+
+  /// No description provided for @anyChartSearchMetricsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search metrics...'**
+  String get anyChartSearchMetricsHint;
+
+  /// No description provided for @anyChartCategoryAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get anyChartCategoryAll;
+
+  /// No description provided for @anyChartCategorySleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep'**
+  String get anyChartCategorySleep;
+
+  /// No description provided for @anyChartCategoryPulse.
+  ///
+  /// In en, this message translates to:
+  /// **'Pulse & HRV'**
+  String get anyChartCategoryPulse;
+
+  /// No description provided for @anyChartCategoryNutrition.
+  ///
+  /// In en, this message translates to:
+  /// **'Nutrition'**
+  String get anyChartCategoryNutrition;
+
+  /// No description provided for @anyChartCategoryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Body'**
+  String get anyChartCategoryBody;
+
+  /// No description provided for @anyChartCategoryActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get anyChartCategoryActivity;
+
+  /// No description provided for @anyChartCategoryTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'Training'**
+  String get anyChartCategoryTraining;
+
+  /// No description provided for @anyChartCategoryWellbeing.
+  ///
+  /// In en, this message translates to:
+  /// **'Wellbeing'**
+  String get anyChartCategoryWellbeing;
+
+  /// No description provided for @anyChartCategorySupplements.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplements'**
+  String get anyChartCategorySupplements;
+
+  /// No description provided for @anyChartCategoryMicronutrients.
+  ///
+  /// In en, this message translates to:
+  /// **'Micronutrients'**
+  String get anyChartCategoryMicronutrients;
+
+  /// No description provided for @anyChartOnlyWithData.
+  ///
+  /// In en, this message translates to:
+  /// **'With data only'**
+  String get anyChartOnlyWithData;
+
+  /// No description provided for @anyChartNoMatchingMetrics.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching metrics found.'**
+  String get anyChartNoMatchingMetrics;
+
+  /// No description provided for @anyChartProfilesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profiles'**
+  String get anyChartProfilesTitle;
+
+  /// No description provided for @anyChartProfileDefaultName.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile {number}'**
+  String anyChartProfileDefaultName(int number);
+
+  /// No description provided for @anyChartPresetRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery'**
+  String get anyChartPresetRecovery;
+
+  /// No description provided for @anyChartPresetBodyNutrition.
+  ///
+  /// In en, this message translates to:
+  /// **'Body & Nutrition'**
+  String get anyChartPresetBodyNutrition;
+
+  /// No description provided for @anyChartPresetActivitySleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity & Sleep'**
+  String get anyChartPresetActivitySleep;
+
+  /// No description provided for @anyChartNewProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'New profile'**
+  String get anyChartNewProfile;
+
+  /// No description provided for @anyChartRenameProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename profile'**
+  String get anyChartRenameProfile;
+
+  /// No description provided for @anyChartDeleteProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete profile'**
+  String get anyChartDeleteProfile;
+
+  /// No description provided for @anyChartProfileNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile name'**
+  String get anyChartProfileNameHint;
+
+  /// No description provided for @anyChartResetProfiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset starter profiles'**
+  String get anyChartResetProfiles;
+
+  /// No description provided for @anyChartOptionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chart options'**
+  String get anyChartOptionsTitle;
+
+  /// No description provided for @anyChartModeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Chart type'**
+  String get anyChartModeLabel;
+
+  /// No description provided for @anyChartModeAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get anyChartModeAuto;
+
+  /// No description provided for @anyChartModeLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Line'**
+  String get anyChartModeLine;
+
+  /// No description provided for @anyChartModeBar.
+  ///
+  /// In en, this message translates to:
+  /// **'Bars'**
+  String get anyChartModeBar;
+
+  /// No description provided for @anyChartModeScatter.
+  ///
+  /// In en, this message translates to:
+  /// **'Scatter'**
+  String get anyChartModeScatter;
+
+  /// No description provided for @anyChartSeriesStyleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Series display'**
+  String get anyChartSeriesStyleLabel;
+
+  /// No description provided for @anyChartStyleArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Area'**
+  String get anyChartStyleArea;
+
+  /// No description provided for @anyChartSmoothingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Smooth trend'**
+  String get anyChartSmoothingTitle;
+
+  /// No description provided for @anyChartSmoothingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'7-day moving average or EWMA trend'**
+  String get anyChartSmoothingSubtitle;
+
+  /// No description provided for @anyChartShowPointsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show data points'**
+  String get anyChartShowPointsTitle;
+
+  /// No description provided for @anyChartLagTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shift 2nd metric'**
+  String get anyChartLagTitle;
+
+  /// No description provided for @anyChartLagSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compares day T of metric 1 with day T{offset} of metric 2'**
+  String anyChartLagSubtitle(String offset);
+
+  /// No description provided for @anyChartLagChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Shift {offset}d'**
+  String anyChartLagChip(String offset);
+
+  /// No description provided for @anyChartSmoothedChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Smoothed'**
+  String get anyChartSmoothedChip;
+
+  /// No description provided for @anyChartCorrelationSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship'**
+  String get anyChartCorrelationSection;
+
+  /// No description provided for @anyChartSummarySection.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get anyChartSummarySection;
+
+  /// No description provided for @anyChartOverlapDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 overlapping day} other{{count} overlapping days}}'**
+  String anyChartOverlapDays(int count);
+
+  /// No description provided for @anyChartCorrelationInsufficient.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 7 overlapping days are needed to assess a relationship.'**
+  String get anyChartCorrelationInsufficient;
+
+  /// No description provided for @anyChartCorrelationStrongPositive.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong positive relationship'**
+  String get anyChartCorrelationStrongPositive;
+
+  /// No description provided for @anyChartCorrelationModeratePositive.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate positive relationship'**
+  String get anyChartCorrelationModeratePositive;
+
+  /// No description provided for @anyChartCorrelationWeakPositive.
+  ///
+  /// In en, this message translates to:
+  /// **'Slight positive relationship'**
+  String get anyChartCorrelationWeakPositive;
+
+  /// No description provided for @anyChartCorrelationNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'No clear relationship'**
+  String get anyChartCorrelationNeutral;
+
+  /// No description provided for @anyChartCorrelationWeakNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'Slight negative relationship'**
+  String get anyChartCorrelationWeakNegative;
+
+  /// No description provided for @anyChartCorrelationModerateNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate negative relationship'**
+  String get anyChartCorrelationModerateNegative;
+
+  /// No description provided for @anyChartCorrelationStrongNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong negative relationship'**
+  String get anyChartCorrelationStrongNegative;
+
+  /// No description provided for @anyChartSplitInsight.
+  ///
+  /// In en, this message translates to:
+  /// **'On days ≥ {threshold} ({metricA}): avg. {highValue} vs. {lowValue} below'**
+  String anyChartSplitInsight(
+    String threshold,
+    String metricA,
+    String highValue,
+    String lowValue,
+  );
+
+  /// No description provided for @anyChartIncompleteDaysExcluded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 incomplete nutrition day excluded} other{{count} incomplete nutrition days excluded}}'**
+  String anyChartIncompleteDaysExcluded(int count);
+
+  /// No description provided for @anyChartAvgLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get anyChartAvgLabel;
+
+  /// No description provided for @anyChartLatestLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest'**
+  String get anyChartLatestLabel;
+
+  /// No description provided for @anyChartRangeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Min – Max'**
+  String get anyChartRangeLabel;
+
+  /// No description provided for @anyChartTrackedDaysLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracked days'**
+  String get anyChartTrackedDaysLabel;
+
+  /// No description provided for @anyChartScatterNeedsTwoMetrics.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a second metric to view the correlation scatter plot.'**
+  String get anyChartScatterNeedsTwoMetrics;
+
+  /// No description provided for @anyChartScatterInsufficientPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 2 overlapping days are needed for the scatter plot.'**
+  String get anyChartScatterInsufficientPoints;
+
+  /// No description provided for @anyChartMetricSleepScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep score'**
+  String get anyChartMetricSleepScore;
+
+  /// No description provided for @anyChartMetricSleepDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep duration'**
+  String get anyChartMetricSleepDuration;
+
+  /// No description provided for @anyChartMetricSleepEfficiency.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep efficiency'**
+  String get anyChartMetricSleepEfficiency;
+
+  /// No description provided for @anyChartMetricSleepRegularity.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep regularity'**
+  String get anyChartMetricSleepRegularity;
+
+  /// No description provided for @anyChartMetricSleepDeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep sleep'**
+  String get anyChartMetricSleepDeep;
+
+  /// No description provided for @anyChartMetricSleepRem.
+  ///
+  /// In en, this message translates to:
+  /// **'REM sleep'**
+  String get anyChartMetricSleepRem;
+
+  /// No description provided for @anyChartMetricSleepLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light sleep'**
+  String get anyChartMetricSleepLight;
+
+  /// No description provided for @anyChartMetricSleepAwake.
+  ///
+  /// In en, this message translates to:
+  /// **'Awake time (sleep)'**
+  String get anyChartMetricSleepAwake;
+
+  /// No description provided for @anyChartMetricSleepInterruptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep interruptions'**
+  String get anyChartMetricSleepInterruptions;
+
+  /// No description provided for @anyChartMetricSleepRestingHr.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep resting HR'**
+  String get anyChartMetricSleepRestingHr;
+
+  /// No description provided for @anyChartMetricPulseResting.
+  ///
+  /// In en, this message translates to:
+  /// **'Resting heart rate'**
+  String get anyChartMetricPulseResting;
+
+  /// No description provided for @anyChartMetricPulseAvg.
+  ///
+  /// In en, this message translates to:
+  /// **'Average heart rate'**
+  String get anyChartMetricPulseAvg;
+
+  /// No description provided for @anyChartMetricPulseMin.
+  ///
+  /// In en, this message translates to:
+  /// **'Min heart rate'**
+  String get anyChartMetricPulseMin;
+
+  /// No description provided for @anyChartMetricPulseMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Max heart rate'**
+  String get anyChartMetricPulseMax;
+
+  /// No description provided for @anyChartMetricPulseHrv.
+  ///
+  /// In en, this message translates to:
+  /// **'HRV (SDNN)'**
+  String get anyChartMetricPulseHrv;
+
+  /// No description provided for @anyChartMetricCalories.
+  ///
+  /// In en, this message translates to:
+  /// **'Calories'**
+  String get anyChartMetricCalories;
+
+  /// No description provided for @anyChartMetricProtein.
+  ///
+  /// In en, this message translates to:
+  /// **'Protein'**
+  String get anyChartMetricProtein;
+
+  /// No description provided for @anyChartMetricCarbs.
+  ///
+  /// In en, this message translates to:
+  /// **'Carbohydrates'**
+  String get anyChartMetricCarbs;
+
+  /// No description provided for @anyChartMetricFat.
+  ///
+  /// In en, this message translates to:
+  /// **'Fat'**
+  String get anyChartMetricFat;
+
+  /// No description provided for @anyChartMetricWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Hydration'**
+  String get anyChartMetricWater;
+
+  /// No description provided for @anyChartMetricCaffeine.
+  ///
+  /// In en, this message translates to:
+  /// **'Caffeine'**
+  String get anyChartMetricCaffeine;
+
+  /// No description provided for @anyChartMetricSugar.
+  ///
+  /// In en, this message translates to:
+  /// **'Sugar'**
+  String get anyChartMetricSugar;
+
+  /// No description provided for @anyChartMetricFiber.
+  ///
+  /// In en, this message translates to:
+  /// **'Fiber'**
+  String get anyChartMetricFiber;
+
+  /// No description provided for @anyChartMetricSalt.
+  ///
+  /// In en, this message translates to:
+  /// **'Salt'**
+  String get anyChartMetricSalt;
+
+  /// No description provided for @anyChartMetricCalorieDelta.
+  ///
+  /// In en, this message translates to:
+  /// **'Calories vs. goal'**
+  String get anyChartMetricCalorieDelta;
+
+  /// No description provided for @anyChartMetricWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Body weight'**
+  String get anyChartMetricWeight;
+
+  /// No description provided for @anyChartMetricWeightTrend.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight trend'**
+  String get anyChartMetricWeightTrend;
+
+  /// No description provided for @anyChartMetricBodyFat.
+  ///
+  /// In en, this message translates to:
+  /// **'Body fat'**
+  String get anyChartMetricBodyFat;
+
+  /// No description provided for @anyChartMetricSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get anyChartMetricSteps;
+
+  /// No description provided for @anyChartMetricCardioDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Cardio duration'**
+  String get anyChartMetricCardioDuration;
+
+  /// No description provided for @anyChartMetricCardioDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Cardio distance'**
+  String get anyChartMetricCardioDistance;
+
+  /// No description provided for @anyChartMetricCardioCalories.
+  ///
+  /// In en, this message translates to:
+  /// **'Cardio calories'**
+  String get anyChartMetricCardioCalories;
+
+  /// No description provided for @anyChartMetricTrainingVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'Training volume'**
+  String get anyChartMetricTrainingVolume;
+
+  /// No description provided for @anyChartMetricTrainingSets.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed sets'**
+  String get anyChartMetricTrainingSets;
+
+  /// No description provided for @anyChartMetricTrainingReps.
+  ///
+  /// In en, this message translates to:
+  /// **'Total reps'**
+  String get anyChartMetricTrainingReps;
+
+  /// No description provided for @anyChartMetricTrainingDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout duration'**
+  String get anyChartMetricTrainingDuration;
+
+  /// No description provided for @anyChartMetricTrainingWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Workouts'**
+  String get anyChartMetricTrainingWorkouts;
+
+  /// No description provided for @anyChartMetricTrainingRpe.
+  ///
+  /// In en, this message translates to:
+  /// **'Average RPE'**
+  String get anyChartMetricTrainingRpe;
+
+  /// No description provided for @anyChartMetricTrainingRir.
+  ///
+  /// In en, this message translates to:
+  /// **'Average RIR'**
+  String get anyChartMetricTrainingRir;
+
+  /// No description provided for @anyChartMetricTrainingMaxE1rm.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak session e1RM'**
+  String get anyChartMetricTrainingMaxE1rm;
+
+  /// No description provided for @anyChartMetricWellbeingEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy level'**
+  String get anyChartMetricWellbeingEnergy;
+
+  /// No description provided for @anyChartMetricWellbeingSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Restedness'**
+  String get anyChartMetricWellbeingSleep;
+
+  /// No description provided for @anyChartMetricWellbeingHunger.
+  ///
+  /// In en, this message translates to:
+  /// **'Hunger'**
+  String get anyChartMetricWellbeingHunger;
+
+  /// No description provided for @anyChartMetricWellbeingSatiety.
+  ///
+  /// In en, this message translates to:
+  /// **'Fullness'**
+  String get anyChartMetricWellbeingSatiety;
+
+  /// No description provided for @anyChartMetricWellbeingComplaints.
+  ///
+  /// In en, this message translates to:
+  /// **'Complaints'**
+  String get anyChartMetricWellbeingComplaints;
+
+  /// No description provided for @anyChartMetricWellbeingSeverity.
+  ///
+  /// In en, this message translates to:
+  /// **'Complaint severity'**
+  String get anyChartMetricWellbeingSeverity;
+
+  /// No description provided for @anyChartMetricWellbeingBowel.
+  ///
+  /// In en, this message translates to:
+  /// **'Bowel movements'**
+  String get anyChartMetricWellbeingBowel;
+
+  /// No description provided for @anyChartMetricSupplementsLogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplement intakes'**
+  String get anyChartMetricSupplementsLogs;
 }
 
 class _AppLocalizationsDelegate

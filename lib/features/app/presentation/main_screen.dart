@@ -2,7 +2,9 @@ import '../../diary/presentation/wellbeing_entry_sheet.dart';
 import '../../../util/glass_preferences.dart';
 
 import 'dart:async';
+
 import 'package:flutter/foundation.dart' show kIsWeb;
+
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
@@ -108,6 +110,7 @@ class _MainScreenState extends State<MainScreen>
   int _currentIndex = 0;
   final GlobalKey<DiaryScreenState> _tagebuchKey =
       GlobalKey<DiaryScreenState>();
+  final _nutritionKey = GlobalKey<NutritionHubScreenState>();
   final GlobalKey<StatisticsHubScreenState> _statsKey =
       GlobalKey<StatisticsHubScreenState>();
   final GlobalKey _tourNavigationBarKey = GlobalKey();
@@ -253,6 +256,7 @@ class _MainScreenState extends State<MainScreen>
         await Navigator.of(context).push(
           MaterialPageRoute(builder: (_) => GoalDetailScreen(goalId: goal.id)),
         );
+        _nutritionKey.currentState?.refresh();
         return;
       case WeeklyReviewNotificationDestination(:final goal, :final review):
         await Navigator.of(context).push(
@@ -260,6 +264,7 @@ class _MainScreenState extends State<MainScreen>
             builder: (_) => WeeklyGoalReviewScreen(goal: goal, review: review),
           ),
         );
+        _nutritionKey.currentState?.refresh();
         return;
     }
   }
@@ -1564,9 +1569,9 @@ class _MainScreenState extends State<MainScreen>
                       storageKey: const PageStorageKey('tab_stats'),
                       child: StatisticsHubScreen(key: _statsKey),
                     ),
-                    const KeepAlivePage(
-                      storageKey: PageStorageKey('tab_nutrition'),
-                      child: NutritionHubScreen(),
+                    KeepAlivePage(
+                      storageKey: const PageStorageKey('tab_nutrition'),
+                      child: NutritionHubScreen(key: _nutritionKey),
                     ),
                   ].indexed.map((tab) {
                     final (index, page) = tab;
@@ -1834,6 +1839,8 @@ class _MainScreenState extends State<MainScreen>
               await Navigator.of(
                 context,
               ).push(MaterialPageRoute(builder: (_) => const ProfileScreen()));
+              if (!mounted) return;
+              _nutritionKey.currentState?.refresh();
               // Refresh diary data when returning from profile/settings
               _refreshHomeScreen();
             },

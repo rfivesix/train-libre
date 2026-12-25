@@ -1,8 +1,8 @@
 // lib/features/profile/presentation/widgets/active_goal_dashboard_widget.dart
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../generated/app_localizations.dart';
@@ -11,26 +11,20 @@ import '../../../../util/design_constants.dart';
 import '../../../../widgets/common/app_button.dart';
 import '../../../../widgets/common/app_section_header.dart';
 import '../../../../widgets/common/summary_card.dart';
-import '../../../../widgets/common/value_summary_card.dart';
+import '../../../analytics/domain/models/chart_data_point.dart';
 import '../../domain/models/goal_model.dart';
 import '../../domain/models/goal_progress.dart';
-import '../../../analytics/domain/models/chart_data_point.dart';
 import '../add_measurement_screen.dart';
-import '../create_goal_flow.dart';
+import 'goal_format.dart';
 import 'measurement_chart_widget.dart';
 
-/// A dashboard widget presenting an active nutrition goal's full status,
-/// 3-stat summary cards, animated glass progress bar, and full-span trajectory chart.
-///
-/// Used both directly in [NutritionHubScreen] (without action buttons) and in
-/// [GoalDetailScreen] (with action buttons).
 class ActiveGoalDashboardWidget extends StatelessWidget {
-  final Goal? goal;
+  final Goal goal;
   final GoalProgress? progress;
   final List<ChartDataPoint> chartPoints;
   final VoidCallback? onRefresh;
   final Future<void> Function()? onBaselineRecorded;
-  final VoidCallback? onHeaderTap;
+
   final bool bleedChartToEdges;
   final Widget? bottomActions;
 
@@ -41,26 +35,10 @@ class ActiveGoalDashboardWidget extends StatelessWidget {
     required this.chartPoints,
     this.onRefresh,
     this.onBaselineRecorded,
-    this.onHeaderTap,
+
     this.bleedChartToEdges = false,
     this.bottomActions,
   });
-
-  String _presetLabel(BuildContext context, GoalPreset preset) {
-    final l10n = AppLocalizations.of(context)!;
-    switch (preset) {
-      case GoalPreset.loseWeight:
-        return l10n.goalPresetLoseWeight;
-      case GoalPreset.gainWeight:
-        return l10n.goalPresetGainWeight;
-      case GoalPreset.maintainWeight:
-        return l10n.goalPresetMaintainWeight;
-      case GoalPreset.recomposition:
-        return l10n.goalPresetRecomposition;
-      case GoalPreset.custom:
-        return l10n.goalPresetCustom;
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -68,243 +46,93 @@ class ActiveGoalDashboardWidget extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final unitService = context.watch<UnitService>();
 
-    String formatWeight(double? val) {
-      if (val == null) return '--';
-      final disp = unitService.convertDisplayValue(val, UnitDimension.weight);
-      final unit = unitService.unitString(UnitDimension.weight);
-      return '${disp.toStringAsFixed(1)} $unit';
-    }
-
+    String formatWeight(double? value) =>
+        value == null ? '—' : goalWeight(context, value);
+    final activeGoal = goal;
     final dateFormat = DateFormat.yMMMd(
       Localizations.localeOf(context).toString(),
     );
-
-    // Empty state when no goal exists
-    final activeGoal = goal;
-    if (activeGoal == null) {
-      return SummaryCard(
-        margin: EdgeInsets.zero,
-        child: Padding(
-          padding: DesignConstants.cardPadding,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: theme.colorScheme.primary.withValues(alpha: 0.15),
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  LucideIcons.target,
-                  color: theme.colorScheme.primary,
-                  size: 22,
-                ),
-              ),
-              const SizedBox(height: DesignConstants.spacingM),
-              Text(
-                l10n.noActiveGoalTitle,
-                style: theme.textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: DesignConstants.spacingXS),
-              Text(
-                l10n.noActiveGoalDescription,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.68),
-                  height: 1.35,
-                ),
-              ),
-              const SizedBox(height: DesignConstants.spacingL),
-              SizedBox(
-                width: double.infinity,
-                child: AppButton.primary(
-                  label: l10n.createGoalTitle,
-                  onPressed: () async {
-                    final result = await Navigator.of(context).push<bool>(
-                      MaterialPageRoute(builder: (_) => const CreateGoalFlow()),
-                    );
-                    if (result == true) onRefresh?.call();
-                  },
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
-
-    final isWaiting = progress?.state == GoalProgressState.waitingForBaseline;
-    final isActive = activeGoal.status == GoalStatus.active;
-    final isRetired = activeGoal.status == GoalStatus.retired;
-    final statusMessage = switch (progress?.state) {
-      GoalProgressState.targetMet => l10n.goalJourneyTargetReached,
-      GoalProgressState.maintenanceStable => l10n.goalMaintenanceStable,
-      GoalProgressState.maintenanceDrifting => l10n.goalMaintenanceDrifting,
-      GoalProgressState.waitingForBaseline =>
-        l10n.goalWaitingForBaselineCalloutTitle,
-      _ => l10n.goalJourneyInProgress,
-    };
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        SummaryCard(
-          margin: EdgeInsets.zero,
-          onTap: onHeaderTap,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      activeGoal.title.isNotEmpty
-                          ? activeGoal.title
-                          : _presetLabel(context, activeGoal.preset),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                  _GoalStatusPill(
-                    label: isActive
-                        ? l10n.goalStatusActive
-                        : (isRetired
-                              ? l10n.goalStatusRetired
-                              : l10n.goalStatusSuperseded),
-                    active: isActive,
-                  ),
-                  if (onHeaderTap != null) ...[
-                    const SizedBox(width: DesignConstants.spacingS),
-                    Icon(
-                      LucideIcons.chevron_right,
-                      size: 18,
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
-                    ),
-                  ],
-                ],
-              ),
-              const SizedBox(height: DesignConstants.spacingS),
-              Text(
-                statusMessage,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: theme.colorScheme.onSurface.withValues(alpha: 0.72),
-                ),
-              ),
-              if (activeGoal.reason?.trim().isNotEmpty == true) ...[
-                const SizedBox(height: DesignConstants.spacingS),
-                Text(
-                  '“${activeGoal.reason!.trim()}”',
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    fontStyle: FontStyle.italic,
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.55),
-                  ),
-                ),
-              ],
-            ],
-          ),
-        ),
-        const SizedBox(height: DesignConstants.spacingS),
-        ValueSummaryCard(
-          label: l10n.goalCurrentHeader,
-          value: formatWeight(progress?.currentValue),
-          subtitle: progress?.deltaSinceStart == null
-              ? null
-              : '${progress!.deltaSinceStart! >= 0 ? "+" : ""}${unitService.convertDisplayValue(progress!.deltaSinceStart!, UnitDimension.weight).toStringAsFixed(1)} ${unitService.unitString(UnitDimension.weight)}',
-          valueColor: theme.colorScheme.primary,
-        ),
-        const SizedBox(height: DesignConstants.spacingS),
-        Row(
-          children: [
-            Expanded(
-              child: ValueSummaryCard(
-                label: l10n.goalBaselineHeader,
-                value: formatWeight(progress?.baselineValue),
-                subtitle: progress?.baselineDate == null
-                    ? null
-                    : dateFormat.format(progress!.baselineDate!),
-              ),
-            ),
-            const SizedBox(width: DesignConstants.spacingS),
-            Expanded(
-              child: ValueSummaryCard(
-                label: l10n.goalTargetHeader,
-                value: activeGoal.targetValue == null
-                    ? (activeGoal.isMaintenanceOrRecomp
-                          ? l10n.goalMaintainCorridor
-                          : l10n.goalDirectionalOnly)
-                    : formatWeight(activeGoal.targetValue),
-                subtitle: activeGoal.targetDate == null
-                    ? l10n.goalNoTargetDateShort
-                    : dateFormat.format(activeGoal.targetDate!),
-              ),
-            ),
-          ],
-        ),
-        if (progress != null && !isWaiting) ...[
-          const SizedBox(height: DesignConstants.spacingS),
-          SummaryCard(
-            margin: EdgeInsets.zero,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        l10n.goalProgressSectionTitle,
-                        style: theme.textTheme.labelLarge?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                    Text(
-                      '${(((progress!.progressPercentage ?? (progress!.isInToleranceBand ? 1.0 : 0.0)) * 100).clamp(0.0, 100.0)).round()}%',
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        color: theme.colorScheme.primary,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: DesignConstants.spacingS),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(99),
-                  child: LinearProgressIndicator(
-                    minHeight: 6,
-                    value:
-                        (progress!.progressPercentage ??
-                                (progress!.isInToleranceBand ? 1.0 : 0.0))
-                            .clamp(0.0, 1.0),
-                    backgroundColor: theme.colorScheme.surfaceContainerHighest,
-                  ),
-                ),
-                const SizedBox(height: DesignConstants.spacingS),
-                Text(
-                  progress!.remainingDistance != null
-                      ? l10n.goalRemainingDistanceLabel(
-                          formatWeight(progress!.remainingDistance),
-                        )
-                      : statusMessage,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.62),
-                  ),
-                ),
-              ],
+    final isWaiting = progress?.isWaitingForBaseline == true;
+    final isActive = goal.status == GoalStatus.active;
+    final reached = isActive && progress?.isTargetMet == true;
+    final rate = goal.desiredWeeklyRateKg;
+    final delta = progress?.deltaSinceStart;
+    Widget stat(String label, String value) => Padding(
+      padding: const EdgeInsets.symmetric(vertical: DesignConstants.spacingXS),
+      child: Row(
+        children: [
+          Expanded(child: Text(label)),
+          Flexible(
+            child: Text(
+              value,
+              textAlign: TextAlign.end,
+              style: theme.textTheme.titleSmall,
             ),
           ),
         ],
-        const SizedBox(height: DesignConstants.spacingS),
+      ),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (!isActive)
+          _GoalStatusPill(
+            label: goal.status == GoalStatus.retired
+                ? l10n.goalStatusRetired
+                : l10n.goalStatusSuperseded,
+            active: false,
+          ),
+        if (reached)
+          SummaryCard(
+            margin: EdgeInsets.zero,
+            child: Row(
+              children: [
+                Icon(
+                  LucideIcons.trophy,
+                  size: 36,
+                  color: theme.colorScheme.primary,
+                ),
+                const SizedBox(width: DesignConstants.spacingM),
+                Expanded(
+                  child: Text(
+                    l10n.goalJourneyTargetReached,
+                    style: theme.textTheme.titleLarge,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        if (!isWaiting) ...[
+          if (chartPoints.isEmpty) ...[
+            Text(
+              [
+                l10n.goalCurrentHeader,
+                if (progress?.currentDate != null)
+                  dateFormat.format(progress!.currentDate!),
+              ].join(' · '),
+            ),
+            Text(
+              formatWeight(progress?.currentValue),
+              style: theme.textTheme.displaySmall?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ],
+          if (isActive)
+            Text(
+              [
+                if (delta != null)
+                  '${delta > 0 ? "+" : ""}${formatWeight(delta)}',
+                if (!reached) goalStatusText(context, progress),
+              ].join(' · '),
+              style: theme.textTheme.bodyLarge?.copyWith(
+                color: theme.colorScheme.primary,
+              ),
+            ),
+        ],
+        const SizedBox(height: DesignConstants.spacingL),
         // The first missing measurement is the only action shown in this state.
-        if (isWaiting) ...[
+        if (isWaiting && isActive) ...[
           Container(
             padding: const EdgeInsets.all(DesignConstants.spacingM),
             decoration: BoxDecoration(
@@ -345,7 +173,7 @@ class ActiveGoalDashboardWidget extends StatelessWidget {
         ],
 
         // Visual Chart View
-        if (chartPoints.isNotEmpty) ...[
+        if (!isWaiting && chartPoints.isNotEmpty) ...[
           AppSectionHeader(
             title: l10n.goalWeightHistoryChartTitle,
             padding: EdgeInsets.zero,
@@ -367,6 +195,15 @@ class ActiveGoalDashboardWidget extends StatelessWidget {
                 height: 250,
                 child: MeasurementChartWidget.fromData(
                   dataPoints: chartPoints,
+                  valueDimension: UnitDimension.weight,
+                  idleValueLabel: progress?.currentValue == null
+                      ? null
+                      : formatWeight(progress!.currentValue),
+                  idleDateLabel: progress?.currentDate == null
+                      ? null
+                      : dateFormat.format(progress!.currentDate!),
+                  valueLabelBuilder: (value, unit) =>
+                      '${NumberFormat("0.0", Localizations.localeOf(context).toString()).format(value)} $unit',
                   axisMode: MeasurementChartAxisMode.day,
                   domainDateRange: DateTimeRange(
                     start: activeGoal.startDate,
@@ -402,9 +239,61 @@ class ActiveGoalDashboardWidget extends StatelessWidget {
               return chart;
             },
           ),
+          Wrap(
+            spacing: 16,
+            runSpacing: 6,
+            children: [
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(LucideIcons.minus, color: theme.colorScheme.primary),
+                  Flexible(child: Text(l10n.goalTrendLegend)),
+                ],
+              ),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text('– –  ', style: TextStyle(color: Colors.grey)),
+                  Flexible(child: Text(l10n.goalTargetLegend)),
+                ],
+              ),
+            ],
+          ),
           const SizedBox(height: DesignConstants.spacingL),
         ],
-
+        SummaryCard(
+          margin: EdgeInsets.zero,
+          child: Column(
+            children: [
+              stat(
+                l10n.goalStartLabel,
+                [
+                  formatWeight(progress?.baselineValue),
+                  if (progress?.baselineDate != null)
+                    dateFormat.format(progress!.baselineDate!),
+                ].join(' · '),
+              ),
+              if (rate != null && !goal.isMaintenanceOrRecomp)
+                stat(
+                  l10n.goalWeeklyRateLabel,
+                  '${NumberFormat("0.##", Localizations.localeOf(context).toString()).format(unitService.convertDisplayValue(rate, UnitDimension.weight))} ${unitService.unitString(UnitDimension.weight)} / ${l10n.weekShort}',
+                ),
+              stat(
+                l10n.goalTargetHeader,
+                [
+                  if (goal.isMaintenanceOrRecomp) "± ${goalWeight(context, 1)}",
+                  if (goal.targetValue != null)
+                    formatWeight(goal.targetValue)
+                  else if (!goal.isMaintenanceOrRecomp)
+                    l10n.goalDirectionalOnly,
+                  if (goal.targetDate != null)
+                    dateFormat.format(goal.targetDate!),
+                ].join(' · '),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: DesignConstants.spacingL),
         if (bottomActions != null) ...[bottomActions!],
       ],
     );

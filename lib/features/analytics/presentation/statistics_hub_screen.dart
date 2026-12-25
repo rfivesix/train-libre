@@ -25,6 +25,7 @@ import '../../../widgets/common/summary_card.dart';
 import '../../../widgets/common/global_app_bar.dart';
 import '../../sleep/presentation/day/sleep_day_overview_page.dart';
 import '../../steps/presentation/steps_module_screen.dart';
+import 'any_chart_screen.dart';
 import 'body_nutrition_correlation_screen.dart';
 import 'consistency_tracker_screen.dart';
 import 'muscle_group_analytics_screen.dart';
@@ -40,6 +41,7 @@ import '../../../util/timeframe_label_formatter.dart';
 
 // Standalone widget imports
 import 'widgets/analytics_card_base.dart';
+import 'widgets/any_chart_section_card.dart';
 import 'widgets/statistics_overview_card.dart';
 import 'widgets/body_metrics_section_card.dart';
 import 'widgets/consistency_section_card.dart';
@@ -262,6 +264,7 @@ class _StatisticsHubScreenView extends StatelessWidget {
   }
 
   String _categoryTitle(String id, AppLocalizations l10n) => switch (id) {
+    'explore' => l10n.anyChartCategoryExplore,
     'activity' => l10n.statisticsActivityCategory,
     'recovery' => l10n.sectionRecovery,
     'body' => l10n.statisticsSectionBody,
@@ -279,6 +282,7 @@ class _StatisticsHubScreenView extends StatelessWidget {
 
     if (showAllData) {
       for (final category in const [
+        'explore',
         'activity',
         'recovery',
         'body',
@@ -346,6 +350,8 @@ class _StatisticsHubScreenView extends StatelessWidget {
     StatisticsHubCardId card,
   ) {
     switch (card) {
+      case StatisticsHubCardId.anyChart:
+        return _buildAnyChartSection(context, viewModel, l10n);
       case StatisticsHubCardId.steps:
         return _buildStepsCard(context, viewModel, l10n);
       case StatisticsHubCardId.sleep:
@@ -810,6 +816,38 @@ class _StatisticsHubScreenView extends StatelessWidget {
         initialBlock: TimeframeBlock.threeMonths,
       ),
       chipText: l10n.analyticsLastWeeks(8),
+    );
+  }
+
+  Widget _buildAnyChartSection(
+    BuildContext context,
+    StatisticsHubViewModel viewModel,
+    AppLocalizations l10n,
+  ) {
+    return MorphSourceScope(
+      builder: (context, setHidden) => Builder(
+        builder: (cardCtx) => AnyChartSectionCard(
+          refreshToken: overviewRefreshToken,
+          rangeLabel: l10n.statisticsOverview30Days,
+          onTap: () {
+            Navigator.of(context).push(
+              CardMorphRoute(
+                sourceContext: cardCtx,
+                sourceBuilder: (_) => AnyChartSectionCard(
+                  rangeLabel: l10n.statisticsOverview30Days,
+                  onTap: () {},
+                ),
+                onSourceVisibilityChanged: setHidden,
+                builder: (_) => AnyChartScreen(
+                  initialBlock: TimeframeBlock.month,
+                  initialAnchorDate: viewModel.anchorDate,
+                  initialIsRolling: true,
+                ),
+              ),
+            );
+          },
+        ),
+      ),
     );
   }
 

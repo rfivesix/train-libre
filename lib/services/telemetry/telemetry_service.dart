@@ -187,6 +187,7 @@ abstract class ScreenName {
   static const String consistencyTracker = 'consistency_tracker';
   static const String bodyNutritionCorrelation = 'body_nutrition_correlation';
   static const String recoveryTracker = 'recovery_tracker';
+  static const String anyChart = 'any_chart';
 
   // Training Plans
   static const String trainingPlanHub = 'training_plan_hub';

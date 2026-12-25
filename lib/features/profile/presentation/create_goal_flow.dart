@@ -35,6 +35,7 @@ class _CreateGoalFlowState extends State<CreateGoalFlow> {
 
   final GoalFlowState _state = GoalFlowState();
 
+  (bool, bool)? _direction;
   int _currentStep = 0;
   static const int _totalSteps = 6;
 
@@ -71,6 +72,13 @@ class _CreateGoalFlowState extends State<CreateGoalFlow> {
     final l10n = AppLocalizations.of(context)!;
 
     if (_currentStep == 0) {
+      final direction = (_state.isLosing, _state.isGaining);
+      if (_direction != direction) {
+        _state.targetWeightController.clear();
+        _state.targetDate = null;
+        _state.selectedDurationPreset = 'custom';
+        _direction = direction;
+      }
       _state.validatePresetStep(l10n);
     } else if (_currentStep == 1) {
       final error = _state.validateBaselineStep(unitService, l10n);
@@ -130,95 +138,103 @@ class _CreateGoalFlowState extends State<CreateGoalFlow> {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
 
-    return Scaffold(
-      appBar: GlobalAppBar(
-        title: l10n.createGoalTitle,
-        leading: IconButton(
-          tooltip: l10n.backLabel,
-          icon: const Icon(LucideIcons.arrow_left),
-          onPressed: _previousStep,
+    return PopScope(
+      canPop: _currentStep == 0 || _state.isSaving,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && !_state.isSaving) _previousStep();
+      },
+      child: Scaffold(
+        appBar: GlobalAppBar(
+          title: l10n.createGoalTitle,
+          leading: IconButton(
+            tooltip: l10n.backLabel,
+            icon: const Icon(LucideIcons.arrow_left),
+            onPressed: _previousStep,
+          ),
         ),
-      ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                DesignConstants.spacingL,
-                DesignConstants.spacingS,
-                DesignConstants.spacingL,
-                0,
-              ),
-              child: Row(
-                children: [
-                  Text(
-                    l10n.goalStepProgress(_currentStep + 1, _totalSteps),
-                    style: theme.textTheme.labelMedium?.copyWith(
-                      color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
-                      fontWeight: FontWeight.w600,
+        body: SafeArea(
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  DesignConstants.spacingL,
+                  DesignConstants.spacingS,
+                  DesignConstants.spacingL,
+                  0,
+                ),
+                child: Row(
+                  children: [
+                    Text(
+                      l10n.goalStepProgress(_currentStep + 1, _totalSteps),
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        color: theme.colorScheme.onSurface.withValues(
+                          alpha: 0.6,
+                        ),
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: DesignConstants.spacingM),
-                  Expanded(
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(99),
-                      child: LinearProgressIndicator(
-                        minHeight: 6,
-                        value: (_currentStep + 1) / _totalSteps,
-                        color: theme.colorScheme.primary,
-                        backgroundColor: theme.colorScheme.primary.withValues(
-                          alpha: 0.18,
+                    const SizedBox(width: DesignConstants.spacingM),
+                    Expanded(
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(99),
+                        child: LinearProgressIndicator(
+                          minHeight: 6,
+                          value: (_currentStep + 1) / _totalSteps,
+                          color: theme.colorScheme.primary,
+                          backgroundColor: theme.colorScheme.primary.withValues(
+                            alpha: 0.18,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                ],
-              ),
-            ),
-            Expanded(
-              child: PageStorage(
-                bucket: PageStorageBucket(),
-                child: SingleChildScrollView(
-                  key: ValueKey('goal_flow_step_$_currentStep'),
-                  padding: const EdgeInsets.symmetric(
-                    vertical: DesignConstants.spacingM,
-                  ),
-                  child: _buildCurrentStepContent(context),
+                  ],
                 ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(DesignConstants.spacingL),
-              child: Row(
-                children: [
-                  if (_currentStep > 0)
+              Expanded(
+                child: PageStorage(
+                  bucket: PageStorageBucket(),
+                  child: SingleChildScrollView(
+                    key: ValueKey('goal_flow_step_$_currentStep'),
+                    padding: const EdgeInsets.symmetric(
+                      vertical: DesignConstants.spacingM,
+                    ),
+                    child: _buildCurrentStepContent(context),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(DesignConstants.spacingL),
+                child: Row(
+                  children: [
+                    if (_currentStep > 0)
+                      Expanded(
+                        child: AppButton.secondary(
+                          label: l10n.back,
+                          onPressed: _previousStep,
+                        ),
+                      ),
+                    if (_currentStep > 0)
+                      const SizedBox(width: DesignConstants.spacingM),
                     Expanded(
-                      child: AppButton.secondary(
-                        label: l10n.back,
-                        onPressed: _previousStep,
+                      flex: 2,
+                      child: AppButton.primary(
+                        label: _currentStep == _totalSteps - 1
+                            ? (_state.isSaving
+                                  ? l10n.saving
+                                  : l10n.goalConfirmCreateButton)
+                            : l10n.continueButton,
+                        onPressed: _state.isSaving
+                            ? null
+                            : (_currentStep == _totalSteps - 1
+                                  ? _submitGoal
+                                  : _nextStep),
                       ),
                     ),
-                  if (_currentStep > 0)
-                    const SizedBox(width: DesignConstants.spacingM),
-                  Expanded(
-                    flex: 2,
-                    child: AppButton.primary(
-                      label: _currentStep == _totalSteps - 1
-                          ? (_state.isSaving
-                                ? l10n.saving
-                                : l10n.goalConfirmCreateButton)
-                          : l10n.continueButton,
-                      onPressed: _state.isSaving
-                          ? null
-                          : (_currentStep == _totalSteps - 1
-                                ? _submitGoal
-                                : _nextStep),
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

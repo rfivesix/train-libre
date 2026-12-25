@@ -594,6 +594,8 @@ class _MeasurementChartWidgetState extends State<MeasurementChartWidget> {
                   rightTitles: AxisTitles(
                     sideTitles: SideTitles(
                       showTitles: true,
+                      minIncluded: widget.trajectoryStart == null,
+                      maxIncluded: widget.trajectoryStart == null,
                       reservedSize: widget.edgeToEdge ? 40 : 56,
                       getTitlesWidget: (value, meta) {
                         final textWidget = Text(

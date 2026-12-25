@@ -10,6 +10,23 @@ class AppLocalizationsSv extends AppLocalizations {
   AppLocalizationsSv([String locale = 'sv']) : super(locale);
 
   @override
+  String goalDistanceToTarget(String distance, String target) {
+    return '$distance kvar till $target';
+  }
+
+  @override
+  String get goalTrendLegend => 'Vikttrend';
+
+  @override
+  String get goalTargetLegend => 'Mållinje';
+
+  @override
+  String get goalNewAction => 'Nytt mål';
+
+  @override
+  String get goalPrevious => 'Tidigare mål';
+
+  @override
   String get suppRemovedItems => 'Borttagna kosttillskott';
 
   @override
@@ -10915,4 +10932,380 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get feedbackReportDirectAlreadySent => 'Rapport skickad';
+
+  @override
+  String get anyChartTitle => 'Any-Chart';
+
+  @override
+  String get anyChartCategoryExplore => 'Utforska';
+
+  @override
+  String get anyChartEmptyStateHint =>
+      'Logga data för de valda mätvärdena för att jämföra dem här.';
+
+  @override
+  String get anyChartAddSecondMetric => 'Lägg till 2:a mätvärde';
+
+  @override
+  String get anyChartRemoveSecondMetric => 'Visa endast 1 mätvärde';
+
+  @override
+  String get anyChartSwapMetrics => 'Byt plats på mätvärden';
+
+  @override
+  String get anyChartPrimaryMetric => 'Mätvärde 1';
+
+  @override
+  String get anyChartSecondaryMetric => 'Mätvärde 2';
+
+  @override
+  String get anyChartSelectMetricTitle => 'Välj mätvärde';
+
+  @override
+  String get anyChartSearchMetricsHint => 'Sök mätvärden...';
+
+  @override
+  String get anyChartCategoryAll => 'Alla';
+
+  @override
+  String get anyChartCategorySleep => 'Sömn';
+
+  @override
+  String get anyChartCategoryPulse => 'Puls & HRV';
+
+  @override
+  String get anyChartCategoryNutrition => 'Kost';
+
+  @override
+  String get anyChartCategoryBody => 'Kropp';
+
+  @override
+  String get anyChartCategoryActivity => 'Aktivitet';
+
+  @override
+  String get anyChartCategoryTraining => 'Träning';
+
+  @override
+  String get anyChartCategoryWellbeing => 'Välbefinnande';
+
+  @override
+  String get anyChartCategorySupplements => 'Kosttillskott';
+
+  @override
+  String get anyChartCategoryMicronutrients => 'Mikronäringsämnen';
+
+  @override
+  String get anyChartOnlyWithData => 'Endast med data';
+
+  @override
+  String get anyChartNoMatchingMetrics => 'Inga matchande mätvärden hittades.';
+
+  @override
+  String get anyChartProfilesTitle => 'Profiler';
+
+  @override
+  String anyChartProfileDefaultName(int number) {
+    return 'Profil $number';
+  }
+
+  @override
+  String get anyChartPresetRecovery => 'Återhämtning';
+
+  @override
+  String get anyChartPresetBodyNutrition => 'Kropp & Kost';
+
+  @override
+  String get anyChartPresetActivitySleep => 'Aktivitet & Sömn';
+
+  @override
+  String get anyChartNewProfile => 'Ny profil';
+
+  @override
+  String get anyChartRenameProfile => 'Byt namn på profil';
+
+  @override
+  String get anyChartDeleteProfile => 'Ta bort profil';
+
+  @override
+  String get anyChartProfileNameHint => 'Profilnamn';
+
+  @override
+  String get anyChartResetProfiles => 'Återställ standardprofiler';
+
+  @override
+  String get anyChartOptionsTitle => 'Diagramalternativ';
+
+  @override
+  String get anyChartModeLabel => 'Diagramtyp';
+
+  @override
+  String get anyChartModeAuto => 'Auto';
+
+  @override
+  String get anyChartModeLine => 'Linje';
+
+  @override
+  String get anyChartModeBar => 'Staplar';
+
+  @override
+  String get anyChartModeScatter => 'Korrelation';
+
+  @override
+  String get anyChartSeriesStyleLabel => 'Visning per mätvärde';
+
+  @override
+  String get anyChartStyleArea => 'Yta';
+
+  @override
+  String get anyChartSmoothingTitle => 'Jämna ut trend';
+
+  @override
+  String get anyChartSmoothingSubtitle =>
+      '7-dagars glidande medelvärde eller EWMA-trend';
+
+  @override
+  String get anyChartShowPointsTitle => 'Visa datapunkter';
+
+  @override
+  String get anyChartLagTitle => 'Förskjut 2:a mätvärde';
+
+  @override
+  String anyChartLagSubtitle(String offset) {
+    return 'Jämför dag T för mätvärde 1 med dag T$offset för mätvärde 2';
+  }
+
+  @override
+  String anyChartLagChip(String offset) {
+    return 'Förskjutning ${offset}d';
+  }
+
+  @override
+  String get anyChartSmoothedChip => 'Utjämnad';
+
+  @override
+  String get anyChartCorrelationSection => 'Samband';
+
+  @override
+  String get anyChartSummarySection => 'Sammanfattning';
+
+  @override
+  String anyChartOverlapDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count överlappande dagar',
+      one: '1 överlappande dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get anyChartCorrelationInsufficient =>
+      'Minst 7 överlappande dagar krävs för att bedöma ett samband.';
+
+  @override
+  String get anyChartCorrelationStrongPositive => 'Starkt positivt samband';
+
+  @override
+  String get anyChartCorrelationModeratePositive => 'Måttligt positivt samband';
+
+  @override
+  String get anyChartCorrelationWeakPositive => 'Svagt positivt samband';
+
+  @override
+  String get anyChartCorrelationNeutral => 'Inget tydligt samband';
+
+  @override
+  String get anyChartCorrelationWeakNegative => 'Svagt negativt samband';
+
+  @override
+  String get anyChartCorrelationModerateNegative => 'Måttligt negativt samband';
+
+  @override
+  String get anyChartCorrelationStrongNegative => 'Starkt negativt samband';
+
+  @override
+  String anyChartSplitInsight(
+    String threshold,
+    String metricA,
+    String highValue,
+    String lowValue,
+  ) {
+    return 'Dagar ≥ $threshold ($metricA): snitt $highValue mot $lowValue under';
+  }
+
+  @override
+  String anyChartIncompleteDaysExcluded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ofullständiga kostdagar exkluderade',
+      one: '1 ofullständig kostdag exkluderad',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get anyChartAvgLabel => 'Genomsnitt';
+
+  @override
+  String get anyChartLatestLabel => 'Senaste';
+
+  @override
+  String get anyChartRangeLabel => 'Min – Max';
+
+  @override
+  String get anyChartTrackedDaysLabel => 'Loggade dagar';
+
+  @override
+  String get anyChartScatterNeedsTwoMetrics =>
+      'Välj ett andra mätvärde för att visa korrelationsdiagrammet.';
+
+  @override
+  String get anyChartScatterInsufficientPoints =>
+      'Minst 2 överlappande dagar krävs för spridningsdiagrammet.';
+
+  @override
+  String get anyChartMetricSleepScore => 'Sömnpoäng';
+
+  @override
+  String get anyChartMetricSleepDuration => 'Sömntid';
+
+  @override
+  String get anyChartMetricSleepEfficiency => 'Sömneffektivitet';
+
+  @override
+  String get anyChartMetricSleepRegularity => 'Sömnregelbundenhet';
+
+  @override
+  String get anyChartMetricSleepDeep => 'Djupsömn';
+
+  @override
+  String get anyChartMetricSleepRem => 'REM-sömn';
+
+  @override
+  String get anyChartMetricSleepLight => 'Lätt sömn';
+
+  @override
+  String get anyChartMetricSleepAwake => 'Vaken tid (sömn)';
+
+  @override
+  String get anyChartMetricSleepInterruptions => 'Sömnavbrott';
+
+  @override
+  String get anyChartMetricSleepRestingHr => 'Vilopuls (sömn)';
+
+  @override
+  String get anyChartMetricPulseResting => 'Vilopuls';
+
+  @override
+  String get anyChartMetricPulseAvg => 'Medelpuls';
+
+  @override
+  String get anyChartMetricPulseMin => 'Lägsta puls';
+
+  @override
+  String get anyChartMetricPulseMax => 'Maxpuls';
+
+  @override
+  String get anyChartMetricPulseHrv => 'HRV (SDNN)';
+
+  @override
+  String get anyChartMetricCalories => 'Kalorier';
+
+  @override
+  String get anyChartMetricProtein => 'Protein';
+
+  @override
+  String get anyChartMetricCarbs => 'Kolhydrater';
+
+  @override
+  String get anyChartMetricFat => 'Fett';
+
+  @override
+  String get anyChartMetricWater => 'Vätska';
+
+  @override
+  String get anyChartMetricCaffeine => 'Koffein';
+
+  @override
+  String get anyChartMetricSugar => 'Socker';
+
+  @override
+  String get anyChartMetricFiber => 'Fiber';
+
+  @override
+  String get anyChartMetricSalt => 'Salt';
+
+  @override
+  String get anyChartMetricCalorieDelta => 'Kalorier mot mål';
+
+  @override
+  String get anyChartMetricWeight => 'Kroppsvikt';
+
+  @override
+  String get anyChartMetricWeightTrend => 'Vikttrend';
+
+  @override
+  String get anyChartMetricBodyFat => 'Kroppsfett';
+
+  @override
+  String get anyChartMetricSteps => 'Steg';
+
+  @override
+  String get anyChartMetricCardioDuration => 'Konditionstid';
+
+  @override
+  String get anyChartMetricCardioDistance => 'Konditionsdistans';
+
+  @override
+  String get anyChartMetricCardioCalories => 'Konditionskalorier';
+
+  @override
+  String get anyChartMetricTrainingVolume => 'Träningsvolym';
+
+  @override
+  String get anyChartMetricTrainingSets => 'Slutförda set';
+
+  @override
+  String get anyChartMetricTrainingReps => 'Totala repetitioner';
+
+  @override
+  String get anyChartMetricTrainingDuration => 'Träningstid';
+
+  @override
+  String get anyChartMetricTrainingWorkouts => 'Träningspass';
+
+  @override
+  String get anyChartMetricTrainingRpe => 'Snitt-RPE';
+
+  @override
+  String get anyChartMetricTrainingRir => 'Snitt-RIR';
+
+  @override
+  String get anyChartMetricTrainingMaxE1rm => 'Högsta dags-e1RM';
+
+  @override
+  String get anyChartMetricWellbeingEnergy => 'Energinivå';
+
+  @override
+  String get anyChartMetricWellbeingSleep => 'Utviladhet';
+
+  @override
+  String get anyChartMetricWellbeingHunger => 'Hunger';
+
+  @override
+  String get anyChartMetricWellbeingSatiety => 'Mättnad';
+
+  @override
+  String get anyChartMetricWellbeingComplaints => 'Besvär';
+
+  @override
+  String get anyChartMetricWellbeingSeverity => 'Besvärsgrad';
+
+  @override
+  String get anyChartMetricWellbeingBowel => 'Tarmtömning';
+
+  @override
+  String get anyChartMetricSupplementsLogs => 'Tillskottsintag';
 }

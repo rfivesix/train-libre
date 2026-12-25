@@ -83,7 +83,7 @@ class GoalReviewStep extends StatelessWidget {
                         context,
                         l10n.goalTargetHeader,
                         isMaintain
-                            ? '${formatWeight(baseline)} (± 1.0 $unit)'
+                            ? '${formatWeight(baseline)} (± ${unitService.convertDisplayValue(1, UnitDimension.weight).toStringAsFixed(1)} $unit)'
                             : formatWeight(target),
                         alignEnd: true,
                       ),
@@ -96,7 +96,7 @@ class GoalReviewStep extends StatelessWidget {
                   label: l10n.goalWeeklyRateLabel,
                   value: isMaintain
                       ? '0.00 $unit / ${l10n.weekShort} (${l10n.goalPresetMaintainWeight})'
-                      : '${state.weeklyRateKg.toStringAsFixed(2)} $unit / ${l10n.weekShort}',
+                      : '${unitService.convertDisplayValue(state.weeklyRateKg, UnitDimension.weight).toStringAsFixed(2)} $unit / ${l10n.weekShort}',
                 ),
                 const SizedBox(height: DesignConstants.spacingM),
                 _buildReviewRow(
@@ -110,6 +110,11 @@ class GoalReviewStep extends StatelessWidget {
             ),
           ),
           const SizedBox(height: DesignConstants.spacingM),
+          if (state.reasonController.text.trim().isNotEmpty) ...[
+            Text(l10n.notesLabel, style: theme.textTheme.titleSmall),
+            Text(state.reasonController.text.trim()),
+            const SizedBox(height: DesignConstants.spacingM),
+          ],
           SummaryCard(
             margin: EdgeInsets.zero,
             child: PlatformAdaptiveSwitchListTile(

@@ -232,7 +232,7 @@ void main() {
       );
       expect(find.text('Deine Ernährungsziele'), findsOneWidget);
 
-      // Goal steps (Preset, Target, Pace, Motivation) were skipped
+      // Goal steps (Preset, Target, Pace, Notes) were skipped
       expect(find.text('Was möchtest du erreichen?'), findsNothing);
       expect(find.byKey(const Key('goal_duration_dropdown')), findsNothing);
 
@@ -250,7 +250,7 @@ void main() {
   );
 
   testWidgets(
-    'Goal decision "Jetzt einrichten" walks through Preset, Target, Pace, Motivation to Review',
+    'Goal decision "Jetzt einrichten" walks through Preset, Target, Pace, Notes to Review',
     (WidgetTester tester) async {
       await tester.pumpWidget(
         _buildOnboardingTestApp(
@@ -302,10 +302,10 @@ void main() {
       expect(find.text('Tempo & Zieldatum planen'), findsOneWidget);
       expect(find.text('Geplante Wochenrate'), findsOneWidget);
 
-      // Advance to Page 10: Motivation
+      // Advance to Page 10: Notes
       await tester.tap(nextButton);
       await tester.pumpAndSettle();
-      expect(find.text('Warum ist dir das wichtig?'), findsOneWidget);
+      expect(find.text('Notizen (optional)'), findsOneWidget);
       expect(find.byKey(const ValueKey('reason_text_field')), findsOneWidget);
 
       // Advance to Page 11: Nutrition Review

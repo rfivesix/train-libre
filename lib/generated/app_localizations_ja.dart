@@ -10,6 +10,23 @@ class AppLocalizationsJa extends AppLocalizations {
   AppLocalizationsJa([String locale = 'ja']) : super(locale);
 
   @override
+  String goalDistanceToTarget(String distance, String target) {
+    return '目標 $target まであと $distance';
+  }
+
+  @override
+  String get goalTrendLegend => '体重の推移';
+
+  @override
+  String get goalTargetLegend => '目標ライン';
+
+  @override
+  String get goalNewAction => '新しい目標';
+
+  @override
+  String get goalPrevious => '過去の目標';
+
+  @override
   String get suppRemovedItems => '削除したサプリメント';
 
   @override
@@ -10489,4 +10506,364 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get feedbackReportDirectAlreadySent => 'レポート送信済み';
+
+  @override
+  String get anyChartTitle => 'Any-Chart';
+
+  @override
+  String get anyChartCategoryExplore => '分析・比較';
+
+  @override
+  String get anyChartEmptyStateHint => '選択した指標のデータを記録すると、ここで比較できます。';
+
+  @override
+  String get anyChartAddSecondMetric => '2つ目の指標を追加';
+
+  @override
+  String get anyChartRemoveSecondMetric => '1つの指標のみ表示';
+
+  @override
+  String get anyChartSwapMetrics => '指標を入れ替える';
+
+  @override
+  String get anyChartPrimaryMetric => '指標 1';
+
+  @override
+  String get anyChartSecondaryMetric => '指標 2';
+
+  @override
+  String get anyChartSelectMetricTitle => '指標を選択';
+
+  @override
+  String get anyChartSearchMetricsHint => '指標を検索...';
+
+  @override
+  String get anyChartCategoryAll => 'すべて';
+
+  @override
+  String get anyChartCategorySleep => '睡眠';
+
+  @override
+  String get anyChartCategoryPulse => '心拍・HRV';
+
+  @override
+  String get anyChartCategoryNutrition => '栄養';
+
+  @override
+  String get anyChartCategoryBody => '身体';
+
+  @override
+  String get anyChartCategoryActivity => 'アクティビティ';
+
+  @override
+  String get anyChartCategoryTraining => 'トレーニング';
+
+  @override
+  String get anyChartCategoryWellbeing => '体調';
+
+  @override
+  String get anyChartCategorySupplements => 'サプリメント';
+
+  @override
+  String get anyChartCategoryMicronutrients => '微量栄養素';
+
+  @override
+  String get anyChartOnlyWithData => 'データありのみ';
+
+  @override
+  String get anyChartNoMatchingMetrics => '一致する指標が見つかりません。';
+
+  @override
+  String get anyChartProfilesTitle => 'プロファイル';
+
+  @override
+  String anyChartProfileDefaultName(int number) {
+    return 'プロファイル $number';
+  }
+
+  @override
+  String get anyChartPresetRecovery => '回復';
+
+  @override
+  String get anyChartPresetBodyNutrition => '身体と栄養';
+
+  @override
+  String get anyChartPresetActivitySleep => '活動と睡眠';
+
+  @override
+  String get anyChartNewProfile => '新しいプロファイル';
+
+  @override
+  String get anyChartRenameProfile => 'プロファイル名を変更';
+
+  @override
+  String get anyChartDeleteProfile => 'プロファイルを削除';
+
+  @override
+  String get anyChartProfileNameHint => 'プロファイル名';
+
+  @override
+  String get anyChartResetProfiles => '初期プロファイルを復元';
+
+  @override
+  String get anyChartOptionsTitle => 'チャート設定';
+
+  @override
+  String get anyChartModeLabel => 'チャートタイプ';
+
+  @override
+  String get anyChartModeAuto => '自動';
+
+  @override
+  String get anyChartModeLine => '折れ線';
+
+  @override
+  String get anyChartModeBar => '棒';
+
+  @override
+  String get anyChartModeScatter => '相関図';
+
+  @override
+  String get anyChartSeriesStyleLabel => '系列の表示形式';
+
+  @override
+  String get anyChartStyleArea => '面';
+
+  @override
+  String get anyChartSmoothingTitle => 'トレンドを平滑化';
+
+  @override
+  String get anyChartSmoothingSubtitle => '7日移動平均またはEWMAトレンド';
+
+  @override
+  String get anyChartShowPointsTitle => 'データ点を表示';
+
+  @override
+  String get anyChartLagTitle => '指標2の日数シフト';
+
+  @override
+  String anyChartLagSubtitle(String offset) {
+    return '指標1のT日目と指標2のT$offset日目を比較します';
+  }
+
+  @override
+  String anyChartLagChip(String offset) {
+    return 'シフト $offset日';
+  }
+
+  @override
+  String get anyChartSmoothedChip => '平滑化';
+
+  @override
+  String get anyChartCorrelationSection => '相関関係';
+
+  @override
+  String get anyChartSummarySection => 'サマリー';
+
+  @override
+  String anyChartOverlapDays(int count) {
+    return '共通データ $count日';
+  }
+
+  @override
+  String get anyChartCorrelationInsufficient => '相関を評価するには少なくとも7日分の共通データが必要です。';
+
+  @override
+  String get anyChartCorrelationStrongPositive => '強い正の相関';
+
+  @override
+  String get anyChartCorrelationModeratePositive => '中程度の正の相関';
+
+  @override
+  String get anyChartCorrelationWeakPositive => '弱い正の相関';
+
+  @override
+  String get anyChartCorrelationNeutral => '明確な相関なし';
+
+  @override
+  String get anyChartCorrelationWeakNegative => '弱い負の相関';
+
+  @override
+  String get anyChartCorrelationModerateNegative => '中程度の負の相関';
+
+  @override
+  String get anyChartCorrelationStrongNegative => '強い負の相関';
+
+  @override
+  String anyChartSplitInsight(
+    String threshold,
+    String metricA,
+    String highValue,
+    String lowValue,
+  ) {
+    return '$metricAが$threshold以上の日: 平均 $highValue（未満: $lowValue）';
+  }
+
+  @override
+  String anyChartIncompleteDaysExcluded(int count) {
+    return '不完全な食事記録 $count日を除外';
+  }
+
+  @override
+  String get anyChartAvgLabel => '平均';
+
+  @override
+  String get anyChartLatestLabel => '最新';
+
+  @override
+  String get anyChartRangeLabel => '最小 – 最大';
+
+  @override
+  String get anyChartTrackedDaysLabel => '記録日数';
+
+  @override
+  String get anyChartScatterNeedsTwoMetrics => '相関図を表示するには2つ目の指標を選択してください。';
+
+  @override
+  String get anyChartScatterInsufficientPoints =>
+      '相関図の表示には少なくとも2日分の共通データが必要です。';
+
+  @override
+  String get anyChartMetricSleepScore => '睡眠スコア';
+
+  @override
+  String get anyChartMetricSleepDuration => '睡眠時間';
+
+  @override
+  String get anyChartMetricSleepEfficiency => '睡眠効率';
+
+  @override
+  String get anyChartMetricSleepRegularity => '睡眠規則性';
+
+  @override
+  String get anyChartMetricSleepDeep => '深い睡眠';
+
+  @override
+  String get anyChartMetricSleepRem => 'レム睡眠';
+
+  @override
+  String get anyChartMetricSleepLight => '浅い睡眠';
+
+  @override
+  String get anyChartMetricSleepAwake => '中途覚醒時間';
+
+  @override
+  String get anyChartMetricSleepInterruptions => '睡眠の中断回数';
+
+  @override
+  String get anyChartMetricSleepRestingHr => '睡眠時安静心拍数';
+
+  @override
+  String get anyChartMetricPulseResting => '安静時心拍数';
+
+  @override
+  String get anyChartMetricPulseAvg => '平均心拍数';
+
+  @override
+  String get anyChartMetricPulseMin => '最小心拍数';
+
+  @override
+  String get anyChartMetricPulseMax => '最大心拍数';
+
+  @override
+  String get anyChartMetricPulseHrv => 'HRV (SDNN)';
+
+  @override
+  String get anyChartMetricCalories => 'カロリー';
+
+  @override
+  String get anyChartMetricProtein => 'タンパク質';
+
+  @override
+  String get anyChartMetricCarbs => '炭水化物';
+
+  @override
+  String get anyChartMetricFat => '脂質';
+
+  @override
+  String get anyChartMetricWater => '水分摂取';
+
+  @override
+  String get anyChartMetricCaffeine => 'カフェイン';
+
+  @override
+  String get anyChartMetricSugar => '糖類';
+
+  @override
+  String get anyChartMetricFiber => '食物繊維';
+
+  @override
+  String get anyChartMetricSalt => '食塩';
+
+  @override
+  String get anyChartMetricCalorieDelta => '目標カロリー差';
+
+  @override
+  String get anyChartMetricWeight => '体重';
+
+  @override
+  String get anyChartMetricWeightTrend => '体重トレンド';
+
+  @override
+  String get anyChartMetricBodyFat => '体脂肪率';
+
+  @override
+  String get anyChartMetricSteps => '歩数';
+
+  @override
+  String get anyChartMetricCardioDuration => '有酸素時間';
+
+  @override
+  String get anyChartMetricCardioDistance => '有酸素距離';
+
+  @override
+  String get anyChartMetricCardioCalories => '有酸素消費カロリー';
+
+  @override
+  String get anyChartMetricTrainingVolume => 'トレーニング量';
+
+  @override
+  String get anyChartMetricTrainingSets => '完了セット数';
+
+  @override
+  String get anyChartMetricTrainingReps => '総レップ数';
+
+  @override
+  String get anyChartMetricTrainingDuration => 'ワークアウト時間';
+
+  @override
+  String get anyChartMetricTrainingWorkouts => 'ワークアウト回数';
+
+  @override
+  String get anyChartMetricTrainingRpe => '平均RPE';
+
+  @override
+  String get anyChartMetricTrainingRir => '平均RIR';
+
+  @override
+  String get anyChartMetricTrainingMaxE1rm => '日別最大推定1RM';
+
+  @override
+  String get anyChartMetricWellbeingEnergy => 'エネルギー';
+
+  @override
+  String get anyChartMetricWellbeingSleep => '熟睡感';
+
+  @override
+  String get anyChartMetricWellbeingHunger => '空腹感';
+
+  @override
+  String get anyChartMetricWellbeingSatiety => '満腹感';
+
+  @override
+  String get anyChartMetricWellbeingComplaints => '不調・症状';
+
+  @override
+  String get anyChartMetricWellbeingSeverity => '症状の強さ';
+
+  @override
+  String get anyChartMetricWellbeingBowel => '排便回数';
+
+  @override
+  String get anyChartMetricSupplementsLogs => 'サプリ摂取回数';
 }

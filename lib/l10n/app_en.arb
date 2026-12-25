@@ -1,4 +1,19 @@
 {
+  "goalDistanceToTarget": "{distance} to go to {target}",
+  "goalTrendLegend": "Weight trend",
+  "goalTargetLegend": "Target line",
+  "goalNewAction": "New goal",
+  "goalPrevious": "Previous goals",
+  "@goalDistanceToTarget": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
   "suppRemovedItems": "Removed supplements",
   "suppRemove": "Remove from My Supplements",
   "suppRemoved": "Removed from My Supplements",
@@ -4927,5 +4942,170 @@
   "aiFailureProviderUnsupportedImage": "The selected AI provider does not support photo analysis. Describe the meal in text or choose another provider.",
   "developerInternalDeviceTitle": "Internal test device",
   "developerInternalDeviceSubtitle": "Mark all telemetry events from this device as internal so they can be filtered out in analytics.",
-  "feedbackReportDirectAlreadySent": "Report sent"
+  "feedbackReportDirectAlreadySent": "Report sent",
+  "anyChartTitle": "Any-Chart",
+  "anyChartCategoryExplore": "Explore",
+  "anyChartEmptyStateHint": "Track data for the selected metrics to compare them here.",
+  "anyChartAddSecondMetric": "Add 2nd metric",
+  "anyChartRemoveSecondMetric": "Single metric only",
+  "anyChartSwapMetrics": "Swap metrics",
+  "anyChartPrimaryMetric": "Metric 1",
+  "anyChartSecondaryMetric": "Metric 2",
+  "anyChartSelectMetricTitle": "Select metric",
+  "anyChartSearchMetricsHint": "Search metrics...",
+  "anyChartCategoryAll": "All",
+  "anyChartCategorySleep": "Sleep",
+  "anyChartCategoryPulse": "Pulse & HRV",
+  "anyChartCategoryNutrition": "Nutrition",
+  "anyChartCategoryBody": "Body",
+  "anyChartCategoryActivity": "Activity",
+  "anyChartCategoryTraining": "Training",
+  "anyChartCategoryWellbeing": "Wellbeing",
+  "anyChartCategorySupplements": "Supplements",
+  "anyChartCategoryMicronutrients": "Micronutrients",
+  "anyChartOnlyWithData": "With data only",
+  "anyChartNoMatchingMetrics": "No matching metrics found.",
+  "anyChartProfilesTitle": "Profiles",
+  "anyChartProfileDefaultName": "Profile {number}",
+  "@anyChartProfileDefaultName": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "anyChartPresetRecovery": "Recovery",
+  "anyChartPresetBodyNutrition": "Body & Nutrition",
+  "anyChartPresetActivitySleep": "Activity & Sleep",
+  "anyChartNewProfile": "New profile",
+  "anyChartRenameProfile": "Rename profile",
+  "anyChartDeleteProfile": "Delete profile",
+  "anyChartProfileNameHint": "Profile name",
+  "anyChartResetProfiles": "Reset starter profiles",
+  "anyChartOptionsTitle": "Chart options",
+  "anyChartModeLabel": "Chart type",
+  "anyChartModeAuto": "Auto",
+  "anyChartModeLine": "Line",
+  "anyChartModeBar": "Bars",
+  "anyChartModeScatter": "Scatter",
+  "anyChartSeriesStyleLabel": "Series display",
+  "anyChartStyleArea": "Area",
+  "anyChartSmoothingTitle": "Smooth trend",
+  "anyChartSmoothingSubtitle": "7-day moving average or EWMA trend",
+  "anyChartShowPointsTitle": "Show data points",
+  "anyChartLagTitle": "Shift 2nd metric",
+  "anyChartLagSubtitle": "Compares day T of metric 1 with day T{offset} of metric 2",
+  "@anyChartLagSubtitle": {
+    "placeholders": {
+      "offset": {
+        "type": "String"
+      }
+    }
+  },
+  "anyChartLagChip": "Shift {offset}d",
+  "@anyChartLagChip": {
+    "placeholders": {
+      "offset": {
+        "type": "String"
+      }
+    }
+  },
+  "anyChartSmoothedChip": "Smoothed",
+  "anyChartCorrelationSection": "Relationship",
+  "anyChartSummarySection": "Summary",
+  "anyChartOverlapDays": "{count, plural, =1{1 overlapping day} other{{count} overlapping days}}",
+  "@anyChartOverlapDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "anyChartCorrelationInsufficient": "At least 7 overlapping days are needed to assess a relationship.",
+  "anyChartCorrelationStrongPositive": "Strong positive relationship",
+  "anyChartCorrelationModeratePositive": "Moderate positive relationship",
+  "anyChartCorrelationWeakPositive": "Slight positive relationship",
+  "anyChartCorrelationNeutral": "No clear relationship",
+  "anyChartCorrelationWeakNegative": "Slight negative relationship",
+  "anyChartCorrelationModerateNegative": "Moderate negative relationship",
+  "anyChartCorrelationStrongNegative": "Strong negative relationship",
+  "anyChartSplitInsight": "On days ≥ {threshold} ({metricA}): avg. {highValue} vs. {lowValue} below",
+  "@anyChartSplitInsight": {
+    "placeholders": {
+      "threshold": {
+        "type": "String"
+      },
+      "metricA": {
+        "type": "String"
+      },
+      "highValue": {
+        "type": "String"
+      },
+      "lowValue": {
+        "type": "String"
+      }
+    }
+  },
+  "anyChartIncompleteDaysExcluded": "{count, plural, =1{1 incomplete nutrition day excluded} other{{count} incomplete nutrition days excluded}}",
+  "@anyChartIncompleteDaysExcluded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "anyChartAvgLabel": "Average",
+  "anyChartLatestLabel": "Latest",
+  "anyChartRangeLabel": "Min – Max",
+  "anyChartTrackedDaysLabel": "Tracked days",
+  "anyChartScatterNeedsTwoMetrics": "Select a second metric to view the correlation scatter plot.",
+  "anyChartScatterInsufficientPoints": "At least 2 overlapping days are needed for the scatter plot.",
+  "anyChartMetricSleepScore": "Sleep score",
+  "anyChartMetricSleepDuration": "Sleep duration",
+  "anyChartMetricSleepEfficiency": "Sleep efficiency",
+  "anyChartMetricSleepRegularity": "Sleep regularity",
+  "anyChartMetricSleepDeep": "Deep sleep",
+  "anyChartMetricSleepRem": "REM sleep",
+  "anyChartMetricSleepLight": "Light sleep",
+  "anyChartMetricSleepAwake": "Awake time (sleep)",
+  "anyChartMetricSleepInterruptions": "Sleep interruptions",
+  "anyChartMetricSleepRestingHr": "Sleep resting HR",
+  "anyChartMetricPulseResting": "Resting heart rate",
+  "anyChartMetricPulseAvg": "Average heart rate",
+  "anyChartMetricPulseMin": "Min heart rate",
+  "anyChartMetricPulseMax": "Max heart rate",
+  "anyChartMetricPulseHrv": "HRV (SDNN)",
+  "anyChartMetricCalories": "Calories",
+  "anyChartMetricProtein": "Protein",
+  "anyChartMetricCarbs": "Carbohydrates",
+  "anyChartMetricFat": "Fat",
+  "anyChartMetricWater": "Hydration",
+  "anyChartMetricCaffeine": "Caffeine",
+  "anyChartMetricSugar": "Sugar",
+  "anyChartMetricFiber": "Fiber",
+  "anyChartMetricSalt": "Salt",
+  "anyChartMetricCalorieDelta": "Calories vs. goal",
+  "anyChartMetricWeight": "Body weight",
+  "anyChartMetricWeightTrend": "Weight trend",
+  "anyChartMetricBodyFat": "Body fat",
+  "anyChartMetricSteps": "Steps",
+  "anyChartMetricCardioDuration": "Cardio duration",
+  "anyChartMetricCardioDistance": "Cardio distance",
+  "anyChartMetricCardioCalories": "Cardio calories",
+  "anyChartMetricTrainingVolume": "Training volume",
+  "anyChartMetricTrainingSets": "Completed sets",
+  "anyChartMetricTrainingReps": "Total reps",
+  "anyChartMetricTrainingDuration": "Workout duration",
+  "anyChartMetricTrainingWorkouts": "Workouts",
+  "anyChartMetricTrainingRpe": "Average RPE",
+  "anyChartMetricTrainingRir": "Average RIR",
+  "anyChartMetricTrainingMaxE1rm": "Peak session e1RM",
+  "anyChartMetricWellbeingEnergy": "Energy level",
+  "anyChartMetricWellbeingSleep": "Restedness",
+  "anyChartMetricWellbeingHunger": "Hunger",
+  "anyChartMetricWellbeingSatiety": "Fullness",
+  "anyChartMetricWellbeingComplaints": "Complaints",
+  "anyChartMetricWellbeingSeverity": "Complaint severity",
+  "anyChartMetricWellbeingBowel": "Bowel movements",
+  "anyChartMetricSupplementsLogs": "Supplement intakes"
 }

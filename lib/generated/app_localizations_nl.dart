@@ -10,6 +10,23 @@ class AppLocalizationsNl extends AppLocalizations {
   AppLocalizationsNl([String locale = 'nl']) : super(locale);
 
   @override
+  String goalDistanceToTarget(String distance, String target) {
+    return 'Nog $distance tot $target';
+  }
+
+  @override
+  String get goalTrendLegend => 'Gewichtstrend';
+
+  @override
+  String get goalTargetLegend => 'Doellijn';
+
+  @override
+  String get goalNewAction => 'Nieuw doel';
+
+  @override
+  String get goalPrevious => 'Eerdere doelen';
+
+  @override
   String get suppRemovedItems => 'Verwijderde supplementen';
 
   @override
@@ -10985,4 +11002,381 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get feedbackReportDirectAlreadySent => 'Rapport verzonden';
+
+  @override
+  String get anyChartTitle => 'Any-Chart';
+
+  @override
+  String get anyChartCategoryExplore => 'Verkennen';
+
+  @override
+  String get anyChartEmptyStateHint =>
+      'Registreer gegevens voor de gekozen statistieken om ze hier te vergelijken.';
+
+  @override
+  String get anyChartAddSecondMetric => '2e statistiek toevoegen';
+
+  @override
+  String get anyChartRemoveSecondMetric => 'Slechts 1 statistiek';
+
+  @override
+  String get anyChartSwapMetrics => 'Statistieken omwisselen';
+
+  @override
+  String get anyChartPrimaryMetric => 'Statistiek 1';
+
+  @override
+  String get anyChartSecondaryMetric => 'Statistiek 2';
+
+  @override
+  String get anyChartSelectMetricTitle => 'Statistiek kiezen';
+
+  @override
+  String get anyChartSearchMetricsHint => 'Statistieken zoeken...';
+
+  @override
+  String get anyChartCategoryAll => 'Alle';
+
+  @override
+  String get anyChartCategorySleep => 'Slaap';
+
+  @override
+  String get anyChartCategoryPulse => 'Hartslag & HRV';
+
+  @override
+  String get anyChartCategoryNutrition => 'Voeding';
+
+  @override
+  String get anyChartCategoryBody => 'Lichaam';
+
+  @override
+  String get anyChartCategoryActivity => 'Activiteit';
+
+  @override
+  String get anyChartCategoryTraining => 'Training';
+
+  @override
+  String get anyChartCategoryWellbeing => 'Welzijn';
+
+  @override
+  String get anyChartCategorySupplements => 'Supplementen';
+
+  @override
+  String get anyChartCategoryMicronutrients => 'Micronutriënten';
+
+  @override
+  String get anyChartOnlyWithData => 'Alleen met gegevens';
+
+  @override
+  String get anyChartNoMatchingMetrics =>
+      'Geen overeenkomende statistieken gevonden.';
+
+  @override
+  String get anyChartProfilesTitle => 'Profielen';
+
+  @override
+  String anyChartProfileDefaultName(int number) {
+    return 'Profiel $number';
+  }
+
+  @override
+  String get anyChartPresetRecovery => 'Herstel';
+
+  @override
+  String get anyChartPresetBodyNutrition => 'Lichaam & Voeding';
+
+  @override
+  String get anyChartPresetActivitySleep => 'Activiteit & Slaap';
+
+  @override
+  String get anyChartNewProfile => 'Nieuw profiel';
+
+  @override
+  String get anyChartRenameProfile => 'Profiel hernoemen';
+
+  @override
+  String get anyChartDeleteProfile => 'Profiel verwijderen';
+
+  @override
+  String get anyChartProfileNameHint => 'Profielnaam';
+
+  @override
+  String get anyChartResetProfiles => 'Standaardprofielen herstellen';
+
+  @override
+  String get anyChartOptionsTitle => 'Grafiekopties';
+
+  @override
+  String get anyChartModeLabel => 'Grafiektype';
+
+  @override
+  String get anyChartModeAuto => 'Auto';
+
+  @override
+  String get anyChartModeLine => 'Lijn';
+
+  @override
+  String get anyChartModeBar => 'Staven';
+
+  @override
+  String get anyChartModeScatter => 'Correlatie';
+
+  @override
+  String get anyChartSeriesStyleLabel => 'Weergave per statistiek';
+
+  @override
+  String get anyChartStyleArea => 'Vlak';
+
+  @override
+  String get anyChartSmoothingTitle => 'Trend vloeiender maken';
+
+  @override
+  String get anyChartSmoothingSubtitle =>
+      '7-daags voortschrijdend gemiddelde of EWMA-trend';
+
+  @override
+  String get anyChartShowPointsTitle => 'Datapunten tonen';
+
+  @override
+  String get anyChartLagTitle => '2e statistiek verschuiven';
+
+  @override
+  String anyChartLagSubtitle(String offset) {
+    return 'Vergelijkt dag T van statistiek 1 met dag T$offset van statistiek 2';
+  }
+
+  @override
+  String anyChartLagChip(String offset) {
+    return 'Verschuiving ${offset}d';
+  }
+
+  @override
+  String get anyChartSmoothedChip => 'Vloeiend';
+
+  @override
+  String get anyChartCorrelationSection => 'Samenhang';
+
+  @override
+  String get anyChartSummarySection => 'Samenvatting';
+
+  @override
+  String anyChartOverlapDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count overlappende dagen',
+      one: '1 overlappende dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get anyChartCorrelationInsufficient =>
+      'Minstens 7 overlappende dagen nodig om een verband te beoordelen.';
+
+  @override
+  String get anyChartCorrelationStrongPositive => 'Sterk positief verband';
+
+  @override
+  String get anyChartCorrelationModeratePositive => 'Matig positief verband';
+
+  @override
+  String get anyChartCorrelationWeakPositive => 'Licht positief verband';
+
+  @override
+  String get anyChartCorrelationNeutral => 'Geen duidelijk verband';
+
+  @override
+  String get anyChartCorrelationWeakNegative => 'Licht negatief verband';
+
+  @override
+  String get anyChartCorrelationModerateNegative => 'Matig negatief verband';
+
+  @override
+  String get anyChartCorrelationStrongNegative => 'Sterk negatief verband';
+
+  @override
+  String anyChartSplitInsight(
+    String threshold,
+    String metricA,
+    String highValue,
+    String lowValue,
+  ) {
+    return 'Op dagen ≥ $threshold ($metricA): gem. $highValue vs. $lowValue daaronder';
+  }
+
+  @override
+  String anyChartIncompleteDaysExcluded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count onvolledige voedingsdagen uitgesloten',
+      one: '1 onvolledige voedingsdag uitgesloten',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get anyChartAvgLabel => 'Gemiddelde';
+
+  @override
+  String get anyChartLatestLabel => 'Laatste';
+
+  @override
+  String get anyChartRangeLabel => 'Min – Max';
+
+  @override
+  String get anyChartTrackedDaysLabel => 'Dagen met data';
+
+  @override
+  String get anyChartScatterNeedsTwoMetrics =>
+      'Kies een tweede statistiek om de correlatiegrafiek te bekijken.';
+
+  @override
+  String get anyChartScatterInsufficientPoints =>
+      'Minstens 2 overlappende dagen nodig voor de spreidingsgrafiek.';
+
+  @override
+  String get anyChartMetricSleepScore => 'Slaapscore';
+
+  @override
+  String get anyChartMetricSleepDuration => 'Slaapduur';
+
+  @override
+  String get anyChartMetricSleepEfficiency => 'Slaapefficiëntie';
+
+  @override
+  String get anyChartMetricSleepRegularity => 'Slaapregelmaat';
+
+  @override
+  String get anyChartMetricSleepDeep => 'Diepe slaap';
+
+  @override
+  String get anyChartMetricSleepRem => 'REM-slaap';
+
+  @override
+  String get anyChartMetricSleepLight => 'Lichte slaap';
+
+  @override
+  String get anyChartMetricSleepAwake => 'Wakkere tijd';
+
+  @override
+  String get anyChartMetricSleepInterruptions => 'Slaaponderbrekingen';
+
+  @override
+  String get anyChartMetricSleepRestingHr => 'Rusthartslag (slaap)';
+
+  @override
+  String get anyChartMetricPulseResting => 'Rusthartslag';
+
+  @override
+  String get anyChartMetricPulseAvg => 'Gemiddelde hartslag';
+
+  @override
+  String get anyChartMetricPulseMin => 'Minimale hartslag';
+
+  @override
+  String get anyChartMetricPulseMax => 'Maximale hartslag';
+
+  @override
+  String get anyChartMetricPulseHrv => 'HRV (SDNN)';
+
+  @override
+  String get anyChartMetricCalories => 'Calorieën';
+
+  @override
+  String get anyChartMetricProtein => 'Eiwit';
+
+  @override
+  String get anyChartMetricCarbs => 'Koolhydraten';
+
+  @override
+  String get anyChartMetricFat => 'Vet';
+
+  @override
+  String get anyChartMetricWater => 'Vocht';
+
+  @override
+  String get anyChartMetricCaffeine => 'Cafeïne';
+
+  @override
+  String get anyChartMetricSugar => 'Suiker';
+
+  @override
+  String get anyChartMetricFiber => 'Vezels';
+
+  @override
+  String get anyChartMetricSalt => 'Zout';
+
+  @override
+  String get anyChartMetricCalorieDelta => 'Calorieën vs. doel';
+
+  @override
+  String get anyChartMetricWeight => 'Lichaamsgewicht';
+
+  @override
+  String get anyChartMetricWeightTrend => 'Gewichtstrend';
+
+  @override
+  String get anyChartMetricBodyFat => 'Vetpercentage';
+
+  @override
+  String get anyChartMetricSteps => 'Stappen';
+
+  @override
+  String get anyChartMetricCardioDuration => 'Cardioduur';
+
+  @override
+  String get anyChartMetricCardioDistance => 'Cardioafstand';
+
+  @override
+  String get anyChartMetricCardioCalories => 'Cardiocalorieën';
+
+  @override
+  String get anyChartMetricTrainingVolume => 'Trainingsvolume';
+
+  @override
+  String get anyChartMetricTrainingSets => 'Voltooide sets';
+
+  @override
+  String get anyChartMetricTrainingReps => 'Totaal herhalingen';
+
+  @override
+  String get anyChartMetricTrainingDuration => 'Trainingsduur';
+
+  @override
+  String get anyChartMetricTrainingWorkouts => 'Workouts';
+
+  @override
+  String get anyChartMetricTrainingRpe => 'Gemiddelde RPE';
+
+  @override
+  String get anyChartMetricTrainingRir => 'Gemiddelde RIR';
+
+  @override
+  String get anyChartMetricTrainingMaxE1rm => 'Dagelijkse piek-e1RM';
+
+  @override
+  String get anyChartMetricWellbeingEnergy => 'Energieniveau';
+
+  @override
+  String get anyChartMetricWellbeingSleep => 'Uitgerustheid';
+
+  @override
+  String get anyChartMetricWellbeingHunger => 'Honger';
+
+  @override
+  String get anyChartMetricWellbeingSatiety => 'Verzadiging';
+
+  @override
+  String get anyChartMetricWellbeingComplaints => 'Klachten';
+
+  @override
+  String get anyChartMetricWellbeingSeverity => 'Ernst van klachten';
+
+  @override
+  String get anyChartMetricWellbeingBowel => 'Stoelgang';
+
+  @override
+  String get anyChartMetricSupplementsLogs => 'Supplementinnames';
 }

@@ -403,7 +403,7 @@ class GoalRepositoryImpl implements IGoalRepository {
               id: drift.Value(successorId),
               preset: currentGoal.preset.key,
               title: currentGoal.title,
-              reason: drift.Value(reason ?? currentGoal.reason),
+              reason: drift.Value(currentGoal.reason),
               status: const drift.Value('active'),
               startDate: successorStartDate,
               trackingMode: drift.Value(currentGoal.trackingMode.name),
@@ -713,6 +713,17 @@ class GoalRepositoryImpl implements IGoalRepository {
   @override
   Future<void> closePendingReviews(String goalId) {
     return _closePendingReviewsInTransaction(goalId, DateTime.now());
+  }
+
+  @override
+  Future<void> updateGoalNote(String goalId, String? note) async {
+    final text = note?.trim();
+    await (_db.update(_db.userGoals)..where((t) => t.id.equals(goalId))).write(
+      db.UserGoalsCompanion(
+        reason: drift.Value(text == null || text.isEmpty ? null : text),
+        updatedAt: drift.Value(DateTime.now()),
+      ),
+    );
   }
 
   @override

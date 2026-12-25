@@ -32,6 +32,8 @@ class _StatisticsHubEditScreenState extends State<StatisticsHubEditScreen> {
 
   String _cardName(StatisticsHubCardId card, AppLocalizations l10n) {
     switch (card) {
+      case StatisticsHubCardId.anyChart:
+        return l10n.anyChartTitle;
       case StatisticsHubCardId.steps:
         return l10n.steps;
       case StatisticsHubCardId.sleep:
@@ -61,6 +63,8 @@ class _StatisticsHubEditScreenState extends State<StatisticsHubEditScreen> {
 
   String _categoryName(String category, AppLocalizations l10n) {
     switch (category) {
+      case 'explore':
+        return l10n.anyChartCategoryExplore;
       case 'activity':
         return l10n.statisticsActivityCategory;
       case 'recovery':
@@ -124,6 +128,7 @@ class _StatisticsHubEditScreenState extends State<StatisticsHubEditScreen> {
               .where((card) => !_pinned.contains(card))
               .toList(growable: false);
           const categories = [
+            'explore',
             'activity',
             'recovery',
             'body',

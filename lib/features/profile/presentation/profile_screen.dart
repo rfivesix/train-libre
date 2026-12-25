@@ -1,5 +1,6 @@
 // lib/features/profile/presentation/profile_screen.dart
-import 'dart:io' if (dart.library.js_interop) 'package:train_libre/demo/web_io.dart';
+import 'dart:io'
+    if (dart.library.js_interop) 'package:train_libre/demo/web_io.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
@@ -10,7 +11,6 @@ import '../domain/models/user_gender.dart';
 import '../../../data/drift_database.dart' as db; // Access to Profile class
 import '../../../generated/app_localizations.dart';
 import '../../settings/presentation/settings_screen.dart';
-import 'goals_screen.dart';
 import 'my_goals_screen.dart';
 import '../../../services/profile_service.dart';
 import '../../../services/unit_service.dart';
@@ -482,23 +482,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     Navigator.of(context).push(
                       MaterialPageRoute(
                         builder: (context) => const MyGoalsScreen(),
-                      ),
-                    );
-                  },
-                ),
-                AppLinkRow(
-                  leading: Icon(
-                    LucideIcons.sliders_horizontal,
-                    size: 24,
-                    color: theme.colorScheme.primary,
-                  ),
-                  title: l10n.dailyOperatingTargetsTitle,
-                  subtitle: l10n.dailyOperatingTargetsSubtitle,
-                  onTap: () {
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (context) =>
-                            DailyTargetsScreen(repository: _repository),
                       ),
                     );
                   },

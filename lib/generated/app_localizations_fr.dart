@@ -10,6 +10,23 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
+  String goalDistanceToTarget(String distance, String target) {
+    return 'Encore $distance pour atteindre $target';
+  }
+
+  @override
+  String get goalTrendLegend => 'Évolution du poids';
+
+  @override
+  String get goalTargetLegend => 'Objectif';
+
+  @override
+  String get goalNewAction => 'Nouvel objectif';
+
+  @override
+  String get goalPrevious => 'Anciens objectifs';
+
+  @override
   String get suppRemovedItems => 'Compléments retirés';
 
   @override
@@ -11044,4 +11061,382 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get feedbackReportDirectAlreadySent => 'Rapport envoyé';
+
+  @override
+  String get anyChartTitle => 'Any-Chart';
+
+  @override
+  String get anyChartCategoryExplore => 'Explorer';
+
+  @override
+  String get anyChartEmptyStateHint =>
+      'Enregistrez des données pour les métriques sélectionnées afin de les comparer ici.';
+
+  @override
+  String get anyChartAddSecondMetric => 'Ajouter une 2e métrique';
+
+  @override
+  String get anyChartRemoveSecondMetric => 'Une seule métrique';
+
+  @override
+  String get anyChartSwapMetrics => 'Inverser les métriques';
+
+  @override
+  String get anyChartPrimaryMetric => 'Métrique 1';
+
+  @override
+  String get anyChartSecondaryMetric => 'Métrique 2';
+
+  @override
+  String get anyChartSelectMetricTitle => 'Choisir une métrique';
+
+  @override
+  String get anyChartSearchMetricsHint => 'Rechercher une métrique...';
+
+  @override
+  String get anyChartCategoryAll => 'Toutes';
+
+  @override
+  String get anyChartCategorySleep => 'Sommeil';
+
+  @override
+  String get anyChartCategoryPulse => 'Pouls & VFC';
+
+  @override
+  String get anyChartCategoryNutrition => 'Nutrition';
+
+  @override
+  String get anyChartCategoryBody => 'Corps';
+
+  @override
+  String get anyChartCategoryActivity => 'Activité';
+
+  @override
+  String get anyChartCategoryTraining => 'Entraînement';
+
+  @override
+  String get anyChartCategoryWellbeing => 'Bien-être';
+
+  @override
+  String get anyChartCategorySupplements => 'Compléments';
+
+  @override
+  String get anyChartCategoryMicronutrients => 'Micronutriments';
+
+  @override
+  String get anyChartOnlyWithData => 'Avec données uniquement';
+
+  @override
+  String get anyChartNoMatchingMetrics => 'Aucune métrique correspondante.';
+
+  @override
+  String get anyChartProfilesTitle => 'Profils';
+
+  @override
+  String anyChartProfileDefaultName(int number) {
+    return 'Profil $number';
+  }
+
+  @override
+  String get anyChartPresetRecovery => 'Récupération';
+
+  @override
+  String get anyChartPresetBodyNutrition => 'Corps & Nutrition';
+
+  @override
+  String get anyChartPresetActivitySleep => 'Activité & Sommeil';
+
+  @override
+  String get anyChartNewProfile => 'Nouveau profil';
+
+  @override
+  String get anyChartRenameProfile => 'Renommer le profil';
+
+  @override
+  String get anyChartDeleteProfile => 'Supprimer le profil';
+
+  @override
+  String get anyChartProfileNameHint => 'Nom du profil';
+
+  @override
+  String get anyChartResetProfiles => 'Réinitialiser les profils par défaut';
+
+  @override
+  String get anyChartOptionsTitle => 'Options du graphique';
+
+  @override
+  String get anyChartModeLabel => 'Type de graphique';
+
+  @override
+  String get anyChartModeAuto => 'Auto';
+
+  @override
+  String get anyChartModeLine => 'Ligne';
+
+  @override
+  String get anyChartModeBar => 'Barres';
+
+  @override
+  String get anyChartModeScatter => 'Corrélation';
+
+  @override
+  String get anyChartSeriesStyleLabel => 'Style par métrique';
+
+  @override
+  String get anyChartStyleArea => 'Aire';
+
+  @override
+  String get anyChartSmoothingTitle => 'Lisser la tendance';
+
+  @override
+  String get anyChartSmoothingSubtitle =>
+      'Moyenne mobile sur 7 jours ou tendance EWMA';
+
+  @override
+  String get anyChartShowPointsTitle => 'Afficher les points';
+
+  @override
+  String get anyChartLagTitle => 'Décalage de la 2e métrique';
+
+  @override
+  String anyChartLagSubtitle(String offset) {
+    return 'Compare le jour J de la métrique 1 avec le jour J$offset de la métrique 2';
+  }
+
+  @override
+  String anyChartLagChip(String offset) {
+    return 'Décalage ${offset}j';
+  }
+
+  @override
+  String get anyChartSmoothedChip => 'Lissé';
+
+  @override
+  String get anyChartCorrelationSection => 'Corrélation';
+
+  @override
+  String get anyChartSummarySection => 'Résumé';
+
+  @override
+  String anyChartOverlapDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jours en commun',
+      one: '1 jour en commun',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get anyChartCorrelationInsufficient =>
+      'Au moins 7 jours en commun sont nécessaires pour évaluer une corrélation.';
+
+  @override
+  String get anyChartCorrelationStrongPositive => 'Forte corrélation positive';
+
+  @override
+  String get anyChartCorrelationModeratePositive =>
+      'Corrélation positive modérée';
+
+  @override
+  String get anyChartCorrelationWeakPositive => 'Légère corrélation positive';
+
+  @override
+  String get anyChartCorrelationNeutral => 'Aucune corrélation claire';
+
+  @override
+  String get anyChartCorrelationWeakNegative => 'Légère corrélation négative';
+
+  @override
+  String get anyChartCorrelationModerateNegative =>
+      'Corrélation négative modérée';
+
+  @override
+  String get anyChartCorrelationStrongNegative => 'Forte corrélation négative';
+
+  @override
+  String anyChartSplitInsight(
+    String threshold,
+    String metricA,
+    String highValue,
+    String lowValue,
+  ) {
+    return 'Les jours ≥ $threshold ($metricA) : moy. $highValue contre $lowValue en dessous';
+  }
+
+  @override
+  String anyChartIncompleteDaysExcluded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jours de nutrition incomplets exclus',
+      one: '1 jour de nutrition incomplet exclu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get anyChartAvgLabel => 'Moyenne';
+
+  @override
+  String get anyChartLatestLabel => 'Dernier';
+
+  @override
+  String get anyChartRangeLabel => 'Min – Max';
+
+  @override
+  String get anyChartTrackedDaysLabel => 'Jours enregistrés';
+
+  @override
+  String get anyChartScatterNeedsTwoMetrics =>
+      'Sélectionnez une deuxième métrique pour voir le nuage de corrélation.';
+
+  @override
+  String get anyChartScatterInsufficientPoints =>
+      'Au moins 2 jours en commun sont nécessaires pour le nuage de points.';
+
+  @override
+  String get anyChartMetricSleepScore => 'Score de sommeil';
+
+  @override
+  String get anyChartMetricSleepDuration => 'Durée de sommeil';
+
+  @override
+  String get anyChartMetricSleepEfficiency => 'Efficacité du sommeil';
+
+  @override
+  String get anyChartMetricSleepRegularity => 'Régularité du sommeil';
+
+  @override
+  String get anyChartMetricSleepDeep => 'Sommeil profond';
+
+  @override
+  String get anyChartMetricSleepRem => 'Sommeil paradoxal (REM)';
+
+  @override
+  String get anyChartMetricSleepLight => 'Sommeil léger';
+
+  @override
+  String get anyChartMetricSleepAwake => 'Temps éveillé';
+
+  @override
+  String get anyChartMetricSleepInterruptions => 'Interruptions du sommeil';
+
+  @override
+  String get anyChartMetricSleepRestingHr => 'Pouls au repos (sommeil)';
+
+  @override
+  String get anyChartMetricPulseResting => 'Pouls au repos';
+
+  @override
+  String get anyChartMetricPulseAvg => 'Pouls moyen';
+
+  @override
+  String get anyChartMetricPulseMin => 'Pouls minimal';
+
+  @override
+  String get anyChartMetricPulseMax => 'Pouls maximal';
+
+  @override
+  String get anyChartMetricPulseHrv => 'VFC (SDNN)';
+
+  @override
+  String get anyChartMetricCalories => 'Calories';
+
+  @override
+  String get anyChartMetricProtein => 'Protéines';
+
+  @override
+  String get anyChartMetricCarbs => 'Glucides';
+
+  @override
+  String get anyChartMetricFat => 'Lipides';
+
+  @override
+  String get anyChartMetricWater => 'Hydratation';
+
+  @override
+  String get anyChartMetricCaffeine => 'Caféine';
+
+  @override
+  String get anyChartMetricSugar => 'Sucre';
+
+  @override
+  String get anyChartMetricFiber => 'Fibres';
+
+  @override
+  String get anyChartMetricSalt => 'Sel';
+
+  @override
+  String get anyChartMetricCalorieDelta => 'Calories vs objectif';
+
+  @override
+  String get anyChartMetricWeight => 'Poids corporel';
+
+  @override
+  String get anyChartMetricWeightTrend => 'Tendance du poids';
+
+  @override
+  String get anyChartMetricBodyFat => 'Masse grasse';
+
+  @override
+  String get anyChartMetricSteps => 'Pas';
+
+  @override
+  String get anyChartMetricCardioDuration => 'Durée de cardio';
+
+  @override
+  String get anyChartMetricCardioDistance => 'Distance de cardio';
+
+  @override
+  String get anyChartMetricCardioCalories => 'Calories de cardio';
+
+  @override
+  String get anyChartMetricTrainingVolume => 'Volume d\'entraînement';
+
+  @override
+  String get anyChartMetricTrainingSets => 'Séries effectuées';
+
+  @override
+  String get anyChartMetricTrainingReps => 'Répétitions totales';
+
+  @override
+  String get anyChartMetricTrainingDuration => 'Durée de séance';
+
+  @override
+  String get anyChartMetricTrainingWorkouts => 'Séances';
+
+  @override
+  String get anyChartMetricTrainingRpe => 'RPE moyen';
+
+  @override
+  String get anyChartMetricTrainingRir => 'RIR moyen';
+
+  @override
+  String get anyChartMetricTrainingMaxE1rm => 'e1RM maximal du jour';
+
+  @override
+  String get anyChartMetricWellbeingEnergy => 'Niveau d\'énergie';
+
+  @override
+  String get anyChartMetricWellbeingSleep => 'Repos ressenti';
+
+  @override
+  String get anyChartMetricWellbeingHunger => 'Faim';
+
+  @override
+  String get anyChartMetricWellbeingSatiety => 'Satiété';
+
+  @override
+  String get anyChartMetricWellbeingComplaints => 'Symptômes';
+
+  @override
+  String get anyChartMetricWellbeingSeverity => 'Intensité des symptômes';
+
+  @override
+  String get anyChartMetricWellbeingBowel => 'Selles';
+
+  @override
+  String get anyChartMetricSupplementsLogs => 'Prises de compléments';
 }
