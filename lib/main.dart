@@ -314,7 +314,7 @@ Future<void> launchApp(db.AppDatabase database, SharedPreferences prefs,
     localDataSource: workoutLocalDataSource,
   );
 
-  final themeService = ThemeService(); // Create an instance
+  final themeService = ThemeService(isFreshInstall: isFreshInstall);
   if (kIsWeb) {
     registerDemoThemeBridge((isLight) {
       final mode = isLight ? ThemeMode.light : ThemeMode.dark;

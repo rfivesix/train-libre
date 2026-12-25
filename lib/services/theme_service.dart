@@ -46,7 +46,7 @@ class ThemeService extends ChangeNotifier {
 
   final AppIconService _appIconService;
 
-  ThemeMode _themeMode = ThemeMode.dark;
+  ThemeMode _themeMode;
   int _visualStyle = 0; // 0 = Standard (Glas), 1 = Liquid
   bool _isAiEnabled = true;
   AppColorChoice _appColorChoice = AppColorChoice.trainLibre;
@@ -139,10 +139,11 @@ class ThemeService extends ChangeNotifier {
   BaseFoodLanguage get baseFoodLanguage => _baseFoodLanguage;
 
   /// Creates a [ThemeService] and loads saved preferences.
-  ThemeService({AppIconService? appIconService})
-    : _appIconService = appIconService ?? AppIconService.instance {
+  ThemeService({AppIconService? appIconService, bool isFreshInstall = false})
+    : _themeMode = isFreshInstall ? ThemeMode.system : ThemeMode.dark,
+      _appIconService = appIconService ?? AppIconService.instance {
     _loadGlassPreferences();
-    _loadThemeMode();
+    _loadThemeMode(isFreshInstall: isFreshInstall);
     _loadVisualStyle();
     _loadAiEnabled();
     _loadAppColorSelection();
@@ -181,10 +182,15 @@ class ThemeService extends ChangeNotifier {
     await prefs.setDouble(_glassAppearanceKey, _glassAppearance);
   }
 
-  Future<void> _loadThemeMode() async {
+  Future<void> _loadThemeMode({required bool isFreshInstall}) async {
     final prefs = await SharedPreferences.getInstance();
-    final themeIndex = prefs.getInt(_themeKey) ?? ThemeMode.dark.index;
-    _themeMode = ThemeMode.values[themeIndex];
+    final themeIndex = prefs.getInt(_themeKey);
+    if (themeIndex != null) {
+      _themeMode = ThemeMode.values[themeIndex];
+    } else if (isFreshInstall) {
+      // After onboarding, a missing preference means the legacy dark default.
+      await prefs.setInt(_themeKey, ThemeMode.system.index);
+    }
     notifyListeners();
   }
 

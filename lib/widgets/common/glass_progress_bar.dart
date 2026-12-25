@@ -202,6 +202,14 @@ class _GlassProgressBarPainter extends StatelessWidget {
         // cards, so it follows the same flat surface treatment.
         shadows: null,
       ),
+      // Outline the light goal card above the fill without changing its layout.
+      foregroundDecoration: content != null && !isDark
+          ? ShapeDecoration(
+              shape: squircle.copyWith(
+                side: const BorderSide(color: Color(0x26000000), width: 1),
+              ),
+            )
+          : null,
       child: ClipPath(
         clipper: clipper,
         child: Container(
@@ -346,7 +354,7 @@ class _HorizontalProgressClipper extends CustomClipper<Rect> {
   }
 }
 
-/// Animated progress fill and pixel stream rendered strictly behind card text.
+/// Progress fill and fixed pixel grid rendered strictly behind card text.
 class _GoalFill extends StatefulWidget {
   final double progress;
   final Color color;
@@ -363,10 +371,7 @@ class _GoalFill extends StatefulWidget {
 
 class _GoalFillState extends State<_GoalFill>
     with SingleTickerProviderStateMixin {
-  late final _clock = AnimationController(
-    vsync: this,
-    duration: const Duration(seconds: 36),
-  );
+  late final _clock = AnimationController(vsync: this);
 
   @override
   void didChangeDependencies() {
@@ -385,8 +390,17 @@ class _GoalFillState extends State<_GoalFill>
         widget.progress > 0 &&
         !MediaQuery.disableAnimationsOf(context) &&
         TickerMode.valuesOf(context).enabled;
-    if (running && !_clock.isAnimating) _clock.repeat();
-    if (!running && _clock.isAnimating) _clock.stop();
+    if (!running) {
+      if (_clock.isAnimating) _clock.stop();
+      return;
+    }
+    // Changing the period preserves the current phase during progress tweens.
+    final speed = .16 + .84 * widget.progress * widget.progress;
+    final period = Duration(milliseconds: (12000 / speed).round());
+    if (!_clock.isAnimating || _clock.duration != period) {
+      _clock.duration = period;
+      _clock.repeat();
+    }
   }
 
   @override
@@ -398,7 +412,12 @@ class _GoalFillState extends State<_GoalFill>
   @override
   Widget build(BuildContext context) => RepaintBoundary(
     child: CustomPaint(
-      painter: _GoalFillPainter(widget.color, widget.progress, _clock),
+      painter: _GoalFillPainter(
+        widget.color,
+        widget.progress,
+        _clock,
+        Theme.of(context).brightness,
+      ),
       child: RepaintBoundary(child: widget.child),
     ),
   );
@@ -408,20 +427,29 @@ class _GoalFillPainter extends CustomPainter {
   final Color color;
   final double progress;
   final Animation<double> clock;
-  _GoalFillPainter(this.color, this.progress, this.clock)
+  final Brightness brightness;
+  _GoalFillPainter(this.color, this.progress, this.clock, this.brightness)
     : super(repaint: clock);
 
   static const int _gradientStops = 16;
   static const double _edgeCurveSteepness = 6.0;
-  // Fixed set of 8 larger accent pixels; all extra pixels added as progress
-  // climbs toward 100% are small and medium crisp pixels strictly behind text.
-  static const List<int> _accentIndices = [3, 12, 27, 48, 75, 110, 155, 210];
+  // Stable per-cell phases keep the pattern in place across repaints.
+  static final _cells = () {
+    final random = math.Random(42);
+    return List.generate(
+      1024,
+      (_) => (
+        phase: random.nextDouble() * 2 * math.pi,
+        cycles: 4 + random.nextInt(3),
+        strength: random.nextDouble(),
+      ),
+    );
+  }();
 
   @override
   void paint(Canvas canvas, Size size) {
     final width = size.width * progress;
     if (width <= 0 || size.isEmpty) return;
-    final intensity = progress * progress;
     final paint = Paint();
     // Subtle fill across the bar with an exponential ramp toward the progress
     // boundary so the edge stays prominent while text over it remains readable.
@@ -446,129 +474,59 @@ class _GoalFillPainter extends CustomPainter {
     paint.shader = null;
 
     canvas.save();
-    canvas.clipRect(Rect.fromLTWH(0, 0, width, size.height));
-    // Continuous pixel growth from 0% to 100%; density ramps up strongly
-    // toward 100% (up to ~450 crisp pixels) with almost all added pixels
-    // being small and fine micro-pixels.
-    final sizeScale = 0.35 + 0.65 * progress + 0.25 * intensity;
-    final count =
-        8 + progress * 42 + intensity * 240 + intensity * progress * 160;
-    for (int i = 0; i < count; i++) {
-      final accentSlot = _accentIndices.indexOf(i);
-      final isAccent = accentSlot >= 0;
-      final isMedium = !isAccent && i % 5 == 0;
-      final isSmall = !isAccent && !isMedium && i % 2 == 0;
-      final maxRadius = isAccent
-          ? 2.10 + 0.75 * (accentSlot % 4) / 3
-          : isMedium
-          ? 1.05 + 0.48 * (i % 5) / 4
-          : isSmall
-          ? 0.65 + 0.30 * (i % 5) / 4
-          : 0.38 + 0.24 * (i % 5) / 4;
-      final side = maxRadius * sizeScale * 1.75;
-
-      final cycles = isAccent
-          ? 4
-          : isMedium
-          ? 3
-          : 2;
-      final phase = (i * .618034) % 1;
-      final age = (phase + clock.value * cycles) % 1;
-      // Blended ease-out trajectory: launches faster out of the glowing right
-      // edge and smoothly decelerates toward the back.
-      final travel =
-          0.72 * (1 - math.pow(1 - age, 2.2).toDouble()) + 0.28 * age;
-      final reach = isAccent
-          ? 0.78 + 0.22 * (accentSlot % 3) / 2
-          : isMedium
-          ? 0.42 + 0.56 * ((i * 29) % 13) / 12
-          : 0.22 + 0.74 * ((i * 37) % 17) / 16;
-      final baseY = (i * .414214 + .07) % 1;
-      // Individual per-pixel dual-harmonic sway, gentle buoyancy/sink drift,
-      // subtle horizontal current turbulence, and faint size/opacity pulse so
-      // every pixel moves organically rather than on one rigid sine wave.
-      final freq1 = 1.0 + 1.4 * ((i * 17) % 11) / 10;
-      final freq2 = 2.3 + 2.2 * ((i * 23) % 13) / 12;
-      final phase1 = ((i * 1.618034) % 1) * 2 * math.pi;
-      final phase2 = ((i * 2.718281) % 1) * 2 * math.pi;
-      final yAmp = 2.2 + 3.8 * ((i * 13) % 9) / 8;
-      final yDrift = (((i * 31) % 19) / 9.0 - 1.0) * 6.5;
-      final wave =
-          0.68 * math.sin(2 * math.pi * age * freq1 + phase1) +
-          0.32 * math.cos(2 * math.pi * age * freq2 + phase2);
-      final dy = (wave * yAmp + yDrift * travel) * (0.25 + 0.75 * travel);
-      final dx =
-          math.sin(2 * math.pi * age * (freq1 * 0.85) + phase2) *
-          (0.8 + 2.0 * travel) *
-          (i.isEven ? 1.0 : -1.0);
-      final sizePulse =
-          1.0 + 0.12 * math.sin(2 * math.pi * age * freq2 + phase1);
-      final shimmer =
-          0.88 + 0.12 * math.cos(2 * math.pi * age * freq2 + phase2);
-      final animatedSide = side * sizePulse;
-      final birthFade = math.min(1.0, count - i);
-      final lifeFade = math.pow(1 - age, 1.2).toDouble();
-      final point = Offset(
-        width +
-            animatedSide * 0.5 -
-            travel * (width * reach + animatedSide) +
-            dx,
-        baseY * size.height + dy,
-      );
-      final baseOpacity = isAccent
-          ? 0.94
-          : isMedium
-          ? 0.80
-          : isSmall
-          ? 0.66
-          : 0.52;
-      final alpha =
-          (lifeFade *
-                  birthFade *
-                  baseOpacity *
-                  shimmer *
-                  (0.72 + 0.28 * progress))
-              .clamp(0.0, 1.0);
-      if (alpha <= 0.01) continue;
-      paint.color = color.withValues(alpha: alpha);
-      canvas.drawRect(
-        Rect.fromCenter(
-          center: point,
-          width: animatedSide,
-          height: animatedSide,
-        ),
-        paint,
-      );
-    }
-    _paintEdgePixels(canvas, rect, paint);
+    canvas.clipRect(rect);
+    _paintGrid(canvas, rect, paint);
     canvas.restore();
   }
 
-  // Short flights build up density at the boundary independently of the
-  // larger pixels that travel across the full card.
-  void _paintEdgePixels(Canvas canvas, Rect rect, Paint paint) {
-    final band = math.min(96.0, rect.width);
-    final count = rect.height * band * (.035 + .029 * progress);
-    final sizeScale = .55 + .85 * progress * progress;
-    for (int i = 0; i < count; i++) {
-      final age = (i * .618034 + clock.value * (7 + i % 6)) % 1;
-      final reach = band * (.25 + .75 * ((i * .754878) % 1));
-      final side = (.8 + 1.15 * ((i * .56984) % 1)) * sizeScale;
-      final x = rect.right - age * reach;
-      final y =
-          rect.height * ((i * .414214 + .13) % 1) + 2.5 * math.sin(i + age * 6);
-      final fade = math.min(1.0, age * 33) * (1 - age);
-      paint.color = color.withValues(
-        alpha: .82 * fade * math.min(1.0, count - i),
-      );
-      canvas.drawRect(
-        Rect.fromCenter(center: Offset(x, y), width: side, height: side),
-        paint,
-      );
+  void _paintGrid(Canvas canvas, Rect rect, Paint paint) {
+    const pitch = 8.0;
+    const side = 6.0;
+    const radius = Radius.circular(1.3);
+    final band = math.min(rect.width, 48 + rect.width * .48);
+    // Keep the same inset on all three edges. Only the row gaps flex.
+    const inset = (pitch - side) / 2;
+    if (rect.height < side + 2 * inset) return;
+    final rows = (rect.height / pitch).round();
+    final rowPitch = rows > 1
+        ? (rect.height - side - 2 * inset) / (rows - 1)
+        : 0.0;
+    final top = rows > 1 ? inset : (rect.height - side) / 2;
+    final time = clock.value * 2 * math.pi;
+    final dark = brightness == Brightness.dark;
+    final intensity = .32 + .68 * progress;
+
+    // Count columns from the fill edge. Only the gray tone and opacity
+    // change with time, while the pattern fades into the gradient on the left.
+    for (var col = 0; col * pitch < band; col++) {
+      final x = rect.right - inset - side - col * pitch;
+      final falloff = 1 - col * pitch / band;
+      final edge = falloff * falloff;
+      // Whole cycles keep the loop seamless at any speed.
+      final extraCycles = (14 * edge).round();
+      final amplitude = .38 + .47 * edge;
+      for (var row = 0; row < rows; row++) {
+        final cell = _cells[(col * 37 + row) % _cells.length];
+        final weight = cell.strength + .55 * falloff - .72;
+        if (weight <= 0) continue;
+        final phase = time * (cell.cycles + extraCycles) + cell.phase;
+        final pulse = .5 + .5 * intensity * math.cos(phase);
+        final gray = (dark ? 125 + 125 * pulse : 185 - 115 * pulse).round();
+        final alpha = falloff * weight * (.05 + amplitude * pulse);
+        paint.color = Color.fromRGBO(gray, gray, gray, alpha);
+        final y = top + row * rowPitch;
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(Rect.fromLTWH(x, y, side, side), radius),
+          paint,
+        );
+      }
     }
   }
 
   @override
   bool shouldRepaint(_GoalFillPainter old) =>
-      progress != old.progress || color != old.color || clock != old.clock;
+      progress != old.progress ||
+      color != old.color ||
+      clock != old.clock ||
+      brightness != old.brightness;
 }
