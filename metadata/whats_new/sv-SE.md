@@ -1,5 +1,13 @@
 # What's New - sv-SE
 
+## 1.8.1
+
+{chart_line} Jämför två mätvärden: Med Any-Chart i statistiken ser du sömn och aktivitet i samma diagram. Förskjut ett värde en dag för att jämföra sömnen med nästa dags aktivitet.
+
+{activity} Viktmål: Jämför din vikttrend med mållinjen, se hur långt du har kvar och gå tillbaka till tidigare mål.
+
+{sparkles} Tydligare AI-meddelanden: Om din leverantör är överbelastad eller inte kan analysera en måltidsbild föreslår appen vad du kan göra.
+
 ## 1.8.0
 
 {dumbbell} Flexiblare träning: Byt övning mitt i passet och behåll dina set och anteckningar. Med 150 nya övningar har du nu fler än 1 000 att välja bland. Sök på muskelgrupp, rörelse och utrustning. Ordna rutiner i mappar, ange ett intervall för antalet repetitioner, till exempel 8–12, och lägg till flera anteckningar per övning. Du ser fortfarande tiden för set och vila när du minimerar passet.

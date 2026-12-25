@@ -59,21 +59,11 @@ OPEN SOURCE ET DONNÉES OUVERTES :
 Train Libre s’appuie sur les catalogues communautaires Open Food Facts et OpenExerciseDB. Le code source complet est public pour vous permettre de vérifier nos engagements en matière de confidentialité.
 
 ## Release Notes (What's New / Release Notes in this version)
-Des séances plus flexibles: Remplacez un exercice en cours de séance sans perdre vos séries ni vos notes. Avec 150 nouveautés, le catalogue dépasse les 1 000 exercices. Recherchez-les par groupe musculaire, mouvement et matériel. Classez vos routines par dossier, fixez une plage de répétitions, par exemple de 8 à 12, et ajoutez plusieurs notes par exercice. Les chronomètres de série et de repos restent visibles quand vous réduisez la séance.
+Comparez deux indicateurs: Dans les statistiques, Any-Chart affiche le sommeil et l’activité sur un même graphique. Décalez un indicateur d’un jour pour comparer votre sommeil à votre activité du lendemain.
 
-Nouvelle bibliothèque d’entraînement: Découvrez 7 programmes et 23 routines pour différents niveaux, préparés par le développeur de Train Libre. Vous y trouverez même son programme personnel. Enregistrez une copie et adaptez-la à vos objectifs.
+Objectifs de poids: Comparez la tendance de votre poids à la ligne cible, vérifiez l’écart restant et retrouvez vos anciens objectifs.
 
-Repas et boissons plus faciles à noter: Choisissez parmi 11 boissons aux portions prédéfinies. Reprenez votre dernière portion et suivez les calories et les nutriments à mesure que vous ajustez la quantité. Filtrez les résultats par catégorie. Vous mangez souvent un yaourt avec des flocons d’avoine ? Quand vous ajoutez le yaourt, Train Libre peut vous suggérer les flocons.
-
-Suivi des compléments alimentaires: Parcourez 40 fiches consacrées aux vitamines, minéraux, acides aminés et autres substances. Créez votre liste, planifiez vos prises et consultez les ingrédients, les études et les précautions d’emploi.
-
-Votre bien-être au quotidien: Notez vos symptômes, votre digestion, votre faim, votre satiété, votre énergie et la qualité de votre sommeil. Retrouvez dans le journal le début et la durée de chaque symptôme.
-
-Une icône à votre goût: Adaptez automatiquement l’icône de l’app à votre couleur préférée ou choisissez vous-même une icône.
-
-Des rappels adaptés à votre journée: Recevez un rappel si vous avez du retard sur votre objectif d’eau ou si vous avez oublié de noter votre poids. Le soir, Train Libre peut vous signaler une journée sans repas enregistré ou un apport en protéines bien inférieur à votre objectif. Choisissez vos heures de tranquillité.
-
-Bonjour, la Suède: Train Libre et tout le catalogue d’exercices sont désormais disponibles en suédois. Vous pouvez aussi choisir la Suède comme région pour la recherche d’aliments.
+Messages IA plus clairs: Si votre fournisseur est surchargé ou ne peut pas analyser la photo d’un repas, l’appli vous propose une autre solution.
 
 ## Support URL (Support Web Page URL)
 https://trainlibre.com/support

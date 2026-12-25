@@ -6,6 +6,14 @@
   Genereer opnieuw met: python3 script/build_whats_new.py --write --sync-store
 -->
 
+## 1.8.1
+
+{chart_line} Vergelijk twee waarden: Met Any-Chart in Statistieken zie je slaap en activiteit in één grafiek. Verschuif één waarde een dag om je slaap te vergelijken met je activiteit op de volgende dag.
+
+{activity} Gewichtsdoelen: Vergelijk je gewichtstrend met de doellijn, bekijk hoe ver je nog van je doel bent en kijk terug op eerdere doelen.
+
+{sparkles} Duidelijkere AI-meldingen: Als je aanbieder overbelast is of geen foto van een maaltijd kan analyseren, geeft de app aan wat je kunt proberen.
+
 ## 1.8.0
 
 {dumbbell} Flexibeler trainen: Wissel tijdens je training van oefening zonder je sets en notities kwijt te raken. Met 150 nieuwe oefeningen heb je nu keuze uit meer dan 1.000 oefeningen. Zoek op spiergroep, beweging en materiaal. Orden routines in mappen, stel een bereik in van bijvoorbeeld 8 tot 12 herhalingen en voeg meerdere notities per oefening toe. Je set- en rusttimers blijven zichtbaar als je de training minimaliseert.

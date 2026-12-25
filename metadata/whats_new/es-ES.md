@@ -6,6 +6,14 @@
   Regenera con: python3 script/build_whats_new.py --write --sync-store
 -->
 
+## 1.8.1
+
+{chart_line} Compara dos métricas: En Estadísticas, Any-Chart muestra el sueño y la actividad en un mismo gráfico. Desplaza una métrica un día para comparar tu sueño con la actividad del día siguiente.
+
+{activity} Objetivos de peso: Compara la tendencia de tu peso con la línea del objetivo, comprueba cuánto te falta y consulta tus objetivos anteriores.
+
+{sparkles} Mensajes de IA más claros: Si tu proveedor está saturado o no puede analizar la foto de una comida, la app te sugiere qué hacer.
+
 ## 1.8.0
 
 {dumbbell} Entrenamientos más flexibles: Cambia de ejercicio en plena sesión sin perder tus series ni tus notas. Con 150 ejercicios nuevos, ya tienes más de 1.000 para elegir. Busca por grupo muscular, movimiento y equipamiento. Organiza las rutinas en carpetas, define rangos de repeticiones, por ejemplo de 8 a 12, y añade varias notas por ejercicio. Al minimizar el entrenamiento, los temporizadores de serie y descanso siguen visibles.

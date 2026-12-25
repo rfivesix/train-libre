@@ -6,6 +6,14 @@
   Newest version first. Regenerate with: python3 script/build_whats_new.py
 -->
 
+## 1.8.1
+
+{chart_line} Compare two metrics: Open Any-Chart in Statistics to see how sleep and activity change together. Shift one metric by a day to compare sleep with the following day’s activity.
+
+{activity} Weight goals: See your weight trend alongside your target line, check how far you are from your goal and revisit previous goals.
+
+{sparkles} Clearer AI messages: If your provider is busy or can’t analyze a meal photo, the app now suggests what to try next.
+
 ## 1.8.0
 
 {dumbbell} Better workouts: Swap exercises mid-workout and keep your sets and notes. With 150 new exercises, you can now search over 1,000 by muscle group, movement and equipment. Organize routines in folders, set rep ranges like 8–12 and add multiple notes per exercise. Your set and rest timers stay visible when your workout is minimized.

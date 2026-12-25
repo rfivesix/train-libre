@@ -1,15 +1,5 @@
-Better workouts: Swap exercises mid-workout and keep your sets and notes. With 150 new exercises, you can now search over 1,000 by muscle group, movement and equipment. Organise routines in folders, set rep ranges like 8–12 and add multiple notes per exercise. Your set and rest timers stay visible when your workout is minimised.
+Compare two metrics: Open Any-Chart in Statistics to see how sleep and activity change together. Shift one metric by a day to compare sleep with the following day’s activity.
 
-New training library: Explore 7 training plans and 23 routines for different experience levels, put together by the developer of Train Libre. You’ll even find the developer’s own training plan. Save a copy and adapt it to your goals.
+Weight goals: See your weight trend alongside your target line, check how far you are from your goal and revisit previous goals.
 
-Easier food and drink logging: Choose from 11 drinks with preset serving sizes. Reuse your last food portion and see calories and nutrients as you adjust it. Narrow your search by category. Often eat yoghurt with oats? When you log the yoghurt, Train Libre can suggest the oats next.
-
-More ways to track supplements: Browse 40 catalogue entries, from vitamins and minerals to amino acids. Build your list, schedule intakes and read about ingredients, studies and safety.
-
-Wellbeing in your diary: Track symptoms, digestion, hunger, fullness, energy and sleep quality. Look back to see when symptoms started and how long they lasted.
-
-Make it yours: Let the app icon match your favourite colour automatically or pick an icon yourself.
-
-Reminders that adapt to your day: Get a nudge if you’re behind on water or haven’t logged your weight. Evening reminders can flag a day without food entries or a big gap to your protein goal. Choose your own quiet hours.
-
-Hello, Sweden: Train Libre and the entire exercise catalogue are now available in Swedish. You can also choose Sweden as your region for food searches.
+Clearer AI messages: If your provider is busy or can’t analyse a meal photo, the app now suggests what to try next.

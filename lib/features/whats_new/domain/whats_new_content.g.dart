@@ -16,6 +16,27 @@ import 'whats_new_release.dart';
 const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
   'en': <WhatsNewRelease>[
     WhatsNewRelease(
+      version: '1.8.1-beta.1',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.chart_line,
+          title: 'Compare two metrics',
+          body: 'Open Any-Chart in Statistics to see how sleep and activity change together. Shift one metric by a day to compare sleep with the following day’s activity.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.activity,
+          title: 'Weight goals',
+          body: 'See your weight trend alongside your target line, check how far you are from your goal and revisit previous goals.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.sparkles,
+          title: 'Clearer AI messages',
+          body: 'If your provider is busy or can’t analyze a meal photo, the app now suggests what to try next.',
+        ),
+      ],
+    ),
+    WhatsNewRelease(
       version: '1.8.0',
       releasedOn: '',
       entries: <WhatsNewEntry>[
@@ -374,6 +395,27 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
     ),
   ],
   'de': <WhatsNewRelease>[
+    WhatsNewRelease(
+      version: '1.8.1-beta.1',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.chart_line,
+          title: 'Zwei Werte vergleichen',
+          body: 'Mit Any-Chart siehst du in der Statistik, wie sich Schlaf und Aktivität gemeinsam entwickeln. Verschiebe einen Wert um einen Tag, um deinen Schlaf mit der Aktivität am Folgetag zu vergleichen.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.activity,
+          title: 'Gewichtsziele',
+          body: 'Vergleiche deinen Gewichtstrend mit der Ziellinie. Du siehst, wie viel dir noch bis zum Ziel fehlt, und kannst frühere Ziele nachschlagen.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.sparkles,
+          title: 'Klarere KI-Hinweise',
+          body: 'Ist dein Anbieter überlastet oder kann er kein Essensfoto auswerten, zeigt dir die App, was du als Nächstes versuchen kannst.',
+        ),
+      ],
+    ),
     WhatsNewRelease(
       version: '1.8.0',
       releasedOn: '',
@@ -734,6 +776,27 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
   ],
   'fr': <WhatsNewRelease>[
     WhatsNewRelease(
+      version: '1.8.1-beta.1',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.chart_line,
+          title: 'Comparez deux indicateurs',
+          body: 'Dans les statistiques, Any-Chart affiche le sommeil et l’activité sur un même graphique. Décalez un indicateur d’un jour pour comparer votre sommeil à votre activité du lendemain.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.activity,
+          title: 'Objectifs de poids',
+          body: 'Comparez la tendance de votre poids à la ligne cible, vérifiez l’écart restant et retrouvez vos anciens objectifs.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.sparkles,
+          title: 'Messages IA plus clairs',
+          body: 'Si votre fournisseur est surchargé ou ne peut pas analyser la photo d’un repas, l’appli vous propose une autre solution.',
+        ),
+      ],
+    ),
+    WhatsNewRelease(
       version: '1.8.0',
       releasedOn: '',
       entries: <WhatsNewEntry>[
@@ -1093,6 +1156,27 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
   ],
   'it': <WhatsNewRelease>[
     WhatsNewRelease(
+      version: '1.8.1-beta.1',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.chart_line,
+          title: 'Confronta due parametri',
+          body: 'In Statistiche, Any-Chart mostra sonno e attività nello stesso grafico. Sposta un parametro di un giorno per confrontare il sonno con l’attività del giorno successivo.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.activity,
+          title: 'Obiettivi di peso',
+          body: 'Confronta l’andamento del peso con la linea dell’obiettivo, verifica quanto manca e rivedi gli obiettivi precedenti.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.sparkles,
+          title: 'Messaggi IA più chiari',
+          body: 'Se il servizio è sovraccarico o non può analizzare la foto di un pasto, l’app ti suggerisce cosa provare.',
+        ),
+      ],
+    ),
+    WhatsNewRelease(
       version: '1.8.0',
       releasedOn: '',
       entries: <WhatsNewEntry>[
@@ -1451,6 +1535,27 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
     ),
   ],
   'ja': <WhatsNewRelease>[
+    WhatsNewRelease(
+      version: '1.8.1-beta.1',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.chart_line,
+          title: '2つの指標を比較',
+          body: '統計の「Any-Chart」で睡眠と活動量を同じグラフに表示できます。片方の指標を1日ずらすと、睡眠と翌日の活動量を比較できます。',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.activity,
+          title: '体重目標',
+          body: '体重の推移と目標ラインを見比べて、目標まであとどれくらいかを確認できます。過去の目標も振り返れます。',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.sparkles,
+          title: 'AIの案内がより明確に',
+          body: 'AIサービスが混み合っているときや食事の写真を解析できないときに、次に試せる方法をお知らせします。',
+        ),
+      ],
+    ),
     WhatsNewRelease(
       version: '1.8.0',
       releasedOn: '',
@@ -1813,6 +1918,27 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
   ],
   'es': <WhatsNewRelease>[
     WhatsNewRelease(
+      version: '1.8.1-beta.1',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.chart_line,
+          title: 'Compara dos métricas',
+          body: 'En Estadísticas, Any-Chart muestra el sueño y la actividad en un mismo gráfico. Desplaza una métrica un día para comparar tu sueño con la actividad del día siguiente.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.activity,
+          title: 'Objetivos de peso',
+          body: 'Compara la tendencia de tu peso con la línea del objetivo, comprueba cuánto te falta y consulta tus objetivos anteriores.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.sparkles,
+          title: 'Mensajes de IA más claros',
+          body: 'Si tu proveedor está saturado o no puede analizar la foto de una comida, la app te sugiere qué hacer.',
+        ),
+      ],
+    ),
+    WhatsNewRelease(
       version: '1.8.0',
       releasedOn: '',
       entries: <WhatsNewEntry>[
@@ -1922,6 +2048,27 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
     ),
   ],
   'nl': <WhatsNewRelease>[
+    WhatsNewRelease(
+      version: '1.8.1-beta.1',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.chart_line,
+          title: 'Vergelijk twee waarden',
+          body: 'Met Any-Chart in Statistieken zie je slaap en activiteit in één grafiek. Verschuif één waarde een dag om je slaap te vergelijken met je activiteit op de volgende dag.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.activity,
+          title: 'Gewichtsdoelen',
+          body: 'Vergelijk je gewichtstrend met de doellijn, bekijk hoe ver je nog van je doel bent en kijk terug op eerdere doelen.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.sparkles,
+          title: 'Duidelijkere AI-meldingen',
+          body: 'Als je aanbieder overbelast is of geen foto van een maaltijd kan analyseren, geeft de app aan wat je kunt proberen.',
+        ),
+      ],
+    ),
     WhatsNewRelease(
       version: '1.8.0',
       releasedOn: '',
@@ -2033,6 +2180,27 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
   ],
   'sv': <WhatsNewRelease>[
     WhatsNewRelease(
+      version: '1.8.1-beta.1',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.chart_line,
+          title: 'Jämför två mätvärden',
+          body: 'Med Any-Chart i statistiken ser du sömn och aktivitet i samma diagram. Förskjut ett värde en dag för att jämföra sömnen med nästa dags aktivitet.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.activity,
+          title: 'Viktmål',
+          body: 'Jämför din vikttrend med mållinjen, se hur långt du har kvar och gå tillbaka till tidigare mål.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.sparkles,
+          title: 'Tydligare AI-meddelanden',
+          body: 'Om din leverantör är överbelastad eller inte kan analysera en måltidsbild föreslår appen vad du kan göra.',
+        ),
+      ],
+    ),
+    WhatsNewRelease(
       version: '1.8.0',
       releasedOn: '',
       entries: <WhatsNewEntry>[
@@ -2116,4 +2284,4 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
 const String kWhatsNewFallbackLanguage = 'en';
 
 /// The version this catalog was generated for, taken from pubspec.yaml.
-const String kWhatsNewGeneratedForVersion = '1.8.0';
+const String kWhatsNewGeneratedForVersion = '1.8.1-beta.1';

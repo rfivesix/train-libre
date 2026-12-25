@@ -59,21 +59,11 @@ OPEN SOURCE E DATI APERTI:
 Train Libre utilizza i cataloghi comunitari Open Food Facts e OpenExerciseDB. Il codice sorgente completo è pubblico, così puoi verificare direttamente i nostri impegni sulla privacy.
 
 ## Release Notes (What's New / Release Notes in this version)
-Allenamenti più flessibili: Sostituisci un esercizio durante la sessione senza perdere serie e note. Con 150 novità, ora puoi scegliere tra oltre 1.000 esercizi. Cerca per gruppo muscolare, movimento e attrezzo. Organizza le routine in cartelle, imposta un intervallo di ripetizioni, ad esempio da 8 a 12, e aggiungi più note per esercizio. I timer delle serie e delle pause restano visibili anche quando riduci a icona l’allenamento.
+Confronta due parametri: In Statistiche, Any-Chart mostra sonno e attività nello stesso grafico. Sposta un parametro di un giorno per confrontare il sonno con l’attività del giorno successivo.
 
-Nuova raccolta di allenamenti: Scopri 7 programmi e 23 routine per diversi livelli di esperienza, preparati dallo sviluppatore di Train Libre. Troverai anche il suo programma personale. Salva una copia e adattala ai tuoi obiettivi.
+Obiettivi di peso: Confronta l’andamento del peso con la linea dell’obiettivo, verifica quanto manca e rivedi gli obiettivi precedenti.
 
-Registrare cibi e bevande è più facile: Scegli tra 11 bevande con porzioni predefinite. Riutilizza l’ultima porzione e controlla calorie e nutrienti mentre regoli la quantità. Filtra la ricerca per categoria. Mangi spesso lo yogurt con i fiocchi d’avena? Quando registri lo yogurt, Train Libre può suggerirti di aggiungere anche i fiocchi.
-
-Più opzioni per gli integratori: Esplora 40 schede del catalogo, dalle vitamine e dai minerali agli amminoacidi. Crea la tua lista, pianifica le assunzioni e consulta ingredienti, studi e precauzioni d’uso.
-
-Il tuo benessere nel diario: Annota sintomi, digestione, fame, sazietà, energia e qualità del sonno. Consulta la cronologia per vedere quando sono comparsi i sintomi e quanto sono durati.
-
-Un’icona su misura: L’icona dell’app può adattarsi automaticamente al tuo colore preferito. Puoi anche scegliere tu l’icona.
-
-Promemoria in base alla tua giornata: Ricevi un promemoria se sei in ritardo con l’obiettivo di idratazione o se non hai ancora registrato il peso. La sera, Train Libre può avvisarti se non hai registrato pasti o se sei ancora lontano dall’obiettivo proteico. Scegli quando silenziare i promemoria.
-
-Ciao, Svezia: Train Libre e l’intero catalogo degli esercizi sono ora disponibili in svedese. Puoi anche scegliere la Svezia come regione per la ricerca degli alimenti.
+Messaggi IA più chiari: Se il servizio è sovraccarico o non può analizzare la foto di un pasto, l’app ti suggerisce cosa provare.
 
 ## Support URL (Support Web Page URL)
 https://trainlibre.com/support

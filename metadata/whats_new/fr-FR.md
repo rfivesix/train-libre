@@ -6,6 +6,14 @@
   récente en premier. Ensuite : python3 script/build_whats_new.py --write --sync-store
 -->
 
+## 1.8.1
+
+{chart_line} Comparez deux indicateurs: Dans les statistiques, Any-Chart affiche le sommeil et l’activité sur un même graphique. Décalez un indicateur d’un jour pour comparer votre sommeil à votre activité du lendemain.
+
+{activity} Objectifs de poids: Comparez la tendance de votre poids à la ligne cible, vérifiez l’écart restant et retrouvez vos anciens objectifs.
+
+{sparkles} Messages IA plus clairs: Si votre fournisseur est surchargé ou ne peut pas analyser la photo d’un repas, l’appli vous propose une autre solution.
+
 ## 1.8.0
 
 {dumbbell} Des séances plus flexibles: Remplacez un exercice en cours de séance sans perdre vos séries ni vos notes. Avec 150 nouveautés, le catalogue dépasse les 1 000 exercices. Recherchez-les par groupe musculaire, mouvement et matériel. Classez vos routines par dossier, fixez une plage de répétitions, par exemple de 8 à 12, et ajoutez plusieurs notes par exercice. Les chronomètres de série et de repos restent visibles quand vous réduisez la séance.

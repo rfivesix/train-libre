@@ -6,6 +6,14 @@
   Danach ausführen: python3 script/build_whats_new.py --write --sync-store
 -->
 
+## 1.8.1
+
+{chart_line} Zwei Werte vergleichen: Mit Any-Chart siehst du in der Statistik, wie sich Schlaf und Aktivität gemeinsam entwickeln. Verschiebe einen Wert um einen Tag, um deinen Schlaf mit der Aktivität am Folgetag zu vergleichen.
+
+{activity} Gewichtsziele: Vergleiche deinen Gewichtstrend mit der Ziellinie. Du siehst, wie viel dir noch bis zum Ziel fehlt, und kannst frühere Ziele nachschlagen.
+
+{sparkles} Klarere KI-Hinweise: Ist dein Anbieter überlastet oder kann er kein Essensfoto auswerten, zeigt dir die App, was du als Nächstes versuchen kannst.
+
 ## 1.8.0
 
 {dumbbell} Noch besser trainieren: Tausche im Training Übungen aus, ohne Sätze oder Notizen zu verlieren. Mit 150 neuen Übungen hast du jetzt über 1.000 zur Auswahl. Suche nach Muskelgruppe, Bewegung und Gerät. Sortiere Routinen in Ordner, lege Wiederholungsbereiche wie 8–12 fest und ergänze mehrere Notizen pro Übung. Auch im minimierten Workout bleiben Satz- und Pausentimer sichtbar.
