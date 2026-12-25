@@ -3,6 +3,37 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:train_libre/widgets/common/glass_progress_bar.dart';
 
 void main() {
+  testWidgets('goal effects pause for reduced motion and inactive tabs', (
+    tester,
+  ) async {
+    Widget card({bool reduced = false, bool active = true}) => MaterialApp(
+      home: MediaQuery(
+        data: MediaQueryData(disableAnimations: reduced),
+        child: TickerMode(
+          enabled: active,
+          child: const GlassProgressBar.card(
+            progress: .86,
+            color: Color(0x30DDFF00),
+            child: SizedBox(height: 96),
+          ),
+        ),
+      ),
+    );
+
+    await tester.pumpWidget(card());
+    await tester.pump(const Duration(seconds: 1));
+    expect(tester.binding.hasScheduledFrame, isTrue);
+    await tester.pumpWidget(card(reduced: true));
+    await tester.pump(const Duration(seconds: 1));
+    expect(tester.binding.hasScheduledFrame, isFalse);
+    await tester.pumpWidget(card());
+    await tester.pump();
+    expect(tester.binding.hasScheduledFrame, isTrue);
+    await tester.pumpWidget(card(active: false));
+    await tester.pump(const Duration(seconds: 1));
+    expect(tester.binding.hasScheduledFrame, isFalse);
+  });
+
   // Regression guard: NutritionSummaryWidget lays these bars out inside an
   // IntrinsicHeight. Anything in GlassProgressBar's build that does not support
   // intrinsic dimensions (a LayoutBuilder at the root, for example) makes the

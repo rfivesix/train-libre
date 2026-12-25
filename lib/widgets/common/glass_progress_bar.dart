@@ -450,7 +450,7 @@ class _GoalFillPainter extends CustomPainter {
     // Continuous pixel growth from 0% to 100%; density ramps up strongly
     // toward 100% (up to ~450 crisp pixels) with almost all added pixels
     // being small and fine micro-pixels.
-    final sizeScale = 0.35 + 0.65 * progress;
+    final sizeScale = 0.35 + 0.65 * progress + 0.25 * intensity;
     final count =
         8 + progress * 42 + intensity * 240 + intensity * progress * 160;
     for (int i = 0; i < count; i++) {
@@ -540,7 +540,32 @@ class _GoalFillPainter extends CustomPainter {
         paint,
       );
     }
+    _paintEdgePixels(canvas, rect, paint);
     canvas.restore();
+  }
+
+  // Short flights build up density at the boundary independently of the
+  // larger pixels that travel across the full card.
+  void _paintEdgePixels(Canvas canvas, Rect rect, Paint paint) {
+    final band = math.min(96.0, rect.width);
+    final count = rect.height * band * (.035 + .029 * progress);
+    final sizeScale = .55 + .85 * progress * progress;
+    for (int i = 0; i < count; i++) {
+      final age = (i * .618034 + clock.value * (7 + i % 6)) % 1;
+      final reach = band * (.25 + .75 * ((i * .754878) % 1));
+      final side = (.8 + 1.15 * ((i * .56984) % 1)) * sizeScale;
+      final x = rect.right - age * reach;
+      final y =
+          rect.height * ((i * .414214 + .13) % 1) + 2.5 * math.sin(i + age * 6);
+      final fade = math.min(1.0, age * 33) * (1 - age);
+      paint.color = color.withValues(
+        alpha: .82 * fade * math.min(1.0, count - i),
+      );
+      canvas.drawRect(
+        Rect.fromCenter(center: Offset(x, y), width: side, height: side),
+        paint,
+      );
+    }
   }
 
   @override
