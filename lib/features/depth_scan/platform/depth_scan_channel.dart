@@ -86,13 +86,15 @@ class DepthScanChannel implements IDepthScanService {
   Stream<String>? _barcodeStream;
   Stream<double?>? _liveDistanceStream;
 
+  static bool get _isIos => !kIsWeb && Platform.isIOS;
+
   @override
   Future<bool> isLiDARSupported() async => (await capability()).depthSupported;
 
   @override
   Future<DepthScanCapability> capability() async {
     if (_cachedCapability != null) return _cachedCapability!;
-    if (!Platform.isIOS) {
+    if (!_isIos) {
       _cachedCapability = DepthScanCapability.none;
       return _cachedCapability!;
     }
@@ -118,7 +120,7 @@ class DepthScanChannel implements IDepthScanService {
   /// configures once and only restarts when it was stopped.
   @override
   Future<bool> startSession() async {
-    if (!Platform.isIOS) return false;
+    if (!_isIos) return false;
     try {
       return await _channel.invokeMethod<bool>('start') ?? false;
     } catch (e) {
@@ -131,7 +133,7 @@ class DepthScanChannel implements IDepthScanService {
   /// It omits LiDAR depth and barcode outputs, which the chat composer does not
   /// use and which add noticeable startup latency on some iPhones.
   Future<bool> startChatCameraSession() async {
-    if (!Platform.isIOS) return false;
+    if (!_isIos) return false;
     try {
       return await _channel.invokeMethod<bool>('startChatCamera') ?? false;
     } catch (e) {
@@ -142,7 +144,7 @@ class DepthScanChannel implements IDepthScanService {
 
   @override
   Future<void> stopSession() async {
-    if (!Platform.isIOS) return;
+    if (!_isIos) return;
     try {
       await _channel.invokeMethod<bool>('stop');
     } catch (e) {
@@ -152,7 +154,7 @@ class DepthScanChannel implements IDepthScanService {
 
   @override
   Future<bool> toggleTorch() async {
-    if (!Platform.isIOS) return false;
+    if (!_isIos) return false;
     try {
       return await _channel.invokeMethod<bool>('toggleTorch') ?? false;
     } catch (e) {
@@ -163,7 +165,7 @@ class DepthScanChannel implements IDepthScanService {
 
   @override
   Future<bool> isTorchOn() async {
-    if (!Platform.isIOS) return false;
+    if (!_isIos) return false;
     try {
       return await _channel.invokeMethod<bool>('getTorchStatus') ?? false;
     } catch (e) {
@@ -174,7 +176,7 @@ class DepthScanChannel implements IDepthScanService {
 
   /// Toggles between the rear and selfie cameras in the shared iOS session.
   Future<bool> switchCamera() async {
-    if (!Platform.isIOS) return false;
+    if (!_isIos) return false;
     try {
       return await _channel.invokeMethod<bool>('switchCamera') ?? false;
     } catch (e) {
@@ -188,7 +190,7 @@ class DepthScanChannel implements IDepthScanService {
   /// whether the user already dismissed a suggestion.
   @override
   Stream<String> get barcodes {
-    if (!Platform.isIOS) return const Stream<String>.empty();
+    if (!_isIos) return const Stream<String>.empty();
     _barcodeStream ??= _barcodeChannel
         .receiveBroadcastStream()
         .map((event) => event as String)
@@ -199,7 +201,7 @@ class DepthScanChannel implements IDepthScanService {
   /// Current absolute LiDAR distance in centimetres. Devices without a live
   /// absolute depth output produce no values.
   Stream<double?> get liveDistanceCm {
-    if (!Platform.isIOS) return const Stream<double?>.empty();
+    if (!_isIos) return const Stream<double?>.empty();
     _liveDistanceStream ??= _liveDistanceChannel
         .receiveBroadcastStream()
         .map((event) => event is num ? event.toDouble() * 100 : null);
@@ -217,7 +219,7 @@ class DepthScanChannel implements IDepthScanService {
   }
 
   Future<DepthCaptureResult?> _capture({required String method}) async {
-    if (!Platform.isIOS) return null;
+    if (!_isIos) return null;
 
     try {
       final res = await _channel.invokeMapMethod<String, dynamic>(method);

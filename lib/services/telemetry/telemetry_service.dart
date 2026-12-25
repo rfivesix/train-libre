@@ -3,6 +3,8 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
+
 import 'telemetry_service_noop.dart';
 import 'telemetry_service_posthog.dart';
 
@@ -241,7 +243,7 @@ abstract class TelemetryService {
       'DISABLE_TELEMETRY',
       defaultValue: false,
     );
-    if (isTelemetryDisabled) {
+    if (kIsWeb || isTelemetryDisabled) {
       return const NoOpTelemetryService();
     }
     return PostHogTelemetryService();
@@ -250,9 +252,11 @@ abstract class TelemetryService {
   /// Resolves the current system locale string (e.g. 'de_DE') and 2-letter ISO country code (e.g. 'DE').
   static (String locale, String country) resolveSystemLocaleAndCountry() {
     String localeStr = 'de_DE';
-    try {
-      localeStr = Platform.localeName;
-    } catch (_) {}
+    if (!kIsWeb) {
+      try {
+        localeStr = Platform.localeName;
+      } catch (_) {}
+    }
 
     String? countryCode;
 

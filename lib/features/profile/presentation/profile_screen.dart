@@ -1,5 +1,5 @@
 // lib/features/profile/presentation/profile_screen.dart
-import 'dart:io';
+import 'dart:io' if (dart.library.js_interop) 'package:train_libre/demo/web_io.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';

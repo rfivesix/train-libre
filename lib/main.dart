@@ -1,6 +1,10 @@
 // lib/main.dart
 
 import 'dart:async';
+import 'demo/ios_demo_frame.dart';
+import 'demo/web_theme_bridge_stub.dart'
+    if (dart.library.js_interop) 'demo/web_theme_bridge.dart';
+import 'features/workout/domain/models/manual_training_plan.dart';
 import 'dart:io';
 
 import 'package:dynamic_color/dynamic_color.dart';
@@ -134,6 +138,10 @@ void callbackDispatcher() {
 }
 
 void main() async {
+  if (kIsWeb) {
+    await launchDemo();
+    return;
+  }
   WidgetsFlutterBinding.ensureInitialized();
 
   // Opened before anything else runs, so the phases below are measured against
@@ -227,6 +235,67 @@ void main() async {
       debugPrint('Health weight import failed: $error');
     }
   }());
+  await launchApp(database, prefs, initialGlassQuality, healthExportCoordinator,
+      isFreshInstall: isFreshInstall, isLegalOutdated: isLegalOutdated);
+
+  // Background update checks are handled by AppInitializerScreen.
+  Workmanager().initialize(callbackDispatcher);
+
+  Workmanager().registerPeriodicTask(
+    "1",
+    "tdeeCalculationTask",
+    frequency: const Duration(hours: 12),
+    existingWorkPolicy: ExistingPeriodicWorkPolicy.keep,
+  );
+}
+
+Future<void> launchDemo() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  FlutterError.onError = (details) {
+    debugPrint('Demo: ${details.exceptionAsString()}\n${details.stack}');
+  };
+  await initializeDateFormatting();
+  await LiquidGlassWidgets.initialize();
+  final demoTheme =
+      (isDemoLightThemeRequested() ||
+          Uri.base.queryParameters['theme'] == 'light')
+      ? ThemeMode.light
+      : ThemeMode.dark;
+  // Keep the entire demo session ephemeral, including settings.
+  // ignore: invalid_use_of_visible_for_testing_member
+  SharedPreferences.setMockInitialValues({
+    'unit_system': 'metric', 'theme_mode': demoTheme.index,
+    'steps_tracking_enabled': true, 'sleep_tracking_enabled': true,
+    'pulse_tracking_enabled': true, 'ai_enabled': false,
+    'has_prompted_progression_engine': true,
+    'is_exercise_catalog_initialized': true,
+    'has_requested_review_after_workout_summary': true,
+    'haptics_enabled': false, 'show_workout_e1rm': true,
+  });
+  final prefs = await SharedPreferences.getInstance();
+  AiOverlayDemoSettings.initialize(prefs);
+  final database = db.AppDatabase();
+  DatabaseHelper.setDriftDb(database);
+  final plans = ManualTrainingPlanRepository(database: database);
+  final workouts = WorkoutLocalDataSource(database);
+  final routines = await database.select(database.routines).get();
+  final days = <TrainingPlanDay>[];
+  for (final name in ['Pull',null,'Legs',null,'Push',null,null]) {
+    if(name == null) {
+      days.add(const TrainingPlanDay());
+    } else {
+      final routine = await workouts.getRoutineById(routines.singleWhere((r)=>r.name==name).localId);
+      days.add(await plans.dayFromRoutine(routine!));
+    }
+  }
+  await plans.createPlan(name:'Pull · Legs · Push', kind:TrainingPlanKind.week,days:days);
+  await launchApp(database, prefs, null, null,
+      isFreshInstall: false, isLegalOutdated: false);
+}
+
+Future<void> launchApp(db.AppDatabase database, SharedPreferences prefs,
+    GlassQuality? initialGlassQuality, HealthExportCoordinator? healthExportCoordinator,
+    {required bool isFreshInstall, required bool isLegalOutdated}) async {
   final diaryLocalDataSource = DiaryLocalDataSource(database);
   final workoutLocalDataSource = WorkoutLocalDataSource(database);
   final exerciseCatalogLocalDataSource = ExerciseCatalogLocalDataSource(
@@ -246,6 +315,13 @@ void main() async {
   );
 
   final themeService = ThemeService(); // Create an instance
+  if (kIsWeb) {
+    registerDemoThemeBridge((isLight) {
+      final mode = isLight ? ThemeMode.light : ThemeMode.dark;
+      unawaited(prefs.setInt('theme_mode', mode.index));
+      unawaited(themeService.setThemeMode(mode));
+    });
+  }
   final unitService = UnitService();
   final experienceLevelService = ExperienceLevelService();
   final trainingAutonomyService = TrainingAutonomyService(database);
@@ -323,7 +399,7 @@ void main() async {
         ],
         child: MyApp(
           healthExportCoordinator: healthExportCoordinator,
-          home: isFreshInstall
+          home: kIsWeb ? const MainScreen() : isFreshInstall
               ? const InitialConsentScreen(
                   nextScreen: AppInitializerScreen(skipOffDatabase: true),
                 )
@@ -337,15 +413,6 @@ void main() async {
     ),
   );
 
-  // Background update checks are handled by AppInitializerScreen.
-  Workmanager().initialize(callbackDispatcher);
-
-  Workmanager().registerPeriodicTask(
-    "1",
-    "tdeeCalculationTask",
-    frequency: const Duration(hours: 12),
-    existingWorkPolicy: ExistingPeriodicWorkPolicy.keep,
-  );
 }
 
 /// The entry point of the Train Libre application.
@@ -405,6 +472,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
       onPause: _onAppPause,
       onHide: _onAppPause,
       onResume: () {
+        if (kIsWeb) return;
         _hasHandledCurrentBackground = false;
         final reminders = context.read<DiaryReminderService?>();
         if (reminders != null) unawaited(reminders.synchronize());
@@ -555,6 +623,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
   /// Silently snapshot and upload the database to iCloud when the app is
   /// backgrounded. Only runs if the user has enabled iCloud sync.
   Future<void> _onAppPause() async {
+    if (kIsWeb) return;
     // iOS sends both `hidden` and `paused` for one trip to the background.
     // AppLifecycleListener maps both to this callback, so without this guard
     // the same telemetry flush and iCloud eligibility checks raced twice.
@@ -651,6 +720,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
 
         // --- Light theme (Material 2, but with ColorScheme from seed) ---
         final baseLightTheme = ThemeData(
+          platform: kIsWeb ? TargetPlatform.iOS : null,
           useMaterial3: false, // No Material You
           colorScheme: lightScheme,
           extensions: [
@@ -876,6 +946,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
 
         // --- Dark theme (Material 2, OLED, accent from seed) ---
         final baseDarkTheme = ThemeData(
+          platform: kIsWeb ? TargetPlatform.iOS : null,
           useMaterial3: false, // No Material You
           colorScheme: darkScheme,
           extensions: [
@@ -1098,8 +1169,22 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
           ),
         );
 
+        Locale? webDemoLocale;
+        if (kIsWeb) {
+          final requestedLang = Uri.base.queryParameters['lang']?.toLowerCase();
+          if (requestedLang != null && requestedLang.isNotEmpty) {
+            for (final supported in AppLocalizations.supportedLocales) {
+              if (supported.languageCode.toLowerCase() == requestedLang) {
+                webDemoLocale = supported;
+                break;
+              }
+            }
+          }
+        }
+
         return MaterialApp(
           navigatorKey: _navigatorKey,
+          locale: webDemoLocale,
           navigatorObservers: [appRouteObserver, jankRouteObserver],
           debugShowCheckedModeBanner: false,
           scrollBehavior: NoGlowScrollBehavior(),
@@ -1189,7 +1274,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
             );
           },
           builder: (context, child) {
-            return AppGlassTheme(
+            final appTree = AppGlassTheme(
               child: Overlay(
                 initialEntries: [
                   OverlayEntry(
@@ -1229,6 +1314,10 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
                 ],
               ),
             );
+            if (kIsWeb && Uri.base.queryParameters['frame'] == 'ios') {
+              return IosDemoFrameOverlay(child: appTree);
+            }
+            return appTree;
           },
           home: widget.home,
         );

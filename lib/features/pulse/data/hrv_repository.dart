@@ -1,4 +1,5 @@
-import 'dart:io';
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'dart:io' if (dart.library.js_interop) 'package:train_libre/demo/web_io.dart';
 
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -67,6 +68,18 @@ class HealthHrvRepository {
       native_id TEXT PRIMARY KEY NOT NULL, source_id TEXT NOT NULL,
       start_ms INTEGER NOT NULL, end_ms INTEGER NOT NULL, sdnn_ms REAL NOT NULL
     )''');
+    if (kIsWeb) {
+      final rows = await db.customSelect('SELECT * FROM pulse_hrv_samples ORDER BY start_ms').get();
+      final samples = [
+        for (final row in rows)
+          if (row.read<int>('start_ms') >= fromUtc.millisecondsSinceEpoch &&
+              row.read<int>('start_ms') < toUtc.millisecondsSinceEpoch)
+            HrvSample(startUtc:DateTime.fromMillisecondsSinceEpoch(row.read<int>('start_ms'),isUtc:true),
+            endUtc:DateTime.fromMillisecondsSinceEpoch(row.read<int>('end_ms'),isUtc:true),
+            sdnnMs:row.read<double>('sdnn_ms'),nativeId:row.read<String>('native_id'),sourceId:'demo'),
+      ];
+      return HrvSummary(state:samples.isEmpty?HrvState.noData:HrvState.available,samples:samples);
+    }
     try {
       await _ensureAuthorization();
       final rows =

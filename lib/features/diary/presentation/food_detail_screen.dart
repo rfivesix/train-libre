@@ -1,6 +1,9 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
+
+import '../../../demo/demo_unavailable.dart';
 
 import '../../../util/decimal_input.dart';
 import '../data/sources/product_local_data_source.dart';
@@ -296,6 +299,10 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
   }
 
   Future<void> _exportBaseDb() async {
+    if (kIsWeb) {
+      showDemoUnavailableSnackBar(context);
+      return;
+    }
     try {
       final path = await _getBaseDbPath();
       final file = XFile(path, name: p.basename(path));

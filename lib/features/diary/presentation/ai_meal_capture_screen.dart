@@ -1,7 +1,7 @@
 // lib/screens/ai_meal_capture_screen.dart
 
 import 'dart:async';
-import 'dart:io';
+import 'dart:io' if (dart.library.js_interop) 'package:train_libre/demo/web_io.dart';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 

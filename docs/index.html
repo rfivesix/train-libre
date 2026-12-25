@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' data: https:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests;">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -37,7 +37,7 @@
   <meta name="twitter:image:alt" content="Workout and nutrition tracking in Train Libre">
 
   <title>Train Libre | Workout and food diary</title>
-  <link rel="stylesheet" href="style.css?v=20261219-2">
+  <link rel="stylesheet" href="style.css?v=20261225-1">
   <link rel="stylesheet" href="katex.min.css">
   <script src="theme.js"></script>
 
@@ -248,7 +248,12 @@
             <li data-i18n="hero_trust_local">Stored on your device</li>
             <li data-i18n="hero_trust_license">GPL-3.0</li>
           </ul>
-          <a href="#showcase" class="hero-explore-link" data-i18n="hero_explore">View screenshots</a>
+          <div class="demo-actions">
+            <button type="button" id="try-app" class="button button-primary" aria-haspopup="dialog" aria-controls="app-demo">
+              <span data-i18n="demo_open">Try the live demo</span>
+            </button>
+            <a href="#showcase" class="hero-explore-link" data-i18n="hero_explore">View screenshots</a>
+          </div>
         </div>
 
         <div class="hero-stage-wrap reveal delay-1">
@@ -2313,7 +2318,40 @@
     </footer>
   </div>
 
-  <script src="script.js?v=20261219"></script>
+  <dialog id="app-demo" aria-labelledby="demo-title">
+    <div class="demo-bar">
+      <strong id="demo-title">Train Libre · Demo</strong>
+      <div class="demo-bar-actions">
+        <button type="button" class="modal-btn modal-btn-text" data-reset data-i18n="demo_reset">Reset</button>
+        <button type="button" class="control-btn modal-btn" id="demo-theme-toggle" aria-label="Toggle light and dark mode" data-i18n-aria-label="lightbox_theme_toggle">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button type="button" class="control-btn modal-btn" data-close data-i18n-aria-label="demo_close" aria-label="Close demo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="demo-device"></div>
+    <p data-i18n="demo_notice">30 days of sample data. Changes disappear when you close the demo.</p>
+  </dialog>
+  <script src="script.js?v=20261225-1"></script>
+  <script src="demo-launcher.js?v=20261224-5"></script>
 </body>
 
 </html>

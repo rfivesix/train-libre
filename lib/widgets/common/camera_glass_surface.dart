@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
-import 'package:flutter/foundation.dart' show defaultTargetPlatform;
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
 import 'package:flutter/rendering.dart' show PlatformViewHitTestBehavior;
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:material_ui/material_ui.dart';
@@ -41,7 +41,7 @@ class CameraGlassSurface extends StatelessWidget {
 
     // The iOS camera preview is composed by UIKit outside the Flutter scene.
     // Keep its glass backdrop in the same compositor as the live preview.
-    if (overPlatformView && Platform.isIOS) {
+    if (!kIsWeb && overPlatformView && Platform.isIOS) {
       return SizedBox.square(
         dimension: dimension,
         child: Stack(

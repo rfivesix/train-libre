@@ -6,10 +6,13 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:flutter/services.dart';
+
+import '../../demo/demo_unavailable.dart';
 
 import '../workout/data/sources/workout_local_data_source.dart';
 import '../../generated/app_localizations.dart';
@@ -40,6 +43,10 @@ class ShareService {
     required BuildContext context,
     required WorkoutLog workout,
   }) async {
+    if (kIsWeb) {
+      showDemoUnavailableSnackBar(context);
+      return;
+    }
     final l10n = AppLocalizations.of(context)!;
     await showGlassBottomMenu<void>(
       context: context,
@@ -98,6 +105,10 @@ class ShareService {
     required BuildContext context,
     required Routine routine,
   }) async {
+    if (kIsWeb) {
+      showDemoUnavailableSnackBar(context);
+      return;
+    }
     unawaited(
       TelemetryService.instance.trackFeatureUsed(
         featureKey: FeatureKey.routineShared,
@@ -139,6 +150,10 @@ class ShareService {
     required BuildContext context,
     required ManualTrainingPlan plan,
   }) async {
+    if (kIsWeb) {
+      showDemoUnavailableSnackBar(context);
+      return;
+    }
     final payload = ShareLinkCodec.forPlan(plan);
     await _showPortableShareSheet(context, payload);
   }
@@ -147,6 +162,10 @@ class ShareService {
     required BuildContext context,
     required Map<String, dynamic> meal,
   }) async {
+    if (kIsWeb) {
+      showDemoUnavailableSnackBar(context);
+      return;
+    }
     try {
       final payload = await const ShareLinkRepository().forRecipe(meal);
       if (context.mounted) await _showPortableShareSheet(context, payload);

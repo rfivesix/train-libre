@@ -2017,7 +2017,7 @@ class BackupManager {
     String? dirPath,
     bool force = false,
   }) async {
-    if (Platform.isIOS || Platform.isMacOS) return false;
+    if (kIsWeb || Platform.isIOS || Platform.isMacOS) return false;
 
     try {
       final prefs = await _prefsLoader();

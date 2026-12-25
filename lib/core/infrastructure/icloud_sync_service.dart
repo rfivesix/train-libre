@@ -129,7 +129,7 @@ class ICloudSyncService {
   }
 
   static void _ensurePatchedPlatform() {
-    if (Platform.isIOS || Platform.isMacOS) {
+    if (!kIsWeb && (Platform.isIOS || Platform.isMacOS)) {
       try {
         if (ICloudStoragePlatform.instance
             is! PatchedMethodChannelICloudStorage) {
@@ -245,7 +245,7 @@ class ICloudSyncService {
   /// Safe to call in the background (e.g. on app pause).
   /// Returns `true` if the upload was performed successfully, `false` otherwise.
   Future<bool> syncIfEnabled(AppDatabase db) async {
-    if (!Platform.isIOS && !Platform.isMacOS) return false;
+    if (kIsWeb || (!Platform.isIOS && !Platform.isMacOS)) return false;
     if (_isSyncing) return false;
     final enabled = await isSyncEnabled();
     if (!enabled) return false;
@@ -263,7 +263,7 @@ class ICloudSyncService {
     AppDatabase db, {
     void Function(double progress)? onProgress,
   }) async {
-    if (!Platform.isIOS && !Platform.isMacOS) return false;
+    if (kIsWeb || (!Platform.isIOS && !Platform.isMacOS)) return false;
     if (_isSyncing) return false;
     _pendingBackup = Completer<void>();
 
@@ -433,7 +433,7 @@ class ICloudSyncService {
 
   /// Returns `true` if this account has a backup in its iCloud container.
   Future<bool> hasICloudBackup() async {
-    if (!Platform.isIOS && !Platform.isMacOS) return false;
+    if (kIsWeb || (!Platform.isIOS && !Platform.isMacOS)) return false;
     try {
       return await _remoteBackupName() != null;
     } catch (_) {
@@ -475,7 +475,7 @@ class ICloudSyncService {
   Future<bool> downloadAndRestore({
     void Function(double progress)? onProgress,
   }) async {
-    if (!Platform.isIOS && !Platform.isMacOS) return false;
+    if (kIsWeb || (!Platform.isIOS && !Platform.isMacOS)) return false;
 
     final workDir = await _localBackupDir;
     final downloadPath = p.join(workDir.path, 'icloud_restore_download');

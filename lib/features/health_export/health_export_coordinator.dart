@@ -90,10 +90,12 @@ class HealthExportCoordinator {
     _subscription = null;
   }
 
-  static List<HealthExportPlatform> _platformsForCurrentOs() =>
-      switch (Platform.operatingSystem) {
-        'ios' => const [HealthExportPlatform.appleHealth],
-        'android' => const [HealthExportPlatform.healthConnect],
-        _ => const <HealthExportPlatform>[],
-      };
+  static List<HealthExportPlatform> _platformsForCurrentOs() {
+    if (kIsWeb) return const <HealthExportPlatform>[];
+    return switch (Platform.operatingSystem) {
+      'ios' => const [HealthExportPlatform.appleHealth],
+      'android' => const [HealthExportPlatform.healthConnect],
+      _ => const <HealthExportPlatform>[],
+    };
+  }
 }

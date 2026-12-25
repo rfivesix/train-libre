@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'dart:io';
+import 'dart:io' if (dart.library.js_interop) 'package:train_libre/demo/web_io.dart';
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart' show kDebugMode;

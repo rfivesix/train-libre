@@ -2,6 +2,7 @@ import '../../diary/presentation/wellbeing_entry_sheet.dart';
 import '../../../util/glass_preferences.dart';
 
 import 'dart:async';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
@@ -194,6 +195,7 @@ class _MainScreenState extends State<MainScreen>
   }
 
   void _scheduleIdleStartupWork() {
+    if (kIsWeb) return;
     SchedulerBinding.instance.scheduleTask(
       () async {
         if (!mounted) return;
@@ -288,6 +290,7 @@ class _MainScreenState extends State<MainScreen>
   /// steps tick up). Matches [HomeWidgetSyncService.statisticsMaxAge] so it
   /// fires right as the cached statistics would age out anyway.
   void _startWidgetRefreshTimer() {
+    if (kIsWeb) return;
     _widgetRefreshTimer?.cancel();
     _widgetRefreshTimer = Timer.periodic(const Duration(minutes: 15), (_) {
       unawaited(_syncHomeWidgetsNow(forceStatistics: false));
@@ -600,6 +603,7 @@ class _MainScreenState extends State<MainScreen>
   /// Debounced inside the service, so calling it from several paths that a
   /// single user action triggers costs one write, not several.
   void refreshHomeWidgets() {
+    if (kIsWeb) return;
     if (!mounted) return;
     context.read<HomeWidgetSyncService>().scheduleRefresh(
       l10n: AppLocalizations.of(context)!,

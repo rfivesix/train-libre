@@ -373,7 +373,7 @@ class AiService {
   /// the accessibility attribute, so it removes the backup-eligible item that
   /// the new-options read cannot see.
   static Future<void> migrateSecureStorageToDeviceOnly() async {
-    if (!Platform.isIOS && !Platform.isMacOS) return;
+    if (kIsWeb || (!Platform.isIOS && !Platform.isMacOS)) return;
     final prefs = await SharedPreferences.getInstance();
     const migrationFlag = 'ai_secure_storage_device_only_v1';
     if (prefs.getBool(migrationFlag) ?? false) return;
@@ -411,8 +411,7 @@ class AiService {
   List<AiProviderMetadata> getSupportedProviders() =>
       _providerRegistry.values.where((p) {
         if (p.provider == AiProvider.appleFoundation &&
-            !kIsWeb &&
-            !Platform.isIOS) {
+            (kIsWeb || !Platform.isIOS)) {
           return false;
         }
         return true;

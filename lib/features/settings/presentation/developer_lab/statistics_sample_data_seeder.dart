@@ -20,10 +20,10 @@ import '../../../../services/health/steps_sync_service.dart';
 class StatisticsSampleDataSeeder {
   static const String idPrefix = 'dev_stats_sample_';
 
-  static Future<void> seedAll({DatabaseHelper? dbHelper}) async {
+  static Future<void> seedAll({DatabaseHelper? dbHelper, DateTime? demoDate}) async {
     final helper = dbHelper ?? DatabaseHelper.instance;
     final database = await helper.database;
-    final now = DateTime.now();
+    final now = demoDate ?? DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
 
     await clearSampleData(dbHelper: helper);
@@ -36,8 +36,8 @@ class StatisticsSampleDataSeeder {
       await _seedWater(database, today);
       await _seedWorkoutsAndPrs(database, today);
       await _seedSteps(database, today, now);
-      await _seedPulseAndHrv(database, today, now);
-      await _seedSleepSessions(database, today);
+      await _seedPulseAndHrv(database, today, now, demoDate != null ? 30 : 7);
+      await _seedSleepSessions(database, today, demoDate != null ? 30 : 14);
     });
 
     await SleepPipelineService(database: database).recomputeStoredHistory();
@@ -486,8 +486,9 @@ class StatisticsSampleDataSeeder {
     db.AppDatabase database,
     DateTime today,
     DateTime now,
+    int days,
   ) async {
-    for (var offset = 6; offset >= 0; offset--) {
+    for (var offset = days - 1; offset >= 0; offset--) {
       final day = today.subtract(Duration(days: offset));
       final maxHour = offset == 0 ? math.max(7, now.hour) : 23;
       for (var hour = 0; hour <= maxHour; hour++) {
@@ -548,12 +549,13 @@ class StatisticsSampleDataSeeder {
   static Future<void> _seedSleepSessions(
     db.AppDatabase database,
     DateTime today,
+    int days,
   ) async {
     final sessionsDao = SleepCanonicalSessionsDao(database);
     final segmentsDao = SleepCanonicalStageSegmentsDao(database);
     final now = DateTime.now().toUtc();
 
-    for (var offset = 13; offset >= 0; offset--) {
+    for (var offset = days - 1; offset >= 0; offset--) {
       final wakeDay = today.subtract(Duration(days: offset));
       final bedtimeMinOffset = (offset % 4) * 15;
       final durationMinutes = 435 + (offset % 5) * 18;
@@ -621,6 +623,24 @@ class StatisticsSampleDataSeeder {
         cursor = next;
       }
       await segmentsDao.upsertBatch(segmentBatch);
+      if (days == 30) {
+        await SleepCanonicalHeartRateSamplesDao(database).upsertBatch([
+          for (int i = 0; i < durationMinutes; i += 10)
+            SleepCanonicalHeartRateSampleCompanion(
+              id: '${sessionId}_hr_$i',
+              sessionId: sessionId,
+              sourcePlatform: 'healthkit',
+              sourceAppId: 'dev.sample',
+              sourceConfidence: 'high',
+              sourceRecordHash: '${sessionId}_hr_$i',
+              normalizationVersion: '1',
+              sampledAt: bedTime.toUtc().add(Duration(minutes: i)),
+              bpm: (55 + offset % 5 + 3 * math.sin(i / 17) + 2 * math.cos(i / 6)).roundToDouble(),
+              importedAt: now,
+              normalizedAt: now,
+            ),
+        ]);
+      }
     }
   }
 }

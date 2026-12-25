@@ -6,7 +6,10 @@ import 'widgets/food_search_sections.dart';
 
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
+
+import '../../../demo/demo_unavailable.dart';
 
 import '../../../data/database_helper.dart';
 import '../data/sources/product_local_data_source.dart';
@@ -1092,6 +1095,10 @@ class _AddFoodScreenState extends State<AddFoodScreen>
               body: l10n.offPlaceholderText,
               icon: LucideIcons.database,
               onDownloadPressed: () async {
+                if (kIsWeb) {
+                  showDemoUnavailableSnackBar(context);
+                  return;
+                }
                 await BasisDataManager.instance
                     .promptOffDatabaseDownloadIfFirstTime(context);
                 await _checkDbStatus();

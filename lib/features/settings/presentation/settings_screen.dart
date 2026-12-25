@@ -1,7 +1,8 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import '../../../widgets/common/app_scrollbar.dart';
 
 import 'dart:async';
-import 'dart:io';
+import 'dart:io' if (dart.library.js_interop) 'package:train_libre/demo/web_io.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -350,6 +351,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   tileKey: const Key('settings_appearance_entry'),
                   wrapInCard: false,
                 ),
+                if(!kIsWeb)
                 _buildNavigationCard(
                   context: context,
                   icon: LucideIcons.bell,
@@ -544,6 +546,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
               ],
             ),
+            if (!kIsWeb) ...[
             const SizedBox(height: DesignConstants.spacingXL),
             AppSectionHeader(
               key: const Key('settings_section_health_tracking'),
@@ -574,6 +577,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
               ],
             ),
+            ],
             const SizedBox(height: DesignConstants.spacingXL),
             AppSectionHeader(
               key: const Key('settings_section_nutrition_data'),
@@ -581,6 +585,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             Column(
               children: [
+                if (!kIsWeb) ...[
                 _buildNavigationCard(
                   context: context,
                   icon: LucideIcons.sparkles,
@@ -651,6 +656,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                   onTap: _showOffCatalogRegionPicker,
                 ),
+                ],
                 AppSettingsRow.navigation(
                   title: l10n.settingsBaseFoodLanguageTitle,
                   subtitle: _baseFoodLanguageLabel(_baseFoodLanguage, l10n),
@@ -663,6 +669,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
               ],
             ),
+            if (!kIsWeb) ...[
             const SizedBox(height: DesignConstants.spacingXL),
             AppSectionHeader(
               key: const Key('settings_section_support_about'),
@@ -795,6 +802,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
               ),
             ),
+            ],
             if (_isLocalResetRunning)
               const Padding(
                 padding: EdgeInsets.only(top: DesignConstants.spacingL),

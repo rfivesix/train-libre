@@ -83,3 +83,5 @@ ios/fastlane/metadata/review_information/
 # Local planning notes (not public)
 /planning/
 /demo_video/
+# Generated Flutter browser demo
+/docs/demo/

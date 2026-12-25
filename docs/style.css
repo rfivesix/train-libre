@@ -139,6 +139,7 @@ h1, h2, h3, h4, h5, h6 {
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(88px + env(safe-area-inset-top, 0px));
   background: var(--bg);
 }
 
@@ -187,6 +188,9 @@ svg {
   left: 0;
   right: 0;
   z-index: 20;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
   border-bottom: 1px solid var(--line);
   background: rgba(0, 0, 0, 0.78);
   backdrop-filter: blur(18px);
@@ -364,7 +368,7 @@ svg {
   position: relative;
   min-height: min(760px, calc(100vh - 140px));
   min-height: min(760px, calc(100svh - 140px));
-  padding: 124px 24px 86px;
+  padding: calc(124px + env(safe-area-inset-top, 0px)) 24px 86px;
   display: grid;
   place-items: center;
 }
@@ -1798,7 +1802,7 @@ h1 {
   .nav-links { font-size: 0.82rem; flex-shrink: 0; gap: 0; }
   .nav-links a { padding: 6px 12px; }
   .nav-priority { padding: 6px 12px !important; white-space: nowrap; }
-  .hero { min-height: min(660px, calc(100vh - 96px)); min-height: min(660px, calc(100svh - 96px)); padding: 92px 16px 62px; }
+  .hero { min-height: min(660px, calc(100vh - 96px)); min-height: min(660px, calc(100svh - 96px)); padding: calc(92px + env(safe-area-inset-top, 0px)) 16px 62px; }
   h1 { font-size: 40px; } /* displayLarge mobile impact */
   .hero-content { width: min(100%, 340px); }
   .hero-statement { width: min(100%, 330px); font-size: 20px; line-height: 1.2; }
@@ -3290,11 +3294,11 @@ dialog::backdrop {
 
 /* Mobile Navigation Drawer */
 .mobile-nav-dialog {
-  width: min(320px, calc(100vw - 24px));
+  width: min(320px, calc(100vw - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
   max-width: none;
-  height: calc(100dvh - 24px);
+  height: calc(100dvh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
   max-height: none;
-  margin: 12px 12px 12px auto;
+  margin: calc(12px + env(safe-area-inset-top, 0px)) calc(12px + env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) auto;
   padding: 0;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-l);
@@ -3932,41 +3936,48 @@ dialog::backdrop {
 
 /* ─── Lightbox Modal (<dialog>) ───────────────────────────────────────────── */
 .lightbox-dialog {
-  width: min(880px, calc(100vw - 24px));
+  margin: auto;
+  width: 100%;
   max-width: none;
-  max-height: calc(100dvh - 24px);
+  height: 100dvh;
+  max-height: none;
   padding: 0;
-  border: 1px solid var(--line-strong);
-  border-radius: 24px;
-  background: var(--panel);
-  color: var(--fg);
-  box-shadow: 0 36px 96px rgba(0, 0, 0, 0.65);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  box-shadow: none;
 }
 
 .lightbox-dialog[open] {
-  display: block;
+  display: grid;
+  place-items: center;
 }
 
-.lightbox-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.8);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+body:has(.lightbox-dialog[open]) {
+  overflow: hidden;
 }
 
+.lightbox-dialog::backdrop,
 [data-theme="light"] .lightbox-dialog::backdrop {
-  background: rgba(15, 23, 42, 0.62);
+  background: rgba(7, 8, 7, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 .lightbox-surface {
+  width: min(94vw, 680px);
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 18px 20px 22px;
-  max-height: calc(100dvh - 26px);
+  align-items: center;
+  gap: 14px;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) 0 calc(18px + env(safe-area-inset-bottom, 0px));
+  max-height: 100dvh;
   overflow-y: auto;
 }
 
 .lightbox-toolbar {
+  width: min(100%, 444px);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3981,18 +3992,18 @@ dialog::backdrop {
 }
 
 .lightbox-counter {
-  font-size: 0.86rem;
+  font-size: 0.9rem;
   font-weight: 700;
-  color: var(--fg);
+  color: #fff;
   font-variant-numeric: tabular-nums;
 }
 
 .lightbox-category {
-  padding: 3px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  background: var(--bg-soft);
-  color: var(--muted);
+  padding: 4px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #cbcfc8;
   font-size: 0.78rem;
   font-weight: 650;
 }
@@ -4003,7 +4014,23 @@ dialog::backdrop {
   gap: 8px;
 }
 
+.lightbox-toolbar-actions .control-btn,
+[data-theme="light"] .lightbox-toolbar-actions .control-btn {
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.lightbox-toolbar-actions .control-btn:hover,
+[data-theme="light"] .lightbox-toolbar-actions .control-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
 .lightbox-stage {
+  width: 100%;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
@@ -4014,7 +4041,7 @@ dialog::backdrop {
 .lightbox-phone {
   /* Size the entire device together, leaving room for the toolbar and caption. */
   position: relative;
-  width: min(100%, clamp(150px, (100dvh - 204px) * 1332 / 2748, 410px));
+  width: min(100%, clamp(160px, (100dvh - 178px) * 1332 / 2748, 430px));
   aspect-ratio: 1332 / 2748;
   display: grid;
   place-items: center;
@@ -4040,12 +4067,12 @@ dialog::backdrop {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  border: 1px solid var(--line-strong);
-  background: var(--bg-soft);
-  color: var(--fg);
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
   cursor: pointer;
   touch-action: manipulation;
   transition: background 150ms ease, border-color 150ms ease;
@@ -4057,8 +4084,8 @@ dialog::backdrop {
 }
 
 .lightbox-nav-btn:hover {
-  background: var(--line-strong);
-  border-color: var(--accent-text);
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.34);
 }
 
 .lightbox-caption {
@@ -4069,16 +4096,17 @@ dialog::backdrop {
 
 .lightbox-caption h1 {
   margin: 0;
-  font-size: 1.35rem;
+  color: #fff;
+  font-size: 1.25rem;
   font-weight: 750;
   line-height: 1.25;
 }
 
 .lightbox-caption p {
-  margin: 6px 0 0;
-  color: var(--muted);
-  font-size: 0.94rem;
-  line-height: 1.5;
+  margin: 4px 0 0;
+  color: #cbcfc8;
+  font-size: 0.9rem;
+  line-height: 1.45;
 }
 
 /* Responsive adjustments for new sections */
@@ -4111,7 +4139,7 @@ dialog::backdrop {
     display: inline-flex;
   }
   .hero.hero-showcase {
-    padding: 104px 16px 56px;
+    padding: calc(104px + env(safe-area-inset-top, 0px)) 16px 56px;
   }
   .hero-grid {
     grid-template-columns: 1fr;
@@ -4252,4 +4280,62 @@ dialog::backdrop {
   .lightbox-stage { grid-area: 1 / 1 / 3 / 2; gap: 4px; }
   .lightbox-phone { width: min(100%, (100dvh - 50px) * 1332 / 2748); }
   .lightbox-caption { align-self: center; }
+}
+
+/* Load the Flutter session only when the visitor opens the demo. */
+.demo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 22px; }
+.demo-actions .hero-explore-link { margin: 0; }
+#try-app { cursor: pointer; font-family: inherit; font-size: 0.98rem; }
+body:has(#app-demo[open]) { overflow: hidden; }
+#app-demo {
+  margin: auto; padding: 0; border: 0; background: transparent; color: white;
+  width: 100%; max-width: none; height: 100dvh; max-height: none;
+}
+#app-demo[open] { display: grid; align-content: center; justify-items: center; gap: 12px; }
+#app-demo::backdrop { background: rgba(7,8,7,.96); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.demo-bar { width: min(94vw, 444px); display:flex; gap:8px; align-items:center; justify-content:space-between; }
+.demo-bar strong { margin-right:auto; font-size:16px; }
+.demo-bar-actions { display:flex; gap:8px; align-items:center; }
+.demo-bar .modal-btn,
+[data-theme="light"] .demo-bar .modal-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 40px; min-height: 40px; padding: 8px;
+  border-radius: 10px; border: 1px solid rgba(255,255,255,.16);
+  background: rgba(255,255,255,.08); color: #fff; cursor: pointer;
+  transition: background 150ms ease;
+}
+.demo-bar .modal-btn-text { padding: 0 14px; font: 700 14px Inter, sans-serif; }
+.demo-bar .modal-btn:hover,
+[data-theme="light"] .demo-bar .modal-btn:hover { background: rgba(255,255,255,.18); }
+.demo-bar .modal-btn svg { width: 20px; height: 20px; }
+.demo-device {
+  position:relative; width:min(444px, 96vw, calc((100dvh - 130px) * 1332 / 2748));
+  aspect-ratio:1332/2748; isolation:isolate;
+}
+.demo-device::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:url("assets/iphone-18-pro-burgundy.webp") center / contain no-repeat;
+}
+.demo-device iframe {
+  position:absolute; top:2.26%; left:4.65%; background:#000; border:0;
+  width:403px; max-width:none; height:875px; padding:0;
+  border-radius:60px; transform-origin:top left; transform:scale(var(--demo-scale, 1));
+  box-sizing:border-box; color-scheme:dark;
+}
+html[data-theme="light"] .demo-device iframe { background:#f2f2f7; color-scheme:light; }
+#app-demo p { width:min(94vw,460px); font-size:13px; text-align:center; color:#cbcfc8; margin:0; line-height:1.4; }
+@media(max-width:980px) { .demo-actions { justify-content:center; } }
+@media(max-width:600px) {
+  #app-demo[open] {
+    background:#000;
+    grid-template-rows:auto minmax(0,1fr) auto;
+    gap:0;
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    box-sizing: border-box;
+  }
+  .demo-bar { margin:6px auto; }
+  .demo-device { width:100%; height:100%; aspect-ratio:auto; }
+  .demo-device::after { display:none; }
+  .demo-device iframe { inset:0; width:100%; height:100%; transform:none; padding:0; border-radius:0; }
+  #app-demo p { padding:6px 0; font-size:11px; }
 }

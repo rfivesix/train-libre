@@ -79,7 +79,7 @@ class VoiceDictationService {
     try {
       final microphone = await Permission.microphone.status;
       if (!microphone.isGranted) return false;
-      if (Platform.isIOS || Platform.isMacOS) {
+      if (!kIsWeb && (Platform.isIOS || Platform.isMacOS)) {
         final speech = await Permission.speech.status;
         if (!speech.isGranted) return false;
       }
@@ -193,7 +193,7 @@ class VoiceDictationService {
   Future<String?> resolveLocale(String? localeId) => _resolveLocale(localeId);
 
   Future<String?> _resolveLocale(String? localeId) async {
-    if (!Platform.isIOS) return localeId;
+    if (kIsWeb || !Platform.isIOS) return localeId;
     try {
       final resolved = await _capabilityChannel.invokeMethod<String>(
         'resolveLocale',
@@ -212,7 +212,7 @@ class VoiceDictationService {
   /// unsupported on-device request by completing the same platform message
   /// twice, which brings the engine down instead of returning an error.
   Future<bool> _canRunOnDevice(String? localeId) async {
-    if (!Platform.isIOS) return true;
+    if (kIsWeb || !Platform.isIOS) return true;
     try {
       final supported = await _capabilityChannel.invokeMethod<bool>(
         'onDeviceSupported',
@@ -234,7 +234,8 @@ class VoiceDictationService {
   /// around -60 and a shout approaches 0, while Android sends roughly -2 to 10.
   /// Treating the iOS numbers as if they were Android's clamped every reading
   /// to the floor, which is why the level looked frozen at zero.
-  static double normalizeLevel(double raw) => Platform.isIOS || Platform.isMacOS
+  static double normalizeLevel(double raw) =>
+      !kIsWeb && (Platform.isIOS || Platform.isMacOS)
       ? normalizeDbLevel(raw)
       : normalizeAndroidLevel(raw);
 

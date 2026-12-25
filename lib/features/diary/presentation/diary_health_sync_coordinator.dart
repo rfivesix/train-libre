@@ -113,7 +113,7 @@ class DiaryHealthSyncCoordinator extends ChangeNotifier {
           }
         },
       ),
-      _syncNutritionImport(force: forceStepsRefresh),
+      if (!kIsWeb) _syncNutritionImport(force: forceStepsRefresh),
     ]);
   }
 
@@ -131,6 +131,7 @@ class DiaryHealthSyncCoordinator extends ChangeNotifier {
     required bool Function(DateTime date) isCurrentLoad,
   }) async {
     await _loadSleepForDate(date, isCurrentLoad: isCurrentLoad);
+    if (kIsWeb) return;
     await _syncSleepIfDue(force: force);
     if (!isCurrentLoad(date)) return;
     await _loadSleepForDate(date, isCurrentLoad: isCurrentLoad);
@@ -251,7 +252,7 @@ class DiaryHealthSyncCoordinator extends ChangeNotifier {
     required bool force,
     required bool Function(DateTime date) isCurrentLoad,
   }) async {
-    if (!stepsTrackingEnabled) return;
+    if (kIsWeb || !stepsTrackingEnabled) return;
     try {
       final prefs = await SharedPreferences.getInstance();
       final lastSyncStr = prefs.getString('last_steps_sync');

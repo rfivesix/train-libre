@@ -2,7 +2,10 @@ import '../../../services/unit_service.dart';
 
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
+
+import '../../../demo/demo_unavailable.dart';
 
 import '../../../util/util_convert.dart';
 
@@ -160,6 +163,10 @@ class DiaryScreenState extends State<_DiaryScreenContent> {
   }
 
   Future<void> shareAsText() async {
+    if (kIsWeb) {
+      showDemoUnavailableSnackBar(context);
+      return;
+    }
     final l10n = AppLocalizations.of(context)!;
     try {
       await _shareService.shareDailyLogAsText(
@@ -735,13 +742,23 @@ class DiaryScreenState extends State<_DiaryScreenContent> {
     final selectedFoodItem = addFoodResult.selectedFoodItem;
     if (selectedFoodItem == null) return;
 
-    await logFoodItemWithQuantity(
+    final logged = await logFoodItemWithQuantity(
       context,
       selectedFoodItem,
       initialMealType: mealType,
       initialDate: vm.selectedDate,
       telemetrySource: addFoodResult.source,
+      onCompanionLogged: () {
+        if (mounted) {
+          unawaited(
+            vm.loadDataForDate(vm.selectedDate, queueIfInFlight: true),
+          );
+        }
+      },
     );
+    if (logged && mounted) {
+      await vm.loadDataForDate(vm.selectedDate, queueIfInFlight: true);
+    }
   }
 
   Future<void> pickDate() async {

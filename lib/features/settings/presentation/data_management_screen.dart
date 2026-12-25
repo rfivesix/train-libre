@@ -1,10 +1,13 @@
 // lib/screens/data_management_screen.dart (final and complete)
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:file_picker/file_picker.dart';
 
+import '../../../demo/demo_unavailable.dart';
+
 import 'dart:convert';
-import 'dart:io';
+import 'dart:io' if (dart.library.js_interop) 'package:train_libre/demo/web_io.dart';
 
 import 'package:provider/provider.dart';
 
@@ -105,6 +108,10 @@ class _DataManagementScreenState extends State<DataManagementScreen> {
 
   // --- Unchanged: full-backup logic ---
   void _performFullExport() async {
+    if (kIsWeb) {
+      showDemoUnavailableSnackBar(context);
+      return;
+    }
     final messenger = ScaffoldMessenger.of(context);
     final l10n = AppLocalizations.of(context)!;
     bool success = false;
@@ -148,6 +155,10 @@ class _DataManagementScreenState extends State<DataManagementScreen> {
   }
 
   void _performFullImport() async {
+    if (kIsWeb) {
+      showDemoUnavailableSnackBar(context);
+      return;
+    }
     final messenger = ScaffoldMessenger.of(context);
     final result = await FilePicker.pickFiles(
       type: FileType.custom,
@@ -206,6 +217,10 @@ class _DataManagementScreenState extends State<DataManagementScreen> {
   }
 
   Future<void> _performSharedJsonImport() async {
+    if (kIsWeb) {
+      showDemoUnavailableSnackBar(context);
+      return;
+    }
     final result = await FilePicker.pickFiles(
       type: FileType.custom,
       allowedExtensions: ['json'],
@@ -270,6 +285,10 @@ class _DataManagementScreenState extends State<DataManagementScreen> {
   }
 
   void _performExcelExport() async {
+    if (kIsWeb) {
+      showDemoUnavailableSnackBar(context);
+      return;
+    }
     setState(() => _isCsvExportRunning = true);
     try {
       await ExportManager.exportToExcel();
@@ -293,6 +312,10 @@ class _DataManagementScreenState extends State<DataManagementScreen> {
     String successMessage,
     String failureMessage,
   ) async {
+    if (kIsWeb) {
+      showDemoUnavailableSnackBar(context);
+      return;
+    }
     setState(() => _isCsvExportRunning = true);
     final success = await exportFunction();
     if (!mounted) return;
@@ -375,6 +398,10 @@ class _DataManagementScreenState extends State<DataManagementScreen> {
               onExportPressed: _performFullExport,
               onImportPressed: _performFullImport,
               onExportEncryptedPressed: () async {
+                if (kIsWeb) {
+                  showDemoUnavailableSnackBar(context);
+                  return;
+                }
                 final messenger = ScaffoldMessenger.of(context);
                 final pw = await _askPassword(
                   title: l10n.dialogPasswordForExport,
@@ -463,7 +490,7 @@ class _DataManagementScreenState extends State<DataManagementScreen> {
                 },
               ),
             ],
-            if (isApple) ...[
+            if (!kIsWeb && isApple) ...[
               const SizedBox(height: DesignConstants.spacingL),
               ICloudSyncCard(
                 onBackupNow: ({onProgress}) async {
