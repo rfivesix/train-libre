@@ -5,6 +5,8 @@
 
   <p><b>Private workout and nutrition tracking for Android and iOS.</b></p>
 
+  <p><a href="https://trainlibre.com/?demo=1"><b>Try the live demo</b></a> · Explore Train Libre in your browser with sample data</p>
+
   <p>
     <a href="https://github.com/rfivesix/train-libre/stargazers">
       <img src="https://img.shields.io/github/stars/rfivesix/train-libre?style=for-the-badge&color=F5B301" alt="Stars">

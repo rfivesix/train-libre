@@ -1180,6 +1180,7 @@
     "demo_reset": "Reset",
     "demo_close": "Close demo",
     "demo_notice": "30 days of sample data. Changes disappear when you close the demo.",
+    "device_frame_label": "Device frame",
     "hero_explore": "View screenshots",
     "hero_stage_hint": "Select an image to enlarge it",
     "training_kicker": "Training",
@@ -1295,6 +1296,7 @@
     "demo_reset": "Zurücksetzen",
     "demo_close": "Demo schließen",
     "demo_notice": "30 Tage Beispieldaten. Beim Schließen der Demo gehen Änderungen verloren.",
+    "device_frame_label": "Geräterahmen",
     "hero_explore": "Zur Galerie",
     "hero_stage_hint": "Zum Vergrößern antippen",
     "training_kicker": "Training",
@@ -1410,6 +1412,7 @@
     "demo_reset": "Réinitialiser",
     "demo_close": "Fermer la démo",
     "demo_notice": "30 jours de données fictives. Les modifications disparaissent à la fermeture.",
+    "device_frame_label": "Cadre de téléphone",
     "hero_explore": "Voir les captures d’écran",
     "hero_stage_hint": "Touchez une image pour l’agrandir",
     "training_kicker": "Entraînement",
@@ -1525,6 +1528,7 @@
     "demo_reset": "Ripristina",
     "demo_close": "Chiudi la demo",
     "demo_notice": "30 giorni di dati di esempio. Le modifiche vengono eliminate alla chiusura.",
+    "device_frame_label": "Cornice del dispositivo",
     "hero_explore": "Vedi le schermate",
     "hero_stage_hint": "Tocca una schermata per ingrandirla",
     "training_kicker": "Allenamento",
@@ -1640,6 +1644,7 @@
     "demo_reset": "リセット",
     "demo_close": "デモを閉じる",
     "demo_notice": "30日分のサンプルデータです。デモを閉じると変更は破棄されます。",
+    "device_frame_label": "端末フレーム",
     "hero_explore": "アプリ画面を見る",
     "hero_stage_hint": "タップで拡大",
     "training_kicker": "トレーニング",
@@ -2154,7 +2159,25 @@
     });
   };
 
+  const initDeviceFrame = () => {
+    const buttons = document.querySelectorAll("[data-device]");
+    const setDevice = (device, remember = false) => {
+      document.documentElement.classList.toggle("android-device", device === "android");
+      buttons.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.device === device));
+      });
+      if (remember) localStorage.setItem("screenshot-device", device);
+    };
+    const saved = localStorage.getItem("screenshot-device");
+    setDevice(saved === "android" || saved === "iphone" ? saved :
+      (/Android/i.test(navigator.userAgent) ? "android" : "iphone"));
+    buttons.forEach((button) => button.addEventListener("click", () => {
+      setDevice(button.dataset.device, true);
+    }));
+  };
+
   document.addEventListener("DOMContentLoaded", () => {
+    initDeviceFrame();
     initTheme();
     initLang();
     initGallery();

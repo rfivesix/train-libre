@@ -4339,3 +4339,120 @@ html[data-theme="light"] .demo-device iframe { background:#f2f2f7; color-scheme:
   .demo-device iframe { inset:0; width:100%; height:100%; transform:none; padding:0; border-radius:0; }
   #app-demo p { padding:6px 0; font-size:11px; }
 }
+
+/* Android visitors see a Pixel-style frame around the shared app screens. */
+.android-device .hero-phone,
+.android-device .phone-frame-btn {
+  border-color: #8d929c;
+  background: linear-gradient(110deg, #aeb4c0, #434956 14%, #20232a 50%, #a7aebc 100%);
+  border-radius: 30px;
+  padding: 5px;
+}
+.android-device .phone-screen,
+.android-device .screen {
+  position: relative;
+  border-radius: 23px;
+}
+/* The emulator skin has a transparent display opening. Draw it over the
+   screenshot so its original bezel and camera define the visible edge. */
+.android-device .lightbox-phone {
+  aspect-ratio: 1410 / 2968;
+  width: min(100%, clamp(160px, (100dvh - 178px) * 1410 / 2968, 430px));
+  background: none;
+}
+.android-device .lightbox-phone img {
+  width: 90.8%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 0;
+  z-index: 1;
+}
+.android-device .lightbox-phone::before {
+  content: "";
+  position: absolute;
+  width: 96%;
+  height: 98.4%;
+  border-radius: 15% / 7.1%;
+  background: #000;
+}
+html.android-device[data-theme="light"] .lightbox-phone::before { background: #f2f1f6; }
+.android-device .lightbox-phone::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: auto;
+  aspect-ratio: auto;
+  border-radius: 0;
+  background: url("assets/pixel-10-pro-frame.webp") center / 100% 100% no-repeat;
+  box-shadow: none;
+  transform: none;
+  pointer-events: none;
+}
+
+.device-switch {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .08);
+}
+.device-switch-btn {
+  min-height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #cbcfc8;
+  font: 650 12px Inter, sans-serif;
+  cursor: pointer;
+}
+.device-switch-btn[aria-pressed="true"] { background: #ddff00; color: #121800; }
+.device-switch-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 430px) {
+  .lightbox-toolbar { gap: 5px; }
+  .lightbox-meta { gap: 4px; }
+  .lightbox-category { padding: 4px 6px; font-size: .68rem; }
+  .lightbox-toolbar-actions { gap: 4px; }
+  .device-switch-btn { padding: 0 7px; font-size: 11px; }
+}
+
+/* The interactive demo keeps its running session when the frame changes. */
+.android-device .demo-device {
+  width: min(444px, 96vw, calc((100dvh - 130px) * 1410 / 2968));
+  aspect-ratio: 1410 / 2968;
+}
+.android-device .demo-device::after {
+  background-image: url("assets/pixel-10-pro-frame.webp");
+}
+.android-device .demo-device iframe {
+  top: 2.02%;
+  left: 4.18%;
+  height: 900px;
+  border-radius: 35px;
+}
+@media (max-width: 600px) {
+  #app-demo[open] { grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; }
+  .demo-bar strong { display: none; }
+  .demo-bar-actions { width: 100%; justify-content: space-between; gap: 4px; }
+  .demo-device, .android-device .demo-device {
+    width: min(96vw, calc((100dvh - 150px) * 1332 / 2748));
+    height: auto;
+    aspect-ratio: 1332 / 2748;
+    align-self: center;
+  }
+  .android-device .demo-device {
+    width: min(96vw, calc((100dvh - 150px) * 1410 / 2968));
+    aspect-ratio: 1410 / 2968;
+  }
+  .demo-device::after { display: block; }
+  .demo-device iframe {
+    inset: auto; top: 2.26%; left: 4.65%; width: 403px; height: 875px;
+    border-radius: 60px; transform: scale(var(--demo-scale, 1));
+  }
+  .android-device .demo-device iframe { top: 2.02%; left: 4.18%; height: 900px; border-radius: 35px; }
+}
+@media (min-width: 601px) {
+  .demo-bar { width: min(94vw, 540px); }
+  .demo-bar strong { white-space: nowrap; }
+}

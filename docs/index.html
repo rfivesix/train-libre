@@ -37,7 +37,7 @@
   <meta name="twitter:image:alt" content="Workout and nutrition tracking in Train Libre">
 
   <title>Train Libre | Workout and food diary</title>
-  <link rel="stylesheet" href="style.css?v=20261225-1">
+  <link rel="stylesheet" href="style.css?v=20261225-device9">
   <link rel="stylesheet" href="katex.min.css">
   <script src="theme.js"></script>
 
@@ -2247,6 +2247,10 @@
             <span class="lightbox-category" id="lightbox-category"></span>
           </div>
           <div class="lightbox-toolbar-actions">
+            <div class="device-switch" role="group" aria-label="Device frame" data-i18n-aria-label="device_frame_label">
+              <button type="button" class="device-switch-btn" data-device="iphone" aria-pressed="false">iPhone</button>
+              <button type="button" class="device-switch-btn" data-device="android" aria-pressed="false">Android</button>
+            </div>
             <button type="button" class="control-btn lightbox-theme-btn" id="lightbox-theme-toggle" aria-label="Toggle light and dark screenshot" data-i18n-aria-label="lightbox_theme_toggle">
               <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="5"></circle>
@@ -2322,6 +2326,10 @@
     <div class="demo-bar">
       <strong id="demo-title">Train Libre · Demo</strong>
       <div class="demo-bar-actions">
+        <div class="device-switch" role="group" aria-label="Device frame" data-i18n-aria-label="device_frame_label">
+          <button type="button" class="device-switch-btn" data-device="iphone" aria-pressed="false">iPhone</button>
+          <button type="button" class="device-switch-btn" data-device="android" aria-pressed="false">Android</button>
+        </div>
         <button type="button" class="modal-btn modal-btn-text" data-reset data-i18n="demo_reset">Reset</button>
         <button type="button" class="control-btn modal-btn" id="demo-theme-toggle" aria-label="Toggle light and dark mode" data-i18n-aria-label="lightbox_theme_toggle">
           <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2350,8 +2358,8 @@
     <div class="demo-device"></div>
     <p data-i18n="demo_notice">30 days of sample data. Changes disappear when you close the demo.</p>
   </dialog>
-  <script src="script.js?v=20261225-1"></script>
-  <script src="demo-launcher.js?v=20261224-5"></script>
+  <script src="script.js?v=20261225-device2"></script>
+  <script src="demo-launcher.js?v=20261225-demo2"></script>
 </body>
 
 </html>

@@ -21,21 +21,36 @@
   const launch = () => {
     const frame = document.createElement('iframe');
     const language = (document.documentElement.lang || 'en').split('-')[0];
-    const isFramed = window.matchMedia('(min-width: 601px)').matches;
     frame.title = 'Train Libre · Demo';
     frame.allow = 'camera none; microphone none; geolocation none';
     frame.addEventListener('load', syncFrameTheme);
-    frame.src = './demo/?lang=' + encodeURIComponent(language) + '&theme=' + currentTheme() + (isFramed ? '&frame=ios' : '') + '&v=20261224-5';
+    frame.src = './demo/?lang=' + encodeURIComponent(language) + '&theme=' + currentTheme() + '&frame=ios' + '&v=20261224-5';
     device.replaceChildren(frame);
     syncScale();
   };
-  document.querySelector('#try-app').addEventListener('click', () => {
-    if (!panel.open) panel.showModal();
+  const openDemo = () => {
+    if (panel.open) return;
+    panel.showModal();
     launch();
-  });
+  };
+  document.querySelector('#try-app').addEventListener('click', openDemo);
+  if (new URLSearchParams(location.search).get('demo') === '1') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', openDemo, { once: true });
+    } else {
+      openDemo();
+    }
+  }
   panel.querySelector('[data-reset]').addEventListener('click', launch);
   panel.querySelector('[data-close]').addEventListener('click', () => panel.close());
-  panel.addEventListener('close', () => device.replaceChildren());
+  panel.addEventListener('close', () => {
+    device.replaceChildren();
+    const url = new URL(location.href);
+    if (url.searchParams.get('demo') === '1') {
+      url.searchParams.delete('demo');
+      history.replaceState(history.state, '', url);
+    }
+  });
   panel.addEventListener('click', event => {
     if (event.target === panel) panel.close();
   });
