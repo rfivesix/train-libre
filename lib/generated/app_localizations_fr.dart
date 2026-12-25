@@ -11165,6 +11165,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get anyChartOptionsTitle => 'Options du graphique';
 
   @override
+  String get anyChartTimeline => 'Évolution';
+
+  @override
+  String get anyChartAreaHint => 'Aire colore la zone sous la courbe.';
+
+  @override
   String get anyChartModeLabel => 'Type de graphique';
 
   @override
@@ -11259,10 +11265,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String anyChartSplitInsight(
     String threshold,
     String metricA,
+    String metricB,
     String highValue,
     String lowValue,
   ) {
-    return 'Les jours ≥ $threshold ($metricA) : moy. $highValue contre $lowValue en dessous';
+    return 'Quand $metricA atteignait au moins $threshold, la moyenne de $metricB était de $highValue, contre $lowValue sous ce seuil.';
   }
 
   @override

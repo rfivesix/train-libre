@@ -26,7 +26,6 @@ import '../../../widgets/common/global_app_bar.dart';
 import '../../sleep/presentation/day/sleep_day_overview_page.dart';
 import '../../steps/presentation/steps_module_screen.dart';
 import 'any_chart_screen.dart';
-import 'body_nutrition_correlation_screen.dart';
 import 'consistency_tracker_screen.dart';
 import 'muscle_group_analytics_screen.dart';
 import 'pr_dashboard_screen.dart';
@@ -43,7 +42,6 @@ import '../../../util/timeframe_label_formatter.dart';
 import 'widgets/analytics_card_base.dart';
 import 'widgets/any_chart_section_card.dart';
 import 'widgets/statistics_overview_card.dart';
-import 'widgets/body_metrics_section_card.dart';
 import 'widgets/consistency_section_card.dart';
 import 'widgets/muscle_volume_section_card.dart';
 import 'widgets/performance_section_card.dart';
@@ -382,8 +380,6 @@ class _StatisticsHubScreenView extends StatelessWidget {
             ),
           ),
         );
-      case StatisticsHubCardId.bodyNutrition:
-        return _buildBodyMetricsSection(context, viewModel, l10n);
       case StatisticsHubCardId.bodyMeasurements:
         return _buildMeasurementsShortcutCard(context, viewModel, l10n);
       case StatisticsHubCardId.consistency:
@@ -849,42 +845,6 @@ class _StatisticsHubScreenView extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  Widget _buildBodyMetricsSection(
-    BuildContext context,
-    StatisticsHubViewModel viewModel,
-    AppLocalizations l10n,
-  ) {
-    final card = MorphSourceScope(
-      builder: (context, setHidden) => Builder(
-        builder: (cardCtx) => BodyMetricsSectionCard(
-          state: viewModel.bodyNutritionState,
-          rangeLabel: l10n.statisticsOverview30Days,
-          onRetry: () => viewModel.loadHubAnalytics(),
-          onTap: () {
-            Navigator.of(context).push(
-              CardMorphRoute(
-                sourceContext: cardCtx,
-                sourceBuilder: (_) => BodyMetricsSectionCard(
-                  state: viewModel.bodyNutritionState,
-                  rangeLabel: l10n.statisticsOverview30Days,
-                  onRetry: () {},
-                  onTap: () {},
-                ),
-                onSourceVisibilityChanged: setHidden,
-                builder: (_) => BodyNutritionCorrelationScreen(
-                  initialBlock: TimeframeBlock.month,
-                  initialAnchorDate: viewModel.anchorDate,
-                  initialIsRolling: true,
-                ),
-              ),
-            );
-          },
-        ),
-      ),
-    );
-    return card;
   }
 
   Widget _buildMacroSection(

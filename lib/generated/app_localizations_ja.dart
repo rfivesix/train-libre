@@ -10609,6 +10609,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get anyChartOptionsTitle => 'チャート設定';
 
   @override
+  String get anyChartTimeline => '推移';
+
+  @override
+  String get anyChartAreaHint => '面グラフは線の下を塗りつぶします。';
+
+  @override
   String get anyChartModeLabel => 'チャートタイプ';
 
   @override
@@ -10693,10 +10699,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String anyChartSplitInsight(
     String threshold,
     String metricA,
+    String metricB,
     String highValue,
     String lowValue,
   ) {
-    return '$metricAが$threshold以上の日: 平均 $highValue（未満: $lowValue）';
+    return '$metricAが$threshold以上のとき、$metricBの平均は$highValue、それ未満では$lowValueでした。';
   }
 
   @override

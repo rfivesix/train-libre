@@ -42,8 +42,6 @@ class _StatisticsHubEditScreenState extends State<StatisticsHubEditScreen> {
         return l10n.pulseTitle;
       case StatisticsHubCardId.recoveryReadiness:
         return l10n.metricsMuscleReadiness;
-      case StatisticsHubCardId.bodyNutrition:
-        return l10n.sectionBodyNutrition;
       case StatisticsHubCardId.bodyMeasurements:
         return l10n.body_measurements;
       case StatisticsHubCardId.consistency:

@@ -148,6 +148,15 @@ void main() {
         secondaryDescriptor: proteinDesc,
         secondaryRawPoints: positiveSecondary,
       );
+      final smoothed = AnyChartAnalyticsEngine.buildComparison(
+        range: range,
+        primaryDescriptor: sleepDesc,
+        primaryRawPoints: primaryPoints,
+        secondaryDescriptor: proteinDesc,
+        secondaryRawPoints: positiveSecondary,
+        smoothingEnabled: true,
+      );
+      expect(smoothed.correlation, isNull);
       expect(pos.correlation!.overlapDays, 12);
       expect(pos.correlation!.pearsonR!, closeTo(1.0, 1e-6));
       expect(
@@ -251,6 +260,35 @@ void main() {
       // EWMA alpha = 0.35: day0 = 100, day1 = 0.35*200 + 0.65*100 = 135
       expect(stateSmoothed[0].value, 100);
       expect(stateSmoothed[1].value, closeTo(135, 1e-6));
+    });
+
+    test('bar axes always include zero for signed values and ratings', () {
+      for (final values in <List<double>>[
+        [-50, -20],
+        [10, 40],
+        [-50, 50],
+        [0],
+      ]) {
+        final bounds = AnyChartAnalyticsEngine.computeAxisBounds(
+          values: values,
+          minVariance: 1,
+          anchorZeroIfBars: true,
+          allowNegativeValues: true,
+        );
+        expect(bounds.min, lessThanOrEqualTo(0));
+        expect(bounds.max, greaterThanOrEqualTo(0));
+        expect(bounds.max, greaterThan(bounds.min));
+        if (values.every((v) => v < 0)) expect(bounds.max, 0);
+      }
+      final rating = AnyChartAnalyticsEngine.computeAxisBounds(
+        values: [1, 5],
+        minVariance: 1,
+        anchorZeroIfBars: true,
+        allowNegativeValues: false,
+        minBound: 1,
+        maxBound: 5,
+      );
+      expect(rating, (min: 0.0, max: 5.0));
     });
 
     test('resolves Smart Combo styles and buckets dense bars', () {
@@ -378,7 +416,13 @@ void main() {
         ),
       );
       expect(updated.activeProfile.viewMode, AnyChartViewMode.scatter);
-      expect(updated.activeProfile.smoothingEnabled, isTrue);
+      expect(updated.activeProfile.smoothingEnabled, isFalse);
+      final reloaded = (await repo.load()).activeProfile;
+      expect(reloaded.smoothingEnabled, isFalse);
+      expect(
+        reloaded.copyWith(viewMode: AnyChartViewMode.auto).smoothingEnabled,
+        isTrue,
+      );
       expect(updated.activeProfile.secondaryLagDays, 1);
 
       // Delete all profiles -> automatically creates fallback Profile 1
@@ -405,7 +449,7 @@ void main() {
       SharedPreferences.setMockInitialValues({});
       final fresh = await StatisticsHubPreferences.loadPinnedCards();
       expect(fresh.contains(StatisticsHubCardId.anyChart), isTrue);
-      expect(fresh.contains(StatisticsHubCardId.bodyNutrition), isTrue);
+      expect(StatisticsHubCardId.fromStorageId('bodyNutrition'), isNull);
 
       // Previous v2 unmodified defaults migrate to include anyChart
       SharedPreferences.setMockInitialValues({
@@ -421,9 +465,9 @@ void main() {
       final migrated = await StatisticsHubPreferences.loadPinnedCards();
       expect(migrated.contains(StatisticsHubCardId.anyChart), isTrue);
 
-      // Custom user selection is preserved verbatim
+      // Ignore retired cards without reordering custom selections
       SharedPreferences.setMockInitialValues({
-        'statistics_hub_pinned_cards_v2': ['macros', 'steps'],
+        'statistics_hub_pinned_cards_v2': ['macros', 'bodyNutrition', 'steps'],
       });
       final custom = await StatisticsHubPreferences.loadPinnedCards();
       expect(custom, [StatisticsHubCardId.macros, StatisticsHubCardId.steps]);

@@ -528,10 +528,10 @@ class AnyChartProfile {
     this.viewMode = AnyChartViewMode.auto,
     this.primaryStyle = AnyChartSeriesStyle.auto,
     this.secondaryStyle = AnyChartSeriesStyle.auto,
-    this.smoothingEnabled = false,
+    bool smoothingEnabled = false,
     this.secondaryLagDays = 0,
     this.showDataPoints = false,
-  });
+  }) : _timelineSmoothing = smoothingEnabled;
 
   final String id;
 
@@ -548,7 +548,11 @@ class AnyChartProfile {
   final AnyChartViewMode viewMode;
   final AnyChartSeriesStyle primaryStyle;
   final AnyChartSeriesStyle secondaryStyle;
-  final bool smoothingEnabled;
+  // Keep the timeline preference across mode switches and older saved profiles.
+  final bool _timelineSmoothing;
+  bool get smoothingEnabled =>
+      viewMode != AnyChartViewMode.scatter && _timelineSmoothing;
+
   final int secondaryLagDays;
   final bool showDataPoints;
 
@@ -580,7 +584,7 @@ class AnyChartProfile {
       viewMode: viewMode ?? this.viewMode,
       primaryStyle: primaryStyle ?? this.primaryStyle,
       secondaryStyle: secondaryStyle ?? this.secondaryStyle,
-      smoothingEnabled: smoothingEnabled ?? this.smoothingEnabled,
+      smoothingEnabled: smoothingEnabled ?? _timelineSmoothing,
       secondaryLagDays: secondaryLagDays ?? this.secondaryLagDays,
       showDataPoints: showDataPoints ?? this.showDataPoints,
     );
@@ -595,7 +599,7 @@ class AnyChartProfile {
     'viewMode': viewMode.name,
     'primaryStyle': primaryStyle.name,
     'secondaryStyle': secondaryStyle.name,
-    'smoothingEnabled': smoothingEnabled,
+    'smoothingEnabled': _timelineSmoothing,
     'secondaryLagDays': secondaryLagDays,
     'showDataPoints': showDataPoints,
   };
@@ -671,7 +675,7 @@ class AnyChartProfile {
         other.viewMode == viewMode &&
         other.primaryStyle == primaryStyle &&
         other.secondaryStyle == secondaryStyle &&
-        other.smoothingEnabled == smoothingEnabled &&
+        other._timelineSmoothing == _timelineSmoothing &&
         other.secondaryLagDays == secondaryLagDays &&
         other.showDataPoints == showDataPoints;
   }
@@ -686,7 +690,7 @@ class AnyChartProfile {
     viewMode,
     primaryStyle,
     secondaryStyle,
-    smoothingEnabled,
+    _timelineSmoothing,
     secondaryLagDays,
     showDataPoints,
   );

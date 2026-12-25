@@ -1,3 +1,4 @@
+import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -10,7 +11,9 @@ import 'package:train_libre/features/statistics/domain/any_chart/any_chart_model
 import 'package:train_libre/features/statistics/domain/any_chart/any_chart_profile_repository.dart';
 import 'package:train_libre/features/statistics/domain/body_nutrition_analytics_models.dart';
 import 'package:train_libre/features/statistics/presentation/any_chart/any_chart_canvas.dart';
+import 'package:train_libre/features/statistics/presentation/any_chart/any_chart_l10n.dart';
 import 'package:train_libre/generated/app_localizations.dart';
+import 'package:train_libre/widgets/common/summary_card.dart';
 import 'package:train_libre/l10n/app_localization_delegates.dart';
 import 'package:train_libre/services/unit_service.dart';
 
@@ -192,6 +195,12 @@ void main() {
         expect(find.text('ZUSAMMENHANG'), findsOneWidget);
         expect(find.text('ZUSAMMENFASSUNG'), findsOneWidget);
 
+        final chart = find.byType(AnyChartCanvas).first;
+        expect(
+          tester.getSize(chart).width,
+          tester.view.physicalSize.width / tester.view.devicePixelRatio,
+        );
+
         // Swap metrics
         await tester.tap(
           find.byKey(const Key('any_chart_swap_metrics_button')),
@@ -201,21 +210,101 @@ void main() {
         expect(afterSwap.activeProfile.primaryMetricId, 'pulse.resting');
         expect(afterSwap.activeProfile.secondaryMetricId, 'sleep.score');
 
-        // Open chart options -> switch to Korrelation (Scatter) + Smooth trend
+        // Switching to scatter pauses timeline smoothing.
         await tester.tap(find.byKey(const Key('any_chart_options_button')));
         await tester.pumpAndSettle();
         expect(find.text('Chart-Optionen'), findsOneWidget);
 
-        await tester.tap(find.text('Korrelation'));
+        await tester.tap(find.text('Balken').first);
         await tester.pumpAndSettle();
+        await tester.tap(find.text('Fläche').last);
+        await tester.pumpAndSettle();
+        expect(find.textContaining('unter der Linie'), findsOneWidget);
         await tester.tap(find.text('Trend glätten'));
         await tester.pumpAndSettle();
+        await tester.tap(find.text('Korrelation'));
+        await tester.pumpAndSettle();
+        expect(find.text('Trend glätten'), findsNothing);
         await tester.tap(find.text('Fertig'));
         await tester.pumpAndSettle();
 
+        expect(find.text('Korrelation'), findsOneWidget);
+        expect(find.text('Geglättet'), findsNothing);
+        expect(
+          find.ancestor(
+            of: find.textContaining('r = '),
+            matching: find.byType(SummaryCard),
+          ),
+          findsOneWidget,
+        );
+        final scatter = tester.widget<AnyChartCanvas>(chart);
+        final colors = AnyChartL10n.resolveSeriesColors(
+          tester.element(chart),
+          scatter.comparison.primary.descriptor,
+          scatter.comparison.secondary!.descriptor,
+        );
+        // After the swap, pulse is on X and sleep score is on Y.
+        for (final (unit, color) in [
+          ('bpm', colors.primary),
+          ('pts', colors.secondary),
+        ]) {
+          final ticks = find.descendant(
+            of: chart,
+            matching: find.textContaining(unit),
+          );
+          expect(ticks, findsNWidgets(3));
+          for (final tick in tester.widgetList<Text>(ticks)) {
+            expect(tick.style?.color, color);
+          }
+        }
+
         final afterOptions = await profileRepo.load();
         expect(afterOptions.activeProfile.viewMode, AnyChartViewMode.scatter);
-        expect(afterOptions.activeProfile.smoothingEnabled, isTrue);
+        expect(afterOptions.activeProfile.smoothingEnabled, isFalse);
+        expect(
+          afterOptions.activeProfile.primaryStyle,
+          AnyChartSeriesStyle.bar,
+        );
+        expect(
+          afterOptions.activeProfile.secondaryStyle,
+          AnyChartSeriesStyle.area,
+        );
+
+        await tester.tap(find.byKey(const Key('any_chart_modifier_chip')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Verlauf'));
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(find.text('Fertig'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Fertig'));
+        await tester.pumpAndSettle();
+        expect(
+          (await profileRepo.load()).activeProfile.smoothingEnabled,
+          isTrue,
+        );
+        expect(find.text('Geglättet'), findsOneWidget);
+        expect(find.text('ZUSAMMENHANG'), findsNothing);
+
+        final modifier = find.byKey(const Key('any_chart_modifier_chip'));
+        final metric = find.byKey(const Key('any_chart_primary_metric_pill'));
+        expect(tester.getSize(modifier).height, tester.getSize(metric).height);
+        expect(tester.getTopLeft(modifier).dx, tester.getTopLeft(metric).dx);
+        expect(
+          tester.getTopLeft(modifier).dy - tester.getBottomLeft(metric).dy,
+          12,
+        );
+        expect(
+          find.descendant(
+            of: modifier,
+            matching: find.byIcon(LucideIcons.trending_up),
+          ),
+          findsNothing,
+        );
+        await tester.tap(find.text('Geglättet'));
+        await tester.pumpAndSettle();
+        expect(find.text('Chart-Optionen'), findsOneWidget);
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
 
         // Open profile sheet -> create a new profile with default name (Profil 1)
         await tester.tap(find.byKey(const Key('any_chart_profile_selector')));
@@ -255,10 +344,11 @@ void main() {
         // Delete renamed profile
         await tester.tap(find.byKey(const Key('any_chart_profile_selector')));
         await tester.pumpAndSettle();
-        await tester.tap(
+        await tester.drag(
           find.byKey(
-            Key('any_chart_delete_profile_${afterRename.activeProfile.id}'),
+            Key('any_chart_profile_row_${afterRename.activeProfile.id}'),
           ),
+          const Offset(-500, 0),
         );
         await tester.pumpAndSettle();
 
@@ -276,15 +366,16 @@ void main() {
             AnyChartScreen(
               profileRepository: profileRepo,
               catalogLoader: (_) async => AnyChartMetricCatalog.builtInMetrics,
-              comparisonLoader: ({
-                required profile,
-                required range,
-                required languageCode,
-              }) async => _sampleComparison(
-                profile: profile,
-                range: range,
-                empty: true,
-              ),
+              comparisonLoader:
+                  ({
+                    required profile,
+                    required range,
+                    required languageCode,
+                  }) async => _sampleComparison(
+                    profile: profile,
+                    range: range,
+                    empty: true,
+                  ),
             ),
           ),
         );
@@ -357,15 +448,16 @@ void main() {
             AnyChartScreen(
               profileRepository: profileRepo,
               catalogLoader: (_) async => AnyChartMetricCatalog.builtInMetrics,
-              comparisonLoader: ({
-                required profile,
-                required range,
-                required languageCode,
-              }) async => _sampleComparison(
-                profile: profile,
-                range: range,
-                incompleteNutritionDay: true,
-              ),
+              comparisonLoader:
+                  ({
+                    required profile,
+                    required range,
+                    required languageCode,
+                  }) async => _sampleComparison(
+                    profile: profile,
+                    range: range,
+                    incompleteNutritionDay: true,
+                  ),
             ),
           ),
         );

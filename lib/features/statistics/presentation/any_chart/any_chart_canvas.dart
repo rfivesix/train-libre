@@ -205,12 +205,25 @@ class _AnyChartCanvasState extends State<AnyChartCanvas> {
 
     final bottomAxisHeight = widget.compact ? 0.0 : 34.0;
     final topInset = widget.compact ? 6.0 : 22.0;
-    final horizontalPad = widget.compact ? 8.0 : 20.0;
+    final hasBars =
+        primaryResolvedStyle == ResolvedSeriesStyle.bar ||
+        secondaryResolvedStyle == ResolvedSeriesStyle.bar;
 
     final chartBody = LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth;
         final height = constraints.maxHeight;
+        // Reserve half a column for the first and last day. Curves use the full viewport.
+        final singlePoint =
+            primaryPoints.length == 1 || secondaryPoints.length == 1;
+        final horizontalPad = switch (widget) {
+          _ when hasBars => math.min(13.0, width / (2 * spanDays)),
+          AnyChartCanvas(compact: true) => 8.0,
+          AnyChartCanvas(edgeToEdge: false) => 20.0,
+          _ when singlePoint => 11.0,
+          AnyChartCanvas(showDataPoints: true) => 5.0,
+          _ => 0.0,
+        };
         final plotRect = Rect.fromLTRB(
           horizontalPad,
           topInset,
@@ -273,9 +286,7 @@ class _AnyChartCanvasState extends State<AnyChartCanvas> {
           }
         }
 
-        final primaryByOffset = {
-          for (final p in primaryPoints) p.dayOffset: p,
-        };
+        final primaryByOffset = {for (final p in primaryPoints) p.dayOffset: p};
         final secondaryByOffset = {
           for (final p in secondaryPoints) p.dayOffset: p,
         };
@@ -395,20 +406,6 @@ class _AnyChartCanvasState extends State<AnyChartCanvas> {
       },
     );
 
-    if (widget.edgeToEdge && !widget.compact) {
-      return SizedBox(
-        width: double.infinity,
-        height: widget.height,
-        child: OverflowBox(
-          maxWidth: MediaQuery.sizeOf(context).width,
-          minWidth: MediaQuery.sizeOf(context).width,
-          maxHeight: widget.height,
-          minHeight: widget.height,
-          child: chartBody,
-        ),
-      );
-    }
-
     return SizedBox(
       width: double.infinity,
       height: widget.compact ? 80.0 : widget.height,
@@ -434,12 +431,6 @@ class _AnyChartCanvasState extends State<AnyChartCanvas> {
           if (dx != 0 || dy != 0)
             Shadow(color: bgColor, offset: Offset(dx, dy), blurRadius: 0),
     ];
-    final labelColor = Color.lerp(
-      theme.colorScheme.onSurface.withValues(alpha: 0.65),
-      color,
-      0.32,
-    );
-
     const ticks = [1.0, 0.5, 0.0];
     return [
       for (final norm in ticks)
@@ -463,7 +454,7 @@ class _AnyChartCanvasState extends State<AnyChartCanvas> {
               textAlign: alignRight ? TextAlign.right : TextAlign.left,
               style: theme.textTheme.labelSmall?.copyWith(
                 fontWeight: FontWeight.w600,
-                color: labelColor,
+                color: color,
                 shadows: hardShadows,
               ),
             ),
@@ -499,7 +490,7 @@ class _AnyChartCanvasState extends State<AnyChartCanvas> {
         Positioned(
           top: plotRect.bottom + 8,
           left: isFirst
-              ? plotRect.left
+              ? 16.0
               : isLast
               ? null
               : (x - 28).clamp(plotRect.left, plotRect.right - 56),
@@ -773,9 +764,9 @@ class _AnyChartCanvasState extends State<AnyChartCanvas> {
         final width = constraints.maxWidth;
         final height = constraints.maxHeight;
         final plotRect = Rect.fromLTRB(
-          24.0,
+          widget.edgeToEdge ? 0 : 24.0,
           22.0,
-          math.max(25.0, width - 24.0),
+          math.max(25.0, width - (widget.edgeToEdge ? 0 : 24.0)),
           math.max(23.0, height - 38.0),
         );
 
@@ -810,8 +801,7 @@ class _AnyChartCanvasState extends State<AnyChartCanvas> {
         }
 
         final activeIdx = _activeScatterIndex;
-        final activePair =
-            activeIdx != null && activeIdx < paired.length
+        final activePair = activeIdx != null && activeIdx < paired.length
             ? paired[activeIdx]
             : null;
 
@@ -859,7 +849,7 @@ class _AnyChartCanvasState extends State<AnyChartCanvas> {
                 Positioned(
                   top: plotRect.bottom + 8,
                   left: norm == 0.0
-                      ? plotRect.left
+                      ? 20.0
                       : norm == 1.0
                       ? null
                       : plotRect.left + plotRect.width * 0.5 - 38,
@@ -881,11 +871,7 @@ class _AnyChartCanvasState extends State<AnyChartCanvas> {
                             ? TextAlign.right
                             : TextAlign.center,
                         style: theme.textTheme.labelSmall?.copyWith(
-                          color: Color.lerp(
-                            theme.colorScheme.onSurface.withValues(alpha: 0.6),
-                            colors.primary,
-                            0.3,
-                          ),
+                          color: colors.primary,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -912,19 +898,6 @@ class _AnyChartCanvasState extends State<AnyChartCanvas> {
       },
     );
 
-    if (widget.edgeToEdge) {
-      return SizedBox(
-        width: double.infinity,
-        height: widget.height,
-        child: OverflowBox(
-          maxWidth: MediaQuery.sizeOf(context).width,
-          minWidth: MediaQuery.sizeOf(context).width,
-          maxHeight: widget.height,
-          minHeight: widget.height,
-          child: scatterBody,
-        ),
-      );
-    }
     return SizedBox(
       width: double.infinity,
       height: widget.height,
@@ -1128,11 +1101,7 @@ class _AnyTimeSeriesPainter extends CustomPainter {
         ..strokeWidth = 1.0;
       for (final norm in const [0.0, 0.5, 1.0]) {
         final y = _yForNorm(norm);
-        canvas.drawLine(
-          Offset(plotRect.left, y),
-          Offset(plotRect.right, y),
-          gridPaint,
-        );
+        canvas.drawLine(Offset(0, y), Offset(size.width, y), gridPaint);
       }
     }
 
@@ -1161,11 +1130,14 @@ class _AnyTimeSeriesPainter extends CustomPainter {
     }
 
     canvas.save();
-    canvas.clipRect(plotRect.inflate(8));
+    canvas.clipRect(
+      Rect.fromLTRB(0, plotRect.top - 12, size.width, plotRect.bottom + 12),
+    );
 
     final bothBars =
         primaryStyle == ResolvedSeriesStyle.bar &&
         secondaryStyle == ResolvedSeriesStyle.bar &&
+        primaryPoints.isNotEmpty &&
         secondaryPoints.isNotEmpty;
 
     // 2. Render BAR layers first (behind lines)
@@ -1181,7 +1153,7 @@ class _AnyTimeSeriesPainter extends CustomPainter {
         color: primaryColor,
         slotIndex: bothBars ? 0 : null,
         totalSlots: bothBars ? 2 : 1,
-        opacity: pairedWithLine ? 0.32 : 0.72,
+        opacity: pairedWithLine ? 0.52 : 0.78,
       );
     }
     if (secondaryStyle == ResolvedSeriesStyle.bar &&
@@ -1196,7 +1168,7 @@ class _AnyTimeSeriesPainter extends CustomPainter {
         color: secondaryColor,
         slotIndex: bothBars ? 1 : null,
         totalSlots: bothBars ? 2 : 1,
-        opacity: pairedWithLine ? 0.30 : 0.70,
+        opacity: pairedWithLine ? 0.52 : 0.78,
       );
     }
 
@@ -1269,35 +1241,31 @@ class _AnyTimeSeriesPainter extends CustomPainter {
   }) {
     final buckets = AnyChartAnalyticsEngine.bucketBarSeries(
       dailyPoints: [
-        for (final p in points)
-          (dayOffset: p.dayOffset, value: p.displayValue),
+        for (final p in points) (dayOffset: p.dayOffset, value: p.displayValue),
       ],
       spanDays: spanDays,
     );
     if (buckets.isEmpty) return;
 
-    final bucketSpan = buckets.first.endDayOffset - buckets.first.startDayOffset + 1;
-    final approxCols = math.max(1.0, spanDays / bucketSpan);
-    final rawColWidth = plotRect.width / math.max(approxCols, 7.0);
-    final totalBarWidth = (rawColWidth * 0.68).clamp(3.0, 26.0);
-    final singleBarWidth = totalSlots > 1
-        ? math.max(2.5, (totalBarWidth - 2.0) / totalSlots)
-        : totalBarWidth;
-    final baselineNorm = scale.min < 0 && scale.max > 0
-        ? scale.toNorm(0)
-        : 0.0;
-    final baselineY = _yForNorm(baselineNorm);
-
+    final baselineY = _yForNorm(scale.toNorm(0));
     for (final b in buckets) {
+      // The final bucket may cover fewer days than the others.
+      final bucketSpan = b.endDayOffset - b.startDayOffset + 1;
+      final rawColWidth = plotRect.width * bucketSpan / spanDays;
+      final totalBarWidth = math.min(rawColWidth * 0.78, 26.0);
+      final gap = math.min(2.0, totalBarWidth * 0.12);
+      final singleBarWidth = totalSlots > 1
+          ? (totalBarWidth - gap) / totalSlots
+          : totalBarWidth;
       final centerOffset = (b.startDayOffset + b.endDayOffset) / 2.0;
       var cx = _xForOffset(centerOffset);
       if (slotIndex != null && totalSlots == 2) {
-        cx += (slotIndex == 0 ? -1 : 1) * (singleBarWidth / 2 + 1.0);
+        cx += (slotIndex == 0 ? -1 : 1) * ((singleBarWidth + gap) / 2);
       }
       final valY = _yForNorm(scale.toNorm(b.value));
       final top = math.min(valY, baselineY);
       final bottom = math.max(valY, baselineY);
-      final barHeight = math.max(2.0, bottom - top);
+      final barHeight = bottom - top;
 
       final isActive =
           activeDayOffset != null &&
@@ -1306,8 +1274,8 @@ class _AnyTimeSeriesPainter extends CustomPainter {
 
       final rect = RRect.fromRectAndCorners(
         Rect.fromLTWH(cx - singleBarWidth / 2, top, singleBarWidth, barHeight),
-        topLeft: const Radius.circular(4),
-        topRight: const Radius.circular(4),
+        topLeft: valY < baselineY ? const Radius.circular(4) : Radius.zero,
+        topRight: valY < baselineY ? const Radius.circular(4) : Radius.zero,
         bottomLeft: valY > baselineY ? const Radius.circular(4) : Radius.zero,
         bottomRight: valY > baselineY ? const Radius.circular(4) : Radius.zero,
       );
@@ -1315,7 +1283,17 @@ class _AnyTimeSeriesPainter extends CustomPainter {
       final paint = Paint()
         ..color = color.withValues(alpha: isActive ? 0.92 : opacity)
         ..style = PaintingStyle.fill;
-      canvas.drawRRect(rect, paint);
+      if (barHeight > 0) canvas.drawRRect(rect, paint);
+      if (!compact &&
+          (isActive || (showAllDataPoints && singleBarWidth >= 4))) {
+        _drawMarker(
+          canvas,
+          Offset(cx, valY),
+          color,
+          isCircle: identical(points, primaryPoints),
+          radius: isActive ? 4 : 2,
+        );
+      }
     }
   }
 
@@ -1360,12 +1338,11 @@ class _AnyTimeSeriesPainter extends CustomPainter {
     final fillPath = Path();
     final gapBridges = <(Offset, Offset)>[];
 
+    final gap = kind == AnyChartMetricKind.dailySum ? 4 : 7;
     var segStart = 0;
     for (var i = 0; i < points.length; i++) {
       final isGapBreak =
-          i > 0 &&
-          (points[i].dayOffset - points[i - 1].dayOffset) >
-              (kind == AnyChartMetricKind.dailySum ? 4 : 7);
+          i > 0 && (points[i].dayOffset - points[i - 1].dayOffset) > gap;
 
       if (isGapBreak) {
         _appendSmoothSegment(linePath, fillPath, offsets.sublist(segStart, i));
@@ -1375,21 +1352,15 @@ class _AnyTimeSeriesPainter extends CustomPainter {
     }
     _appendSmoothSegment(linePath, fillPath, offsets.sublist(segStart));
 
-    // Area gradient fill beneath curve
-    final fillAlpha = isArea
-        ? (isPrimary ? 0.30 : 0.22)
-        : (isPrimary ? 0.16 : 0.08);
-    final fillPaint = Paint()
-      ..shader = ui.Gradient.linear(
-        Offset(0, plotRect.top),
-        Offset(0, plotRect.bottom),
-        [
-          color.withValues(alpha: fillAlpha),
-          color.withValues(alpha: 0.0),
-        ],
-      )
-      ..style = PaintingStyle.fill;
-    canvas.drawPath(fillPath, fillPaint);
+    if (isArea) {
+      final fillPaint = Paint()
+        ..shader = ui.Gradient.linear(
+          Offset(0, plotRect.top),
+          Offset(0, plotRect.bottom),
+          [color.withValues(alpha: 0.44), color.withValues(alpha: 0.10)],
+        );
+      canvas.drawPath(fillPath, fillPaint);
+    }
 
     // Subtle dashed gap bridges
     final bridgePaint = Paint()
@@ -1409,23 +1380,45 @@ class _AnyTimeSeriesPainter extends CustomPainter {
       ..strokeJoin = StrokeJoin.round;
     canvas.drawPath(linePath, strokePaint);
 
-    // Endpoint markers (plus optional all-point dots)
+    // Always mark isolated observations, even when point markers are off.
     if (showAllDataPoints && !compact && offsets.length <= 65) {
       for (final o in offsets) {
         _drawMarker(canvas, o, color, isCircle: isPrimary, radius: 3.4);
       }
+    } else if (compact) {
+      const radius = 2.8;
+      _drawMarker(
+        canvas,
+        offsets.first,
+        color,
+        isCircle: isPrimary,
+        radius: radius,
+      );
+      _drawMarker(
+        canvas,
+        offsets.last,
+        color,
+        isCircle: isPrimary,
+        radius: radius,
+      );
     } else {
-      final radius = compact ? 2.8 : 4.2;
-      _drawMarker(canvas, offsets.first, color, isCircle: isPrimary, radius: radius);
-      _drawMarker(canvas, offsets.last, color, isCircle: isPrimary, radius: radius);
+      for (var i = 0; i < points.length; i++) {
+        final day = points[i].dayOffset;
+        if ((i == 0 || day - points[i - 1].dayOffset > gap) &&
+            (i == points.length - 1 || points[i + 1].dayOffset - day > gap)) {
+          _drawMarker(
+            canvas,
+            offsets[i],
+            color,
+            isCircle: isPrimary,
+            radius: 4.2,
+          );
+        }
+      }
     }
   }
 
-  void _appendSmoothSegment(
-    Path linePath,
-    Path fillPath,
-    List<Offset> seg,
-  ) {
+  void _appendSmoothSegment(Path linePath, Path fillPath, List<Offset> seg) {
     if (seg.isEmpty) return;
     linePath.moveTo(seg.first.dx, seg.first.dy);
     if (seg.length == 1) return;
@@ -1464,6 +1457,9 @@ class _AnyTimeSeriesPainter extends CustomPainter {
     required Color color,
     required bool isCircle,
   }) {
+    if ((isCircle ? primaryStyle : secondaryStyle) == ResolvedSeriesStyle.bar) {
+      return;
+    }
     final target = activeDayOffset;
     if (target == null) return;
     for (final p in points) {
@@ -1585,11 +1581,7 @@ class _AnyScatterPainter extends CustomPainter {
 
     for (final norm in const [0.0, 0.5, 1.0]) {
       final y = plotRect.bottom - norm * plotRect.height;
-      canvas.drawLine(
-        Offset(plotRect.left, y),
-        Offset(plotRect.right, y),
-        gridPaint,
-      );
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), gridPaint);
       final x = plotRect.left + norm * plotRect.width;
       canvas.drawLine(
         Offset(x, plotRect.top),

@@ -19493,6 +19493,18 @@ abstract class AppLocalizations {
   /// **'Chart options'**
   String get anyChartOptionsTitle;
 
+  /// No description provided for @anyChartTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Timeline'**
+  String get anyChartTimeline;
+
+  /// No description provided for @anyChartAreaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Area shades the space below the line.'**
+  String get anyChartAreaHint;
+
   /// No description provided for @anyChartModeLabel.
   ///
   /// In en, this message translates to:
@@ -19646,10 +19658,11 @@ abstract class AppLocalizations {
   /// No description provided for @anyChartSplitInsight.
   ///
   /// In en, this message translates to:
-  /// **'On days ≥ {threshold} ({metricA}): avg. {highValue} vs. {lowValue} below'**
+  /// **'When {metricA} was at least {threshold}, {metricB} averaged {highValue}, compared with {lowValue} below that threshold.'**
   String anyChartSplitInsight(
     String threshold,
     String metricA,
+    String metricB,
     String highValue,
     String lowValue,
   );

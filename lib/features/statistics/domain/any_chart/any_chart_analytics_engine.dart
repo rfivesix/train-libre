@@ -67,15 +67,12 @@ class AnyChartAnalyticsEngine {
             smoothingEnabled: smoothingEnabled,
           );
 
-    final correlation = secondarySeries == null
+    // Overlapping smoothing windows change the relationship between days.
+    final correlation = secondarySeries == null || smoothingEnabled
         ? null
         : computeCorrelation(
-            primary: smoothingEnabled
-                ? primarySeries.displayPoints
-                : primarySeries.rawPoints,
-            secondary: smoothingEnabled
-                ? secondarySeries.displayPoints
-                : secondarySeries.rawPoints,
+            primary: primarySeries.rawPoints,
+            secondary: secondarySeries.rawPoints,
             secondaryLagDays: safeLag,
           );
 
@@ -429,8 +426,9 @@ class AnyChartAnalyticsEngine {
     }
 
     ({double min, double max}) clampToBounds(double low, double high) {
-      final effectiveMin =
-          minBound ?? (!allowNegativeValues ? 0.0 : double.negativeInfinity);
+      final effectiveMin = anchorZeroIfBars && minBound != null
+          ? math.min(0.0, minBound)
+          : minBound ?? (!allowNegativeValues ? 0.0 : double.negativeInfinity);
       final effectiveMax = maxBound ?? double.infinity;
 
       if (high > effectiveMax) {
@@ -449,9 +447,13 @@ class AnyChartAnalyticsEngine {
       return (min: low, max: high);
     }
 
-    if (anchorZeroIfBars && !allowNegativeValues && minVal >= 0) {
-      final top = maxVal < minVariance ? minVariance : maxVal * 1.08;
-      return clampToBounds(0.0, top);
+    if (anchorZeroIfBars) {
+      final low = math.min(0.0, minVal * 1.08);
+      final high = math.max(0.0, maxVal * 1.08);
+      final span = math.max(minVariance, high - low);
+      return high == 0 && low < 0
+          ? clampToBounds(-span, 0)
+          : clampToBounds(low, low + span);
     }
 
     final span = maxVal - minVal;

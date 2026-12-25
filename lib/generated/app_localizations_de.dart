@@ -11092,6 +11092,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get anyChartOptionsTitle => 'Chart-Optionen';
 
   @override
+  String get anyChartTimeline => 'Verlauf';
+
+  @override
+  String get anyChartAreaHint =>
+      'Fläche füllt den Bereich unter der Linie aus.';
+
+  @override
   String get anyChartModeLabel => 'Chart-Typ';
 
   @override
@@ -11122,11 +11129,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get anyChartShowPointsTitle => 'Datenpunkte anzeigen';
 
   @override
-  String get anyChartLagTitle => 'Zeitversatz Metrik 2';
+  String get anyChartLagTitle => 'Zeitversatz in Tagen';
 
   @override
   String anyChartLagSubtitle(String offset) {
-    return 'Vergleicht Tag T von Metrik 1 mit Tag T$offset von Metrik 2';
+    return 'Die zweite Metrik wird um $offset Tage versetzt verglichen.';
   }
 
   @override
@@ -11187,10 +11194,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String anyChartSplitInsight(
     String threshold,
     String metricA,
+    String metricB,
     String highValue,
     String lowValue,
   ) {
-    return 'An Tagen ≥ $threshold ($metricA): Ø $highValue vs. $lowValue darunter';
+    return 'Bei $metricA ab $threshold lag der Durchschnitt für $metricB bei $highValue, darunter bei $lowValue.';
   }
 
   @override

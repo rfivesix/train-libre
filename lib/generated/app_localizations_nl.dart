@@ -11107,6 +11107,12 @@ class AppLocalizationsNl extends AppLocalizations {
   String get anyChartOptionsTitle => 'Grafiekopties';
 
   @override
+  String get anyChartTimeline => 'Verloop';
+
+  @override
+  String get anyChartAreaHint => 'Vlak kleurt de ruimte onder de lijn in.';
+
+  @override
   String get anyChartModeLabel => 'Grafiektype';
 
   @override
@@ -11199,10 +11205,11 @@ class AppLocalizationsNl extends AppLocalizations {
   String anyChartSplitInsight(
     String threshold,
     String metricA,
+    String metricB,
     String highValue,
     String lowValue,
   ) {
-    return 'Op dagen ≥ $threshold ($metricA): gem. $highValue vs. $lowValue daaronder';
+    return 'Bij $metricA vanaf $threshold was het gemiddelde voor $metricB $highValue, daaronder $lowValue.';
   }
 
   @override

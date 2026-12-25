@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_lucide/flutter_lucide.dart';
+import 'package:intl/intl.dart' show NumberFormat;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -27,12 +28,11 @@ import '../../statistics/presentation/any_chart/any_chart_canvas.dart';
 import '../../statistics/presentation/any_chart/any_chart_l10n.dart';
 import '../../statistics/presentation/any_chart/any_chart_sheets.dart';
 
-typedef AnyChartComparisonLoader =
-    Future<AnyChartComparisonResult> Function({
-      required AnyChartProfile profile,
-      required DateTimeRange range,
-      required String languageCode,
-    });
+typedef AnyChartComparisonLoader = Future<AnyChartComparisonResult> Function({
+  required AnyChartProfile profile,
+  required DateTimeRange range,
+  required String languageCode,
+});
 
 /// Full-screen Any-Chart explorer allowing users to compare any two tracked
 /// metrics across timeframes, chart styles, lag shifts, and saved profiles.
@@ -310,24 +310,13 @@ class _AnyChartScreenState extends State<AnyChartScreen> {
 
     if (isPrimary) {
       if (picked == profile.secondaryMetricId) {
-        // Picking the other slot's metric swaps them cleanly.
-        await _saveActiveProfile(
-          profile.copyWith(
-            primaryMetricId: picked,
-            secondaryMetricId: profile.primaryMetricId,
-          ),
-        );
+        await _handleSwapMetrics();
       } else {
         await _saveActiveProfile(profile.copyWith(primaryMetricId: picked));
       }
     } else {
       if (picked == profile.primaryMetricId) {
-        await _saveActiveProfile(
-          profile.copyWith(
-            primaryMetricId: profile.secondaryMetricId ?? picked,
-            secondaryMetricId: profile.primaryMetricId,
-          ),
-        );
+        await _handleSwapMetrics();
       } else {
         await _saveActiveProfile(profile.copyWith(secondaryMetricId: picked));
       }
@@ -495,7 +484,7 @@ class _AnyChartScreenState extends State<AnyChartScreen> {
         SingleChildScrollView(
           controller: PeriodScrollController.maybeOf(context),
           padding: EdgeInsets.only(
-            top: topPadding + DesignConstants.spacingS,
+            top: topPadding,
             bottom: DesignConstants.bottomContentSpacer,
           ),
           child: Column(
@@ -513,15 +502,7 @@ class _AnyChartScreenState extends State<AnyChartScreen> {
                   secondaryDescriptor: secondaryDesc,
                 ),
               ),
-              if (_hasActiveModifierPills(profile)) ...[
-                const SizedBox(height: DesignConstants.spacingS),
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: DesignConstants.screenPaddingHorizontal,
-                  ),
-                  child: _buildActiveModifierPills(context, l10n, profile),
-                ),
-              ],
+              _buildModifierChip(context, l10n, profile),
               const SizedBox(height: DesignConstants.spacingM),
               analyticsBody,
             ],
@@ -691,7 +672,10 @@ class _AnyChartScreenState extends State<AnyChartScreen> {
     setState(() {
       final now = DateTime.now();
       final currentBounds = _activeBlock.getBounds(now, _earliestAvailableDay);
-      final myBounds = _activeBlock.getBounds(_anchorDate, _earliestAvailableDay);
+      final myBounds = _activeBlock.getBounds(
+        _anchorDate,
+        _earliestAvailableDay,
+      );
       final isOngoing =
           !_isRolling && myBounds.start.isAtSameMomentAs(currentBounds.start);
 
@@ -742,17 +726,23 @@ class _AnyChartScreenState extends State<AnyChartScreen> {
       secondaryDescriptor,
     );
     final pickMetric =
-        widget._onPickMetric ?? ((isPrimary) => _handlePickMetric(isPrimary: isPrimary));
+        widget._onPickMetric ??
+        ((isPrimary) => _handlePickMetric(isPrimary: isPrimary));
     final swapMetrics = widget._onSwapMetrics ?? _handleSwapMetrics;
 
     return Row(
       children: [
         Expanded(
-          child: _metricSelectorPill(
+          child: _selectorPill(
             key: const Key('any_chart_primary_metric_pill'),
             context: context,
-            color: colors.primary,
-            isCircle: true,
+            leading: DecoratedBox(
+              decoration: BoxDecoration(
+                color: colors.primary,
+                shape: BoxShape.circle,
+              ),
+              child: const SizedBox.square(dimension: 9),
+            ),
             label: AnyChartL10n.metricLabel(l10n, primaryDescriptor),
             onTap: () => pickMetric(true),
           ),
@@ -778,16 +768,28 @@ class _AnyChartScreenState extends State<AnyChartScreen> {
           const SizedBox(width: DesignConstants.spacingS),
         Expanded(
           child: secondaryDescriptor == null
-              ? _addSecondaryPill(
+              ? _selectorPill(
+                  key: const Key('any_chart_add_secondary_pill'),
                   context: context,
-                  l10n: l10n,
+                  label: l10n.anyChartAddSecondMetric,
+                  leading: Icon(
+                    LucideIcons.plus,
+                    size: 15,
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                  showChevron: false,
                   onTap: () => pickMetric(false),
                 )
-              : _metricSelectorPill(
+              : _selectorPill(
                   key: const Key('any_chart_secondary_metric_pill'),
                   context: context,
-                  color: colors.secondary,
-                  isCircle: false,
+                  leading: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: colors.secondary,
+                      borderRadius: BorderRadius.circular(2.5),
+                    ),
+                    child: const SizedBox.square(dimension: 9),
+                  ),
                   label: AnyChartL10n.metricLabel(l10n, secondaryDescriptor),
                   onTap: () => pickMetric(false),
                 ),
@@ -796,103 +798,66 @@ class _AnyChartScreenState extends State<AnyChartScreen> {
     );
   }
 
-  Widget _metricSelectorPill({
+  Widget _selectorPill({
     required Key key,
     required BuildContext context,
-    required Color color,
-    required bool isCircle,
     required String label,
     required VoidCallback onTap,
+    Widget? leading,
+    bool showChevron = true,
   }) {
     final theme = Theme.of(context);
     return SummaryCard(
       key: key,
       margin: EdgeInsets.zero,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      padding: const EdgeInsets.symmetric(
+        horizontal: DesignConstants.spacingM,
+        vertical: DesignConstants.spacingXS,
+      ),
       onTap: onTap,
-      child: Row(
-        children: [
-          Container(
-            width: 9,
-            height: 9,
-            decoration: BoxDecoration(
-              color: color,
-              shape: isCircle ? BoxShape.circle : BoxShape.rectangle,
-              borderRadius: isCircle ? null : BorderRadius.circular(2.5),
-            ),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.labelLarge?.copyWith(
-                fontWeight: FontWeight.w700,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 24),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (leading != null) ...[
+              leading,
+              const SizedBox(width: DesignConstants.spacingS),
+            ],
+            Flexible(
+              fit: leading != null && showChevron
+                  ? FlexFit.tight
+                  : FlexFit.loose,
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.labelLarge?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
-          ),
-          const SizedBox(width: 4),
-          Icon(
-            LucideIcons.chevron_down,
-            size: 14,
-            color: theme.colorScheme.onSurfaceVariant,
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _addSecondaryPill({
-    required BuildContext context,
-    required AppLocalizations l10n,
-    required VoidCallback onTap,
-  }) {
-    final theme = Theme.of(context);
-    return SummaryCard(
-      key: const Key('any_chart_add_secondary_pill'),
-      margin: EdgeInsets.zero,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      useSecondarySurface: true,
-      onTap: onTap,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            LucideIcons.plus,
-            size: 15,
-            color: theme.colorScheme.onSurfaceVariant,
-          ),
-          const SizedBox(width: 6),
-          Flexible(
-            child: Text(
-              l10n.anyChartAddSecondMetric,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.labelMedium?.copyWith(
+            if (showChevron) ...[
+              const SizedBox(width: DesignConstants.spacingS),
+              Icon(
+                LucideIcons.chevron_down,
+                size: 14,
                 color: theme.colorScheme.onSurfaceVariant,
-                fontWeight: FontWeight.w600,
               ),
-            ),
-          ),
-        ],
+            ],
+          ],
+        ),
       ),
     );
   }
 
-  bool _hasActiveModifierPills(AnyChartProfile p) =>
-      p.viewMode != AnyChartViewMode.auto ||
-      p.smoothingEnabled ||
-      p.secondaryLagDays != 0;
-
-  Widget _buildActiveModifierPills(
+  Widget _buildModifierChip(
     BuildContext context,
     AppLocalizations l10n,
     AnyChartProfile profile,
   ) {
-    final openOptions = widget._onOpenOptions ?? _handleOpenOptions;
-    final theme = Theme.of(context);
-    final chips = <String>[
+    final labels = [
       if (profile.viewMode != AnyChartViewMode.auto)
         AnyChartL10n.viewModeLabel(l10n, profile.viewMode),
       if (profile.smoothingEnabled) l10n.anyChartSmoothedChip,
@@ -901,30 +866,23 @@ class _AnyChartScreenState extends State<AnyChartScreen> {
           AnyChartL10n.formatLagOffset(profile.secondaryLagDays),
         ),
     ];
+    if (labels.isEmpty) return const SizedBox.shrink();
 
-    return Wrap(
-      spacing: 6,
-      runSpacing: 6,
-      children: [
-        for (final label in chips)
-          GestureDetector(
-            onTap: openOptions,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-              decoration: BoxDecoration(
-                color: theme.colorScheme.primary.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(999),
-              ),
-              child: Text(
-                label,
-                style: theme.textTheme.labelSmall?.copyWith(
-                  color: theme.colorScheme.primary,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-          ),
-      ],
+    return Padding(
+      padding: const EdgeInsets.only(
+        left: DesignConstants.screenPaddingHorizontal,
+        right: DesignConstants.screenPaddingHorizontal,
+        top: DesignConstants.spacingM,
+      ),
+      child: Tooltip(
+        message: l10n.anyChartOptionsTitle,
+        child: _selectorPill(
+          key: const Key('any_chart_modifier_chip'),
+          context: context,
+          label: labels.join(' · '),
+          onTap: widget._onOpenOptions ?? _handleOpenOptions,
+        ),
+      ),
     );
   }
 
@@ -945,61 +903,69 @@ class _AnyChartScreenState extends State<AnyChartScreen> {
         ...comparison.secondary!.excludedIncompleteDays,
     }.length;
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: DesignConstants.screenPaddingHorizontal,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          RepaintBoundary(
-            child: AnyChartCanvas(
-              comparison: comparison,
-              viewMode: profile.viewMode,
-              primaryStyle: profile.primaryStyle,
-              secondaryStyle: profile.secondaryStyle,
-              showDataPoints: profile.showDataPoints,
-              edgeToEdge: true,
-              height: 256,
-            ),
-          ),
-          if (!isPlaceholder && excludedIncompleteCount > 0) ...[
-            const SizedBox(height: 6),
-            Text(
-              l10n.anyChartIncompleteDaysExcluded(excludedIncompleteCount),
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-          ],
-          if (comparison.secondary != null &&
-              comparison.correlation != null &&
-              !isPlaceholder) ...[
-            const SizedBox(height: DesignConstants.spacingL),
-            AppSectionHeader(title: l10n.anyChartCorrelationSection),
-            _buildCorrelationCard(
-              context: context,
-              l10n: l10n,
-              units: units,
-              locale: locale,
-              comparison: comparison,
-            ),
-          ],
-          const SizedBox(height: DesignConstants.spacingL),
-          AppSectionHeader(title: l10n.anyChartSummarySection),
-          _buildSummaryGrid(
-            context: context,
-            l10n: l10n,
-            units: units,
-            locale: locale,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        RepaintBoundary(
+          child: AnyChartCanvas(
             comparison: comparison,
+            viewMode: profile.viewMode,
+            primaryStyle: profile.primaryStyle,
+            secondaryStyle: profile.secondaryStyle,
+            showDataPoints: profile.showDataPoints,
+            edgeToEdge: true,
+            height: 256,
           ),
-        ],
-      ),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: DesignConstants.screenPaddingHorizontal,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (!isPlaceholder && excludedIncompleteCount > 0) ...[
+                const SizedBox(height: 6),
+                Text(
+                  l10n.anyChartIncompleteDaysExcluded(excludedIncompleteCount),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+              if (comparison.secondary != null &&
+                  comparison.correlation?.pearsonR != null &&
+                  !isPlaceholder) ...[
+                const SizedBox(height: DesignConstants.spacingL),
+                AppSectionHeader(title: l10n.anyChartCorrelationSection),
+                SummaryCard(
+                  margin: EdgeInsets.zero,
+                  child: _buildCorrelationSummary(
+                    context: context,
+                    l10n: l10n,
+                    units: units,
+                    locale: locale,
+                    comparison: comparison,
+                  ),
+                ),
+              ],
+              const SizedBox(height: DesignConstants.spacingL),
+              AppSectionHeader(title: l10n.anyChartSummarySection),
+              _buildSummaryGrid(
+                context: context,
+                l10n: l10n,
+                units: units,
+                locale: locale,
+                comparison: comparison,
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 
-  Widget _buildCorrelationCard({
+  Widget _buildCorrelationSummary({
     required BuildContext context,
     required AppLocalizations l10n,
     required UnitService units,
@@ -1008,91 +974,56 @@ class _AnyChartScreenState extends State<AnyChartScreen> {
   }) {
     final theme = Theme.of(context);
     final corr = comparison.correlation!;
-    final r = corr.pearsonR;
-    final rBadge = r == null
-        ? null
-        : 'r = ${r >= 0 ? '+' : ''}${r.toStringAsFixed(2)}';
-
-    final primaryLabel = AnyChartL10n.metricLabel(
-      l10n,
-      comparison.primary.descriptor,
+    final primary = comparison.primary.descriptor;
+    final secondary = comparison.secondary!.descriptor;
+    final primaryName = AnyChartL10n.metricLabel(l10n, primary);
+    final secondaryName = AnyChartL10n.metricLabel(l10n, secondary);
+    final threshold = corr.primaryMedianThreshold;
+    final muted = theme.textTheme.bodySmall?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
     );
-    final secondaryDescriptor = comparison.secondary!.descriptor;
 
-    return SummaryCard(
-      margin: EdgeInsets.zero,
-      padding: const EdgeInsets.all(DesignConstants.spacingM),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  AnyChartL10n.correlationStrengthLabel(l10n, corr.strength),
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-              if (rBadge != null)
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 3,
-                  ),
-                  decoration: BoxDecoration(
-                    color: theme.colorScheme.primary.withValues(alpha: 0.14),
-                    borderRadius: BorderRadius.circular(999),
-                  ),
-                  child: Text(
-                    rBadge,
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      color: theme.colorScheme.primary,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-            ],
+    String average(double? value) =>
+        AnyChartL10n.formatValue(value, secondary, units, locale: locale);
+    final high = average(corr.secondaryAvgWhenPrimaryHigh);
+    final low = average(corr.secondaryAvgWhenPrimaryLow);
+    final coefficient = NumberFormat.decimalPatternDigits(
+      locale: locale,
+      decimalDigits: 2,
+    ).format(corr.pearsonR);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          AnyChartL10n.correlationStrengthLabel(l10n, corr.strength),
+          style: theme.textTheme.titleSmall?.copyWith(
+            fontWeight: FontWeight.bold,
           ),
-          const SizedBox(height: 4),
+        ),
+        if (corr.hasSplitInsight && high != low) ...[
+          const SizedBox(height: 6),
           Text(
-            l10n.anyChartOverlapDays(corr.overlapDays),
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
+            l10n.anyChartSplitInsight(
+              AnyChartL10n.formatValue(
+                threshold,
+                primary,
+                units,
+                locale: locale,
+              ),
+              primaryName,
+              secondaryName,
+              high,
+              low,
             ),
+            style: theme.textTheme.bodyMedium,
           ),
-          if (corr.hasSplitInsight) ...[
-            const SizedBox(height: 8),
-            Text(
-              l10n.anyChartSplitInsight(
-                AnyChartL10n.formatValue(
-                  corr.primaryMedianThreshold,
-                  comparison.primary.descriptor,
-                  units,
-                  locale: locale,
-                ),
-                primaryLabel,
-                AnyChartL10n.formatValue(
-                  corr.secondaryAvgWhenPrimaryHigh,
-                  secondaryDescriptor,
-                  units,
-                  locale: locale,
-                ),
-                AnyChartL10n.formatValue(
-                  corr.secondaryAvgWhenPrimaryLow,
-                  secondaryDescriptor,
-                  units,
-                  locale: locale,
-                ),
-              ),
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.85),
-              ),
-            ),
-          ],
         ],
-      ),
+        const SizedBox(height: 6),
+        Text(
+          '${l10n.anyChartOverlapDays(corr.overlapDays)} · r = $coefficient',
+          style: muted,
+        ),
+      ],
     );
   }
 
@@ -1113,6 +1044,10 @@ class _AnyChartScreenState extends State<AnyChartScreen> {
 
     String avgSubtitle(AnyChartSeriesData series) {
       if (!series.hasData) return l10n.anyChartAvgLabel;
+      if (series.stats.count == 1) {
+        return MaterialLocalizations.of(context)
+            .formatMediumDate(series.rawPoints.single.day);
+      }
       final minStr = AnyChartL10n.formatValue(
         series.stats.min,
         series.descriptor,
@@ -1171,26 +1106,28 @@ class _AnyChartScreenState extends State<AnyChartScreen> {
           valueColor: colors.secondary,
           subtitle: avgSubtitle(secondary),
         ),
-        ValueSummaryCard(
-          label: l10n.anyChartLatestLabel,
-          value: AnyChartL10n.formatValue(
-            primary.stats.latest,
-            primary.descriptor,
-            units,
-            locale: locale,
+        if (primary.stats.count > 1 || secondary.stats.count > 1) ...[
+          ValueSummaryCard(
+            label: l10n.anyChartLatestLabel,
+            value: AnyChartL10n.formatValue(
+              primary.stats.latest,
+              primary.descriptor,
+              units,
+              locale: locale,
+            ),
+            subtitle: latestSubtitle(primary, primaryName),
           ),
-          subtitle: latestSubtitle(primary, primaryName),
-        ),
-        ValueSummaryCard(
-          label: l10n.anyChartLatestLabel,
-          value: AnyChartL10n.formatValue(
-            secondary.stats.latest,
-            secondary.descriptor,
-            units,
-            locale: locale,
+          ValueSummaryCard(
+            label: l10n.anyChartLatestLabel,
+            value: AnyChartL10n.formatValue(
+              secondary.stats.latest,
+              secondary.descriptor,
+              units,
+              locale: locale,
+            ),
+            subtitle: latestSubtitle(secondary, secondaryName),
           ),
-          subtitle: latestSubtitle(secondary, secondaryName),
-        ),
+        ],
       ];
     } else {
       final minMaxValue = primary.hasData
@@ -1218,10 +1155,7 @@ class _AnyChartScreenState extends State<AnyChartScreen> {
           ),
           subtitle: latestSubtitle(primary, primaryName),
         ),
-        ValueSummaryCard(
-          label: l10n.anyChartRangeLabel,
-          value: minMaxValue,
-        ),
+        ValueSummaryCard(label: l10n.anyChartRangeLabel, value: minMaxValue),
         ValueSummaryCard(
           label: l10n.anyChartTrackedDaysLabel,
           value: '${primary.stats.count}',

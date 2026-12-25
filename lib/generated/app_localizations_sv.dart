@@ -11036,6 +11036,12 @@ class AppLocalizationsSv extends AppLocalizations {
   String get anyChartOptionsTitle => 'Diagramalternativ';
 
   @override
+  String get anyChartTimeline => 'Utveckling';
+
+  @override
+  String get anyChartAreaHint => 'Yta färglägger området under linjen.';
+
+  @override
   String get anyChartModeLabel => 'Diagramtyp';
 
   @override
@@ -11128,10 +11134,11 @@ class AppLocalizationsSv extends AppLocalizations {
   String anyChartSplitInsight(
     String threshold,
     String metricA,
+    String metricB,
     String highValue,
     String lowValue,
   ) {
-    return 'Dagar ≥ $threshold ($metricA): snitt $highValue mot $lowValue under';
+    return 'När $metricA var minst $threshold var snittet för $metricB $highValue, jämfört med $lowValue under gränsen.';
   }
 
   @override

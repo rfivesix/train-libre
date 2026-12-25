@@ -4983,6 +4983,8 @@
   "anyChartProfileNameHint": "Profile name",
   "anyChartResetProfiles": "Reset starter profiles",
   "anyChartOptionsTitle": "Chart options",
+  "anyChartTimeline": "Timeline",
+  "anyChartAreaHint": "Area shades the space below the line.",
   "anyChartModeLabel": "Chart type",
   "anyChartModeAuto": "Auto",
   "anyChartModeLine": "Line",
@@ -5029,13 +5031,16 @@
   "anyChartCorrelationWeakNegative": "Slight negative relationship",
   "anyChartCorrelationModerateNegative": "Moderate negative relationship",
   "anyChartCorrelationStrongNegative": "Strong negative relationship",
-  "anyChartSplitInsight": "On days ≥ {threshold} ({metricA}): avg. {highValue} vs. {lowValue} below",
+  "anyChartSplitInsight": "When {metricA} was at least {threshold}, {metricB} averaged {highValue}, compared with {lowValue} below that threshold.",
   "@anyChartSplitInsight": {
     "placeholders": {
       "threshold": {
         "type": "String"
       },
       "metricA": {
+        "type": "String"
+      },
+      "metricB": {
         "type": "String"
       },
       "highValue": {

@@ -7,7 +7,6 @@ enum StatisticsHubCardId {
   sleep('sleep', 'recovery'),
   pulse('pulse', 'recovery'),
   recoveryReadiness('recoveryReadiness', 'recovery'),
-  bodyNutrition('bodyNutrition', 'body'),
   bodyMeasurements('bodyMeasurements', 'body'),
   consistency('consistency', 'training'),
   performance('performance', 'training'),
@@ -34,7 +33,6 @@ class StatisticsHubPreferences {
 
   static const defaultPinnedCards = <StatisticsHubCardId>[
     StatisticsHubCardId.anyChart,
-    StatisticsHubCardId.bodyNutrition,
     StatisticsHubCardId.bodyMeasurements,
     StatisticsHubCardId.macros,
     StatisticsHubCardId.consistency,

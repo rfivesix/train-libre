@@ -8,8 +8,9 @@ import '../../../../services/unit_service.dart';
 import '../../../../util/design_constants.dart';
 import '../../../../widgets/common/app_button.dart';
 import '../../../../widgets/common/app_segmented_control.dart';
-import '../../../../widgets/common/platform_adaptive_switch_list_tile.dart';
-import '../../../../widgets/common/summary_card.dart';
+import '../../../../widgets/common/app_section_header.dart';
+import '../../../../widgets/common/app_settings_row.dart';
+import '../../../../widgets/common/swipe_action_background.dart';
 import '../../../app/presentation/widgets/glass_bottom_menu.dart';
 import '../../domain/any_chart/any_chart_models.dart';
 import '../../domain/any_chart/any_chart_profile_repository.dart';
@@ -33,6 +34,7 @@ Future<String?> showAnyChartMetricPickerSheet({
     context: context,
     title: l10n.anyChartSelectMetricTitle,
     expandToFullHeight: true,
+    applySafeAreaBottom: false,
     contentBuilder: (sheetContext, dismiss) {
       return _AnyChartMetricPickerContent(
         catalog: catalog,
@@ -90,22 +92,27 @@ class _AnyChartMetricPickerContentState
         if (widget.catalog.any((m) => m.category == cat)) cat,
     ];
 
-    final filtered = widget.catalog.where((m) {
-      if (_selectedCategory != null && m.category != _selectedCategory) {
-        return false;
-      }
-      if (_onlyWithData && !m.hasRecordedData) {
-        return false;
-      }
-      if (query.isEmpty) return true;
-      final label = AnyChartL10n.metricLabel(l10n, m).toLowerCase();
-      final cat = AnyChartL10n.categoryLabel(l10n, m.category).toLowerCase();
-      final unit = m.unitSuffix(units).toLowerCase();
-      return label.contains(query) ||
-          cat.contains(query) ||
-          unit.contains(query) ||
-          m.id.toLowerCase().contains(query);
-    }).toList(growable: false);
+    final filtered = widget.catalog
+        .where((m) {
+          if (_selectedCategory != null && m.category != _selectedCategory) {
+            return false;
+          }
+          if (_onlyWithData && !m.hasRecordedData) {
+            return false;
+          }
+          if (query.isEmpty) return true;
+          final label = AnyChartL10n.metricLabel(l10n, m).toLowerCase();
+          final cat = AnyChartL10n.categoryLabel(
+            l10n,
+            m.category,
+          ).toLowerCase();
+          final unit = m.unitSuffix(units).toLowerCase();
+          return label.contains(query) ||
+              cat.contains(query) ||
+              unit.contains(query) ||
+              m.id.toLowerCase().contains(query);
+        })
+        .toList(growable: false);
 
     // Group by category in canonical order, sorting metrics with recorded data
     // first within each category so active data is effortless to find.
@@ -159,79 +166,69 @@ class _AnyChartMetricPickerContentState
           ),
         ),
 
-        // Category pills + optional "With data only" filter
-        SizedBox(
-          height: 36,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
             children: [
-              _categoryChip(
-                context: context,
-                label: l10n.anyChartCategoryAll,
-                selected: _selectedCategory == null,
-                onTap: () => setState(() => _selectedCategory = null),
-              ),
               if (hasAnyRecorded) ...[
-                const SizedBox(width: 6),
-                _categoryChip(
-                  context: context,
-                  label: l10n.anyChartOnlyWithData,
+                FilterChip(
+                  selectedColor: theme.colorScheme.primary,
+                  checkmarkColor: theme.colorScheme.onPrimary,
+                  labelStyle: theme.textTheme.labelLarge?.copyWith(
+                    color: _onlyWithData
+                        ? theme.colorScheme.onPrimary
+                        : theme.colorScheme.onSurface,
+                  ),
+                  label: Text(l10n.anyChartOnlyWithData),
                   selected: _onlyWithData,
-                  accentOverride: const Color(0xFF10B981),
-                  onTap: () => setState(() => _onlyWithData = !_onlyWithData),
+                  onSelected: (value) => setState(() => _onlyWithData = value),
                 ),
+                const SizedBox(height: 22, child: VerticalDivider(width: 20)),
               ],
-              for (final cat in availableCategories) ...[
-                const SizedBox(width: 6),
-                _categoryChip(
-                  context: context,
-                  label: AnyChartL10n.categoryLabel(l10n, cat),
-                  selected: _selectedCategory == cat,
-                  onTap: () => setState(() => _selectedCategory = cat),
+              for (final cat in <AnyChartMetricCategory?>[
+                null,
+                ...availableCategories,
+              ])
+                Padding(
+                  padding: const EdgeInsets.only(
+                    right: DesignConstants.spacingS,
+                  ),
+                  child: ChoiceChip(
+                    selectedColor: theme.colorScheme.primary,
+                    labelStyle: theme.textTheme.labelLarge?.copyWith(
+                      color: cat == _selectedCategory
+                          ? theme.colorScheme.onPrimary
+                          : theme.colorScheme.onSurface,
+                    ),
+                    label: Text(
+                      cat == null
+                          ? l10n.anyChartCategoryAll
+                          : AnyChartL10n.categoryLabel(l10n, cat),
+                    ),
+                    selected: cat == _selectedCategory,
+                    showCheckmark: false,
+                    onSelected: (_) => setState(() => _selectedCategory = cat),
+                  ),
                 ),
-              ],
             ],
           ),
         ),
-        const SizedBox(height: DesignConstants.spacingM),
-
         Expanded(
           child: ListView(
+            key: ValueKey((_selectedCategory, _onlyWithData, query)),
             keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            padding: const EdgeInsets.only(bottom: DesignConstants.spacingL),
+            padding: EdgeInsets.only(
+              bottom:
+                  MediaQuery.viewPaddingOf(context).bottom +
+                  DesignConstants.spacingL,
+            ),
             children: [
               if (widget.allowClear && widget.selectedMetricId != null) ...[
-                SummaryCard(
-                  margin: EdgeInsets.zero,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 12,
-                  ),
-                  useSecondarySurface: true,
-                  onTap: () {
-                    HapticFeedbackService.instance.selectionFeedback();
-                    widget.onPick(anyChartClearSecondarySentinel);
-                  },
-                  child: Row(
-                    children: [
-                      Icon(
-                        LucideIcons.circle_minus,
-                        size: 18,
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Text(
-                          l10n.anyChartRemoveSecondMetric,
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+                AppSettingsRow(
+                  title: l10n.anyChartRemoveSecondMetric,
+                  leading: const Icon(LucideIcons.circle_minus),
+                  onTap: () => widget.onPick(anyChartClearSecondarySentinel),
                 ),
-                const SizedBox(height: DesignConstants.spacingM),
               ],
               if (grouped.isEmpty)
                 Padding(
@@ -248,45 +245,11 @@ class _AnyChartMetricPickerContentState
               else
                 for (final cat in availableCategories)
                   if (grouped.containsKey(cat)) ...[
-                    Padding(
-                      padding: const EdgeInsets.only(left: 4, bottom: 6, top: 6),
-                      child: Text(
-                        AnyChartL10n.categoryLabel(l10n, cat).toUpperCase(),
-                        style: theme.textTheme.labelSmall?.copyWith(
-                          letterSpacing:
-                              DesignConstants.sectionHeaderLetterSpacing,
-                          fontWeight: DesignConstants.sectionHeaderFontWeight,
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
+                    AppSectionHeader(
+                      title: AnyChartL10n.categoryLabel(l10n, cat),
                     ),
-                    SummaryCard(
-                      margin: const EdgeInsets.only(
-                        bottom: DesignConstants.spacingM,
-                      ),
-                      padding: EdgeInsets.zero,
-                      useSecondarySurface: true,
-                      child: Column(
-                        children: [
-                          for (var i = 0; i < grouped[cat]!.length; i++) ...[
-                            if (i > 0)
-                              Divider(
-                                height: 1,
-                                indent: 48,
-                                color: theme.colorScheme.outline.withValues(
-                                  alpha: 0.12,
-                                ),
-                              ),
-                            _buildMetricRow(
-                              context: context,
-                              l10n: l10n,
-                              units: units,
-                              descriptor: grouped[cat]![i],
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
+                    for (final metric in grouped[cat]!)
+                      _metricRow(l10n, units, metric),
                   ],
             ],
           ),
@@ -295,130 +258,47 @@ class _AnyChartMetricPickerContentState
     );
   }
 
-  Widget _buildMetricRow({
-    required BuildContext context,
-    required AppLocalizations l10n,
-    required UnitService units,
-    required AnyChartMetricDescriptor descriptor,
-  }) {
-    final theme = Theme.of(context);
-    final isSelected = descriptor.id == widget.selectedMetricId;
-    final isOther = descriptor.id == widget.otherSelectedMetricId;
-    final unit = descriptor.unitSuffix(units);
-
-    return InkWell(
-      key: Key('any_chart_metric_row_${descriptor.id}'),
-      onTap: () {
-        HapticFeedbackService.instance.selectionFeedback();
-        widget.onPick(descriptor.id);
-      },
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
-        child: Row(
+  Widget _metricRow(
+    AppLocalizations l10n,
+    UnitService units,
+    AnyChartMetricDescriptor metric,
+  ) {
+    final selected = metric.id == widget.selectedMetricId;
+    final other = metric.id == widget.otherSelectedMetricId;
+    final colors = Theme.of(context).colorScheme;
+    return Semantics(
+      selected: selected,
+      child: AppSettingsRow(
+        key: Key('any_chart_metric_row_${metric.id}'),
+        title: AnyChartL10n.metricLabel(l10n, metric),
+        leading: Icon(metric.icon, size: 21, color: metric.defaultAccentColor),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              width: 30,
-              height: 30,
-              decoration: BoxDecoration(
-                color: descriptor.defaultAccentColor.withValues(alpha: 0.14),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Icon(
-                descriptor.icon,
-                size: 16,
-                color: descriptor.defaultAccentColor,
-              ),
+            Text(
+              metric.unitSuffix(units),
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(color: colors.onSurfaceVariant),
             ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    AnyChartL10n.metricLabel(l10n, descriptor),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                    ),
-                  ),
-                  if (unit.isNotEmpty)
-                    Text(
-                      unit,
-                      style: theme.textTheme.labelSmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                ],
-              ),
+            const SizedBox(width: 8),
+            SizedBox(
+              width: 22,
+              child: selected
+                  ? Icon(LucideIcons.check, color: colors.primary, size: 20)
+                  : other
+                  ? Icon(
+                      LucideIcons.arrow_left_right,
+                      color: colors.onSurfaceVariant,
+                      size: 18,
+                    )
+                  : null,
             ),
-            if (descriptor.hasRecordedData)
-              Container(
-                width: 7,
-                height: 7,
-                margin: const EdgeInsets.only(right: 10),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF10B981).withValues(alpha: 0.85),
-                  shape: BoxShape.circle,
-                ),
-              ),
-            if (isSelected)
-              Icon(
-                LucideIcons.check,
-                size: 18,
-                color: theme.colorScheme.primary,
-              )
-            else if (isOther)
-              Icon(
-                LucideIcons.arrow_left_right,
-                size: 16,
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _categoryChip({
-    required BuildContext context,
-    required String label,
-    required bool selected,
-    required VoidCallback onTap,
-    Color? accentOverride,
-  }) {
-    final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
-    final activeColor = accentOverride ?? theme.colorScheme.primary;
-    final bg = selected
-        ? activeColor.withValues(alpha: isDark ? 0.28 : 0.16)
-        : (isDark
-              ? DesignConstants.summaryCardSecondaryDarkMode
-              : DesignConstants.summaryCardSecondaryLightMode);
-    return GestureDetector(
-      onTap: () {
-        HapticFeedbackService.instance.selectionFeedback();
-        onTap();
-      },
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 160),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-        decoration: BoxDecoration(
-          color: bg,
-          borderRadius: BorderRadius.circular(999),
-          border: selected
-              ? Border.all(color: activeColor.withValues(alpha: 0.55))
-              : null,
-        ),
-        child: Center(
-          child: Text(
-            label,
-            style: theme.textTheme.labelMedium?.copyWith(
-              fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-              color: selected ? activeColor : theme.colorScheme.onSurface,
-            ),
-          ),
-        ),
+        onTap: () {
+          HapticFeedbackService.instance.selectionFeedback();
+          widget.onPick(metric.id);
+        },
       ),
     );
   }
@@ -476,7 +356,26 @@ class _AnyChartOptionsSheetContentState
   @override
   void initState() {
     super.initState();
-    _draft = widget.initialProfile;
+    final profile = widget.initialProfile;
+    // Keep older global line/bar presets editable as per-metric choices.
+    AnyChartSeriesStyle effective(AnyChartSeriesStyle style) {
+      if (style != AnyChartSeriesStyle.auto) return style;
+      return switch (profile.viewMode) {
+        AnyChartViewMode.line => AnyChartSeriesStyle.line,
+        AnyChartViewMode.bar => AnyChartSeriesStyle.bar,
+        _ => style,
+      };
+    }
+
+    _draft = profile.copyWith(
+      viewMode:
+          profile.viewMode == AnyChartViewMode.scatter &&
+              widget.secondaryLabel != null
+          ? AnyChartViewMode.scatter
+          : AnyChartViewMode.auto,
+      primaryStyle: effective(profile.primaryStyle),
+      secondaryStyle: effective(profile.secondaryStyle),
+    );
   }
 
   void _update(AnyChartProfile next) {
@@ -490,175 +389,107 @@ class _AnyChartOptionsSheetContentState
     final theme = Theme.of(context);
     final hasSecondary = widget.secondaryLabel != null;
 
+    final scatter = _draft.viewMode == AnyChartViewMode.scatter;
+    Widget stylePicker(
+      String label,
+      AnyChartSeriesStyle current,
+      ValueChanged<AnyChartSeriesStyle> change,
+    ) => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: DesignConstants.spacingM),
+        AppSectionHeader(title: label),
+        AppSegmentedControl<AnyChartSeriesStyle>(
+          groupValue: current,
+          children: {
+            for (final style in AnyChartSeriesStyle.values)
+              style: AnyChartL10n.seriesStyleLabel(l10n, style),
+          },
+          onValueChanged: change,
+        ),
+      ],
+    );
+
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // 1. Chart view mode
-        _sectionLabel(theme, l10n.anyChartModeLabel),
-        AppSegmentedControl<AnyChartViewMode>(
-          groupValue: _draft.viewMode,
-          children: {
-            AnyChartViewMode.auto: l10n.anyChartModeAuto,
-            AnyChartViewMode.line: l10n.anyChartModeLine,
-            AnyChartViewMode.bar: l10n.anyChartModeBar,
-            AnyChartViewMode.scatter: l10n.anyChartModeScatter,
-          },
-          onValueChanged: (mode) => _update(
-            _draft.copyWith(
-              viewMode: mode,
-              primaryStyle: AnyChartSeriesStyle.auto,
-              secondaryStyle: AnyChartSeriesStyle.auto,
-            ),
+        if (hasSecondary)
+          AppSegmentedControl<AnyChartViewMode>(
+            groupValue: _draft.viewMode,
+            children: {
+              AnyChartViewMode.auto: l10n.anyChartTimeline,
+              AnyChartViewMode.scatter: l10n.anyChartModeScatter,
+            },
+            onValueChanged: (mode) => _update(_draft.copyWith(viewMode: mode)),
           ),
-        ),
-
-        // 2. Per-series style (when in time-series view)
-        if (_draft.viewMode != AnyChartViewMode.scatter) ...[
-          const SizedBox(height: DesignConstants.spacingL),
-          _sectionLabel(theme, l10n.anyChartSeriesStyleLabel),
-          SummaryCard(
-            margin: EdgeInsets.zero,
-            useSecondarySurface: true,
-            padding: const EdgeInsets.all(DesignConstants.spacingM),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  widget.primaryLabel,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                AppSegmentedControl<AnyChartSeriesStyle>(
-                  height: 32,
-                  groupValue: _draft.primaryStyle,
-                  children: {
-                    AnyChartSeriesStyle.auto: l10n.anyChartModeAuto,
-                    AnyChartSeriesStyle.line: l10n.anyChartModeLine,
-                    AnyChartSeriesStyle.bar: l10n.anyChartModeBar,
-                    AnyChartSeriesStyle.area: l10n.anyChartStyleArea,
-                  },
-                  onValueChanged: (style) =>
-                      _update(_draft.copyWith(primaryStyle: style)),
-                ),
-                if (hasSecondary) ...[
-                  const SizedBox(height: DesignConstants.spacingM),
-                  Text(
-                    widget.secondaryLabel!,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.labelMedium?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  AppSegmentedControl<AnyChartSeriesStyle>(
-                    height: 32,
-                    groupValue: _draft.secondaryStyle,
-                    children: {
-                      AnyChartSeriesStyle.auto: l10n.anyChartModeAuto,
-                      AnyChartSeriesStyle.line: l10n.anyChartModeLine,
-                      AnyChartSeriesStyle.bar: l10n.anyChartModeBar,
-                      AnyChartSeriesStyle.area: l10n.anyChartStyleArea,
-                    },
-                    onValueChanged: (style) =>
-                        _update(_draft.copyWith(secondaryStyle: style)),
-                  ),
-                ],
-              ],
-            ),
+        if (!scatter) ...[
+          stylePicker(
+            widget.primaryLabel,
+            _draft.primaryStyle,
+            (style) => _update(_draft.copyWith(primaryStyle: style)),
           ),
+          if (hasSecondary)
+            stylePicker(
+              widget.secondaryLabel!,
+              _draft.secondaryStyle,
+              (style) => _update(_draft.copyWith(secondaryStyle: style)),
+            ),
+          if (_draft.primaryStyle == AnyChartSeriesStyle.area ||
+              (hasSecondary &&
+                  _draft.secondaryStyle == AnyChartSeriesStyle.area))
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(
+                l10n.anyChartAreaHint,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ),
         ],
-
-        // 3. Shift / Lag offset for Metric 2
         if (hasSecondary) ...[
-          const SizedBox(height: DesignConstants.spacingL),
-          _sectionLabel(theme, l10n.anyChartLagTitle),
+          const SizedBox(height: DesignConstants.spacingM),
+          AppSectionHeader(title: l10n.anyChartLagTitle),
           AppSegmentedControl<int>(
             groupValue: _draft.secondaryLagDays,
-            children: const {
-              -1: '-1',
-              0: '0',
-              1: '+1',
-              2: '+2',
-            },
+            children: const {-1: '−1', 0: '0', 1: '+1', 2: '+2'},
             onValueChanged: (lag) =>
                 _update(_draft.copyWith(secondaryLagDays: lag)),
           ),
-          if (_draft.secondaryLagDays != 0) ...[
-            const SizedBox(height: 6),
-            Text(
-              l10n.anyChartLagSubtitle(
-                AnyChartL10n.formatLagOffset(_draft.secondaryLagDays),
-              ),
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
+          if (_draft.secondaryLagDays != 0)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(
+                l10n.anyChartLagSubtitle(
+                  AnyChartL10n.formatLagOffset(_draft.secondaryLagDays),
+                ),
+                style: theme.textTheme.bodySmall,
               ),
             ),
-          ],
         ],
-
-        // 4. Toggles (Smoothing & Data points)
-        const SizedBox(height: DesignConstants.spacingL),
-        SummaryCard(
-          margin: EdgeInsets.zero,
-          padding: EdgeInsets.zero,
-          useSecondarySurface: true,
-          child: Column(
-            children: [
-              PlatformAdaptiveSwitchListTile(
-                value: _draft.smoothingEnabled,
-                title: Text(l10n.anyChartSmoothingTitle),
-                subtitle: Text(
-                  l10n.anyChartSmoothingSubtitle,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-                onChanged: (val) =>
-                    _update(_draft.copyWith(smoothingEnabled: val)),
-              ),
-              if (_draft.viewMode != AnyChartViewMode.scatter) ...[
-                Divider(
-                  height: 1,
-                  indent: 16,
-                  color: theme.colorScheme.outline.withValues(alpha: 0.12),
-                ),
-                PlatformAdaptiveSwitchListTile(
-                  value: _draft.showDataPoints,
-                  title: Text(l10n.anyChartShowPointsTitle),
-                  onChanged: (val) =>
-                      _update(_draft.copyWith(showDataPoints: val)),
-                ),
-              ],
-            ],
+        if (!scatter) ...[
+          const SizedBox(height: DesignConstants.spacingS),
+          AppSettingsRow.switchTile(
+            title: l10n.anyChartSmoothingTitle,
+            subtitle: l10n.anyChartSmoothingSubtitle,
+            value: _draft.smoothingEnabled,
+            onChanged: (value) =>
+                _update(_draft.copyWith(smoothingEnabled: value)),
           ),
-        ),
-
-        const SizedBox(height: DesignConstants.spacingL),
+          AppSettingsRow.switchTile(
+            title: l10n.anyChartShowPointsTitle,
+            value: _draft.showDataPoints,
+            onChanged: (value) =>
+                _update(_draft.copyWith(showDataPoints: value)),
+          ),
+        ],
+        const SizedBox(height: DesignConstants.spacingM),
         AppButton.primary(
           label: l10n.doneButtonLabel,
           onPressed: widget.onDone,
         ),
       ],
-    );
-  }
-
-  Widget _sectionLabel(ThemeData theme, String label) {
-    return Padding(
-      padding: const EdgeInsets.only(left: 4, bottom: 8),
-      child: Text(
-        label.toUpperCase(),
-        style: theme.textTheme.labelSmall?.copyWith(
-          letterSpacing: DesignConstants.sectionHeaderLetterSpacing,
-          fontWeight: DesignConstants.sectionHeaderFontWeight,
-          color: theme.colorScheme.onSurfaceVariant,
-        ),
-      ),
     );
   }
 }
@@ -794,25 +625,9 @@ class _AnyChartProfileSheetContent extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        SummaryCard(
-          margin: EdgeInsets.zero,
-          padding: EdgeInsets.zero,
-          useSecondarySurface: true,
-          child: Column(
-            children: [
-              for (var i = 0; i < state.profiles.length; i++) ...[
-                if (i > 0)
-                  Divider(
-                    height: 1,
-                    indent: 16,
-                    color: theme.colorScheme.outline.withValues(alpha: 0.12),
-                  ),
-                _buildProfileRow(context, l10n, state.profiles[i]),
-              ],
-            ],
-          ),
-        ),
-        const SizedBox(height: DesignConstants.spacingL),
+        for (final profile in state.profiles)
+          _buildProfileRow(context, l10n, profile),
+        const SizedBox(height: DesignConstants.spacingM),
         AppButton.primary(
           icon: LucideIcons.plus,
           label: l10n.anyChartNewProfile,
@@ -859,48 +674,42 @@ class _AnyChartProfileSheetContent extends StatelessWidget {
         ? primaryName
         : '$primaryName · ${resolveMetricLabel(profile.secondaryMetricId!)}';
 
-    return InkWell(
-      key: Key('any_chart_profile_row_${profile.id}'),
-      onTap: () {
-        HapticFeedbackService.instance.selectionFeedback();
-        onAction(AnyChartSelectProfileAction(profile.id));
+    void remove() {
+      HapticFeedbackService.instance.lightImpact();
+      onAction(AnyChartDeleteProfileAction(profile.id));
+    }
+
+    return Dismissible(
+      key: Key('any_chart_swipe_${profile.id}'),
+      direction: DismissDirection.endToStart,
+      background: SwipeActionBackground(
+        color: theme.colorScheme.error,
+        icon: LucideIcons.trash,
+        alignment: Alignment.centerRight,
+      ),
+      confirmDismiss: (_) async {
+        remove();
+        // The route owns the list and closes with the action.
+        return false;
       },
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(14, 10, 6, 10),
-        child: Row(
+      child: AppSettingsRow(
+        key: Key('any_chart_profile_row_${profile.id}'),
+        title: displayName,
+        subtitle: subtitle,
+        leading: Icon(
+          isActive ? LucideIcons.circle_check : LucideIcons.circle,
+          size: 20,
+          color: isActive
+              ? theme.colorScheme.primary
+              : theme.colorScheme.outline,
+        ),
+        onTap: () {
+          HapticFeedbackService.instance.selectionFeedback();
+          onAction(AnyChartSelectProfileAction(profile.id));
+        },
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              isActive ? LucideIcons.circle_check : LucideIcons.circle,
-              size: 18,
-              color: isActive
-                  ? theme.colorScheme.primary
-                  : theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.45),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    displayName,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      fontWeight: isActive ? FontWeight.w700 : FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    subtitle,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                ],
-              ),
-            ),
             IconButton(
               key: Key('any_chart_rename_profile_${profile.id}'),
               tooltip: l10n.anyChartRenameProfile,
@@ -916,8 +725,9 @@ class _AnyChartProfileSheetContent extends StatelessWidget {
                   initialText: displayName,
                   hintText: l10n.anyChartProfileNameHint,
                   confirmLabel: l10n.save,
-                  onConfirm: (newName) =>
-                      onAction(AnyChartRenameProfileAction(profile.id, newName)),
+                  onConfirm: (newName) => onAction(
+                    AnyChartRenameProfileAction(profile.id, newName),
+                  ),
                 );
               },
             ),
@@ -929,10 +739,7 @@ class _AnyChartProfileSheetContent extends StatelessWidget {
                 size: 16,
                 color: theme.colorScheme.error.withValues(alpha: 0.85),
               ),
-              onPressed: () {
-                HapticFeedbackService.instance.lightImpact();
-                onAction(AnyChartDeleteProfileAction(profile.id));
-              },
+              onPressed: remove,
             ),
           ],
         ),

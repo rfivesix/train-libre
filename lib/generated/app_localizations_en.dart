@@ -11002,6 +11002,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get anyChartOptionsTitle => 'Chart options';
 
   @override
+  String get anyChartTimeline => 'Timeline';
+
+  @override
+  String get anyChartAreaHint => 'Area shades the space below the line.';
+
+  @override
   String get anyChartModeLabel => 'Chart type';
 
   @override
@@ -11097,10 +11103,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String anyChartSplitInsight(
     String threshold,
     String metricA,
+    String metricB,
     String highValue,
     String lowValue,
   ) {
-    return 'On days ≥ $threshold ($metricA): avg. $highValue vs. $lowValue below';
+    return 'When $metricA was at least $threshold, $metricB averaged $highValue, compared with $lowValue below that threshold.';
   }
 
   @override
