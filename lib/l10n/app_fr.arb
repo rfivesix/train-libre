@@ -3330,7 +3330,7 @@
   "aiCaptureTourStepGalleryTitle": "Photos depuis la galerie",
   "aiCaptureTourStepGalleryDesc": "Tu as déjà pris des photos ? Sélectionne jusqu'à 4 images directement depuis ta photothèque.",
   "aiCaptureTourStepVoiceTitle": "Dictée vocale",
-  "aiCaptureTourStepVoiceDesc": "Appuie sur le micro pour énoncer ingrédients, marques ou portions (ex. « 200g de poulet avec du riz »). L'IA nettoie et analyse ton dictat automatiquement.",
+  "aiCaptureTourStepVoiceDesc": "Appuie sur le micro et indique les ingrédients et les quantités. Appuie sur Arrêter pour vérifier le texte avant l’analyse.",
   "aiCaptureTourStepTextTitle": "Texte et notes",
   "aiCaptureTourStepTextDesc": "Ajoute des précisions ou décris ton repas entièrement par texte si tu ne souhaites pas prendre de photo.",
   "aiCaptureTourStepAnalyzeTitle": "Analyse IA intelligente",

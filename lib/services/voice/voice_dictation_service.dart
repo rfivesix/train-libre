@@ -279,7 +279,6 @@ class VoiceDictationService {
     if (_speech.isListening) {
       await cancel();
     }
-    _onListeningStopped = onStopped;
 
     void handleResult(SpeechRecognitionResult result) {
       final words = result.recognizedWords.trim();
@@ -293,6 +292,9 @@ class VoiceDictationService {
     final resolvedLocale = await _resolveLocale(localeId);
 
     Future<bool> attempt({required bool onDevice}) async {
+      // A refused local attempt can consume the one-shot stop callback.
+      // Register it again for the platform fallback.
+      _onListeningStopped = onStopped;
       try {
         await _speech.listen(
           onResult: handleResult,
@@ -305,7 +307,7 @@ class VoiceDictationService {
             cancelOnError: true,
             listenMode: ListenMode.dictation,
             localeId: resolvedLocale,
-            // Generous: the user ends dictation by releasing the button.
+            // Generous: allow time to dictate a full meal before tapping Stop.
             listenFor: const Duration(seconds: 60),
             pauseFor: const Duration(seconds: 10),
           ),

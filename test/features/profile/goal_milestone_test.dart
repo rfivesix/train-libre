@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show MethodChannel;
 import 'package:train_libre/features/profile/presentation/widgets/goal_result_card.dart';
 import 'package:train_libre/util/design_constants.dart';
 import 'package:fl_chart/fl_chart.dart';
@@ -242,6 +243,23 @@ void main() {
         tester.view.physicalSize = const Size(390, 844);
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.view.reset);
+        final peaks = <int>[];
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        var cancelled = false;
+        tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+          const MethodChannel('vibration'),
+          (call) async {
+            if (call.method == 'vibrate') {
+              final levels = call.arguments['intensities'] as List;
+              expect(levels.every((level) => level > 0), isTrue);
+              peaks.add(levels.first as int);
+            }
+            if (call.method == 'cancel') cancelled = true;
+            return true;
+          },
+        );
         final goal = await create(GoalPreset.gainWeight, 84);
         await log(82, 21);
         await log(84, 42);
@@ -289,7 +307,15 @@ void main() {
           expect(find.textContaining('Zum Fortfahren tippen'), findsNothing);
           await tester.pump(const Duration(milliseconds: 100));
           await tester.pump(const Duration(milliseconds: 500));
+          var previousPeak = 0;
           for (var i = 1; i <= 4; i++) {
+            final count = peaks.length;
+            for (var frame = 0; frame < 3; frame++) {
+              await tester.pump(const Duration(milliseconds: 350));
+            }
+            expect(peaks.length, count + 3);
+            expect(peaks.last, greaterThan(previousPeak));
+            previousPeak = peaks.last;
             expect(route.popDisposition, RoutePopDisposition.doNotPop);
             const point = Offset(318, 683);
             if (i == 4) {
@@ -323,6 +349,12 @@ void main() {
             await tester.pump(const Duration(milliseconds: 100));
             await tester.pump(const Duration(milliseconds: 250));
           }
+          expect(cancelled, isTrue);
+          final count = peaks.length;
+          await tester.pump(const Duration(seconds: 1));
+          expect(peaks, hasLength(count));
+        } else {
+          expect(peaks, isEmpty);
         }
         expect(route.popDisposition, isNot(RoutePopDisposition.doNotPop));
         expect(find.text('Als Bild teilen'), findsOneWidget);

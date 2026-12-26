@@ -17,6 +17,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Added an "Internal test device" toggle in Developer Settings (`telemetry_is_internal_user`, excluded from backups) that attaches `is_internal_user` and `build_mode` to telemetry events, plus privacy-preserving local 30-day active-action-day buckets (`active_action_days_30d_bucket`, `is_regular_active_user`) on `app_launched` and workout lifecycle telemetry (`workout_started`, `workout_discarded`, `workout_deleted`, plus `workout_session_id`, `completed_exercise_count`, and `is_backdated` on `workout_completed`).
 
 ### Changed
+- Tap the microphone in the AI meal scanner to start dictating. The camera shrinks into a centered red cloud that responds to your voice, with a live transcript below. Tap Stop to hear a short click and review the text before analysis, or cancel to keep your previous input. Updated the scanner tour in all eight languages.
+- Weight goal completion now uses a pulse that grows faster and stronger as the animation progresses, including between taps. It respects haptic and reduced motion settings and falls back to standard feedback on devices without vibration intensity control.
+- Updated the 1.8.1-beta.1 build number to 1008017.
 - New installations now follow the device’s light or dark appearance automatically. Existing installations keep their current appearance, including the previous dark default.
 - Removed the standalone Body & Nutrition card from the Statistics Hub. The same comparison remains available as an Any-Chart starter profile. Charts now span the screen, with color-coded metric axes and separate display controls for each series.
 - Redesigned nutrition goal cards and goal management (`GlassProgressBar.card`, `GoalProgressHeroCard`, `NutritionHubScreen`, `MyGoalsScreen`, `GoalDetailScreen`, `ActiveGoalDashboardWidget`, `CreateGoalFlow`) with a unified full-card progress bar featuring an exponential right-edge glow and a fixed grid of pixels that pulse faster and more intensely as progress increases, a subtle outline in light mode, a trophy achievement state when the target weight is reached, a weight-chart legend and goal title in the detail app bar, editable personal goal notes replacing motivation quotes across details and guided goal creation, collapsible past goals with a `GlassFab` for creating goals, and daily targets moved from Profile into My Goals.
@@ -24,6 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Suppressed telemetry transmission in `kDebugMode` builds by default (overridable via `--dart-define=ENABLE_DEBUG_TELEMETRY=true`).
 
 ### Fixed
+- Fixed meal dictation staying open when local recognition failed and the system recognizer finished automatically. Added regression tests for the fallback, scanner animation, recording controls and goal completion haptics.
 - Fixed weekly nutrition reviews recalculating targets on confirmation. Keep Goal preserves existing targets and Apply Targets saves the values shown in the review.
 - Fixed Any-Chart correlations using smoothed values. Scatter plots now use the original daily values and preserve the smoothing preference for the timeline. Smoothed timelines hide the correlation summary.
 - Fixed bar charts for negative values and ratings by anchoring bars at zero. Grouped bars now fit within their time intervals, and only area charts fill the space below the line.

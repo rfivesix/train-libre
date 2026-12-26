@@ -7510,7 +7510,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiCaptureTourStepVoiceDesc =>
-      'Tap the microphone to dictate ingredients, brands, or amounts (e.g. \'200g chicken breast with rice\'). AI tidies and analyzes your speech automatically.';
+      'Tap the microphone and say the ingredients and amounts. Tap Stop to review the text before analysis.';
 
   @override
   String get aiCaptureTourStepTextTitle => 'Text & Notes';

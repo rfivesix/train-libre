@@ -3530,7 +3530,7 @@
   "aiCaptureTourStepGalleryTitle": "Kies uit je bibliotheek",
   "aiCaptureTourStepGalleryDesc": "Heb je al foto’s van je maaltijd gemaakt? Kies maximaal 4 afbeeldingen rechtstreeks uit je fotobibliotheek.",
   "aiCaptureTourStepVoiceTitle": "Dicteren met je stem",
-  "aiCaptureTourStepVoiceDesc": "Tik op de microfoon om ingrediënten, merken of hoeveelheden in te spreken (bijv. “200 g kipfilet met rijst”). AI ordent en analyseert je spraak automatisch.",
+  "aiCaptureTourStepVoiceDesc": "Tik op de microfoon en spreek de ingrediënten en hoeveelheden in. Tik op Stop om de tekst vóór de analyse te controleren.",
   "aiCaptureTourStepTextTitle": "Tekst en notities",
   "aiCaptureTourStepTextDesc": "Voeg geschreven notities toe of beschrijf je maaltijd alleen met tekst als je geen foto wilt maken.",
   "aiCaptureTourStepAnalyzeTitle": "Slimme AI-analyse",

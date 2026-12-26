@@ -3330,7 +3330,7 @@
   "aiCaptureTourStepGalleryTitle": "Fotos aus der Mediathek",
   "aiCaptureTourStepGalleryDesc": "Bereits Fotos von deinem Essen gemacht? Wähle bis zu 4 Bilder direkt aus deiner Fotogalerie aus.",
   "aiCaptureTourStepVoiceTitle": "Sprachaufnahme & Diktat",
-  "aiCaptureTourStepVoiceDesc": "Tippe auf das Mikrofon, um Zutaten, Marken oder Mengen einzusprechen (z. B. „200g Hähnchenbrust mit Reis“). Die KI bereinigt und analysiert dein Diktat automatisch.",
+  "aiCaptureTourStepVoiceDesc": "Tippe aufs Mikrofon und nenne Zutaten und Mengen. Tippe auf Stopp, um den Text vor der Analyse zu prüfen.",
   "aiCaptureTourStepTextTitle": "Text & Notizen eingeben",
   "aiCaptureTourStepTextDesc": "Füge schriftliche Hinweise hinzu oder beschreibe deine Mahlzeit komplett per Text, falls du kein Foto machen möchtest.",
   "aiCaptureTourStepAnalyzeTitle": "Smarte KI-Analyse",

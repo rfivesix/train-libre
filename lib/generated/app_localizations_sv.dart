@@ -7537,7 +7537,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get aiCaptureTourStepVoiceDesc =>
-      'Tryck på mikrofonen för att diktera ingredienser, varumärken eller mängder (t.ex. \"200 g kycklingbröst med ris\"). AI ordnar upp och analyserar ditt tal automatiskt.';
+      'Tryck på mikrofonen och säg ingredienser och mängder. Tryck på Stopp för att granska texten före analysen.';
 
   @override
   String get aiCaptureTourStepTextTitle => 'Text och anteckningar';

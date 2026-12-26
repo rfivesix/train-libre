@@ -7613,7 +7613,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get aiCaptureTourStepVoiceDesc =>
-      'Tocca il microfono per dettare ingredienti, marche o porzioni (es. «200g petto di pollo con riso»). L\'IA pulisce e analizza la registrazione automaticamente.';
+      'Tocca il microfono e detta gli ingredienti e le quantità. Tocca Stop per controllare il testo prima dell’analisi.';
 
   @override
   String get aiCaptureTourStepTextTitle => 'Testo e note';

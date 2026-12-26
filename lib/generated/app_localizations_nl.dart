@@ -7589,7 +7589,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get aiCaptureTourStepVoiceDesc =>
-      'Tik op de microfoon om ingrediënten, merken of hoeveelheden in te spreken (bijv. “200 g kipfilet met rijst”). AI ordent en analyseert je spraak automatisch.';
+      'Tik op de microfoon en spreek de ingrediënten en hoeveelheden in. Tik op Stop om de tekst vóór de analyse te controleren.';
 
   @override
   String get aiCaptureTourStepTextTitle => 'Tekst en notities';

@@ -3330,7 +3330,7 @@
   "aiCaptureTourStepGalleryTitle": "ライブラリから選択",
   "aiCaptureTourStepGalleryDesc": "すでに撮影済みの写真がありますか？フォトライブラリから最大4枚を直接選択できます。",
   "aiCaptureTourStepVoiceTitle": "音声入力・口述",
-  "aiCaptureTourStepVoiceDesc": "マイクをタップして材料や量（例：「チキン200gとご飯」）を話すと、AIが自動で整理・解析します。",
+  "aiCaptureTourStepVoiceDesc": "マイクをタップして材料と分量を話してください。停止ボタンをタップすると、分析の前にテキストを確認できます。",
   "aiCaptureTourStepTextTitle": "テキスト・メモ入力",
   "aiCaptureTourStepTextDesc": "写真の代わりにテキストだけで食事内容を入力したり、補足メモを追加できます。",
   "aiCaptureTourStepAnalyzeTitle": "スマートAI解析",

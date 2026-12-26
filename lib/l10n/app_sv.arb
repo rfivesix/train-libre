@@ -3530,7 +3530,7 @@
   "aiCaptureTourStepGalleryTitle": "Välj från bibliotek",
   "aiCaptureTourStepGalleryDesc": "Har du redan fotat din måltid? Välj upp till 4 bilder direkt från ditt fotobibliotek.",
   "aiCaptureTourStepVoiceTitle": "Röstdiktering",
-  "aiCaptureTourStepVoiceDesc": "Tryck på mikrofonen för att diktera ingredienser, varumärken eller mängder (t.ex. \"200 g kycklingbröst med ris\"). AI ordnar upp och analyserar ditt tal automatiskt.",
+  "aiCaptureTourStepVoiceDesc": "Tryck på mikrofonen och säg ingredienser och mängder. Tryck på Stopp för att granska texten före analysen.",
   "aiCaptureTourStepTextTitle": "Text och anteckningar",
   "aiCaptureTourStepTextDesc": "Lägg till skriftliga anteckningar eller beskriv din måltid helt med text om du inte vill ta något foto.",
   "aiCaptureTourStepAnalyzeTitle": "Smart AI-analys",

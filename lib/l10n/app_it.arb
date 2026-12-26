@@ -3330,7 +3330,7 @@
   "aiCaptureTourStepGalleryTitle": "Foto dalla galleria",
   "aiCaptureTourStepGalleryDesc": "Hai già scattato delle foto? Scegli fino a 4 immagini direttamente dalla tua libreria.",
   "aiCaptureTourStepVoiceTitle": "Dettatura vocale",
-  "aiCaptureTourStepVoiceDesc": "Tocca il microfono per dettare ingredienti, marche o porzioni (es. «200g petto di pollo con riso»). L'IA pulisce e analizza la registrazione automaticamente.",
+  "aiCaptureTourStepVoiceDesc": "Tocca il microfono e detta gli ingredienti e le quantità. Tocca Stop per controllare il testo prima dell’analisi.",
   "aiCaptureTourStepTextTitle": "Testo e note",
   "aiCaptureTourStepTextDesc": "Aggiungi dettagli scritti o descrivi il tuo pasto solo tramite testo se preferisci non scattare foto.",
   "aiCaptureTourStepAnalyzeTitle": "Analisi IA intelligente",

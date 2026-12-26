@@ -138,6 +138,12 @@ class _GoalResultScreenState extends State<GoalResultScreen>
       .05,
     );
     _previous = elapsed;
+    if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed &&
+        ModalRoute.isCurrentOf(context) == true) {
+      _haptics.tick(elapsed, _animation.value);
+    } else {
+      _haptics.stop();
+    }
     final speed = 1 + 2.5 * _animation.value;
     _drift.value += seconds * speed / 16;
   });
@@ -154,7 +160,7 @@ class _GoalResultScreenState extends State<GoalResultScreen>
 
   int _taps = 0;
   bool _started = false;
-  final _rhythm = GoalPixelRhythm();
+  final _haptics = GoalCompletionHaptics();
   final _scatter = GoalPixelScatter();
   bool _sharing = false;
 
@@ -164,11 +170,13 @@ class _GoalResultScreenState extends State<GoalResultScreen>
     if (widget.source == null || MediaQuery.disableAnimationsOf(context)) {
       _started = true;
       _hint?.cancel();
+      _haptics.stop();
       _clock.stop();
       _animation.value = 1;
     } else if (!_started) {
       _started = true;
       _animation.addListener(_onFrame);
+      unawaited(_haptics.prepare());
       _clock.start();
       _animation
           .animateTo(.32, duration: const Duration(milliseconds: 1600))
@@ -177,8 +185,10 @@ class _GoalResultScreenState extends State<GoalResultScreen>
   }
 
   void _onFrame() {
-    _rhythm.tick(_animation.value, full: true);
-    if (_animation.value == 1) _clock.stop();
+    if (_animation.value == 1) {
+      _haptics.stop();
+      _clock.stop();
+    }
     if (!_animation.isAnimating && mounted) setState(() {});
   }
 
@@ -214,6 +224,7 @@ class _GoalResultScreenState extends State<GoalResultScreen>
   @override
   void dispose() {
     _hint?.cancel();
+    _haptics.stop();
     _clock.dispose();
     _drift.dispose();
     _animation.dispose();

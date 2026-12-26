@@ -13195,7 +13195,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiCaptureTourStepVoiceDesc.
   ///
   /// In en, this message translates to:
-  /// **'Tap the microphone to dictate ingredients, brands, or amounts (e.g. \'200g chicken breast with rice\'). AI tidies and analyzes your speech automatically.'**
+  /// **'Tap the microphone and say the ingredients and amounts. Tap Stop to review the text before analysis.'**
   String get aiCaptureTourStepVoiceDesc;
 
   /// No description provided for @aiCaptureTourStepTextTitle.

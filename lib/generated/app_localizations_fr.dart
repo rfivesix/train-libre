@@ -7637,7 +7637,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get aiCaptureTourStepVoiceDesc =>
-      'Appuie sur le micro pour énoncer ingrédients, marques ou portions (ex. « 200g de poulet avec du riz »). L\'IA nettoie et analyse ton dictat automatiquement.';
+      'Appuie sur le micro et indique les ingrédients et les quantités. Appuie sur Arrêter pour vérifier le texte avant l’analyse.';
 
   @override
   String get aiCaptureTourStepTextTitle => 'Texte et notes';

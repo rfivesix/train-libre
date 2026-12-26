@@ -9,37 +9,16 @@ import '../../../../widgets/common/goal_pixel_grid.dart';
 /// Both the painter and haptics follow these irregular accents. Skip missed
 /// beats after a pause instead of sending a burst of delayed impacts.
 class GoalPixelRhythm {
-  static const _full = [
-    .08,
-    .17,
-    .225,
-    .30,
-    .34,
-    .405,
-    .438,
-    .49,
-    .56,
-    .594,
-    .65,
-    .69,
-    .76,
-    .815,
-    .89,
-    .954,
-  ];
-  static const _small = [.11, .24, .31, .43, .49, .62, .77];
+  static const _beats = [.11, .24, .31, .43, .49, .62, .77];
   int _last = -1;
 
-  void tick(double t, {required bool full}) {
-    final beats = full ? _full : _small;
-    final index = beats.lastIndexWhere((beat) => beat <= t);
+  void tick(double t) {
+    final index = _beats.lastIndexWhere((beat) => beat <= t);
     if (index <= _last) return;
     _last = index;
-    if (t - beats[index] > .03) return;
+    if (t - _beats[index] > .03) return;
     final haptics = HapticFeedbackService.instance;
-    if (full && index >= 5 && index <= 12 && index.isOdd) {
-      haptics.strongImpact();
-    } else if (full && index >= 3 && index < 14 || !full && index == 4) {
+    if (index == 4) {
       haptics.chartSelectionFeedback();
     } else if (index.isEven) {
       haptics.selectionFeedback();
@@ -48,10 +27,9 @@ class GoalPixelRhythm {
     }
   }
 
-  static double accent(double t, bool full) {
-    final beats = full ? _full : _small;
-    final i = beats.lastIndexWhere((beat) => beat <= t);
-    return i < 0 ? 0 : math.max(0, 1 - (t - beats[i]) * 24);
+  static double accent(double t) {
+    final i = _beats.lastIndexWhere((beat) => beat <= t);
+    return i < 0 ? 0 : math.max(0, 1 - (t - _beats[i]) * 24);
   }
 }
 
@@ -201,7 +179,7 @@ class GoalPixelWave extends CustomPainter {
     if (bar.isEmpty) return;
     final grid = GoalPixelGrid(bar.height);
     // Full-screen haptic accents must never flash the entire display.
-    final accent = full ? 0.0 : GoalPixelRhythm.accent(t, false);
+    final accent = full ? 0.0 : GoalPixelRhythm.accent(t);
     final origin = revealOrigin ?? bar.center;
     final radius = full ? _revealRadius(size, origin, t) : 0.0;
     final fade = full

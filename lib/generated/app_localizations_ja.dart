@@ -7278,7 +7278,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get aiCaptureTourStepVoiceDesc =>
-      'マイクをタップして材料や量（例：「チキン200gとご飯」）を話すと、AIが自動で整理・解析します。';
+      'マイクをタップして材料と分量を話してください。停止ボタンをタップすると、分析の前にテキストを確認できます。';
 
   @override
   String get aiCaptureTourStepTextTitle => 'テキスト・メモ入力';

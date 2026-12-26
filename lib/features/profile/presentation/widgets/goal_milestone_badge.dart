@@ -38,7 +38,7 @@ class _GoalMilestoneBadgeState extends State<GoalMilestoneBadge>
       vsync: this,
       duration: const Duration(milliseconds: 3200),
     );
-    _pulse.addListener(() => _rhythm.tick(_pulse.value, full: false));
+    _pulse.addListener(() => _rhythm.tick(_pulse.value));
   }
 
   @override
