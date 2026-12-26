@@ -18,13 +18,14 @@ On supported detail screens, swipe horizontally to move between periods or use t
 
 ## Available cards
 
-Cards are grouped under **Activity**, **Recovery**, **Body**, **Training**, and **Nutrition** in **Edit Statistics** and **Show All Data**. The hub can show these cards:
+Cards are grouped under **Explore**, **Activity**, **Recovery**, **Body**, **Training**, and **Nutrition** in **Edit Statistics** and **Show All Data**. The hub can show these cards:
 
+- **Explore** includes [Any-Chart](body_nutrition_statistics.md). Start with a saved profile or choose one or two metrics.
 - **Activity:** **Steps** appears when step tracking is enabled. Its large count is for **Today**, with the last seven days in the chart. Tapping it opens **Steps** at today’s **Day** view. See [steps and health data](health_data.md#find-imported-data).
 - **Recovery:** **Sleep score**, **Pulse**, and **Muscle Readiness**. Sleep and pulse depend on their tracking options. The sleep and pulse cards open their detail views at today; Muscle Readiness opens the recovery tracker. See [steps, sleep, and pulse](health_data.md#find-imported-data) and [training statistics](training_statistics.md).
-- **Body:** **Body & Nutrition** uses the last 30 days and opens a detail view with that period selected. **Body measurements** is a shortcut to Measurements, which has its own date range. See [Body & Nutrition statistics](body_nutrition_statistics.md) and [record body measurements](measurements.md).
-- **Training:** **Training Rhythm**, **New Personal Bests**, and **Muscle Groups**. The hub summary for Training Rhythm is fixed to **Last 6 weeks**, and Muscle Groups to **Last 8 weeks**. New Personal Bests uses the last 30 days. Their detail screens have separate date controls. See [training statistics](training_statistics.md).
-- **Nutrition:** **Nutrition** summarizes calories and macronutrients; **Water** summarizes logged fluid; **Micronutrients** summarizes vitamins, minerals, and other nutrients from BLS catalog foods logged in the Diary. Nutrition and Micronutrients use the last seven days; Water uses today. Each opens its own detail view. See [Body & Nutrition statistics](body_nutrition_statistics.md), [micronutrients](#review-micronutrients), and [log water and drinks](water_and_drinks.md).
+- **Body** includes [Body measurements](measurements.md), which opens Measurements with its own date range. To compare weight with nutrition, open **Any-Chart** under **Explore**.
+- **Training:** **Training Rhythm**, **New Personal Bests**, **Muscle Groups**, and [Strength](training_statistics.md#track-strength-and-dots). Strength is available in **Show All Data** and can be pinned manually. The hub summary for Training Rhythm is fixed to **Last 6 weeks**, and Muscle Groups to **Last 8 weeks**. New Personal Bests uses the last 30 days. Their detail screens have separate date controls. See [training statistics](training_statistics.md).
+- **Nutrition:** **Nutrition** summarizes calories and macronutrients; **Water** summarizes logged fluid; **Micronutrients** summarizes vitamins, minerals, and other nutrients from BLS catalog foods logged in the Diary. Nutrition and Micronutrients use the last seven days; Water uses today. Each opens its own detail view. See [Any-Chart and Nutrition statistics](body_nutrition_statistics.md), [micronutrients](#review-micronutrients), and [log water and drinks](water_and_drinks.md).
 
 ## Read Muscle Readiness
 

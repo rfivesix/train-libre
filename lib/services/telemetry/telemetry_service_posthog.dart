@@ -1184,10 +1184,32 @@ class PostHogTelemetryService implements TelemetryService {
   }
 
   @override
-  Future<void> trackAppReviewPromptResponded({required String response}) async {
+  Future<void> trackAppReviewRequest({
+    required ReviewTrigger trigger,
+    required ReviewOpening opening,
+    required String screen,
+    required bool repeat,
+    required ReviewRequestResult result,
+  }) async {
     await track(
-      'app_review_prompt_responded',
-      properties: {'response': AppReviewPromptResponse.sanitize(response)},
+      result == ReviewRequestResult.requested
+          ? 'app_review_requested'
+          : 'app_review_request_failed',
+      properties: {
+        'trigger': trigger.name,
+        'opening': opening.name,
+        'screen':
+            const {
+              ScreenName.diaryTab,
+              ScreenName.workoutTab,
+              ScreenName.analyticsTab,
+              ScreenName.nutritionTab,
+            }.contains(screen)
+            ? screen
+            : 'unknown',
+        'repeat_request': repeat,
+        if (result != ReviewRequestResult.requested) 'reason': result.name,
+      },
     );
   }
 

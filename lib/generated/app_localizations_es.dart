@@ -7102,22 +7102,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get statisticsActiveGapTitle => 'No hay datos disponibles';
 
   @override
-  String get reviewPromptTitle => '¿Te gusta Train Libre?';
-
-  @override
-  String get reviewPromptSubtitle =>
-      'Tu opinión nos ayuda a mejorar la app continuamente, sin anuncios ni rastreadores.';
-
-  @override
-  String get reviewPromptYes => 'Sí, me gusta';
-
-  @override
-  String get reviewPromptNo => 'No mucho';
-
-  @override
-  String get reviewPromptLater => 'Recordármelo más tarde';
-
-  @override
   String get updateAvailableTitle => 'Actualización disponible';
 
   @override

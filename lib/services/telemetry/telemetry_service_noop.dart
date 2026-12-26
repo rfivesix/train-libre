@@ -249,8 +249,12 @@ class NoOpTelemetryService implements TelemetryService {
   }) async {}
 
   @override
-  Future<void> trackAppReviewPromptResponded({
-    required String response,
+  Future<void> trackAppReviewRequest({
+    required ReviewTrigger trigger,
+    required ReviewOpening opening,
+    required String screen,
+    required bool repeat,
+    required ReviewRequestResult result,
   }) async {}
 
   @override

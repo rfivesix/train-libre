@@ -424,16 +424,16 @@ DOCS_STRUCTURE = [
                 "src_file": SRC_DOC_DIR / "user_guide" / "training_statistics.md",
                 "out_dir": OUTPUT_DOCS_DIR / "user-guide" / "training-statistics",
                 "url": "/docs/user-guide/training-statistics/",
-                "desc": "Interpret Training Rhythm, personal bests, and Muscle Groups views."
+                "desc": "Track Strength and DOTS, training rhythm, personal bests and muscle groups."
             },
             {
                 "id": "user-guide-body-nutrition-statistics",
-                "title": "Read Body & Nutrition statistics",
+                "title": "Compare weight and nutrition in Any-Chart",
                 "slug": "body-nutrition-statistics",
                 "src_file": SRC_DOC_DIR / "user_guide" / "body_nutrition_statistics.md",
                 "out_dir": OUTPUT_DOCS_DIR / "user-guide" / "body-nutrition-statistics",
                 "url": "/docs/user-guide/body-nutrition-statistics/",
-                "desc": "Review weight and nutrition trends, data coverage, and chart periods."
+                "desc": "Choose metrics, adjust the day offset and read comparisons in Any-Chart."
             },
             {
                 "id": "user-guide-health-data",

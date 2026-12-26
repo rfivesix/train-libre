@@ -6767,21 +6767,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get statisticsActiveGapTitle => 'データがありません';
 
   @override
-  String get reviewPromptTitle => 'Train Libreを気に入っていただけましたか？';
-
-  @override
-  String get reviewPromptSubtitle => 'フィードバックは広告やトラッカーなしでのアプリ改善に役立ちます。';
-
-  @override
-  String get reviewPromptYes => 'はい、気に入っています';
-
-  @override
-  String get reviewPromptNo => 'いいえ、あまり';
-
-  @override
-  String get reviewPromptLater => '後で通知';
-
-  @override
   String get updateAvailableTitle => 'アップデート利用可能';
 
   @override

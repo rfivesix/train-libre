@@ -7003,22 +7003,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get statisticsActiveGapTitle => 'Ingen data tillgänglig';
 
   @override
-  String get reviewPromptTitle => 'Gillar du Train Libre?';
-
-  @override
-  String get reviewPromptSubtitle =>
-      'Din feedback hjälper oss att kontinuerligt förbättra appen utan annonser eller spårare.';
-
-  @override
-  String get reviewPromptYes => 'Ja, jag gillar den';
-
-  @override
-  String get reviewPromptNo => 'Nej, inte riktigt';
-
-  @override
-  String get reviewPromptLater => 'Påminn mig senare';
-
-  @override
   String get updateAvailableTitle => 'Uppdatering tillgänglig';
 
   @override

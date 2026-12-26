@@ -48,16 +48,11 @@ abstract class FoodLogSource {
       all.contains(raw) ? raw! : manualSearch;
 }
 
-/// Closed response values for the post-workout App Store review prompt.
-abstract class AppReviewPromptResponse {
-  static const String yes = 'yes';
-  static const String no = 'no';
-  static const String later = 'later';
+enum ReviewTrigger { workout, nutrition }
 
-  static const Set<String> all = {yes, no, later};
+enum ReviewOpening { launch, resume }
 
-  static String sanitize(String? raw) => all.contains(raw) ? raw! : later;
-}
+enum ReviewRequestResult { requested, unavailable, error }
 
 /// Closed set of `feature_key` values for the `feature_used` event.
 ///
@@ -836,8 +831,13 @@ abstract class TelemetryService {
     required Map<String, dynamic> properties,
   });
 
-  /// Records only the closed-set response to the App Store review prompt.
-  Future<void> trackAppReviewPromptResponded({required String response});
+  Future<void> trackAppReviewRequest({
+    required ReviewTrigger trigger,
+    required ReviewOpening opening,
+    required String screen,
+    required bool repeat,
+    required ReviewRequestResult result,
+  });
 
   /// Training Plan Event: training_plan_created
   Future<void> trackTrainingPlanCreated({

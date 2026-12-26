@@ -15,6 +15,22 @@ You can also adjust the glass tint in **Appearance** and check the preview again
 1. Open **Profile** and tap **Settings**.
 2. Under **Support / About**, tap **View App Tour**. Train Libre returns to the start of the app and runs the short in-app walkthrough again.
 
+## Answer the roadmap survey
+
+Open **Profile > Settings > Your feedback** and choose **Give feedback**. In version 1.8.1, returning users can also receive an invitation after updating. New users become eligible after using the app on seven different days. Choose **Later** to postpone the invitation for seven days or **No thanks** to stop automatic invitations. You can still open the survey in Settings until you submit it.
+
+- Skip questions you do not want to answer. Rank as many feature requests as you like. For community features, tap one dot per row. Tap the selected dot again to clear it.
+- Enter at least one answer or a comment to submit. **Send feedback once** sends your answers to PostHog EU when usage statistics are off and leaves that setting off. With usage statistics on, the button reads **Send feedback**.
+- To discard the answers, tap **Don’t send feedback** and confirm **Yes, discard**. The other option, **No, send feedback**, submits your answers.
+
+The survey uses a random ID for this response. Avoid including identifying or sensitive details in free text. The 1–10 satisfaction score is feedback for the developer. It does not publish an App Store rating. The survey is unavailable in the web demo and builds with telemetry compiled out.
+
+## App Store ratings on iOS
+
+After you finish a workout or save a food entry, Train Libre can ask Apple to show its rating sheet the next time you open the app. A new request requires another activity and at least 30 days since the previous request. There is no preliminary satisfaction question. Android has no automatic rating request.
+
+Apple decides whether to show the sheet. Train Libre cannot tell whether you saw it, dismissed it, rated the app or wrote a review. If you enable usage statistics, the app records the request or a technical failure, the triggering activity type and the screen where it tried.
+
 ## Send a feedback report
 
 1. In **Profile > Settings**, under **Support / About**, tap **Send feedback**.

@@ -1,95 +1,116 @@
-import 'dart:io' if (dart.library.js_interop) 'package:train_libre/demo/web_io.dart';
+import 'dart:async';
+import 'dart:io'
+    if (dart.library.js_interop) 'package:train_libre/demo/web_io.dart';
 
-import 'package:material_ui/material_ui.dart';
-import 'package:flutter_lucide/flutter_lucide.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../features/app/presentation/widgets/glass_bottom_menu.dart';
-import '../generated/app_localizations.dart';
 import 'telemetry/telemetry_service.dart';
 
-enum _ReviewPromptResponse { yes, no, later }
-
+/// Only completed, locally saved activities arm a future opening. StoreKit
+/// owns display and submission. A successful call is not a review.
 class AppReviewService {
-  AppReviewService._privateConstructor();
-  static final AppReviewService instance =
-      AppReviewService._privateConstructor();
+  AppReviewService._();
+  static final instance = AppReviewService._();
+  static const _channel = MethodChannel('trainlibre.app/review');
+  static const _last = 'store_review_last_request_ms';
+  static const _pending = 'store_review_pending_activity';
+  static const cooldown = Duration(days: 30);
+  bool _busy = false;
 
-  // Deliberately distinct from the retired launch-based prompt, so existing
-  // users receive the improved, workout-timed opportunity once as well.
-  static const String _hasRequestedReviewKey =
-      'has_requested_review_after_workout_summary';
-  static const MethodChannel _reviewChannel = MethodChannel(
-    'trainlibre.app/review',
-  );
+  static bool get supported => !kIsWeb && Platform.isIOS;
 
-  /// Shows the rating menu exactly once, after the user closes their first
-  /// completed-workout summary. The platform owns whether its native review
-  /// sheet is actually displayed.
-  Future<void> requestAfterFirstWorkoutSummaryClose(
-    BuildContext context,
-  ) async {
+  Future<void> record(ReviewTrigger trigger) async {
+    if (!supported) return;
     try {
-      if (!Platform.isIOS) return;
-
       final prefs = await SharedPreferences.getInstance();
-      final hasRequested = prefs.getBool(_hasRequestedReviewKey) ?? false;
-      if (hasRequested) return;
-
-      if (!context.mounted) return;
-      final response =
-          await _showRatingPromptMenu(context) ?? _ReviewPromptResponse.later;
-
-      // "Later", including a drag or a tap outside the sheet, remains eligible
-      // for the next completed workout. Only an explicit yes or no ends it.
-      if (response != _ReviewPromptResponse.later) {
-        await prefs.setBool(_hasRequestedReviewKey, true);
-      }
-      await TelemetryService.instance.trackAppReviewPromptResponded(
-        response: response.name,
-      );
+      await arm(prefs, trigger, DateTime.now());
     } catch (e) {
-      debugPrint("AppReviewService error: $e");
+      debugPrint('Could not schedule review: $e');
     }
   }
 
-  Future<_ReviewPromptResponse?> _showRatingPromptMenu(
-    BuildContext context,
+  @visibleForTesting
+  Future<void> arm(
+    SharedPreferences prefs,
+    ReviewTrigger trigger,
+    DateTime now,
   ) async {
-    final l10n = AppLocalizations.of(context);
-    if (l10n == null) return null;
+    if (prefs.containsKey(_pending)) return;
+    await prefs.setStringList(_pending, [
+      trigger.name,
+      now.millisecondsSinceEpoch.toString(),
+    ]);
+  }
 
-    return showGlassBottomMenu<_ReviewPromptResponse>(
-      context: context,
-      title: l10n.reviewPromptTitle,
-      actions: [
-        GlassMenuAction(
-          icon: LucideIcons.thumbs_up,
-          label: l10n.reviewPromptYes,
-          subtitle: l10n.reviewPromptSubtitle,
-          onTap: () async {
-            await _reviewChannel.invokeMethod<void>('requestReview');
-          },
-          result: _ReviewPromptResponse.yes,
-        ),
-        GlassMenuAction(
-          icon: LucideIcons.thumbs_down,
-          label: l10n.reviewPromptNo,
-          onTap: () async {
-            // The selected result is handled after the sheet closes.
-          },
-          result: _ReviewPromptResponse.no,
-        ),
-        GlassMenuAction(
-          icon: LucideIcons.clock,
-          label: l10n.reviewPromptLater,
-          onTap: () async {
-            // "Later" keeps the prompt eligible for the next workout.
-          },
-          result: _ReviewPromptResponse.later,
-        ),
-      ],
-    );
+  Future<void> onOpen({
+    required DateTime openedAt,
+    required ReviewOpening opening,
+    required String screen,
+    required bool Function() canPresent,
+  }) async {
+    if (!supported) return;
+    try {
+      await requestIfDue(
+        await SharedPreferences.getInstance(),
+        openedAt: openedAt,
+        canPresent: canPresent,
+        request: () async =>
+            await _channel.invokeMethod<bool>('requestReview') == true,
+        report: (trigger, repeat, result) =>
+            TelemetryService.instance.trackAppReviewRequest(
+              trigger: trigger,
+              opening: opening,
+              screen: screen,
+              repeat: repeat,
+              result: result,
+            ),
+      );
+    } catch (e) {
+      debugPrint('Could not request review: $e');
+    }
+  }
+
+  @visibleForTesting
+  Future<void> requestIfDue(
+    SharedPreferences prefs, {
+    required DateTime openedAt,
+    required bool Function() canPresent,
+    required Future<bool> Function() request,
+    required Future<void> Function(ReviewTrigger, bool, ReviewRequestResult)
+    report,
+  }) async {
+    if (_busy) return;
+    final pending = prefs.getStringList(_pending);
+    if (pending == null || pending.length != 2) return;
+    final activity = int.tryParse(pending.last);
+    final now = openedAt.millisecondsSinceEpoch;
+    if (activity == null || activity >= now) return;
+    final last = prefs.getInt(_last);
+    if (last != null &&
+        (activity <= last || now - last < cooldown.inMilliseconds)) {
+      return;
+    }
+    final trigger = ReviewTrigger.values.byName(pending.first);
+    if (!canPresent()) return;
+    _busy = true;
+    try {
+      ReviewRequestResult result;
+      try {
+        result = await request()
+            ? ReviewRequestResult.requested
+            : ReviewRequestResult.unavailable;
+      } catch (_) {
+        result = ReviewRequestResult.error;
+      }
+      if (result == ReviewRequestResult.requested) {
+        await prefs.setInt(_last, now);
+        await prefs.remove(_pending);
+      }
+      await report(trigger, last != null, result);
+    } finally {
+      _busy = false;
+    }
   }
 }

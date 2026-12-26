@@ -28,6 +28,7 @@ import '../../../services/sound_service.dart';
 import '../../../services/training_autonomy_service.dart';
 import '../domain/services/workout_progression_service.dart';
 import '../../../util/time_util.dart';
+import '../../../services/app_review_service.dart';
 import '../../../services/telemetry/telemetry_service.dart';
 
 class LiveWorkoutViewModel extends ChangeNotifier
@@ -2442,6 +2443,7 @@ class LiveWorkoutViewModel extends ChangeNotifier
         await _repository.finishWorkout(logId, title: title, notes: notes);
       }
 
+      unawaited(AppReviewService.instance.record(ReviewTrigger.workout));
       final now = DateTime.now();
       final rawDuration = now.difference(_workoutLog!.startTime);
       final duration = rawDuration.isNegative ? Duration.zero : rawDuration;

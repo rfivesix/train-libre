@@ -15,7 +15,7 @@ Set up an AI provider, photograph a meal or describe it by typing or voice dicta
 
 1. In **Diary**, tap **+**, choose **add Food**, then tap the AI action beside the food search field. This opens **AI Meal Capture** when AI features are enabled.
 2. Take a photo with the shutter or choose photos from the library. You can add up to four photos. To describe the meal instead, tap the pencil button, enter a description, and tap the check button. You can combine text and photos.
-3. To dictate, hold the microphone while speaking and release it to finish. Review the displayed transcript before analysis. The app asks for microphone and speech-recognition access when needed. If the device cannot transcribe locally, the screen explains that audio is sent to the system speech recognizer for transcription.
+3. To dictate, tap the microphone once. The camera shrinks into a red cloud and the transcript appears below it. Tap the square **Stop** button at the bottom to review the text before analysis. Tap **×** to cancel and keep your previous input. The app asks for microphone and speech-recognition access when needed. If the device cannot transcribe locally, the screen explains that audio is sent to the system speech recognizer for transcription.
 4. Tap **Analyze meal** or **Analyze text**. While the camera is open, barcodes are detected automatically; use the barcode button to pause or resume detection. A recognized product can be logged directly with **Log**.
 
 ## Review and save

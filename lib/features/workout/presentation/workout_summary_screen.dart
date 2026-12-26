@@ -41,7 +41,6 @@ import '../../../widgets/common/app_button.dart';
 import 'dart:async';
 
 import '../../../services/telemetry/telemetry_service.dart';
-import '../../../services/app_review_service.dart';
 import '../domain/classification/exercise_log_mask.dart';
 import '../domain/classification/set_load.dart';
 
@@ -53,14 +52,7 @@ class WorkoutSummaryScreen extends StatefulWidget {
   /// The unique identifier of the summarized workout log.
   final int logId;
 
-  /// True only for the summary shown immediately after a completed workout.
-  final bool requestReviewOnClose;
-
-  const WorkoutSummaryScreen({
-    super.key,
-    required this.logId,
-    this.requestReviewOnClose = false,
-  });
+  const WorkoutSummaryScreen({super.key, required this.logId});
 
   @override
   State<WorkoutSummaryScreen> createState() => _WorkoutSummaryScreenState();
@@ -82,20 +74,6 @@ class _WorkoutSummaryScreenState extends State<WorkoutSummaryScreen> {
   bool _showSyncBanner = false;
   Routine? _associatedRoutine;
   bool _isSyncing = false;
-  bool _handlingClose = false;
-  bool _allowClose = false;
-
-  Future<void> _handleCloseAttempt() async {
-    if (!widget.requestReviewOnClose || _handlingClose) return;
-
-    _handlingClose = true;
-    await AppReviewService.instance.requestAfterFirstWorkoutSummaryClose(
-      context,
-    );
-    if (!mounted) return;
-    setState(() => _allowClose = true);
-    Navigator.of(context).pop();
-  }
 
   @override
   void initState() {
@@ -387,7 +365,8 @@ class _WorkoutSummaryScreenState extends State<WorkoutSummaryScreen> {
       globalVolume,
       UnitDimension.weight,
     );
-    final duration = _log?.endTime?.difference(_log!.startTime) ?? Duration.zero;
+    final duration =
+        _log?.endTime?.difference(_log!.startTime) ?? Duration.zero;
     final rawTitle = _log?.routineName?.trim();
     final workoutTitle = _log == null
         ? l10n.workoutSummaryTitle
@@ -399,190 +378,182 @@ class _WorkoutSummaryScreenState extends State<WorkoutSummaryScreen> {
         kToolbarHeight +
         DesignConstants.spacingS;
 
-    return PopScope(
-      canPop: !widget.requestReviewOnClose || _allowClose,
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) unawaited(_handleCloseAttempt());
-      },
-      child: Scaffold(
-        extendBodyBehindAppBar: true,
-        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-        appBar: GlobalAppBar(
-          titleWidget: Tooltip(
-            message: workoutTitle,
-            triggerMode: TooltipTriggerMode.longPress,
-            child: Text(
-              workoutTitle,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900),
-            ),
+    return Scaffold(
+      extendBodyBehindAppBar: true,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      appBar: GlobalAppBar(
+        titleWidget: Tooltip(
+          message: workoutTitle,
+          triggerMode: TooltipTriggerMode.longPress,
+          child: Text(
+            workoutTitle,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900),
           ),
-          actions: [
-            if (!_isLoading && _log != null)
-              IconButton(
-                tooltip: l10n.share,
-                icon: Icon(DesignConstants.adaptiveShareIcon),
-                onPressed: () => _shareService.showWorkoutShareSheet(
-                  context: context,
-                  workout: _log!,
-                ),
-              ),
-          ],
         ),
-        body: _isLoading
-            ? const Center(child: CircularProgressIndicator())
-            : _log == null
-            ? Center(child: Text(l10n.workoutNotFound))
-            : SafeArea(
-                top: false,
-                bottom: true,
-                child: Padding(
-                  padding: DesignConstants.screenPadding.copyWith(
-                    top: 0,
-                    bottom: DesignConstants.spacingM,
-                  ),
-                  child: Column(
-                    children: [
-                      Expanded(
-                        child: ListView(
-                          padding: EdgeInsets.only(
-                            top: topPadding,
-                            bottom: DesignConstants.spacingM,
+        actions: [
+          if (!_isLoading && _log != null)
+            IconButton(
+              tooltip: l10n.share,
+              icon: Icon(DesignConstants.adaptiveShareIcon),
+              onPressed: () => _shareService.showWorkoutShareSheet(
+                context: context,
+                workout: _log!,
+              ),
+            ),
+        ],
+      ),
+      body: _isLoading
+          ? const Center(child: CircularProgressIndicator())
+          : _log == null
+          ? Center(child: Text(l10n.workoutNotFound))
+          : SafeArea(
+              top: false,
+              bottom: true,
+              child: Padding(
+                padding: DesignConstants.screenPadding.copyWith(
+                  top: 0,
+                  bottom: DesignConstants.spacingM,
+                ),
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: ListView(
+                        padding: EdgeInsets.only(
+                          top: topPadding,
+                          bottom: DesignConstants.spacingM,
+                        ),
+                        children: [
+                          // 3-column KPI grid (Duration, Volume, Sets)
+                          IntrinsicHeight(
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Expanded(
+                                  child: ValueSummaryCard(
+                                    value: formatDuration(duration),
+                                    label: l10n.durationLabel,
+                                  ),
+                                ),
+                                const SizedBox(width: DesignConstants.spacingS),
+                                Expanded(
+                                  child: ValueSummaryCard(
+                                    value:
+                                        '${displayVolume.toStringAsFixed(0)} ${unitService.suffixFor(UnitDimension.weight)}',
+                                    label: l10n.volumeLabel,
+                                  ),
+                                ),
+                                const SizedBox(width: DesignConstants.spacingS),
+                                Expanded(
+                                  child: ValueSummaryCard(
+                                    value: '${_log!.sets.length}',
+                                    label: l10n.setsLabel,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                          children: [
-                            // 3-column KPI grid (Duration, Volume, Sets)
-                            IntrinsicHeight(
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  Expanded(
-                                    child: ValueSummaryCard(
-                                      value: formatDuration(duration),
-                                      label: l10n.durationLabel,
-                                    ),
-                                  ),
-                                  const SizedBox(width: DesignConstants.spacingS),
-                                  Expanded(
-                                    child: ValueSummaryCard(
-                                      value:
-                                          '${displayVolume.toStringAsFixed(0)} ${unitService.suffixFor(UnitDimension.weight)}',
-                                      label: l10n.volumeLabel,
-                                    ),
-                                  ),
-                                  const SizedBox(width: DesignConstants.spacingS),
-                                  Expanded(
-                                    child: ValueSummaryCard(
-                                      value: '${_log!.sets.length}',
-                                      label: l10n.setsLabel,
-                                    ),
-                                  ),
-                                ],
+                          const SizedBox(height: DesignConstants.spacingS),
+
+                          // Photos above Date/Time
+                          WorkoutPhotoCard(
+                            workoutLogId: _log!.id,
+                            photoPaths: _log!.photoPaths,
+                            isEditable: true,
+                            onPhotosChanged: (updatedPaths) {
+                              setState(() {
+                                _log = _log!.copyWith(photoPaths: updatedPaths);
+                              });
+                            },
+                          ),
+                          const SizedBox(height: DesignConstants.spacingS),
+
+                          // Date/Time chips & Notes
+                          WorkoutDateTimeChips(
+                            startTime: _log!.startTime,
+                            endTime: _log!.endTime,
+                          ),
+                          if (_log!.notes != null &&
+                              _log!.notes!.isNotEmpty) ...[
+                            const SizedBox(height: DesignConstants.spacingXS),
+                            Text(
+                              _log!.notes!,
+                              style: textTheme.bodyMedium?.copyWith(
+                                fontStyle: FontStyle.italic,
+                                color: colorScheme.onSurfaceVariant,
                               ),
+                              textAlign: TextAlign.left,
                             ),
-                            const SizedBox(height: DesignConstants.spacingS),
-
-                            // Photos above Date/Time
-                            WorkoutPhotoCard(
-                              workoutLogId: _log!.id,
-                              photoPaths: _log!.photoPaths,
-                              isEditable: true,
-                              onPhotosChanged: (updatedPaths) {
-                                setState(() {
-                                  _log = _log!.copyWith(
-                                    photoPaths: updatedPaths,
-                                  );
-                                });
-                              },
-                            ),
-                            const SizedBox(height: DesignConstants.spacingS),
-
-                            // Date/Time chips & Notes
-                            WorkoutDateTimeChips(
-                              startTime: _log!.startTime,
-                              endTime: _log!.endTime,
-                            ),
-                            if (_log!.notes != null &&
-                                _log!.notes!.isNotEmpty) ...[
-                              const SizedBox(height: DesignConstants.spacingXS),
-                              Text(
-                                _log!.notes!,
-                                style: textTheme.bodyMedium?.copyWith(
-                                  fontStyle: FontStyle.italic,
-                                  color: colorScheme.onSurfaceVariant,
-                                ),
-                                textAlign: TextAlign.left,
-                              ),
-                            ],
-                            const SizedBox(height: DesignConstants.spacingL),
-
-                            if (_exerciseDetails.isNotEmpty) ...[
-                              _buildMuscleHeatmap(l10n),
-                              const SizedBox(height: DesignConstants.spacingL),
-                            ],
-                            if (_heartRateSummary?.hasData == true) ...[
-                              _buildHeartRateCard(l10n, _heartRateSummary!),
-                              const SizedBox(height: DesignConstants.spacingL),
-                            ],
-
-                            // NEW RECORDS SECTION
-                            if (_newRecordsPerExercise.isNotEmpty) ...[
-                              AppSectionHeader(
-                                title: l10n.workoutRecordsTitle,
-                                padding: EdgeInsets.zero,
-                                action: AlgorithmInfoButton(
-                                  title: l10n.estimatedOneRepMaxInfoTitle,
-                                  explanation:
-                                      l10n.estimatedOneRepMaxInfoExplanation,
-                                  keyPoints: l10n.estimatedOneRepMaxInfoPoints
-                                      .split('\n'),
-                                  technicalTitle:
-                                      l10n.estimatedOneRepMaxInfoDetailsTitle,
-                                  technicalExplanation:
-                                      l10n.estimatedOneRepMaxInfoDetails,
-                                  citationUrl: "https://trainlibre.com/docs/features/intelligent-workouts/#evidence",
-                                ),
-                              ),
-                              const SizedBox(height: DesignConstants.spacingS),
-                              ..._newRecordsPerExercise.entries.map((entry) {
-                                return ExerciseRecordCard(
-                                  exerciseName:
-                                      _exerciseDetails[entry.key]
-                                          ?.getLocalizedName(context) ??
-                                      entry.key,
-                                  records: entry.value,
-                                  unitService: unitService,
-                                );
-                              }),
-                              const SizedBox(height: DesignConstants.spacingL),
-                            ],
-
-                            // Update Routine Banner at the very bottom of the screen
-                            if (_showSyncBanner &&
-                                _associatedRoutine != null) ...[
-                              _buildSyncBanner(colorScheme, textTheme),
-                            ],
                           ],
-                        ),
-                      ),
-                      const SizedBox(height: DesignConstants.spacingM),
+                          const SizedBox(height: DesignConstants.spacingL),
 
-                      // Fertig-Button
-                      SizedBox(
-                        width: double.infinity,
-                        child: AppButton.primary(
-                          onPressed: () {
-                            Navigator.of(context).pop();
-                          },
-                          label: l10n.doneButtonLabel,
-                          tooltip: l10n.doneButtonLabel,
-                        ),
+                          if (_exerciseDetails.isNotEmpty) ...[
+                            _buildMuscleHeatmap(l10n),
+                            const SizedBox(height: DesignConstants.spacingL),
+                          ],
+                          if (_heartRateSummary?.hasData == true) ...[
+                            _buildHeartRateCard(l10n, _heartRateSummary!),
+                            const SizedBox(height: DesignConstants.spacingL),
+                          ],
+
+                          // NEW RECORDS SECTION
+                          if (_newRecordsPerExercise.isNotEmpty) ...[
+                            AppSectionHeader(
+                              title: l10n.workoutRecordsTitle,
+                              padding: EdgeInsets.zero,
+                              action: AlgorithmInfoButton(
+                                title: l10n.estimatedOneRepMaxInfoTitle,
+                                explanation:
+                                    l10n.estimatedOneRepMaxInfoExplanation,
+                                keyPoints: l10n.estimatedOneRepMaxInfoPoints
+                                    .split('\n'),
+                                technicalTitle:
+                                    l10n.estimatedOneRepMaxInfoDetailsTitle,
+                                technicalExplanation:
+                                    l10n.estimatedOneRepMaxInfoDetails,
+                                citationUrl: "https://trainlibre.com/docs/features/intelligent-workouts/#evidence",
+                              ),
+                            ),
+                            const SizedBox(height: DesignConstants.spacingS),
+                            ..._newRecordsPerExercise.entries.map((entry) {
+                              return ExerciseRecordCard(
+                                exerciseName:
+                                    _exerciseDetails[entry.key]
+                                        ?.getLocalizedName(context) ??
+                                    entry.key,
+                                records: entry.value,
+                                unitService: unitService,
+                              );
+                            }),
+                            const SizedBox(height: DesignConstants.spacingL),
+                          ],
+
+                          // Update Routine Banner at the very bottom of the screen
+                          if (_showSyncBanner &&
+                              _associatedRoutine != null) ...[
+                            _buildSyncBanner(colorScheme, textTheme),
+                          ],
+                        ],
                       ),
-                    ],
-                  ),
+                    ),
+                    const SizedBox(height: DesignConstants.spacingM),
+
+                    // Fertig-Button
+                    SizedBox(
+                      width: double.infinity,
+                      child: AppButton.primary(
+                        onPressed: () {
+                          Navigator.of(context).pop();
+                        },
+                        label: l10n.doneButtonLabel,
+                        tooltip: l10n.doneButtonLabel,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-      ),
+            ),
     );
   }
 
@@ -795,7 +766,9 @@ class _WorkoutSummaryScreenState extends State<WorkoutSummaryScreen> {
       child: SummaryCard(
         key: const ValueKey('sync_routine_banner'),
         margin: EdgeInsets.zero,
-        borderColor: colorScheme.primary.withValues(alpha: isDark ? 0.35 : 0.25),
+        borderColor: colorScheme.primary.withValues(
+          alpha: isDark ? 0.35 : 0.25,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

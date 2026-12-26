@@ -19,7 +19,7 @@ You can also choose **Set up now** during onboarding, or set up the goal later f
 1. In **My Goals**, review the **Active Goal** card. It shows current weight, baseline, target, progress, and any target date. If it says **Waiting for measurement**, add a weight in [Record body weight and other measurements](measurements.md).
 2. Tap **Goal Details** to open the full dashboard and weight trend against the planned trajectory. Pull down to refresh after recording a measurement.
 3. Tap **Adjust Goal** to change the target weight, weekly rate, or date. Choose whether to keep the date or rate fixed; the other part of the plan recalculates. Tap **Apply**, then confirm **Update plan?** to save. The revised trajectory starts today and existing measurements remain in your history.
-4. When a review is available, open the **Nutrition** tab and tap **View Review** on the Weekly Review card. Review the weight trend and any suggested target changes. **Apply targets** applies an available nutrition recommendation; **Keep goal** keeps the current goal while updating daily targets when a recommendation is available. If there is not enough data, tap **Continue logging**.
+4. When a review is available, open the **Nutrition** tab and tap **View Review** on the Weekly Review card. Review the weight trend and any suggested target changes. **Apply targets** saves the targets shown in the review. **Keep goal** dismisses the review and leaves your current targets unchanged. If there is not enough data, tap **Continue logging**.
 
 Weekly reviews may also offer **Adjust weekly rate** or **Change target date**. These open **Adjust Goal**. Review logic and data requirements are described in [Adaptive Nutrition Goals](../features/adaptive_nutrition_goals.md).
 
@@ -31,4 +31,8 @@ Weekly reviews may also offer **Adjust weekly rate** or **Change target date**. 
 2. Tap **Retire goal** and confirm. The goal is archived and no longer drives adaptive nutrition.
 3. To reactivate an archived goal, expand **Goal History**, open the goal, and tap **Reactivate goal**. Confirm **Reactivate**. Only one goal can be active at a time; reactivating one retires the other active goal.
 
-Train Libre shows **Target reached** when the target is met; it does not automatically retire the goal. Use **Retire goal** when you want to archive it. There is no separate pause or cancel control.
+## Milestones, deadlines and results
+
+Weight goals have milestones at 25%, 50% and 75% progress. When you reach the target, review the weight chart, share the result as an image, or choose to maintain your weight or start a new goal. You can revisit results in **Profile > My Goals**.
+
+If the deadline passes before you reach the target, tap **Extend goal** on the goal card. Review the suggested date or pick a custom date and check the weekly rate it would require. Confirming the extension keeps your existing history.

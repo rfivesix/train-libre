@@ -271,7 +271,6 @@ Future<void> launchDemo() async {
     'pulse_tracking_enabled': true, 'ai_enabled': false,
     'has_prompted_progression_engine': true,
     'is_exercise_catalog_initialized': true,
-    'has_requested_review_after_workout_summary': true,
     'haptics_enabled': false, 'show_workout_e1rm': true,
   });
   final prefs = await SharedPreferences.getInstance();

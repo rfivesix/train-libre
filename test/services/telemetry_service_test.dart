@@ -137,7 +137,13 @@ void main() {
       );
       await noOpService.incrementFoodLogCount(source: 'barcode_scan');
       await noOpService.flushDailyFoodLog();
-      await noOpService.trackAppReviewPromptResponded(response: 'later');
+      await noOpService.trackAppReviewRequest(
+        trigger: ReviewTrigger.workout,
+        opening: ReviewOpening.resume,
+        screen: ScreenName.workoutTab,
+        repeat: false,
+        result: ReviewRequestResult.requested,
+      );
       await noOpService.trackTrainingPlanCreated(
         kind: 'week',
         dayCount: 7,
@@ -399,11 +405,30 @@ void main() {
       );
     });
 
-    test('AppReviewPromptResponse only permits the documented responses', () {
-      expect(AppReviewPromptResponse.sanitize('yes'), 'yes');
-      expect(AppReviewPromptResponse.sanitize('no'), 'no');
-      expect(AppReviewPromptResponse.sanitize('later'), 'later');
-      expect(AppReviewPromptResponse.sanitize('unexpected'), 'later');
+    test('StoreKit requests never imply a display or rating', () async {
+      final recorder = _RecordingPostHog();
+      for (final result in ReviewRequestResult.values) {
+        recorder.events.clear();
+        await recorder.trackAppReviewRequest(
+          trigger: ReviewTrigger.nutrition,
+          opening: ReviewOpening.launch,
+          screen: 'private text',
+          repeat: true,
+          result: result,
+        );
+        final success = result == ReviewRequestResult.requested;
+        expect(
+          recorder.events.keys.single,
+          success ? 'app_review_requested' : 'app_review_request_failed',
+        );
+        expect(recorder.events.values.single, {
+          'trigger': 'nutrition',
+          'opening': 'launch',
+          'screen': 'unknown',
+          'repeat_request': true,
+          if (!success) 'reason': result.name,
+        });
+      }
     });
 
     test('init does not touch the PostHog SDK while opted out', () async {
@@ -530,7 +555,13 @@ void main() {
         success: true,
         repairAttemptsCount: 1,
       );
-      await postHogService.trackAppReviewPromptResponded(response: 'later');
+      await postHogService.trackAppReviewRequest(
+        trigger: ReviewTrigger.nutrition,
+        opening: ReviewOpening.launch,
+        screen: ScreenName.diaryTab,
+        repeat: true,
+        result: ReviewRequestResult.error,
+      );
     });
 
     test(

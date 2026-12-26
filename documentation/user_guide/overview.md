@@ -7,7 +7,7 @@ Use this guide when you want to know how to complete a task in the app. For deta
 ## Getting Started
 
 - [Get started with Train Libre](getting_started.md): Set up your profile, units, preferences, and learn the main navigation.
-- [Manage app support and privacy settings](settings_and_privacy.md): Choose an app icon, send feedback, manage usage statistics and reset local data.
+- [Manage app support and privacy settings](settings_and_privacy.md): Choose an app icon, answer the roadmap survey, send diagnostic reports, manage usage statistics and reset local data.
 
 ## AI Assistant
 
@@ -42,8 +42,8 @@ Use this guide when you want to know how to complete a task in the app. For deta
 
 - [Record body weight and other measurements](measurements.md): Enter measurements and review their history and charts.
 - [Read the Statistics hub](statistics.md): Navigate the hub, choose its period, and understand its cards.
-- [Read training statistics](training_statistics.md): Interpret Training Rhythm, personal bests, and Muscle Groups views.
-- [Read Body & Nutrition statistics](body_nutrition_statistics.md): Review weight and nutrition trends, coverage, and chart periods.
+- [Read training statistics](training_statistics.md): Track Strength and DOTS, training rhythm, personal bests and muscle groups.
+- [Compare weight and nutrition in Any-Chart](body_nutrition_statistics.md): Review weight and nutrition trends, coverage, and chart periods.
 - [Connect health data](health_data.md): Enable and sync steps, sleep, pulse, and body measurements.
 - [Record wellbeing and symptoms](wellbeing_diary.md): Log symptoms and wellbeing, manage ongoing symptoms, and review entries.
 

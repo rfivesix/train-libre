@@ -1,4 +1,4 @@
-Train Libre 1.8.1-beta.1 (1008018)
+Train Libre 1.8.1-beta.1 (1008019)
 
 Back up your data, then update from 1.8.0. Check that What’s New opens once and that your diary totals, workout history and active goals are unchanged after relaunch.
 
@@ -13,5 +13,13 @@ If you use a text-only provider, try adding a meal photo. Check that the message
 
 4. Strength
 Open Statistics → All Data → Strength. Pin it to the overview and check that it stays there after relaunch. Compare lifted and estimated DOTS, change the period and check the share preview. Tap each of the three exercise cards to open its details. Under Exercises, choose … → Edit and tap a card to select a replacement in the exercise explorer. Check that the total updates and your selection persists after reopening.
+
+5. Dictation and weekly reviews
+Tap the scanner microphone once, speak, then stop and check the transcript. Try cancelling and check that your previous text returns. In a weekly review, verify that Keep goal preserves your current targets and Apply targets uses the displayed values.
+
+6. Optional survey
+Open Settings → Your feedback. Skip a question, rank more than three priorities and tap a community dot twice to clear it. Check the discard confirmation. With usage statistics off, verify that the final button offers a one-time submission. Discard test answers unless you want to send them.
+
+Apple disables the native rating prompt in TestFlight. Its absence here is expected.
 
 Please include your device, OS version, app language and steps to reproduce any issue. Remove personal data from screenshots.
