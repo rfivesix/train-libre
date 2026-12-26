@@ -11350,4 +11350,214 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get anyChartMetricSupplementsLogs => 'Tillskottsintag';
+
+  @override
+  String get surveyTitle => 'Din feedback';
+
+  @override
+  String get surveyInvite => 'Vad vill du se härnäst?';
+
+  @override
+  String get surveyLetter =>
+      'Tack för att du använder Train Libre! Vad hjälper dig i vardagen och vad saknar du? Jag läser alla svar själv och använder dina idéer för att välja vad jag ska utveckla härnäst.';
+
+  @override
+  String get surveyTime => 'Cirka 2 minuter';
+
+  @override
+  String get surveyStart => 'Ge feedback';
+
+  @override
+  String get surveyLater => 'Senare';
+
+  @override
+  String get surveyNo => 'Nej tack';
+
+  @override
+  String get surveyUses => 'Vad använder du Train Libre till?';
+
+  @override
+  String get surveyMultiple => 'Välj allt som passar.';
+
+  @override
+  String get surveyPrimary => 'Vad är viktigast för dig?';
+
+  @override
+  String get surveyUseOptions =>
+      'Träning · Kost · Viktnedgång · Muskelbygge · Styrka · Statistik · Sömn och återhämtning · Hälsa · Kosttillskott · AI-assistent · Träningsplanering · Vanor · Annat';
+
+  @override
+  String get surveyLayout => 'Vad ska stå i fokus?';
+
+  @override
+  String get surveyLayoutHint =>
+      'Tänk dig att du öppnar Train Libre imorgon. Vad vill du se?';
+
+  @override
+  String get surveyLayoutOptions =>
+      'Bara träning · Bara kost · Allt tillsammans · Egen layout';
+
+  @override
+  String get surveyLayoutDetail =>
+      'Pass, program och styrka · Måltider, näring och mål · Träning och kost sida vid sida · Jag väljer vilka delar som syns';
+
+  @override
+  String get surveyPriorities => 'Vad ska jag utveckla härnäst?';
+
+  @override
+  String get surveyRankHint =>
+      'Välj så många du vill i prioritetsordning. Tryck på siffran för att flytta upp eller på raden för att ta bort.';
+
+  @override
+  String get surveyFeatures =>
+      'App för smartklocka · Övningsanimationer · Vänner och gemenskap · Offentliga träningsprogram · Mer statistik · Jämföra styrka · Egen layout · App för surfplatta · Måltidsplanering · AI utan API-nyckel · Privat synk och säkerhetskopiering · Sviter och prestationer · Genvägar och automatisering · Förbättra befintliga funktioner';
+
+  @override
+  String get surveyWatch => 'Skulle du använda Train Libre på handleden?';
+
+  @override
+  String get surveyWatchOptions =>
+      'Apple Watch · Wear OS · Garmin · Annan smartklocka · Kanske senare · Nej';
+
+  @override
+  String get surveyWatchActions => 'Vad vill du göra på klockan?';
+
+  @override
+  String get surveyWatchTasks =>
+      'Logga set · Ändra vikt och repetitioner · Ta tid på vilan · Se pulsen · Träna utan telefon · Logga mat och vatten';
+
+  @override
+  String get surveySocial => 'Hur viktig är gemenskapen?';
+
+  @override
+  String get surveySocialItems =>
+      'Följa vänner · Dela framsteg · Upptäcka träningsprogram · Upptäcka personer';
+
+  @override
+  String get surveyImportance => 'Inte alls · Lite · Viktigt · Mycket';
+
+  @override
+  String get surveyPublish => 'Skulle du dela dina program?';
+
+  @override
+  String get surveyPublishing =>
+      'Offentligt · Bara med vänner · Kanske · Bara titta · Inte intresserad';
+
+  @override
+  String get surveyAi => 'Hur vill du använda AI?';
+
+  @override
+  String get surveyAiHint =>
+      'Inbyggd AI utan egen nyckel skulle ge mig löpande kostnader. Bara det alternativet skulle kosta pengar. Grundfunktionerna förblir gratis.';
+
+  @override
+  String get surveyAiOptions =>
+      'Behålla min API-nyckel · Betala för inbyggd AI · Bara om det är gratis · Helst lokal AI · Jag använder inte AI · Jag förstod inte inställningarna';
+
+  @override
+  String get surveyPrice => 'Vilket månadspris känns rimligt?';
+
+  @override
+  String get surveyPrices => 'Upp till 2 € · 3–5 € · 6–8 € · Från 9 €';
+
+  @override
+  String get surveyStyle => 'Hur ska Train Libre kännas?';
+
+  @override
+  String get surveyStats => 'Mängden statistik';
+
+  @override
+  String get surveyStatsOptions => 'Mindre · Lagom · Mer';
+
+  @override
+  String get surveyDesign => 'Utseende';
+
+  @override
+  String get surveyDesignOptions =>
+      'Minimalistiskt och datadrivet · Personligare och mer motiverande · Lekfullt med animationer · Anpassa själv';
+
+  @override
+  String get surveyMotivation => 'Vad skulle motivera dig?';
+
+  @override
+  String get surveyRewards =>
+      'Sviter · Märken · Veckorapporter · Årsöversikt · Färger och teman · Behåll som det är';
+
+  @override
+  String get surveyRating => 'Hur nöjd är du med Train Libre?';
+
+  @override
+  String get surveyLow => 'Missnöjd';
+
+  @override
+  String get surveyHigh => 'Mycket nöjd';
+
+  @override
+  String get surveyWrite => 'Om du fick ändra en sak, vad skulle det vara?';
+
+  @override
+  String get surveyHint => 'Vad saknas? Vad ska vara kvar?';
+
+  @override
+  String get surveyPrivate => 'Undvik personliga och medicinska uppgifter.';
+
+  @override
+  String get surveyOnce =>
+      'Bara dina svar skickas till PostHog EU med ett slumpmässigt engångs-ID. Ingen profil, träningslogg eller enhetsidentifierare. Användningsanalys förblir avstängd.';
+
+  @override
+  String get surveySend => 'Skicka feedback';
+
+  @override
+  String get surveySendOnce => 'Skicka en gång';
+
+  @override
+  String get surveyDecline => 'Skicka inte feedback';
+
+  @override
+  String get surveySure => 'Är du säker?';
+
+  @override
+  String get surveyHelp => 'Din feedback skulle hjälpa mig mycket.';
+
+  @override
+  String get surveyOnceShort =>
+      'Skickas en gång till PostHog EU. Analys förblir avstängd.';
+
+  @override
+  String get surveySendInstead => 'Nej, skicka feedback';
+
+  @override
+  String get surveyDiscard => 'Kasta dina svar?';
+
+  @override
+  String get surveyConfirm =>
+      'Dina svar skickas med ett engångs-ID utan profil eller träningslogg. Inställningen för användningsanalys ändras inte.';
+
+  @override
+  String get surveyStay => 'Ja, kasta';
+
+  @override
+  String get surveyReassure => 'Fortsätt redigera';
+
+  @override
+  String get surveyThanks => 'Tack för hjälpen!';
+
+  @override
+  String get surveySent =>
+      'Jag har fått din feedback. Jag läser den själv när jag planerar nästa steg för Train Libre.';
+
+  @override
+  String get surveyError =>
+      'Kunde inte bekräfta leveransen. Dina svar finns kvar. Försök igen.';
+
+  @override
+  String get surveyOptional => 'Alla frågor är frivilliga.';
+
+  @override
+  String get surveySkip => 'Hoppa över';
+
+  @override
+  String get surveyEmpty =>
+      'Välj ett svar eller skriv en kommentar för att skicka.';
 }

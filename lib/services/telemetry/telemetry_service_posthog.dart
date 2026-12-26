@@ -12,6 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 
 import 'telemetry_service.dart';
+import 'posthog_feedback_transport.dart';
 
 /// PostHog EU TelemetryService implementation with strict opt-in,
 /// IP anonymization and separated identifiers. Explicitly submitted feedback
@@ -48,12 +49,6 @@ class PostHogTelemetryService implements TelemetryService {
     'ENABLE_DEBUG_TELEMETRY',
     defaultValue: false,
   );
-
-  static const String _defaultApiKey = String.fromEnvironment(
-    'POSTHOG_API_KEY',
-    defaultValue: 'phc_vmLGxjjWfVB58y7smThJX9mQte9Y97Kff62EmLDtNWTB',
-  );
-  static const String _postHogEuHost = 'https://eu.i.posthog.com';
 
   /// Reported as `$lib_version` on the direct-HTTP `app_launched` payload so it
   /// lines up with what the SDK stamps on its own events. Keep in sync with the
@@ -189,8 +184,8 @@ class PostHogTelemetryService implements TelemetryService {
   Future<void> _configureSdk() async {
     if (_sdkConfigured || _isDebugSuppressed) return;
     try {
-      final config = PostHogConfig(_defaultApiKey)
-        ..host = _postHogEuHost
+      final config = PostHogConfig(postHogProjectKey)
+        ..host = postHogEuHost
         ..captureApplicationLifecycleEvents = false
         // Never let PostHog build person profiles, identity graphs or user
         // timelines from our events.
@@ -254,13 +249,13 @@ class PostHogTelemetryService implements TelemetryService {
       // and active SDK distinct ID before wiping locally
       if (_persistentDeviceId != null && _persistentDeviceId!.isNotEmpty) {
         try {
-          final url = Uri.parse('$_postHogEuHost/capture/');
+          final url = Uri.parse('$postHogEuHost/capture/');
           final body = jsonEncode({
-            'api_key': _defaultApiKey,
+            'api_key': postHogProjectKey,
             'event': r'$delete_person',
             'distinct_id': _persistentDeviceId,
             'properties': {
-              'token': _defaultApiKey,
+              'token': postHogProjectKey,
               // `$process_person_profile` is deliberately NOT set to false here:
               // it would tell the ingestion pipeline to skip person processing,
               // which is exactly the step that carries out the deletion.
@@ -546,13 +541,13 @@ class PostHogTelemetryService implements TelemetryService {
       // Option B: Direct HTTP POST call to PostHog EU with isolated persistent device ID
       // This allows PostHog to calculate DAU/MAU uniqueness without building Person Profiles
       // and without contaminating the SDK state for in-app events.
-      final url = Uri.parse('$_postHogEuHost/capture/');
+      final url = Uri.parse('$postHogEuHost/capture/');
       final body = jsonEncode({
-        'api_key': _defaultApiKey,
+        'api_key': postHogProjectKey,
         'event': 'app_launched',
         'distinct_id': _persistentDeviceId,
         'properties': {
-          'token': _defaultApiKey,
+          'token': postHogProjectKey,
           ..._privacyProperties,
 
           // PostHog Native Feature / Metadata fields for GeoIP & Locale
@@ -1173,36 +1168,12 @@ class PostHogTelemetryService implements TelemetryService {
     });
     // Leave room for server-side metadata. Never silently truncate a report.
     if (utf8.encode(body).length > 850000) return false;
-    final client = feedbackClient ?? http.Client();
-    try {
-      final response = await client
-          .post(
-            Uri.parse('$_postHogEuHost/i/v1/analytics/events'),
-            headers: {
-              'Authorization': 'Bearer $_defaultApiKey',
-              'Content-Type': 'application/json',
-              'User-Agent': 'train-libre-feedback/1.0',
-              'PostHog-Sdk-Info': 'train-libre-feedback/1.0',
-              'PostHog-Request-Id': const Uuid().v4(),
-              'PostHog-Attempt': '1',
-              'PostHog-Request-Timestamp': now,
-            },
-            body: body,
-          )
-          .timeout(const Duration(seconds: 20));
-      if (response.statusCode != 200) return false;
-      final decoded = jsonDecode(response.body);
-      final result = decoded is Map ? decoded['results'] : null;
-      final event = result is Map ? result[eventId] : null;
-      return event is Map &&
-          (event['result'] == 'ok' ||
-              (event['result'] == 'warning' &&
-                  event['details'] == 'person_processing_disabled'));
-    } catch (_) {
-      return false;
-    } finally {
-      if (feedbackClient == null) client.close();
-    }
+    return postFeedbackEvent(
+      body: body,
+      eventId: eventId,
+      now: now,
+      feedbackClient: feedbackClient,
+    );
   }
 
   @override

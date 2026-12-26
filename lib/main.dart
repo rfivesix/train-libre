@@ -99,6 +99,7 @@ import 'services/diary_reminder_service.dart';
 import 'features/profile/domain/services/goal_notification_orchestrator.dart';
 import 'features/workout/domain/services/workout_plan_notification_orchestrator.dart';
 import 'services/telemetry/telemetry_service.dart';
+import 'features/community_survey/data/community_survey.dart';
 import 'services/health/health_connect_weight_import.dart';
 import 'services/health/apple_health_weight_import.dart';
 import 'features/health_export/health_export_coordinator.dart';
@@ -209,6 +210,7 @@ void main() async {
   // A brand new user goes through onboarding and the app tour; release notes
   // for a version they have never used before would be a third greeting with
   // nothing to compare against. Mark them as seen up front.
+  await CommunitySurvey.activeDay(fresh: isFreshInstall);
   if (isFreshInstall) {
     await WhatsNewService.instance.seedForFreshInstall();
     await AiAssistantUpdateIntroService.instance.seedForFreshInstall();

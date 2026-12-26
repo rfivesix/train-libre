@@ -110,6 +110,8 @@ Sie können künftige Telemetrie in den Einstellungen ausschalten. Die Löschfun
 
 Ein Diagnosebericht kann freiwillig und nur nach ausdrücklicher Bestätigung für jeden einzelnen Versand vollständig über PostHog an den Entwickler übermittelt werden. Die Vorschau einschließlich einer gewählten Notiz kann persönliche Angaben und Gesundheitsdaten enthalten und dient der Untersuchung von Problemen. Vor dem Versand können Sie die Auswahl und den Inhalt prüfen oder abbrechen.
 
+**Freiwillige Umfrage zur Weiterentwicklung.** Erst wenn Sie auf Senden tippen, übermittelt die App Ihre ausgewählten Antworten und eingegebenen Freitexte an PostHog EU. Die Anfrage enthält eine zufällige Kennung für diese Antwort und einen Zeitstempel. Die App fügt keine Geräte- oder Telemetriekennung, Profildaten oder Trainingseinträge hinzu. Der Netzwerkdienst verarbeitet die Verbindung. Vermeiden Sie persönliche und medizinische Angaben. Der Versand funktioniert auch bei deaktivierter Nutzungsanalyse und ändert deren Einstellung nicht.
+
 ## 7. Betroffenenrechte
 
 Je nach anwendbarem Recht können Sie Rechte auf Auskunft, Berichtigung, Löschung, Datenübertragbarkeit, Einschränkung oder Widerspruch sowie den Widerruf einer Einwilligung haben. Ein Widerruf macht bereits erfolgte Verarbeitung nicht rückgängig. Sie können sich außerdem bei einer zuständigen Aufsichtsbehörde beschweren. Wenden Sie sich mit einem Anliegen an feedback@schotte.me.
@@ -262,6 +264,8 @@ Usage statistics are disabled by default. When enabled, the app uses the PostHog
 You can turn off future telemetry in Settings. The deletion control resets local identifiers and counters and attempts a deletion request; it does not confirm server-side deletion, and historical identifiers or backups may not be covered. Contact feedback@schotte.me for help. A diagnostic report can also be shared by methods you choose; direct PostHog submission requires telemetry to be enabled. Review the report and its destination before sharing. Details of retention, processor arrangements, locations and international-transfer safeguards require confirmation with the service operator and applicable agreements.
 
 A diagnostic report may be sent voluntarily in full through PostHog to the developer only after explicit confirmation for each submission. The preview, including an optional note, may contain personal information and health data and is used to investigate issues. You can review the selected content or cancel before sending.
+
+**Optional product survey.** Only when you tap Send does the app transmit your selected answers and free text to PostHog EU for product planning. The request includes a random identifier for this response and a timestamp. The app attaches no device or analytics identifier, profile details or training records. The network service handles the connection. Please avoid personal or medical details. Submission also works with usage analytics off and leaves that setting unchanged.
 
 ---
 

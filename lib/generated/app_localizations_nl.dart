@@ -11422,4 +11422,214 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get anyChartMetricSupplementsLogs => 'Supplementinnames';
+
+  @override
+  String get surveyTitle => 'Je feedback';
+
+  @override
+  String get surveyInvite => 'Wat wil je hierna zien?';
+
+  @override
+  String get surveyLetter =>
+      'Bedankt dat je Train Libre gebruikt! Wat helpt je dagelijks en wat mis je nog? Ik lees elke reactie zelf en gebruik je ideeën om te kiezen wat ik hierna ontwikkel.';
+
+  @override
+  String get surveyTime => 'Ongeveer 2 minuten';
+
+  @override
+  String get surveyStart => 'Feedback geven';
+
+  @override
+  String get surveyLater => 'Later';
+
+  @override
+  String get surveyNo => 'Nee, bedankt';
+
+  @override
+  String get surveyUses => 'Waarvoor gebruik je Train Libre?';
+
+  @override
+  String get surveyMultiple => 'Kies alles wat van toepassing is.';
+
+  @override
+  String get surveyPrimary => 'Wat is voor jou het belangrijkst?';
+
+  @override
+  String get surveyUseOptions =>
+      'Training · Voeding · Afvallen · Spieropbouw · Kracht · Statistieken · Slaap en herstel · Gezondheid · Supplementen · AI-assistent · Training plannen · Gewoonten · Anders';
+
+  @override
+  String get surveyLayout => 'Wat wil je centraal stellen?';
+
+  @override
+  String get surveyLayoutHint =>
+      'Stel dat je morgen Train Libre opent. Wat wil je zien?';
+
+  @override
+  String get surveyLayoutOptions =>
+      'Alleen training · Alleen voeding · Alles samen · Zelf indelen';
+
+  @override
+  String get surveyLayoutDetail =>
+      'Trainingen, schema’s en kracht · Maaltijden, voedingsstoffen en doelen · Training en voeding naast elkaar · Ik kies welke onderdelen ik zie';
+
+  @override
+  String get surveyPriorities => 'Wat zal ik hierna ontwikkelen?';
+
+  @override
+  String get surveyRankHint =>
+      'Kies zo veel opties als je wilt in volgorde van prioriteit. Tik op het nummer om te verhogen of de rij om te verwijderen.';
+
+  @override
+  String get surveyFeatures =>
+      'Smartwatch-app · Oefenanimaties · Vrienden en community · Openbare schema’s · Meer statistieken · Kracht vergelijken · Eigen indeling · Tablet-app · Maaltijdplanning · AI zonder API-sleutel · Privésynchronisatie en back-ups · Reeksen en prestaties · Opdrachten en automatisering · Bestaande functies verbeteren';
+
+  @override
+  String get surveyWatch => 'Zou je Train Libre om je pols gebruiken?';
+
+  @override
+  String get surveyWatchOptions =>
+      'Apple Watch · Wear OS · Garmin · Andere smartwatch · Misschien later · Nee';
+
+  @override
+  String get surveyWatchActions => 'Wat wil je doen op je horloge?';
+
+  @override
+  String get surveyWatchTasks =>
+      'Sets afronden · Gewicht en herhalingen wijzigen · Rusttimers gebruiken · Hartslag bekijken · Trainen zonder telefoon · Eten en drinken bijhouden';
+
+  @override
+  String get surveySocial => 'Hoe belangrijk is de community?';
+
+  @override
+  String get surveySocialItems =>
+      'Vrienden volgen · Voortgang delen · Schema’s ontdekken · Mensen ontdekken';
+
+  @override
+  String get surveyImportance => 'Niet · Een beetje · Belangrijk · Heel erg';
+
+  @override
+  String get surveyPublish => 'Zou je zelf schema’s delen?';
+
+  @override
+  String get surveyPublishing =>
+      'Openbaar · Alleen met vrienden · Misschien · Alleen bekijken · Geen interesse';
+
+  @override
+  String get surveyAi => 'Hoe wil je AI gebruiken?';
+
+  @override
+  String get surveyAiHint =>
+      'Ingebouwde AI zonder eigen sleutel kost me geld. Alleen deze optie zou betaald zijn. De basisfuncties blijven gratis.';
+
+  @override
+  String get surveyAiOptions =>
+      'Eigen API-sleutel houden · Betalen voor ingebouwde AI · Alleen gratis · Liever lokale AI · Ik gebruik geen AI · Instellen was onduidelijk';
+
+  @override
+  String get surveyPrice => 'Wat vind je een goede maandprijs?';
+
+  @override
+  String get surveyPrices => 'Tot € 2 · € 3–5 · € 6–8 · Vanaf € 9';
+
+  @override
+  String get surveyStyle => 'Hoe moet Train Libre aanvoelen?';
+
+  @override
+  String get surveyStats => 'Aantal statistieken';
+
+  @override
+  String get surveyStatsOptions => 'Minder · Precies goed · Meer';
+
+  @override
+  String get surveyDesign => 'Vormgeving';
+
+  @override
+  String get surveyDesignOptions =>
+      'Minimalistisch en datagericht · Persoonlijker en motiverend · Speels met animaties · Zelf instellen';
+
+  @override
+  String get surveyMotivation => 'Wat zou je motiveren?';
+
+  @override
+  String get surveyRewards =>
+      'Reeksen · Badges · Weekrapporten · Jaaroverzicht · Kleuren en thema’s · Zo laten';
+
+  @override
+  String get surveyRating => 'Hoe tevreden ben je met Train Libre?';
+
+  @override
+  String get surveyLow => 'Ontevreden';
+
+  @override
+  String get surveyHigh => 'Heel tevreden';
+
+  @override
+  String get surveyWrite => 'Als je één ding kon veranderen, wat zou dat zijn?';
+
+  @override
+  String get surveyHint => 'Wat mis je? Wat moet blijven?';
+
+  @override
+  String get surveyPrivate => 'Vermijd persoonlijke en medische gegevens.';
+
+  @override
+  String get surveyOnce =>
+      'Alleen je antwoorden gaan met een willekeurige eenmalige code naar PostHog EU. Geen profiel, trainingslog of apparaat-ID. Gebruiksanalyse blijft uit.';
+
+  @override
+  String get surveySend => 'Feedback sturen';
+
+  @override
+  String get surveySendOnce => 'Eenmalig sturen';
+
+  @override
+  String get surveyDecline => 'Geen feedback sturen';
+
+  @override
+  String get surveySure => 'Weet je het zeker?';
+
+  @override
+  String get surveyHelp => 'Je feedback zou me erg helpen.';
+
+  @override
+  String get surveyOnceShort =>
+      'Eenmalig naar PostHog EU. Gebruiksanalyse blijft uit.';
+
+  @override
+  String get surveySendInstead => 'Nee, feedback sturen';
+
+  @override
+  String get surveyDiscard => 'Antwoorden verwijderen?';
+
+  @override
+  String get surveyConfirm =>
+      'Je antwoorden worden met een eenmalige code verstuurd, zonder profiel of trainingslog. Je instelling voor gebruiksanalyse blijft hetzelfde.';
+
+  @override
+  String get surveyStay => 'Ja, verwijderen';
+
+  @override
+  String get surveyReassure => 'Verder bewerken';
+
+  @override
+  String get surveyThanks => 'Bedankt voor je hulp!';
+
+  @override
+  String get surveySent =>
+      'Je feedback is binnen. Ik lees die zelf bij het plannen van de volgende stappen voor Train Libre.';
+
+  @override
+  String get surveyError =>
+      'Ontvangst niet bevestigd. Je antwoorden staan er nog. Probeer het opnieuw.';
+
+  @override
+  String get surveyOptional => 'Alle vragen zijn optioneel.';
+
+  @override
+  String get surveySkip => 'Overslaan';
+
+  @override
+  String get surveyEmpty =>
+      'Kies een antwoord of schrijf iets om te versturen.';
 }

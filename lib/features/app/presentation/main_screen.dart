@@ -16,6 +16,8 @@ import '../../../core/performance/jank_route_observer.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 
 import '../../../services/telemetry/telemetry_service.dart';
+import '../../community_survey/data/community_survey.dart';
+import '../../community_survey/presentation/community_survey_screen.dart';
 import '../../../data/database_helper.dart';
 
 import '../../workout/data/sources/workout_local_data_source.dart';
@@ -325,6 +327,7 @@ class _MainScreenState extends State<MainScreen>
       // Not debounced: a 500ms timer would not survive being backgrounded.
       unawaited(_syncHomeWidgetsNow(forceStatistics: false));
     } else if (state == AppLifecycleState.resumed) {
+      unawaited(CommunitySurvey.activeDay());
       if (_currentIndex == 3 && ModalRoute.of(context)?.isCurrent == true) {
         _nutritionKey.currentState?.refresh(refreshIfDue: false);
       }
@@ -1333,7 +1336,17 @@ class _MainScreenState extends State<MainScreen>
       return;
     }
 
-    if (!showedWhatsNew) await _showTelemetryFollowUpIfDue();
+    if (showedWhatsNew) return;
+    if (await CommunitySurvey.shouldInvite()) {
+      if (!mounted ||
+          ModalRoute.of(context)?.isCurrent != true ||
+          context.read<LiveWorkoutViewModel>().isActive) {
+        return;
+      }
+      await showSurveyInvitation(context);
+      return;
+    }
+    if (mounted) await _showTelemetryFollowUpIfDue();
   }
 
   /// The single follow-up to a telemetry question declined during onboarding.

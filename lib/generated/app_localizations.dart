@@ -20062,6 +20062,384 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Supplement intakes'**
   String get anyChartMetricSupplementsLogs;
+
+  /// No description provided for @surveyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your feedback'**
+  String get surveyTitle;
+
+  /// No description provided for @surveyInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'What should come next?'**
+  String get surveyInvite;
+
+  /// No description provided for @surveyLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks for using Train Libre! I’d love to know what helps you and what’s missing. I read every response myself and use your ideas to decide what to build next.'**
+  String get surveyLetter;
+
+  /// No description provided for @surveyTime.
+  ///
+  /// In en, this message translates to:
+  /// **'About 2 minutes'**
+  String get surveyTime;
+
+  /// No description provided for @surveyStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Give feedback'**
+  String get surveyStart;
+
+  /// No description provided for @surveyLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get surveyLater;
+
+  /// No description provided for @surveyNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No thanks'**
+  String get surveyNo;
+
+  /// No description provided for @surveyUses.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you use Train Libre for?'**
+  String get surveyUses;
+
+  /// No description provided for @surveyMultiple.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose all that apply.'**
+  String get surveyMultiple;
+
+  /// No description provided for @surveyPrimary.
+  ///
+  /// In en, this message translates to:
+  /// **'What matters most to you?'**
+  String get surveyPrimary;
+
+  /// No description provided for @surveyUseOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Workouts · Nutrition · Weight loss · Muscle gain · Strength · Statistics · Sleep & recovery · Health data · Supplements · AI assistant · Planning workouts · Habits · Other'**
+  String get surveyUseOptions;
+
+  /// No description provided for @surveyLayout.
+  ///
+  /// In en, this message translates to:
+  /// **'What should your app focus on?'**
+  String get surveyLayout;
+
+  /// No description provided for @surveyLayoutHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Imagine opening Train Libre tomorrow. What would you like to see?'**
+  String get surveyLayoutHint;
+
+  /// No description provided for @surveyLayoutOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Training only · Nutrition only · Everything together · My own layout'**
+  String get surveyLayoutOptions;
+
+  /// No description provided for @surveyLayoutDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Workouts, plans and strength · Meals, nutrients and goals · Training and nutrition side by side · I choose which areas are visible'**
+  String get surveyLayoutDetail;
+
+  /// No description provided for @surveyPriorities.
+  ///
+  /// In en, this message translates to:
+  /// **'What should I build next?'**
+  String get surveyPriorities;
+
+  /// No description provided for @surveyRankHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select as many as you like in priority order. Tap a number to move it up or a row to remove it.'**
+  String get surveyRankHint;
+
+  /// No description provided for @surveyFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'Smartwatch app · Exercise animations · Friends & community · Public workout plans · More statistics · Strength benchmarks · Custom layout · Tablet app · Meal planning · AI without an API key · Private sync & backups · Streaks & achievements · Shortcuts & automation · Improve existing features'**
+  String get surveyFeatures;
+
+  /// No description provided for @surveyWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Would you use Train Libre on your wrist?'**
+  String get surveyWatch;
+
+  /// No description provided for @surveyWatchOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple Watch · Wear OS · Garmin · Another smartwatch · Maybe later · No'**
+  String get surveyWatchOptions;
+
+  /// No description provided for @surveyWatchActions.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you do on your watch?'**
+  String get surveyWatchActions;
+
+  /// No description provided for @surveyWatchTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Log sets · Change weights and reps · Use rest timers · See heart rate · Train without a phone · Log meals and water'**
+  String get surveyWatchTasks;
+
+  /// No description provided for @surveySocial.
+  ///
+  /// In en, this message translates to:
+  /// **'How important is community to you?'**
+  String get surveySocial;
+
+  /// No description provided for @surveySocialItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow friends · Share progress · Discover workout plans · Discover people'**
+  String get surveySocialItems;
+
+  /// No description provided for @surveyImportance.
+  ///
+  /// In en, this message translates to:
+  /// **'Not at all · A little · Important · Very'**
+  String get surveyImportance;
+
+  /// No description provided for @surveyPublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Would you share your plans?'**
+  String get surveyPublish;
+
+  /// No description provided for @surveyPublishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Publicly · With friends only · Maybe · Only browse plans · No interest'**
+  String get surveyPublishing;
+
+  /// No description provided for @surveyAi.
+  ///
+  /// In en, this message translates to:
+  /// **'How would you like to use AI?'**
+  String get surveyAi;
+
+  /// No description provided for @surveyAiHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Built-in AI without your own key would cost me money to run. Only this option would be paid. Core features would stay free.'**
+  String get surveyAiHint;
+
+  /// No description provided for @surveyAiOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my own API key · Pay for built-in AI · Only if it’s free · Prefer on-device AI · I don’t use AI · I couldn’t figure out setup'**
+  String get surveyAiOptions;
+
+  /// No description provided for @surveyPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'What monthly price seems fair?'**
+  String get surveyPrice;
+
+  /// No description provided for @surveyPrices.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to €2 · €3–5 · €6–8 · €9 or more'**
+  String get surveyPrices;
+
+  /// No description provided for @surveyStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'What feels right for you?'**
+  String get surveyStyle;
+
+  /// No description provided for @surveyStats.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount of statistics'**
+  String get surveyStats;
+
+  /// No description provided for @surveyStatsOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Less · Just right · More'**
+  String get surveyStatsOptions;
+
+  /// No description provided for @surveyDesign.
+  ///
+  /// In en, this message translates to:
+  /// **'Look and feel'**
+  String get surveyDesign;
+
+  /// No description provided for @surveyDesignOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimal and data-focused · More personal and encouraging · Playful with animations · Let me customize it'**
+  String get surveyDesignOptions;
+
+  /// No description provided for @surveyMotivation.
+  ///
+  /// In en, this message translates to:
+  /// **'What would motivate you?'**
+  String get surveyMotivation;
+
+  /// No description provided for @surveyRewards.
+  ///
+  /// In en, this message translates to:
+  /// **'Streaks · Badges · Weekly reports · Year in review · Colors & themes · Keep it as it is'**
+  String get surveyRewards;
+
+  /// No description provided for @surveyRating.
+  ///
+  /// In en, this message translates to:
+  /// **'How happy are you with Train Libre?'**
+  String get surveyRating;
+
+  /// No description provided for @surveyLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not happy'**
+  String get surveyLow;
+
+  /// No description provided for @surveyHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Very happy'**
+  String get surveyHigh;
+
+  /// No description provided for @surveyWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'If you could change one thing, what would it be?'**
+  String get surveyWrite;
+
+  /// No description provided for @surveyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What’s missing? What should stay?'**
+  String get surveyHint;
+
+  /// No description provided for @surveyPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Please leave out personal and medical details.'**
+  String get surveyPrivate;
+
+  /// No description provided for @surveyOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Only your answers go to PostHog EU, with a random one-time ID. No profile, training logs or device ID. Usage analytics stays off.'**
+  String get surveyOnce;
+
+  /// No description provided for @surveySend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send feedback'**
+  String get surveySend;
+
+  /// No description provided for @surveySendOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Send feedback once'**
+  String get surveySendOnce;
+
+  /// No description provided for @surveyDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Don’t send feedback'**
+  String get surveyDecline;
+
+  /// No description provided for @surveySure.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure?'**
+  String get surveySure;
+
+  /// No description provided for @surveyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Your feedback would really help me.'**
+  String get surveyHelp;
+
+  /// No description provided for @surveyOnceShort.
+  ///
+  /// In en, this message translates to:
+  /// **'One submission to PostHog EU. Analytics stays off.'**
+  String get surveyOnceShort;
+
+  /// No description provided for @surveySendInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'No, send feedback'**
+  String get surveySendInstead;
+
+  /// No description provided for @surveyDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard your answers?'**
+  String get surveyDiscard;
+
+  /// No description provided for @surveyConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, discard'**
+  String get surveyConfirm;
+
+  /// No description provided for @surveyStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get surveyStay;
+
+  /// No description provided for @surveyReassure.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending shares your answers with a one-time ID. No profile or training logs are attached. Your analytics setting stays unchanged.'**
+  String get surveyReassure;
+
+  /// No description provided for @surveyThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for helping!'**
+  String get surveyThanks;
+
+  /// No description provided for @surveySent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your feedback is in. I’ll read it personally as I plan the next steps for Train Libre.'**
+  String get surveySent;
+
+  /// No description provided for @surveyError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t confirm delivery. Your answers are still here. Please try again.'**
+  String get surveyError;
+
+  /// No description provided for @surveyOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'All questions are optional.'**
+  String get surveyOptional;
+
+  /// No description provided for @surveySkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get surveySkip;
+
+  /// No description provided for @surveyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an answer or write a comment to send feedback.'**
+  String get surveyEmpty;
 }
 
 class _AppLocalizationsDelegate

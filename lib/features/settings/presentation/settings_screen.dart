@@ -41,6 +41,8 @@ import 'package:flutter_lucide/flutter_lucide.dart';
 import '../../../widgets/common/app_button.dart';
 import '../../../services/app_tour_service.dart';
 import '../../../services/telemetry/telemetry_service.dart';
+import '../../community_survey/data/community_survey.dart';
+import '../../community_survey/presentation/community_survey_screen.dart';
 import '../../../widgets/common/app_restart.dart';
 import '../../../services/training_autonomy_service.dart';
 import '../../../services/experience_level_service.dart';
@@ -690,6 +692,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   },
                   wrapInCard: false,
                 ),
+                if (CommunitySurvey.supported)
+                  _buildNavigationCard(
+                    context: context,
+                    icon: LucideIcons.list_checks,
+                    title: l10n.surveyTitle,
+                    subtitle: l10n.surveyInvite,
+                    tileKey: const Key('settings_community_survey'),
+                    onTap: () => showSurveyInvitation(context),
+                    wrapInCard: false,
+                  ),
                 _buildNavigationCard(
                   context: context,
                   icon: LucideIcons.message_square,

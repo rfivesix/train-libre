@@ -11409,4 +11409,216 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get anyChartMetricSupplementsLogs => 'Supplement-Einnahmen';
+
+  @override
+  String get surveyTitle => 'Dein Feedback';
+
+  @override
+  String get surveyInvite => 'Was wünschst du dir als Nächstes?';
+
+  @override
+  String get surveyLetter =>
+      'Danke, dass du Train Libre nutzt! Was hilft dir im Alltag und was fehlt dir noch? Ich lese jede Antwort persönlich und nutze deine Ideen, um zu entscheiden, was ich als Nächstes entwickle.';
+
+  @override
+  String get surveyTime => 'Ca. 2 Minuten';
+
+  @override
+  String get surveyStart => 'Feedback geben';
+
+  @override
+  String get surveyLater => 'Später';
+
+  @override
+  String get surveyNo => 'Nein, danke';
+
+  @override
+  String get surveyUses => 'Wofür nutzt du Train Libre?';
+
+  @override
+  String get surveyMultiple => 'Wähle alles aus, was auf dich zutrifft.';
+
+  @override
+  String get surveyPrimary => 'Was ist dir am wichtigsten?';
+
+  @override
+  String get surveyUseOptions =>
+      'Training · Ernährung · Abnehmen · Muskelaufbau · Kraft · Statistiken · Schlaf & Erholung · Gesundheitsdaten · Supplements · KI-Assistent · Trainingsplanung · Gewohnheiten · Sonstiges';
+
+  @override
+  String get surveyLayout => 'Was soll im Mittelpunkt stehen?';
+
+  @override
+  String get surveyLayoutHint =>
+      'Stell dir vor, du öffnest morgen Train Libre. Was möchtest du sehen?';
+
+  @override
+  String get surveyLayoutOptions =>
+      'Nur Training · Nur Ernährung · Alles zusammen · Selbst zusammenstellen';
+
+  @override
+  String get surveyLayoutDetail =>
+      'Workouts, Pläne und Kraftwerte · Mahlzeiten, Nährstoffe und Ziele · Training und Ernährung nebeneinander · Ich wähle selbst, welche Bereiche sichtbar sind';
+
+  @override
+  String get surveyPriorities => 'Was soll ich als Nächstes entwickeln?';
+
+  @override
+  String get surveyRankHint =>
+      'Wähle nur aus, was dir wichtig ist. Tippe auf eine Zahl, um den Wunsch nach oben zu rücken, oder auf die Zeile, um ihn zu entfernen.';
+
+  @override
+  String get surveyFeatures =>
+      'Smartwatch-App · Übungsanimationen · Freunde & Community · Öffentliche Trainingspläne · Mehr Statistiken · Kraftvergleich · Eigene App-Ansicht · Tablet-App · Mahlzeiten planen · KI ohne eigenen API-Key · Private Synchronisierung & Backups · Streaks & Erfolge · Shortcuts & Automatisierung · Bestehende Funktionen verbessern';
+
+  @override
+  String get surveyWatch => 'Würdest du Train Libre am Handgelenk nutzen?';
+
+  @override
+  String get surveyWatchOptions =>
+      'Apple Watch · Wear OS · Garmin · Andere Smartwatch · Vielleicht später · Nein';
+
+  @override
+  String get surveyWatchActions => 'Was möchtest du auf der Uhr machen?';
+
+  @override
+  String get surveyWatchTasks =>
+      'Sätze abschließen · Gewicht und Wiederholungen ändern · Pausentimer nutzen · Herzfrequenz sehen · Ohne Smartphone trainieren · Essen und Wasser eintragen';
+
+  @override
+  String get surveySocial => 'Wie wichtig ist dir die Community?';
+
+  @override
+  String get surveySocialItems =>
+      'Freunden folgen · Fortschritte teilen · Trainingspläne entdecken · Leute entdecken';
+
+  @override
+  String get surveyImportance => 'Gar nicht · Wenig · Wichtig · Sehr';
+
+  @override
+  String get surveyPublish => 'Würdest du eigene Pläne teilen?';
+
+  @override
+  String get surveyPublishing =>
+      'Öffentlich · Nur mit Freunden · Vielleicht · Nur Pläne entdecken · Kein Interesse';
+
+  @override
+  String get surveyAi => 'Wie möchtest du KI nutzen?';
+
+  @override
+  String get surveyAiHint =>
+      'Integrierte KI ohne eigenen Schlüssel verursacht für mich laufende Kosten. Nur diese Option wäre kostenpflichtig. Die Grundfunktionen bleiben kostenlos.';
+
+  @override
+  String get surveyAiOptions =>
+      'Eigenen API-Key behalten · Für integrierte KI bezahlen · Nur kostenlos nutzen · Lieber lokale KI · Ich nutze keine KI · Die Einrichtung war mir unklar';
+
+  @override
+  String get surveyPrice => 'Welcher Monatspreis wäre fair?';
+
+  @override
+  String get surveyPrices => 'Bis 2 € · 3–5 € · 6–8 € · Ab 9 €';
+
+  @override
+  String get surveyStyle => 'Wie soll sich Train Libre anfühlen?';
+
+  @override
+  String get surveyStats => 'Umfang der Statistiken';
+
+  @override
+  String get surveyStatsOptions => 'Weniger · Genau richtig · Mehr';
+
+  @override
+  String get surveyDesign => 'Gestaltung';
+
+  @override
+  String get surveyDesignOptions =>
+      'Minimalistisch und datenorientiert · Persönlicher und motivierender · Verspielt mit Animationen · Individuell anpassbar';
+
+  @override
+  String get surveyMotivation => 'Was würde dich motivieren?';
+
+  @override
+  String get surveyRewards =>
+      'Streaks · Abzeichen · Wochenberichte · Jahresrückblicke · Farben & Designs · So lassen';
+
+  @override
+  String get surveyRating => 'Wie zufrieden bist du mit Train Libre?';
+
+  @override
+  String get surveyLow => 'Unzufrieden';
+
+  @override
+  String get surveyHigh => 'Sehr zufrieden';
+
+  @override
+  String get surveyWrite =>
+      'Wenn du eine Sache ändern könntest, welche wäre das?';
+
+  @override
+  String get surveyHint => 'Was fehlt dir? Was soll bleiben?';
+
+  @override
+  String get surveyPrivate =>
+      'Bitte lass persönliche und medizinische Angaben weg.';
+
+  @override
+  String get surveyOnce =>
+      'Nur deine Antworten gehen mit einer zufälligen Einmalkennung an PostHog EU. Profil, Trainingsdaten und Geräte-ID bleiben außen vor. Die Nutzungsanalyse bleibt aus.';
+
+  @override
+  String get surveySend => 'Feedback senden';
+
+  @override
+  String get surveySendOnce => 'Einmalig Feedback senden';
+
+  @override
+  String get surveyDecline => 'Feedback nicht senden';
+
+  @override
+  String get surveySure => 'Bist du dir sicher?';
+
+  @override
+  String get surveyHelp => 'Dein Feedback würde mir sehr helfen.';
+
+  @override
+  String get surveyOnceShort =>
+      'Einmalig an PostHog EU. Die Nutzungsanalyse bleibt aus.';
+
+  @override
+  String get surveySendInstead => 'Nein, Feedback senden';
+
+  @override
+  String get surveyDiscard => 'Antworten verwerfen?';
+
+  @override
+  String get surveyConfirm => 'Ja, verwerfen';
+
+  @override
+  String get surveyStay => 'Weiter bearbeiten';
+
+  @override
+  String get surveyReassure =>
+      'Beim Senden übermittelst du deine Antworten mit einer Einmalkennung. Dein Profil und deine Trainingsdaten werden nicht angehängt. Deine Einstellung zur Nutzungsanalyse bleibt unverändert.';
+
+  @override
+  String get surveyThanks => 'Danke für deine Hilfe!';
+
+  @override
+  String get surveySent =>
+      'Dein Feedback ist angekommen. Ich lese es persönlich, wenn ich die nächsten Schritte für Train Libre plane.';
+
+  @override
+  String get surveyError =>
+      'Der Versand konnte nicht bestätigt werden. Deine Antworten sind noch da. Bitte versuche es erneut.';
+
+  @override
+  String get surveyOptional => 'Alle Fragen sind freiwillig.';
+
+  @override
+  String get surveySkip => 'Überspringen';
+
+  @override
+  String get surveyEmpty =>
+      'Wähle eine Antwort oder schreibe etwas, um Feedback zu senden.';
 }
