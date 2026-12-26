@@ -183,12 +183,18 @@ class ActiveGoalDashboardWidget extends StatelessWidget {
             builder: (context) {
               final startWeight =
                   progress?.baselineValue ?? chartPoints.first.value;
-              final targetDate =
-                  activeGoal.targetDate ??
-                  activeGoal.startDate.add(const Duration(days: 84));
-              final domainEnd = targetDate.isAfter(DateTime.now())
-                  ? targetDate
-                  : DateTime.now().add(const Duration(days: 7));
+              final now = DateTime.now();
+              final end =
+                  activeGoal.retiredAt ??
+                  (activeGoal.targetDate?.isAfter(now) == true
+                      ? activeGoal.targetDate!
+                      : now);
+              final domainEnd =
+                  end.isAfter(activeGoal.startDate) &&
+                      !DateUtils.isSameDay(end, activeGoal.startDate)
+                  ? end
+                  : activeGoal.startDate.add(const Duration(days: 1));
+              final targetDate = activeGoal.targetDate ?? domainEnd;
               final targetWeight = activeGoal.targetValue ?? startWeight;
 
               final chart = SizedBox(

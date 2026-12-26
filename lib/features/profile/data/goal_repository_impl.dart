@@ -9,6 +9,8 @@ import '../../../data/drift_database.dart' as db;
 import '../../../services/telemetry/telemetry_buckets.dart';
 import '../../../services/telemetry/telemetry_service.dart';
 import '../domain/models/goal_model.dart';
+import '../domain/models/goal_milestone.dart';
+import 'sources/profile_local_data_source.dart';
 import '../domain/models/goal_progress.dart';
 import '../domain/repositories/goal_repository.dart';
 
@@ -181,10 +183,13 @@ class GoalRepositoryImpl implements IGoalRepository {
   Future<GoalProgress?> getGoalProgress(Goal goal) async {
     final metric = goal.targetMetric ?? 'weight';
 
-    // 2. Latest observation overall
+    final end = goal.retiredAt ?? DateTime.now();
     final latestQuery = _db.select(_db.measurements)
-      ..where((t) => t.type.equals(metric))
-      ..orderBy([(t) => drift.OrderingTerm.desc(t.date)])
+      ..where((t) => t.type.equals(metric) & t.date.isSmallerOrEqualValue(end))
+      ..orderBy([
+        (t) => drift.OrderingTerm.desc(t.date),
+        (t) => drift.OrderingTerm.desc(t.localId),
+      ])
       ..limit(1);
     final latestRow = await latestQuery.getSingleOrNull();
 
@@ -196,6 +201,83 @@ class GoalRepositoryImpl implements IGoalRepository {
       currentDate: latestRow?.date,
       trendRateKgPerWeek: goal.desiredWeeklyRateKg,
     );
+  }
+
+  @override
+  Future<GoalMilestone?> pendingMilestone(String goalId) =>
+      _db.transaction(() async {
+        final goal = await getGoalById(goalId);
+        if (goal == null || goal.status != GoalStatus.active) return null;
+        final progress = await getGoalProgress(goal);
+        if (progress == null) return null;
+        final step = GoalMilestone.threshold(progress);
+        final events = await getGoalEvents(goalId);
+        int highest = 0;
+        GoalMilestone? pending;
+        for (final event in events) {
+          final result = GoalMilestone.decode(event);
+          if (result == null ||
+              result.percent <= highest ||
+              result.target != (goal.targetValue ?? goal.baselineValueKg)) {
+            continue;
+          }
+          highest = result.percent;
+          pending = event.eventType == GoalMilestone.pending ? result : null;
+        }
+        // Never queue a sequence of smaller celebrations after a jump.
+        if (highest >= step) {
+          return highest == step || highest == 100 ? pending : null;
+        }
+        final result = GoalMilestone(
+          id: _uuid.v4(),
+          percent: step,
+          date: progress.currentDate!,
+          start: progress.baselineValue!,
+          weight: progress.currentValue!,
+          target: goal.targetValue ?? progress.baselineValue!,
+        );
+        await _db
+            .into(_db.goalEvents)
+            .insert(
+              db.GoalEventsCompanion.insert(
+                id: drift.Value(result.id),
+                goalId: goalId,
+                eventType: GoalMilestone.pending,
+                actor: const drift.Value('engine'),
+                reason: drift.Value(result.encode()),
+                occurredAt: drift.Value(result.date),
+                createdAt: drift.Value(DateTime.now()),
+              ),
+            );
+        return result;
+      });
+
+  @override
+  Future<void> acknowledgeDeadline(Goal goal) async {
+    await _db
+        .into(_db.goalEvents)
+        .insert(
+          db.GoalEventsCompanion.insert(
+            id: drift.Value(_uuid.v4()),
+            goalId: goal.id,
+            eventType: 'deadline_seen',
+            actor: const drift.Value('engine'),
+            occurredAt: drift.Value(goal.targetDate!),
+            createdAt: drift.Value(DateTime.now()),
+          ),
+        );
+  }
+
+  @override
+  Future<void> acknowledgeMilestone(String id) async {
+    await (_db.update(_db.goalEvents)..where(
+          (t) => t.id.equals(id) & t.eventType.equals(GoalMilestone.pending),
+        ))
+        .write(
+          const db.GoalEventsCompanion(
+            eventType: drift.Value(GoalMilestone.shown),
+          ),
+        );
   }
 
   @override
@@ -677,6 +759,62 @@ class GoalRepositoryImpl implements IGoalRepository {
           ),
         );
   }
+
+  @override
+  Future<bool> applyReviewTargets(
+    GoalReviewRecord review, {
+    DateTime? targetDate,
+    double? weeklyRate,
+    double? anchorValue,
+  }) => _db.transaction(() async {
+    final active = await getActiveNutritionGoal();
+    final saved = await getReviewById(review.id);
+    // A newer review or a plan revision may have superseded the open screen.
+    if (active == null ||
+        active.id != review.goalId ||
+        saved == null ||
+        saved.status != 'pending' ||
+        saved.goalId != active.id ||
+        saved.recommendedCalories == null ||
+        saved.recommendedCalories != review.recommendedCalories ||
+        saved.recommendedProtein != review.recommendedProtein ||
+        saved.recommendedCarbs != review.recommendedCarbs ||
+        saved.recommendedFat != review.recommendedFat) {
+      return false;
+    }
+    final source = ProfileLocalDataSource(_db);
+    final settings = await source.getAppSettings();
+    if (settings == null && await source.getUserProfile() == null) return false;
+    final protein = saved.recommendedProtein ?? settings?.targetProtein;
+    final carbs = saved.recommendedCarbs ?? settings?.targetCarbs;
+    final fat = saved.recommendedFat ?? settings?.targetFat;
+    if (protein == null || carbs == null || fat == null) return false;
+    await source.saveUserGoals(
+      calories: saved.recommendedCalories!,
+      protein: protein,
+      carbs: carbs,
+      fat: fat,
+      water: settings?.targetWater ?? 3000,
+      steps: settings?.targetSteps ?? 8000,
+    );
+    final revise = targetDate != null && weeklyRate != null;
+    if (revise) {
+      await reviseGoal(
+        currentGoal: active,
+        targetValue: active.targetValue,
+        targetDate: targetDate,
+        desiredWeeklyRateKg: weeklyRate,
+        anchorValue: anchorValue,
+        reason: 'Weekly review: adjusted pace and target date',
+      );
+    }
+    await updateReviewStatus(
+      saved.id,
+      'applied',
+      decision: revise ? 'plan_adjusted' : 'apply_recommendation',
+    );
+    return true;
+  });
 
   @override
   Future<void> updateReviewStatus(

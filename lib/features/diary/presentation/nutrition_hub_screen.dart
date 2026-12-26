@@ -1,3 +1,8 @@
+import '../../profile/domain/models/goal_milestone.dart';
+import '../../profile/presentation/goal_result_screen.dart';
+import '../../nutrition_recommendation/data/recommendation_input_adapter.dart';
+import '../../profile/presentation/goal_deadline_screen.dart';
+import '../../profile/presentation/widgets/goal_milestone_badge.dart';
 import '../../../widgets/common/app_scrollbar.dart';
 // lib/features/diary/presentation/nutrition_hub_screen.dart
 
@@ -59,6 +64,118 @@ class NutritionHubScreen extends StatefulWidget {
 }
 
 class NutritionHubScreenState extends State<NutritionHubScreen> {
+  final _cardKey = GlobalKey();
+  final _scroll = ScrollController();
+  String? _presented;
+  int? _percent;
+  String? _badgeGoal;
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  bool get _visible =>
+      mounted &&
+      TickerMode.valuesOf(context).enabled &&
+      ModalRoute.of(context)?.isCurrent == true;
+
+  final _deadlineSource = GlobalKey<GoalDeadlineSourceState>();
+  bool _openingDeadline = false;
+  String? _shownDeadline;
+  Future<void> _openDeadline(
+    GoalProgress progress,
+    GoalMilestone? milestone, {
+    bool manual = false,
+  }) async {
+    final goal = progress.goal;
+    final key = '${goal.id}:${goal.targetDate}';
+    if (_openingDeadline || (!manual && key == _shownDeadline)) return;
+    _shownDeadline = key;
+    _openingDeadline = true;
+    try {
+      if (_scroll.hasClients && _scroll.offset > 0) {
+        _scroll.jumpTo(0);
+        await WidgetsBinding.instance.endOfFrame;
+      }
+      double? trend;
+      if (!goal.isMaintenanceOrRecomp) {
+        try {
+          final input = await RecommendationInputAdapter(
+            databaseHelper: DatabaseHelper.instance,
+          ).buildInput(now: DateTime.now(), rollingWindowDays: 21);
+          if (input.weightLogCount >= 3) {
+            trend = input.smoothedWeightSlopeKgPerWeek;
+          }
+        } catch (e) {
+          debugPrint('Goal trend unavailable: $e');
+        }
+      }
+      if (!mounted || !_visible || _deadlineSource.currentState == null) {
+        _shownDeadline = null;
+        return;
+      }
+      Future<void>? acknowledgement;
+      Future<void> acknowledge() async {
+        await _goalRepository.acknowledgeDeadline(goal);
+        if (milestone != null && !milestone.complete) {
+          await _goalRepository.acknowledgeMilestone(milestone.id);
+        }
+      }
+
+      await _deadlineSource.currentState!.open(
+        repository: _goalRepository,
+        observedRate: trend,
+        onOpened: () {
+          if (!manual) acknowledgement = acknowledge();
+        },
+      );
+      if (!manual && acknowledgement == null) {
+        _shownDeadline = null;
+        return;
+      }
+      await acknowledgement;
+      if (mounted) await refresh(refreshIfDue: false);
+    } finally {
+      _openingDeadline = false;
+    }
+  }
+
+  Future<void> _present(Goal goal, GoalMilestone result) async {
+    if (!_visible || result.id == _presented) return;
+    _presented = result.id;
+    if (_scroll.hasClients && _scroll.offset > 0) {
+      _scroll.jumpTo(0);
+      await WidgetsBinding.instance.endOfFrame;
+    }
+    final box = _cardKey.currentContext?.findRenderObject() as RenderBox?;
+    if (!mounted || !_visible || box == null || !box.hasSize) {
+      _presented = null;
+      return;
+    }
+    if (result.complete) {
+      if (_percent != null) setState(() => _percent = null);
+      final source = box.localToGlobal(Offset.zero) & box.size;
+      final route = GoalResultScreen.show(
+        context,
+        goal: goal,
+        result: result,
+        source: source,
+        repository: _goalRepository,
+      );
+      await _goalRepository.acknowledgeMilestone(result.id);
+      await route;
+      if (mounted) await refresh();
+    } else {
+      setState(() {
+        _percent = result.percent;
+        _badgeGoal = goal.id;
+      });
+      await _goalRepository.acknowledgeMilestone(result.id);
+    }
+  }
+
   Future<Map<String, dynamic>>? _hubDataFuture;
   final _recommendationService = AdaptiveNutritionRecommendationService();
   late final IGoalRepository _goalRepository;
@@ -75,6 +192,7 @@ class NutritionHubScreenState extends State<NutritionHubScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    if (!_visible) _percent = null;
     if (_hubDataFuture == null) {
       final initialLoad = _loadHubData();
       _hubDataFuture = initialLoad;
@@ -116,9 +234,9 @@ class NutritionHubScreenState extends State<NutritionHubScreen> {
     }
   }
 
-  Future<void> refresh() async {
+  Future<void> refresh({bool refreshIfDue = true}) async {
     if (!mounted) return;
-    final load = _loadHubData(refreshIfDue: true);
+    final load = _loadHubData(refreshIfDue: refreshIfDue);
     setState(() {
       _mealItemsCache.clear();
       _mealIngredientSummaryCache.clear();
@@ -296,9 +414,42 @@ class NutritionHubScreenState extends State<NutritionHubScreen> {
     final recentDailyIntakes = await const MacroAnalyticsDataAdapter()
         .fetchRecentDays(days: 7);
 
+    final milestone = activeGoal == null
+        ? null
+        : await _goalRepository.pendingMilestone(activeGoal.id);
+    final deadline = activeGoal?.targetDate;
+    var expired = false;
+    var showDeadline = false;
+    // The target day itself remains available for a final weigh-in.
+    if (activeGoal != null &&
+        deadline != null &&
+        activeProgress?.currentValue != null &&
+        DateUtils.dateOnly(today).isAfter(DateUtils.dateOnly(deadline)) &&
+        milestone?.complete != true) {
+      final events = await _goalRepository.getGoalEvents(activeGoal.id);
+      expired = !events
+          .map(GoalMilestone.decode)
+          .whereType<GoalMilestone>()
+          .any(
+            (m) =>
+                m.complete &&
+                m.target ==
+                    (activeGoal.targetValue ?? activeGoal.baselineValueKg),
+          );
+      showDeadline =
+          expired &&
+          !events.any(
+            (e) =>
+                e.eventType == 'deadline_seen' &&
+                DateUtils.isSameDay(e.occurredAt, deadline),
+          );
+    }
     return {
+      'expired': expired,
+      'showDeadline': showDeadline,
       'meals': meals,
       'dailyGoals': goals,
+      'milestone': milestone,
       'activeGoal': activeGoal,
       'activeProgress': activeProgress,
       'pendingReview': pendingReview,
@@ -408,6 +559,33 @@ class NutritionHubScreenState extends State<NutritionHubScreen> {
           final activeGoal = data['activeGoal'] as Goal?;
           final activeProgress = data['activeProgress'] as GoalProgress?;
 
+          final milestone = data['milestone'] as GoalMilestone?;
+          final expired = data['expired'] == true;
+          if (snapshot.connectionState == ConnectionState.done &&
+              activeGoal != null &&
+              _visible) {
+            final load = _hubDataFuture;
+            if (expired &&
+                activeProgress != null &&
+                data['showDeadline'] == true) {
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (mounted &&
+                    load == _hubDataFuture &&
+                    _visible &&
+                    !_openingDeadline) {
+                  _openDeadline(activeProgress, milestone);
+                }
+              });
+            } else if (!expired &&
+                milestone != null &&
+                milestone.id != _presented) {
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (mounted && load == _hubDataFuture) {
+                  _present(activeGoal, milestone);
+                }
+              });
+            }
+          }
           final pendingReview = data['pendingReview'] as GoalReviewRecord?;
           final recommendationState =
               data['recommendationState']
@@ -416,16 +594,47 @@ class NutritionHubScreenState extends State<NutritionHubScreen> {
           return RefreshIndicator(
             onRefresh: refresh,
             child: AppScrollbar(
+              controller: _scroll,
               builder: (context, scrollController) => ListView(
                 controller: scrollController,
                 padding: finalPadding,
                 children: [
-                  GoalProgressHeroCard(
-                    goal: activeGoal,
-                    progress: activeProgress,
-                    repository: _goalRepository,
-                    onRefresh: refresh,
+                  Stack(
+                    key: _cardKey,
+                    children: [
+                      GoalDeadlineSource(
+                        key: _deadlineSource,
+                        progress: activeProgress,
+                        child: GoalProgressHeroCard(
+                          goal: activeGoal,
+                          progress: activeProgress,
+                          repository: _goalRepository,
+                          onRefresh: refresh,
+                        ),
+                      ),
+                      if (_percent case final percent?
+                          when _badgeGoal == activeGoal?.id)
+                        Positioned.fill(
+                          child: GoalMilestoneBadge(
+                            key: ValueKey(_presented),
+                            percent: percent,
+                            onDismiss: () => setState(() => _percent = null),
+                          ),
+                        ),
+                    ],
                   ),
+                  if (expired && activeGoal != null && activeProgress != null)
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(l10n.goalTargetDateReminderTitle),
+                      subtitle: Text(l10n.weeklyReviewAdjustDate),
+                      trailing: const Icon(LucideIcons.chevron_right),
+                      onTap: () => _openDeadline(
+                        activeProgress,
+                        milestone,
+                        manual: true,
+                      ),
+                    ),
                   const SizedBox(height: DesignConstants.spacingL),
 
                   // Modul 2: Wöchentlicher Review (falls fällig oder ausstehend)
@@ -437,7 +646,7 @@ class NutritionHubScreenState extends State<NutritionHubScreen> {
                           recommendationState.isAdaptiveRecommendationDueNow,
                       nextDueAt:
                           recommendationState.nextAdaptiveRecommendationDueAt,
-                      onRefresh: refresh,
+                      onRefresh: () => refresh(refreshIfDue: false),
                     ),
                     const SizedBox(height: DesignConstants.spacingL),
                   ],

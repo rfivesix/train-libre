@@ -11,6 +11,7 @@ import '../../../util/design_constants.dart';
 import '../../../widgets/common/app_button.dart';
 import '../../../widgets/common/global_app_bar.dart';
 import '../data/goal_repository_impl.dart';
+import '../domain/models/goal_model.dart';
 import '../domain/repositories/goal_repository.dart';
 import 'widgets/goal_flow/goal_baseline_step.dart';
 import 'widgets/goal_flow/goal_flow_state.dart';
@@ -23,7 +24,8 @@ import 'widgets/goal_flow/goal_target_step.dart';
 class CreateGoalFlow extends StatefulWidget {
   final IGoalRepository? repository;
 
-  const CreateGoalFlow({super.key, this.repository});
+  final bool maintain;
+  const CreateGoalFlow({super.key, this.repository, this.maintain = false});
 
   @override
   State<CreateGoalFlow> createState() => _CreateGoalFlowState();
@@ -47,6 +49,11 @@ class _CreateGoalFlowState extends State<CreateGoalFlow> {
         screenName: ScreenName.createGoalFlow,
       ),
     );
+    if (widget.maintain) {
+      _state.updatePreset(GoalPreset.maintainWeight);
+      _state.setDurationPreset('ongoing');
+      _currentStep = 1;
+    }
     _state.addListener(_onStateChanged);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {

@@ -3761,7 +3761,6 @@
   },
   "weeklyReviewPlanUpdatedSnack": "Tagesziele und Zieltrajektorie erfolgreich aktualisiert.",
   "reviewActionAdjustTrajectory": "Ziel & Trajektorie anpassen",
-  "reviewActionKeepCurrent": "Ziel beibehalten und Tagesziele aktualisieren",
   "weeklyReviewKeepGoalAction": "Ziel beibehalten",
   "reviewDismissedSnack": "Review geschlossen. Bisherige Werte bleiben aktiv.",
   "adjustGoalTitle": "Ziel anpassen",
@@ -3861,6 +3860,8 @@
   "goalMaintenanceStable": "Stabil im Zielkorridor",
   "goalMaintenanceDrifting": "Leichte Abweichung vom Korridor",
   "goalJourneyInProgress": "Dein Ziel ist in Bewegung",
+  "goalExtendAction": "Ziel verlängern",
+  "goalTapToContinue": "Zum Fortfahren tippen",
   "goalJourneyTargetReached": "Du hast dein Ziel erreicht",
   "goalNotifyWeeklyReviewTitle": "Wöchentlicher Review bereit",
   "goalNotifyWeeklyReviewSubtitle": "Benachrichtigt dich, sobald eine 7-Tage-Analyse verfügbar ist.",
@@ -3975,8 +3976,6 @@
       }
     }
   },
-  "reviewKeepAndApplyTitle": "Ziel beibehalten und Tagesziele aktualisieren?",
-  "reviewKeepAndApplyBody": "Das Ziel bleibt unverändert. Die Empfehlung wird neu berechnet und die daraus entstehenden Kalorien- und Nährstoffziele werden sofort angewendet.",
   "reviewActionError": "Die Review-Aktion ist fehlgeschlagen: {error}",
   "@reviewActionError": {
     "placeholders": {

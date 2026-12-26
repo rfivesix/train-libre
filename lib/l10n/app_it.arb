@@ -3729,7 +3729,6 @@
   },
   "weeklyReviewPlanUpdatedSnack": "Obiettivi giornalieri e traiettoria aggiornati con successo.",
   "reviewActionAdjustTrajectory": "Adatta obiettivo e traiettoria",
-  "reviewActionKeepCurrent": "Mantieni l’obiettivo e aggiorna gli obiettivi giornalieri",
   "weeklyReviewKeepGoalAction": "Mantieni obiettivo",
   "reviewDismissedSnack": "Bilancio chiuso. I valori attuali rimangono invariati.",
   "adjustGoalTitle": "Modifica obiettivo",
@@ -3841,6 +3840,8 @@
   "goalMaintenanceStable": "Stabile nel corridoio target",
   "goalMaintenanceDrifting": "Lieve scostamento dal corridoio",
   "goalJourneyInProgress": "Il tuo obiettivo è in movimento",
+  "goalExtendAction": "Proroga obiettivo",
+  "goalTapToContinue": "Tocca per continuare",
   "goalJourneyTargetReached": "Hai raggiunto il tuo obiettivo",
   "goalNotifyWeeklyReviewTitle": "Bilancio settimanale pronto",
   "goalNotifyWeeklyReviewSubtitle": "Ti avvisa quando è disponibile l'analisi a 7 giorni.",
@@ -3975,8 +3976,6 @@
       }
     }
   },
-  "reviewKeepAndApplyTitle": "Mantenere l’obiettivo e aggiornare gli obiettivi giornalieri?",
-  "reviewKeepAndApplyBody": "L’obiettivo resta invariato. La raccomandazione viene ricalcolata e i relativi obiettivi calorici e nutrizionali vengono applicati subito.",
   "reviewActionError": "L’azione di revisione non è riuscita: {error}",
   "@reviewActionError": {
     "placeholders": {

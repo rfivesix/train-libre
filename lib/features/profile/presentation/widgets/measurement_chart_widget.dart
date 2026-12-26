@@ -46,6 +46,9 @@ class MeasurementChartWidget extends StatefulWidget {
     this.smoothWeightTrend,
     this.connectDataPoints = true,
     this.trailingSummaryLabel,
+    this.trendOnly = false,
+    this.showAxes = true,
+    this.onSelection,
     this.height = 250,
   }) : dataPoints = null,
        axisMode = MeasurementChartAxisMode.day;
@@ -72,6 +75,9 @@ class MeasurementChartWidget extends StatefulWidget {
     this.smoothWeightTrend,
     this.connectDataPoints = true,
     this.trailingSummaryLabel,
+    this.trendOnly = false,
+    this.showAxes = true,
+    this.onSelection,
     this.height = 250,
   }) : chartType = null,
        dateRange = null;
@@ -138,6 +144,10 @@ class MeasurementChartWidget extends StatefulWidget {
   /// Optional summary text displayed at the trailing end of the header row.
   final String? trailingSummaryLabel;
 
+  /// Compact trend with its header supplied by the containing card.
+  final bool trendOnly;
+  final bool showAxes;
+  final ValueChanged<ChartDataPoint?>? onSelection;
   final double height;
 
   bool get usesExternalData => dataPoints != null;
@@ -268,6 +278,7 @@ class _MeasurementChartWidgetState extends State<MeasurementChartWidget> {
   void _setTouchedIndexWithHaptics(int? newIndex) {
     if (newIndex == _touchedIndex) return;
     _touchedIndex = newIndex;
+    widget.onSelection?.call(newIndex == null ? null : _dataPoints[newIndex]);
     if (newIndex != null) {
       if (HapticFeedbackService.instance.isEnabled) {
         HapticFeedback.lightImpact();
@@ -499,56 +510,62 @@ class _MeasurementChartWidgetState extends State<MeasurementChartWidget> {
           ? math.max(headerHeight, summarySize.height)
           : headerHeight + DesignConstants.spacingXS + summarySize.height;
     }
-    final chartHeight = widget.height + math.max(0.0, headerHeight - 40.0);
+    final chartHeight = widget.trendOnly
+        ? widget.height
+        : widget.height + math.max(0.0, headerHeight - 40.0);
 
     final chartWidget = SizedBox(
       height: chartHeight,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: widget.edgeToEdge
-                  ? DesignConstants.screenPaddingHorizontal
-                  : 0.0,
-            ),
-            child: LayoutBuilder(
-              builder: (context, constraints) => Wrap(
-                spacing: DesignConstants.spacingS,
-                runSpacing: DesignConstants.spacingXS,
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: constraints.maxWidth),
-                    child: Wrap(
-                      spacing: DesignConstants.spacingS,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        Text(displayValue, style: valueStyle),
-                        if (displayDate.isNotEmpty)
-                          Text(displayDate, style: secondaryStyle),
-                      ],
-                    ),
-                  ),
-                  if (widget.trailingSummaryLabel != null)
+          if (!widget.trendOnly)
+            Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: widget.edgeToEdge
+                    ? DesignConstants.screenPaddingHorizontal
+                    : 0.0,
+              ),
+              child: LayoutBuilder(
+                builder: (context, constraints) => Wrap(
+                  spacing: DesignConstants.spacingS,
+                  runSpacing: DesignConstants.spacingXS,
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
                     ConstrainedBox(
                       constraints: BoxConstraints(
                         maxWidth: constraints.maxWidth,
                       ),
-                      child: Text(
-                        widget.trailingSummaryLabel!,
-                        textAlign: TextAlign.right,
-                        style: secondaryStyle?.copyWith(
-                          fontWeight: FontWeight.w500,
-                        ),
+                      child: Wrap(
+                        spacing: DesignConstants.spacingS,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(displayValue, style: valueStyle),
+                          if (displayDate.isNotEmpty)
+                            Text(displayDate, style: secondaryStyle),
+                        ],
                       ),
                     ),
-                ],
+                    if (widget.trailingSummaryLabel != null)
+                      ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxWidth: constraints.maxWidth,
+                        ),
+                        child: Text(
+                          widget.trailingSummaryLabel!,
+                          textAlign: TextAlign.right,
+                          style: secondaryStyle?.copyWith(
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: DesignConstants.spacingS),
+          if (!widget.trendOnly)
+            const SizedBox(height: DesignConstants.spacingS),
           Expanded(
             child: LineChart(
               LineChartData(
@@ -559,6 +576,7 @@ class _MeasurementChartWidgetState extends State<MeasurementChartWidget> {
                 baselineY: yMin,
                 clipData: const FlClipData.all(),
                 lineTouchData: LineTouchData(
+                  enabled: widget.showAxes,
                   handleBuiltInTouches: true,
                   touchTooltipData: LineTouchTooltipData(
                     getTooltipItems: (touchedSpots) =>
@@ -585,6 +603,7 @@ class _MeasurementChartWidgetState extends State<MeasurementChartWidget> {
                 gridData: const FlGridData(show: false),
                 borderData: FlBorderData(show: false),
                 titlesData: FlTitlesData(
+                  show: widget.showAxes,
                   leftTitles: const AxisTitles(
                     sideTitles: SideTitles(showTitles: false),
                   ),
@@ -593,7 +612,7 @@ class _MeasurementChartWidgetState extends State<MeasurementChartWidget> {
                   ),
                   rightTitles: AxisTitles(
                     sideTitles: SideTitles(
-                      showTitles: true,
+                      showTitles: !widget.trendOnly,
                       minIncluded: widget.trajectoryStart == null,
                       maxIncluded: widget.trajectoryStart == null,
                       reservedSize: widget.edgeToEdge ? 40 : 56,
@@ -643,7 +662,7 @@ class _MeasurementChartWidgetState extends State<MeasurementChartWidget> {
                           space: 8,
                           fitInside: SideTitleFitInsideData.fromTitleMeta(
                             meta,
-                            enabled: widget.edgeToEdge,
+                            enabled: widget.edgeToEdge || widget.trendOnly,
                             distanceFromEdge: 16.0,
                           ),
                           child: Text(
@@ -692,33 +711,36 @@ class _MeasurementChartWidgetState extends State<MeasurementChartWidget> {
                       ),
                     ),
                   if (shouldSmooth) ...[
-                    // Raw measurement line: muted grey line matching the smoothed line's width, without distracting permanent dots
-                    LineChartBarData(
-                      spots: spots,
-                      isCurved: false,
-                      color: Theme.of(context).colorScheme.onSurface
-                          .withValues(alpha: 0.28),
-                      barWidth: widget.edgeToEdge ? 3.5 : 4.0,
-                      isStrokeCapRound: true,
-                      dotData: FlDotData(
-                        show: true,
-                        checkToShowDot: (spot, bar) =>
-                            touchedSpot != null &&
-                            spot.x == touchedSpot.x &&
-                            spot.y == touchedSpot.y,
-                        getDotPainter: (spot, percent, bar, index) =>
-                            FlDotCirclePainter(
-                              radius: 6,
-                              color: Theme.of(context).colorScheme.primary,
-                              strokeWidth: 2,
-                              strokeColor: Theme.of(context)
-                                  .scaffoldBackgroundColor,
-                            ),
+                    if (!widget.trendOnly)
+                      // Raw measurement line: muted grey line matching the smoothed line's width, without distracting permanent dots
+                      LineChartBarData(
+                        spots: spots,
+                        isCurved: false,
+                        color: Theme.of(context).colorScheme.onSurface
+                            .withValues(alpha: 0.28),
+                        barWidth: widget.edgeToEdge ? 3.5 : 4.0,
+                        isStrokeCapRound: true,
+                        dotData: FlDotData(
+                          show: true,
+                          checkToShowDot: (spot, bar) =>
+                              touchedSpot != null &&
+                              spot.x == touchedSpot.x &&
+                              spot.y == touchedSpot.y,
+                          getDotPainter: (spot, percent, bar, index) =>
+                              FlDotCirclePainter(
+                                radius: 6,
+                                color: Theme.of(context).colorScheme.primary,
+                                strokeWidth: 2,
+                                strokeColor: Theme.of(context)
+                                    .scaffoldBackgroundColor,
+                              ),
+                        ),
                       ),
-                    ),
                     // Smoothed trend line: clean prominent curve in primary color
                     LineChartBarData(
-                      spots: smoothedSpots,
+                      spots: widget.trendOnly && spots.length == 2
+                          ? spots
+                          : smoothedSpots,
                       isCurved: true,
                       curveSmoothness: 0.15,
                       color: Theme.of(context).colorScheme.primary,
@@ -726,7 +748,7 @@ class _MeasurementChartWidgetState extends State<MeasurementChartWidget> {
                       isStrokeCapRound: true,
                       dotData: const FlDotData(show: false),
                       belowBarData: BarAreaData(
-                        show: true,
+                        show: !widget.trendOnly,
                         gradient: LinearGradient(
                           colors: [
                             Theme.of(context).colorScheme.primary
@@ -785,6 +807,39 @@ class _MeasurementChartWidgetState extends State<MeasurementChartWidget> {
       ),
     );
 
+    if (widget.trendOnly && widget.showAxes) {
+      final number = NumberFormat(
+        '0.#',
+        Localizations.localeOf(context).toString(),
+      );
+      return Stack(
+        children: [
+          chartWidget,
+          Positioned(
+            top: 0,
+            bottom: 32,
+            right: 12,
+            child: IgnorePointer(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  for (final value in [yMax, (yMin + yMax) / 2, yMin])
+                    Text(
+                      number.format(value),
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        shadows: hardShadows,
+                        color: Theme.of(context).colorScheme.onSurface
+                            .withValues(alpha: .65),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      );
+    }
     if (widget.edgeToEdge) {
       return SizedBox(
         width: double.infinity,

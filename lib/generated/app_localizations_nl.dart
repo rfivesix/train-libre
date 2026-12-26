@@ -8727,9 +8727,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get reviewActionAdjustTrajectory => 'Doel en verloop aanpassen';
 
   @override
-  String get reviewActionKeepCurrent => 'Doel behouden en dagdoelen aanpassen';
-
-  @override
   String get weeklyReviewKeepGoalAction => 'Doel behouden';
 
   @override
@@ -8952,6 +8949,12 @@ class AppLocalizationsNl extends AppLocalizations {
   String get goalJourneyInProgress => 'Je bent op weg naar je doel';
 
   @override
+  String get goalExtendAction => 'Doel verlengen';
+
+  @override
+  String get goalTapToContinue => 'Tik om door te gaan';
+
+  @override
   String get goalJourneyTargetReached => 'Je hebt je doel bereikt';
 
   @override
@@ -9161,13 +9164,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String goalAdjustError(String error) {
     return 'Doel aanpassen mislukt: $error';
   }
-
-  @override
-  String get reviewKeepAndApplyTitle => 'Doel behouden en dagdoelen bijwerken?';
-
-  @override
-  String get reviewKeepAndApplyBody =>
-      'Het doel blijft ongewijzigd. Het advies wordt opnieuw berekend en de nieuwe calorie- en voedingsstofdoelen worden meteen toegepast.';
 
   @override
   String reviewActionError(String error) {

@@ -8668,9 +8668,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get reviewActionAdjustTrajectory => 'Justera mål & målbana';
 
   @override
-  String get reviewActionKeepCurrent => 'Behåll mål och uppdatera dagliga mål';
-
-  @override
   String get weeklyReviewKeepGoalAction => 'Behåll mål';
 
   @override
@@ -8891,6 +8888,12 @@ class AppLocalizationsSv extends AppLocalizations {
   String get goalJourneyInProgress => 'Ditt mål är i rörelse';
 
   @override
+  String get goalExtendAction => 'Förläng mål';
+
+  @override
+  String get goalTapToContinue => 'Tryck för att fortsätta';
+
+  @override
   String get goalJourneyTargetReached => 'Du nådde ditt mål';
 
   @override
@@ -9099,13 +9102,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String goalAdjustError(String error) {
     return 'Målet kunde inte justeras: $error';
   }
-
-  @override
-  String get reviewKeepAndApplyTitle => 'Behåll mål och uppdatera dagliga mål?';
-
-  @override
-  String get reviewKeepAndApplyBody =>
-      'Målet förblir oförändrat. Rekommendationen räknas om och de resulterande kalori- och näringsmålen tillämpas omedelbart.';
 
   @override
   String reviewActionError(String error) {

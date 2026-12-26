@@ -63,7 +63,13 @@ class _MyGoalsScreenState extends State<MyGoalsScreen> {
     }
     final retiredGoals = await _goalRepository.getRetiredGoals();
 
+    final outcomes = <String, double>{};
+    for (final goal in retiredGoals) {
+      final value = (await _goalRepository.getGoalProgress(goal))?.currentValue;
+      if (value != null) outcomes[goal.id] = value;
+    }
     return {
+      'outcomes': outcomes,
       'activeGoal': activeGoal,
       'activeProgress': activeProgress,
       'retiredGoals': retiredGoals,
@@ -117,6 +123,7 @@ class _MyGoalsScreenState extends State<MyGoalsScreen> {
           final data = snapshot.data!;
           final activeGoal = data['activeGoal'] as Goal?;
           final activeProgress = data['activeProgress'] as GoalProgress?;
+          final outcomes = data['outcomes'] as Map<String, double>;
           final retiredGoals = data['retiredGoals'] as List<Goal>;
 
           return RefreshIndicator(
@@ -169,12 +176,9 @@ class _MyGoalsScreenState extends State<MyGoalsScreen> {
                                 ? l10n.goalStatusSuperseded
                                 : l10n.goalStatusRetired,
                             '${dateFormat.format(item.startDate)}${item.retiredAt != null ? " – ${dateFormat.format(item.retiredAt!)}" : ""}',
-                            if (item.targetValue != null)
-                              goalWeight(
-                                context,
-                                item.targetValue!,
-                                compact: true,
-                              ).replaceAll(' ', '\u00a0'),
+                            if (item.baselineValueKg != null &&
+                                outcomes[item.id] != null)
+                              '${goalWeight(context, item.baselineValueKg!, compact: true)} → ${goalWeight(context, outcomes[item.id]!, compact: true)}',
                           ].join(' · '),
                           onTap: () async {
                             await Navigator.of(context).push(

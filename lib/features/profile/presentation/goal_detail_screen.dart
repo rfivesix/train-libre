@@ -1,3 +1,7 @@
+import '../domain/models/goal_milestone.dart';
+import 'goal_result_screen.dart';
+import 'widgets/goal_format.dart';
+
 import 'dart:async';
 
 import 'package:flutter_lucide/flutter_lucide.dart';
@@ -68,13 +72,18 @@ class _GoalDetailScreenState extends State<GoalDetailScreen> {
 
     final progress = await _goalRepository.getGoalProgress(goal);
 
-    // Fetch chart points for weight from goal start date up to now
+    final milestones =
+        (await _goalRepository.getGoalEvents(goal.id))
+            .map(GoalMilestone.decode)
+            .whereType<GoalMilestone>()
+            .toList()
+          ..sort((a, b) => b.date.compareTo(a.date));
     final profileRepo = _profileRepo;
-    final startDate = goal.startDate.subtract(const Duration(days: 1));
-    final endDate = DateTime.now().add(const Duration(days: 1));
+    final startDate = DateUtils.dateOnly(goal.startDate);
+    final endDate = goal.retiredAt ?? DateTime.now();
 
     List<ChartDataPoint> chartPoints = [];
-    if (profileRepo != null) {
+    if (profileRepo != null && !endDate.isBefore(startDate)) {
       try {
         chartPoints = await profileRepo.getChartDataForTypeAndRange(
           'weight',
@@ -98,7 +107,12 @@ class _GoalDetailScreenState extends State<GoalDetailScreen> {
       }
     }
 
-    return {'goal': goal, 'progress': progress, 'chartPoints': chartPoints};
+    return {
+      'milestones': milestones,
+      'goal': goal,
+      'progress': progress,
+      'chartPoints': chartPoints,
+    };
   }
 
   Future<void> _openAdjustmentSheet(Goal goal, GoalProgress? progress) async {
@@ -316,6 +330,40 @@ class _GoalDetailScreenState extends State<GoalDetailScreen> {
                               )
                             : null),
                 ),
+                for (final mark in data['milestones'] as List<GoalMilestone>)
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: Icon(
+                      mark.complete ? LucideIcons.trophy : LucideIcons.flag,
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                    title: Text(
+                      mark.complete
+                          ? l10n.reviewStatusTargetReached
+                          : '${mark.percent} %',
+                    ),
+                    subtitle: Text(
+                      '${MaterialLocalizations.of(context).formatMediumDate(mark.date)} · ${goalWeight(context, mark.weight)}',
+                    ),
+                    trailing: mark.complete
+                        ? const Icon(LucideIcons.chevron_right)
+                        : null,
+                    onTap: mark.complete
+                        ? () async {
+                            final changed = await Navigator.of(context)
+                                .push<bool>(
+                                  MaterialPageRoute<bool>(
+                                    builder: (_) => GoalResultScreen(
+                                      goal: goal,
+                                      result: mark,
+                                      repository: _goalRepository,
+                                    ),
+                                  ),
+                                );
+                            if (mounted && changed == true) _loadData();
+                          }
+                        : null,
+                  ),
                 if (isActive || goal.reason?.trim().isNotEmpty == true)
                   ListTile(
                     contentPadding: EdgeInsets.zero,

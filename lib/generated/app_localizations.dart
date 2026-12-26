@@ -15230,12 +15230,6 @@ abstract class AppLocalizations {
   /// **'Adjust goal & trajectory'**
   String get reviewActionAdjustTrajectory;
 
-  /// No description provided for @reviewActionKeepCurrent.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep goal and update daily targets'**
-  String get reviewActionKeepCurrent;
-
   /// No description provided for @weeklyReviewKeepGoalAction.
   ///
   /// In en, this message translates to:
@@ -15626,6 +15620,18 @@ abstract class AppLocalizations {
   /// **'Your goal is in motion'**
   String get goalJourneyInProgress;
 
+  /// No description provided for @goalExtendAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Extend goal'**
+  String get goalExtendAction;
+
+  /// No description provided for @goalTapToContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to continue'**
+  String get goalTapToContinue;
+
   /// No description provided for @goalJourneyTargetReached.
   ///
   /// In en, this message translates to:
@@ -15976,18 +15982,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The goal could not be adjusted: {error}'**
   String goalAdjustError(String error);
-
-  /// No description provided for @reviewKeepAndApplyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep goal and update daily targets?'**
-  String get reviewKeepAndApplyTitle;
-
-  /// No description provided for @reviewKeepAndApplyBody.
-  ///
-  /// In en, this message translates to:
-  /// **'The goal remains unchanged. The recommendation will be recalculated and the resulting calorie and nutrient targets will be applied immediately.'**
-  String get reviewKeepAndApplyBody;
 
   /// No description provided for @reviewActionError.
   ///

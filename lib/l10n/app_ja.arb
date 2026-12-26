@@ -3729,7 +3729,6 @@
   },
   "weeklyReviewPlanUpdatedSnack": "目標値および目標の軌跡を正常に更新しました。",
   "reviewActionAdjustTrajectory": "目標と軌跡を調整する",
-  "reviewActionKeepCurrent": "目標を維持して1日の目標値を更新",
   "weeklyReviewKeepGoalAction": "目標を維持",
   "reviewDismissedSnack": "レビューを閉じました。現在の目標値が維持されます。",
   "adjustGoalTitle": "目標を調整",
@@ -3841,6 +3840,8 @@
   "goalMaintenanceStable": "目標範囲内で安定",
   "goalMaintenanceDrifting": "目標範囲からわずかに乖離",
   "goalJourneyInProgress": "目標に向けて進行中です",
+  "goalExtendAction": "目標を延長",
+  "goalTapToContinue": "タップして続ける",
   "goalJourneyTargetReached": "目標を達成しました",
   "goalNotifyWeeklyReviewTitle": "週間レビューの準備完了",
   "goalNotifyWeeklyReviewSubtitle": "7日間の分析が利用可能になったときに通知します。",
@@ -3975,8 +3976,6 @@
       }
     }
   },
-  "reviewKeepAndApplyTitle": "目標を維持して1日の目標値を更新しますか？",
-  "reviewKeepAndApplyBody": "目標は変更しません。推奨を再計算し、その結果のカロリーと栄養素の目標値をすぐに適用します。",
   "reviewActionError": "レビュー操作に失敗しました：{error}",
   "@reviewActionError": {
     "placeholders": {

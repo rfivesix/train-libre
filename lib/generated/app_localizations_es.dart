@@ -8777,10 +8777,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reviewActionAdjustTrajectory => 'Ajustar objetivo y trayectoria';
 
   @override
-  String get reviewActionKeepCurrent =>
-      'Mantener el objetivo y actualizar los objetivos diarios';
-
-  @override
   String get weeklyReviewKeepGoalAction => 'Mantener el objetivo';
 
   @override
@@ -9006,6 +9002,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get goalJourneyInProgress => 'Tu objetivo está en marcha';
 
   @override
+  String get goalExtendAction => 'Ampliar plazo';
+
+  @override
+  String get goalTapToContinue => 'Toca para continuar';
+
+  @override
   String get goalJourneyTargetReached => 'Has alcanzado tu objetivo';
 
   @override
@@ -9217,14 +9219,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String goalAdjustError(String error) {
     return 'No se pudo ajustar el objetivo: $error';
   }
-
-  @override
-  String get reviewKeepAndApplyTitle =>
-      '¿Mantener el objetivo y actualizar los objetivos diarios?';
-
-  @override
-  String get reviewKeepAndApplyBody =>
-      'El objetivo no cambiará. Se volverá a calcular la recomendación y se aplicarán de inmediato los nuevos objetivos de calorías y nutrientes.';
 
   @override
   String reviewActionError(String error) {

@@ -3993,7 +3993,6 @@
   },
   "weeklyReviewPlanUpdatedSnack": "Doelen en doelverloop bijgewerkt.",
   "reviewActionAdjustTrajectory": "Doel en verloop aanpassen",
-  "reviewActionKeepCurrent": "Doel behouden en dagdoelen aanpassen",
   "weeklyReviewKeepGoalAction": "Doel behouden",
   "reviewDismissedSnack": "Evaluatie gesloten. Je huidige doelen blijven actief.",
   "adjustGoalTitle": "Doel aanpassen",
@@ -4093,6 +4092,8 @@
   "goalMaintenanceStable": "Stabiel binnen de doelmarge",
   "goalMaintenanceDrifting": "Lichte afwijking van de marge",
   "goalJourneyInProgress": "Je bent op weg naar je doel",
+  "goalExtendAction": "Doel verlengen",
+  "goalTapToContinue": "Tik om door te gaan",
   "goalJourneyTargetReached": "Je hebt je doel bereikt",
   "goalNotifyWeeklyReviewTitle": "Wekelijkse evaluatie klaar",
   "goalNotifyWeeklyReviewSubtitle": "Meldt zodra de evaluatie van 7 dagen beschikbaar is.",
@@ -4206,8 +4207,6 @@
       }
     }
   },
-  "reviewKeepAndApplyTitle": "Doel behouden en dagdoelen bijwerken?",
-  "reviewKeepAndApplyBody": "Het doel blijft ongewijzigd. Het advies wordt opnieuw berekend en de nieuwe calorie- en voedingsstofdoelen worden meteen toegepast.",
   "reviewActionError": "Actie voor evaluatie mislukt: {error}",
   "@reviewActionError": {
     "placeholders": {

@@ -13,6 +13,9 @@ import '../../domain/models/measurement.dart';
 import '../../domain/models/measurement_session.dart';
 
 class ProfileLocalDataSource {
+  static final _weightSaves = StreamController<DateTime>.broadcast();
+  static Stream<DateTime> get weightSaves => _weightSaves.stream;
+
   final db.AppDatabase _dbInstance;
   ProfileLocalDataSource(this._dbInstance);
   db.AppDatabase get dbInstance => _dbInstance;
@@ -423,6 +426,7 @@ class ProfileLocalDataSource {
             ),
           );
     });
+    _weightSaves.add(date);
   }
 
   Future<void> saveInitialBodyFatPercentage(double bodyFat) async {
@@ -471,6 +475,9 @@ class ProfileLocalDataSource {
         );
       }
     });
+    if (session.measurements.any((m) => m.type == 'weight')) {
+      _weightSaves.add(session.timestamp);
+    }
     return session.id ?? DateTime.now().millisecondsSinceEpoch;
   }
 }

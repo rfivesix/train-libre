@@ -5,6 +5,7 @@ import 'package:figma_squircle/figma_squircle.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../util/design_constants.dart';
+import 'goal_pixel_grid.dart';
 
 /// A progress bar widget with a glass background and a solid fill color.
 ///
@@ -433,19 +434,6 @@ class _GoalFillPainter extends CustomPainter {
 
   static const int _gradientStops = 16;
   static const double _edgeCurveSteepness = 6.0;
-  // Stable per-cell phases keep the pattern in place across repaints.
-  static final _cells = () {
-    final random = math.Random(42);
-    return List.generate(
-      1024,
-      (_) => (
-        phase: random.nextDouble() * 2 * math.pi,
-        cycles: 4 + random.nextInt(3),
-        strength: random.nextDouble(),
-      ),
-    );
-  }();
-
   @override
   void paint(Canvas canvas, Size size) {
     final width = size.width * progress;
@@ -480,18 +468,16 @@ class _GoalFillPainter extends CustomPainter {
   }
 
   void _paintGrid(Canvas canvas, Rect rect, Paint paint) {
-    const pitch = 8.0;
-    const side = 6.0;
+    const pitch = GoalPixelGrid.pitch;
+    const side = GoalPixelGrid.side;
+    const inset = GoalPixelGrid.inset;
     const radius = Radius.circular(1.3);
     final band = math.min(rect.width, 48 + rect.width * .48);
-    // Keep the same inset on all three edges. Only the row gaps flex.
-    const inset = (pitch - side) / 2;
-    if (rect.height < side + 2 * inset) return;
-    final rows = (rect.height / pitch).round();
-    final rowPitch = rows > 1
-        ? (rect.height - side - 2 * inset) / (rows - 1)
-        : 0.0;
-    final top = rows > 1 ? inset : (rect.height - side) / 2;
+    if (rect.height < pitch) return;
+    final grid = GoalPixelGrid(rect.height);
+    final rows = grid.rows;
+    final rowPitch = grid.rowPitch;
+    final top = grid.top;
     final time = clock.value * 2 * math.pi;
     final dark = brightness == Brightness.dark;
     final intensity = .32 + .68 * progress;
@@ -506,7 +492,7 @@ class _GoalFillPainter extends CustomPainter {
       final extraCycles = (14 * edge).round();
       final amplitude = .38 + .47 * edge;
       for (var row = 0; row < rows; row++) {
-        final cell = _cells[(col * 37 + row) % _cells.length];
+        final cell = GoalPixelGrid.cell(col, row);
         final weight = cell.strength + .55 * falloff - .72;
         if (weight <= 0) continue;
         final phase = time * (cell.cycles + extraCycles) + cell.phase;

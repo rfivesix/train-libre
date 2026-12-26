@@ -8640,9 +8640,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reviewActionAdjustTrajectory => 'Adjust goal & trajectory';
 
   @override
-  String get reviewActionKeepCurrent => 'Keep goal and update daily targets';
-
-  @override
   String get weeklyReviewKeepGoalAction => 'Keep goal';
 
   @override
@@ -8864,6 +8861,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goalJourneyInProgress => 'Your goal is in motion';
 
   @override
+  String get goalExtendAction => 'Extend goal';
+
+  @override
+  String get goalTapToContinue => 'Tap to continue';
+
+  @override
   String get goalJourneyTargetReached => 'You reached your target';
 
   @override
@@ -9072,13 +9075,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String goalAdjustError(String error) {
     return 'The goal could not be adjusted: $error';
   }
-
-  @override
-  String get reviewKeepAndApplyTitle => 'Keep goal and update daily targets?';
-
-  @override
-  String get reviewKeepAndApplyBody =>
-      'The goal remains unchanged. The recommendation will be recalculated and the resulting calorie and nutrient targets will be applied immediately.';
 
   @override
   String reviewActionError(String error) {

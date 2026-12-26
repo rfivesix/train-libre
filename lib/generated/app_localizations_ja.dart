@@ -8356,9 +8356,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get reviewActionAdjustTrajectory => '目標と軌跡を調整する';
 
   @override
-  String get reviewActionKeepCurrent => '目標を維持して1日の目標値を更新';
-
-  @override
   String get weeklyReviewKeepGoalAction => '目標を維持';
 
   @override
@@ -8567,6 +8564,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get goalJourneyInProgress => '目標に向けて進行中です';
 
   @override
+  String get goalExtendAction => '目標を延長';
+
+  @override
+  String get goalTapToContinue => 'タップして続ける';
+
+  @override
   String get goalJourneyTargetReached => '目標を達成しました';
 
   @override
@@ -8761,13 +8764,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String goalAdjustError(String error) {
     return '目標を調整できませんでした：$error';
   }
-
-  @override
-  String get reviewKeepAndApplyTitle => '目標を維持して1日の目標値を更新しますか？';
-
-  @override
-  String get reviewKeepAndApplyBody =>
-      '目標は変更しません。推奨を再計算し、その結果のカロリーと栄養素の目標値をすぐに適用します。';
 
   @override
   String reviewActionError(String error) {

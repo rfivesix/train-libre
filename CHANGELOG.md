@@ -7,6 +7,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [1.8.1] - 2026-12-24
 
 ### Added
+- Added animated weight goal milestones at 25%, 50% and 75%, plus an interactive completion sequence. The result screen includes a weight chart, a shareable image and options to maintain weight or set a new goal. Past results remain accessible from My Goals.
+- Added a deadline extension screen that opens from the goal card after a missed target date. It suggests a new date based on the recent weight trend or planned pace and shows the weekly rate required for a custom date. Extending a goal preserves its history.
+- Added read-only previews of goal milestones, completion and missed deadlines in Nutrition Lab.
 - Added Any-Chart (`AnyChartScreen`, `AnyChartSectionCard`, `AnyChartCanvas`, `AnyChartMetricCatalog`, `AnyChartDataRepository`, `AnyChartProfileRepository`) to the Statistics Hub (pinned by default, reorderable in Edit Cards, and available under All Data), enabling arbitrary single- or dual-metric comparisons across all tracked domains (sleep score/stages/efficiency/regularity/resting HR, resting/avg/min/max pulse & HRV, macros/water/caffeine/sugar/fiber/salt/calorie balance, BLS micronutrients, body weight/EWMA trend/fat % and all standard or custom body measurements, steps & cardio, workout volume/sets/reps/duration/RPE/RIR/e1RM and per-exercise e1RM, wellbeing ratings/complaints, and supplements) with saved customizable profiles (three starter profiles plus create, rename and swipe to delete with automatic `Profile 1..N` naming), Smart Combo (automatic bars + lines by metric kind), Line, Bar, Area, and Correlation Scatter chart modes, optional 7-day/EWMA trend smoothing in timeline view, secondary-metric day-shift lag (`-1` to `+2` days), incomplete-nutrition-day filtering, interactive scrub tooltips, and full localization across all 8 languages.
 - Added a Pixel 10 Pro frame and a persistent iPhone/Android selector for the website screenshot viewer and live demo. The initial selection follows the visitor’s device, and changing the demo frame preserves the running session. Screenshot previews reuse the existing iOS images.
 - Added a live demo link near the top of the README that opens the demo in its website frame.
@@ -21,6 +24,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Suppressed telemetry transmission in `kDebugMode` builds by default (overridable via `--dart-define=ENABLE_DEBUG_TELEMETRY=true`).
 
 ### Fixed
+- Fixed weekly nutrition reviews recalculating targets on confirmation. Keep Goal preserves existing targets and Apply Targets saves the values shown in the review.
 - Fixed Any-Chart correlations using smoothed values. Scatter plots now use the original daily values and preserve the smoothing preference for the timeline. Smoothed timelines hide the correlation summary.
 - Fixed bar charts for negative values and ratings by anchoring bars at zero. Grouped bars now fit within their time intervals, and only area charts fill the space below the line.
 - Fixed goal adjustments in `GoalRepositoryImpl` overwriting saved personal notes, refreshed `NutritionHubScreen` after goal updates from Profile or goal notifications, and fixed collapsible goal history state in `MyGoalsScreen` colliding with list scroll restoration.

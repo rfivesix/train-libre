@@ -1,3 +1,4 @@
+import '../../profile/data/sources/profile_local_data_source.dart';
 import '../../diary/presentation/wellbeing_entry_sheet.dart';
 import '../../../util/glass_preferences.dart';
 
@@ -110,6 +111,46 @@ class _MainScreenState extends State<MainScreen>
   int _currentIndex = 0;
   final GlobalKey<DiaryScreenState> _tagebuchKey =
       GlobalKey<DiaryScreenState>();
+  StreamSubscription<DateTime>? _weightSubscription;
+  bool _pendingCompletion = false;
+  bool _weightDirty = false;
+
+  Future<void> _weightSaved(DateTime date) async {
+    try {
+      final repository = GoalRepositoryImpl();
+      final goal = await repository.getActiveGoal();
+      if (goal == null || !mounted) return;
+      final result = await repository.pendingMilestone(goal.id);
+      if (!mounted) return;
+      if (result != null &&
+          result.complete &&
+          result.date.millisecondsSinceEpoch ~/ 1000 ==
+              date.millisecondsSinceEpoch ~/ 1000) {
+        _pendingCompletion = true;
+      }
+      _weightDirty = true;
+      _showPendingCompletion();
+    } catch (error) {
+      debugPrint('Weight progress update failed: $error');
+    }
+  }
+
+  void _showPendingCompletion() {
+    if (_isTourActive || ModalRoute.of(context)?.isCurrent != true) return;
+    _weightDirty = false;
+    if (_pendingCompletion) {
+      _pendingCompletion = false;
+      if (_isAddMenuOpen) _toggleAddMenu();
+      if (_currentIndex != 3) {
+        _onNavigationTapped(3);
+        return;
+      }
+    }
+    if (_currentIndex == 3) {
+      _nutritionKey.currentState?.refresh(refreshIfDue: false);
+    }
+  }
+
   final _nutritionKey = GlobalKey<NutritionHubScreenState>();
   final GlobalKey<StatisticsHubScreenState> _statsKey =
       GlobalKey<StatisticsHubScreenState>();
@@ -170,6 +211,9 @@ class _MainScreenState extends State<MainScreen>
   @override
   void initState() {
     super.initState();
+    _weightSubscription = ProfileLocalDataSource.weightSaves.listen(
+      _weightSaved,
+    );
     WidgetsBinding.instance.addObserver(this);
     _currentIndex = widget.initialTabIndex ?? 0;
     _pageController = PageController(initialPage: _currentIndex);
@@ -281,6 +325,9 @@ class _MainScreenState extends State<MainScreen>
       // Not debounced: a 500ms timer would not survive being backgrounded.
       unawaited(_syncHomeWidgetsNow(forceStatistics: false));
     } else if (state == AppLifecycleState.resumed) {
+      if (_currentIndex == 3 && ModalRoute.of(context)?.isCurrent == true) {
+        _nutritionKey.currentState?.refresh(refreshIfDue: false);
+      }
       // The snapshot is already up-to-date from the pause sync. Resume starts
       // the periodic refresh timer to keep widgets current during long
       // foreground sessions.
@@ -352,11 +399,17 @@ class _MainScreenState extends State<MainScreen>
 
   @override
   void didPopNext() {
+    if (_weightDirty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _showPendingCompletion();
+      });
+    }
     _handlePendingAppTourEntry();
   }
 
   @override
   void dispose() {
+    _weightSubscription?.cancel();
     _observedThemeService?.removeListener(_handleAiChatAvailabilityChanged);
     _pendingQuickChatOpen?.cancel();
     AiGlobalCloudPresentation.isAddMenuOpen.value = false;
@@ -397,6 +450,7 @@ class _MainScreenState extends State<MainScreen>
       );
     }
     if (index == 2) _statsKey.currentState?.refresh();
+    if (index == 3) _nutritionKey.currentState?.refresh(refreshIfDue: false);
   }
 
   void _onNavigationTapped(int index) {

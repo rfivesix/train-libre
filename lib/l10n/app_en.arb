@@ -4003,7 +4003,6 @@
   },
   "weeklyReviewPlanUpdatedSnack": "Targets and goal trajectory successfully updated.",
   "reviewActionAdjustTrajectory": "Adjust goal & trajectory",
-  "reviewActionKeepCurrent": "Keep goal and update daily targets",
   "weeklyReviewKeepGoalAction": "Keep goal",
   "reviewDismissedSnack": "Review dismissed. Current targets remain active.",
   "adjustGoalTitle": "Adjust Goal",
@@ -4103,6 +4102,8 @@
   "goalMaintenanceStable": "Stable in target corridor",
   "goalMaintenanceDrifting": "Slight deviation from corridor",
   "goalJourneyInProgress": "Your goal is in motion",
+  "goalExtendAction": "Extend goal",
+  "goalTapToContinue": "Tap to continue",
   "goalJourneyTargetReached": "You reached your target",
   "goalNotifyWeeklyReviewTitle": "Weekly review ready",
   "goalNotifyWeeklyReviewSubtitle": "Notifies you as soon as a 7-day review is available.",
@@ -4216,8 +4217,6 @@
       }
     }
   },
-  "reviewKeepAndApplyTitle": "Keep goal and update daily targets?",
-  "reviewKeepAndApplyBody": "The goal remains unchanged. The recommendation will be recalculated and the resulting calorie and nutrient targets will be applied immediately.",
   "reviewActionError": "The review action failed: {error}",
   "@reviewActionError": {
     "placeholders": {
