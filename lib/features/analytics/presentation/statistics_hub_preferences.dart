@@ -10,6 +10,7 @@ enum StatisticsHubCardId {
   bodyMeasurements('bodyMeasurements', 'body'),
   consistency('consistency', 'training'),
   performance('performance', 'training'),
+  bigThree('bigThree', 'training'),
   muscleGroups('muscleGroups', 'training'),
   macros('macros', 'nutrition'),
   water('water', 'nutrition'),
@@ -38,6 +39,7 @@ class StatisticsHubPreferences {
     StatisticsHubCardId.consistency,
     StatisticsHubCardId.muscleGroups,
     StatisticsHubCardId.performance,
+    StatisticsHubCardId.bigThree,
   ];
 
   static const _previousDefaultPinnedCardsList = <List<String>>[

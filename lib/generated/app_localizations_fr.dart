@@ -11057,6 +11057,43 @@ class AppLocalizationsFr extends AppLocalizations {
   String get feedbackReportDirectAlreadySent => 'Rapport envoyé';
 
   @override
+  String get bigThreeActual => 'Soulevé';
+
+  @override
+  String get bigThreeSquat => 'Squat';
+
+  @override
+  String get bigThreeBench => 'Développé couché';
+
+  @override
+  String get bigThreeDeadlift => 'Soulevé de terre';
+
+  @override
+  String get bigThreePair => 'Poids par main (×2)';
+
+  @override
+  String get bigThreeInvalid =>
+      'Choisis un autre exercice avec charge et répétitions.';
+
+  @override
+  String get bigThreeInfo =>
+      'Tes meilleures séries de travail toutes séances confondues. Le e1RM estime ton maximum sur 1 à 12 répétitions avec Brzycki. Le DOTS utilise le dernier poids corporel connu à chaque date. Le graphique de chaque exercice affiche la meilleure série de chaque jour d’entraînement.';
+
+  @override
+  String get bigThreeMissing =>
+      'Le DOTS nécessite les trois mouvements, ton poids et la mention homme ou femme dans ton profil.';
+
+  @override
+  String get bigThreeSelection => 'Sélection personnalisée';
+
+  @override
+  String get bigThreeCustom =>
+      'Sélection personnalisée · Compare uniquement les mêmes exercices.';
+
+  @override
+  String get bigThreeBest => 'Record';
+
+  @override
   String get anyChartTitle => 'Any-Chart';
 
   @override

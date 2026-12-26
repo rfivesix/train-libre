@@ -10504,6 +10504,40 @@ class AppLocalizationsJa extends AppLocalizations {
   String get feedbackReportDirectAlreadySent => 'レポート送信済み';
 
   @override
+  String get bigThreeActual => '実測';
+
+  @override
+  String get bigThreeSquat => 'スクワット';
+
+  @override
+  String get bigThreeBench => 'ベンチプレス';
+
+  @override
+  String get bigThreeDeadlift => 'デッドリフト';
+
+  @override
+  String get bigThreePair => '片手あたりの重量（×2）';
+
+  @override
+  String get bigThreeInvalid => '重量と反復回数を記録する別の種目を選んでください。';
+
+  @override
+  String get bigThreeInfo =>
+      '全トレーニング日のベストセットを使用します。e1RM は1～12回の記録から Brzycki 式で推定し、DOTS は各日までの最新の体重を使用します。種目別のグラフは各トレーニング日のベストセットを示します。';
+
+  @override
+  String get bigThreeMissing => 'DOTS には3種目の記録、体重、プロフィールでの男性または女性の設定が必要です。';
+
+  @override
+  String get bigThreeSelection => 'カスタム種目';
+
+  @override
+  String get bigThreeCustom => 'カスタム種目 · 同じ種目の組み合わせでのみ比較できます。';
+
+  @override
+  String get bigThreeBest => 'ベスト';
+
+  @override
   String get anyChartTitle => 'Any-Chart';
 
   @override

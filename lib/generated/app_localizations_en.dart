@@ -10896,6 +10896,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feedbackReportDirectAlreadySent => 'Report sent';
 
   @override
+  String get bigThreeActual => 'Lifted';
+
+  @override
+  String get bigThreeSquat => 'Squat';
+
+  @override
+  String get bigThreeBench => 'Bench press';
+
+  @override
+  String get bigThreeDeadlift => 'Deadlift';
+
+  @override
+  String get bigThreePair => 'Weight per hand (×2)';
+
+  @override
+  String get bigThreeInvalid =>
+      'Choose a different exercise with weight and reps.';
+
+  @override
+  String get bigThreeInfo =>
+      'Your best working sets across all training days. e1RM estimates your max from 1–12 reps using Brzycki. DOTS uses the latest body weight recorded by each date. Individual exercise charts show the best set on each training day.';
+
+  @override
+  String get bigThreeMissing =>
+      'DOTS requires all three lifts, your body weight and a male or female profile setting.';
+
+  @override
+  String get bigThreeSelection => 'Custom selection';
+
+  @override
+  String get bigThreeCustom =>
+      'Custom selection · Compare only with the same exercises.';
+
+  @override
+  String get bigThreeBest => 'Best';
+
+  @override
   String get anyChartTitle => 'Any-Chart';
 
   @override

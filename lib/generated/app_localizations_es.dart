@@ -11061,6 +11061,42 @@ class AppLocalizationsEs extends AppLocalizations {
   String get feedbackReportDirectAlreadySent => 'Informe enviado';
 
   @override
+  String get bigThreeActual => 'Levantado';
+
+  @override
+  String get bigThreeSquat => 'Sentadilla';
+
+  @override
+  String get bigThreeBench => 'Press de banca';
+
+  @override
+  String get bigThreeDeadlift => 'Peso muerto';
+
+  @override
+  String get bigThreePair => 'Peso por mano (×2)';
+
+  @override
+  String get bigThreeInvalid => 'Elige otro ejercicio con peso y repeticiones.';
+
+  @override
+  String get bigThreeInfo =>
+      'Tus mejores series efectivas de todas las sesiones. El e1RM estima tu máximo con 1–12 repeticiones según Brzycki. DOTS usa el último peso corporal registrado hasta cada fecha. El gráfico de cada ejercicio muestra la mejor serie de cada día de entrenamiento.';
+
+  @override
+  String get bigThreeMissing =>
+      'DOTS requiere los tres ejercicios, tu peso y la opción masculino o femenino en el perfil.';
+
+  @override
+  String get bigThreeSelection => 'Selección personal';
+
+  @override
+  String get bigThreeCustom =>
+      'Selección personal · Compara solo los mismos ejercicios.';
+
+  @override
+  String get bigThreeBest => 'Récord';
+
+  @override
   String get anyChartTitle => 'Any-Chart';
 
   @override

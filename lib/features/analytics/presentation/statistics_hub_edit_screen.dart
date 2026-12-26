@@ -46,6 +46,8 @@ class _StatisticsHubEditScreenState extends State<StatisticsHubEditScreen> {
         return l10n.body_measurements;
       case StatisticsHubCardId.consistency:
         return l10n.consistencyTrackerTitle;
+      case StatisticsHubCardId.bigThree:
+        return 'Big Three';
       case StatisticsHubCardId.performance:
         return l10n.analyticsNewBestPerformances;
       case StatisticsHubCardId.muscleGroups:

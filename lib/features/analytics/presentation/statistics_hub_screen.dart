@@ -26,6 +26,7 @@ import '../../../widgets/common/global_app_bar.dart';
 import '../../sleep/presentation/day/sleep_day_overview_page.dart';
 import '../../steps/presentation/steps_module_screen.dart';
 import 'any_chart_screen.dart';
+import 'big_three_screen.dart';
 import 'consistency_tracker_screen.dart';
 import 'muscle_group_analytics_screen.dart';
 import 'pr_dashboard_screen.dart';
@@ -384,6 +385,8 @@ class _StatisticsHubScreenView extends StatelessWidget {
         return _buildMeasurementsShortcutCard(context, viewModel, l10n);
       case StatisticsHubCardId.consistency:
         return _buildConsistencySection(context, viewModel, l10n);
+      case StatisticsHubCardId.bigThree:
+        return BigThreeCard(refreshToken: overviewRefreshToken);
       case StatisticsHubCardId.performance:
         return _buildPerformanceSection(context, viewModel, l10n);
       case StatisticsHubCardId.muscleGroups:

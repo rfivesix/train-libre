@@ -45,6 +45,7 @@ class MeasurementChartWidget extends StatefulWidget {
     this.trajectoryEnd,
     this.smoothWeightTrend,
     this.connectDataPoints = true,
+    this.stepLine = false,
     this.trailingSummaryLabel,
     this.trendOnly = false,
     this.showAxes = true,
@@ -74,6 +75,7 @@ class MeasurementChartWidget extends StatefulWidget {
     this.trajectoryEnd,
     this.smoothWeightTrend,
     this.connectDataPoints = true,
+    this.stepLine = false,
     this.trailingSummaryLabel,
     this.trendOnly = false,
     this.showAxes = true,
@@ -140,6 +142,9 @@ class MeasurementChartWidget extends StatefulWidget {
 
   /// Whether consecutive measurements should be joined by a line.
   final bool connectDataPoints;
+
+  /// Hold a running best until the next recorded change.
+  final bool stepLine;
 
   /// Optional summary text displayed at the trailing end of the header row.
   final String? trailingSummaryLabel;
@@ -765,6 +770,10 @@ class _MeasurementChartWidgetState extends State<MeasurementChartWidget> {
                     LineChartBarData(
                       spots: spots,
                       isCurved: false,
+                      isStepLineChart: widget.stepLine,
+                      lineChartStepData: const LineChartStepData(
+                        stepDirection: LineChartStepData.stepDirectionForward,
+                      ),
                       color: widget.connectDataPoints
                           ? Theme.of(context).colorScheme.primary
                           : Colors.transparent,

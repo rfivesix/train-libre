@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [1.8.1] - 2026-12-24
 
 ### Added
+- Added Big Three to the statistics hub. Track training DOTS using the heaviest logged squat, bench press and deadlift or estimated one-rep maxima from sets of 1–12 reps. Swap in other exercises, review the recalculated score and individual lift histories, and share a portrait card with optional body weight. Custom selections and estimates are labeled on the card.
 - Added animated weight goal milestones at 25%, 50% and 75%, plus an interactive completion sequence. The result screen includes a weight chart, a shareable image and options to maintain weight or set a new goal. Past results remain accessible from My Goals.
 - Added a deadline extension screen that opens from the goal card after a missed target date. It suggests a new date based on the recent weight trend or planned pace and shows the weekly rate required for a custom date. Extending a goal preserves its history.
 - Added read-only previews of goal milestones, completion and missed deadlines in Nutrition Lab.

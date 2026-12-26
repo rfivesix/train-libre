@@ -10930,6 +10930,42 @@ class AppLocalizationsSv extends AppLocalizations {
   String get feedbackReportDirectAlreadySent => 'Rapport skickad';
 
   @override
+  String get bigThreeActual => 'Lyft';
+
+  @override
+  String get bigThreeSquat => 'Knäböj';
+
+  @override
+  String get bigThreeBench => 'Bänkpress';
+
+  @override
+  String get bigThreeDeadlift => 'Marklyft';
+
+  @override
+  String get bigThreePair => 'Vikt per hand (×2)';
+
+  @override
+  String get bigThreeInvalid =>
+      'Välj en annan övning med vikt och repetitioner.';
+
+  @override
+  String get bigThreeInfo =>
+      'Dina bästa arbetsset från alla pass. e1RM uppskattar ditt max från 1–12 repetitioner med Brzycki. DOTS använder den senast registrerade kroppsvikten för varje datum. Diagrammet för varje övning visar det bästa setet per träningsdag.';
+
+  @override
+  String get bigThreeMissing =>
+      'DOTS kräver alla tre lyft, din kroppsvikt och att du valt man eller kvinna i profilen.';
+
+  @override
+  String get bigThreeSelection => 'Eget urval';
+
+  @override
+  String get bigThreeCustom => 'Eget urval · Jämför bara samma övningar.';
+
+  @override
+  String get bigThreeBest => 'Bästa';
+
+  @override
   String get anyChartTitle => 'Any-Chart';
 
   @override

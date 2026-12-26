@@ -11000,6 +11000,43 @@ class AppLocalizationsNl extends AppLocalizations {
   String get feedbackReportDirectAlreadySent => 'Rapport verzonden';
 
   @override
+  String get bigThreeActual => 'Getild';
+
+  @override
+  String get bigThreeSquat => 'Squat';
+
+  @override
+  String get bigThreeBench => 'Bankdrukken';
+
+  @override
+  String get bigThreeDeadlift => 'Deadlift';
+
+  @override
+  String get bigThreePair => 'Gewicht per hand (×2)';
+
+  @override
+  String get bigThreeInvalid =>
+      'Kies een andere oefening met gewicht en herhalingen.';
+
+  @override
+  String get bigThreeInfo =>
+      'Je beste werksets over alle trainingen. e1RM schat je maximum uit 1–12 herhalingen met Brzycki. DOTS gebruikt het laatst bekende lichaamsgewicht op elke datum. Per oefening toont de grafiek de beste set van elke trainingsdag.';
+
+  @override
+  String get bigThreeMissing =>
+      'DOTS vereist drie oefeningen, je lichaamsgewicht en de instelling man of vrouw in je profiel.';
+
+  @override
+  String get bigThreeSelection => 'Eigen selectie';
+
+  @override
+  String get bigThreeCustom =>
+      'Eigen selectie · Vergelijk alleen dezelfde oefeningen.';
+
+  @override
+  String get bigThreeBest => 'Record';
+
+  @override
   String get anyChartTitle => 'Any-Chart';
 
   @override

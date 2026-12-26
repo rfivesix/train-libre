@@ -1,4 +1,4 @@
-Train Libre 1.8.1-beta.1 (1008015)
+Train Libre 1.8.1-beta.1 (1008018)
 
 Back up your data, then update from 1.8.0. Check that What’s New opens once and that your diary totals, workout history and active goals are unchanged after relaunch.
 
@@ -10,5 +10,8 @@ Compare the weight trend and target line with your recorded weights. Check the r
 
 3. AI meal logging (optional)
 If you use a text-only provider, try adding a meal photo. Check that the message explains the limitation, then describe the meal in text. If your provider is busy, check the retry guidance. Make sure a retry does not create duplicate entries.
+
+4. Big Three
+Open Big Three in Statistics. Compare lifted and estimated DOTS, change the period and check the share preview. Tap each of the three exercise cards to open its details. Under Exercises, choose … → Edit and tap a card to select a replacement in the exercise explorer. Check that the total updates and your selection persists after reopening.
 
 Please include your device, OS version, app language and steps to reproduce any issue. Remove personal data from screenshots.

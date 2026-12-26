@@ -19289,6 +19289,72 @@ abstract class AppLocalizations {
   /// **'Report sent'**
   String get feedbackReportDirectAlreadySent;
 
+  /// No description provided for @bigThreeActual.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifted'**
+  String get bigThreeActual;
+
+  /// No description provided for @bigThreeSquat.
+  ///
+  /// In en, this message translates to:
+  /// **'Squat'**
+  String get bigThreeSquat;
+
+  /// No description provided for @bigThreeBench.
+  ///
+  /// In en, this message translates to:
+  /// **'Bench press'**
+  String get bigThreeBench;
+
+  /// No description provided for @bigThreeDeadlift.
+  ///
+  /// In en, this message translates to:
+  /// **'Deadlift'**
+  String get bigThreeDeadlift;
+
+  /// No description provided for @bigThreePair.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight per hand (×2)'**
+  String get bigThreePair;
+
+  /// No description provided for @bigThreeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a different exercise with weight and reps.'**
+  String get bigThreeInvalid;
+
+  /// No description provided for @bigThreeInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Your best working sets across all training days. e1RM estimates your max from 1–12 reps using Brzycki. DOTS uses the latest body weight recorded by each date. Individual exercise charts show the best set on each training day.'**
+  String get bigThreeInfo;
+
+  /// No description provided for @bigThreeMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'DOTS requires all three lifts, your body weight and a male or female profile setting.'**
+  String get bigThreeMissing;
+
+  /// No description provided for @bigThreeSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom selection'**
+  String get bigThreeSelection;
+
+  /// No description provided for @bigThreeCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom selection · Compare only with the same exercises.'**
+  String get bigThreeCustom;
+
+  /// No description provided for @bigThreeBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Best'**
+  String get bigThreeBest;
+
   /// No description provided for @anyChartTitle.
   ///
   /// In en, this message translates to:
