@@ -10896,6 +10896,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feedbackReportDirectAlreadySent => 'Report sent';
 
   @override
+  String get statisticsStrengthTitle => 'Strength';
+
+  @override
   String get bigThreeActual => 'Lifted';
 
   @override

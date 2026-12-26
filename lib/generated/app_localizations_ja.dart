@@ -10504,6 +10504,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get feedbackReportDirectAlreadySent => 'レポート送信済み';
 
   @override
+  String get statisticsStrengthTitle => '筋力';
+
+  @override
   String get bigThreeActual => '実測';
 
   @override

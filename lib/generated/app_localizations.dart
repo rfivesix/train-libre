@@ -19289,6 +19289,12 @@ abstract class AppLocalizations {
   /// **'Report sent'**
   String get feedbackReportDirectAlreadySent;
 
+  /// No description provided for @statisticsStrengthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength'**
+  String get statisticsStrengthTitle;
+
   /// No description provided for @bigThreeActual.
   ///
   /// In en, this message translates to:

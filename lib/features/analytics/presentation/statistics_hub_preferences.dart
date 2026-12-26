@@ -39,7 +39,6 @@ class StatisticsHubPreferences {
     StatisticsHubCardId.consistency,
     StatisticsHubCardId.muscleGroups,
     StatisticsHubCardId.performance,
-    StatisticsHubCardId.bigThree,
   ];
 
   static const _previousDefaultPinnedCardsList = <List<String>>[

@@ -4617,6 +4617,7 @@
   "developerInternalDeviceTitle": "Internes Testgerät",
   "developerInternalDeviceSubtitle": "Markiert alle Telemetrie-Events dieses Geräts als intern, damit sie in Auswertungen herausgefiltert werden können.",
   "feedbackReportDirectAlreadySent": "Bericht gesendet",
+  "statisticsStrengthTitle": "Stärke",
   "bigThreeActual": "Tatsächlich",
   "bigThreeSquat": "Kniebeuge",
   "bigThreeBench": "Bankdrücken",

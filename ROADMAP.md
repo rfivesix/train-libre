@@ -50,6 +50,7 @@ These ideas are open for discussion. They have no scheduled release.
 * **Gym profiles** — Save machines, available weights, and weight increments separately for each gym.
 * **Workout time optimizer** — Fit a session into a selected time limit by suggesting which exercises or sets to prioritize.
 * **Travel mode** — Adapt an existing routine for a hotel gym, resistance bands, or bodyweight training.
+* **Strength benchmarks** — Explore optional per-exercise percentiles using a documented reference population. Show who is included in each comparison and distinguish recorded lifts from estimated one-rep maxima. Only compare equivalent exercises and equipment.
 * **Advanced statistics and personal records** — Track records across rep ranges, compare training periods, and build custom reports.
 
 ### Nutrition and personal health

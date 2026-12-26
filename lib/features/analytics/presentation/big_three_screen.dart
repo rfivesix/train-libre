@@ -96,7 +96,7 @@ class _BigThreeCardState extends State<BigThreeCard> {
           return SummaryCard(
             child: TextButton(
               onPressed: reload,
-              child: Text('Big Three · ${l.retry}'),
+              child: Text('${l.statisticsStrengthTitle} · ${l.retry}'),
             ),
           );
         }
@@ -162,7 +162,7 @@ class _Preview extends StatelessWidget {
         children: [
           AnalyticsCardBase.buildHeaderWithChevron(
             context,
-            label: 'Big Three',
+            label: l.statisticsStrengthTitle,
             chipText: l.filter90DaysShort,
           ),
           const SizedBox(height: 12),
@@ -304,7 +304,7 @@ class _BigThreeScreenState extends State<BigThreeScreen> {
     final range = bounds(selection);
     final current = data.period(range.start, range.end);
     final info = AlgorithmInfoButton(
-      title: 'Big Three · DOTS',
+      title: '${l.statisticsStrengthTitle} · DOTS',
       explanation: l.bigThreeInfo,
       keyPoints: [l.bigThreeMissing, l.bigThreeCustom],
       technicalTitle: 'DOTS · Brzycki',
@@ -317,7 +317,7 @@ class _BigThreeScreenState extends State<BigThreeScreen> {
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: GlobalAppBar(
-        title: 'Big Three',
+        title: l.statisticsStrengthTitle,
         actions: [
           info,
           IconButton(

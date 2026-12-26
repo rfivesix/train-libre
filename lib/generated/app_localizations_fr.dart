@@ -11057,6 +11057,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get feedbackReportDirectAlreadySent => 'Rapport envoyé';
 
   @override
+  String get statisticsStrengthTitle => 'Force';
+
+  @override
   String get bigThreeActual => 'Soulevé';
 
   @override

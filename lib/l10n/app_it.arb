@@ -4617,6 +4617,7 @@
   "developerInternalDeviceTitle": "Dispositivo di test interno",
   "developerInternalDeviceSubtitle": "Contrassegna tutti gli eventi di telemetria di questo dispositivo come interni per escluderli dalle analisi.",
   "feedbackReportDirectAlreadySent": "Report inviato",
+  "statisticsStrengthTitle": "Forza",
   "bigThreeActual": "Sollevato",
   "bigThreeSquat": "Squat",
   "bigThreeBench": "Panca piana",

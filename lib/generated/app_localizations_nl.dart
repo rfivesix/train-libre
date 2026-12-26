@@ -11000,6 +11000,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get feedbackReportDirectAlreadySent => 'Rapport verzonden';
 
   @override
+  String get statisticsStrengthTitle => 'Kracht';
+
+  @override
   String get bigThreeActual => 'Getild';
 
   @override

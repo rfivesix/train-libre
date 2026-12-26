@@ -10930,6 +10930,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get feedbackReportDirectAlreadySent => 'Rapport skickad';
 
   @override
+  String get statisticsStrengthTitle => 'Styrka';
+
+  @override
   String get bigThreeActual => 'Lyft';
 
   @override

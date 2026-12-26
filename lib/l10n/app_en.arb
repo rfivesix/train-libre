@@ -4942,6 +4942,7 @@
   "developerInternalDeviceTitle": "Internal test device",
   "developerInternalDeviceSubtitle": "Mark all telemetry events from this device as internal so they can be filtered out in analytics.",
   "feedbackReportDirectAlreadySent": "Report sent",
+  "statisticsStrengthTitle": "Strength",
   "bigThreeActual": "Lifted",
   "bigThreeSquat": "Squat",
   "bigThreeBench": "Bench press",

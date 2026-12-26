@@ -4887,6 +4887,7 @@
   "developerInternalDeviceTitle": "Intern testenhet",
   "developerInternalDeviceSubtitle": "Markerar alla telemetrihändelser från den här enheten som interna så att de kan filtreras bort i analyser.",
   "feedbackReportDirectAlreadySent": "Rapport skickad",
+  "statisticsStrengthTitle": "Styrka",
   "bigThreeActual": "Lyft",
   "bigThreeSquat": "Knäböj",
   "bigThreeBench": "Bänkpress",

@@ -4848,6 +4848,7 @@
   "developerInternalDeviceTitle": "Dispositivo de prueba interno",
   "developerInternalDeviceSubtitle": "Marca todos los eventos de telemetría de este dispositivo como internos para filtrarlos en los análisis.",
   "feedbackReportDirectAlreadySent": "Informe enviado",
+  "statisticsStrengthTitle": "Fuerza",
   "bigThreeActual": "Levantado",
   "bigThreeSquat": "Sentadilla",
   "bigThreeBench": "Press de banca",

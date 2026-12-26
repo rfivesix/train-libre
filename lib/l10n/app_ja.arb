@@ -4617,6 +4617,7 @@
   "developerInternalDeviceTitle": "社内テストデバイス",
   "developerInternalDeviceSubtitle": "このデバイスからのすべてのテレメトリイベントに内部フラグを付け、分析から除外できるようにします。",
   "feedbackReportDirectAlreadySent": "レポート送信済み",
+  "statisticsStrengthTitle": "筋力",
   "bigThreeActual": "実測",
   "bigThreeSquat": "スクワット",
   "bigThreeBench": "ベンチプレス",

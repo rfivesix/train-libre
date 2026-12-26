@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:train_libre/data/database_helper.dart';
 import 'package:train_libre/data/drift_database.dart' as db;
 import 'package:train_libre/features/analytics/presentation/big_three_screen.dart';
+import 'package:train_libre/features/analytics/presentation/statistics_hub_preferences.dart';
 import 'package:train_libre/features/exercise_catalog/domain/models/exercise.dart';
 import 'package:train_libre/features/statistics/data/big_three_repository.dart';
 import 'package:train_libre/features/statistics/domain/big_three.dart';
@@ -22,6 +23,22 @@ void main() {
   setUp(
     () => SharedPreferences.setMockInitialValues({'unit_system': 'metric'}),
   );
+  test('Strength is optional and keeps the existing pin identifier', () async {
+    const strength = StatisticsHubCardId.bigThree;
+    expect(StatisticsHubCardId.values, contains(strength));
+    expect(
+      await StatisticsHubPreferences.loadPinnedCards(),
+      isNot(contains(strength)),
+    );
+    SharedPreferences.setMockInitialValues({
+      'statistics_hub_pinned_cards_v2': ['bigThree', 'steps'],
+    });
+    expect(await StatisticsHubPreferences.loadPinnedCards(), [
+      strength,
+      StatisticsHubCardId.steps,
+    ]);
+  });
+
   test('DOTS in kg and bodyweight coefficient limits', () {
     expect(dotsScore(500, 80, DotsCategory.male), closeTo(344.773227, .00001));
     expect(
@@ -305,9 +322,9 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('420 kg'), findsOneWidget);
-    await tester.tap(find.text('Big Three'));
+    await tester.tap(find.text('Stärke'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Tatsächlich'));
+    await tester.tapAt(tester.getCenter(find.text('Tatsächlich')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Geschätzt · e1RM'));
     await tester.pumpAndSettle();

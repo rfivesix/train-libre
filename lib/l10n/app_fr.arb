@@ -4617,6 +4617,7 @@
   "developerInternalDeviceTitle": "Appareil de test interne",
   "developerInternalDeviceSubtitle": "Marque tous les événements de télémétrie de cet appareil comme internes afin de les filtrer dans les analyses.",
   "feedbackReportDirectAlreadySent": "Rapport envoyé",
+  "statisticsStrengthTitle": "Force",
   "bigThreeActual": "Soulevé",
   "bigThreeSquat": "Squat",
   "bigThreeBench": "Développé couché",
