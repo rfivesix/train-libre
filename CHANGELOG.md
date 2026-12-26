@@ -4,10 +4,10 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## [1.8.1] - 2026-12-24
+## [1.8.1] - 2026-12-26
 
 ### Added
-- Added an optional survey in Settings to help shape Train Libre. Rank as many feature requests as you like, rate community features on a four-point scale, and share feedback even when usage analytics is off.
+- Added an optional roadmap survey in Settings. Returning users get an invitation after updating. New users get one after seven active days. Rank as many features as you like and tap one of four dots to rate each community feature. Tap the selected dot again to clear your answer. You can send feedback even when usage analytics is off.
 - Added Strength under All Data in Statistics. Pin it to your overview if you want quick access. Track training DOTS using the heaviest logged squat, bench press and deadlift or estimated one-rep maxima from sets of 1–12 reps. Swap in other exercises, review the recalculated score and individual lift histories, and share a portrait card with optional body weight. Custom selections and estimates are labeled on the card.
 - Added animated weight goal milestones at 25%, 50% and 75%, plus an interactive completion sequence. The result screen includes a weight chart, a shareable image and options to maintain weight or set a new goal. Past results remain accessible from My Goals.
 - Added a deadline extension screen that opens from the goal card after a missed target date. It suggests a new date based on the recent weight trend or planned pace and shows the weekly rate required for a custom date. Extending a goal preserves its history.
@@ -21,7 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Changed
 - Tap the microphone in the AI meal scanner to start dictating. The camera shrinks into a centered red cloud that responds to your voice, with a live transcript below. Tap Stop to hear a short click and review the text before analysis, or cancel to keep your previous input. Updated the scanner tour in all eight languages.
 - Weight goal completion now uses a pulse that grows faster and stronger as the animation progresses, including between taps. It respects haptic and reduced motion settings and falls back to standard feedback on devices without vibration intensity control.
-- Updated the 1.8.1-beta.1 build number to 1008017.
+- Updated the 1.8.1-beta.1 build number to 1008019.
 - New installations now follow the device’s light or dark appearance automatically. Existing installations keep their current appearance, including the previous dark default.
 - Removed the standalone Body & Nutrition card from the Statistics Hub. The same comparison remains available as an Any-Chart starter profile. Charts now span the screen, with color-coded metric axes and separate display controls for each series.
 - Redesigned nutrition goal cards and goal management (`GlassProgressBar.card`, `GoalProgressHeroCard`, `NutritionHubScreen`, `MyGoalsScreen`, `GoalDetailScreen`, `ActiveGoalDashboardWidget`, `CreateGoalFlow`) with a unified full-card progress bar featuring an exponential right-edge glow and a fixed grid of pixels that pulse faster and more intensely as progress increases, a subtle outline in light mode, a trophy achievement state when the target weight is reached, a weight-chart legend and goal title in the detail app bar, editable personal goal notes replacing motivation quotes across details and guided goal creation, collapsible past goals with a `GlassFab` for creating goals, and daily targets moved from Profile into My Goals.

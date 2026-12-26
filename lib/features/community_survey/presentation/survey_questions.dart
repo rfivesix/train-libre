@@ -164,11 +164,7 @@ extension _Questions on _SurveyState {
               ),
             ),
           )
-        : Icon(
-            selected ? LucideIcons.circle_dot : LucideIcons.circle,
-            size: 18,
-            color: selected ? cs.primary : cs.outline,
-          );
+        : selectionDot(selected);
     final radius = BorderRadius.circular(DesignConstants.borderRadiusL);
     return Semantics(
       selected: selected,
@@ -370,94 +366,47 @@ extension _Questions on _SurveyState {
                 ),
               ),
             ),
-            importanceTrack(field, titles[i], labels),
+            importanceOptions(field, titles[i], labels),
           ],
         ],
       ),
     );
   }
 
-  Widget importanceTrack(SurveyField field, String title, List<String> labels) {
+  Widget importanceOptions(
+    SurveyField field,
+    String title,
+    List<String> labels,
+  ) {
     const levels = ['none', 'low', 'important', 'very'];
-    final selected = levels.indexWhere((v) => answers.has(field, v));
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final cell = constraints.maxWidth / levels.length;
-        void drag(double x) {
-          final level = levels[(x / cell).floor().clamp(0, levels.length - 1)];
-          if (!answers.has(field, level)) choose(field, level);
-        }
-
-        return GestureDetector(
-          onHorizontalDragStart: (d) => drag(d.localPosition.dx),
-          onHorizontalDragUpdate: (d) => drag(d.localPosition.dx),
-          child: SizedBox(
-            height: 48,
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: cell / 2),
-                  child: LinearProgressIndicator(
-                    value: selected < 0 ? 0 : selected / (levels.length - 1),
-                    minHeight: 3,
-                    color: cs.primary,
-                    backgroundColor: cs.onSurface.withValues(alpha: .17),
-                    stopIndicatorRadius: 0,
-                    trackGap: 0,
-                  ),
+    return SizedBox(
+      height: 48,
+      child: Row(
+        children: [
+          for (final (i, level) in levels.indexed)
+            Expanded(
+              child: Semantics(
+                label: '$title, ${labels[i]}',
+                checked: answers.has(field, level),
+                inMutuallyExclusiveGroup: true,
+                child: GestureDetector(
+                  key: ValueKey('${field.name}-$level'),
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => choose(field, level),
+                  child: Center(child: selectionDot(answers.has(field, level))),
                 ),
-                Row(
-                  children: [
-                    for (final (i, level) in levels.indexed)
-                      Expanded(
-                        child: Semantics(
-                          label: '$title, ${labels[i]}',
-                          button: true,
-                          selected: i == selected,
-                          child: GestureDetector(
-                            key: ValueKey('${field.name}-$level'),
-                            behavior: HitTestBehavior.opaque,
-                            onTap: () => choose(field, level),
-                            child: Center(
-                              child: AnimatedContainer(
-                                duration: const Duration(milliseconds: 150),
-                                width: i == selected ? 20 : 10,
-                                height: i == selected ? 20 : 10,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: i <= selected
-                                      ? cs.primary
-                                      : Color.alphaBlend(
-                                          cs.onSurface.withValues(alpha: .3),
-                                          theme.cardColor,
-                                        ),
-                                  border: i == selected
-                                      ? Border.all(color: cs.primary, width: 5)
-                                      : null,
-                                ),
-                                child: i == selected
-                                    ? DecoratedBox(
-                                        decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          color: cs.onPrimary,
-                                        ),
-                                      )
-                                    : null,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-              ],
+              ),
             ),
-          ),
-        );
-      },
+        ],
+      ),
     );
   }
+
+  Widget selectionDot(bool selected) => Icon(
+    selected ? LucideIcons.circle_dot : LucideIcons.circle,
+    size: 18,
+    color: selected ? cs.primary : cs.outline,
+  );
 
   List<Widget> questions(int page) {
     switch (page) {

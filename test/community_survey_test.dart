@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -234,7 +235,7 @@ void main() {
                     builder: (_) => CommunitySurveyScreen(
                       optedIn: enabled,
                       submit: (a) async {
-                        expect(a.has(SurveyField.friends, 'very'), isTrue);
+                        expect(a.has(SurveyField.friends, 'important'), isTrue);
                         sends++;
                         return sends > 1;
                       },
@@ -270,11 +271,23 @@ void main() {
           expect(find.text('Weiter'), findsOneWidget);
           await tap(friends);
           expect(find.text('Überspringen'), findsOneWidget);
-          await tester.drag(
-            find.byKey(const ValueKey('friends-low')),
-            const Offset(140, 0),
-          );
+          final low = find.byKey(const ValueKey('friends-low'));
+          await tester.drag(low, const Offset(140, 0));
           await tester.pumpAndSettle();
+          expect(find.text('Überspringen'), findsOneWidget);
+          await tap(low);
+          await tap(friends);
+          expect(
+            find.descendant(of: low, matching: find.byIcon(LucideIcons.circle)),
+            findsOneWidget,
+          );
+          expect(
+            find.descendant(
+              of: friends,
+              matching: find.byIcon(LucideIcons.circle_dot),
+            ),
+            findsOneWidget,
+          );
           expect(find.text('Weiter'), findsOneWidget);
         }
         await tap(find.byKey(const ValueKey('survey-next')));
