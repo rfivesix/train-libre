@@ -35,7 +35,9 @@ class CuratedDiscoveryScreen extends StatefulWidget {
 class _CuratedDiscoveryScreenState extends State<CuratedDiscoveryScreen> {
   String _type = 'all';
   String _difficulty = 'all';
-  String _equipment = 'all';
+  final _equipment = <String>{};
+  int _weekly = 0;
+  late final Map<String, Set<String>> _setup;
   late final Future<Map<String, Exercise>> _exercises;
   Future<List<({String id, String name})>>? _equipmentNames;
   String? _language;
@@ -59,6 +61,7 @@ class _CuratedDiscoveryScreenState extends State<CuratedDiscoveryScreen> {
       _language = language;
       _equipmentNames = WorkoutLocalDataSource.instance.getPrimaryEquipment(
         language,
+        includeSetup: true,
       );
     }
   }
@@ -82,6 +85,7 @@ class _CuratedDiscoveryScreenState extends State<CuratedDiscoveryScreen> {
         .map((row) => row['uuid'])
         .whereType<String>()
         .toSet();
+    _setup = await WorkoutLocalDataSource.instance.setupEquipmentFor(ids);
     final result = <String, Exercise>{};
     for (final id in ids) {
       final exercise = await WorkoutLocalDataSource.instance.getExerciseByUuid(
@@ -117,6 +121,11 @@ class _CuratedDiscoveryScreenState extends State<CuratedDiscoveryScreen> {
                 exercises.values
                     .map((exercise) => exercise.primaryEquipment)
                     .whereType<String>()
+                    .followedBy(
+                      exerciseSnapshot.hasData
+                          ? _setup.values.expand((ids) => ids)
+                          : const <String>[],
+                    )
                     .where((id) => id.isNotEmpty)
                     .toSet()
                     .toList()
@@ -131,11 +140,23 @@ class _CuratedDiscoveryScreenState extends State<CuratedDiscoveryScreen> {
                   item.difficulty?.name != _difficulty) {
                 return false;
               }
-              if (_equipment != 'all') {
-                final equipment = _exerciseRows(item)
-                    .map((row) => exercises[row['uuid']]?.primaryEquipment)
-                    .whereType<String>();
-                if (!equipment.contains(_equipment)) return false;
+              if (_weekly != 0 &&
+                  item.type == 'plan' &&
+                  (item.payload.data['days'] as List).whereType<Map>().length !=
+                      _weekly) {
+                return false;
+              }
+              if (_equipment.isNotEmpty) {
+                for (final row in _exerciseRows(item)) {
+                  final id = row['uuid'];
+                  final primary = exercises[id]?.primaryEquipment;
+                  if (primary == null ||
+                      (primary != 'bodyweight' &&
+                          !_equipment.contains(primary)) ||
+                      !_equipment.containsAll(_setup[id] ?? const <String>{})) {
+                    return false;
+                  }
+                }
               }
               return true;
             }).toList();
@@ -221,27 +242,81 @@ class _CuratedDiscoveryScreenState extends State<CuratedDiscoveryScreen> {
                             setState(() => _difficulty = value),
                       ),
                       const SizedBox(width: DesignConstants.spacingS),
+                      ChoiceChip(
+                        label: Text(
+                          _equipment.isEmpty
+                              ? l10n.catalogFilterEquipment
+                              : '${l10n.catalogFilterEquipment} (${_equipment.length})',
+                        ),
+                        selected: _equipment.isNotEmpty,
+                        onSelected: (_) => showModalBottomSheet<void>(
+                          context: context,
+                          useSafeArea: true,
+                          builder: (_) => StatefulBuilder(
+                            builder: (context, refresh) {
+                              void toggle(String? id) {
+                                setState(() {
+                                  if (id == null) {
+                                    _equipment.clear();
+                                  } else if (!_equipment.add(id)) {
+                                    _equipment.remove(id);
+                                  }
+                                });
+                                refresh(() {});
+                              }
+
+                              return SafeArea(
+                                child: ListView(
+                                  shrinkWrap: true,
+                                  children: [
+                                    ListTile(
+                                      title: Text(l10n.catalogFilterEquipment),
+                                      trailing: IconButton(
+                                        icon: const Icon(LucideIcons.check),
+                                        onPressed: () => Navigator.pop(context),
+                                      ),
+                                    ),
+                                    CheckboxListTile(
+                                      value: _equipment.isEmpty,
+                                      title: Text(l10n.filterAll),
+                                      onChanged: (_) => toggle(null),
+                                    ),
+                                    for (final id in usedEquipment)
+                                      CheckboxListTile(
+                                        value: _equipment.contains(id),
+                                        title: Text(
+                                          equipmentLabels[id] ??
+                                              id.replaceAll('_', ' '),
+                                        ),
+                                        onChanged: (_) => toggle(id),
+                                      ),
+                                  ],
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: DesignConstants.spacingS),
                       PlatformAdaptiveChipDropdown<String>(
-                        selectedValue: _equipment,
-                        selectedLabel: _equipment == 'all'
-                            ? l10n.catalogFilterEquipment
-                            : null,
-                        isSelected: _equipment != 'all',
+                        selectedValue: '$_weekly',
+                        selectedLabel: _weekly == 0
+                            ? l10n.workoutsPerWeekLabel
+                            : '${l10n.workoutsPerWeekLabel}: $_weekly',
+                        isSelected: _weekly != 0,
                         items: [
                           PlatformAdaptivePopupMenuItem(
-                            value: 'all',
+                            value: '0',
                             label: l10n.filterAll,
                           ),
-                          for (final id in usedEquipment)
+                          for (var i = 1; i <= 7; i++)
                             PlatformAdaptivePopupMenuItem(
-                              value: id,
-                              label:
-                                  equipmentLabels[id] ??
-                                  id.replaceAll('_', ' '),
+                              value: '$i',
+                              label: '$i',
                             ),
                         ],
                         onSelected: (value) =>
-                            setState(() => _equipment = value),
+                            setState(() => _weekly = int.parse(value)),
                       ),
                     ],
                   ),
