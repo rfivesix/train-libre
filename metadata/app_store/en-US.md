@@ -59,11 +59,11 @@ OPEN SOURCE AND OPEN DATA:
 Train Libre uses the community catalogs Open Food Facts and OpenExerciseDB. The complete source code is public, so you can verify our privacy commitments for yourself.
 
 ## Release Notes (What's New / Release Notes in this version)
-Compare two metrics: Open Any-Chart in Statistics to see how sleep and activity change together. Shift one metric by a day to compare sleep with the following day’s activity.
+Any-Chart: Compare two metrics on one chart. For example, how active are you after a short night’s sleep?
 
-Weight goals: See your weight trend alongside your target line, check how far you are from your goal and revisit previous goals.
+Weight goals: See your weight trend and target line together. If you miss your target date, you can extend it right there.
 
-Clearer AI messages: If your provider is busy or can’t analyze a meal photo, the app now suggests what to try next.
+Dictate meals: Tap the microphone in the AI scanner to follow the live transcript and review it before analysis. The app now retries automatically after temporary Gemini errors.
 
 ## Support URL (Support Web Page URL)
 https://trainlibre.com/support

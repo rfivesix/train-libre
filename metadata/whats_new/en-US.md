@@ -8,11 +8,11 @@
 
 ## 1.8.1
 
-{chart_line} Compare two metrics: Open Any-Chart in Statistics to see how sleep and activity change together. Shift one metric by a day to compare sleep with the following day’s activity.
+{chart_line} Any-Chart: Compare two metrics on one chart. For example, how active are you after a short night’s sleep?
 
-{activity} Weight goals: See your weight trend alongside your target line, check how far you are from your goal and revisit previous goals.
+{activity} Weight goals: See your weight trend and target line together. If you miss your target date, you can extend it right there.
 
-{sparkles} Clearer AI messages: If your provider is busy or can’t analyze a meal photo, the app now suggests what to try next.
+{mic} Dictate meals: Tap the microphone in the AI scanner to follow the live transcript and review it before analysis. The app now retries automatically after temporary Gemini errors.
 
 ## 1.8.0
 

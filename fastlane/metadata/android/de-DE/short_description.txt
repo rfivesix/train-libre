@@ -1,1 +1,1 @@
-Open-Source Tracker für Training und Ernährung mit lokalen Daten.
+Open-Source Tracker für Training und Ernährung mit lokalen Daten

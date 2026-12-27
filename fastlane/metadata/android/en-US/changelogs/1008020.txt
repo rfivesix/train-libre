@@ -1,0 +1,5 @@
+Any-Chart: Compare two metrics on one chart. For example, how active are you after a short night’s sleep?
+
+Weight goals: See your weight trend and target line together. If you miss your target date, you can extend it right there.
+
+Dictate meals: Tap the microphone in the AI scanner to follow the live transcript and review it before analysis. The app now retries automatically after temporary Gemini errors.

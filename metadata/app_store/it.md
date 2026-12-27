@@ -59,11 +59,11 @@ OPEN SOURCE E DATI APERTI:
 Train Libre utilizza i cataloghi comunitari Open Food Facts e OpenExerciseDB. Il codice sorgente completo è pubblico, così puoi verificare direttamente i nostri impegni sulla privacy.
 
 ## Release Notes (What's New / Release Notes in this version)
-Confronta due parametri: In Statistiche, Any-Chart mostra sonno e attività nello stesso grafico. Sposta un parametro di un giorno per confrontare il sonno con l’attività del giorno successivo.
+Any-Chart: Confronta due valori in un grafico. Per esempio, quanto ti muovi dopo una notte di poco sonno?
 
-Obiettivi di peso: Confronta l’andamento del peso con la linea dell’obiettivo, verifica quanto manca e rivedi gli obiettivi precedenti.
+Obiettivi di peso: Vedi insieme la tendenza del peso e la linea dell’obiettivo. Se non raggiungi il traguardo in tempo, puoi prorogare la scadenza dalla stessa schermata.
 
-Messaggi IA più chiari: Se il servizio è sovraccarico o non può analizzare la foto di un pasto, l’app ti suggerisce cosa provare.
+Dettatura dei pasti: Tocca il microfono nello scanner IA per seguire il testo in tempo reale e rileggerlo prima dell’analisi. In caso di errori temporanei di Gemini, l’app riprova automaticamente.
 
 ## Support URL (Support Web Page URL)
 https://trainlibre.com/support

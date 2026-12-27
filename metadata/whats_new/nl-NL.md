@@ -8,11 +8,11 @@
 
 ## 1.8.1
 
-{chart_line} Vergelijk twee waarden: Met Any-Chart in Statistieken zie je slaap en activiteit in één grafiek. Verschuif één waarde een dag om je slaap te vergelijken met je activiteit op de volgende dag.
+{chart_line} Any-Chart: Vergelijk twee waarden in één grafiek. Hoe actief ben je bijvoorbeeld na een korte nacht?
 
-{activity} Gewichtsdoelen: Vergelijk je gewichtstrend met de doellijn, bekijk hoe ver je nog van je doel bent en kijk terug op eerdere doelen.
+{activity} Gewichtsdoelen: Je ziet je gewichtstrend en doellijn in één overzicht. Heb je je doel niet op tijd bereikt? Dan kun je de einddatum meteen verschuiven.
 
-{sparkles} Duidelijkere AI-meldingen: Als je aanbieder overbelast is of geen foto van een maaltijd kan analyseren, geeft de app aan wat je kunt proberen.
+{mic} Maaltijden dicteren: Tik op de microfoon in de AI-scanner om live mee te lezen en de tekst vóór de analyse te controleren. Bij tijdelijke fouten van Gemini probeert de app het automatisch opnieuw.
 
 ## 1.8.0
 

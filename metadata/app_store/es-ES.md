@@ -68,9 +68,9 @@ https://trainlibre.com
 https://trainlibre.com/privacy-policy/
 
 ## Release Notes (What's New / Release Notes in this version)
-Compara dos métricas: En Estadísticas, Any-Chart muestra el sueño y la actividad en un mismo gráfico. Desplaza una métrica un día para comparar tu sueño con la actividad del día siguiente.
+Any-Chart: Compara dos valores en un gráfico. Por ejemplo, ¿cuánto te mueves después de dormir poco?
 
-Objetivos de peso: Compara la tendencia de tu peso con la línea del objetivo, comprueba cuánto te falta y consulta tus objetivos anteriores.
+Objetivos de peso: Consulta tu tendencia y la línea del objetivo en la misma vista. Si no llegas a tiempo, puedes ampliar el plazo desde ahí.
 
-Mensajes de IA más claros: Si tu proveedor está saturado o no puede analizar la foto de una comida, la app te sugiere qué hacer.
+Dicta tus comidas: Toca el micrófono del escáner con IA para ver la transcripción en directo y revisarla antes del análisis. La app vuelve a intentarlo automáticamente si Gemini falla temporalmente.
 

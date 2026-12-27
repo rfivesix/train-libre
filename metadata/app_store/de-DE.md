@@ -59,11 +59,11 @@ OPEN SOURCE UND OFFENE DATEN:
 Train Libre nutzt die Community-Kataloge Open Food Facts und OpenExerciseDB. Der vollständige Quellcode ist öffentlich einsehbar – so kannst du unsere Datenschutzversprechen selbst überprüfen.
 
 ## Release Notes (What's New / Release Notes in this version)
-Zwei Werte vergleichen: Mit Any-Chart siehst du in der Statistik, wie sich Schlaf und Aktivität gemeinsam entwickeln. Verschiebe einen Wert um einen Tag, um deinen Schlaf mit der Aktivität am Folgetag zu vergleichen.
+Any-Chart: Vergleiche zwei Werte in einem Diagramm. Wie aktiv bist du zum Beispiel nach einer kurzen Nacht?
 
-Gewichtsziele: Vergleiche deinen Gewichtstrend mit der Ziellinie. Du siehst, wie viel dir noch bis zum Ziel fehlt, und kannst frühere Ziele nachschlagen.
+Gewichtsziele: Du siehst deinen Gewichtstrend und die Ziellinie auf einen Blick. Hast du dein Ziel noch nicht erreicht, kannst du die Frist direkt verlängern.
 
-Klarere KI-Hinweise: Ist dein Anbieter überlastet oder kann er kein Essensfoto auswerten, zeigt dir die App, was du als Nächstes versuchen kannst.
+Mahlzeiten diktieren: Tippe im KI-Scanner aufs Mikrofon und lies live mit. Vor der Analyse kannst du den Text prüfen. Bei vorübergehenden Gemini-Fehlern versucht es die App automatisch erneut.
 
 ## Support URL (Support Web Page URL)
 https://trainlibre.com/support

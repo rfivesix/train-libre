@@ -8,11 +8,11 @@
 
 ## 1.8.1
 
-{chart_line} Comparez deux indicateurs: Dans les statistiques, Any-Chart affiche le sommeil et l’activité sur un même graphique. Décalez un indicateur d’un jour pour comparer votre sommeil à votre activité du lendemain.
+{chart_line} Any-Chart: Comparez deux mesures sur un graphique. Par exemple, quel est votre niveau d’activité après une nuit courte ?
 
-{activity} Objectifs de poids: Comparez la tendance de votre poids à la ligne cible, vérifiez l’écart restant et retrouvez vos anciens objectifs.
+{activity} Objectifs de poids: Visualisez votre courbe de poids et votre ligne cible ensemble. Si vous manquez votre objectif, vous pouvez prolonger le délai sur place.
 
-{sparkles} Messages IA plus clairs: Si votre fournisseur est surchargé ou ne peut pas analyser la photo d’un repas, l’appli vous propose une autre solution.
+{mic} Dictée des repas: Touchez le micro du scanner IA pour suivre la transcription en direct et la relire avant l’analyse. En cas d’erreur temporaire de Gemini, l’app réessaie automatiquement.
 
 ## 1.8.0
 

@@ -259,7 +259,7 @@ The long-term vision, future modules, and planned features are maintained in the
 
 ## License
 
-The application is licensed under [GPL-3.0](LICENSE).
+Train Libre is licensed under the [GNU General Public License](LICENSE), version 3 or (at your option) any later version (`GPL-3.0-or-later`).
 
 The bundled exercise catalog is not. Exercise data comes from
 [OpenExerciseDB](https://github.com/rfivesix/OpenExerciseDB), licensed under

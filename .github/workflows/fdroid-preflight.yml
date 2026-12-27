@@ -1,0 +1,49 @@
+name: F-Droid unsigned Android preflight
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install pinned Flutter and Android tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk="$RUNNER_TEMP/flutter"
+          git init "$sdk"
+          git -C "$sdk" fetch --depth 1 https://github.com/flutter/flutter.git "$(cat tool/fdroid/flutter.version)"
+          git -C "$sdk" checkout --detach FETCH_HEAD
+          echo "$sdk/bin" >> "$GITHUB_PATH"
+          sdkmanager 'platforms;android-37.0' 'ndk;28.2.13676358'
+      - name: Compare two independent unsigned builds for each ABI
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Match the fdroiddata recipe, including native plugin source paths.
+          export PUB_CACHE=/tmp/train-libre-fdroid-source/.pub-cache
+          for pass in 1 2; do
+            FDROID_TEST_SURVEY=$((2 - pass)) FDROID_TEST_DATABASE=$((2 - pass)) \
+              tool/fdroid/build.sh HEAD | tee "$RUNNER_TEMP/build-$pass.log"
+            for abi in armeabi-v7a arm64-v8a x86_64; do
+              apk=$(sed -n "s|^APK: \(.*app-$abi-release.apk\)$|\1|p" "$RUNNER_TEMP/build-$pass.log")
+              test -s "$apk"
+              cp "$apk" "$RUNNER_TEMP/pass-$pass-$abi.apk"
+              sha256sum "$apk"
+              if [[ "$pass" == 2 ]]; then
+                cmp "$RUNNER_TEMP/pass-1-$abi.apk" "$RUNNER_TEMP/pass-2-$abi.apk"
+              fi
+            done
+          done
