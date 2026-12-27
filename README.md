@@ -7,6 +7,7 @@ the publishing configuration for GitHub Pages.
 The documentation content itself is deliberately split by audience in the
 repository's [`documentation/`](../documentation/README.md) directory:
 
+- [`documentation/user_guide/`](../documentation/user_guide/overview.md) walks users through common tasks, including [statistics](../documentation/user_guide/statistics.md) and [feedback and privacy](../documentation/user_guide/settings_and_privacy.md).
 - [`documentation/features/`](../documentation/features/overview.md) explains
   Train Libre's user-facing features, mathematical models, privacy boundaries,
   and their limitations.
@@ -14,7 +15,7 @@ repository's [`documentation/`](../documentation/README.md) directory:
   contributors and documents the app architecture, state and data flow,
   localization, and platform integrations.
 
-The public website should expose both areas under one documentation experience.
+The public website should expose all three areas under one documentation experience.
 The source folders above remain the canonical organisation of their content.
 
 ## Public documentation pages

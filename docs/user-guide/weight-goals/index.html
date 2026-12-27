@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' data: https:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests;">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -148,7 +148,7 @@
 <li><a href="../measurements/index.html" class="sidebar-link">Record body weight and other measurements</a></li>
 <li><a href="../statistics/index.html" class="sidebar-link">Read the Statistics hub</a></li>
 <li><a href="../training-statistics/index.html" class="sidebar-link">Read training statistics</a></li>
-<li><a href="../body-nutrition-statistics/index.html" class="sidebar-link">Read Body &amp; Nutrition statistics</a></li>
+<li><a href="../body-nutrition-statistics/index.html" class="sidebar-link">Compare weight and nutrition in Any-Chart</a></li>
 <li><a href="../health-data/index.html" class="sidebar-link">Connect health data</a></li>
 <li><a href="../widgets/index.html" class="sidebar-link">Use Train Libre widgets and quick actions</a></li>
 <li><a href="../live-activities/index.html" class="sidebar-link">Live Activities and workout updates</a></li>
@@ -194,7 +194,7 @@
 <li>In <strong>My Goals</strong>, review the <strong>Active Goal</strong> card. It shows current weight, baseline, target, progress, and any target date. If it says <strong>Waiting for measurement</strong>, add a weight in <a href="../measurements/index.html">Record body weight and other measurements</a>.</li>
 <li>Tap <strong>Goal Details</strong> to open the full dashboard and weight trend against the planned trajectory. Pull down to refresh after recording a measurement.</li>
 <li>Tap <strong>Adjust Goal</strong> to change the target weight, weekly rate, or date. Choose whether to keep the date or rate fixed; the other part of the plan recalculates. Tap <strong>Apply</strong>, then confirm <strong>Update plan?</strong> to save. The revised trajectory starts today and existing measurements remain in your history.</li>
-<li>When a review is available, open the <strong>Nutrition</strong> tab and tap <strong>View Review</strong> on the Weekly Review card. Review the weight trend and any suggested target changes. <strong>Apply targets</strong> applies an available nutrition recommendation; <strong>Keep goal</strong> keeps the current goal while updating daily targets when a recommendation is available. If there is not enough data, tap <strong>Continue logging</strong>.</li>
+<li>When a review is available, open the <strong>Nutrition</strong> tab and tap <strong>View Review</strong> on the Weekly Review card. Review the weight trend and any suggested target changes. <strong>Apply targets</strong> saves the targets shown in the review. <strong>Keep goal</strong> dismisses the review and leaves your current targets unchanged. If there is not enough data, tap <strong>Continue logging</strong>.</li>
 </ol>
 <p>Weekly reviews may also offer <strong>Adjust weekly rate</strong> or <strong>Change target date</strong>. These open <strong>Adjust Goal</strong>. Review logic and data requirements are described in <a href="../../features/adaptive-nutrition-goals/index.html">Adaptive Nutrition Goals</a>.</p>
 <p><strong>Daily Targets</strong> are separate: they are the calorie, nutrient, water, and step values used for daily progress. Managing a weight goal does not change them unless you apply a recommendation. See <a href="../daily-targets/index.html">Set daily targets</a>.</p>
@@ -204,7 +204,9 @@
 <li>Tap <strong>Retire goal</strong> and confirm. The goal is archived and no longer drives adaptive nutrition.</li>
 <li>To reactivate an archived goal, expand <strong>Goal History</strong>, open the goal, and tap <strong>Reactivate goal</strong>. Confirm <strong>Reactivate</strong>. Only one goal can be active at a time; reactivating one retires the other active goal.</li>
 </ol>
-<p>Train Libre shows <strong>Target reached</strong> when the target is met; it does not automatically retire the goal. Use <strong>Retire goal</strong> when you want to archive it. There is no separate pause or cancel control.</p>
+<h2 id="milestones-deadlines-and-results" class="doc-h2">Milestones, deadlines and results<a href="#milestones-deadlines-and-results" class="header-anchor" aria-label="Link to section">#</a></h2>
+<p>Weight goals have milestones at 25%, 50% and 75% progress. When you reach the target, review the weight chart, share the result as an image, or choose to maintain your weight or start a new goal. You can revisit results in <strong>Profile > My Goals</strong>.</p>
+<p>If the deadline passes before you reach the target, tap <strong>Extend goal</strong> on the goal card. Review the suggested date or pick a custom date and check the weekly rate it would require. Confirming the extension keeps your existing history.</p>
         </article>
 
         <nav class="docs-pager" aria-label="Documentation navigation">
@@ -218,6 +220,7 @@
 <li class="toc-item toc-item-l2"><a href="#create-a-goal">Create a goal</a></li>
 <li class="toc-item toc-item-l2"><a href="#follow-progress-and-adjust-the-plan">Follow progress and adjust the plan</a></li>
 <li class="toc-item toc-item-l2"><a href="#retire-or-reactivate-a-goal">Retire or reactivate a goal</a></li>
+<li class="toc-item toc-item-l2"><a href="#milestones-deadlines-and-results">Milestones, deadlines and results</a></li>
 </ul></div></aside>
     </div>
 

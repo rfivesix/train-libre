@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' data: https:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests;">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -148,7 +148,7 @@
 <li><a href="../../user-guide/measurements/index.html" class="sidebar-link">Record body weight and other measurements</a></li>
 <li><a href="../../user-guide/statistics/index.html" class="sidebar-link">Read the Statistics hub</a></li>
 <li><a href="../../user-guide/training-statistics/index.html" class="sidebar-link">Read training statistics</a></li>
-<li><a href="../../user-guide/body-nutrition-statistics/index.html" class="sidebar-link">Read Body &amp; Nutrition statistics</a></li>
+<li><a href="../../user-guide/body-nutrition-statistics/index.html" class="sidebar-link">Compare weight and nutrition in Any-Chart</a></li>
 <li><a href="../../user-guide/health-data/index.html" class="sidebar-link">Connect health data</a></li>
 <li><a href="../../user-guide/widgets/index.html" class="sidebar-link">Use Train Libre widgets and quick actions</a></li>
 <li><a href="../../user-guide/live-activities/index.html" class="sidebar-link">Live Activities and workout updates</a></li>
@@ -187,8 +187,8 @@
 <p>A review can still be created with sparse data, but it is marked as calibrating/insufficient. The review's basic data gate is at least three weight observations, at least four logged-intake days, and an available observed weight rate. Meeting that gate does not by itself authorize a nutrition adjustment: the review also evaluates trajectory status, difference from planned rate, whether logged intake differs from the current calorie target, and whether the required remaining rate passes the app's safety bound. The review may recommend keeping targets, collecting more data, changing the goal trajectory, or adjusting nutrition targets. These thresholds are product rules, not clinical standards.</p>
 <p>The recommendation's data-basis bar is separate from this seven-day review gate. It summarizes the adaptive estimate using a 14-day window, weight and intake records, estimated uncertainty, and whether the filter is still stabilizing. It does not show the percentage of intake days logged: 14 of 14 intake days alone do not guarantee a full bar. See <a href="../bayesian-tdee-estimator/index.html">Bayesian TDEE Estimate and Adaptive Calorie Target</a> for the categories and their limits.</p>
 <h2 id="applying-recommendations" class="doc-h2">Applying recommendations<a href="#applying-recommendations" class="header-anchor" aria-label="Link to section">#</a></h2>
-<p>Generating a review does not automatically change active targets. The review screen's explicit apply action recalculates the current adaptive recommendation and applies its calorie and macro targets. If the goal is behind schedule or its target date needs review, the action can also propose a revised pace/date; a changed target date requires confirmation before it is saved.</p>
-<p>The screen's “keep current” action is not a promise to leave calorie and macro targets unchanged: its current implementation recalculates and applies the latest recommendation, then dismisses the review. The separate “continue logging” action defers a review without applying targets. From the review, users can also edit the goal plan; saving that edit triggers a recommendation recalculation and application.</p>
+<p>Generating a review does not automatically change active targets. <strong>Apply targets</strong> uses the calorie and macro targets saved with the displayed review. If the goal is behind schedule or its target date needs review, the action can also propose a revised pace/date; a changed target date requires confirmation before it is saved.</p>
+<p><strong>Keep goal</strong> dismisses the review and preserves the current calorie and macro targets. <strong>Continue logging</strong> defers a review without applying targets. Editing and saving the goal plan is a separate action that triggers a recommendation recalculation and application.</p>
 <h2 id="reminders-and-stored-state" class="doc-h2">Reminders and stored state<a href="#reminders-and-stored-state" class="header-anchor" aria-label="Link to section">#</a></h2>
 <p>Review records, goal records, and their status/history are stored in the local database. The adaptive recommendation snapshot and settings are stored separately in local preferences. Weekly review reminders are local notifications controlled by Settings (enabled by default); a due review is marked as notified after that synchronization pass even if reminders are disabled or notification permission is unavailable, so enabling them later affects future reviews.</p>
 <h2 id="privacy-and-scope" class="doc-h2">Privacy and scope<a href="#privacy-and-scope" class="header-anchor" aria-label="Link to section">#</a></h2>

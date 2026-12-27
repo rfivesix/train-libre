@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' data: https:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests;">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -148,7 +148,7 @@
 <li><a href="../../user-guide/measurements/index.html" class="sidebar-link">Record body weight and other measurements</a></li>
 <li><a href="../../user-guide/statistics/index.html" class="sidebar-link">Read the Statistics hub</a></li>
 <li><a href="../../user-guide/training-statistics/index.html" class="sidebar-link">Read training statistics</a></li>
-<li><a href="../../user-guide/body-nutrition-statistics/index.html" class="sidebar-link">Read Body &amp; Nutrition statistics</a></li>
+<li><a href="../../user-guide/body-nutrition-statistics/index.html" class="sidebar-link">Compare weight and nutrition in Any-Chart</a></li>
 <li><a href="../../user-guide/health-data/index.html" class="sidebar-link">Connect health data</a></li>
 <li><a href="../../user-guide/widgets/index.html" class="sidebar-link">Use Train Libre widgets and quick actions</a></li>
 <li><a href="../../user-guide/live-activities/index.html" class="sidebar-link">Live Activities and workout updates</a></li>
@@ -197,6 +197,10 @@
 <h2 id="async-ui-work" class="doc-h2">Async UI work<a href="#async-ui-work" class="header-anchor" aria-label="Link to section">#</a></h2>
 <p>Use explicit loading/error/result state for operations that outlive a synchronous frame. A boolean guard can prevent duplicate submissions when the UI disables a control while work is active, but it is not itself cancellation and does not prevent stale results from replacing newer input. Search screens should invalidate or identify requests when queries change; cancellation support depends on the underlying operation.</p>
 <p>When implementing an async callback, consider: whether the widget/view model may have been disposed before completion; whether a newer request supersedes it; whether errors reach user-visible state; and whether platform calls can be interrupted. Check <code>mounted</code> before widget context/state updates after an await, and use a request generation/token when ordering matters.</p>
+<h2 id="startup-prompts-and-ios-ratings" class="doc-h2">Startup prompts and iOS ratings<a href="#startup-prompts-and-ios-ratings" class="header-anchor" aria-label="Link to section">#</a></h2>
+<p>On cold start, <code>MainScreen._runStartupPrompts</code> handles consent after restore, the tour, release announcements, the AI introduction, the roadmap invitation and the telemetry follow-up before scheduling a rating request. A return from the background uses the resume path. A transient inactive state alone does not count as a new opening.</p>
+<p><code>LiveWorkoutViewModel</code> and <code>DiaryLocalDataSource</code> call <code>AppReviewService.record</code> after saving an activity. The first pending trigger and timestamp are stored in <code>store_review_pending_activity</code>. The service checks that the activity predates the opening. After four seconds the main tab must still be current and available. A successful native call clears the pending activity and records the opening time in <code>store_review_last_request_ms</code>. Another request requires a new activity and 30 elapsed days. A failed call keeps the activity for a later opening.</p>
+<p>The <code>trainlibre.app/review</code> channel returns whether the app called StoreKit. Apple provides no callback for display or submission. <a href="https://developer.apple.com/documentation/storekit/skstorereviewcontroller/requestreview%28in%3A%29" target="_blank" rel="noopener noreferrer">Apple’s testing guidance <span class="ext-icon">↗</span></a> explains why TestFlight suppresses the prompt. Use a development build for UI checks and <code>test/services/app_review_service_test.dart</code> for scheduling tests. See <a href="../../user-guide/settings-and-privacy/index.html">feedback and privacy settings</a> for the separate roadmap survey and diagnostic reports.</p>
 <h2 id="where-to-trace-behavior" class="doc-h2">Where to trace behavior<a href="#where-to-trace-behavior" class="header-anchor" aria-label="Link to section">#</a></h2>
 <ul class="doc-list">
 <li>Feature-specific repositories and data sources: <code>lib/features/*/data/</code>.</li>
@@ -220,6 +224,7 @@
 <li class="toc-item toc-item-l2"><a href="#diary-reminders-and-local-reset">Diary reminders and local reset</a></li>
 <li class="toc-item toc-item-l2"><a href="#subscription-and-widget-lifetimes">Subscription and widget lifetimes</a></li>
 <li class="toc-item toc-item-l2"><a href="#async-ui-work">Async UI work</a></li>
+<li class="toc-item toc-item-l2"><a href="#startup-prompts-and-ios-ratings">Startup prompts and iOS ratings</a></li>
 <li class="toc-item toc-item-l2"><a href="#where-to-trace-behavior">Where to trace behavior</a></li>
 </ul></div></aside>
     </div>
