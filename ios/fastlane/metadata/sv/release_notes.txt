@@ -1,5 +1,5 @@
-Jämför två mätvärden: Med Any-Chart i statistiken ser du sömn och aktivitet i samma diagram. Förskjut ett värde en dag för att jämföra sömnen med nästa dags aktivitet.
+Any-Chart: Jämför två värden i samma diagram. Hur aktiv är du till exempel efter en natt med lite sömn?
 
-Viktmål: Jämför din vikttrend med mållinjen, se hur långt du har kvar och gå tillbaka till tidigare mål.
+Viktmål: Se din vikttrend och mållinjen i samma vy. Om du inte når målet i tid kan du flytta fram datumet direkt.
 
-Tydligare AI-meddelanden: Om din leverantör är överbelastad eller inte kan analysera en måltidsbild föreslår appen vad du kan göra.
+Diktera måltider: Tryck på mikrofonen i AI-skannern för att följa texten i realtid och granska den före analysen. Vid tillfälliga fel i Gemini försöker appen automatiskt igen.
