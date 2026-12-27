@@ -1,5 +1,7 @@
 import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:train_libre/features/exercise_catalog/presentation/exercise_catalog_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:train_libre/features/workout/domain/models/workout_log.dart';
@@ -57,6 +59,41 @@ Widget _host(_Session session, _Observer observer, {bool show = true}) {
 }
 
 void main() {
+  testWidgets('catalog opened from a workout only shows a running rest', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final session = _Session();
+    await tester.pumpWidget(
+      ChangeNotifierProvider<LiveWorkoutViewModel>.value(
+        value: session,
+        child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: ExerciseCatalogScreen(
+            isSelectionMode: true,
+            fromLiveWorkout: true,
+          ),
+        ),
+      ),
+    );
+    final shortcut = find.descendant(
+      of: find.byType(GlobalAppBar),
+      matching: find.byIcon(LucideIcons.dumbbell),
+    );
+    expect(shortcut, findsNothing);
+    session.targetRestEndTime = DateTime.now().add(const Duration(seconds: 45));
+    session.tick();
+    await tester.pump();
+    expect(shortcut, findsOneWidget);
+    session.targetRestEndTime = DateTime.now().subtract(
+      const Duration(seconds: 1),
+    );
+    session.tick();
+    await tester.pump();
+    expect(shortcut, findsNothing);
+  });
+
   test(
     'rest deadline controls countdown and overtime until cleared or superseded',
     () {

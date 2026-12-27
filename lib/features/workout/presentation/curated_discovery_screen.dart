@@ -35,7 +35,8 @@ class CuratedDiscoveryScreen extends StatefulWidget {
 class _CuratedDiscoveryScreenState extends State<CuratedDiscoveryScreen> {
   String _type = 'all';
   String _difficulty = 'all';
-  final _equipment = <String>{};
+  // Null means all available. An empty set explicitly selects nothing.
+  Set<String>? _equipment;
   int _weekly = 0;
   late final Map<String, Set<String>> _setup;
   late final Future<Map<String, Exercise>> _exercises;
@@ -134,6 +135,7 @@ class _CuratedDiscoveryScreenState extends State<CuratedDiscoveryScreen> {
                       equipmentLabels[b] ?? b,
                     ),
                   );
+            final equipment = _equipment;
             final visible = CuratedLibrary.templates.where((item) {
               if (_type != 'all' && item.type != _type) return false;
               if (_difficulty != 'all' &&
@@ -146,14 +148,14 @@ class _CuratedDiscoveryScreenState extends State<CuratedDiscoveryScreen> {
                       _weekly) {
                 return false;
               }
-              if (_equipment.isNotEmpty) {
+              if (equipment != null) {
+                if (equipment.isEmpty) return false;
                 for (final row in _exerciseRows(item)) {
                   final id = row['uuid'];
                   final primary = exercises[id]?.primaryEquipment;
                   if (primary == null ||
-                      (primary != 'bodyweight' &&
-                          !_equipment.contains(primary)) ||
-                      !_equipment.containsAll(_setup[id] ?? const <String>{})) {
+                      !equipment.contains(primary) ||
+                      !equipment.containsAll(_setup[id] ?? const <String>{})) {
                     return false;
                   }
                 }
@@ -242,60 +244,41 @@ class _CuratedDiscoveryScreenState extends State<CuratedDiscoveryScreen> {
                             setState(() => _difficulty = value),
                       ),
                       const SizedBox(width: DesignConstants.spacingS),
-                      ChoiceChip(
-                        label: Text(
-                          _equipment.isEmpty
-                              ? l10n.catalogFilterEquipment
-                              : '${l10n.catalogFilterEquipment} (${_equipment.length})',
-                        ),
-                        selected: _equipment.isNotEmpty,
-                        onSelected: (_) => showModalBottomSheet<void>(
-                          context: context,
-                          useSafeArea: true,
-                          builder: (_) => StatefulBuilder(
-                            builder: (context, refresh) {
-                              void toggle(String? id) {
-                                setState(() {
-                                  if (id == null) {
-                                    _equipment.clear();
-                                  } else if (!_equipment.add(id)) {
-                                    _equipment.remove(id);
-                                  }
-                                });
-                                refresh(() {});
-                              }
-
-                              return SafeArea(
-                                child: ListView(
-                                  shrinkWrap: true,
-                                  children: [
-                                    ListTile(
-                                      title: Text(l10n.catalogFilterEquipment),
-                                      trailing: IconButton(
-                                        icon: const Icon(LucideIcons.check),
-                                        onPressed: () => Navigator.pop(context),
-                                      ),
-                                    ),
-                                    CheckboxListTile(
-                                      value: _equipment.isEmpty,
-                                      title: Text(l10n.filterAll),
-                                      onChanged: (_) => toggle(null),
-                                    ),
-                                    for (final id in usedEquipment)
-                                      CheckboxListTile(
-                                        value: _equipment.contains(id),
-                                        title: Text(
-                                          equipmentLabels[id] ??
-                                              id.replaceAll('_', ' '),
-                                        ),
-                                        onChanged: (_) => toggle(id),
-                                      ),
-                                  ],
-                                ),
-                              );
-                            },
+                      PlatformAdaptiveChipDropdown<String>(
+                        selectedValue: 'all',
+                        selectedValues: equipment ?? {'all', ...usedEquipment},
+                        selectedLabel: equipment == null
+                            ? l10n.catalogFilterEquipment
+                            : '${l10n.catalogFilterEquipment} (${equipment.length})',
+                        isSelected: equipment != null,
+                        enabled: usedEquipment.isNotEmpty,
+                        autoAdjustToScreen: true,
+                        menuWidth: 260,
+                        items: [
+                          PlatformAdaptivePopupMenuItem(
+                            value: 'all',
+                            label: l10n.filterAll,
                           ),
-                        ),
+                          for (final id in usedEquipment)
+                            PlatformAdaptivePopupMenuItem(
+                              value: id,
+                              label:
+                                  equipmentLabels[id] ??
+                                  id.replaceAll('_', ' '),
+                              showDividerAbove: id == usedEquipment.first,
+                            ),
+                        ],
+                        onSelected: (id) => setState(() {
+                          if (id == 'all') {
+                            _equipment = equipment == null ? <String>{} : null;
+                            return;
+                          }
+                          final next = (equipment ?? usedEquipment).toSet();
+                          if (!next.remove(id)) next.add(id);
+                          _equipment = next.length == usedEquipment.length
+                              ? null
+                              : next;
+                        }),
                       ),
                       const SizedBox(width: DesignConstants.spacingS),
                       PlatformAdaptiveChipDropdown<String>(

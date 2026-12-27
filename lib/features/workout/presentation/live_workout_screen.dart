@@ -863,8 +863,10 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
         sourceBorderRadius: 28.0,
         sourceBuilder: sourceBuilder,
         onSourceVisibilityChanged: onSourceVisibilityChanged,
-        builder: (context) =>
-            const ExerciseCatalogScreen(isSelectionMode: true),
+        builder: (context) => const ExerciseCatalogScreen(
+          isSelectionMode: true,
+          fromLiveWorkout: true,
+        ),
       ),
     );
 
