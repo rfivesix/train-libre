@@ -20,7 +20,11 @@ This roadmap shows current priorities. The order may change as we learn from use
 
 * **External activities and cardio import** — Bring runs, rides, swims, and other activities from Apple Health and Health Connect into the diary. Show available metrics such as distance, duration, and heart rate, skip duplicates, and keep calorie estimates separate from adaptive nutrition targets. [Issue #712](https://github.com/rfivesix/train-libre/issues/712)
 * **Flexible calorie and macro targets** — Set different targets for training and rest days. Distribute a weekly calorie budget across the active training plan, including optional higher-calorie or high-carb days, while keeping adaptive goal adjustments.
-* **Smart import** — Turn web pages, screenshots, photos, and PDFs into editable recipes, routines, or training plans. Use the existing AI assistant with your own API key, match ingredients and exercises against local catalogs, and review the draft before saving.
+* **Training plan review** — Evaluate custom plans and templates locally using deterministic rules. Show weekly set volume and training frequency by muscle group, explain how indirect work counts, and suggest specific edits for custom plans.
+* **Gym profiles** — Save machines, weights, and increments for each gym or home setup. Suggest exercises that fit the selected location. Optionally publish a gym’s equipment list so others can reuse and update it together.
+* **Intermittent fasting** — Choose a fasting and eating schedule such as 12:12, 16:8, or 18:6, or set custom windows. Show the current phase, remaining time, and next transition.
+* **Progress photos** — Keep photos locally by default. Use front, side, and back pose guides and compare the same view across dates.
+* **Smart import** — Import recipes from links and combine text, links, PDFs, and multiple photos or screenshots in one editable recipe, routine, or training plan draft. Use the existing AI assistant with your own API key, match ingredients and exercises against local catalogs, and review the draft before saving.
 
 ## Long-term
 
@@ -29,7 +33,7 @@ This roadmap shows current priorities. The order may change as we learn from use
 * **Advanced training progression** — Choose progression rules per exercise, use rep ranges to guide weight increases, and spot plateaus. Use training volume and reps in reserve (RIR) to suggest lighter weeks and plan training cycles.
 * **Adaptive training plans** — Adjust upcoming sessions to reflect progress, missed workouts, available time, and equipment. Preview changes before applying them to the plan.
 * **Advanced recovery estimates** — Learn on the device how sleep, recent training load, and nutrition relate to each user's performance over time. Show how much personal history supports each estimate.
-* **Exercise illustrations and animations** — Show starting positions, movement paths, and common mistakes throughout the exercise catalog. This depends on AI-assisted 3D modeling and animation in Blender becoming affordable enough to generate the full library. Review each movement for accuracy before publication.
+* **Exercise illustrations and animations** — Use animated 3D models to show starting positions, movement paths, and common mistakes. Switch viewpoints during playback and optionally show cues for each movement phase. This depends on AI-assisted 3D modeling and animation in Blender becoming affordable enough to generate the full library. Review each movement for accuracy before publication.
 
 ### Self-hosting, sharing, and larger screens
 
@@ -46,8 +50,8 @@ These ideas are open for discussion. They have no scheduled release.
 ### Training and equipment
 
 * **Gym equipment recognition** — Identify a machine from a photo, compare the suggested exercise with a catalog illustration, and confirm the match before logging sets.
-* **Home gym mode** — Filter exercises and training plans by the equipment available at home.
-* **Gym profiles** — Save machines, available weights, and weight increments separately for each gym.
+* **Swap training days** — Exchange two days, including rest days, for this week only or for all future weeks.
+* **Vacation mode** — Pause training reminders and weekly targets for a date range and resume automatically afterward.
 * **Workout time optimizer** — Fit a session into a selected time limit by suggesting which exercises or sets to prioritize.
 * **Travel mode** — Adapt an existing routine for a hotel gym, resistance bands, or bodyweight training.
 * **Strength benchmarks** — Explore optional per-exercise percentiles using a documented reference population. Show who is included in each comparison and distinguish recorded lifts from estimated one-rep maxima. Only compare equivalent exercises and equipment.
@@ -55,6 +59,8 @@ These ideas are open for discussion. They have no scheduled release.
 
 ### Nutrition and personal health
 
+* **Copy from yesterday** — Choose individual meals or the whole day and preview calories and macros before adding them.
+* **Estimate readiness** — Show how many food logs and weigh-ins are still needed for an estimate. Explore a shorter explanation of how the result was calculated.
 * **Fitness recipe library** — Browse curated offline recipes by protein, calories, dietary preferences, and preparation time. Save editable copies with ingredients linked to the local food catalog.
 * **Meal planning and shopping lists** — Plan meals for the week, combine ingredient quantities into a shopping list, and compare planned meals with diary entries.
 * **Supplement inventory** — Estimate remaining supplies from logged doses and offer optional reminders to restock.
@@ -63,6 +69,8 @@ These ideas are open for discussion. They have no scheduled release.
 
 ### Personalization
 
+* **Widget guide** — Preview available widgets and explain how to add them on the current device.
+* **Optional first steps** — Explore a short checklist that shows progress through the first few actions.
 * **Train Libre Wrapped** — Create a personal year in review with highlights and individually shareable cards.
 * **Seasonal events** — Add subtle, optional visual changes for occasions such as Easter, Halloween, and Christmas.
 
