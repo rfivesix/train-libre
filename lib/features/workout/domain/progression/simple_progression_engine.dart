@@ -34,6 +34,9 @@ class SimpleProgressionEngine {
     num? previousRir,
     double? bodyweightKg,
   }) {
+    if (_unloaded(mode, previousLoadKg)) {
+      return _repOnly(previousReps, target);
+    }
     if (previousLoadKg == null && mode != LoadMode.bodyweight) {
       return _absent(ProgressionReason.noHistory);
     }
@@ -42,15 +45,6 @@ class SimpleProgressionEngine {
         outcome: ProgressionOutcome.hold,
         targetWeight: previousLoadKg,
         reason: ProgressionReason.noRepRange,
-        algorithmVersion: algorithmVersion,
-      );
-    }
-
-    if (mode == LoadMode.bodyweight) {
-      return ProgressionSuggestion(
-        outcome: ProgressionOutcome.hold,
-        targetReps: _nextReps(previousReps, target),
-        reason: ProgressionReason.bodyweightReps,
         algorithmVersion: algorithmVersion,
       );
     }
@@ -146,20 +140,14 @@ class SimpleProgressionEngine {
     num? previousRir,
     double? bodyweightKg,
   }) {
+    if (_unloaded(mode, previousLoggedLoadKg) && (testLoggedLoadKg ?? 0) == 0) {
+      return _repOnly(previousReps, target);
+    }
     if (target == null) {
       return ProgressionSuggestion(
         outcome: ProgressionOutcome.hold,
         targetWeight: testLoggedLoadKg ?? previousLoggedLoadKg,
         reason: ProgressionReason.noRepRange,
-        algorithmVersion: algorithmVersion,
-      );
-    }
-
-    if (mode == LoadMode.bodyweight) {
-      return ProgressionSuggestion(
-        outcome: ProgressionOutcome.hold,
-        targetReps: _nextReps(previousReps, target),
-        reason: ProgressionReason.bodyweightReps,
         algorithmVersion: algorithmVersion,
       );
     }
@@ -343,6 +331,23 @@ class SimpleProgressionEngine {
     reason: reason,
     algorithmVersion: algorithmVersion,
   );
+
+  static bool _unloaded(LoadMode mode, double? load) =>
+      mode == LoadMode.bodyweight ||
+      (mode == LoadMode.weightedBodyweight && (load ?? 0) == 0);
+
+  static ProgressionSuggestion _repOnly(int? reps, RepRange? target) {
+    // Without a prescribed range, retain the last real count as the baseline.
+    if (target == null && (reps == null || reps <= 0)) {
+      return _absent(ProgressionReason.noHistory);
+    }
+    return ProgressionSuggestion(
+      outcome: ProgressionOutcome.hold,
+      targetReps: target == null ? reps : _nextReps(reps, target),
+      reason: ProgressionReason.bodyweightReps,
+      algorithmVersion: algorithmVersion,
+    );
+  }
 
   static int _nextReps(int? previousReps, RepRange target) {
     if (previousReps == null || previousReps < target.min) return target.min;

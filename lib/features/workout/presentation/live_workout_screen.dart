@@ -111,6 +111,7 @@ class LiveWorkoutScreen extends StatefulWidget {
 class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
     with TickerProviderStateMixin, WidgetsBindingObserver {
   bool _canPop = false;
+  final _expandedWeights = <int>{};
   bool _isDragging = false;
   bool _isDragActive = false;
   double _dynamicHeadroom = 0.0;
@@ -1091,11 +1092,11 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
   }
 
   // --- HEADER HELPER ---
-  Widget _buildHeaderRow(RoutineExercise re, AppLocalizations l10n) {
-    // Follows the same mask as the input fields below it. It used to branch on
-    // a cardio flag alone, so a timed exercise got a column headed "Reps" over
-    // a duration picker.
-    final mask = ExerciseLogMask.forExercise(re.exercise);
+  Widget _buildHeaderRow(
+    ExerciseLogMask mask,
+    AppLocalizations l10n,
+    bool hideAddedWeight,
+  ) {
     final unitService = context.read<UnitService>();
 
     final primary = LogMaskLabels.primaryHeader(mask, l10n, unitService);
@@ -1132,10 +1133,11 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
             ),
           ),
           _buildHeader(l10n.lastTimeLabel, flex: flex.lastTime),
-          if (primary != null)
-            _buildHeader(primary, flex: flex.primary)
-          else
-            Expanded(flex: flex.primary, child: const SizedBox.shrink()),
+          if (!hideAddedWeight)
+            if (primary != null)
+              _buildHeader(primary, flex: flex.primary)
+            else
+              Expanded(flex: flex.primary, child: const SizedBox.shrink()),
           if (secondary != null)
             _buildHeader(secondary, flex: flex.secondary)
           else
@@ -1493,6 +1495,28 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
                                 itemCount: exercises.length,
                                 itemBuilder: (context, index) {
                                   final routineExercise = exercises[index];
+                                  final mask =
+                                      ExerciseLogMask.forExercise(
+                                        routineExercise.exercise,
+                                      ).withSnapshotMode(
+                                        routineExercise
+                                            .progression
+                                            .loadMode
+                                            ?.name,
+                                      );
+                                  final blockId = routineExercise.id ?? index;
+                                  final optional =
+                                      mask.primary == LogField.addedWeight;
+                                  final expanded = _expandedWeights.contains(
+                                    blockId,
+                                  );
+                                  bool hasLoad(Map<int, SetLog> logs) =>
+                                      routineExercise.setTemplates.any(
+                                        (t) =>
+                                            (logs[t.id]?.weightKg ?? 0) > 0 ||
+                                            (t.targetWeight ?? 0) > 0,
+                                      );
+
                                   final showE1rmSummary = !_isCardio(
                                     routineExercise,
                                   );
@@ -1561,14 +1585,52 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
                                                       if (!_isDragging)
                                                         Selector<
                                                           LiveWorkoutViewModel,
-                                                          int?
+                                                          ({
+                                                            int? pause,
+                                                            bool locked,
+                                                          })
                                                         >(
-                                                          selector: (_, vm) =>
-                                                              vm.pauseTimes[routineExercise
-                                                                  .id],
-                                                          builder: (context, pauseSeconds, _) => LiveWorkoutExerciseDetails(
+                                                          selector: (_, vm) => (
+                                                            pause:
+                                                                vm.pauseTimes[routineExercise
+                                                                    .id],
+                                                            locked:
+                                                                optional &&
+                                                                hasLoad(
+                                                                  vm.setLogs,
+                                                                ),
+                                                          ),
+                                                          builder: (context, controls, _) => LiveWorkoutExerciseDetails(
+                                                            weightToggle:
+                                                                optional &&
+                                                                    !controls
+                                                                        .locked
+                                                                ? (
+                                                                    unit: context
+                                                                        .read<
+                                                                          UnitService
+                                                                        >()
+                                                                        .suffixFor(
+                                                                          UnitDimension
+                                                                              .weight,
+                                                                        ),
+                                                                    expanded:
+                                                                        expanded,
+                                                                    toggle: () => setState(() {
+                                                                      if (expanded) {
+                                                                        _expandedWeights.remove(
+                                                                          blockId,
+                                                                        );
+                                                                      } else {
+                                                                        _expandedWeights.add(
+                                                                          blockId,
+                                                                        );
+                                                                      }
+                                                                    }),
+                                                                  )
+                                                                : null,
                                                             pauseSeconds:
-                                                                pauseSeconds,
+                                                                controls.pause,
                                                             notes: manager
                                                                 .workoutNotesFor(
                                                                   routineExercise,
@@ -1698,6 +1760,12 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
                                                                       builder: (context, selection, child) {
                                                                         final exerciseSetLogs =
                                                                             selection;
+                                                                        final hideAddedWeight =
+                                                                            optional &&
+                                                                            !expanded &&
+                                                                            !hasLoad(
+                                                                              exerciseSetLogs,
+                                                                            );
                                                                         return AnimatedSize(
                                                                           duration: const Duration(
                                                                             milliseconds:
@@ -1713,8 +1781,9 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
                                                                             children: [
                                                                               // FIX: Insert header row dynamically.
                                                                               _buildHeaderRow(
-                                                                                routineExercise,
+                                                                                mask,
                                                                                 l10n,
+                                                                                hideAddedWeight,
                                                                               ),
 
                                                                               // Set Rows
@@ -1749,7 +1818,8 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
                                                                                     currentSetTypes: currentSetTypes,
                                                                                     template: template,
                                                                                     manager: manager,
-                                                                                    mask: ExerciseLogMask.forExercise(routineExercise.exercise),
+                                                                                    mask: mask,
+                                                                                    hideAddedWeight: hideAddedWeight,
                                                                                     bodyweightKg: manager.bodyweightKg,
                                                                                   );
                                                                                 },
@@ -1812,81 +1882,90 @@ class _LiveWorkoutScreenState extends State<LiveWorkoutScreen>
                               mainAxisAlignment: MainAxisAlignment.end,
                               children: [
                                 HiddenWhileKeyboardVisible(
-                                  child: Selector<
-                                    LiveWorkoutViewModel,
-                                    ({
-                                      int? activeTimerId,
-                                      int setTimerElapsed,
-                                      int remainingRest,
-                                      bool showRestDone,
-                                    })
-                                  >(
-                                    selector: (_, vm) {
-                                      final activeTimerId = vm.activeSetTimerId;
-                                      return (
-                                        activeTimerId: activeTimerId,
-                                        setTimerElapsed: activeTimerId != null
-                                            ? vm.setTimerElapsedSeconds(
-                                                activeTimerId,
-                                              )
-                                            : 0,
-                                        remainingRest: vm.remainingRestSeconds,
-                                        showRestDone: vm.showRestDone,
-                                      );
-                                    },
-                                    builder: (context, state, _) {
-                                      final activeTimerId = state.activeTimerId;
-                                      final isRestRunning =
-                                          state.remainingRest > 0;
-                                      final showRest =
-                                          isRestRunning || state.showRestDone;
-                                      return AnimatedSize(
-                                        duration: const Duration(
-                                          milliseconds: 320,
-                                        ),
-                                        curve: Curves.easeInOutCubic,
-                                        alignment: Alignment.bottomCenter,
-                                        child: Column(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            if (activeTimerId != null)
-                                              LiveWorkoutRestBar(
-                                                key: const ValueKey(
-                                                  'live_set_timer_bar',
-                                                ),
-                                                isRunning: true,
-                                                isDoneBanner: false,
-                                                remainingRestSeconds:
-                                                    state.setTimerElapsed,
-                                                onAdjustRestTime:
-                                                    manager.adjustSetTimer,
-                                                onCancelRest: () =>
-                                                    manager.stopSetTimer(
-                                                      activeTimerId,
+                                  child:
+                                      Selector<
+                                        LiveWorkoutViewModel,
+                                        ({
+                                          int? activeTimerId,
+                                          int setTimerElapsed,
+                                          int remainingRest,
+                                          bool showRestDone,
+                                        })
+                                      >(
+                                        selector: (_, vm) {
+                                          final activeTimerId =
+                                              vm.activeSetTimerId;
+                                          return (
+                                            activeTimerId: activeTimerId,
+                                            setTimerElapsed:
+                                                activeTimerId != null
+                                                ? vm.setTimerElapsedSeconds(
+                                                    activeTimerId,
+                                                  )
+                                                : 0,
+                                            remainingRest:
+                                                vm.remainingRestSeconds,
+                                            showRestDone: vm.showRestDone,
+                                          );
+                                        },
+                                        builder: (context, state, _) {
+                                          final activeTimerId =
+                                              state.activeTimerId;
+                                          final isRestRunning =
+                                              state.remainingRest > 0;
+                                          final showRest =
+                                              isRestRunning ||
+                                              state.showRestDone;
+                                          return AnimatedSize(
+                                            duration: const Duration(
+                                              milliseconds: 320,
+                                            ),
+                                            curve: Curves.easeInOutCubic,
+                                            alignment: Alignment.bottomCenter,
+                                            child: Column(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                if (activeTimerId != null)
+                                                  LiveWorkoutRestBar(
+                                                    key: const ValueKey(
+                                                      'live_set_timer_bar',
                                                     ),
-                                                actionLabel: l10n.setTimerStop,
-                                                actionIcon: Icons.stop_rounded,
-                                                formatAsStopwatch: true,
-                                              ),
-                                            if (showRest)
-                                              LiveWorkoutRestBar(
-                                                key: const ValueKey(
-                                                  'live_rest_timer_bar',
-                                                ),
-                                                isRunning: isRestRunning,
-                                                isDoneBanner: !isRestRunning,
-                                                remainingRestSeconds:
-                                                    state.remainingRest,
-                                                onAdjustRestTime:
-                                                    manager.adjustRestTime,
-                                                onCancelRest:
-                                                    manager.cancelRest,
-                                              ),
-                                          ],
-                                        ),
-                                      );
-                                    },
-                                  ),
+                                                    isRunning: true,
+                                                    isDoneBanner: false,
+                                                    remainingRestSeconds:
+                                                        state.setTimerElapsed,
+                                                    onAdjustRestTime:
+                                                        manager.adjustSetTimer,
+                                                    onCancelRest: () =>
+                                                        manager.stopSetTimer(
+                                                          activeTimerId,
+                                                        ),
+                                                    actionLabel:
+                                                        l10n.setTimerStop,
+                                                    actionIcon:
+                                                        Icons.stop_rounded,
+                                                    formatAsStopwatch: true,
+                                                  ),
+                                                if (showRest)
+                                                  LiveWorkoutRestBar(
+                                                    key: const ValueKey(
+                                                      'live_rest_timer_bar',
+                                                    ),
+                                                    isRunning: isRestRunning,
+                                                    isDoneBanner:
+                                                        !isRestRunning,
+                                                    remainingRestSeconds:
+                                                        state.remainingRest,
+                                                    onAdjustRestTime:
+                                                        manager.adjustRestTime,
+                                                    onCancelRest:
+                                                        manager.cancelRest,
+                                                  ),
+                                              ],
+                                            ),
+                                          );
+                                        },
+                                      ),
                                 ),
                               ],
                             ),
