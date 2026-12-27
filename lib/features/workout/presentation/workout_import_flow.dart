@@ -1,7 +1,10 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
+
+import '../../../demo/demo_unavailable.dart';
 
 import '../../../core/infrastructure/import_manager.dart';
 import '../../../generated/app_localizations.dart';
@@ -13,6 +16,10 @@ import '../../../widgets/common/long_running_operation_overlay.dart';
 import '../../exercise_catalog/presentation/exercise_mapping_screen.dart';
 
 Future<void> performWorkoutImport(BuildContext context) async {
+  if (kIsWeb) {
+    showDemoUnavailableSnackBar(context);
+    return;
+  }
   final l10n = AppLocalizations.of(context)!;
 
   // 1. Ask for unit

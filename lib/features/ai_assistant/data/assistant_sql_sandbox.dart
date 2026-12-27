@@ -4,7 +4,8 @@ import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
 import 'package:sqlparser/sqlparser.dart';
-import 'package:sqlite3/sqlite3.dart' as sqlite;
+import 'package:sqlite3/sqlite3.dart'
+    if (dart.library.js_interop) 'package:train_libre/demo/sqlite_web.dart' as sqlite;
 
 import '../domain/assistant_data_action.dart';
 

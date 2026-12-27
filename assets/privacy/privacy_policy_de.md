@@ -109,6 +109,8 @@ Sie können künftige Telemetrie in den Einstellungen ausschalten. Die Löschfun
 
 Ein Diagnosebericht kann freiwillig und nur nach ausdrücklicher Bestätigung für jeden einzelnen Versand vollständig über PostHog an den Entwickler übermittelt werden. Die Vorschau einschließlich einer gewählten Notiz kann persönliche Angaben und Gesundheitsdaten enthalten und dient der Untersuchung von Problemen. Vor dem Versand können Sie die Auswahl und den Inhalt prüfen oder abbrechen.
 
+**Freiwillige Umfrage zur Weiterentwicklung.** Erst wenn Sie auf Senden tippen, übermittelt die App Ihre ausgewählten Antworten und eingegebenen Freitexte an PostHog EU. Die Anfrage enthält eine zufällige Kennung für diese Antwort und einen Zeitstempel. Die App fügt keine Geräte- oder Telemetriekennung, Profildaten oder Trainingseinträge hinzu. Der Netzwerkdienst verarbeitet die Verbindung. Vermeiden Sie persönliche und medizinische Angaben. Der Versand funktioniert auch bei deaktivierter Nutzungsanalyse und ändert deren Einstellung nicht.
+
 ## 7. Betroffenenrechte
 
 Je nach anwendbarem Recht können Sie Rechte auf Auskunft, Berichtigung, Löschung, Datenübertragbarkeit, Einschränkung oder Widerspruch sowie den Widerruf einer Einwilligung haben. Ein Widerruf macht bereits erfolgte Verarbeitung nicht rückgängig. Sie können sich außerdem bei einer zuständigen Aufsichtsbehörde beschweren. Wenden Sie sich mit einem Anliegen an feedback@schotte.me.

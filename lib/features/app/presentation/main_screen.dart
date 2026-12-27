@@ -1,7 +1,11 @@
+import '../../profile/data/sources/profile_local_data_source.dart';
 import '../../diary/presentation/wellbeing_entry_sheet.dart';
 import '../../../util/glass_preferences.dart';
 
 import 'dart:async';
+
+import 'package:flutter/foundation.dart' show kIsWeb;
+
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
@@ -11,7 +15,10 @@ import '../../../core/performance/jank_route_observer.dart';
 
 import 'package:flutter_lucide/flutter_lucide.dart';
 
+import '../../../services/app_review_service.dart';
 import '../../../services/telemetry/telemetry_service.dart';
+import '../../community_survey/data/community_survey.dart';
+import '../../community_survey/presentation/community_survey_screen.dart';
 import '../../../data/database_helper.dart';
 
 import '../../workout/data/sources/workout_local_data_source.dart';
@@ -107,6 +114,47 @@ class _MainScreenState extends State<MainScreen>
   int _currentIndex = 0;
   final GlobalKey<DiaryScreenState> _tagebuchKey =
       GlobalKey<DiaryScreenState>();
+  StreamSubscription<DateTime>? _weightSubscription;
+  bool _pendingCompletion = false;
+  bool _weightDirty = false;
+
+  Future<void> _weightSaved(DateTime date) async {
+    try {
+      final repository = GoalRepositoryImpl();
+      final goal = await repository.getActiveGoal();
+      if (goal == null || !mounted) return;
+      final result = await repository.pendingMilestone(goal.id);
+      if (!mounted) return;
+      if (result != null &&
+          result.complete &&
+          result.date.millisecondsSinceEpoch ~/ 1000 ==
+              date.millisecondsSinceEpoch ~/ 1000) {
+        _pendingCompletion = true;
+      }
+      _weightDirty = true;
+      _showPendingCompletion();
+    } catch (error) {
+      debugPrint('Weight progress update failed: $error');
+    }
+  }
+
+  void _showPendingCompletion() {
+    if (_isTourActive || ModalRoute.of(context)?.isCurrent != true) return;
+    _weightDirty = false;
+    if (_pendingCompletion) {
+      _pendingCompletion = false;
+      if (_isAddMenuOpen) _toggleAddMenu();
+      if (_currentIndex != 3) {
+        _onNavigationTapped(3);
+        return;
+      }
+    }
+    if (_currentIndex == 3) {
+      _nutritionKey.currentState?.refresh(refreshIfDue: false);
+    }
+  }
+
+  final _nutritionKey = GlobalKey<NutritionHubScreenState>();
   final GlobalKey<StatisticsHubScreenState> _statsKey =
       GlobalKey<StatisticsHubScreenState>();
   final GlobalKey _tourNavigationBarKey = GlobalKey();
@@ -166,6 +214,9 @@ class _MainScreenState extends State<MainScreen>
   @override
   void initState() {
     super.initState();
+    _weightSubscription = ProfileLocalDataSource.weightSaves.listen(
+      _weightSaved,
+    );
     WidgetsBinding.instance.addObserver(this);
     _currentIndex = widget.initialTabIndex ?? 0;
     _pageController = PageController(initialPage: _currentIndex);
@@ -194,10 +245,13 @@ class _MainScreenState extends State<MainScreen>
   }
 
   void _scheduleIdleStartupWork() {
+    if (kIsWeb) return;
     SchedulerBinding.instance.scheduleTask(
       () async {
         if (!mounted) return;
-        unawaited(_runStartupPrompts());
+        unawaited(
+          _runStartupPrompts().whenComplete(() => _startupFinished = true),
+        );
         _drainPendingWidgetAction();
         final pendingTap = LocalNotificationService.instance
             .takePendingNotificationTap();
@@ -251,6 +305,7 @@ class _MainScreenState extends State<MainScreen>
         await Navigator.of(context).push(
           MaterialPageRoute(builder: (_) => GoalDetailScreen(goalId: goal.id)),
         );
+        _nutritionKey.currentState?.refresh();
         return;
       case WeeklyReviewNotificationDestination(:final goal, :final review):
         await Navigator.of(context).push(
@@ -258,6 +313,7 @@ class _MainScreenState extends State<MainScreen>
             builder: (_) => WeeklyGoalReviewScreen(goal: goal, review: review),
           ),
         );
+        _nutritionKey.currentState?.refresh();
         return;
     }
   }
@@ -266,6 +322,8 @@ class _MainScreenState extends State<MainScreen>
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.detached) {
+      _wasBackgrounded = true;
+      _reviewTimer?.cancel();
       _widgetRefreshTimer?.cancel();
       // Catch-all for everything that changes the widget without going through
       // _refreshHomeScreen — goals, the extra-nutrient choice, the unit system,
@@ -274,6 +332,14 @@ class _MainScreenState extends State<MainScreen>
       // Not debounced: a 500ms timer would not survive being backgrounded.
       unawaited(_syncHomeWidgetsNow(forceStatistics: false));
     } else if (state == AppLifecycleState.resumed) {
+      if (_wasBackgrounded && _startupFinished) {
+        _scheduleReview(ReviewOpening.resume, DateTime.now());
+      }
+      _wasBackgrounded = false;
+      unawaited(CommunitySurvey.activeDay());
+      if (_currentIndex == 3 && ModalRoute.of(context)?.isCurrent == true) {
+        _nutritionKey.currentState?.refresh(refreshIfDue: false);
+      }
       // The snapshot is already up-to-date from the pause sync. Resume starts
       // the periodic refresh timer to keep widgets current during long
       // foreground sessions.
@@ -288,6 +354,7 @@ class _MainScreenState extends State<MainScreen>
   /// steps tick up). Matches [HomeWidgetSyncService.statisticsMaxAge] so it
   /// fires right as the cached statistics would age out anyway.
   void _startWidgetRefreshTimer() {
+    if (kIsWeb) return;
     _widgetRefreshTimer?.cancel();
     _widgetRefreshTimer = Timer.periodic(const Duration(minutes: 15), (_) {
       unawaited(_syncHomeWidgetsNow(forceStatistics: false));
@@ -344,11 +411,18 @@ class _MainScreenState extends State<MainScreen>
 
   @override
   void didPopNext() {
+    if (_weightDirty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _showPendingCompletion();
+      });
+    }
     _handlePendingAppTourEntry();
   }
 
   @override
   void dispose() {
+    _reviewTimer?.cancel();
+    _weightSubscription?.cancel();
     _observedThemeService?.removeListener(_handleAiChatAvailabilityChanged);
     _pendingQuickChatOpen?.cancel();
     AiGlobalCloudPresentation.isAddMenuOpen.value = false;
@@ -389,6 +463,7 @@ class _MainScreenState extends State<MainScreen>
       );
     }
     if (index == 2) _statsKey.currentState?.refresh();
+    if (index == 3) _nutritionKey.currentState?.refresh(refreshIfDue: false);
   }
 
   void _onNavigationTapped(int index) {
@@ -600,6 +675,7 @@ class _MainScreenState extends State<MainScreen>
   /// Debounced inside the service, so calling it from several paths that a
   /// single user action triggers costs one write, not several.
   void refreshHomeWidgets() {
+    if (kIsWeb) return;
     if (!mounted) return;
     context.read<HomeWidgetSyncService>().scheduleRefresh(
       l10n: AppLocalizations.of(context)!,
@@ -718,7 +794,7 @@ class _MainScreenState extends State<MainScreen>
         if (logId != null) {
           await WorkoutLocalDataSource.instance.deleteWorkoutLog(logId);
         }
-        await manager.clearLocalSessionState();
+        await manager.clearLocalSessionState(recordDiscardTelemetry: true);
       } else {
         return; // Cancelled
       }
@@ -1245,15 +1321,42 @@ class _MainScreenState extends State<MainScreen>
     return rect;
   }
 
-  /// Runs the things that can greet the user on a cold start, one after the
-  /// other and at most one per launch.
-  ///
-  /// They used to be fired side by side from the post-frame callback, which was
-  /// harmless only because the app tour and the review prompt rarely became due
-  /// on the same launch. "What's New" makes that collision likely — an update
-  /// is exactly when the tour can also be pending — so the order is now
-  /// explicit: app tour, release notes, then the AI introduction if due. The review prompt is reserved for
-  /// the first completed-workout summary instead of interrupting app launch.
+  final _openedAt = DateTime.now();
+  bool _startupFinished = false;
+  bool _wasBackgrounded = false;
+  Timer? _reviewTimer;
+
+  bool _canRequestReview() =>
+      mounted &&
+      WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed &&
+      ModalRoute.of(context)?.isCurrent == true &&
+      !_isTourActive &&
+      !_isTourOfferVisible &&
+      !_isAddMenuOpen &&
+      !context.read<LiveWorkoutViewModel>().isActive &&
+      MediaQuery.viewInsetsOf(context).bottom == 0 &&
+      _currentIndex >= 0 &&
+      _currentIndex < _tabScreenNames.length;
+
+  void _scheduleReview(ReviewOpening opening, DateTime openedAt) {
+    if (!AppReviewService.supported || !_canRequestReview()) return;
+    _reviewTimer?.cancel();
+    final index = _currentIndex;
+    bool ready() => _canRequestReview() && index == _currentIndex;
+    _reviewTimer = Timer(const Duration(seconds: 4), () {
+      if (!ready()) return;
+      unawaited(
+        AppReviewService.instance.onOpen(
+          openedAt: openedAt,
+          opening: opening,
+          screen: _tabScreenNames[index],
+          canPresent: ready,
+        ),
+      );
+    });
+  }
+
+  /// Startup announcements and consent always take priority over StoreKit.
   Future<void> _runStartupPrompts() async {
     if (await askAboutRestoredTelemetry(context) || !mounted) return;
     await _handlePendingAppTourEntry();
@@ -1270,7 +1373,19 @@ class _MainScreenState extends State<MainScreen>
       return;
     }
 
-    if (!showedWhatsNew) await _showTelemetryFollowUpIfDue();
+    if (showedWhatsNew) return;
+    if (await CommunitySurvey.shouldInvite()) {
+      if (!mounted ||
+          ModalRoute.of(context)?.isCurrent != true ||
+          context.read<LiveWorkoutViewModel>().isActive) {
+        return;
+      }
+      await showSurveyInvitation(context);
+      return;
+    }
+    if (mounted && !await _showTelemetryFollowUpIfDue()) {
+      _scheduleReview(ReviewOpening.launch, _openedAt);
+    }
   }
 
   /// The single follow-up to a telemetry question declined during onboarding.
@@ -1278,20 +1393,21 @@ class _MainScreenState extends State<MainScreen>
   /// Last in the chain and behind its own two-week wait, so it can never be
   /// the second thing a user is asked in one launch. Whether it was answered,
   /// declined or dismissed, it is marked as shown and never returns.
-  Future<void> _showTelemetryFollowUpIfDue() async {
+  Future<bool> _showTelemetryFollowUpIfDue() async {
     final isOptedIn = await TelemetryService.instance.isOptedIn();
     if (!await TelemetryConsentPrompt.instance.isFollowUpDue(
       isOptedIn: isOptedIn,
     )) {
-      return;
+      return false;
     }
-    if (!mounted) return;
+    if (!mounted) return false;
 
     final optedIn = await showTelemetryConsentSheet(context) ?? false;
     await TelemetryConsentPrompt.instance.markFollowUpShown();
     if (optedIn) {
       await TelemetryService.instance.optIn();
     }
+    return true;
   }
 
   /// Returns `true` when release notes were shown, so unrelated follow-ups can
@@ -1498,7 +1614,7 @@ class _MainScreenState extends State<MainScreen>
           // it again and leave the in-memory session visible over the Diary.
           // Discarding only clears the local session after the database row is
           // gone, exactly like the conflict dialogs elsewhere in the app.
-          await wsm.clearLocalSessionState();
+          await wsm.clearLocalSessionState(recordDiscardTelemetry: true);
         }
       },
     );
@@ -1560,9 +1676,9 @@ class _MainScreenState extends State<MainScreen>
                       storageKey: const PageStorageKey('tab_stats'),
                       child: StatisticsHubScreen(key: _statsKey),
                     ),
-                    const KeepAlivePage(
-                      storageKey: PageStorageKey('tab_nutrition'),
-                      child: NutritionHubScreen(),
+                    KeepAlivePage(
+                      storageKey: const PageStorageKey('tab_nutrition'),
+                      child: NutritionHubScreen(key: _nutritionKey),
                     ),
                   ].indexed.map((tab) {
                     final (index, page) = tab;
@@ -1830,6 +1946,8 @@ class _MainScreenState extends State<MainScreen>
               await Navigator.of(
                 context,
               ).push(MaterialPageRoute(builder: (_) => const ProfileScreen()));
+              if (!mounted) return;
+              _nutritionKey.currentState?.refresh();
               // Refresh diary data when returning from profile/settings
               _refreshHomeScreen();
             },

@@ -22,6 +22,7 @@ import '../../domain/models/fluid_entry.dart';
 import '../../domain/models/macro_entry.dart';
 import '../../../supplements/domain/models/supplement.dart' as domain;
 import '../../../supplements/data/sources/supplement_local_data_source.dart';
+import '../../../../services/app_review_service.dart';
 import '../../../../services/telemetry/telemetry_service.dart';
 
 class DiaryLocalDataSource {
@@ -537,6 +538,7 @@ class DiaryLocalDataSource {
           );
       await _syncMacroFluid(entry);
     });
+    unawaited(AppReviewService.instance.record(ReviewTrigger.nutrition));
   }
 
   Future<void> updateMacroEntry(MacroEntry entry) async {
@@ -690,6 +692,15 @@ class DiaryLocalDataSource {
   Future<int> insertFoodEntry(
     FoodEntry entry, {
     String telemetrySource = FoodLogSource.manualSearch,
+  }) async {
+    final id = await _insertFoodEntry(entry, telemetrySource: telemetrySource);
+    unawaited(AppReviewService.instance.record(ReviewTrigger.nutrition));
+    return id;
+  }
+
+  Future<int> _insertFoodEntry(
+    FoodEntry entry, {
+    required String telemetrySource,
   }) async {
     unawaited(
       TelemetryService.instance.incrementFoodLogCount(
@@ -1218,12 +1229,12 @@ class DiaryLocalDataSource {
     required String telemetrySource,
   }) async {
     if (entries.isEmpty) throw ArgumentError('A meal must contain food items');
-    return _db.transaction(() async {
+    final inserted = await _db.transaction(() async {
       final mealEntryId = await insertMealEntry(mealEntry);
       final ids = <int>[];
       for (final entry in entries) {
         ids.add(
-          await insertFoodEntry(
+          await _insertFoodEntry(
             entry.copyWith(mealEntryId: mealEntryId),
             telemetrySource: telemetrySource,
           ),
@@ -1231,6 +1242,8 @@ class DiaryLocalDataSource {
       }
       return ids;
     });
+    unawaited(AppReviewService.instance.record(ReviewTrigger.nutrition));
+    return inserted;
   }
 
   /// Persists a macro-only meal and all its ingredient snapshots atomically.
@@ -1273,6 +1286,7 @@ class DiaryLocalDataSource {
         await _syncMacroFluid(linked);
       }
     });
+    unawaited(AppReviewService.instance.record(ReviewTrigger.nutrition));
   }
 
   Future<void> updateMealEntry(MealEntry entry) async {

@@ -35,7 +35,10 @@ class CuratedDiscoveryScreen extends StatefulWidget {
 class _CuratedDiscoveryScreenState extends State<CuratedDiscoveryScreen> {
   String _type = 'all';
   String _difficulty = 'all';
-  String _equipment = 'all';
+  // Null means all available. An empty set explicitly selects nothing.
+  Set<String>? _equipment;
+  int _weekly = 0;
+  late final Map<String, Set<String>> _setup;
   late final Future<Map<String, Exercise>> _exercises;
   Future<List<({String id, String name})>>? _equipmentNames;
   String? _language;
@@ -59,6 +62,7 @@ class _CuratedDiscoveryScreenState extends State<CuratedDiscoveryScreen> {
       _language = language;
       _equipmentNames = WorkoutLocalDataSource.instance.getPrimaryEquipment(
         language,
+        includeSetup: true,
       );
     }
   }
@@ -82,6 +86,7 @@ class _CuratedDiscoveryScreenState extends State<CuratedDiscoveryScreen> {
         .map((row) => row['uuid'])
         .whereType<String>()
         .toSet();
+    _setup = await WorkoutLocalDataSource.instance.setupEquipmentFor(ids);
     final result = <String, Exercise>{};
     for (final id in ids) {
       final exercise = await WorkoutLocalDataSource.instance.getExerciseByUuid(
@@ -117,6 +122,11 @@ class _CuratedDiscoveryScreenState extends State<CuratedDiscoveryScreen> {
                 exercises.values
                     .map((exercise) => exercise.primaryEquipment)
                     .whereType<String>()
+                    .followedBy(
+                      exerciseSnapshot.hasData
+                          ? _setup.values.expand((ids) => ids)
+                          : const <String>[],
+                    )
                     .where((id) => id.isNotEmpty)
                     .toSet()
                     .toList()
@@ -125,17 +135,30 @@ class _CuratedDiscoveryScreenState extends State<CuratedDiscoveryScreen> {
                       equipmentLabels[b] ?? b,
                     ),
                   );
+            final equipment = _equipment;
             final visible = CuratedLibrary.templates.where((item) {
               if (_type != 'all' && item.type != _type) return false;
               if (_difficulty != 'all' &&
                   item.difficulty?.name != _difficulty) {
                 return false;
               }
-              if (_equipment != 'all') {
-                final equipment = _exerciseRows(item)
-                    .map((row) => exercises[row['uuid']]?.primaryEquipment)
-                    .whereType<String>();
-                if (!equipment.contains(_equipment)) return false;
+              if (_weekly != 0 &&
+                  item.type == 'plan' &&
+                  (item.payload.data['days'] as List).whereType<Map>().length !=
+                      _weekly) {
+                return false;
+              }
+              if (equipment != null) {
+                if (equipment.isEmpty) return false;
+                for (final row in _exerciseRows(item)) {
+                  final id = row['uuid'];
+                  final primary = exercises[id]?.primaryEquipment;
+                  if (primary == null ||
+                      !equipment.contains(primary) ||
+                      !equipment.containsAll(_setup[id] ?? const <String>{})) {
+                    return false;
+                  }
+                }
               }
               return true;
             }).toList();
@@ -222,11 +245,15 @@ class _CuratedDiscoveryScreenState extends State<CuratedDiscoveryScreen> {
                       ),
                       const SizedBox(width: DesignConstants.spacingS),
                       PlatformAdaptiveChipDropdown<String>(
-                        selectedValue: _equipment,
-                        selectedLabel: _equipment == 'all'
+                        selectedValue: 'all',
+                        selectedValues: equipment ?? {'all', ...usedEquipment},
+                        selectedLabel: equipment == null
                             ? l10n.catalogFilterEquipment
-                            : null,
-                        isSelected: _equipment != 'all',
+                            : '${l10n.catalogFilterEquipment} (${equipment.length})',
+                        isSelected: equipment != null,
+                        enabled: usedEquipment.isNotEmpty,
+                        autoAdjustToScreen: true,
+                        menuWidth: 260,
                         items: [
                           PlatformAdaptivePopupMenuItem(
                             value: 'all',
@@ -238,10 +265,41 @@ class _CuratedDiscoveryScreenState extends State<CuratedDiscoveryScreen> {
                               label:
                                   equipmentLabels[id] ??
                                   id.replaceAll('_', ' '),
+                              showDividerAbove: id == usedEquipment.first,
+                            ),
+                        ],
+                        onSelected: (id) => setState(() {
+                          if (id == 'all') {
+                            _equipment = equipment == null ? <String>{} : null;
+                            return;
+                          }
+                          final next = (equipment ?? usedEquipment).toSet();
+                          if (!next.remove(id)) next.add(id);
+                          _equipment = next.length == usedEquipment.length
+                              ? null
+                              : next;
+                        }),
+                      ),
+                      const SizedBox(width: DesignConstants.spacingS),
+                      PlatformAdaptiveChipDropdown<String>(
+                        selectedValue: '$_weekly',
+                        selectedLabel: _weekly == 0
+                            ? l10n.workoutsPerWeekLabel
+                            : '${l10n.workoutsPerWeekLabel}: $_weekly',
+                        isSelected: _weekly != 0,
+                        items: [
+                          PlatformAdaptivePopupMenuItem(
+                            value: '0',
+                            label: l10n.filterAll,
+                          ),
+                          for (var i = 1; i <= 7; i++)
+                            PlatformAdaptivePopupMenuItem(
+                              value: '$i',
+                              label: '$i',
                             ),
                         ],
                         onSelected: (value) =>
-                            setState(() => _equipment = value),
+                            setState(() => _weekly = int.parse(value)),
                       ),
                     ],
                   ),

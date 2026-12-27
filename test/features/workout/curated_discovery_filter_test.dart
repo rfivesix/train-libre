@@ -1,3 +1,5 @@
+import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
+    show GlassMenuItem;
 import 'package:drift/drift.dart' as drift;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -53,7 +55,7 @@ void main() {
         of: find.byType(GlobalAppBar),
         matching: find.byType(PlatformAdaptiveChipDropdown<String>),
       ),
-      findsNWidgets(3),
+      findsNWidgets(4),
     );
     expect(
       tester.widget<ChoiceChip>(find.byType(ChoiceChip).at(1)).selected,
@@ -82,6 +84,89 @@ void main() {
     );
     expect(find.text('Full Body Foundations · 3 days'), findsOneWidget);
     expect(find.text('Full Body · Squat & Bench'), findsNothing);
+  });
+
+  testWidgets('frequency filters plans, equipment requires every setup item', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 3600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    for (final id in ['371', '75', '1117', '366', '348', '173']) {
+      await database
+          .into(database.exercises)
+          .insert(
+            ExercisesCompanion(
+              id: drift.Value(id),
+              status: const drift.Value('active'),
+              primaryEquipment: const drift.Value('dumbbell'),
+            ),
+          );
+    }
+    await database
+        .into(database.exerciseEquipment)
+        .insert(
+          ExerciseEquipmentCompanion.insert(
+            exerciseId: '75',
+            equipmentId: 'flat_bench',
+            kind: 'setup',
+          ),
+        );
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: appLocalizationDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const CuratedDiscoveryScreen(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final weekly = find.byType(PlatformAdaptiveChipDropdown<String>).last;
+    expect(
+      tester
+          .widget<PlatformAdaptiveChipDropdown<String>>(weekly)
+          .items
+          .map((i) => i.value),
+      ['0', '1', '2', '3', '4', '5', '6', '7'],
+    );
+    await tester.tap(weekly);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('2').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Full Body Foundations · 3 days'), findsNothing);
+    final routine = find.text('Full Body · Squat & Bench');
+    expect(routine, findsOneWidget);
+    final chip = find.byType(PlatformAdaptiveChipDropdown<String>).at(2);
+    await tester.tap(chip);
+    await tester.pumpAndSettle();
+    Finder item(String label) => find.widgetWithText(GlassMenuItem, label);
+    bool checked(String label) =>
+        tester.widget<GlassMenuItem>(item(label)).trailing != null;
+    Future<void> select(String label) async {
+      await tester.tap(item(label));
+      await tester.pumpAndSettle();
+    }
+
+    expect(checked('All'), isTrue);
+    expect(checked('flat bench'), isTrue);
+    await select('flat bench');
+    expect(checked('All'), isFalse);
+    expect(checked('flat bench'), isFalse);
+    expect(checked('dumbbell'), isTrue);
+    await select('All');
+    expect(checked('All'), isTrue);
+    await select('All');
+    expect(checked('dumbbell'), isFalse);
+    expect(routine, findsNothing);
+    await select('dumbbell');
+    expect(routine, findsNothing);
+    await select('flat bench');
+    expect(routine, findsOneWidget);
+    await select('dumbbell');
+    expect(routine, findsNothing);
+    await select('All');
+    expect(routine, findsOneWidget);
   });
 
   testWidgets('catalog builds cards as they are scrolled into view', (

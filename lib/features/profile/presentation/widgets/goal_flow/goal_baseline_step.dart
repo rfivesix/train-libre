@@ -131,7 +131,7 @@ class GoalBaselineStep extends StatelessWidget {
               child: Column(
                 children: [
                   Text(
-                    l10n.goalBaselineHeader,
+                    l10n.goalStartLabel,
                     style: theme.textTheme.labelMedium?.copyWith(
                       color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
                     ),
@@ -233,18 +233,7 @@ class GoalBaselineStep extends StatelessWidget {
                           decimal: true,
                         ),
                         textAlign: TextAlign.center,
-                        onChanged: (text) {
-                          final parsed = double.tryParse(
-                            text.replaceAll(',', '.'),
-                          );
-                          if (parsed != null && parsed > 0) {
-                            final metric = unitService.convertToMetric(
-                              parsed,
-                              UnitDimension.weight,
-                            );
-                            state.setBaselineManual(metric, unitService);
-                          }
-                        },
+                        onChanged: (_) => state.editBaselineText(unitService),
                         decoration: InputDecoration(
                           suffixText: unitStr,
                           hintText: '0.0',

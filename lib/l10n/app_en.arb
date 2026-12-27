@@ -1,4 +1,19 @@
 {
+  "goalDistanceToTarget": "{distance} to go to {target}",
+  "goalTrendLegend": "Weight trend",
+  "goalTargetLegend": "Target line",
+  "goalNewAction": "New goal",
+  "goalPrevious": "Previous goals",
+  "@goalDistanceToTarget": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
   "suppRemovedItems": "Removed supplements",
   "suppRemove": "Remove from My Supplements",
   "suppRemoved": "Removed from My Supplements",
@@ -3302,11 +3317,6 @@
   "statisticsColdStartTitle": "Welcome to your Analytics!",
   "statisticsColdStartSubtitle": "Your progress will be visualized here as soon as you log your first workouts, meals, or track your steps and sleep.",
   "statisticsActiveGapTitle": "No data available",
-  "reviewPromptTitle": "Do you like Train Libre?",
-  "reviewPromptSubtitle": "Your feedback helps us continuously improve the app without ads or trackers.",
-  "reviewPromptYes": "Yes, I like it",
-  "reviewPromptNo": "No, not really",
-  "reviewPromptLater": "Remind me later",
   "updateAvailableTitle": "Update Available",
   "statusReady": "Ready",
   "statusRequired": "Required",
@@ -3525,7 +3535,7 @@
   "aiCaptureTourStepGalleryTitle": "Select from Library",
   "aiCaptureTourStepGalleryDesc": "Already took photos of your meal? Choose up to 4 images directly from your photo library.",
   "aiCaptureTourStepVoiceTitle": "Voice Dictation",
-  "aiCaptureTourStepVoiceDesc": "Tap the microphone to dictate ingredients, brands, or amounts (e.g. '200g chicken breast with rice'). AI tidies and analyzes your speech automatically.",
+  "aiCaptureTourStepVoiceDesc": "Tap the microphone and say the ingredients and amounts. Tap Stop to review the text before analysis.",
   "aiCaptureTourStepTextTitle": "Text & Notes",
   "aiCaptureTourStepTextDesc": "Add written notes or describe your meal purely via text if you don't want to take a photo.",
   "aiCaptureTourStepAnalyzeTitle": "Smart AI Analysis",
@@ -3988,7 +3998,6 @@
   },
   "weeklyReviewPlanUpdatedSnack": "Targets and goal trajectory successfully updated.",
   "reviewActionAdjustTrajectory": "Adjust goal & trajectory",
-  "reviewActionKeepCurrent": "Keep goal and update daily targets",
   "weeklyReviewKeepGoalAction": "Keep goal",
   "reviewDismissedSnack": "Review dismissed. Current targets remain active.",
   "adjustGoalTitle": "Adjust Goal",
@@ -4088,6 +4097,8 @@
   "goalMaintenanceStable": "Stable in target corridor",
   "goalMaintenanceDrifting": "Slight deviation from corridor",
   "goalJourneyInProgress": "Your goal is in motion",
+  "goalExtendAction": "Extend goal",
+  "goalTapToContinue": "Tap to continue",
   "goalJourneyTargetReached": "You reached your target",
   "goalNotifyWeeklyReviewTitle": "Weekly review ready",
   "goalNotifyWeeklyReviewSubtitle": "Notifies you as soon as a 7-day review is available.",
@@ -4201,8 +4212,6 @@
       }
     }
   },
-  "reviewKeepAndApplyTitle": "Keep goal and update daily targets?",
-  "reviewKeepAndApplyBody": "The goal remains unchanged. The recommendation will be recalculated and the resulting calorie and nutrient targets will be applied immediately.",
   "reviewActionError": "The review action failed: {error}",
   "@reviewActionError": {
     "placeholders": {
@@ -4921,5 +4930,256 @@
         "type": "String"
       }
     }
-  }
+  },
+  "aiFailureServerOverloadedTitle": "AI provider temporarily busy",
+  "aiFailureServerOverloadedBody": "The AI provider is currently overloaded or unavailable. Wait a moment and try again, or switch to another model.",
+  "aiFailureProviderUnsupportedImage": "The selected AI provider does not support photo analysis. Describe the meal in text or choose another provider.",
+  "developerInternalDeviceTitle": "Internal test device",
+  "developerInternalDeviceSubtitle": "Mark all telemetry events from this device as internal so they can be filtered out in analytics.",
+  "feedbackReportDirectAlreadySent": "Report sent",
+  "statisticsStrengthTitle": "Strength",
+  "bigThreeActual": "Lifted",
+  "bigThreeSquat": "Squat",
+  "bigThreeBench": "Bench press",
+  "bigThreeDeadlift": "Deadlift",
+  "bigThreePair": "Weight per hand (×2)",
+  "bigThreeInvalid": "Choose a different exercise with weight and reps.",
+  "bigThreeInfo": "Your best working sets across all training days. e1RM estimates your max from 1–12 reps using Brzycki. DOTS uses the latest body weight recorded by each date. Individual exercise charts show the best set on each training day.",
+  "bigThreeMissing": "DOTS requires all three lifts, your body weight and a male or female profile setting.",
+  "bigThreeSelection": "Custom selection",
+  "bigThreeCustom": "Custom selection · Compare only with the same exercises.",
+  "bigThreeBest": "Best",
+  "anyChartTitle": "Any-Chart",
+  "anyChartCategoryExplore": "Explore",
+  "anyChartEmptyStateHint": "Track data for the selected metrics to compare them here.",
+  "anyChartAddSecondMetric": "Add 2nd metric",
+  "anyChartRemoveSecondMetric": "Single metric only",
+  "anyChartSwapMetrics": "Swap metrics",
+  "anyChartPrimaryMetric": "Metric 1",
+  "anyChartSecondaryMetric": "Metric 2",
+  "anyChartSelectMetricTitle": "Select metric",
+  "anyChartSearchMetricsHint": "Search metrics...",
+  "anyChartCategoryAll": "All",
+  "anyChartCategorySleep": "Sleep",
+  "anyChartCategoryPulse": "Pulse & HRV",
+  "anyChartCategoryNutrition": "Nutrition",
+  "anyChartCategoryBody": "Body",
+  "anyChartCategoryActivity": "Activity",
+  "anyChartCategoryTraining": "Training",
+  "anyChartCategoryWellbeing": "Wellbeing",
+  "anyChartCategorySupplements": "Supplements",
+  "anyChartCategoryMicronutrients": "Micronutrients",
+  "anyChartOnlyWithData": "With data only",
+  "anyChartNoMatchingMetrics": "No matching metrics found.",
+  "anyChartProfilesTitle": "Profiles",
+  "anyChartProfileDefaultName": "Profile {number}",
+  "@anyChartProfileDefaultName": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "anyChartPresetRecovery": "Recovery",
+  "anyChartPresetBodyNutrition": "Body & Nutrition",
+  "anyChartPresetActivitySleep": "Activity & Sleep",
+  "anyChartNewProfile": "New profile",
+  "anyChartRenameProfile": "Rename profile",
+  "anyChartDeleteProfile": "Delete profile",
+  "anyChartProfileNameHint": "Profile name",
+  "anyChartResetProfiles": "Reset starter profiles",
+  "anyChartOptionsTitle": "Chart options",
+  "anyChartTimeline": "Timeline",
+  "anyChartAreaHint": "Area shades the space below the line.",
+  "anyChartModeLabel": "Chart type",
+  "anyChartModeAuto": "Auto",
+  "anyChartModeLine": "Line",
+  "anyChartModeBar": "Bars",
+  "anyChartModeScatter": "Scatter",
+  "anyChartSeriesStyleLabel": "Series display",
+  "anyChartStyleArea": "Area",
+  "anyChartSmoothingTitle": "Smooth trend",
+  "anyChartSmoothingSubtitle": "7-day moving average or EWMA trend",
+  "anyChartShowPointsTitle": "Show data points",
+  "anyChartLagTitle": "Shift 2nd metric",
+  "anyChartLagSubtitle": "Compares day T of metric 1 with day T{offset} of metric 2",
+  "@anyChartLagSubtitle": {
+    "placeholders": {
+      "offset": {
+        "type": "String"
+      }
+    }
+  },
+  "anyChartLagChip": "Shift {offset}d",
+  "@anyChartLagChip": {
+    "placeholders": {
+      "offset": {
+        "type": "String"
+      }
+    }
+  },
+  "anyChartSmoothedChip": "Smoothed",
+  "anyChartCorrelationSection": "Relationship",
+  "anyChartSummarySection": "Summary",
+  "anyChartOverlapDays": "{count, plural, =1{1 overlapping day} other{{count} overlapping days}}",
+  "@anyChartOverlapDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "anyChartCorrelationInsufficient": "At least 7 overlapping days are needed to assess a relationship.",
+  "anyChartCorrelationStrongPositive": "Strong positive relationship",
+  "anyChartCorrelationModeratePositive": "Moderate positive relationship",
+  "anyChartCorrelationWeakPositive": "Slight positive relationship",
+  "anyChartCorrelationNeutral": "No clear relationship",
+  "anyChartCorrelationWeakNegative": "Slight negative relationship",
+  "anyChartCorrelationModerateNegative": "Moderate negative relationship",
+  "anyChartCorrelationStrongNegative": "Strong negative relationship",
+  "anyChartSplitInsight": "When {metricA} was at least {threshold}, {metricB} averaged {highValue}, compared with {lowValue} below that threshold.",
+  "@anyChartSplitInsight": {
+    "placeholders": {
+      "threshold": {
+        "type": "String"
+      },
+      "metricA": {
+        "type": "String"
+      },
+      "metricB": {
+        "type": "String"
+      },
+      "highValue": {
+        "type": "String"
+      },
+      "lowValue": {
+        "type": "String"
+      }
+    }
+  },
+  "anyChartIncompleteDaysExcluded": "{count, plural, =1{1 incomplete nutrition day excluded} other{{count} incomplete nutrition days excluded}}",
+  "@anyChartIncompleteDaysExcluded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "anyChartAvgLabel": "Average",
+  "anyChartLatestLabel": "Latest",
+  "anyChartRangeLabel": "Min – Max",
+  "anyChartTrackedDaysLabel": "Tracked days",
+  "anyChartScatterNeedsTwoMetrics": "Select a second metric to view the correlation scatter plot.",
+  "anyChartScatterInsufficientPoints": "At least 2 overlapping days are needed for the scatter plot.",
+  "anyChartMetricSleepScore": "Sleep score",
+  "anyChartMetricSleepDuration": "Sleep duration",
+  "anyChartMetricSleepEfficiency": "Sleep efficiency",
+  "anyChartMetricSleepRegularity": "Sleep regularity",
+  "anyChartMetricSleepDeep": "Deep sleep",
+  "anyChartMetricSleepRem": "REM sleep",
+  "anyChartMetricSleepLight": "Light sleep",
+  "anyChartMetricSleepAwake": "Awake time (sleep)",
+  "anyChartMetricSleepInterruptions": "Sleep interruptions",
+  "anyChartMetricSleepRestingHr": "Sleep resting HR",
+  "anyChartMetricPulseResting": "Resting heart rate",
+  "anyChartMetricPulseAvg": "Average heart rate",
+  "anyChartMetricPulseMin": "Min heart rate",
+  "anyChartMetricPulseMax": "Max heart rate",
+  "anyChartMetricPulseHrv": "HRV (SDNN)",
+  "anyChartMetricCalories": "Calories",
+  "anyChartMetricProtein": "Protein",
+  "anyChartMetricCarbs": "Carbohydrates",
+  "anyChartMetricFat": "Fat",
+  "anyChartMetricWater": "Hydration",
+  "anyChartMetricCaffeine": "Caffeine",
+  "anyChartMetricSugar": "Sugar",
+  "anyChartMetricFiber": "Fiber",
+  "anyChartMetricSalt": "Salt",
+  "anyChartMetricCalorieDelta": "Calories vs. goal",
+  "anyChartMetricWeight": "Body weight",
+  "anyChartMetricWeightTrend": "Weight trend",
+  "anyChartMetricBodyFat": "Body fat",
+  "anyChartMetricSteps": "Steps",
+  "anyChartMetricCardioDuration": "Cardio duration",
+  "anyChartMetricCardioDistance": "Cardio distance",
+  "anyChartMetricCardioCalories": "Cardio calories",
+  "anyChartMetricTrainingVolume": "Training volume",
+  "anyChartMetricTrainingSets": "Completed sets",
+  "anyChartMetricTrainingReps": "Total reps",
+  "anyChartMetricTrainingDuration": "Workout duration",
+  "anyChartMetricTrainingWorkouts": "Workouts",
+  "anyChartMetricTrainingRpe": "Average RPE",
+  "anyChartMetricTrainingRir": "Average RIR",
+  "anyChartMetricTrainingMaxE1rm": "Peak session e1RM",
+  "anyChartMetricWellbeingEnergy": "Energy level",
+  "anyChartMetricWellbeingSleep": "Restedness",
+  "anyChartMetricWellbeingHunger": "Hunger",
+  "anyChartMetricWellbeingSatiety": "Fullness",
+  "anyChartMetricWellbeingComplaints": "Complaints",
+  "anyChartMetricWellbeingSeverity": "Complaint severity",
+  "anyChartMetricWellbeingBowel": "Bowel movements",
+  "anyChartMetricSupplementsLogs": "Supplement intakes",
+  "surveyTitle": "Your feedback",
+  "surveyInvite": "What should come next?",
+  "surveyLetter": "Thanks for using Train Libre! I’d love to know what helps you and what’s missing. I read every response myself and use your ideas to decide what to build next.",
+  "surveyTime": "About 2 minutes",
+  "surveyStart": "Give feedback",
+  "surveyLater": "Later",
+  "surveyNo": "No thanks",
+  "surveyUses": "What do you use Train Libre for?",
+  "surveyMultiple": "Choose all that apply.",
+  "surveyPrimary": "What matters most to you?",
+  "surveyUseOptions": "Workouts · Nutrition · Weight loss · Muscle gain · Strength · Statistics · Sleep & recovery · Health data · Supplements · AI assistant · Planning workouts · Habits · Other",
+  "surveyLayout": "What should your app focus on?",
+  "surveyLayoutHint": "Imagine opening Train Libre tomorrow. What would you like to see?",
+  "surveyLayoutOptions": "Training only · Nutrition only · Everything together · My own layout",
+  "surveyLayoutDetail": "Workouts, plans and strength · Meals, nutrients and goals · Training and nutrition side by side · I choose which areas are visible",
+  "surveyPriorities": "What should I build next?",
+  "surveyRankHint": "Select as many as you like in priority order. Tap a number to move it up or a row to remove it.",
+  "surveyFeatures": "Smartwatch app · Exercise animations · Friends & community · Public workout plans · More statistics · Strength benchmarks · Custom layout · Tablet app · Meal planning · AI without an API key · Private sync & backups · Streaks & achievements · Shortcuts & automation · Improve existing features",
+  "surveyWatch": "Would you use Train Libre on your wrist?",
+  "surveyWatchOptions": "Apple Watch · Wear OS · Garmin · Another smartwatch · Maybe later · No",
+  "surveyWatchActions": "What would you do on your watch?",
+  "surveyWatchTasks": "Log sets · Change weights and reps · Use rest timers · See heart rate · Train without a phone · Log meals and water",
+  "surveySocial": "How important is community to you?",
+  "surveySocialItems": "Follow friends · Share progress · Discover workout plans · Discover people",
+  "surveyImportance": "Not at all · A little · Important · Very",
+  "surveyPublish": "Would you share your plans?",
+  "surveyPublishing": "Publicly · With friends only · Maybe · Only browse plans · No interest",
+  "surveyAi": "How would you like to use AI?",
+  "surveyAiHint": "Built-in AI without your own key would cost me money to run. Only this option would be paid. Core features would stay free.",
+  "surveyAiOptions": "Keep my own API key · Pay for built-in AI · Only if it’s free · Prefer on-device AI · I don’t use AI · I couldn’t figure out setup",
+  "surveyPrice": "What monthly price seems fair?",
+  "surveyPrices": "Up to €2 · €3–5 · €6–8 · €9 or more",
+  "surveyStyle": "What feels right for you?",
+  "surveyStats": "Amount of statistics",
+  "surveyStatsOptions": "Less · Just right · More",
+  "surveyDesign": "Look and feel",
+  "surveyDesignOptions": "Minimal and data-focused · More personal and encouraging · Playful with animations · Let me customize it",
+  "surveyMotivation": "What would motivate you?",
+  "surveyRewards": "Streaks · Badges · Weekly reports · Year in review · Colors & themes · Keep it as it is",
+  "surveyRating": "How happy are you with Train Libre?",
+  "surveyLow": "Not happy",
+  "surveyHigh": "Very happy",
+  "surveyWrite": "If you could change one thing, what would it be?",
+  "surveyHint": "What’s missing? What should stay?",
+  "surveyPrivate": "Please leave out personal and medical details.",
+  "surveyOnce": "Only your answers go to PostHog EU, with a random one-time ID. No profile, training logs or device ID. Usage analytics stays off.",
+  "surveySend": "Send feedback",
+  "surveySendOnce": "Send feedback once",
+  "surveyDecline": "Don’t send feedback",
+  "surveySure": "Are you sure?",
+  "surveyHelp": "Your feedback would really help me.",
+  "surveyOnceShort": "One submission to PostHog EU. Analytics stays off.",
+  "surveySendInstead": "No, send feedback",
+  "surveyDiscard": "Discard your answers?",
+  "surveyConfirm": "Yes, discard",
+  "surveyStay": "Keep editing",
+  "surveyReassure": "Sending shares your answers with a one-time ID. No profile or training logs are attached. Your analytics setting stays unchanged.",
+  "surveyThanks": "Thank you for helping!",
+  "surveySent": "Your feedback is in. I’ll read it personally as I plan the next steps for Train Libre.",
+  "surveyError": "Couldn’t confirm delivery. Your answers are still here. Please try again.",
+  "surveyOptional": "All questions are optional.",
+  "surveySkip": "Skip",
+  "surveyEmpty": "Choose an answer or write a comment to send feedback."
 }

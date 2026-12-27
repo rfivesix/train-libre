@@ -16,6 +16,27 @@ import 'whats_new_release.dart';
 const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
   'en': <WhatsNewRelease>[
     WhatsNewRelease(
+      version: '1.8.1',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.chart_line,
+          title: 'Any-Chart',
+          body: 'Compare two metrics on one chart. For example, how active are you after a short night’s sleep?',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.activity,
+          title: 'Weight goals',
+          body: 'See your weight trend and target line together. If you miss your target date, you can extend it right there.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.mic,
+          title: 'Dictate meals',
+          body: 'Tap the microphone in the AI scanner to follow the live transcript and review it before analysis. The app now retries automatically after temporary Gemini errors.',
+        ),
+      ],
+    ),
+    WhatsNewRelease(
       version: '1.8.0',
       releasedOn: '',
       entries: <WhatsNewEntry>[
@@ -374,6 +395,27 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
     ),
   ],
   'de': <WhatsNewRelease>[
+    WhatsNewRelease(
+      version: '1.8.1',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.chart_line,
+          title: 'Any-Chart',
+          body: 'Vergleiche zwei Werte in einem Diagramm. Wie aktiv bist du zum Beispiel nach einer kurzen Nacht?',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.activity,
+          title: 'Gewichtsziele',
+          body: 'Du siehst deinen Gewichtstrend und die Ziellinie auf einen Blick. Hast du dein Ziel noch nicht erreicht, kannst du die Frist direkt verlängern.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.mic,
+          title: 'Mahlzeiten diktieren',
+          body: 'Tippe im KI-Scanner aufs Mikrofon und lies live mit. Vor der Analyse kannst du den Text prüfen. Bei vorübergehenden Gemini-Fehlern versucht es die App automatisch erneut.',
+        ),
+      ],
+    ),
     WhatsNewRelease(
       version: '1.8.0',
       releasedOn: '',
@@ -734,6 +776,27 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
   ],
   'fr': <WhatsNewRelease>[
     WhatsNewRelease(
+      version: '1.8.1',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.chart_line,
+          title: 'Any-Chart',
+          body: 'Comparez deux mesures sur un graphique. Par exemple, quel est votre niveau d’activité après une nuit courte ?',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.activity,
+          title: 'Objectifs de poids',
+          body: 'Visualisez votre courbe de poids et votre ligne cible ensemble. Si vous manquez votre objectif, vous pouvez prolonger le délai sur place.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.mic,
+          title: 'Dictée des repas',
+          body: 'Touchez le micro du scanner IA pour suivre la transcription en direct et la relire avant l’analyse. En cas d’erreur temporaire de Gemini, l’app réessaie automatiquement.',
+        ),
+      ],
+    ),
+    WhatsNewRelease(
       version: '1.8.0',
       releasedOn: '',
       entries: <WhatsNewEntry>[
@@ -1093,6 +1156,27 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
   ],
   'it': <WhatsNewRelease>[
     WhatsNewRelease(
+      version: '1.8.1',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.chart_line,
+          title: 'Any-Chart',
+          body: 'Confronta due valori in un grafico. Per esempio, quanto ti muovi dopo una notte di poco sonno?',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.activity,
+          title: 'Obiettivi di peso',
+          body: 'Vedi insieme la tendenza del peso e la linea dell’obiettivo. Se non raggiungi il traguardo in tempo, puoi prorogare la scadenza dalla stessa schermata.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.mic,
+          title: 'Dettatura dei pasti',
+          body: 'Tocca il microfono nello scanner IA per seguire il testo in tempo reale e rileggerlo prima dell’analisi. In caso di errori temporanei di Gemini, l’app riprova automaticamente.',
+        ),
+      ],
+    ),
+    WhatsNewRelease(
       version: '1.8.0',
       releasedOn: '',
       entries: <WhatsNewEntry>[
@@ -1451,6 +1535,27 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
     ),
   ],
   'ja': <WhatsNewRelease>[
+    WhatsNewRelease(
+      version: '1.8.1',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.chart_line,
+          title: 'Any-Chart',
+          body: '2つの指標を同じグラフで比較できます。たとえば、睡眠が短かった翌日の活動量を見てみましょう。',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.activity,
+          title: '体重目標',
+          body: '体重の推移と目標ラインを一緒に確認できます。期限までに目標に届かなかった場合は、その場で期限を延長できます。',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.mic,
+          title: '食事の音声入力',
+          body: 'AIスキャナーのマイクをタップすると、話した内容がリアルタイムで表示され、分析前に確認できます。Geminiで一時的なエラーが発生した場合は、自動で再試行します。',
+        ),
+      ],
+    ),
     WhatsNewRelease(
       version: '1.8.0',
       releasedOn: '',
@@ -1813,6 +1918,27 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
   ],
   'es': <WhatsNewRelease>[
     WhatsNewRelease(
+      version: '1.8.1',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.chart_line,
+          title: 'Any-Chart',
+          body: 'Compara dos valores en un gráfico. Por ejemplo, ¿cuánto te mueves después de dormir poco?',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.activity,
+          title: 'Objetivos de peso',
+          body: 'Consulta tu tendencia y la línea del objetivo en la misma vista. Si no llegas a tiempo, puedes ampliar el plazo desde ahí.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.mic,
+          title: 'Dicta tus comidas',
+          body: 'Toca el micrófono del escáner con IA para ver la transcripción en directo y revisarla antes del análisis. La app vuelve a intentarlo automáticamente si Gemini falla temporalmente.',
+        ),
+      ],
+    ),
+    WhatsNewRelease(
       version: '1.8.0',
       releasedOn: '',
       entries: <WhatsNewEntry>[
@@ -1922,6 +2048,27 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
     ),
   ],
   'nl': <WhatsNewRelease>[
+    WhatsNewRelease(
+      version: '1.8.1',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.chart_line,
+          title: 'Any-Chart',
+          body: 'Vergelijk twee waarden in één grafiek. Hoe actief ben je bijvoorbeeld na een korte nacht?',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.activity,
+          title: 'Gewichtsdoelen',
+          body: 'Je ziet je gewichtstrend en doellijn in één overzicht. Heb je je doel niet op tijd bereikt? Dan kun je de einddatum meteen verschuiven.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.mic,
+          title: 'Maaltijden dicteren',
+          body: 'Tik op de microfoon in de AI-scanner om live mee te lezen en de tekst vóór de analyse te controleren. Bij tijdelijke fouten van Gemini probeert de app het automatisch opnieuw.',
+        ),
+      ],
+    ),
     WhatsNewRelease(
       version: '1.8.0',
       releasedOn: '',
@@ -2033,6 +2180,27 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
   ],
   'sv': <WhatsNewRelease>[
     WhatsNewRelease(
+      version: '1.8.1',
+      releasedOn: '',
+      entries: <WhatsNewEntry>[
+        WhatsNewEntry(
+          icon: LucideIcons.chart_line,
+          title: 'Any-Chart',
+          body: 'Jämför två värden i samma diagram. Hur aktiv är du till exempel efter en natt med lite sömn?',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.activity,
+          title: 'Viktmål',
+          body: 'Se din vikttrend och mållinjen i samma vy. Om du inte når målet i tid kan du flytta fram datumet direkt.',
+        ),
+        WhatsNewEntry(
+          icon: LucideIcons.mic,
+          title: 'Diktera måltider',
+          body: 'Tryck på mikrofonen i AI-skannern för att följa texten i realtid och granska den före analysen. Vid tillfälliga fel i Gemini försöker appen automatiskt igen.',
+        ),
+      ],
+    ),
+    WhatsNewRelease(
       version: '1.8.0',
       releasedOn: '',
       entries: <WhatsNewEntry>[
@@ -2116,4 +2284,4 @@ const Map<String, List<WhatsNewRelease>> kWhatsNewContent = {
 const String kWhatsNewFallbackLanguage = 'en';
 
 /// The version this catalog was generated for, taken from pubspec.yaml.
-const String kWhatsNewGeneratedForVersion = '1.8.0';
+const String kWhatsNewGeneratedForVersion = '1.8.1';

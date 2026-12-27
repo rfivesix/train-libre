@@ -10,6 +10,23 @@ class AppLocalizationsJa extends AppLocalizations {
   AppLocalizationsJa([String locale = 'ja']) : super(locale);
 
   @override
+  String goalDistanceToTarget(String distance, String target) {
+    return '目標 $target まであと $distance';
+  }
+
+  @override
+  String get goalTrendLegend => '体重の推移';
+
+  @override
+  String get goalTargetLegend => '目標ライン';
+
+  @override
+  String get goalNewAction => '新しい目標';
+
+  @override
+  String get goalPrevious => '過去の目標';
+
+  @override
   String get suppRemovedItems => '削除したサプリメント';
 
   @override
@@ -6750,21 +6767,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get statisticsActiveGapTitle => 'データがありません';
 
   @override
-  String get reviewPromptTitle => 'Train Libreを気に入っていただけましたか？';
-
-  @override
-  String get reviewPromptSubtitle => 'フィードバックは広告やトラッカーなしでのアプリ改善に役立ちます。';
-
-  @override
-  String get reviewPromptYes => 'はい、気に入っています';
-
-  @override
-  String get reviewPromptNo => 'いいえ、あまり';
-
-  @override
-  String get reviewPromptLater => '後で通知';
-
-  @override
   String get updateAvailableTitle => 'アップデート利用可能';
 
   @override
@@ -7261,7 +7263,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get aiCaptureTourStepVoiceDesc =>
-      'マイクをタップして材料や量（例：「チキン200gとご飯」）を話すと、AIが自動で整理・解析します。';
+      'マイクをタップして材料と分量を話してください。停止ボタンをタップすると、分析の前にテキストを確認できます。';
 
   @override
   String get aiCaptureTourStepTextTitle => 'テキスト・メモ入力';
@@ -8339,9 +8341,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get reviewActionAdjustTrajectory => '目標と軌跡を調整する';
 
   @override
-  String get reviewActionKeepCurrent => '目標を維持して1日の目標値を更新';
-
-  @override
   String get weeklyReviewKeepGoalAction => '目標を維持';
 
   @override
@@ -8550,6 +8549,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get goalJourneyInProgress => '目標に向けて進行中です';
 
   @override
+  String get goalExtendAction => '目標を延長';
+
+  @override
+  String get goalTapToContinue => 'タップして続ける';
+
+  @override
   String get goalJourneyTargetReached => '目標を達成しました';
 
   @override
@@ -8744,13 +8749,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String goalAdjustError(String error) {
     return '目標を調整できませんでした：$error';
   }
-
-  @override
-  String get reviewKeepAndApplyTitle => '目標を維持して1日の目標値を更新しますか？';
-
-  @override
-  String get reviewKeepAndApplyBody =>
-      '目標は変更しません。推奨を再計算し、その結果のカロリーと栄養素の目標値をすぐに適用します。';
 
   @override
   String reviewActionError(String error) {
@@ -10468,4 +10466,629 @@ class AppLocalizationsJa extends AppLocalizations {
   String drinkInvalidVolume(String amount) {
     return '$amount以下の量を入力してください。';
   }
+
+  @override
+  String get aiFailureServerOverloadedTitle => 'AIプロバイダーが一時的に混雑しています';
+
+  @override
+  String get aiFailureServerOverloadedBody =>
+      'AIプロバイダーが現在過負荷または利用できない状態です。しばらく待ってから再試行するか、別のモデルを選択してください。';
+
+  @override
+  String get aiFailureProviderUnsupportedImage =>
+      '選択されたAIプロバイダーは写真分析に対応していません。テキストで食事を説明するか、別のプロバイダーを選択してください。';
+
+  @override
+  String get developerInternalDeviceTitle => '社内テストデバイス';
+
+  @override
+  String get developerInternalDeviceSubtitle =>
+      'このデバイスからのすべてのテレメトリイベントに内部フラグを付け、分析から除外できるようにします。';
+
+  @override
+  String get feedbackReportDirectAlreadySent => 'レポート送信済み';
+
+  @override
+  String get statisticsStrengthTitle => '筋力';
+
+  @override
+  String get bigThreeActual => '実測';
+
+  @override
+  String get bigThreeSquat => 'スクワット';
+
+  @override
+  String get bigThreeBench => 'ベンチプレス';
+
+  @override
+  String get bigThreeDeadlift => 'デッドリフト';
+
+  @override
+  String get bigThreePair => '片手あたりの重量（×2）';
+
+  @override
+  String get bigThreeInvalid => '重量と反復回数を記録する別の種目を選んでください。';
+
+  @override
+  String get bigThreeInfo =>
+      '全トレーニング日のベストセットを使用します。e1RM は1～12回の記録から Brzycki 式で推定し、DOTS は各日までの最新の体重を使用します。種目別のグラフは各トレーニング日のベストセットを示します。';
+
+  @override
+  String get bigThreeMissing => 'DOTS には3種目の記録、体重、プロフィールでの男性または女性の設定が必要です。';
+
+  @override
+  String get bigThreeSelection => 'カスタム種目';
+
+  @override
+  String get bigThreeCustom => 'カスタム種目 · 同じ種目の組み合わせでのみ比較できます。';
+
+  @override
+  String get bigThreeBest => 'ベスト';
+
+  @override
+  String get anyChartTitle => 'Any-Chart';
+
+  @override
+  String get anyChartCategoryExplore => '分析・比較';
+
+  @override
+  String get anyChartEmptyStateHint => '選択した指標のデータを記録すると、ここで比較できます。';
+
+  @override
+  String get anyChartAddSecondMetric => '2つ目の指標を追加';
+
+  @override
+  String get anyChartRemoveSecondMetric => '1つの指標のみ表示';
+
+  @override
+  String get anyChartSwapMetrics => '指標を入れ替える';
+
+  @override
+  String get anyChartPrimaryMetric => '指標 1';
+
+  @override
+  String get anyChartSecondaryMetric => '指標 2';
+
+  @override
+  String get anyChartSelectMetricTitle => '指標を選択';
+
+  @override
+  String get anyChartSearchMetricsHint => '指標を検索...';
+
+  @override
+  String get anyChartCategoryAll => 'すべて';
+
+  @override
+  String get anyChartCategorySleep => '睡眠';
+
+  @override
+  String get anyChartCategoryPulse => '心拍・HRV';
+
+  @override
+  String get anyChartCategoryNutrition => '栄養';
+
+  @override
+  String get anyChartCategoryBody => '身体';
+
+  @override
+  String get anyChartCategoryActivity => 'アクティビティ';
+
+  @override
+  String get anyChartCategoryTraining => 'トレーニング';
+
+  @override
+  String get anyChartCategoryWellbeing => '体調';
+
+  @override
+  String get anyChartCategorySupplements => 'サプリメント';
+
+  @override
+  String get anyChartCategoryMicronutrients => '微量栄養素';
+
+  @override
+  String get anyChartOnlyWithData => 'データありのみ';
+
+  @override
+  String get anyChartNoMatchingMetrics => '一致する指標が見つかりません。';
+
+  @override
+  String get anyChartProfilesTitle => 'プロファイル';
+
+  @override
+  String anyChartProfileDefaultName(int number) {
+    return 'プロファイル $number';
+  }
+
+  @override
+  String get anyChartPresetRecovery => '回復';
+
+  @override
+  String get anyChartPresetBodyNutrition => '身体と栄養';
+
+  @override
+  String get anyChartPresetActivitySleep => '活動と睡眠';
+
+  @override
+  String get anyChartNewProfile => '新しいプロファイル';
+
+  @override
+  String get anyChartRenameProfile => 'プロファイル名を変更';
+
+  @override
+  String get anyChartDeleteProfile => 'プロファイルを削除';
+
+  @override
+  String get anyChartProfileNameHint => 'プロファイル名';
+
+  @override
+  String get anyChartResetProfiles => '初期プロファイルを復元';
+
+  @override
+  String get anyChartOptionsTitle => 'チャート設定';
+
+  @override
+  String get anyChartTimeline => '推移';
+
+  @override
+  String get anyChartAreaHint => '面グラフは線の下を塗りつぶします。';
+
+  @override
+  String get anyChartModeLabel => 'チャートタイプ';
+
+  @override
+  String get anyChartModeAuto => '自動';
+
+  @override
+  String get anyChartModeLine => '折れ線';
+
+  @override
+  String get anyChartModeBar => '棒';
+
+  @override
+  String get anyChartModeScatter => '相関図';
+
+  @override
+  String get anyChartSeriesStyleLabel => '系列の表示形式';
+
+  @override
+  String get anyChartStyleArea => '面';
+
+  @override
+  String get anyChartSmoothingTitle => 'トレンドを平滑化';
+
+  @override
+  String get anyChartSmoothingSubtitle => '7日移動平均またはEWMAトレンド';
+
+  @override
+  String get anyChartShowPointsTitle => 'データ点を表示';
+
+  @override
+  String get anyChartLagTitle => '指標2の日数シフト';
+
+  @override
+  String anyChartLagSubtitle(String offset) {
+    return '指標1のT日目と指標2のT$offset日目を比較します';
+  }
+
+  @override
+  String anyChartLagChip(String offset) {
+    return 'シフト $offset日';
+  }
+
+  @override
+  String get anyChartSmoothedChip => '平滑化';
+
+  @override
+  String get anyChartCorrelationSection => '相関関係';
+
+  @override
+  String get anyChartSummarySection => 'サマリー';
+
+  @override
+  String anyChartOverlapDays(int count) {
+    return '共通データ $count日';
+  }
+
+  @override
+  String get anyChartCorrelationInsufficient => '相関を評価するには少なくとも7日分の共通データが必要です。';
+
+  @override
+  String get anyChartCorrelationStrongPositive => '強い正の相関';
+
+  @override
+  String get anyChartCorrelationModeratePositive => '中程度の正の相関';
+
+  @override
+  String get anyChartCorrelationWeakPositive => '弱い正の相関';
+
+  @override
+  String get anyChartCorrelationNeutral => '明確な相関なし';
+
+  @override
+  String get anyChartCorrelationWeakNegative => '弱い負の相関';
+
+  @override
+  String get anyChartCorrelationModerateNegative => '中程度の負の相関';
+
+  @override
+  String get anyChartCorrelationStrongNegative => '強い負の相関';
+
+  @override
+  String anyChartSplitInsight(
+    String threshold,
+    String metricA,
+    String metricB,
+    String highValue,
+    String lowValue,
+  ) {
+    return '$metricAが$threshold以上のとき、$metricBの平均は$highValue、それ未満では$lowValueでした。';
+  }
+
+  @override
+  String anyChartIncompleteDaysExcluded(int count) {
+    return '不完全な食事記録 $count日を除外';
+  }
+
+  @override
+  String get anyChartAvgLabel => '平均';
+
+  @override
+  String get anyChartLatestLabel => '最新';
+
+  @override
+  String get anyChartRangeLabel => '最小 – 最大';
+
+  @override
+  String get anyChartTrackedDaysLabel => '記録日数';
+
+  @override
+  String get anyChartScatterNeedsTwoMetrics => '相関図を表示するには2つ目の指標を選択してください。';
+
+  @override
+  String get anyChartScatterInsufficientPoints =>
+      '相関図の表示には少なくとも2日分の共通データが必要です。';
+
+  @override
+  String get anyChartMetricSleepScore => '睡眠スコア';
+
+  @override
+  String get anyChartMetricSleepDuration => '睡眠時間';
+
+  @override
+  String get anyChartMetricSleepEfficiency => '睡眠効率';
+
+  @override
+  String get anyChartMetricSleepRegularity => '睡眠規則性';
+
+  @override
+  String get anyChartMetricSleepDeep => '深い睡眠';
+
+  @override
+  String get anyChartMetricSleepRem => 'レム睡眠';
+
+  @override
+  String get anyChartMetricSleepLight => '浅い睡眠';
+
+  @override
+  String get anyChartMetricSleepAwake => '中途覚醒時間';
+
+  @override
+  String get anyChartMetricSleepInterruptions => '睡眠の中断回数';
+
+  @override
+  String get anyChartMetricSleepRestingHr => '睡眠時安静心拍数';
+
+  @override
+  String get anyChartMetricPulseResting => '安静時心拍数';
+
+  @override
+  String get anyChartMetricPulseAvg => '平均心拍数';
+
+  @override
+  String get anyChartMetricPulseMin => '最小心拍数';
+
+  @override
+  String get anyChartMetricPulseMax => '最大心拍数';
+
+  @override
+  String get anyChartMetricPulseHrv => 'HRV (SDNN)';
+
+  @override
+  String get anyChartMetricCalories => 'カロリー';
+
+  @override
+  String get anyChartMetricProtein => 'タンパク質';
+
+  @override
+  String get anyChartMetricCarbs => '炭水化物';
+
+  @override
+  String get anyChartMetricFat => '脂質';
+
+  @override
+  String get anyChartMetricWater => '水分摂取';
+
+  @override
+  String get anyChartMetricCaffeine => 'カフェイン';
+
+  @override
+  String get anyChartMetricSugar => '糖類';
+
+  @override
+  String get anyChartMetricFiber => '食物繊維';
+
+  @override
+  String get anyChartMetricSalt => '食塩';
+
+  @override
+  String get anyChartMetricCalorieDelta => '目標カロリー差';
+
+  @override
+  String get anyChartMetricWeight => '体重';
+
+  @override
+  String get anyChartMetricWeightTrend => '体重トレンド';
+
+  @override
+  String get anyChartMetricBodyFat => '体脂肪率';
+
+  @override
+  String get anyChartMetricSteps => '歩数';
+
+  @override
+  String get anyChartMetricCardioDuration => '有酸素時間';
+
+  @override
+  String get anyChartMetricCardioDistance => '有酸素距離';
+
+  @override
+  String get anyChartMetricCardioCalories => '有酸素消費カロリー';
+
+  @override
+  String get anyChartMetricTrainingVolume => 'トレーニング量';
+
+  @override
+  String get anyChartMetricTrainingSets => '完了セット数';
+
+  @override
+  String get anyChartMetricTrainingReps => '総レップ数';
+
+  @override
+  String get anyChartMetricTrainingDuration => 'ワークアウト時間';
+
+  @override
+  String get anyChartMetricTrainingWorkouts => 'ワークアウト回数';
+
+  @override
+  String get anyChartMetricTrainingRpe => '平均RPE';
+
+  @override
+  String get anyChartMetricTrainingRir => '平均RIR';
+
+  @override
+  String get anyChartMetricTrainingMaxE1rm => '日別最大推定1RM';
+
+  @override
+  String get anyChartMetricWellbeingEnergy => 'エネルギー';
+
+  @override
+  String get anyChartMetricWellbeingSleep => '熟睡感';
+
+  @override
+  String get anyChartMetricWellbeingHunger => '空腹感';
+
+  @override
+  String get anyChartMetricWellbeingSatiety => '満腹感';
+
+  @override
+  String get anyChartMetricWellbeingComplaints => '不調・症状';
+
+  @override
+  String get anyChartMetricWellbeingSeverity => '症状の強さ';
+
+  @override
+  String get anyChartMetricWellbeingBowel => '排便回数';
+
+  @override
+  String get anyChartMetricSupplementsLogs => 'サプリ摂取回数';
+
+  @override
+  String get surveyTitle => 'フィードバック';
+
+  @override
+  String get surveyInvite => '次に欲しい機能は？';
+
+  @override
+  String get surveyLetter =>
+      'Train Libre を使ってくれてありがとう！役立っていることや、まだ足りないことを教えてください。すべての回答に私自身が目を通し、次の開発に活かします。';
+
+  @override
+  String get surveyTime => '約2分';
+
+  @override
+  String get surveyStart => '回答する';
+
+  @override
+  String get surveyLater => '後で';
+
+  @override
+  String get surveyNo => '今回は参加しない';
+
+  @override
+  String get surveyUses => 'Train Libre を何に使っていますか？';
+
+  @override
+  String get surveyMultiple => '当てはまるものをすべて選んでください。';
+
+  @override
+  String get surveyPrimary => '一番の目的は何ですか？';
+
+  @override
+  String get surveyUseOptions =>
+      'トレーニング · 食事管理 · 減量 · 筋肥大 · 筋力 · 統計 · 睡眠と回復 · 健康データ · サプリ · AIアシスタント · トレーニング計画 · 習慣 · その他';
+
+  @override
+  String get surveyLayout => '何を中心に表示しますか？';
+
+  @override
+  String get surveyLayoutHint => '明日 Train Libre を開いたとき、何が見たいですか？';
+
+  @override
+  String get surveyLayoutOptions => 'トレーニングのみ · 食事管理のみ · すべて表示 · 自分で選ぶ';
+
+  @override
+  String get surveyLayoutDetail =>
+      'ワークアウト・計画・筋力 · 食事・栄養素・目標 · 運動と食事を一緒に表示 · 表示する項目を自分で選択';
+
+  @override
+  String get surveyPriorities => '次に開発してほしい機能は？';
+
+  @override
+  String get surveyRankHint => '優先順にいくつでも選べます。数字をタップして順位を上げ、行をタップして選択を解除します。';
+
+  @override
+  String get surveyFeatures =>
+      'スマートウォッチアプリ · 種目のアニメーション · 友達とコミュニティ · トレーニング計画の公開 · 統計の充実 · 筋力の比較 · 表示のカスタマイズ · タブレットアプリ · 献立作成 · APIキー不要のAI · プライベート同期とバックアップ · 継続記録と実績 · ショートカットと自動化 · 既存機能の改善';
+
+  @override
+  String get surveyWatch => '腕時計で Train Libre を使いたいですか？';
+
+  @override
+  String get surveyWatchOptions =>
+      'Apple Watch · Wear OS · Garmin · その他のスマートウォッチ · 将来的には使いたい · いいえ';
+
+  @override
+  String get surveyWatchActions => '時計で何をしたいですか？';
+
+  @override
+  String get surveyWatchTasks =>
+      'セット完了の記録 · 重量と回数の変更 · 休憩タイマー · 心拍数の確認 · スマホなしで運動 · 食事と水分の記録';
+
+  @override
+  String get surveySocial => '交流機能はどれくらい重要ですか？';
+
+  @override
+  String get surveySocialItems => '友達をフォロー · 進捗を共有 · 新しいプランを探す · ユーザーを見つける';
+
+  @override
+  String get surveyImportance => '不要 · 少し · 重要 · とても重要';
+
+  @override
+  String get surveyPublish => '自分のプランを共有しますか？';
+
+  @override
+  String get surveyPublishing => '一般公開 · 友達のみ · 検討したい · 閲覧のみ · 興味なし';
+
+  @override
+  String get surveyAi => 'AIをどう使いたいですか？';
+
+  @override
+  String get surveyAiHint =>
+      '個人のAPIキーが不要なAIには運用費がかかります。このオプションのみ有料で、基本機能は引き続き無料です。';
+
+  @override
+  String get surveyAiOptions =>
+      '自分のAPIキーを使う · 内蔵AIに課金する · 無料なら使う · 端末内のAIを希望 · AIは使わない · 設定方法がわからない';
+
+  @override
+  String get surveyPrice => '適切な月額料金は？';
+
+  @override
+  String get surveyPrices => '2ユーロまで · 3〜5ユーロ · 6〜8ユーロ · 9ユーロ以上';
+
+  @override
+  String get surveyStyle => 'どんな使い心地が理想ですか？';
+
+  @override
+  String get surveyStats => '統計の量';
+
+  @override
+  String get surveyStatsOptions => '少なく · 今のまま · 多く';
+
+  @override
+  String get surveyDesign => 'デザイン';
+
+  @override
+  String get surveyDesignOptions =>
+      'シンプルでデータ重視 · 親しみやすく励ましてくれる · アニメーションで楽しく · 自分で設定したい';
+
+  @override
+  String get surveyMotivation => 'やる気につながるものは？';
+
+  @override
+  String get surveyRewards => '継続日数 · バッジ · 週間レポート · 年間まとめ · 色とテーマ · 今のまま';
+
+  @override
+  String get surveyRating => 'Train Libre に満足していますか？';
+
+  @override
+  String get surveyLow => '不満';
+
+  @override
+  String get surveyHigh => 'とても満足';
+
+  @override
+  String get surveyWrite => '一つだけ変えられるなら何を変えますか？';
+
+  @override
+  String get surveyHint => '足りないもの、残してほしいものは？';
+
+  @override
+  String get surveyPrivate => '個人情報や医療情報は記入しないでください。';
+
+  @override
+  String get surveyOnce =>
+      '回答だけをランダムな使い切りIDとともに PostHog EU へ送信します。プロフィール、運動記録、端末IDは含みません。利用分析はオフのままです。';
+
+  @override
+  String get surveySend => '回答を送信';
+
+  @override
+  String get surveySendOnce => '今回のみ送信';
+
+  @override
+  String get surveyDecline => '送信しない';
+
+  @override
+  String get surveySure => 'よろしいですか？';
+
+  @override
+  String get surveyHelp => '回答は今後の開発にとても役立ちます。';
+
+  @override
+  String get surveyOnceShort => 'PostHog EU に一度だけ送信します。利用分析はオフのままです。';
+
+  @override
+  String get surveySendInstead => 'いいえ、送信する';
+
+  @override
+  String get surveyDiscard => '回答を破棄しますか？';
+
+  @override
+  String get surveyConfirm =>
+      '使い切りIDと回答を送信します。プロフィールや運動記録は含みません。利用分析の設定は変わりません。';
+
+  @override
+  String get surveyStay => 'はい、破棄する';
+
+  @override
+  String get surveyReassure => '編集を続ける';
+
+  @override
+  String get surveyThanks => 'ご協力ありがとうございます！';
+
+  @override
+  String get surveySent => '回答を受け取りました。Train Libre の今後の開発に向けて、私自身が目を通します。';
+
+  @override
+  String get surveyError => '送信を確認できませんでした。回答は残っています。もう一度お試しください。';
+
+  @override
+  String get surveyOptional => '回答はすべて任意です。';
+
+  @override
+  String get surveySkip => 'スキップ';
+
+  @override
+  String get surveyEmpty => '回答を選ぶかコメントを書いてください。';
 }

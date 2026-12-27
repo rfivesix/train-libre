@@ -6,6 +6,14 @@
   Poi esegui: python3 script/build_whats_new.py --write --sync-store
 -->
 
+## 1.8.1
+
+{chart_line} Any-Chart: Confronta due valori in un grafico. Per esempio, quanto ti muovi dopo una notte di poco sonno?
+
+{activity} Obiettivi di peso: Vedi insieme la tendenza del peso e la linea dell’obiettivo. Se non raggiungi il traguardo in tempo, puoi prorogare la scadenza dalla stessa schermata.
+
+{mic} Dettatura dei pasti: Tocca il microfono nello scanner IA per seguire il testo in tempo reale e rileggerlo prima dell’analisi. In caso di errori temporanei di Gemini, l’app riprova automaticamente.
+
 ## 1.8.0
 
 {dumbbell} Allenamenti più flessibili: Sostituisci un esercizio durante la sessione senza perdere serie e note. Con 150 novità, ora puoi scegliere tra oltre 1.000 esercizi. Cerca per gruppo muscolare, movimento e attrezzo. Organizza le routine in cartelle, imposta un intervallo di ripetizioni, ad esempio da 8 a 12, e aggiungi più note per esercizio. I timer delle serie e delle pause restano visibili anche quando riduci a icona l’allenamento.

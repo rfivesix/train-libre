@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
+import '../../data/database_helper.dart';
 import 'package:flutter/services.dart';
 
 class HealthHeartRateSampleDto {
@@ -78,6 +80,19 @@ class HealthPlatformHeartRate
     DateTime fromUtc,
     DateTime toUtc,
   ) async {
+    if (kIsWeb) {
+      final db = DatabaseHelper.instance.dbInstance;
+      final rows = await db.customSelect('SELECT * FROM demo_pulse ORDER BY sampled_at').get();
+      return [
+        for (final row in rows)
+          if (row.read<int>('sampled_at') >= fromUtc.millisecondsSinceEpoch &&
+              row.read<int>('sampled_at') < toUtc.millisecondsSinceEpoch &&
+              row.read<bool>('resting') == (method == 'readRestingHeartRateSamples'))
+            HealthHeartRateSampleDto(
+              sampledAtUtc: DateTime.fromMillisecondsSinceEpoch(row.read<int>('sampled_at'), isUtc:true),
+              bpm: row.read<double>('bpm'),sourceId:'demo'),
+      ];
+    }
     final response = await _channel.invokeMethod<List<dynamic>>(
       method,
       <String, dynamic>{

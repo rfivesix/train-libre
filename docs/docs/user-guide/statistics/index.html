@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' data: https:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests;">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -148,7 +148,7 @@
 <li><a href="../measurements/index.html" class="sidebar-link">Record body weight and other measurements</a></li>
 <li><a href="index.html" class="sidebar-link active" aria-current="page">Read the Statistics hub</a></li>
 <li><a href="../training-statistics/index.html" class="sidebar-link">Read training statistics</a></li>
-<li><a href="../body-nutrition-statistics/index.html" class="sidebar-link">Read Body &amp; Nutrition statistics</a></li>
+<li><a href="../body-nutrition-statistics/index.html" class="sidebar-link">Compare weight and nutrition in Any-Chart</a></li>
 <li><a href="../health-data/index.html" class="sidebar-link">Connect health data</a></li>
 <li><a href="../widgets/index.html" class="sidebar-link">Use Train Libre widgets and quick actions</a></li>
 <li><a href="../live-activities/index.html" class="sidebar-link">Live Activities and workout updates</a></li>
@@ -190,13 +190,14 @@
 <p>The hub uses a fixed timeframe appropriate to each card. Open a card to explore other periods using the controls in its detail screen. The summary tiles use their own labeled lifetime or 30-day periods.</p>
 <p>On supported detail screens, swipe horizontally to move between periods or use the date arrows. For a weekly view, the rolling last seven days sit between the previous calendar week and the current calendar week. Check the date label to see which range is selected. <strong>MAX</strong> covers all available history. The previous chart stays visible while new data loads.</p>
 <h2 id="available-cards" class="doc-h2">Available cards<a href="#available-cards" class="header-anchor" aria-label="Link to section">#</a></h2>
-<p>Cards are grouped under <strong>Activity</strong>, <strong>Recovery</strong>, <strong>Body</strong>, <strong>Training</strong>, and <strong>Nutrition</strong> in <strong>Edit Statistics</strong> and <strong>Show All Data</strong>. The hub can show these cards:</p>
+<p>Cards are grouped under <strong>Explore</strong>, <strong>Activity</strong>, <strong>Recovery</strong>, <strong>Body</strong>, <strong>Training</strong>, and <strong>Nutrition</strong> in <strong>Edit Statistics</strong> and <strong>Show All Data</strong>. The hub can show these cards:</p>
 <ul class="doc-list">
+<li><strong>Explore</strong> includes <a href="../body-nutrition-statistics/index.html">Any-Chart</a>. Start with a saved profile or choose one or two metrics.</li>
 <li><strong>Activity:</strong> <strong>Steps</strong> appears when step tracking is enabled. Its large count is for <strong>Today</strong>, with the last seven days in the chart. Tapping it opens <strong>Steps</strong> at today’s <strong>Day</strong> view. See <a href="../health-data/index.html#find-imported-data">steps and health data</a>.</li>
 <li><strong>Recovery:</strong> <strong>Sleep score</strong>, <strong>Pulse</strong>, and <strong>Muscle Readiness</strong>. Sleep and pulse depend on their tracking options. The sleep and pulse cards open their detail views at today; Muscle Readiness opens the recovery tracker. See <a href="../health-data/index.html#find-imported-data">steps, sleep, and pulse</a> and <a href="../training-statistics/index.html">training statistics</a>.</li>
-<li><strong>Body:</strong> <strong>Body & Nutrition</strong> uses the last 30 days and opens a detail view with that period selected. <strong>Body measurements</strong> is a shortcut to Measurements, which has its own date range. See <a href="../body-nutrition-statistics/index.html">Body & Nutrition statistics</a> and <a href="../measurements/index.html">record body measurements</a>.</li>
-<li><strong>Training:</strong> <strong>Training Rhythm</strong>, <strong>New Personal Bests</strong>, and <strong>Muscle Groups</strong>. The hub summary for Training Rhythm is fixed to <strong>Last 6 weeks</strong>, and Muscle Groups to <strong>Last 8 weeks</strong>. New Personal Bests uses the last 30 days. Their detail screens have separate date controls. See <a href="../training-statistics/index.html">training statistics</a>.</li>
-<li><strong>Nutrition:</strong> <strong>Nutrition</strong> summarizes calories and macronutrients; <strong>Water</strong> summarizes logged fluid; <strong>Micronutrients</strong> summarizes vitamins, minerals, and other nutrients from BLS catalog foods logged in the Diary. Nutrition and Micronutrients use the last seven days; Water uses today. Each opens its own detail view. See <a href="../body-nutrition-statistics/index.html">Body & Nutrition statistics</a>, <a href="#review-micronutrients">micronutrients</a>, and <a href="../water-and-drinks/index.html">log water and drinks</a>.</li>
+<li><strong>Body</strong> includes <a href="../measurements/index.html">Body measurements</a>, which opens Measurements with its own date range. To compare weight with nutrition, open <strong>Any-Chart</strong> under <strong>Explore</strong>.</li>
+<li><strong>Training:</strong> <strong>Training Rhythm</strong>, <strong>New Personal Bests</strong>, <strong>Muscle Groups</strong>, and <a href="../training-statistics/index.html#track-strength-and-dots">Strength</a>. Strength is available in <strong>Show All Data</strong> and can be pinned manually. The hub summary for Training Rhythm is fixed to <strong>Last 6 weeks</strong>, and Muscle Groups to <strong>Last 8 weeks</strong>. New Personal Bests uses the last 30 days. Their detail screens have separate date controls. See <a href="../training-statistics/index.html">training statistics</a>.</li>
+<li><strong>Nutrition:</strong> <strong>Nutrition</strong> summarizes calories and macronutrients; <strong>Water</strong> summarizes logged fluid; <strong>Micronutrients</strong> summarizes vitamins, minerals, and other nutrients from BLS catalog foods logged in the Diary. Nutrition and Micronutrients use the last seven days; Water uses today. Each opens its own detail view. See <a href="../body-nutrition-statistics/index.html">Any-Chart and Nutrition statistics</a>, <a href="#review-micronutrients">micronutrients</a>, and <a href="../water-and-drinks/index.html">log water and drinks</a>.</li>
 </ul>
 <h2 id="read-muscle-readiness" class="doc-h2">Read Muscle Readiness<a href="#read-muscle-readiness" class="header-anchor" aria-label="Link to section">#</a></h2>
 <p>Open <strong>Muscle Readiness</strong> to see how many muscle groups are <strong>Recovering</strong>, <strong>Ready</strong> or <strong>Fresh</strong>. The map, statistics card, shared report and <a href="../widgets/index.html#read-the-muscle-readiness-widget">widgets</a> show group states without a single overall score. Open a muscle group for its individual estimate.</p>

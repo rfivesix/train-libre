@@ -6,6 +6,14 @@
   Danach ausführen: python3 script/build_whats_new.py --write --sync-store
 -->
 
+## 1.8.1
+
+{chart_line} Any-Chart: Vergleiche zwei Werte in einem Diagramm. Wie aktiv bist du zum Beispiel nach einer kurzen Nacht?
+
+{activity} Gewichtsziele: Du siehst deinen Gewichtstrend und die Ziellinie auf einen Blick. Hast du dein Ziel noch nicht erreicht, kannst du die Frist direkt verlängern.
+
+{mic} Mahlzeiten diktieren: Tippe im KI-Scanner aufs Mikrofon und lies live mit. Vor der Analyse kannst du den Text prüfen. Bei vorübergehenden Gemini-Fehlern versucht es die App automatisch erneut.
+
 ## 1.8.0
 
 {dumbbell} Noch besser trainieren: Tausche im Training Übungen aus, ohne Sätze oder Notizen zu verlieren. Mit 150 neuen Übungen hast du jetzt über 1.000 zur Auswahl. Suche nach Muskelgruppe, Bewegung und Gerät. Sortiere Routinen in Ordner, lege Wiederholungsbereiche wie 8–12 fest und ergänze mehrere Notizen pro Übung. Auch im minimierten Workout bleiben Satz- und Pausentimer sichtbar.

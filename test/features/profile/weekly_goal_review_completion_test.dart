@@ -142,6 +142,15 @@ void main() {
     DatabaseHelper.setDriftDb(database);
     repository = GoalRepositoryImpl(database: database);
 
+    await DatabaseHelper.instance.saveUserProfile(name: 'Test');
+    await DatabaseHelper.instance.saveUserGoals(
+      calories: 2400,
+      protein: 130,
+      carbs: 245,
+      fat: 75,
+      water: 2600,
+      steps: 9000,
+    );
     testGoal = await repository.createGoal(
       baselineValueKg: 80,
       baselineDate: DateTime(2026, 1, 1),
@@ -222,13 +231,14 @@ void main() {
   }
 
   testWidgets(
-    'WeeklyGoalReviewScreen triggers recalculateAndApply when user keeps current goals',
+    'WeeklyGoalReviewScreen closes the review without changing targets',
     (tester) async {
       tester.view.physicalSize = const Size(1080, 4000);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
 
+      await repository.saveReview(testReview);
       final mockService = _MockRecommendationService(
         resultToReturn: dummyRecommendation,
       );
@@ -253,60 +263,63 @@ void main() {
 
       await tester.tap(keepCurrentButton);
       await tester.pumpAndSettle();
-      expect(
-        find.text('Ziel beibehalten und Tagesziele aktualisieren?'),
-        findsOneWidget,
-      );
-      await tester.tap(
-        find.text('Ziel beibehalten und Tagesziele aktualisieren').last,
-      );
       for (int i = 0; i < 5; i++) {
         await tester.pump(const Duration(milliseconds: 100));
       }
 
-      expect(mockService.recalculateAndApplyCalls, 1);
+      expect(mockService.recalculateAndApplyCalls, 0);
+      final settings = await DatabaseHelper.instance.getAppSettings();
+      expect(settings?.targetCalories, 2400);
+      expect(settings?.targetWater, 2600);
+      expect(settings?.targetSteps, 9000);
+      expect(settings?.targetProtein, 130);
     },
   );
 
-  testWidgets(
-    'WeeklyGoalReviewScreen triggers recalculateAndApply when user applies recommendation',
-    (tester) async {
-      tester.view.physicalSize = const Size(1080, 4000);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
+  testWidgets('WeeklyGoalReviewScreen applies exactly the displayed targets', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1080, 4000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
 
-      final mockService = _MockRecommendationService(
-        resultToReturn: dummyRecommendation,
-      );
+    await repository.saveReview(testReview);
+    final mockService = _MockRecommendationService(
+      resultToReturn: dummyRecommendation,
+    );
 
-      await tester.pumpWidget(
-        createTestWidget(
-          child: WeeklyGoalReviewScreen(
-            goal: testGoal,
-            review: testReview,
-            repository: repository,
-            recommendationService: mockService,
-          ),
+    await tester.pumpWidget(
+      createTestWidget(
+        child: WeeklyGoalReviewScreen(
+          goal: testGoal,
+          review: testReview,
+          repository: repository,
+          recommendationService: mockService,
         ),
-      );
+      ),
+    );
 
-      for (int i = 0; i < 5; i++) {
-        await tester.pump(const Duration(milliseconds: 100));
-      }
+    for (int i = 0; i < 5; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
 
-      // Find the "Empfohlene Tageswerte übernehmen" button
-      final applyButton = find.text('Tagesziele übernehmen');
-      expect(applyButton, findsOneWidget);
+    // Find the "Empfohlene Tageswerte übernehmen" button
+    final applyButton = find.text('Tagesziele übernehmen');
+    expect(applyButton, findsOneWidget);
 
-      await tester.tap(applyButton);
-      for (int i = 0; i < 5; i++) {
-        await tester.pump(const Duration(milliseconds: 100));
-      }
+    await tester.tap(applyButton);
+    for (int i = 0; i < 5; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
 
-      expect(mockService.recalculateAndApplyCalls, 1);
-    },
-  );
+    expect(mockService.recalculateAndApplyCalls, 0);
+    final settings = await DatabaseHelper.instance.getAppSettings();
+    expect(settings?.targetCalories, 2100);
+    expect(settings?.targetWater, 2600);
+    expect(settings?.targetSteps, 9000);
+    expect(settings?.targetProtein, 160);
+  });
 
   testWidgets(
     'insufficient data defers the review without applying nutrition targets',
@@ -425,7 +438,12 @@ void main() {
         await tester.pump(const Duration(milliseconds: 100));
       }
 
-      expect(mockService.recalculateAndApplyCalls, 1);
+      expect(mockService.recalculateAndApplyCalls, 0);
+      final settings = await DatabaseHelper.instance.getAppSettings();
+      expect(settings?.targetCalories, 2050);
+      expect(settings?.targetWater, 2600);
+      expect(settings?.targetSteps, 9000);
+      expect(settings?.targetProtein, 160);
       final updatedGoal = await repository.getGoalById(testGoal.id);
       expect(updatedGoal?.desiredWeeklyRateKg, -0.65);
       expect(updatedGoal?.targetDate, testGoal.targetDate);
@@ -507,7 +525,12 @@ void main() {
         await tester.pump(const Duration(milliseconds: 100));
       }
 
-      expect(mockService.recalculateAndApplyCalls, 1);
+      expect(mockService.recalculateAndApplyCalls, 0);
+      final settings = await DatabaseHelper.instance.getAppSettings();
+      expect(settings?.targetCalories, 1900);
+      expect(settings?.targetWater, 2600);
+      expect(settings?.targetSteps, 9000);
+      expect(settings?.targetProtein, 160);
       final updatedGoal = await repository.getGoalById(testGoal.id);
       // Rate is capped to safe rate (-0.5)
       expect(updatedGoal?.desiredWeeklyRateKg, -0.5);

@@ -1,8 +1,11 @@
 // lib/widgets/glass_progress_bar.dart
+import 'dart:math' as math;
+
 import 'package:figma_squircle/figma_squircle.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../util/design_constants.dart';
+import 'goal_pixel_grid.dart';
 
 /// A progress bar widget with a glass background and a solid fill color.
 ///
@@ -41,6 +44,25 @@ class GlassProgressBar extends StatefulWidget {
   /// Number of decimal digits to format the value with. Defaults to 0 (no post-comma).
   final int decimalDigits;
 
+  final Widget? content;
+
+  /// A self-sizing card with the diary progress fill behind custom content.
+  const GlassProgressBar.card({
+    super.key,
+    required double progress,
+    required this.color,
+    required Widget child,
+  }) : value = progress,
+       target = 1,
+       content = child,
+       label = '',
+       unit = '',
+       height = 0,
+       disableShadow = true,
+       borderRadius = DesignConstants.borderRadiusL,
+       customSubtitle = null,
+       decimalDigits = 0;
+
   const GlassProgressBar({
     super.key,
     required this.label,
@@ -53,7 +75,7 @@ class GlassProgressBar extends StatefulWidget {
     this.disableShadow = false,
     this.customSubtitle,
     this.decimalDigits = 0,
-  });
+  }) : content = null;
 
   @override
   State<GlassProgressBar> createState() => _GlassProgressBarState();
@@ -98,6 +120,7 @@ class _GlassProgressBarState extends State<GlassProgressBar> {
           curve: Curves.easeOutCubic,
           builder: (context, animatedTarget, _) {
             return _GlassProgressBarPainter(
+              content: widget.content,
               label: widget.label,
               unit: widget.unit,
               value: animatedValue,
@@ -129,7 +152,9 @@ class _GlassProgressBarPainter extends StatelessWidget {
   final String? customSubtitle;
   final int decimalDigits;
 
+  final Widget? content;
   const _GlassProgressBarPainter({
+    required this.content,
     required this.label,
     required this.unit,
     required this.value,
@@ -178,121 +203,136 @@ class _GlassProgressBarPainter extends StatelessWidget {
         // cards, so it follows the same flat surface treatment.
         shadows: null,
       ),
+      // Outline the light goal card above the fill without changing its layout.
+      foregroundDecoration: content != null && !isDark
+          ? ShapeDecoration(
+              shape: squircle.copyWith(
+                side: const BorderSide(color: Color(0x26000000), width: 1),
+              ),
+            )
+          : null,
       child: ClipPath(
         clipper: clipper,
         child: Container(
-          height: effectiveHeight,
+          height: content == null ? effectiveHeight : null,
           decoration: ShapeDecoration(
             color: isDark ? DesignConstants.summaryCardDarkMode : Colors.white,
             shape: squircle.copyWith(side: BorderSide.none),
           ),
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              Widget buildTextContent({required bool isFilled}) {
-                final colorScheme = theme.colorScheme;
-                final primaryColor = textColor;
-                final secondaryColor = isFilled
-                    ? (isDark
-                          ? Colors.white.withValues(alpha: 0.9)
-                          : const Color(0xFF1C1C1E).withValues(alpha: 0.85))
-                    : colorScheme.onSurface.withValues(alpha: 0.8);
+          child: content != null
+              ? _GoalFill(progress: progress, color: color, child: content!)
+              : LayoutBuilder(
+                  builder: (context, constraints) {
+                    Widget buildTextContent({required bool isFilled}) {
+                      final colorScheme = theme.colorScheme;
+                      final primaryColor = textColor;
+                      final secondaryColor = isFilled
+                          ? (isDark
+                                ? Colors.white.withValues(alpha: 0.9)
+                                : const Color(0xFF1C1C1E)
+                                      .withValues(alpha: 0.85))
+                          : colorScheme.onSurface.withValues(alpha: 0.8);
 
-                // Subtle shadow only in dark mode on filled bar to enhance edge definition
-                final shadows = (isFilled && isDark && value > 0)
-                    ? [
-                        Shadow(
-                          color: Colors.black.withValues(alpha: 0.35),
-                          offset: const Offset(0, 1),
-                          blurRadius: 2.0,
+                      // Subtle shadow only in dark mode on filled bar to enhance edge definition
+                      final shadows = (isFilled && isDark && value > 0)
+                          ? [
+                              Shadow(
+                                color: Colors.black.withValues(alpha: 0.35),
+                                offset: const Offset(0, 1),
+                                blurRadius: 2.0,
+                              ),
+                            ]
+                          : null;
+
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: DesignConstants.spacingM,
+                          vertical: DesignConstants.spacingXS,
                         ),
-                      ]
-                    : null;
-
-                return Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: DesignConstants.spacingM,
-                    vertical: DesignConstants.spacingXS,
-                  ),
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerLeft,
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          label,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            color: primaryColor,
-                            shadows: shadows,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          customSubtitle ??
-                              (hasTarget
-                                  ? '${value.toStringAsFixed(decimalDigits)} / ${target.toStringAsFixed(0)}${unit.isEmpty ? '' : ' $unit'}'
-                                  : '${value.toStringAsFixed(decimalDigits)}${unit.isEmpty ? '' : ' $unit'}'),
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: secondaryColor,
-                            shadows: shadows,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              }
-
-              return Stack(
-                fit: StackFit.expand,
-                children: [
-                  // Layer 1: Unfilled background text content
-                  Positioned.fill(child: buildTextContent(isFilled: false)),
-
-                  // Layer 2: Clipped progress bar + filled text content
-                  if (progress > 0)
-                    Positioned.fill(
-                      child: ClipRect(
-                        clipper: _HorizontalProgressClipper(progress),
-                        child: Stack(
-                          fit: StackFit.expand,
-                          children: [
-                            DecoratedBox(
-                              decoration: BoxDecoration(color: color),
-                            ),
-                            if (isDark && value > 0)
-                              Positioned.fill(
-                                child: DecoratedBox(
-                                  decoration: BoxDecoration(
-                                    gradient: LinearGradient(
-                                      begin: Alignment.centerLeft,
-                                      end: Alignment.centerRight,
-                                      colors: [
-                                        Colors.black.withValues(alpha: 0.15),
-                                        Colors.transparent,
-                                      ],
-                                      stops: const [0.0, 0.6],
-                                    ),
-                                  ),
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.centerLeft,
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                label,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  color: primaryColor,
+                                  shadows: shadows,
+                                  fontWeight: FontWeight.bold,
                                 ),
                               ),
-                            Positioned.fill(
-                              child: buildTextContent(isFilled: true),
-                            ),
-                          ],
+                              const SizedBox(height: 2),
+                              Text(
+                                customSubtitle ??
+                                    (hasTarget
+                                        ? '${value.toStringAsFixed(decimalDigits)} / ${target.toStringAsFixed(0)}${unit.isEmpty ? '' : ' $unit'}'
+                                        : '${value.toStringAsFixed(decimalDigits)}${unit.isEmpty ? '' : ' $unit'}'),
+                                style: theme.textTheme.bodyMedium?.copyWith(
+                                  color: secondaryColor,
+                                  shadows: shadows,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                    ),
-                ],
-              );
-            },
-          ),
+                      );
+                    }
+
+                    return Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        // Layer 1: Unfilled background text content
+                        Positioned.fill(
+                          child: buildTextContent(isFilled: false),
+                        ),
+
+                        // Layer 2: Clipped progress bar + filled text content
+                        if (progress > 0)
+                          Positioned.fill(
+                            child: ClipRect(
+                              clipper: _HorizontalProgressClipper(progress),
+                              child: Stack(
+                                fit: StackFit.expand,
+                                children: [
+                                  DecoratedBox(
+                                    decoration: BoxDecoration(color: color),
+                                  ),
+                                  if (isDark && value > 0)
+                                    Positioned.fill(
+                                      child: DecoratedBox(
+                                        decoration: BoxDecoration(
+                                          gradient: LinearGradient(
+                                            begin: Alignment.centerLeft,
+                                            end: Alignment.centerRight,
+                                            colors: [
+                                              Colors.black.withValues(
+                                                alpha: 0.15,
+                                              ),
+                                              Colors.transparent,
+                                            ],
+                                            stops: const [0.0, 0.6],
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  Positioned.fill(
+                                    child: buildTextContent(isFilled: true),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                      ],
+                    );
+                  },
+                ),
         ),
       ),
     );
@@ -313,4 +353,166 @@ class _HorizontalProgressClipper extends CustomClipper<Rect> {
   bool shouldReclip(_HorizontalProgressClipper oldClipper) {
     return oldClipper.progress != progress;
   }
+}
+
+/// Progress fill and fixed pixel grid rendered strictly behind card text.
+class _GoalFill extends StatefulWidget {
+  final double progress;
+  final Color color;
+  final Widget child;
+  const _GoalFill({
+    required this.progress,
+    required this.color,
+    required this.child,
+  });
+
+  @override
+  State<_GoalFill> createState() => _GoalFillState();
+}
+
+class _GoalFillState extends State<_GoalFill>
+    with SingleTickerProviderStateMixin {
+  late final _clock = AnimationController(vsync: this);
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _sync();
+  }
+
+  @override
+  void didUpdateWidget(_GoalFill oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _sync();
+  }
+
+  void _sync() {
+    final running =
+        widget.progress > 0 &&
+        !MediaQuery.disableAnimationsOf(context) &&
+        TickerMode.valuesOf(context).enabled;
+    if (!running) {
+      if (_clock.isAnimating) _clock.stop();
+      return;
+    }
+    // Changing the period preserves the current phase during progress tweens.
+    final speed = .16 + .84 * widget.progress * widget.progress;
+    final period = Duration(milliseconds: (12000 / speed).round());
+    if (!_clock.isAnimating || _clock.duration != period) {
+      _clock.duration = period;
+      _clock.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _clock.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => RepaintBoundary(
+    child: CustomPaint(
+      painter: _GoalFillPainter(
+        widget.color,
+        widget.progress,
+        _clock,
+        Theme.of(context).brightness,
+      ),
+      child: RepaintBoundary(child: widget.child),
+    ),
+  );
+}
+
+class _GoalFillPainter extends CustomPainter {
+  final Color color;
+  final double progress;
+  final Animation<double> clock;
+  final Brightness brightness;
+  _GoalFillPainter(this.color, this.progress, this.clock, this.brightness)
+    : super(repaint: clock);
+
+  static const int _gradientStops = 16;
+  static const double _edgeCurveSteepness = 6.0;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final width = size.width * progress;
+    if (width <= 0 || size.isEmpty) return;
+    final paint = Paint();
+    // Subtle fill across the bar with an exponential ramp toward the progress
+    // boundary so the edge stays prominent while text over it remains readable.
+    final rect = Rect.fromLTWH(0, 0, width, size.height);
+    final expDenom = math.exp(_edgeCurveSteepness) - 1;
+    final edgeBoost = color.a * (1.05 + 0.70 * progress);
+    final colors = <Color>[];
+    final stops = <double>[];
+    for (int s = 0; s <= _gradientStops; s++) {
+      final t = s / _gradientStops;
+      final expCurve = (math.exp(_edgeCurveSteepness * t) - 1) / expDenom;
+      final baseAlpha = color.a * (0.58 + 0.42 * t);
+      final alpha = (baseAlpha + edgeBoost * expCurve).clamp(0.0, 0.56);
+      colors.add(color.withValues(alpha: alpha));
+      stops.add(t);
+    }
+    paint.shader = LinearGradient(
+      colors: colors,
+      stops: stops,
+    ).createShader(rect);
+    canvas.drawRect(rect, paint);
+    paint.shader = null;
+
+    canvas.save();
+    canvas.clipRect(rect);
+    _paintGrid(canvas, rect, paint);
+    canvas.restore();
+  }
+
+  void _paintGrid(Canvas canvas, Rect rect, Paint paint) {
+    const pitch = GoalPixelGrid.pitch;
+    const side = GoalPixelGrid.side;
+    const inset = GoalPixelGrid.inset;
+    const radius = Radius.circular(1.3);
+    final band = math.min(rect.width, 48 + rect.width * .48);
+    if (rect.height < pitch) return;
+    final grid = GoalPixelGrid(rect.height);
+    final rows = grid.rows;
+    final rowPitch = grid.rowPitch;
+    final top = grid.top;
+    final time = clock.value * 2 * math.pi;
+    final dark = brightness == Brightness.dark;
+    final intensity = .32 + .68 * progress;
+
+    // Count columns from the fill edge. Only the gray tone and opacity
+    // change with time, while the pattern fades into the gradient on the left.
+    for (var col = 0; col * pitch < band; col++) {
+      final x = rect.right - inset - side - col * pitch;
+      final falloff = 1 - col * pitch / band;
+      final edge = falloff * falloff;
+      // Whole cycles keep the loop seamless at any speed.
+      final extraCycles = (14 * edge).round();
+      final amplitude = .38 + .47 * edge;
+      for (var row = 0; row < rows; row++) {
+        final cell = GoalPixelGrid.cell(col, row);
+        final weight = cell.strength + .55 * falloff - .72;
+        if (weight <= 0) continue;
+        final phase = time * (cell.cycles + extraCycles) + cell.phase;
+        final pulse = .5 + .5 * intensity * math.cos(phase);
+        final gray = (dark ? 125 + 125 * pulse : 185 - 115 * pulse).round();
+        final alpha = falloff * weight * (.05 + amplitude * pulse);
+        paint.color = Color.fromRGBO(gray, gray, gray, alpha);
+        final y = top + row * rowPitch;
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(Rect.fromLTWH(x, y, side, side), radius),
+          paint,
+        );
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_GoalFillPainter old) =>
+      progress != old.progress ||
+      color != old.color ||
+      clock != old.clock ||
+      brightness != old.brightness;
 }

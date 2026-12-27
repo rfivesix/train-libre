@@ -26,6 +26,12 @@ The SDK configuration disables person profiles, lifecycle capture, surveys, repl
 
 Event properties are not uniformly coarse buckets. Depending on the event, they include app/platform/OS version, locale, country, time zone, feature and screen keys, counts, durations, booleans, AI provider, and validation outcome metadata. The AI scan telemetry helpers report request metadata rather than the submitted meal text or images. The telemetry service uses closed values or sanitization for selected fields. This describes app-created telemetry payloads; it is not a guarantee about PostHog’s service-side retention or processing beyond the SDK configuration.
 
+### Voluntary survey and diagnostic reports
+
+The [roadmap survey](../user_guide/settings_and_privacy.md#answer-the-roadmap-survey) uses a separate, one-time request to PostHog EU when you choose to send it. It works with usage statistics off. The payload includes answers, any text you enter, a timestamp and a random response ID. It omits analytics IDs, workout logs and diagnostic reports. Free text can identify you.
+
+A direct diagnostic report requires both usage statistics and explicit confirmation of the selected report. Its preview can contain personal or health data. The [iOS rating request](../user_guide/settings_and_privacy.md#app-store-ratings-on-ios) is handled separately by Apple.
+
 ## Feature directory
 
 These articles explain feature logic and its limitations. Practical instructions belong in the [User Guide](../user_guide/overview.md); implementation internals belong in [Developer Documentation](../developer/overview.md).

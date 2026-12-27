@@ -9,7 +9,7 @@ import '../../../domain/repositories/goal_repository.dart';
 import '../../../domain/services/goal_notification_orchestrator.dart';
 import '../../../../app/presentation/widgets/glass_bottom_menu.dart';
 
-/// Central state and validation logic for the 6-step goal creation flow.
+/// Central state and validation logic for goal creation.
 /// Shared between standalone [CreateGoalFlow] and the integrated onboarding flow.
 class GoalFlowState extends ChangeNotifier {
   // Step 0: Absicht / Preset
@@ -91,7 +91,9 @@ class GoalFlowState extends ChangeNotifier {
     notifyListeners();
   }
 
+  bool _disposed = false;
   void disposeControllers() {
+    _disposed = true;
     customTitleController.dispose();
     baselineWeightController.dispose();
     targetWeightController.dispose();
@@ -134,7 +136,10 @@ class GoalFlowState extends ChangeNotifier {
       59,
     );
 
+    final requestedDate = startDate;
     final row = await repository.findLatestWeightAtOrBefore(startEndOfDay);
+    if (_disposed || requestedDate != startDate || isManualBaselineMode) return;
+    baselineWeightController.clear();
 
     detectedBaselineWeight = row?.valueKg;
     detectedBaselineDate = row?.date;
@@ -184,6 +189,14 @@ class GoalFlowState extends ChangeNotifier {
     notifyListeners();
   }
 
+  void editBaselineText(UnitService units) {
+    isManualBaselineMode = true;
+    detectedBaselineWeight = null;
+    final kg = getBaselineKg(units);
+    if (kg != null) onBaselineChanged?.call(kg);
+    notifyListeners();
+  }
+
   void setBaselineManual(double weightKg, UnitService unitService) {
     detectedBaselineWeight = weightKg;
     isManualBaselineMode = true;
@@ -205,7 +218,7 @@ class GoalFlowState extends ChangeNotifier {
       return detectedBaselineWeight;
     }
     final parsed = double.tryParse(text.replaceAll(',', '.'));
-    if (parsed == null || parsed <= 0) {
+    if (parsed == null || !parsed.isFinite || parsed <= 0) {
       return detectedBaselineWeight;
     }
     return unitService.convertToMetric(parsed, UnitDimension.weight);
@@ -215,7 +228,7 @@ class GoalFlowState extends ChangeNotifier {
     final text = targetWeightController.text.trim();
     if (text.isEmpty) return null;
     final parsed = double.tryParse(text.replaceAll(',', '.'));
-    if (parsed == null || parsed <= 0) return null;
+    if (parsed == null || !parsed.isFinite || parsed <= 0) return null;
     return unitService.convertToMetric(parsed, UnitDimension.weight);
   }
 
@@ -469,11 +482,13 @@ class GoalFlowState extends ChangeNotifier {
 
     try {
       final previouslyActive = await repository.getActiveNutritionGoal();
+      if (checkConfirmation && !context.mounted) return false;
       if (previouslyActive != null && checkConfirmation && context.mounted) {
         final replace = await showGlassConfirmation(
           context: context,
           title: l10n.goalReplaceActiveTitle,
-          content: l10n.goalReplaceActiveBody,
+          content:
+              '${previouslyActive.title} → $title\n\n${l10n.goalReplaceActiveBody}',
           confirmLabel: l10n.goalReplaceActiveConfirm,
           isDanger: false,
         );

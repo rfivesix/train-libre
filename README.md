@@ -5,6 +5,8 @@
 
   <p><b>Private workout and nutrition tracking for Android and iOS.</b></p>
 
+  <p><a href="https://trainlibre.com/?demo=1"><b>Try the live demo</b></a> · Explore Train Libre in your browser with sample data</p>
+
   <p>
     <a href="https://github.com/rfivesix/train-libre/stargazers">
       <img src="https://img.shields.io/github/stars/rfivesix/train-libre?style=for-the-badge&color=F5B301" alt="Stars">
@@ -172,6 +174,7 @@ Train Libre is built with Flutter and natively supports:
 - **Workout and routine tracker** — [Discover seven plans and 23 routines](documentation/user_guide/training_plans.md#use-a-curated-template) by rfivesix, save editable copies and organize routines in folders. Set rep ranges, swap exercises while keeping logged sets, pin notes and follow timers even when the workout is minimized.
 - **1,000+ offline exercises** — Search the [OpenExerciseDB](https://github.com/rfivesix/OpenExerciseDB) and wger catalog by name, muscle, movement and equipment across languages. [Import workout history](documentation/user_guide/importing_data.md) from Hevy, Strong, CSV or Excel with automatic exercise matching.
 - **Progress Tracking & Analytics:** Real-time personal record (PR) detection, estimated 1-Rep Max (1RM) progression curves (Brzycki model), volume load trends per muscle group, and comprehensive body measurement tracking (arms, chest, waist, hips, calves, thighs) with trend smoothing.
+- [Any-Chart](documentation/user_guide/body_nutrition_statistics.md) compares two metrics over time. [Strength](documentation/user_guide/training_statistics.md#track-strength-and-dots) shows lifted and estimated training DOTS with customizable exercises and shareable results.
 - **Wearable & Health Sync:** Optionally import selected health data, including steps, sleep, heart rate, measurements, and daily nutrition totals, from **Apple Health** or **Health Connect**. Export supported measurements, nutrition, hydration, and workouts; available data and permissions vary by platform.
 - **Muscle Recovery & Readiness:** Per-set effort-aware residual load model with muscle-specific recovery decay and readiness heatmaps, paired with an algorithmic Sleep Health Score across five domains.
 - **Calorie & Macro Tracker:** Track nutrition, hydration, caffeine, creatine, and custom supplements in a local diary with adaptive weekly guidance and a Bayesian TDEE Estimator. Log foods from a catalog or enter macros manually without creating a catalog item.
@@ -256,7 +259,7 @@ The long-term vision, future modules, and planned features are maintained in the
 
 ## License
 
-The application is licensed under [GPL-3.0](LICENSE).
+Train Libre is licensed under the [GNU General Public License](LICENSE), version 3 or (at your option) any later version (`GPL-3.0-or-later`).
 
 The bundled exercise catalog is not. Exercise data comes from
 [OpenExerciseDB](https://github.com/rfivesix/OpenExerciseDB), licensed under

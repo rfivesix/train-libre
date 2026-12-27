@@ -1175,7 +1175,12 @@
     "hero_trust_ads": "No ads",
     "hero_trust_account": "No account needed",
     "hero_trust_local": "Stored on your device",
-    "hero_trust_license": "GPL-3.0",
+    "hero_trust_license": "GPL-3.0-or-later",
+    "demo_open": "Try the live demo",
+    "demo_reset": "Reset",
+    "demo_close": "Close demo",
+    "demo_notice": "30 days of sample data. Changes disappear when you close the demo.",
+    "device_frame_label": "Device frame",
     "hero_explore": "View screenshots",
     "hero_stage_hint": "Select an image to enlarge it",
     "training_kicker": "Training",
@@ -1286,7 +1291,12 @@
     "hero_trust_ads": "Keine Werbung",
     "hero_trust_account": "Ohne Anmeldung",
     "hero_trust_local": "Lokal gespeichert",
-    "hero_trust_license": "GPL-3.0",
+    "hero_trust_license": "GPL-3.0-or-later",
+    "demo_open": "Live-Demo starten",
+    "demo_reset": "Zurücksetzen",
+    "demo_close": "Demo schließen",
+    "demo_notice": "30 Tage Beispieldaten. Beim Schließen der Demo gehen Änderungen verloren.",
+    "device_frame_label": "Geräterahmen",
     "hero_explore": "Zur Galerie",
     "hero_stage_hint": "Zum Vergrößern antippen",
     "training_kicker": "Training",
@@ -1397,7 +1407,12 @@
     "hero_trust_ads": "Sans publicité",
     "hero_trust_account": "Sans inscription",
     "hero_trust_local": "Stockage local",
-    "hero_trust_license": "GPL-3.0",
+    "hero_trust_license": "GPL-3.0-or-later",
+    "demo_open": "Essayer la démo",
+    "demo_reset": "Réinitialiser",
+    "demo_close": "Fermer la démo",
+    "demo_notice": "30 jours de données fictives. Les modifications disparaissent à la fermeture.",
+    "device_frame_label": "Cadre de téléphone",
     "hero_explore": "Voir les captures d’écran",
     "hero_stage_hint": "Touchez une image pour l’agrandir",
     "training_kicker": "Entraînement",
@@ -1508,7 +1523,12 @@
     "hero_trust_ads": "Nessuna pubblicità",
     "hero_trust_account": "Senza registrazione",
     "hero_trust_local": "Dati sul dispositivo",
-    "hero_trust_license": "GPL-3.0",
+    "hero_trust_license": "GPL-3.0-or-later",
+    "demo_open": "Prova la demo",
+    "demo_reset": "Ripristina",
+    "demo_close": "Chiudi la demo",
+    "demo_notice": "30 giorni di dati di esempio. Le modifiche vengono eliminate alla chiusura.",
+    "device_frame_label": "Cornice del dispositivo",
     "hero_explore": "Vedi le schermate",
     "hero_stage_hint": "Tocca una schermata per ingrandirla",
     "training_kicker": "Allenamento",
@@ -1619,7 +1639,12 @@
     "hero_trust_ads": "広告なし",
     "hero_trust_account": "登録不要",
     "hero_trust_local": "端末に保存",
-    "hero_trust_license": "GPL-3.0",
+    "hero_trust_license": "GPL-3.0-or-later",
+    "demo_open": "デモを試す",
+    "demo_reset": "リセット",
+    "demo_close": "デモを閉じる",
+    "demo_notice": "30日分のサンプルデータです。デモを閉じると変更は破棄されます。",
+    "device_frame_label": "端末フレーム",
     "hero_explore": "アプリ画面を見る",
     "hero_stage_hint": "タップで拡大",
     "training_kicker": "トレーニング",
@@ -1808,12 +1833,17 @@
   const updateTheme = (theme) => {
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem("theme", theme);
+    const themeColor = theme === "light" ? "#ffffff" : "#000000";
+    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+      meta.setAttribute("content", themeColor);
+    });
     updateScreenshots();
   };
 
   const initTheme = () => {
     const themeToggle = document.getElementById("theme-toggle");
     const lightboxToggle = document.getElementById("lightbox-theme-toggle");
+    const demoToggle = document.getElementById("demo-theme-toggle");
     const currentTheme = localStorage.getItem("theme") || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
     updateTheme(currentTheme);
 
@@ -1829,6 +1859,9 @@
     }
     if (lightboxToggle) {
       lightboxToggle.addEventListener("click", handleToggle);
+    }
+    if (demoToggle) {
+      demoToggle.addEventListener("click", handleToggle);
     }
   };
 
@@ -1981,6 +2014,15 @@
     if (!lightbox) return;
     wireDialogClosedByFallback(lightbox);
     lightbox.addEventListener("close", () => { lightbox.returnValue = ""; });
+    lightbox.addEventListener("click", (e) => {
+      if (
+        e.target === lightbox ||
+        e.target.classList.contains("lightbox-surface") ||
+        e.target.classList.contains("lightbox-stage")
+      ) {
+        lightbox.close();
+      }
+    });
 
     const prevBtn = document.getElementById("lightbox-prev");
     const nextBtn = document.getElementById("lightbox-next");
@@ -2117,7 +2159,25 @@
     });
   };
 
+  const initDeviceFrame = () => {
+    const buttons = document.querySelectorAll("[data-device]");
+    const setDevice = (device, remember = false) => {
+      document.documentElement.classList.toggle("android-device", device === "android");
+      buttons.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.device === device));
+      });
+      if (remember) localStorage.setItem("screenshot-device", device);
+    };
+    const saved = localStorage.getItem("screenshot-device");
+    setDevice(saved === "android" || saved === "iphone" ? saved :
+      (/Android/i.test(navigator.userAgent) ? "android" : "iphone"));
+    buttons.forEach((button) => button.addEventListener("click", () => {
+      setDevice(button.dataset.device, true);
+    }));
+  };
+
   document.addEventListener("DOMContentLoaded", () => {
+    initDeviceFrame();
     initTheme();
     initLang();
     initGallery();

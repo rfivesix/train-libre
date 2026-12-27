@@ -1,4 +1,4 @@
-import 'dart:io' show Platform;
+import 'dart:io' if (dart.library.js_interop) 'package:train_libre/demo/web_io.dart' show Platform;
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';

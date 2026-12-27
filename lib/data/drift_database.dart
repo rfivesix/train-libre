@@ -1,4 +1,4 @@
-import 'dart:io';
+import 'native_connection.dart' if (dart.library.js_interop) '../demo/web_connection.dart' show openConnection;
 
 import 'food_search_index.dart';
 
@@ -10,9 +10,6 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:drift/drift.dart';
-import 'package:drift/native.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:path/path.dart' as p;
 import 'package:uuid/uuid.dart';
 
 import '../features/workout/domain/parsers/rep_range_parser.dart';
@@ -1172,7 +1169,7 @@ class WellbeingEntries extends Table with HybridId, MetaColumns {
 )
 /// The central Drift database class for the application.
 class AppDatabase extends _$AppDatabase {
-  AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
+  AppDatabase([QueryExecutor? executor]) : super(executor ?? openConnection());
 
   /// Called before committing a restore while constraints are still disabled.
   Future<void> checkRestoredReferences() async {
@@ -2805,20 +2802,6 @@ Future<void> _createSleepPersistenceSchema(GeneratedDatabase db) async {
   await db.customStatement(
     'CREATE INDEX IF NOT EXISTS idx_sleep_analyses_session ON sleep_nightly_analyses(session_id)',
   );
-}
-
-LazyDatabase _openConnection() {
-  return LazyDatabase(() async {
-    final dbFolder = await getApplicationDocumentsDirectory();
-    final file = File(p.join(dbFolder.path, 'app_hybrid.sqlite'));
-    return NativeDatabase.createInBackground(
-      file,
-      setup: (rawDb) {
-        rawDb.execute('PRAGMA busy_timeout = 30000;');
-        rawDb.execute('PRAGMA foreign_keys = ON;');
-      },
-    );
-  });
 }
 
 String calculateProductContentHash({

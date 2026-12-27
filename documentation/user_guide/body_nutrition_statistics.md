@@ -1,19 +1,20 @@
-# Read Body & Nutrition statistics
+# Compare weight and nutrition in Any-Chart
 
-Use **Body & Nutrition** to review weight and logged calorie trends for a period, then compare them with the data coverage shown on the screen.
+**Body & Nutrition** is now a starter profile in **Any-Chart**. It pairs your weight trend with protein intake. To compare weight with calories, change the second metric.
 
-## Open the detail view and choose a period
+## Compare two metrics
 
-1. Open **Statistics** and tap the **Body & Nutrition** card under **Body**. The detail view starts with the last 30 days.
-2. In the detail view, choose **7D**, **1M**, **3M**, **6M**, **1Y**, or **MAX**. Swipe horizontally or use the arrows beside the date label to move between periods, or tap the label to choose a rolling or calendar period.
-3. Read the **Body & Nutrition** summary: **Current Weight** is the latest weight recorded in the selected period; **Weight Change** summarizes change across that period; **Avg. Calories** is the average on days with logged calories. The two trend cards show **Rising**, **Falling**, **Stable**, or **Unclear** for weight and calories.
-4. Check **Effective range**, the confidence label, and **Based on … weigh-ins and … calorie days** before interpreting the trends. Missing values show as a dash, and insufficient or sparse entries can produce **Unclear** or an insufficient-data message.
+1. Open **Statistics > Any-Chart**. If the card is hidden, open **Show All Data > Explore > Any-Chart**.
+2. Open **Profiles** and select **Body & Nutrition**. Choose **New profile** if you want to keep the original comparison unchanged.
+3. Select **Weight trend** as **Metric 1** and **Calories** as **Metric 2**. If you have only one metric, tap **Add 2nd metric**. Turn off **With data only** if a metric is missing from the picker.
+4. Choose a period and drag across the timeline to inspect dates and values. Check the unit for each series. The two vertical scales can differ.
+5. In **Chart options**, use **Shift 2nd metric** to compare different days. For example, a shift of +1 pairs Monday’s first metric with Tuesday’s second metric. Use zero for same-day comparisons.
 
-## Read the trend chart
+## Read the comparison
 
-Under **Weight and calories over time**, use the legend to identify the weight and calorie series. The chart scales each series to fit the same space, so compare their directions and dates, not their vertical magnitudes. Tap a chart point to see its raw weight or calorie value in the selected unit and kcal. **Interpretation** repeats the observed pattern, confidence, and data coverage.
+**Smooth trend** changes the timeline. **Scatter** and the relationship calculation use the underlying paired values without that extra smoothing. The app needs at least seven overlapping days to assess a relationship. A relationship alone cannot tell you whether one metric caused a change in the other.
 
-This is trend context; it does not show that calorie changes caused weight changes. Log body weight in [Measurements](measurements.md) and food in [the Diary](logging_food.md) to build the two series. Body weight imported from Apple Health or Health Connect can also appear; see [health data](health_data.md).
+If the comparison is empty, check the selected dates and any excluded incomplete nutrition days. Log weight in [Measurements](measurements.md) and food in [the Diary](logging_food.md). Weight imported from Apple Health or Health Connect can also appear. See [health data](health_data.md).
 
 ## Review Nutrition statistics
 

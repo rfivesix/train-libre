@@ -46,6 +46,7 @@ class LiveWorkoutSetRow extends StatelessWidget {
   /// `isCardio` flag, which could only say "distance and time" or "weight and
   /// reps" and had no way to express a plank or a pull-up.
   final ExerciseLogMask mask;
+  final bool hideAddedWeight;
 
   /// The user's current body weight, when recorded. See
   /// [WorkoutLogSetRow.bodyweightKg].
@@ -62,6 +63,7 @@ class LiveWorkoutSetRow extends StatelessWidget {
     required this.template,
     required this.manager,
     required this.mask,
+    this.hideAddedWeight = false,
     this.bodyweightKg,
   });
 
@@ -262,7 +264,10 @@ class LiveWorkoutSetRow extends StatelessWidget {
       // An added-weight column starts empty, not at zero: empty means "just
       // me", and the set still counts with the user's full body weight. A
       // zero would claim the pull-up moved nothing.
-      LogField.addedWeight => '+0',
+      LogField.addedWeight =>
+        tWeight > 0
+            ? unitService.formatDisplayWeight(tWeight, fractionDigits: 2)
+            : '–',
       LogField.assistance => '-0',
       _ =>
         tWeight > 0
@@ -403,105 +408,108 @@ class LiveWorkoutSetRow extends StatelessWidget {
         ),
 
         // 3. INPUT 1: WEIGHT / ADDED WEIGHT / ASSISTANCE / DISTANCE
-        _buildInputColumn(
-          flex: flex.primary,
-          child: !mask.showsPrimary
-              // A plank has nothing to put here. An empty box invites a
-              // number that would mean nothing.
-              ? const SizedBox.shrink()
-              : Builder(
-                  builder: (context) {
-                    final isSuggested =
-                        manager.isSetSuggested(templateId) && !isCompleted;
-                    return GeneratedValueMorph(
-                      suggestionKey: suggestionKey,
-                      value: manager.weightControllers[templateId]?.text ?? '',
-                      accentColor: suggestionMorphColor,
-                      restingColor:
-                          textColor ?? Theme.of(context).colorScheme.onSurface,
-                      morphTextStyle: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                      ),
-                      childBuilder: (generatedTextColor) => TextFormField(
-                        controller: manager.weightControllers[templateId],
-                        textAlign: TextAlign.center,
-                        keyboardType: const TextInputType.numberWithOptions(
-                          decimal: true,
-                        ),
-                        textInputAction: TextInputAction.next,
-                        style: TextStyle(
+        if (!hideAddedWeight || mask.primary != LogField.addedWeight)
+          _buildInputColumn(
+            flex: flex.primary,
+            child: !mask.showsPrimary
+                // A plank has nothing to put here. An empty box invites a
+                // number that would mean nothing.
+                ? const SizedBox.shrink()
+                : Builder(
+                    builder: (context) {
+                      final isSuggested =
+                          manager.isSetSuggested(templateId) && !isCompleted;
+                      return GeneratedValueMorph(
+                        suggestionKey: suggestionKey,
+                        value:
+                            manager.weightControllers[templateId]?.text ?? '',
+                        accentColor: suggestionMorphColor,
+                        restingColor:
+                            textColor ??
+                            Theme.of(context).colorScheme.onSurface,
+                        morphTextStyle: const TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          color: isSuggested ? generatedTextColor : textColor,
                         ),
-                        decoration: setFieldDecoration(
-                          context,
-                          isEditable: !isCompleted,
-                          hintText: weightHint,
-                          hintStyle: TextStyle(
-                            color: Colors.grey.withValues(alpha: 0.5),
-                            fontSize: 18,
+                        childBuilder: (generatedTextColor) => TextFormField(
+                          controller: manager.weightControllers[templateId],
+                          textAlign: TextAlign.center,
+                          keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true,
                           ),
-                        ),
-                        enabled: !isCompleted,
-                        onChanged: (text) {
-                          if (manager.isSetSuggested(templateId)) {
-                            manager.markSetOverridden(templateId);
-                          }
-                          final String sanitized = text.replaceAll(',', '.');
-                          final double? val;
-                          if (sanitized.contains('-')) {
-                            final parts = sanitized.split('-');
-                            if (parts.length == 2) {
-                              final min = double.tryParse(parts[0].trim());
-                              final max = double.tryParse(parts[1].trim());
-                              if (min != null && max != null) {
-                                val = (min + max) / 2;
+                          textInputAction: TextInputAction.next,
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: isSuggested ? generatedTextColor : textColor,
+                          ),
+                          decoration: setFieldDecoration(
+                            context,
+                            isEditable: !isCompleted,
+                            hintText: weightHint,
+                            hintStyle: TextStyle(
+                              color: Colors.grey.withValues(alpha: 0.5),
+                              fontSize: 18,
+                            ),
+                          ),
+                          enabled: !isCompleted,
+                          onChanged: (text) {
+                            if (manager.isSetSuggested(templateId)) {
+                              manager.markSetOverridden(templateId);
+                            }
+                            final String sanitized = text.replaceAll(',', '.');
+                            final double? val;
+                            if (sanitized.contains('-')) {
+                              final parts = sanitized.split('-');
+                              if (parts.length == 2) {
+                                final min = double.tryParse(parts[0].trim());
+                                final max = double.tryParse(parts[1].trim());
+                                if (min != null && max != null) {
+                                  val = (min + max) / 2;
+                                } else {
+                                  val = null;
+                                }
                               } else {
                                 val = null;
                               }
                             } else {
-                              val = null;
+                              val = double.tryParse(sanitized);
                             }
-                          } else {
-                            val = double.tryParse(sanitized);
-                          }
-                          final clearValue = val == null && text.isEmpty;
+                            final clearValue = val == null && text.isEmpty;
 
-                          if (mask.logsDistance) {
-                            if (val !=
-                                    manager.setLogs[templateId]?.distanceKm ||
-                                clearValue) {
-                              manager.updateSet(
-                                templateId,
-                                distance: val,
-                                clearDistance: clearValue,
-                              );
+                            if (mask.logsDistance) {
+                              if (val !=
+                                      manager.setLogs[templateId]?.distanceKm ||
+                                  clearValue) {
+                                manager.updateSet(
+                                  templateId,
+                                  distance: val,
+                                  clearDistance: clearValue,
+                                );
+                              }
+                            } else {
+                              final metricValue = val == null
+                                  ? null
+                                  : unitService.convertToMetric(
+                                      val,
+                                      UnitDimension.weight,
+                                    );
+                              if (metricValue !=
+                                      manager.setLogs[templateId]?.weightKg ||
+                                  clearValue) {
+                                manager.updateSet(
+                                  templateId,
+                                  weight: metricValue,
+                                  clearWeight: clearValue,
+                                );
+                              }
                             }
-                          } else {
-                            final metricValue = val == null
-                                ? null
-                                : unitService.convertToMetric(
-                                    val,
-                                    UnitDimension.weight,
-                                  );
-                            if (metricValue !=
-                                    manager.setLogs[templateId]?.weightKg ||
-                                clearValue) {
-                              manager.updateSet(
-                                templateId,
-                                weight: metricValue,
-                                clearWeight: clearValue,
-                              );
-                            }
-                          }
-                        },
-                      ),
-                    );
-                  },
-                ),
-        ),
+                          },
+                        ),
+                      );
+                    },
+                  ),
+          ),
 
         // 4. INPUT 2: REPS / TIME
         _buildInputColumn(

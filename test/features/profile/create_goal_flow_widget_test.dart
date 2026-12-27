@@ -1,3 +1,7 @@
+import 'package:train_libre/features/profile/domain/models/goal_model.dart';
+import 'package:train_libre/features/profile/domain/models/goal_progress.dart';
+import 'package:train_libre/features/profile/presentation/widgets/goal_progress_hero_card.dart';
+import 'package:train_libre/widgets/common/glass_progress_bar.dart';
 import 'package:drift/native.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -31,7 +35,7 @@ void main() {
       await db.close();
     });
 
-    Widget createWidgetUnderTest({ThemeData? theme}) {
+    Widget createWidgetUnderTest({ThemeData? theme, Widget? child}) {
       return MultiProvider(
         providers: [
           ChangeNotifierProvider<UnitService>(create: (_) => UnitService()),
@@ -40,7 +44,7 @@ void main() {
           theme: theme,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: Scaffold(body: CreateGoalFlow(repository: repository)),
+          home: Scaffold(body: child ?? CreateGoalFlow(repository: repository)),
         ),
       );
     }
@@ -171,7 +175,7 @@ void main() {
     });
 
     testWidgets(
-      'Step 4 is dedicated motivation and Step 5 is Review & Activate',
+      'Step 4 is an optional note and Step 5 is Review & Activate',
       (tester) async {
         tester.view.physicalSize = const Size(800, 1800);
         tester.view.devicePixelRatio = 1.0;
@@ -198,13 +202,13 @@ void main() {
 
         expect(find.text('Plan Pace & Target Date'), findsOneWidget);
 
-        // Step 3 -> Step 4 (Motivation)
+        // Step 3 -> Step 4 (Note)
         await tester.tap(find.text('Continue'));
         await tester.pumpAndSettle();
 
-        expect(find.text('Why is this important to you?'), findsOneWidget);
+        expect(find.text('Notes (optional)'), findsOneWidget);
         expect(find.byKey(const ValueKey('reason_text_field')), findsOneWidget);
-        // Motivation step does not have the review card
+        // Note step does not have the review card
         expect(find.text('Review & Activate'), findsNothing);
 
         // Step 4 -> Step 5 (Review & Activate)
@@ -285,7 +289,7 @@ void main() {
         await tester.tap(find.text('Continue'));
         await tester.pumpAndSettle();
 
-        // Step 3 -> Step 4 (Motivation)
+        // Step 3 -> Step 4 (Note)
         await tester.tap(find.text('Continue'));
         await tester.pumpAndSettle();
 
@@ -351,7 +355,7 @@ void main() {
         await tester.tap(find.text('Continue'));
         await tester.pumpAndSettle();
 
-        // Step 3 -> Step 4 (Motivation)
+        // Step 3 -> Step 4 (Note)
         await tester.tap(find.text('Continue'));
         await tester.pumpAndSettle();
 
@@ -371,6 +375,56 @@ void main() {
           ),
           findsNothing,
         );
+      },
+    );
+    testWidgets(
+      'Goal card fills the full surface and acknowledges completion',
+      (tester) async {
+        final date = DateTime(2026);
+        final goal = Goal(
+          id: 'g',
+          title: 'Lose weight',
+          preset: GoalPreset.loseWeight,
+          startDate: date,
+          createdAt: date,
+          updatedAt: date,
+          targetValue: 70,
+        );
+        Future<void> show(double weight) async {
+          final progress = GoalProgress.calculate(
+            goal: goal,
+            baselineValue: 76,
+            baselineDate: date,
+            currentValue: weight,
+            currentDate: date,
+          );
+          await tester.pumpWidget(
+            createWidgetUnderTest(
+              theme: ThemeData.dark(),
+              child: SizedBox(
+                width: 320,
+                child: GoalProgressHeroCard(
+                  goal: goal,
+                  progress: progress,
+                  repository: repository,
+                  onRefresh: () {},
+                ),
+              ),
+            ),
+          );
+          await tester.pump(const Duration(milliseconds: 500));
+        }
+
+        await show(72.4);
+        expect(
+          tester.widget<GlassProgressBar>(find.byType(GlassProgressBar)).value,
+          closeTo(.6, .001),
+        );
+        expect(find.text('72.4 kg'), findsOneWidget);
+        expect(find.textContaining('2.4 kg to go'), findsOneWidget);
+        await show(70);
+        expect(find.byIcon(LucideIcons.trophy), findsOneWidget);
+        expect(find.textContaining('to go'), findsNothing);
       },
     );
   });

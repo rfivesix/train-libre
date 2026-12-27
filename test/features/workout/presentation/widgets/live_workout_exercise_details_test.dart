@@ -9,6 +9,42 @@ import 'package:train_libre/generated/app_localizations.dart';
 import 'package:train_libre/l10n/app_localization_delegates.dart';
 
 void main() {
+  testWidgets('additional weight toggle changes from plus to minus', (
+    tester,
+  ) async {
+    var expanded = false;
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: appLocalizationDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: StatefulBuilder(
+            builder: (context, update) => LiveWorkoutExerciseDetails(
+              pauseSeconds: 30,
+              notes: const [],
+              onEditPause: () {},
+              onAddNote: () {},
+              onEditNote: (_) {},
+              onDeleteNote: (_, _) async {},
+              weightToggle: (
+                expanded: expanded,
+                unit: 'kg',
+                toggle: () => update(() => expanded = !expanded),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(find.byIcon(LucideIcons.plus), findsOneWidget);
+    await tester.tap(find.text('kg'));
+    await tester.pumpAndSettle();
+    expect(find.byIcon(LucideIcons.minus), findsOneWidget);
+    await tester.tap(find.text('kg'));
+    await tester.pumpAndSettle();
+    expect(expanded, isFalse);
+  });
+
   for (final brightness in Brightness.values) {
     testWidgets('header buttons match set type tiles in $brightness mode', (
       tester,

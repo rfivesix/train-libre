@@ -1,5 +1,10 @@
+import '../domain/models/goal_milestone.dart';
+import 'goal_result_screen.dart';
+import 'widgets/goal_format.dart';
+
 import 'dart:async';
 
+import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -67,13 +72,18 @@ class _GoalDetailScreenState extends State<GoalDetailScreen> {
 
     final progress = await _goalRepository.getGoalProgress(goal);
 
-    // Fetch chart points for weight from goal start date up to now
+    final milestones =
+        (await _goalRepository.getGoalEvents(goal.id))
+            .map(GoalMilestone.decode)
+            .whereType<GoalMilestone>()
+            .toList()
+          ..sort((a, b) => b.date.compareTo(a.date));
     final profileRepo = _profileRepo;
-    final startDate = goal.startDate.subtract(const Duration(days: 1));
-    final endDate = DateTime.now().add(const Duration(days: 1));
+    final startDate = DateUtils.dateOnly(goal.startDate);
+    final endDate = goal.retiredAt ?? DateTime.now();
 
     List<ChartDataPoint> chartPoints = [];
-    if (profileRepo != null) {
+    if (profileRepo != null && !endDate.isBefore(startDate)) {
       try {
         chartPoints = await profileRepo.getChartDataForTypeAndRange(
           'weight',
@@ -97,7 +107,12 @@ class _GoalDetailScreenState extends State<GoalDetailScreen> {
       }
     }
 
-    return {'goal': goal, 'progress': progress, 'chartPoints': chartPoints};
+    return {
+      'milestones': milestones,
+      'goal': goal,
+      'progress': progress,
+      'chartPoints': chartPoints,
+    };
   }
 
   Future<void> _openAdjustmentSheet(Goal goal, GoalProgress? progress) async {
@@ -118,6 +133,51 @@ class _GoalDetailScreenState extends State<GoalDetailScreen> {
   Future<void> _captureBaselineAndReload() async {
     await _goalRepository.captureMissingBaseline(widget.goalId);
     if (mounted) _loadData();
+  }
+
+  Future<void> _editNote(Goal goal) async {
+    final strings = AppLocalizations.of(context)!;
+    var draft = goal.reason ?? '';
+    final result = await showGlassBottomMenu<String>(
+      context: context,
+      title: strings.notesLabel,
+      contentBuilder: (ctx, close) => SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextFormField(
+              initialValue: draft,
+              autofocus: true,
+              minLines: 3,
+              maxLines: 6,
+              textCapitalization: TextCapitalization.sentences,
+              onChanged: (value) => draft = value,
+            ),
+            const SizedBox(height: DesignConstants.spacingS),
+            Text(
+              strings.goalReasonPrivacyNotice,
+              style: Theme.of(ctx).textTheme.bodySmall,
+            ),
+            const SizedBox(height: DesignConstants.spacingM),
+            AppButton.primary(
+              label: strings.save,
+              onPressed: () => Navigator.of(ctx).pop(draft.trim()),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (result == null || !mounted || result == (goal.reason ?? '')) return;
+    try {
+      await _goalRepository.updateGoalNote(goal.id, result);
+      if (mounted) _loadData();
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(strings.error)));
+      }
+    }
   }
 
   Future<void> _retireGoal(Goal goal) async {
@@ -175,7 +235,24 @@ class _GoalDetailScreenState extends State<GoalDetailScreen> {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: GlobalAppBar(title: l10n.goalDetailScreenTitle),
+      extendBodyBehindAppBar: true,
+      appBar: GlobalAppBar(
+        titleWidget: FutureBuilder<Map<String, dynamic>>(
+          future: _dataFuture,
+          builder: (context, snapshot) {
+            final title = (snapshot.data?['goal'] as Goal?)?.title.trim();
+            return Text(
+              title == null || title.isEmpty
+                  ? l10n.goalDetailScreenTitle
+                  : title,
+              style: Theme.of(context).textTheme.titleLarge
+                  ?.copyWith(fontWeight: FontWeight.w900),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            );
+          },
+        ),
+      ),
       body: FutureBuilder<Map<String, dynamic>>(
         future: _dataFuture,
         builder: (context, snapshot) {
@@ -207,9 +284,12 @@ class _GoalDetailScreenState extends State<GoalDetailScreen> {
           return RefreshIndicator(
             onRefresh: () async => _loadData(),
             child: ListView(
-              padding: const EdgeInsets.symmetric(
-                horizontal: DesignConstants.screenPaddingHorizontal,
-                vertical: DesignConstants.spacingM,
+              padding: EdgeInsets.only(
+                top:
+                    MediaQuery.paddingOf(context).top +
+                    DesignConstants.spacingM,
+                left: DesignConstants.screenPaddingHorizontal,
+                right: DesignConstants.screenPaddingHorizontal,
               ),
               children: [
                 ActiveGoalDashboardWidget(
@@ -250,6 +330,50 @@ class _GoalDetailScreenState extends State<GoalDetailScreen> {
                               )
                             : null),
                 ),
+                for (final mark in data['milestones'] as List<GoalMilestone>)
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: Icon(
+                      mark.complete ? LucideIcons.trophy : LucideIcons.flag,
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                    title: Text(
+                      mark.complete
+                          ? l10n.reviewStatusTargetReached
+                          : '${mark.percent} %',
+                    ),
+                    subtitle: Text(
+                      '${MaterialLocalizations.of(context).formatMediumDate(mark.date)} · ${goalWeight(context, mark.weight)}',
+                    ),
+                    trailing: mark.complete
+                        ? const Icon(LucideIcons.chevron_right)
+                        : null,
+                    onTap: mark.complete
+                        ? () async {
+                            final changed = await Navigator.of(context)
+                                .push<bool>(
+                                  MaterialPageRoute<bool>(
+                                    builder: (_) => GoalResultScreen(
+                                      goal: goal,
+                                      result: mark,
+                                      repository: _goalRepository,
+                                    ),
+                                  ),
+                                );
+                            if (mounted && changed == true) _loadData();
+                          }
+                        : null,
+                  ),
+                if (isActive || goal.reason?.trim().isNotEmpty == true)
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(l10n.notesLabel),
+                    subtitle: goal.reason?.trim().isNotEmpty == true
+                        ? Text(goal.reason!.trim())
+                        : null,
+                    trailing: isActive ? const Icon(LucideIcons.pencil) : null,
+                    onTap: isActive ? () => _editNote(goal) : null,
+                  ),
                 const BottomContentSpacer(),
               ],
             ),

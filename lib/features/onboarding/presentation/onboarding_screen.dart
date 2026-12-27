@@ -52,7 +52,7 @@ import '../../../services/off_catalog_country_service.dart';
 import '../../../config/app_data_sources.dart';
 import '../../../core/infrastructure/icloud_sync_service.dart';
 
-import 'dart:io';
+import 'dart:io' if (dart.library.js_interop) 'package:train_libre/demo/web_io.dart';
 
 import 'package:flutter_lucide/flutter_lucide.dart';
 

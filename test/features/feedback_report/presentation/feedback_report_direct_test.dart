@@ -339,4 +339,33 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets('locks direct send after success until note or sections change', (
+    tester,
+  ) async {
+    await start(tester);
+    await preview(tester);
+    await tap(tester, 'feedback_report_action_send_posthog');
+    await tap(tester, 'feedback_report_confirm_send');
+    expect(recorder.reports, hasLength(1));
+
+    // Button is now locked with already-sent label; tapping again does nothing.
+    final sendButton = tester.widget<AppButton>(
+      find.byKey(const Key('feedback_report_action_send_posthog')),
+    );
+    expect(sendButton.onPressed, isNull);
+    expect(sendButton.label, 'Report sent');
+
+    // Editing the note invalidates the preview revision and unlocks sending.
+    await tester.enterText(
+      find.byKey(const Key('feedback_report_note_field')),
+      'Updated note',
+    );
+    await tester.pumpAndSettle();
+    final unlockedButton = tester.widget<AppButton>(
+      find.byKey(const Key('feedback_report_action_send_posthog')),
+    );
+    expect(unlockedButton.onPressed, isNotNull);
+    expect(unlockedButton.label, 'Send directly to the developer');
+  });
 }

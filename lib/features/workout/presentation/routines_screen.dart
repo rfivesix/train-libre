@@ -86,7 +86,7 @@ class _RoutinesScreenState extends State<RoutinesScreen> {
       if (logId != null) {
         await WorkoutLocalDataSource.instance.deleteWorkoutLog(logId);
       }
-      await manager.clearLocalSessionState();
+      await manager.clearLocalSessionState(recordDiscardTelemetry: true);
       return true;
     }
 

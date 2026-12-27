@@ -1,9 +1,14 @@
 // lib/features/profile/domain/repositories/goal_repository.dart
 
 import '../models/goal_model.dart';
+import '../models/goal_milestone.dart';
 import '../models/goal_progress.dart';
 
 abstract class IGoalRepository {
+  Future<GoalMilestone?> pendingMilestone(String goalId);
+  Future<void> acknowledgeDeadline(Goal goal);
+  Future<void> acknowledgeMilestone(String id);
+
   Future<({String id, double valueKg, DateTime date})?>
   findLatestWeightAtOrBefore(DateTime date);
 
@@ -88,6 +93,14 @@ abstract class IGoalRepository {
   /// Saves a newly evaluated goal review.
   Future<void> saveReview(GoalReviewRecord review);
 
+  /// Commit the displayed review and optional plan revision together.
+  Future<bool> applyReviewTargets(
+    GoalReviewRecord review, {
+    DateTime? targetDate,
+    double? weeklyRate,
+    double? anchorValue,
+  });
+
   /// Updates the status of a review (e.g. 'applied', 'dismissed', 'deferred').
   Future<void> updateReviewStatus(
     String reviewId,
@@ -97,6 +110,9 @@ abstract class IGoalRepository {
 
   /// Closes unresolved reviews when their goal stops being the active goal.
   Future<void> closePendingReviews(String goalId);
+
+  /// Updates the personal note without creating a new goal revision.
+  Future<void> updateGoalNote(String goalId, String? note);
 
   /// Updates the target weekly rate of an active goal.
   Future<void> updateGoalWeeklyRate(String goalId, double weeklyRateKg);

@@ -12,9 +12,17 @@ The frame is copyright UnveelWorks Private Limited and is used under the
 `assets/db/train_libre_training.db` is derived from
 [OpenExerciseDB](https://github.com/rfivesix/OpenExerciseDB), licensed under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Its `metadata`
-table records source commit `0558abff55d10369be58fb26b80bc4a6d3e23530`
+table records source commit `a672f32bc544224d4870b2533d5f894a61b62cdf`
 and links to the [record-level attribution](https://github.com/rfivesix/OpenExerciseDB/blob/main/ATTRIBUTION.md).
 The same source revision is recorded in `assets/db/catalog_manifest.json`.
+
+## Bundled supplement catalog
+
+`assets/db/opensupplementdb.sqlite` is distributed unchanged from
+[OpenSupplementDB](https://github.com/rfivesix/OpenSupplementDB).
+Catalog content © OpenSupplementDB contributors, licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The license does not extend to linked research publications.
 
 ## Bundled Inter fonts
 

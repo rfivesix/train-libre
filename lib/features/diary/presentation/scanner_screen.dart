@@ -1,8 +1,9 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 // lib/features/diary/presentation/scanner_screen.dart
 
 import 'dart:async';
 import 'dart:developer' as developer;
-import 'dart:io';
+import 'dart:io' if (dart.library.js_interop) 'package:train_libre/demo/web_io.dart';
 
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:material_ui/material_ui.dart';
@@ -105,8 +106,10 @@ class _ScannerScreenState extends State<ScannerScreen>
         screenName: ScreenName.barcodeScanner,
       ),
     );
-    _checkDbStatus();
-    unawaited(_prepareScanner());
+    if (!kIsWeb) {
+      _checkDbStatus();
+      unawaited(_prepareScanner());
+    }
     WidgetsBinding.instance.addObserver(this);
 
     // Lock viewfinder strictly to Portrait mode.
@@ -288,6 +291,21 @@ class _ScannerScreenState extends State<ScannerScreen>
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
+    if (kIsWeb) {
+      return Scaffold(
+        appBar: AppBar(title: Text(l10n.scann_barcode_capslock)),
+        body: Stack(fit:StackFit.expand, children:[
+          const BarcodeCameraPreviewDemo(),
+          Align(alignment: Alignment.bottomCenter,child:SafeArea(child:Padding(
+            padding: const EdgeInsets.all(24),
+            child:ElevatedButton.icon(
+              onPressed:()=>Navigator.of(context).pop('2980922012010'),
+              icon:const Icon(LucideIcons.scan_barcode),
+              label:const Text('Demo · 2980922012010'),
+            )))),
+        ]),
+      );
+    }
     if (!_isOffDbInitialized) {
       return Scaffold(
         appBar: AppBar(

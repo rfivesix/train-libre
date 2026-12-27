@@ -27,73 +27,13 @@ class GoalMotivationStep extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            l10n.goalStep6Question,
+            l10n.finishWorkoutNotesLabel,
             style: theme.textTheme.headlineSmall?.copyWith(
               fontWeight: FontWeight.bold,
             ),
           ),
           const SizedBox(height: DesignConstants.spacingS),
-          Text(
-            l10n.goalStep6Description,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-          const SizedBox(height: DesignConstants.spacingXL),
-
-          // Prompts
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            children:
-                [
-                  l10n.goalReasonSuggestionHealth,
-                  l10n.goalReasonSuggestionFitness,
-                  l10n.goalReasonSuggestionEnergy,
-                  l10n.goalReasonSuggestionHabits,
-                ].map((suggestion) {
-                  final isSelected =
-                      state.reasonController.text.trim() == suggestion;
-                  return ActionChip(
-                    visualDensity: VisualDensity.compact,
-                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 6,
-                      vertical: 0,
-                    ),
-                    label: Text(
-                      suggestion,
-                      style: theme.textTheme.labelMedium?.copyWith(
-                        fontWeight: isSelected
-                            ? FontWeight.bold
-                            : FontWeight.normal,
-                        color: isSelected
-                            ? theme.colorScheme.primary
-                            : theme.colorScheme.onSurface,
-                      ),
-                    ),
-                    side: isSelected
-                        ? BorderSide(
-                            color: theme.colorScheme.primary,
-                            width: 1.5,
-                          )
-                        : BorderSide(
-                            color: theme.colorScheme.onSurface.withValues(
-                              alpha: 0.15,
-                            ),
-                          ),
-                    backgroundColor: isSelected
-                        ? theme.colorScheme.primary.withValues(alpha: 0.15)
-                        : null,
-                    onPressed: () {
-                      state.setReason(suggestion);
-                    },
-                  );
-                }).toList(),
-          ),
-          const SizedBox(height: DesignConstants.spacingM),
-
-          // Multi-line Reason TextField with focus node
+          const SizedBox(height: DesignConstants.spacingL),
           InkWell(
             onTap: () => state.reasonFocusNode.requestFocus(),
             borderRadius: BorderRadius.circular(DesignConstants.borderRadiusM),
@@ -105,7 +45,6 @@ class GoalMotivationStep extends StatelessWidget {
               maxLines: 5,
               textCapitalization: TextCapitalization.sentences,
               decoration: InputDecoration(
-                hintText: l10n.goalReasonPlaceholder,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(
                     DesignConstants.borderRadiusM,

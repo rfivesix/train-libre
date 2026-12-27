@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:crypto/crypto.dart';
 import 'package:drift/drift.dart' as drift;
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -89,7 +90,7 @@ class AppleHealthWeightImportService implements WeightImportService {
     bool? isIOS,
   }) : _platform = platform ?? AppleHealthWeightImportPlatform(),
        _dbHelper = databaseHelper ?? DatabaseHelper.instance,
-       _isIOS = isIOS ?? Platform.isIOS;
+       _isIOS = isIOS ?? (!kIsWeb && Platform.isIOS);
 
   final AppleHealthWeightImportPlatform _platform;
   final DatabaseHelper _dbHelper;

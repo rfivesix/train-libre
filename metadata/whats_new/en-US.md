@@ -6,6 +6,14 @@
   Newest version first. Regenerate with: python3 script/build_whats_new.py
 -->
 
+## 1.8.1
+
+{chart_line} Any-Chart: Compare two metrics on one chart. For example, how active are you after a short night’s sleep?
+
+{activity} Weight goals: See your weight trend and target line together. If you miss your target date, you can extend it right there.
+
+{mic} Dictate meals: Tap the microphone in the AI scanner to follow the live transcript and review it before analysis. The app now retries automatically after temporary Gemini errors.
+
 ## 1.8.0
 
 {dumbbell} Better workouts: Swap exercises mid-workout and keep your sets and notes. With 150 new exercises, you can now search over 1,000 by muscle group, movement and equipment. Organize routines in folders, set rep ranges like 8–12 and add multiple notes per exercise. Your set and rest timers stay visible when your workout is minimized.

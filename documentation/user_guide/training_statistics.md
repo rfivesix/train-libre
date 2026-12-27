@@ -2,6 +2,17 @@
 
 Open the **Training** cards in Statistics to review workout rhythm, personal-best activity, and the distribution of your logged training.
 
+## Track Strength and DOTS
+
+1. Open **Statistics > Show All Data > Training > Strength**. To keep it on the hub, add **Strength** in **Edit Statistics**.
+2. Use the first menu to chart **DOTS**, your total, or one exercise. Use the second to switch between **Lifted** and **Estimated**. Lifted uses the heaviest weight you logged in a working set, even for multiple reps. Estimated uses sets of 1–12 reps to estimate a one-rep maximum.
+3. To replace a lift, open **Exercises > … > Edit** and tap its card. Choose a different exercise that records weight and reps in the exercise explorer. For supported two-handed dumbbell exercises, enable **Weight per hand (×2)** only if you logged the weight of one dumbbell. Leave it off if you logged the combined weight.
+4. Open the share preview, choose whether to include body weight and tap **Share as image**. The card identifies estimates and custom exercise selections.
+
+The default lifts are squat, bench press and deadlift. The total combines your best results up to each date, even if they came from different workouts. A total can stay flat while the individual exercise chart varies because that chart shows each training day’s best set. Compare custom totals using the same exercises and weight convention.
+
+DOTS adjusts the total for body weight using the male or female category from your profile. If the score is missing, check your profile, a recorded weight on or before that date, and eligible sets for all three lifts. A new weigh-in can change DOTS even when the total stays the same. This is a training score. Official competition results require a meet total.
+
 ## Review Training Rhythm
 
 1. In **Statistics**, tap **Training Rhythm**.

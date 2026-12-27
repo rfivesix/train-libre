@@ -12,6 +12,7 @@ import '../../../profile/presentation/create_goal_flow.dart';
 import '../../../profile/presentation/my_goals_screen.dart';
 import 'canonical_scenarios.dart';
 import 'notification_test_view.dart';
+import 'goal_milestone_preview.dart';
 import 'nutrition_sandbox_state.dart';
 import 'nutrition_sandbox_widget.dart';
 import 'nutrition_test_data_seeder.dart';
@@ -26,10 +27,15 @@ class NutritionDeveloperLabView extends StatefulWidget {
 
 class _NutritionDeveloperLabViewState extends State<NutritionDeveloperLabView> {
   final NutritionSandboxState _sandboxState = NutritionSandboxState();
-  int _selectedSectionIndex = 0; // 0: Review, 1: Scenarios, 2: Screens & alerts
+  int _selectedSectionIndex = 0;
   bool _isSeedingDb = false;
 
-  final List<String> _sections = ['Review', 'Scenarios', 'Screens & Alerts'];
+  final List<String> _sections = [
+    'Review',
+    'Milestones',
+    'Scenarios',
+    'Screens & Alerts',
+  ];
 
   Future<void> _injectScenarioIntoDb(
     CanonicalNutritionScenario scenario,
@@ -119,8 +125,11 @@ class _NutritionDeveloperLabViewState extends State<NutritionDeveloperLabView> {
           NutritionSandboxWidget(state: _sandboxState, showControls: true),
         ],
 
-        // 1: Canonical Scenarios
-        if (_selectedSectionIndex == 1) ...[
+        if (_selectedSectionIndex == 1)
+          GoalMilestonePreview(state: _sandboxState),
+
+        // 2: Canonical Scenarios
+        if (_selectedSectionIndex == 2) ...[
           AppSectionHeader(title: 'Vorkonfigurierte Standardszenarien'),
           Text(
             'Lade ein Szenario mit einem Klick in die Live Sandbox (nur Speicher) oder injiziere es direkt in die echte App-Datenbank (SQLite).',
@@ -181,8 +190,8 @@ class _NutritionDeveloperLabViewState extends State<NutritionDeveloperLabView> {
           ),
         ],
 
-        // 2: Other product screen launchers and notification tester
-        if (_selectedSectionIndex == 2) ...[
+        // 3: Other product screen launchers and notification tester
+        if (_selectedSectionIndex == 3) ...[
           AppSectionHeader(title: 'Alle neuen Screens & Flows direkt öffnen'),
           SummaryCard(
             child: Column(

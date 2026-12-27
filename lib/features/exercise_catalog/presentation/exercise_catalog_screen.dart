@@ -8,6 +8,8 @@ import 'package:provider/provider.dart';
 import '../domain/repositories/exercise_catalog_repository.dart';
 import '../../../generated/app_localizations.dart';
 import '../domain/models/exercise.dart';
+import '../../workout/presentation/live_workout_view_model.dart';
+import '../../workout/presentation/workout_clock.dart';
 import 'exercise_detail_screen.dart';
 import '../../../util/design_constants.dart';
 import '../../../widgets/common/global_app_bar.dart';
@@ -31,6 +33,7 @@ import '../../../services/telemetry/telemetry_service.dart';
 class ExerciseCatalogScreen extends StatefulWidget {
   /// Whether the screen is used to select an exercise to return to a caller.
   final bool isSelectionMode;
+  final bool fromLiveWorkout;
 
   /// Optional callback for handling the selection manually instead of popping.
   final void Function(Exercise)? onExerciseSelected;
@@ -39,6 +42,7 @@ class ExerciseCatalogScreen extends StatefulWidget {
   const ExerciseCatalogScreen({
     super.key,
     this.isSelectionMode = false,
+    this.fromLiveWorkout = false,
     this.onExerciseSelected,
     this.repository,
   });
@@ -217,10 +221,7 @@ class _ExerciseCatalogScreenState extends State<ExerciseCatalogScreen> {
     });
   }
 
-  Future<void> _runFilter(
-    String enteredKeyword, {
-    String? languageCode,
-  }) async {
+  Future<void> _runFilter(String enteredKeyword, {String? languageCode}) async {
     final generation = ++_searchGeneration;
     final effectiveLang =
         languageCode ?? Localizations.localeOf(context).languageCode;
@@ -249,16 +250,30 @@ class _ExerciseCatalogScreenState extends State<ExerciseCatalogScreen> {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
+    final showShortcut =
+        !widget.fromLiveWorkout ||
+        context.select<LiveWorkoutViewModel?, bool>(
+          (session) =>
+              session != null &&
+              WorkoutClock.fromSession(session).mode == WorkoutClockMode.rest,
+        );
+
     if (_isWgerDbInitialized == null) {
       return Scaffold(
-        appBar: GlobalAppBar(title: l10n.exerciseCatalogTitle),
+        appBar: GlobalAppBar(
+          showWorkoutShortcut: showShortcut,
+          title: l10n.exerciseCatalogTitle,
+        ),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
 
     if (_isWgerDbInitialized == false) {
       return Scaffold(
-        appBar: GlobalAppBar(title: l10n.shareExercisesLabel),
+        appBar: GlobalAppBar(
+          showWorkoutShortcut: showShortcut,
+          title: l10n.shareExercisesLabel,
+        ),
         body: DatabasePlaceholderWidget(
           title: l10n.offDownloadTitle,
           body: l10n.wgerPlaceholderText,
@@ -274,6 +289,7 @@ class _ExerciseCatalogScreenState extends State<ExerciseCatalogScreen> {
 
     return Scaffold(
       appBar: GlobalAppBar(
+        showWorkoutShortcut: showShortcut,
         title: l10n.exerciseCatalogTitle,
         actions: [
           if (widget.isSelectionMode)

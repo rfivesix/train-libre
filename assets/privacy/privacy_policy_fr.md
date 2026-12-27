@@ -105,6 +105,8 @@ Vous pouvez désactiver les futurs envois dans les réglages. La commande d’ef
 
 Un rapport de diagnostic peut être envoyé volontairement en intégralité au développeur via PostHog, uniquement après confirmation explicite pour chaque envoi. L’aperçu, y compris une note facultative, peut contenir des informations personnelles et des données de santé et sert à examiner les problèmes. Vous pouvez vérifier le contenu sélectionné ou annuler avant l’envoi.
 
+**Enquête facultative sur les améliorations.** L’application transmet vos réponses et votre texte libre à PostHog UE uniquement lorsque vous choisissez de les envoyer. La requête contient un identifiant aléatoire propre à la réponse et un horodatage, sans identifiant d’appareil ou de télémétrie, profil ni journal d’entraînement. Le service réseau traite la connexion. Évitez les données personnelles ou médicales. L’envoi fonctionne même si les statistiques sont désactivées et ne modifie pas ce réglage.
+
 ## 7. Vos droits (RGPD)
 
 Selon le droit applicable, vous pouvez disposer de droits d’accès, de rectification, d’effacement, de portabilité, de limitation ou d’opposition, ainsi que du droit de retirer un consentement lorsque le traitement repose sur celui-ci. Le retrait n’annule pas les traitements déjà effectués. Vous pouvez également déposer une plainte auprès d’une autorité de contrôle compétente. Pour toute demande, contactez feedback@schotte.me.

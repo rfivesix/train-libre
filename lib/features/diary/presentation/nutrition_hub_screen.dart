@@ -1,3 +1,8 @@
+import '../../profile/domain/models/goal_milestone.dart';
+import '../../profile/presentation/goal_result_screen.dart';
+import '../../nutrition_recommendation/data/recommendation_input_adapter.dart';
+import '../../profile/presentation/goal_deadline_screen.dart';
+import '../../profile/presentation/widgets/goal_milestone_badge.dart';
 import '../../../widgets/common/app_scrollbar.dart';
 // lib/features/diary/presentation/nutrition_hub_screen.dart
 
@@ -17,10 +22,8 @@ import '../../../widgets/common/card_morph_route.dart';
 import '../../../widgets/common/common.dart';
 import '../../../widgets/common/summary_card.dart';
 
-import 'package:provider/provider.dart';
 import 'package:uuid/uuid.dart';
 
-import '../../analytics/domain/models/chart_data_point.dart';
 import '../../nutrition_recommendation/data/recommendation_service.dart';
 import '../../nutrition_recommendation/presentation/nutrition_recommendation_card.dart';
 import '../../statistics/data/macro_analytics_data_adapter.dart';
@@ -29,9 +32,7 @@ import '../../profile/domain/models/goal_model.dart';
 import '../../profile/domain/models/goal_progress.dart';
 import '../../profile/domain/repositories/goal_repository.dart';
 import '../../profile/domain/services/goal_notification_orchestrator.dart';
-import '../../profile/domain/repositories/profile_repository.dart';
-import '../../profile/presentation/goal_detail_screen.dart';
-import '../../profile/presentation/widgets/active_goal_dashboard_widget.dart';
+import '../../profile/presentation/widgets/goal_progress_hero_card.dart';
 import '../../profile/presentation/widgets/adaptive_review_card.dart';
 import '../../supplements/presentation/supplement_hub_screen.dart';
 import '../data/sources/product_local_data_source.dart';
@@ -48,7 +49,7 @@ import 'widgets/confirm_log_meal_bottom_sheet.dart';
 /// A portal for overviewing nutrition, progress, and meal planning.
 ///
 /// Designed as a coherent progress dashboard featuring:
-/// 1. Status & Active Goal / Trajectory
+/// 1. Active goal summary
 /// 2. Adaptive Review & Recommendations
 /// 3. Daily Operating Targets
 /// 4. Saved Meals
@@ -59,18 +60,128 @@ class NutritionHubScreen extends StatefulWidget {
   const NutritionHubScreen({super.key, this.goalRepository});
 
   @override
-  State<NutritionHubScreen> createState() => _NutritionHubScreenState();
+  State<NutritionHubScreen> createState() => NutritionHubScreenState();
 }
 
-class _NutritionHubScreenState extends State<NutritionHubScreen> {
+class NutritionHubScreenState extends State<NutritionHubScreen> {
+  final _cardKey = GlobalKey();
+  final _scroll = ScrollController();
+  String? _presented;
+  int? _percent;
+  String? _badgeGoal;
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  bool get _visible =>
+      mounted &&
+      TickerMode.valuesOf(context).enabled &&
+      ModalRoute.of(context)?.isCurrent == true;
+
+  final _deadlineSource = GlobalKey<GoalDeadlineSourceState>();
+  bool _openingDeadline = false;
+  String? _shownDeadline;
+  Future<void> _openDeadline(
+    GoalProgress progress,
+    GoalMilestone? milestone, {
+    bool manual = false,
+  }) async {
+    final goal = progress.goal;
+    final key = '${goal.id}:${goal.targetDate}';
+    if (_openingDeadline || (!manual && key == _shownDeadline)) return;
+    _shownDeadline = key;
+    _openingDeadline = true;
+    try {
+      if (_scroll.hasClients && _scroll.offset > 0) {
+        _scroll.jumpTo(0);
+        await WidgetsBinding.instance.endOfFrame;
+      }
+      double? trend;
+      if (!goal.isMaintenanceOrRecomp) {
+        try {
+          final input = await RecommendationInputAdapter(
+            databaseHelper: DatabaseHelper.instance,
+          ).buildInput(now: DateTime.now(), rollingWindowDays: 21);
+          if (input.weightLogCount >= 3) {
+            trend = input.smoothedWeightSlopeKgPerWeek;
+          }
+        } catch (e) {
+          debugPrint('Goal trend unavailable: $e');
+        }
+      }
+      if (!mounted || !_visible || _deadlineSource.currentState == null) {
+        _shownDeadline = null;
+        return;
+      }
+      Future<void>? acknowledgement;
+      Future<void> acknowledge() async {
+        await _goalRepository.acknowledgeDeadline(goal);
+        if (milestone != null && !milestone.complete) {
+          await _goalRepository.acknowledgeMilestone(milestone.id);
+        }
+      }
+
+      await _deadlineSource.currentState!.open(
+        repository: _goalRepository,
+        observedRate: trend,
+        onOpened: () {
+          if (!manual) acknowledgement = acknowledge();
+        },
+      );
+      if (!manual && acknowledgement == null) {
+        _shownDeadline = null;
+        return;
+      }
+      await acknowledgement;
+      if (mounted) await refresh(refreshIfDue: false);
+    } finally {
+      _openingDeadline = false;
+    }
+  }
+
+  Future<void> _present(Goal goal, GoalMilestone result) async {
+    if (!_visible || result.id == _presented) return;
+    _presented = result.id;
+    if (_scroll.hasClients && _scroll.offset > 0) {
+      _scroll.jumpTo(0);
+      await WidgetsBinding.instance.endOfFrame;
+    }
+    final box = _cardKey.currentContext?.findRenderObject() as RenderBox?;
+    if (!mounted || !_visible || box == null || !box.hasSize) {
+      _presented = null;
+      return;
+    }
+    if (result.complete) {
+      if (_percent != null) setState(() => _percent = null);
+      final source = box.localToGlobal(Offset.zero) & box.size;
+      final route = GoalResultScreen.show(
+        context,
+        goal: goal,
+        result: result,
+        source: source,
+        repository: _goalRepository,
+      );
+      await _goalRepository.acknowledgeMilestone(result.id);
+      await route;
+      if (mounted) await refresh();
+    } else {
+      setState(() {
+        _percent = result.percent;
+        _badgeGoal = goal.id;
+      });
+      await _goalRepository.acknowledgeMilestone(result.id);
+    }
+  }
+
   Future<Map<String, dynamic>>? _hubDataFuture;
   final _recommendationService = AdaptiveNutritionRecommendationService();
   late final IGoalRepository _goalRepository;
   bool _isApplyingRecommendation = false;
   final Map<int, Future<List<Map<String, dynamic>>>> _mealItemsCache = {};
   final Map<String, Future<String?>> _mealIngredientSummaryCache = {};
-
-  IProfileRepository? _profileRepo;
 
   @override
   void initState() {
@@ -81,7 +192,7 @@ class _NutritionHubScreenState extends State<NutritionHubScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _profileRepo ??= context.read<IProfileRepository>();
+    if (!_visible) _percent = null;
     if (_hubDataFuture == null) {
       final initialLoad = _loadHubData();
       _hubDataFuture = initialLoad;
@@ -123,9 +234,9 @@ class _NutritionHubScreenState extends State<NutritionHubScreen> {
     }
   }
 
-  Future<void> _refreshData() async {
+  Future<void> refresh({bool refreshIfDue = true}) async {
     if (!mounted) return;
-    final load = _loadHubData(refreshIfDue: true);
+    final load = _loadHubData(refreshIfDue: refreshIfDue);
     setState(() {
       _mealItemsCache.clear();
       _mealIngredientSummaryCache.clear();
@@ -292,38 +403,9 @@ class _NutritionHubScreenState extends State<NutritionHubScreen> {
     final activeGoal = await _goalRepository.getActiveGoal();
     GoalProgress? activeProgress;
     GoalReviewRecord? pendingReview;
-    List<ChartDataPoint> chartPoints = [];
     if (activeGoal != null) {
       activeProgress = await _goalRepository.getGoalProgress(activeGoal);
       pendingReview = await _goalRepository.getPendingReview(activeGoal.id);
-
-      final profileRepo = _profileRepo;
-      final startDate = activeGoal.startDate.subtract(const Duration(days: 1));
-      final endDate = DateTime.now().add(const Duration(days: 1));
-      if (profileRepo != null) {
-        try {
-          chartPoints = await profileRepo.getChartDataForTypeAndRange(
-            'weight',
-            DateTimeRange(start: startDate, end: endDate),
-          );
-        } catch (_) {
-          chartPoints = [];
-        }
-      }
-
-      final baseline = activeProgress?.baselineValue;
-      if (baseline != null) {
-        if (chartPoints.isEmpty) {
-          chartPoints = [
-            ChartDataPoint(date: activeGoal.startDate, value: baseline),
-          ];
-        } else if (chartPoints.first.date.isAfter(activeGoal.startDate)) {
-          chartPoints.insert(
-            0,
-            ChartDataPoint(date: activeGoal.startDate, value: baseline),
-          );
-        }
-      }
     }
 
     final recommendationState = await _recommendationService.loadState(
@@ -332,13 +414,45 @@ class _NutritionHubScreenState extends State<NutritionHubScreen> {
     final recentDailyIntakes = await const MacroAnalyticsDataAdapter()
         .fetchRecentDays(days: 7);
 
+    final milestone = activeGoal == null
+        ? null
+        : await _goalRepository.pendingMilestone(activeGoal.id);
+    final deadline = activeGoal?.targetDate;
+    var expired = false;
+    var showDeadline = false;
+    // The target day itself remains available for a final weigh-in.
+    if (activeGoal != null &&
+        deadline != null &&
+        activeProgress?.currentValue != null &&
+        DateUtils.dateOnly(today).isAfter(DateUtils.dateOnly(deadline)) &&
+        milestone?.complete != true) {
+      final events = await _goalRepository.getGoalEvents(activeGoal.id);
+      expired = !events
+          .map(GoalMilestone.decode)
+          .whereType<GoalMilestone>()
+          .any(
+            (m) =>
+                m.complete &&
+                m.target ==
+                    (activeGoal.targetValue ?? activeGoal.baselineValueKg),
+          );
+      showDeadline =
+          expired &&
+          !events.any(
+            (e) =>
+                e.eventType == 'deadline_seen' &&
+                DateUtils.isSameDay(e.occurredAt, deadline),
+          );
+    }
     return {
+      'expired': expired,
+      'showDeadline': showDeadline,
       'meals': meals,
       'dailyGoals': goals,
+      'milestone': milestone,
       'activeGoal': activeGoal,
       'activeProgress': activeProgress,
       'pendingReview': pendingReview,
-      'chartPoints': chartPoints,
       'recommendationState': recommendationState,
       'recentDailyIntakes': recentDailyIntakes,
     };
@@ -363,7 +477,7 @@ class _NutritionHubScreenState extends State<NutritionHubScreen> {
         ),
       ),
     );
-    await _refreshData();
+    await refresh();
   }
 
   bool _isRecalculatingRecommendation = false;
@@ -380,7 +494,7 @@ class _NutritionHubScreenState extends State<NutritionHubScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(l10n.adaptiveRecommendationRecalculatedSnack)),
     );
-    await _refreshData();
+    await refresh();
   }
 
   Future<void> _createMealAndOpenEditor() async {
@@ -412,7 +526,7 @@ class _NutritionHubScreenState extends State<NutritionHubScreen> {
       await DatabaseHelper.instance.deleteMeal(newMealId);
     }
 
-    _refreshData();
+    refresh();
   }
 
   @override
@@ -444,45 +558,83 @@ class _NutritionHubScreenState extends State<NutritionHubScreen> {
           final meals = data['meals'] as List<Map<String, dynamic>>;
           final activeGoal = data['activeGoal'] as Goal?;
           final activeProgress = data['activeProgress'] as GoalProgress?;
-          final chartPoints =
-              (data['chartPoints'] as List<ChartDataPoint>?) ?? const [];
+
+          final milestone = data['milestone'] as GoalMilestone?;
+          final expired = data['expired'] == true;
+          if (snapshot.connectionState == ConnectionState.done &&
+              activeGoal != null &&
+              _visible) {
+            final load = _hubDataFuture;
+            if (expired &&
+                activeProgress != null &&
+                data['showDeadline'] == true) {
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (mounted &&
+                    load == _hubDataFuture &&
+                    _visible &&
+                    !_openingDeadline) {
+                  _openDeadline(activeProgress, milestone);
+                }
+              });
+            } else if (!expired &&
+                milestone != null &&
+                milestone.id != _presented) {
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (mounted && load == _hubDataFuture) {
+                  _present(activeGoal, milestone);
+                }
+              });
+            }
+          }
           final pendingReview = data['pendingReview'] as GoalReviewRecord?;
           final recommendationState =
               data['recommendationState']
                   as AdaptiveNutritionRecommendationState;
 
           return RefreshIndicator(
-            onRefresh: _refreshData,
+            onRefresh: refresh,
             child: AppScrollbar(
+              controller: _scroll,
               builder: (context, scrollController) => ListView(
                 controller: scrollController,
                 padding: finalPadding,
                 children: [
-                  // Modul 1: Ziel- & Fortschrittskarte (Vollständiges Goal-Dashboard)
-                  ActiveGoalDashboardWidget(
-                    goal: activeGoal,
-                    progress: activeProgress,
-                    chartPoints: chartPoints,
-                    onRefresh: _refreshData,
-                    onBaselineRecorded: () async {
-                      await _goalRepository.captureMissingBaseline(
-                        activeGoal!.id,
-                      );
-                      await _refreshData();
-                    },
-                    bleedChartToEdges: true,
-                    onHeaderTap: activeGoal != null
-                        ? () async {
-                            await Navigator.of(context).push(
-                              MaterialPageRoute(
-                                builder: (_) =>
-                                    GoalDetailScreen(goalId: activeGoal.id),
-                              ),
-                            );
-                            _refreshData();
-                          }
-                        : null,
+                  Stack(
+                    key: _cardKey,
+                    children: [
+                      GoalDeadlineSource(
+                        key: _deadlineSource,
+                        progress: activeProgress,
+                        child: GoalProgressHeroCard(
+                          goal: activeGoal,
+                          progress: activeProgress,
+                          repository: _goalRepository,
+                          onRefresh: refresh,
+                        ),
+                      ),
+                      if (_percent case final percent?
+                          when _badgeGoal == activeGoal?.id)
+                        Positioned.fill(
+                          child: GoalMilestoneBadge(
+                            key: ValueKey(_presented),
+                            percent: percent,
+                            onDismiss: () => setState(() => _percent = null),
+                          ),
+                        ),
+                    ],
                   ),
+                  if (expired && activeGoal != null && activeProgress != null)
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(l10n.goalTargetDateReminderTitle),
+                      subtitle: Text(l10n.weeklyReviewAdjustDate),
+                      trailing: const Icon(LucideIcons.chevron_right),
+                      onTap: () => _openDeadline(
+                        activeProgress,
+                        milestone,
+                        manual: true,
+                      ),
+                    ),
                   const SizedBox(height: DesignConstants.spacingL),
 
                   // Modul 2: Wöchentlicher Review (falls fällig oder ausstehend)
@@ -494,7 +646,7 @@ class _NutritionHubScreenState extends State<NutritionHubScreen> {
                           recommendationState.isAdaptiveRecommendationDueNow,
                       nextDueAt:
                           recommendationState.nextAdaptiveRecommendationDueAt,
-                      onRefresh: _refreshData,
+                      onRefresh: () => refresh(refreshIfDue: false),
                     ),
                     const SizedBox(height: DesignConstants.spacingL),
                   ],
@@ -720,7 +872,7 @@ class _NutritionHubScreenState extends State<NutritionHubScreen> {
                 builder: (_) => MealScreen(meal: meal, startInEdit: edit),
               ),
             );
-            await _refreshData();
+            await refresh();
           }
 
           return SummaryCard(
@@ -805,7 +957,7 @@ class _NutritionHubScreenState extends State<NutritionHubScreen> {
                                       meal['id'] as int,
                                       copySuffix: l10n.mealCopySuffix,
                                     );
-                                    await _refreshData();
+                                    await refresh();
                                     break;
                                   case 'delete':
                                     await _deleteRecipe(meal, l10n);
@@ -854,7 +1006,7 @@ class _NutritionHubScreenState extends State<NutritionHubScreen> {
     );
     if (!confirmed) return;
     await DatabaseHelper.instance.deleteMeal(meal['id'] as int);
-    await _refreshData();
+    await refresh();
     if (mounted) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(l10n.mealDeleted)));

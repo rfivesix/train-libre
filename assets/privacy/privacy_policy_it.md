@@ -105,6 +105,8 @@ Puoi disattivare la telemetria futura nelle Impostazioni. Il comando di cancella
 
 Un rapporto diagnostico può essere inviato volontariamente per intero allo sviluppatore tramite PostHog solo dopo una conferma esplicita per ogni invio. L’anteprima, inclusa un’eventuale nota, può contenere informazioni personali e dati sanitari ed è usata per esaminare i problemi. Puoi controllare il contenuto selezionato o annullare prima dell’invio.
 
+**Sondaggio facoltativo per migliorare il prodotto.** Solo quando premi Invia, le risposte e il testo libero vengono trasmessi a PostHog UE con un identificatore casuale della risposta e una marca temporale. L’app non allega identificatori del dispositivo o della telemetria, profilo o registri di allenamento. Il servizio di rete gestisce la connessione. Evita dati personali o medici. L’invio funziona anche con le statistiche disattivate e non modifica tale impostazione.
+
 ## 7. Diritti dell’interessato (GDPR)
 
 A seconda della legge applicabile, puoi avere diritti di accesso, rettifica, cancellazione, portabilità, limitazione o opposizione, nonché il diritto di revocare il consenso quando il trattamento si basa su di esso. La revoca non annulla i trattamenti già avvenuti. Puoi inoltre presentare un reclamo all’autorità di controllo competente. Per le richieste, contatta feedback@schotte.me.
