@@ -40,6 +40,14 @@ Use explicit loading/error/result state for operations that outlive a synchronou
 
 When implementing an async callback, consider: whether the widget/view model may have been disposed before completion; whether a newer request supersedes it; whether errors reach user-visible state; and whether platform calls can be interrupted. Check `mounted` before widget context/state updates after an await, and use a request generation/token when ordering matters.
 
+## Startup prompts and iOS ratings
+
+On cold start, `MainScreen._runStartupPrompts` handles consent after restore, the tour, release announcements, the AI introduction, the roadmap invitation and the telemetry follow-up before scheduling a rating request. A return from the background uses the resume path. A transient inactive state alone does not count as a new opening.
+
+`LiveWorkoutViewModel` and `DiaryLocalDataSource` call `AppReviewService.record` after saving an activity. The first pending trigger and timestamp are stored in `store_review_pending_activity`. The service checks that the activity predates the opening. After four seconds the main tab must still be current and available. A successful native call clears the pending activity and records the opening time in `store_review_last_request_ms`. Another request requires a new activity and 30 elapsed days. A failed call keeps the activity for a later opening.
+
+The `trainlibre.app/review` channel returns whether the app called StoreKit. Apple provides no callback for display or submission. [Apple’s testing guidance](https://developer.apple.com/documentation/storekit/skstorereviewcontroller/requestreview%28in%3A%29) explains why TestFlight suppresses the prompt. Use a development build for UI checks and `test/services/app_review_service_test.dart` for scheduling tests. See [feedback and privacy settings](../user_guide/settings_and_privacy.md) for the separate roadmap survey and diagnostic reports.
+
 ## Where to trace behavior
 
 - Feature-specific repositories and data sources: `lib/features/*/data/`.

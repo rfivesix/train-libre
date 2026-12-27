@@ -6,7 +6,13 @@ on:
     paths:
       - 'docs/**'
       - 'documentation/**'
-      - 'assets/screenshots/**'
+      - 'assets/**'
+      - 'lib/**'
+      - 'web/**'
+      - 'tool/app_demo/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - 'l10n.yaml'
       - 'tool/build_docs.py'
       - 'tool/build_comparison.py'
       - 'tool/sync_website_screenshots.py'
@@ -46,6 +52,21 @@ jobs:
 
       - name: Generate docs from markdown
         run: python3 tool/build_docs.py
+
+      - name: Set up Flutter for the interactive demo
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.0'
+          channel: stable
+          cache: true
+
+      - name: Build the demo into the Pages publish directory
+        run: |
+          flutter pub get --enforce-lockfile
+          bash tool/app_demo/build.sh
+          for asset in index.html flutter_bootstrap.js main.dart.js sqlite3.wasm demo.sqlite.gzbin; do
+            test -s "docs/demo/$asset"
+          done
 
       - name: Verify public-site artifacts
         run: python3 tool/verify_website.py

@@ -37,6 +37,9 @@ class PlatformAdaptivePopupMenu<T> extends StatelessWidget {
   final List<PlatformAdaptivePopupMenuItem<T>> items;
   final ValueChanged<T> onSelected;
   final T? selectedValue;
+
+  /// When supplied, show independent checks and keep the menu open.
+  final Set<T>? selectedValues;
   final double menuWidth;
   final bool enabled;
   final GlassMenuAlignment? menuAlignment;
@@ -53,6 +56,7 @@ class PlatformAdaptivePopupMenu<T> extends StatelessWidget {
     required this.items,
     required this.onSelected,
     this.selectedValue,
+    this.selectedValues,
     this.menuWidth = 260.0,
     this.enabled = true,
     this.menuAlignment,
@@ -85,28 +89,34 @@ class PlatformAdaptivePopupMenu<T> extends StatelessWidget {
       if (item.showDividerAbove) {
         menuItems.add(const GlassMenuDivider());
       }
-      final isSelected = selectedValue != null && item.value == selectedValue;
+      final isSelected =
+          selectedValues?.contains(item.value) ??
+          (selectedValue != null && item.value == selectedValue);
+      final row = GlassMenuItem(
+        semanticsChecked: selectedValues == null ? null : isSelected,
+        title: item.label,
+        icon:
+            item.customIcon ??
+            (item.icon != null ? Icon(item.icon, size: 20) : null),
+        isSelected: selectedValues == null && isSelected,
+        trailing:
+            item.customTrailing ??
+            (isSelected
+                ? Icon(
+                    LucideIcons.check,
+                    size: 18,
+                    color: isDark ? Colors.white : Colors.black87,
+                  )
+                : null),
+        isDestructive: item.isDestructive,
+        onTap: () {
+          onSelected(item.value);
+        },
+      );
+      // GlassMenu automatically dismisses direct GlassMenuItem children.
+      // Custom rows handle their own taps so multiple choices stay possible.
       menuItems.add(
-        GlassMenuItem(
-          title: item.label,
-          icon:
-              item.customIcon ??
-              (item.icon != null ? Icon(item.icon, size: 20) : null),
-          isSelected: isSelected,
-          trailing:
-              item.customTrailing ??
-              (isSelected
-                  ? Icon(
-                      LucideIcons.check,
-                      size: 18,
-                      color: isDark ? Colors.white : Colors.black87,
-                    )
-                  : null),
-          isDestructive: item.isDestructive,
-          onTap: () {
-            onSelected(item.value);
-          },
-        ),
+        selectedValues == null ? row : SizedBox(height: row.height, child: row),
       );
     }
 
@@ -541,6 +551,7 @@ class _CloudAwareGlassMenuState extends State<_CloudAwareGlassMenu> {
 /// trailing chevron, matching [TimeRangeFilter] chip typography and appearance.
 class PlatformAdaptiveChipDropdown<T> extends StatelessWidget {
   final T selectedValue;
+  final Set<T>? selectedValues;
   final List<PlatformAdaptivePopupMenuItem<T>> items;
   final ValueChanged<T> onSelected;
   final String? selectedLabel;
@@ -552,6 +563,7 @@ class PlatformAdaptiveChipDropdown<T> extends StatelessWidget {
   const PlatformAdaptiveChipDropdown({
     super.key,
     required this.selectedValue,
+    this.selectedValues,
     required this.items,
     required this.onSelected,
     this.selectedLabel,
@@ -580,6 +592,7 @@ class PlatformAdaptiveChipDropdown<T> extends StatelessWidget {
       menuWidth: menuWidth,
       enabled: enabled,
       selectedValue: selectedValue,
+      selectedValues: selectedValues,
       onSelected: onSelected,
       items: items,
       icon: IgnorePointer(

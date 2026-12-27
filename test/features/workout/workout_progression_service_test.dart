@@ -99,6 +99,62 @@ void main() {
     );
   }
 
+  for (final mode in ['bodyweight', 'weighted_bodyweight', null]) {
+    for (final weight in <double?>[0, null]) {
+      test(
+        'unloaded pull-up ($mode, $weight) predicts first and later reps',
+        () async {
+          final exercise = createTestExercise(
+            trackingType: 'bodyweight_reps',
+            loadMode: mode,
+          );
+          final previous = createTestSetLog(
+            id: 1,
+            workoutLogId: 10,
+            weightKg: weight,
+            reps: 9,
+            performedAt: now,
+          );
+          fakeRepo.historySets = [previous];
+          final first = await service.getProgressionSuggestion(
+            exercise: exercise,
+            template: createTestTemplate(),
+          );
+          expect(first?.targetWeight, isNull);
+          expect(first?.targetReps, 10);
+          final later = await service.getInWorkoutSuggestion(
+            exercise: exercise,
+            workingTemplates: [
+              createTestTemplate(),
+              SetTemplate(
+                id: 2,
+                setType: 'normal',
+                targetRepMin: 8,
+                targetRepMax: 12,
+              ),
+            ],
+            currentWorkingSets: [
+              previous,
+              previous.copyWith(isCompleted: false),
+            ],
+            targetTemplateId: 2,
+            currentWorkoutLogId: 10,
+          );
+          expect(later?.targetReps, 10);
+          expect(later?.targetWeight, isNull);
+          final free = await service.getProgressionSuggestion(
+            exercise: exercise,
+            template: createTestTemplate(
+              targetRepMin: null,
+              targetRepMax: null,
+            ),
+          );
+          expect(free?.targetReps, 9);
+        },
+      );
+    }
+  }
+
   group('WorkoutProgressionService', () {
     test(
       'history remains the first-set source when a routine has a seed load',

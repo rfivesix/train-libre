@@ -12,28 +12,43 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 
 import 'telemetry_service.dart';
+import 'posthog_feedback_transport.dart';
 
 /// PostHog EU TelemetryService implementation with strict opt-in,
 /// IP anonymization and separated identifiers. Explicitly submitted feedback
 /// reports may contain personal or health data.
 class PostHogTelemetryService implements TelemetryService {
-  PostHogTelemetryService({this.feedbackClient, this.feedbackDistinctId});
+  PostHogTelemetryService({
+    this.feedbackClient,
+    this.feedbackDistinctId,
+    this.launchClient,
+    this.allowDebugTelemetryOverride,
+    this.nowProvider,
+  });
 
   @visibleForTesting
   final http.Client? feedbackClient;
   @visibleForTesting
   final Future<String> Function()? feedbackDistinctId;
+  @visibleForTesting
+  final http.Client? launchClient;
+  @visibleForTesting
+  final bool? allowDebugTelemetryOverride;
+  @visibleForTesting
+  final DateTime Function()? nowProvider;
+
   static const String _prefOptInKey = 'telemetry_opt_in';
   static const String _prefDeviceIdKey = 'telemetry_persistent_device_id';
   static const String _prefFoodLogCountKey = 'telemetry_daily_food_count';
   static const String _prefFoodLogSourcesKey = 'telemetry_daily_food_sources';
   static const String _healthExportDatePrefix = 'telemetry_health_export_date_';
+  static const String prefInternalUserKey = 'telemetry_is_internal_user';
+  static const String _prefActiveActionDaysKey = 'telemetry_active_action_days';
 
-  static const String _defaultApiKey = String.fromEnvironment(
-    'POSTHOG_API_KEY',
-    defaultValue: 'phc_vmLGxjjWfVB58y7smThJX9mQte9Y97Kff62EmLDtNWTB',
+  static const bool _enableDebugTelemetry = bool.fromEnvironment(
+    'ENABLE_DEBUG_TELEMETRY',
+    defaultValue: false,
   );
-  static const String _postHogEuHost = 'https://eu.i.posthog.com';
 
   /// Reported as `$lib_version` on the direct-HTTP `app_launched` payload so it
   /// lines up with what the SDK stamps on its own events. Keep in sync with the
@@ -66,8 +81,21 @@ class PostHogTelemetryService implements TelemetryService {
   /// an install that never opts in, so the SDK never opens a connection.
   bool _sdkConfigured = false;
   bool _optedIn = false;
+  bool _isInternalUser = false;
   String? _persistentDeviceId;
   CountryMetadata? _cachedCountryMetadata;
+  late final bool _cachedIsEmulator = _isEmulator();
+
+  bool get _isDebugSuppressed =>
+      kDebugMode && !(allowDebugTelemetryOverride ?? _enableDebugTelemetry);
+
+  String get _buildMode =>
+      kReleaseMode ? 'release' : (kProfileMode ? 'profile' : 'debug');
+
+  bool get _effectiveInternalUser =>
+      _isInternalUser || kDebugMode || _cachedIsEmulator;
+
+  DateTime _now() => nowProvider?.call() ?? DateTime.now();
 
   /// Privacy properties that must ride along on *every* payload, whether it is
   /// captured through the SDK or posted directly to the PostHog EU capture API.
@@ -81,6 +109,8 @@ class PostHogTelemetryService implements TelemetryService {
       r'$process_person_profile': false,
       r'$ip': '0.0.0.0',
       r'$geoip_disable': true,
+      'is_internal_user': _effectiveInternalUser,
+      'build_mode': _buildMode,
       if (meta != null) ...{
         r'$geoip_country_code': meta.countryCode,
         r'$geoip_country_name': meta.countryName,
@@ -118,6 +148,7 @@ class PostHogTelemetryService implements TelemetryService {
     try {
       final prefs = await SharedPreferences.getInstance();
       _optedIn = prefs.getBool(_prefOptInKey) ?? false;
+      _isInternalUser = prefs.getBool(prefInternalUserKey) ?? false;
 
       // Ensure persistent device ID exists (generated locally, stored in prefs, never hardware derived)
       _persistentDeviceId = prefs.getString(_prefDeviceIdKey);
@@ -151,10 +182,10 @@ class PostHogTelemetryService implements TelemetryService {
   /// opted in; the native SDK ignores a second `setup()` call, so the flag also
   /// guards an opt-out/opt-in cycle within the same app session.
   Future<void> _configureSdk() async {
-    if (_sdkConfigured) return;
+    if (_sdkConfigured || _isDebugSuppressed) return;
     try {
-      final config = PostHogConfig(_defaultApiKey)
-        ..host = _postHogEuHost
+      final config = PostHogConfig(postHogProjectKey)
+        ..host = postHogEuHost
         ..captureApplicationLifecycleEvents = false
         // Never let PostHog build person profiles, identity graphs or user
         // timelines from our events.
@@ -196,6 +227,10 @@ class PostHogTelemetryService implements TelemetryService {
     await optOut();
     await _serializeFoodLog(() async {});
     await _serializeHealthExport(() async {});
+    await _serializeActiveDays(() async {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove(_prefActiveActionDaysKey);
+    });
     _persistentDeviceId = null;
     _initialized = false;
     if (_sdkConfigured) {
@@ -214,13 +249,13 @@ class PostHogTelemetryService implements TelemetryService {
       // and active SDK distinct ID before wiping locally
       if (_persistentDeviceId != null && _persistentDeviceId!.isNotEmpty) {
         try {
-          final url = Uri.parse('$_postHogEuHost/capture/');
+          final url = Uri.parse('$postHogEuHost/capture/');
           final body = jsonEncode({
-            'api_key': _defaultApiKey,
+            'api_key': postHogProjectKey,
             'event': r'$delete_person',
             'distinct_id': _persistentDeviceId,
             'properties': {
-              'token': _defaultApiKey,
+              'token': postHogProjectKey,
               // `$process_person_profile` is deliberately NOT set to false here:
               // it would tell the ingestion pipeline to skip person processing,
               // which is exactly the step that carries out the deletion.
@@ -260,6 +295,9 @@ class PostHogTelemetryService implements TelemetryService {
       await prefs.remove(_prefDeviceIdKey);
       await prefs.remove(_prefFoodLogCountKey);
       await prefs.remove(_prefFoodLogSourcesKey);
+      await _serializeActiveDays(() async {
+        await prefs.remove(_prefActiveActionDaysKey);
+      });
       await _serializeHealthExport(() async {
         for (final feature in [
           FeatureKey.appleHealthExported,
@@ -320,11 +358,102 @@ class PostHogTelemetryService implements TelemetryService {
   }
 
   @override
+  Future<bool> isInternalUser() async {
+    final prefs = await SharedPreferences.getInstance();
+    _isInternalUser = prefs.getBool(prefInternalUserKey) ?? false;
+    return _isInternalUser;
+  }
+
+  @override
+  Future<void> setInternalUser(bool value) async {
+    _isInternalUser = value;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(prefInternalUserKey, value);
+  }
+
+  Future<void> _activeDaysQueue = Future<void>.value();
+
+  Future<T> _serializeActiveDays<T>(Future<T> Function() action) {
+    final completer = Completer<T>();
+    _activeDaysQueue = _activeDaysQueue.then((_) async {
+      try {
+        completer.complete(await action());
+      } catch (e, st) {
+        completer.completeError(e, st);
+      }
+    });
+    return completer.future;
+  }
+
+  static String _isoDate(DateTime dt) {
+    final y = dt.year.toString().padLeft(4, '0');
+    final m = dt.month.toString().padLeft(2, '0');
+    final d = dt.day.toString().padLeft(2, '0');
+    return '$y-$m-$d';
+  }
+
+  static List<String> _pruneActiveDays(List<String> raw, DateTime now) {
+    final today = DateTime(now.year, now.month, now.day);
+    final cutoff = today.subtract(const Duration(days: 29));
+    final kept = <String>{};
+    for (final entry in raw) {
+      final parsed = DateTime.tryParse(entry);
+      if (parsed == null) continue;
+      final day = DateTime(parsed.year, parsed.month, parsed.day);
+      if (!day.isBefore(cutoff) && !day.isAfter(today)) {
+        kept.add(_isoDate(day));
+      }
+    }
+    final sorted = kept.toList()..sort();
+    return sorted;
+  }
+
+  static String _activeDaysBucket(int count) {
+    if (count <= 0) return '0';
+    if (count == 1) return '1';
+    if (count <= 3) return '2-3';
+    if (count <= 9) return '4-9';
+    return '10+';
+  }
+
+  @override
+  Future<void> recordActiveActionDay({DateTime? at}) async {
+    if (!_optedIn) return;
+    await _serializeActiveDays(() async {
+      final prefs = await SharedPreferences.getInstance();
+      final effectiveNow = at ?? _now();
+      final existing =
+          prefs.getStringList(_prefActiveActionDaysKey) ?? <String>[];
+      final pruned = _pruneActiveDays(existing, effectiveNow);
+      final dayKey = _isoDate(effectiveNow);
+      if (!pruned.contains(dayKey)) {
+        pruned.add(dayKey);
+        pruned.sort();
+      }
+      await prefs.setStringList(_prefActiveActionDaysKey, pruned);
+    });
+  }
+
+  Future<(String bucket, bool isRegularActive)> _readActiveDaysSummary() async {
+    return _serializeActiveDays(() async {
+      final prefs = await SharedPreferences.getInstance();
+      final existing =
+          prefs.getStringList(_prefActiveActionDaysKey) ?? <String>[];
+      final pruned = _pruneActiveDays(existing, _now());
+      if (pruned.length != existing.length) {
+        await prefs.setStringList(_prefActiveActionDaysKey, pruned);
+      }
+      final count = pruned.length;
+      return (_activeDaysBucket(count), count >= 4);
+    });
+  }
+
+  @override
   Future<void> track(
     String eventName, {
     Map<String, dynamic>? properties,
   }) async {
-    if (!_optedIn || !_sdkConfigured) return;
+    if (!_optedIn || !_sdkConfigured || _isDebugSuppressed) return;
     try {
       // Privacy properties are applied centrally in `beforeSend`, so every
       // Dart-captured event gets them regardless of which helper produced it.
@@ -380,9 +509,10 @@ class PostHogTelemetryService implements TelemetryService {
     required String country,
     String? installSource,
   }) async {
-    if (!_optedIn) return;
+    if (!_optedIn || (_isDebugSuppressed && launchClient == null)) return;
     try {
       final prefs = await SharedPreferences.getInstance();
+      _isInternalUser = prefs.getBool(prefInternalUserKey) ?? _isInternalUser;
       _persistentDeviceId ??= prefs.getString(_prefDeviceIdKey);
       if (_persistentDeviceId == null || _persistentDeviceId!.isEmpty) {
         _persistentDeviceId = const Uuid().v4();
@@ -397,25 +527,27 @@ class PostHogTelemetryService implements TelemetryService {
       final appBuild = packageInfo != null
           ? (int.tryParse(packageInfo.buildNumber) ?? packageInfo.buildNumber)
           : null;
-      final isEmulator = _isEmulator();
-      final timeZone = DateTime.now().timeZoneName;
+      final isEmulator = _cachedIsEmulator;
+      final timeZone = _now().timeZoneName;
       final osName = platform == 'ios'
           ? 'iOS'
           : (platform == 'android' ? 'Android' : platform);
 
       final meta = TelemetryService.getCountryMetadata(country);
       _cachedCountryMetadata = meta;
+      final (activeDaysBucket, isRegularActive) =
+          await _readActiveDaysSummary();
 
       // Option B: Direct HTTP POST call to PostHog EU with isolated persistent device ID
       // This allows PostHog to calculate DAU/MAU uniqueness without building Person Profiles
       // and without contaminating the SDK state for in-app events.
-      final url = Uri.parse('$_postHogEuHost/capture/');
+      final url = Uri.parse('$postHogEuHost/capture/');
       final body = jsonEncode({
-        'api_key': _defaultApiKey,
+        'api_key': postHogProjectKey,
         'event': 'app_launched',
         'distinct_id': _persistentDeviceId,
         'properties': {
-          'token': _defaultApiKey,
+          'token': postHogProjectKey,
           ..._privacyProperties,
 
           // PostHog Native Feature / Metadata fields for GeoIP & Locale
@@ -437,7 +569,7 @@ class PostHogTelemetryService implements TelemetryService {
           r'$os': osName,
           r'$os_name': osName,
           r'$os_version': osVersion,
-          r'$sent_at': DateTime.now().toUtc().toIso8601String(),
+          r'$sent_at': _now().toUtc().toIso8601String(),
           r'$timezone': timeZone,
 
           'app_version': appVersion,
@@ -446,23 +578,82 @@ class PostHogTelemetryService implements TelemetryService {
           'locale': locale,
           'country': country,
           'install_source': ?installSource,
+          'active_action_days_30d_bucket': activeDaysBucket,
+          'is_regular_active_user': isRegularActive,
         },
       });
 
-      final response = await http.post(
-        url,
-        headers: {'Content-Type': 'application/json'},
-        body: body,
-      );
-
-      if (kDebugMode && response.statusCode != 200) {
-        debugPrint(
-          'trackAppLaunched PostHog response code: ${response.statusCode}',
+      final client = launchClient ?? http.Client();
+      try {
+        final response = await client.post(
+          url,
+          headers: {'Content-Type': 'application/json'},
+          body: body,
         );
+
+        if (kDebugMode && response.statusCode != 200) {
+          debugPrint(
+            'trackAppLaunched PostHog response code: ${response.statusCode}',
+          );
+        }
+      } finally {
+        if (launchClient == null) client.close();
       }
     } catch (e) {
       debugPrint('PostHogTelemetryService trackAppLaunched error: $e');
     }
+  }
+
+  @override
+  Future<void> trackWorkoutStarted({
+    required String workoutSessionId,
+    required String workoutType,
+    bool fromTrainingPlan = false,
+  }) async {
+    final safeType = workoutType == 'routine' ? 'routine' : 'custom';
+    await track(
+      'workout_started',
+      properties: {
+        'workout_session_id': workoutSessionId,
+        'workout_type': safeType,
+        'from_training_plan': fromTrainingPlan,
+      },
+    );
+  }
+
+  @override
+  Future<void> trackWorkoutDiscarded({
+    required String workoutSessionId,
+    required String workoutType,
+    required int durationMinutes,
+    required int completedSetCount,
+    required int completedExerciseCount,
+  }) async {
+    final safeType = workoutType == 'routine' ? 'routine' : 'custom';
+    await track(
+      'workout_discarded',
+      properties: {
+        'workout_session_id': workoutSessionId,
+        'workout_type': safeType,
+        'duration_minutes': durationMinutes,
+        'completed_set_count': completedSetCount,
+        'completed_exercise_count': completedExerciseCount,
+      },
+    );
+  }
+
+  @override
+  Future<void> trackWorkoutDeleted({
+    required String source,
+    required bool wasCompleted,
+  }) async {
+    await track(
+      'workout_deleted',
+      properties: {
+        'source': _sanitizeEnumValue(source),
+        'was_completed': wasCompleted,
+      },
+    );
   }
 
   @override
@@ -471,6 +662,9 @@ class PostHogTelemetryService implements TelemetryService {
     required int exerciseCount,
     required int setCount,
     required int durationMinutes,
+    String? workoutSessionId,
+    int? completedExerciseCount,
+    bool isBackdated = false,
     bool hasRestTimer = false,
     int restTimerCount = 0,
     bool hasRir = false,
@@ -484,15 +678,19 @@ class PostHogTelemetryService implements TelemetryService {
     bool hasWorkoutNotes = false,
     bool fromTrainingPlan = false,
   }) async {
+    unawaited(recordActiveActionDay());
     // Force workoutType to enum 'routine' or 'custom' ONLY to prevent custom title leaks
     final safeType = workoutType == 'routine' ? 'routine' : 'custom';
     await track(
       'workout_completed',
       properties: {
         'workout_type': safeType,
+        'workout_session_id': ?workoutSessionId,
         'exercise_count': exerciseCount,
+        'completed_exercise_count': ?completedExerciseCount,
         'set_count': setCount,
         'duration_minutes': durationMinutes,
+        'is_backdated': isBackdated,
         'has_rest_timer': hasRestTimer,
         'rest_timer_count': restTimerCount,
         'has_rir': hasRir,
@@ -540,6 +738,9 @@ class PostHogTelemetryService implements TelemetryService {
         ...?extraProps,
       },
     );
+    if (featureKey == FeatureKey.bodyMeasurementLogged) {
+      unawaited(recordActiveActionDay());
+    }
     if (featureKey != FeatureKey.appleHealthExported &&
         featureKey != FeatureKey.healthConnectExported) {
       await capture();
@@ -597,6 +798,7 @@ class PostHogTelemetryService implements TelemetryService {
   @override
   Future<void> incrementFoodLogCount({required String source}) {
     if (!_optedIn) return Future<void>.value();
+    unawaited(recordActiveActionDay());
     // Sanitized here rather than trusting callers, so no code path can put
     // free-form text (a routine name, a food name) into the sources list.
     final safeSource = FoodLogSource.sanitize(source);
@@ -917,7 +1119,11 @@ class PostHogTelemetryService implements TelemetryService {
     required int userNoteLength,
     required Map<String, dynamic> reportProperties,
   }) async {
-    if (!_optedIn || reportText.isEmpty) return false;
+    if (!_optedIn ||
+        reportText.isEmpty ||
+        (_isDebugSuppressed && feedbackClient == null)) {
+      return false;
+    }
     String distinctId;
     try {
       if (feedbackDistinctId == null && !_sdkConfigured) return false;
@@ -962,36 +1168,12 @@ class PostHogTelemetryService implements TelemetryService {
     });
     // Leave room for server-side metadata. Never silently truncate a report.
     if (utf8.encode(body).length > 850000) return false;
-    final client = feedbackClient ?? http.Client();
-    try {
-      final response = await client
-          .post(
-            Uri.parse('$_postHogEuHost/i/v1/analytics/events'),
-            headers: {
-              'Authorization': 'Bearer $_defaultApiKey',
-              'Content-Type': 'application/json',
-              'User-Agent': 'train-libre-feedback/1.0',
-              'PostHog-Sdk-Info': 'train-libre-feedback/1.0',
-              'PostHog-Request-Id': const Uuid().v4(),
-              'PostHog-Attempt': '1',
-              'PostHog-Request-Timestamp': now,
-            },
-            body: body,
-          )
-          .timeout(const Duration(seconds: 20));
-      if (response.statusCode != 200) return false;
-      final decoded = jsonDecode(response.body);
-      final result = decoded is Map ? decoded['results'] : null;
-      final event = result is Map ? result[eventId] : null;
-      return event is Map &&
-          (event['result'] == 'ok' ||
-              (event['result'] == 'warning' &&
-                  event['details'] == 'person_processing_disabled'));
-    } catch (_) {
-      return false;
-    } finally {
-      if (feedbackClient == null) client.close();
-    }
+    return postFeedbackEvent(
+      body: body,
+      eventId: eventId,
+      now: now,
+      feedbackClient: feedbackClient,
+    );
   }
 
   @override
@@ -1002,10 +1184,32 @@ class PostHogTelemetryService implements TelemetryService {
   }
 
   @override
-  Future<void> trackAppReviewPromptResponded({required String response}) async {
+  Future<void> trackAppReviewRequest({
+    required ReviewTrigger trigger,
+    required ReviewOpening opening,
+    required String screen,
+    required bool repeat,
+    required ReviewRequestResult result,
+  }) async {
     await track(
-      'app_review_prompt_responded',
-      properties: {'response': AppReviewPromptResponse.sanitize(response)},
+      result == ReviewRequestResult.requested
+          ? 'app_review_requested'
+          : 'app_review_request_failed',
+      properties: {
+        'trigger': trigger.name,
+        'opening': opening.name,
+        'screen':
+            const {
+              ScreenName.diaryTab,
+              ScreenName.workoutTab,
+              ScreenName.analyticsTab,
+              ScreenName.nutritionTab,
+            }.contains(screen)
+            ? screen
+            : 'unknown',
+        'repeat_request': repeat,
+        if (result != ReviewRequestResult.requested) 'reason': result.name,
+      },
     );
   }
 

@@ -178,7 +178,7 @@ class _WorkoutHubScreenState extends State<WorkoutHubScreen> {
       if (logId != null) {
         await WorkoutLocalDataSource.instance.deleteWorkoutLog(logId);
       }
-      await manager.clearLocalSessionState();
+      await manager.clearLocalSessionState(recordDiscardTelemetry: true);
       return true;
     }
 

@@ -20,9 +20,9 @@ The recommendation's data-basis bar is separate from this seven-day review gate.
 
 ## Applying recommendations
 
-Generating a review does not automatically change active targets. The review screen's explicit apply action recalculates the current adaptive recommendation and applies its calorie and macro targets. If the goal is behind schedule or its target date needs review, the action can also propose a revised pace/date; a changed target date requires confirmation before it is saved.
+Generating a review does not automatically change active targets. **Apply targets** uses the calorie and macro targets saved with the displayed review. If the goal is behind schedule or its target date needs review, the action can also propose a revised pace/date; a changed target date requires confirmation before it is saved.
 
-The screen's “keep current” action is not a promise to leave calorie and macro targets unchanged: its current implementation recalculates and applies the latest recommendation, then dismisses the review. The separate “continue logging” action defers a review without applying targets. From the review, users can also edit the goal plan; saving that edit triggers a recommendation recalculation and application.
+**Keep goal** dismisses the review and preserves the current calorie and macro targets. **Continue logging** defers a review without applying targets. Editing and saving the goal plan is a separate action that triggers a recommendation recalculation and application.
 
 ## Reminders and stored state
 

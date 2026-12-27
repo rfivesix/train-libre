@@ -30,6 +30,19 @@ Future<AiMealErrorAction> showAiMealErrorMenu({
         l.aiFailureUnavailableTitle,
         l.aiFailureUnsupportedImage
       ),
+    AiUnsupportedFeatureException() => (
+        l.aiFailureUnavailableTitle,
+        l.aiFailureProviderUnsupportedImage
+      ),
+    AiServerOverloadedException() || AiServerException() => (
+        l.aiFailureServerOverloadedTitle,
+        l.aiFailureServerOverloadedBody
+      ),
+    AiModelNotFoundException() => (
+        l.aiFailureSetupTitle,
+        l.aiFailureSetupBody
+      ),
+    AiBadRequestException() => (l.aiFailureTitle, l.aiFailureGenericBody),
     AiNetworkException() => (l.aiFailureNetworkTitle, l.aiFailureNetworkBody),
     AiKeyMissingException() || AiAuthException() => (
         l.aiFailureSetupTitle,

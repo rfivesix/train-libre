@@ -102,8 +102,12 @@ class GoalAdjustmentSheetState extends State<GoalAdjustmentSheet> {
     _targetWeightKg = widget.goal.targetValue ?? widget.startWeightKg;
     _targetDate =
         widget.goal.targetDate ?? DateTime.now().add(const Duration(days: 90));
+    final expired = _targetDate.isBefore(_adjustmentDate);
+    if (expired) _targetDate = _adjustmentDate.add(const Duration(days: 28));
     _weeklyRateKg =
-        widget.goal.desiredWeeklyRateKg ??
+        (expired && _trackingMode == GoalTrackingMode.targetWeight
+            ? null
+            : widget.goal.desiredWeeklyRateKg) ??
         (widget.goal.targetValue != null
             ? GoalTrajectoryCalculator.calculateWeeklyRate(
                 startWeight: widget.startWeightKg,

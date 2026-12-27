@@ -1,7 +1,8 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import '../../../widgets/common/app_scrollbar.dart';
 
 import 'dart:async';
-import 'dart:io';
+import 'dart:io' if (dart.library.js_interop) 'package:train_libre/demo/web_io.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -40,6 +41,8 @@ import 'package:flutter_lucide/flutter_lucide.dart';
 import '../../../widgets/common/app_button.dart';
 import '../../../services/app_tour_service.dart';
 import '../../../services/telemetry/telemetry_service.dart';
+import '../../community_survey/data/community_survey.dart';
+import '../../community_survey/presentation/community_survey_screen.dart';
 import '../../../widgets/common/app_restart.dart';
 import '../../../services/training_autonomy_service.dart';
 import '../../../services/experience_level_service.dart';
@@ -350,6 +353,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   tileKey: const Key('settings_appearance_entry'),
                   wrapInCard: false,
                 ),
+                if(!kIsWeb)
                 _buildNavigationCard(
                   context: context,
                   icon: LucideIcons.bell,
@@ -544,6 +548,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
               ],
             ),
+            if (!kIsWeb) ...[
             const SizedBox(height: DesignConstants.spacingXL),
             AppSectionHeader(
               key: const Key('settings_section_health_tracking'),
@@ -574,6 +579,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
               ],
             ),
+            ],
             const SizedBox(height: DesignConstants.spacingXL),
             AppSectionHeader(
               key: const Key('settings_section_nutrition_data'),
@@ -581,6 +587,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             Column(
               children: [
+                if (!kIsWeb) ...[
                 _buildNavigationCard(
                   context: context,
                   icon: LucideIcons.sparkles,
@@ -651,6 +658,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                   onTap: _showOffCatalogRegionPicker,
                 ),
+                ],
                 AppSettingsRow.navigation(
                   title: l10n.settingsBaseFoodLanguageTitle,
                   subtitle: _baseFoodLanguageLabel(_baseFoodLanguage, l10n),
@@ -663,6 +671,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
               ],
             ),
+            if (!kIsWeb) ...[
             const SizedBox(height: DesignConstants.spacingXL),
             AppSectionHeader(
               key: const Key('settings_section_support_about'),
@@ -683,6 +692,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   },
                   wrapInCard: false,
                 ),
+                if (CommunitySurvey.supported)
+                  _buildNavigationCard(
+                    context: context,
+                    icon: LucideIcons.list_checks,
+                    title: l10n.surveyTitle,
+                    subtitle: l10n.surveyInvite,
+                    tileKey: const Key('settings_community_survey'),
+                    onTap: () => showSurveyInvitation(context),
+                    wrapInCard: false,
+                  ),
                 _buildNavigationCard(
                   context: context,
                   icon: LucideIcons.message_square,
@@ -795,6 +814,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
               ),
             ),
+            ],
             if (_isLocalResetRunning)
               const Padding(
                 padding: EdgeInsets.only(top: DesignConstants.spacingL),

@@ -1,0 +1,289 @@
+--- a/pubspec.yaml
++++ b/pubspec.yaml
+@@ -78,7 +78,6 @@
+   icloud_storage: ^2.2.0
+   skeletonizer: ^3.0.0
+   workmanager: ^0.10.10
+-  posthog_flutter: ^6.4.1
+   audioplayers: ^6.8.1
+   speech_to_text: ^7.5.0
+   cupertino_ui: any
+--- a/pubspec.lock
++++ b/pubspec.lock
+@@ -1190,14 +1190,6 @@
+       url: "https://pub.dev"
+     source: hosted
+     version: "6.5.4"
+-  posthog_flutter:
+-    dependency: "direct main"
+-    description:
+-      name: posthog_flutter
+-      sha256: "0a60b79f2c554e653e70c67ab54f9040ea824a04a3ca1d0305fb381d8afb7405"
+-      url: "https://pub.dev"
+-    source: hosted
+-    version: "6.4.1"
+   process:
+     dependency: transitive
+     description:
+--- a/android/app/src/main/AndroidManifest.xml
++++ b/android/app/src/main/AndroidManifest.xml
+@@ -62,8 +62,6 @@
+             </intent-filter>
+         </receiver>
+ 
+-        <!-- Consent is handled in Dart before explicitly setting up PostHog. -->
+-        <meta-data android:name="com.posthog.posthog.AUTO_INIT" android:value="false" />
+ 
+         <!-- No <uses-permission> tags may appear here anymore. -->
+         
+--- a/lib/features/community_survey/data/community_survey.dart
++++ b/lib/features/community_survey/data/community_survey.dart
+@@ -10,8 +10,8 @@
+ import '../domain/survey_response.dart';
+ 
+ class CommunitySurvey {
+-  static const supported =
+-      !kIsWeb && !bool.fromEnvironment('DISABLE_TELEMETRY');
++  // F-Droid: only an explicit submission uses the independent HTTP transport.
++  static const supported = !kIsWeb;
+   static const _prefix = 'community_survey_181_';
+   static const _days = '${_prefix}days';
+   static const _state = '${_prefix}state';
+--- a/lib/services/telemetry/telemetry_service.dart
++++ b/lib/services/telemetry/telemetry_service.dart
+@@ -6,7 +6,6 @@
+ import 'package:flutter/foundation.dart' show kIsWeb;
+ 
+ import 'telemetry_service_noop.dart';
+-import 'telemetry_service_posthog.dart';
+ 
+ /// Class containing country and continent metadata for PostHog GeoIP mapping.
+ class CountryMetadata {
+@@ -232,18 +231,7 @@
+     _instance = customInstance;
+   }
+ 
+-  /// Creates either a [PostHogTelemetryService] or a [NoOpTelemetryService]
+-  /// depending on compile-time flag `--dart-define=DISABLE_TELEMETRY=true`.
+-  static TelemetryService create() {
+-    const isTelemetryDisabled = bool.fromEnvironment(
+-      'DISABLE_TELEMETRY',
+-      defaultValue: false,
+-    );
+-    if (kIsWeb || isTelemetryDisabled) {
+-      return const NoOpTelemetryService();
+-    }
+-    return PostHogTelemetryService();
+-  }
++  static TelemetryService create() => const NoOpTelemetryService();
+ 
+   /// Resolves the current system locale string (e.g. 'de_DE') and 2-letter ISO country code (e.g. 'DE').
+   static (String locale, String country) resolveSystemLocaleAndCountry() {
+--- a/lib/features/settings/presentation/settings_screen.dart
++++ b/lib/features/settings/presentation/settings_screen.dart
+@@ -77,7 +77,6 @@
+ 
+   bool hasStepsSettingsChanged = false;
+   bool _isLocalResetRunning = false;
+-  bool _isTelemetryOptedIn = false;
+ 
+   @override
+   void initState() {
+@@ -92,18 +91,11 @@
+     _loadDiaryOverviewSettings();
+     _loadOffCatalogSettings();
+     _loadBaseFoodLanguage();
+-    _loadTelemetryOptIn();
+     unawaited(
+       TelemetryService.instance.trackScreenView(
+         screenName: ScreenName.settingsMain,
+       ),
+     );
+-  }
+-
+-  Future<void> _loadTelemetryOptIn() async {
+-    final optedIn = await TelemetryService.instance.isOptedIn();
+-    if (!mounted) return;
+-    setState(() => _isTelemetryOptedIn = optedIn);
+   }
+ 
+   @override
+@@ -717,53 +709,7 @@
+                   },
+                   wrapInCard: false,
+                 ),
+-                AppSettingsRow.switchTile(
+-                  title: l10n.settingsTelemetryToggleTitle,
+-                  subtitle: l10n.settingsTelemetryToggleSubtitle,
+-                  leading: Icon(
+-                    LucideIcons.chart_bar,
+-                    size: 24,
+-                    color: Theme.of(context).colorScheme.primary,
+-                  ),
+-                  value: _isTelemetryOptedIn,
+-                  onChanged: (value) async {
+-                    if (value) {
+-                      await TelemetryService.instance.optIn();
+-                    } else {
+-                      await TelemetryService.instance.optOut();
+-                    }
+-                    unawaited(
+-                      TelemetryService.instance.trackSettingToggled(
+-                        settingKey: 'telemetry_opt_in',
+-                        value: value,
+-                      ),
+-                    );
+-                    if (!mounted) return;
+-                    setState(() => _isTelemetryOptedIn = value);
+-                  },
+-                ),
+               ],
+-            ),
+-            const SizedBox(height: DesignConstants.spacingS),
+-            AppLinkRow(
+-              key: const Key('settings_reset_telemetry_data'),
+-              title: l10n.settingsTelemetryDeleteTitle,
+-              subtitle: l10n.settingsTelemetryDeleteSubtitle,
+-              leading: Icon(
+-                LucideIcons.trash,
+-                size: 24,
+-                color: Theme.of(context).colorScheme.primary,
+-              ),
+-              trailingIcon: LucideIcons.trash,
+-              onTap: () async {
+-                final confirmed = await _showTelemetryDeletionConfirmation();
+-                if (!confirmed) return;
+-                await TelemetryService.instance.resetLocalData();
+-                if (!context.mounted) return;
+-                ScaffoldMessenger.of(context).showSnackBar(
+-                  SnackBar(content: Text(l10n.telemetryDeleteSuccess)),
+-                );
+-              },
+             ),
+             const SizedBox(height: DesignConstants.spacingS),
+             AppLinkRow(
+@@ -891,46 +837,6 @@
+         ),
+       );
+     }
+-  }
+-
+-  Future<bool> _showTelemetryDeletionConfirmation() async {
+-    final l10n = AppLocalizations.of(context)!;
+-    final confirmed = await showGlassBottomMenu<bool>(
+-      context: context,
+-      title: l10n.telemetryDeleteDialogTitle,
+-      contentBuilder: (ctx, close) {
+-        return Column(
+-          mainAxisSize: MainAxisSize.min,
+-          crossAxisAlignment: CrossAxisAlignment.stretch,
+-          children: [
+-            Text(
+-              l10n.telemetryDeleteDialogBody,
+-              style: const TextStyle(height: 1.4),
+-            ),
+-            const SizedBox(height: DesignConstants.spacingL),
+-            Row(
+-              children: [
+-                Expanded(
+-                  child: TextButton(
+-                    onPressed: () => Navigator.of(ctx).pop(false),
+-                    child: Text(l10n.cancel),
+-                  ),
+-                ),
+-                const SizedBox(width: DesignConstants.spacingM),
+-                Expanded(
+-                  child: AppButton.danger(
+-                    onPressed: () => Navigator.of(ctx).pop(true),
+-                    label: l10n.telemetryDeleteConfirmButton,
+-                    tooltip: l10n.telemetryDeleteDialogTitle,
+-                  ),
+-                ),
+-              ],
+-            ),
+-          ],
+-        );
+-      },
+-    );
+-    return confirmed ?? false;
+   }
+ 
+   Future<bool> _showLocalDataDeletionConfirmation(AppLocalizations l10n) async {
+--- a/lib/features/settings/presentation/developer_settings_screen.dart
++++ b/lib/features/settings/presentation/developer_settings_screen.dart
+@@ -2,7 +2,6 @@
+ import 'package:flutter_lucide/flutter_lucide.dart';
+ 
+ import '../../../generated/app_localizations.dart';
+-import '../../../services/telemetry/telemetry_service.dart';
+ import '../../../util/design_constants.dart';
+ import '../../../widgets/common/common.dart';
+ import '../../../widgets/common/global_app_bar.dart';
+@@ -36,9 +35,7 @@
+           DesignConstants.spacingXL,
+         ),
+         children: [
+-          const _InternalDeviceToggleRow(),
+           if (CommunitySurvey.supported) ...[
+-            const SizedBox(height: DesignConstants.spacingS),
+             AppSettingsRow.navigation(
+               key: const Key('developer_community_survey'),
+               title: l10n.surveyTitle,
+@@ -163,57 +160,6 @@
+   }
+ }
+ 
+-class _InternalDeviceToggleRow extends StatefulWidget {
+-  const _InternalDeviceToggleRow();
+-
+-  @override
+-  State<_InternalDeviceToggleRow> createState() =>
+-      _InternalDeviceToggleRowState();
+-}
+-
+-class _InternalDeviceToggleRowState extends State<_InternalDeviceToggleRow> {
+-  bool _isInternal = false;
+-  bool _loaded = false;
+-
+-  @override
+-  void initState() {
+-    super.initState();
+-    _load();
+-  }
+-
+-  Future<void> _load() async {
+-    final value = await TelemetryService.instance.isInternalUser();
+-    if (!mounted) return;
+-    setState(() {
+-      _isInternal = value;
+-      _loaded = true;
+-    });
+-  }
+-
+-  Future<void> _onChanged(bool value) async {
+-    setState(() => _isInternal = value);
+-    await TelemetryService.instance.setInternalUser(value);
+-  }
+-
+-  @override
+-  Widget build(BuildContext context) {
+-    final l10n = AppLocalizations.of(context)!;
+-    final theme = Theme.of(context);
+-    return AppSettingsRow.switchTile(
+-      key: const Key('developer_internal_device_switch'),
+-      title: l10n.developerInternalDeviceTitle,
+-      subtitle: l10n.developerInternalDeviceSubtitle,
+-      leading: Icon(
+-        LucideIcons.shield,
+-        size: 24,
+-        color: theme.colorScheme.primary,
+-      ),
+-      value: _isInternal,
+-      onChanged: _loaded ? _onChanged : null,
+-    );
+-  }
+-}
+-
+ class _NutritionDeveloperLabScreen extends StatelessWidget {
+   const _NutritionDeveloperLabScreen();
+ 

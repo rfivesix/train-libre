@@ -132,69 +132,64 @@ python3 script/build_whats_new.py --write --sync-store
 python3 script/build_whats_new.py --check
 
 # ------------------------------------------------------------------------------
-# STEP 2: Branch Verification & PR Automation
-# ------------------------------------------------------------------------------
+# STEP 2: Pin the release to the current build. Never bump a release PR's head.
 CURRENT_BRANCH=$(git branch --show-current)
-if [ -z "$CURRENT_BRANCH" ]; then
-  CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD)
+BUILD_NUMBER=${FULL_VERSION#*+}
+RELEASE_BRANCH="release/$RELEASE_TAG"
+OLD_PR=""
+if [[ "$CURRENT_BRANCH" != develop ]]; then
+  echo "Run the release from develop so the next build stays off main." >&2
+  exit 1
 fi
 
-echo "Current branch: $CURRENT_BRANCH"
-
-if [ "$CURRENT_BRANCH" != "main" ]; then
-  echo "Branch is not main. Ensuring all work is committed..."
-  if [ -n "$(git status --porcelain)" ]; then
-    echo "Found uncommitted changes. Staging and committing..."
-    git add .
-    git commit -m "chore: pre-release changes commit"
-  else
-    echo "Clean working directory."
+if [[ "$IS_PRERELEASE" == false ]]; then
+  git fetch origin main
+  MAIN_COMMIT=$(git rev-parse FETCH_HEAD)
+  # A squash merge can leave main at a tree already present in develop.
+  # Never discard changes unique to main.
+  if ! git merge-base --is-ancestor "$MAIN_COMMIT" HEAD; then
+    MAIN_TREE=$(git rev-parse "$MAIN_COMMIT^{tree}")
+    if ! git log --format=%T HEAD | grep -Fx "$MAIN_TREE" >/dev/null; then
+      echo "Integrate origin/main into develop before releasing." >&2
+      exit 1
+    fi
   fi
-
-  echo "Pushing $CURRENT_BRANCH to origin..."
-  git push origin "$CURRENT_BRANCH"
-
-  # Only trigger PR creation for actual production/stable releases!
-  if [ "$IS_PRERELEASE" = "false" ]; then
-    echo "Stable version detected. Opening Pull Request into main..."
-    gh pr create --base main --title "Merge release $VERSION_NUMBER into main" --body "Automated release synchronization split." || echo "Pull request creation skipped (may already exist)."
-  else
-    echo "Pre-release version (Alpha/Beta) detected. Skipping Pull Request creation."
+  # Only supersede the exact automated PR left by the former script.
+  OLD_PR=$(gh pr list --state open --base main --head develop --json number,title,body,isCrossRepository \
+    --jq ".[] | if .isCrossRepository == false and .title == \"Merge release $VERSION_NUMBER into main\" and .body == \"Automated release synchronization split.\" then .number else \"unrelated\" end")
+  if [[ -n "$OLD_PR" && ! "$OLD_PR" =~ ^[0-9]+$ ]]; then
+    echo "Resolve the existing develop-to-main PR before releasing." >&2
+    exit 1
   fi
 fi
 
-# ------------------------------------------------------------------------------
-# STEP 3: Clean & Generate All Release Artifacts with the Next Build Number
-# ------------------------------------------------------------------------------
-echo "Running core build preparation pipeline..."
+if [[ -n "$(git status --porcelain)" ]]; then
+  git add .
+  git commit -m "chore: pre-release changes commit"
+fi
+git push origin develop
+
+# STEP 3: Build all artifacts with the checked-in number.
+echo "Building $FULL_VERSION"
 run_flutter clean
-
-OLD_BUILD_NUMBER=${FULL_VERSION#*+}
-NEW_BUILD_NUMBER=$((10#$OLD_BUILD_NUMBER + 1))
-
-echo "Preparing the next build number: $OLD_BUILD_NUMBER -> $NEW_BUILD_NUMBER"
-
 run_flutter pub get
 run_flutter gen-l10n
 
 echo "Updating iOS deployment target to 14.0 in project..."
 sed -i '' 's/IPHONEOS_DEPLOYMENT_TARGET = 13.0/IPHONEOS_DEPLOYMENT_TARGET = 14.0/g' ios/Runner.xcodeproj/project.pbxproj
 
-echo "Building Android Production Release Artifacts (Build: $NEW_BUILD_NUMBER)..."
-run_flutter_build build appbundle --release --build-number="$NEW_BUILD_NUMBER"
-run_flutter_build build apk --release --split-per-abi --build-number="$NEW_BUILD_NUMBER"
-run_flutter_build build apk --release --build-number="$NEW_BUILD_NUMBER"
+echo "Building Android Production Release Artifacts (Build: $BUILD_NUMBER)..."
+run_flutter_build build appbundle --release --build-number="$BUILD_NUMBER"
+run_flutter_build build apk --release --split-per-abi --build-number="$BUILD_NUMBER"
+run_flutter_build build apk --release --build-number="$BUILD_NUMBER"
 
 # Freshly prepare l10n and CocoaPods infrastructure before building iOS.
 # The updated Podfile enforces iOS 14.0 deployment target across all targets (including Swift packages).
 echo "Regenerating iOS configuration with correct 14.0 deployment target (Version: $IOS_BUILD_NAME)..."
-run_flutter build ios --config-only --build-name="$IOS_BUILD_NAME" --build-number="$NEW_BUILD_NUMBER"
+run_flutter build ios --config-only --build-name="$IOS_BUILD_NAME" --build-number="$BUILD_NUMBER"
 
-echo "Building iOS Production Release Artifact (IPA) (Build: $NEW_BUILD_NUMBER, Version: $IOS_BUILD_NAME)..."
-run_flutter_build build ipa --release --build-name="$IOS_BUILD_NAME" --build-number="$NEW_BUILD_NUMBER"
-
-echo "Saving build number $NEW_BUILD_NUMBER in pubspec.yaml..."
-sed -i '' "s/^version: .*/version: $VERSION_NUMBER+$NEW_BUILD_NUMBER/" pubspec.yaml
+echo "Building iOS Production Release Artifact (IPA) (Build: $BUILD_NUMBER, Version: $IOS_BUILD_NAME)..."
+run_flutter_build build ipa --release --build-name="$IOS_BUILD_NAME" --build-number="$BUILD_NUMBER"
 
 # ------------------------------------------------------------------------------
 # STEP 4: Changelog Extraction
@@ -225,8 +220,21 @@ else
   echo "No changes to commit for release."
 fi
 
-git tag -a "v$VERSION_NUMBER" -m "Release v$VERSION_NUMBER"
-git push origin "$CURRENT_BRANCH"
+RELEASE_COMMIT=$(git rev-parse HEAD)
+git push origin develop
+if [[ "$IS_PRERELEASE" == false ]]; then
+  if ! git merge-base --is-ancestor "$MAIN_COMMIT" "$RELEASE_COMMIT"; then
+    # Match the release tree exactly, with both histories as parents.
+    RELEASE_COMMIT=$(git commit-tree "HEAD^{tree}" -p "$MAIN_COMMIT" -p "$RELEASE_COMMIT" -m "Prepare $RELEASE_TAG for main")
+  fi
+  git push origin "$RELEASE_COMMIT:refs/heads/$RELEASE_BRANCH"
+  gh pr create --base main --head "$RELEASE_BRANCH" --title "Merge release $VERSION_NUMBER into main" \
+    --body "Pinned release snapshot for $FULL_VERSION."
+  if [[ -n "$OLD_PR" ]]; then
+    gh pr close "$OLD_PR"
+  fi
+fi
+git tag -a "$RELEASE_TAG" "$RELEASE_COMMIT" -m "Release $RELEASE_TAG"
 git push origin "refs/tags/$RELEASE_TAG"
 
 # ------------------------------------------------------------------------------
@@ -263,6 +271,22 @@ echo "Triggering Fastlane for iOS Deployment..."
 cd ios
 bundle exec fastlane upload_beta
 cd ..
+
+# STEP 8: Only advance develop after GitHub publication and TestFlight upload.
+[[ "$(git branch --show-current)" == develop ]]
+NEXT_BUILD_NUMBER=$((10#$BUILD_NUMBER + 1))
+python3 - "$FULL_VERSION" "$VERSION_NUMBER+$NEXT_BUILD_NUMBER" <<'PY_BUMP'
+from pathlib import Path
+import sys
+p = Path("pubspec.yaml")
+text = p.read_text()
+old, new = ("version: " + v + "\n" for v in sys.argv[1:])
+if text.count(old) != 1:
+    sys.exit("pubspec version changed during deployment. No bump performed.")
+p.write_text(text.replace(old, new))
+PY_BUMP
+git commit --only -m "chore: prepare build $NEXT_BUILD_NUMBER on develop" -- pubspec.yaml
+git push origin develop
 
 echo "=============================================================================="
 echo "SUCCESS: Version v$VERSION_NUMBER deployed to GitHub (with Android Assets) & TestFlight!"

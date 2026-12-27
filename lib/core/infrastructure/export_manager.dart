@@ -484,7 +484,7 @@ class ExportManager {
             ? const <BlsNutrientFact>[]
             : await const BlsNutrientRepository().getFactsForBarcodes(
                 blsEntries.map((entry) => entry.barcode),
-                Platform.localeName.split(RegExp('[-_]')).first,
+                kIsWeb ? 'en' : Platform.localeName.split(RegExp('[-_]')).first,
               ));
     sheets.addAll(_micronutrientSheets(blsEntries, facts, installed));
     return sheets;

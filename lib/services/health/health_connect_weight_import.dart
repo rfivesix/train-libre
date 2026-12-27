@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:crypto/crypto.dart';
 import 'package:drift/drift.dart' as drift;
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -143,7 +144,7 @@ class HealthConnectWeightImportService implements WeightImportService {
     bool? isAndroid,
   }) : _platform = platform ?? HealthConnectWeightImportPlatform(),
        _dbHelper = databaseHelper ?? DatabaseHelper.instance,
-       _isAndroid = isAndroid ?? Platform.isAndroid;
+       _isAndroid = isAndroid ?? (!kIsWeb && Platform.isAndroid);
 
   final HealthConnectWeightImportPlatform _platform;
   final DatabaseHelper _dbHelper;

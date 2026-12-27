@@ -1,4 +1,5 @@
 import 'dart:convert';
+import '../../../data/native_connection.dart' if (dart.library.js_interop) 'package:train_libre/demo/web_connection.dart' as demo;
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
@@ -7,7 +8,8 @@ import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
-import 'package:sqlite3/sqlite3.dart';
+import 'package:sqlite3/sqlite3.dart'
+    if (dart.library.js_interop) 'package:train_libre/demo/sqlite_web.dart';
 
 /// The catalog is separate from the user's supplements and their history.
 class SupplementCatalog {
@@ -152,6 +154,7 @@ class SupplementCatalog {
   /// Keeps the installed database unless a newer complete compatible update
   /// passes the timestamp, checksum, and SQLite integrity checks.
   Future<void> refresh() async {
+    if (kIsWeb) return;
     File? temp;
     try {
       final response = await _get(Uri.parse(manifestUrl))
@@ -209,9 +212,13 @@ class SupplementCatalog {
     }
   }
 
+  Future<String> _catalogPath() async {
+    if (kIsWeb) return demo.supplements();
+    return (await _file()).path;
+  }
+
   Future<List<CatalogSubstance>> entries({String language = 'en'}) async {
-    final file = await _file();
-    final db = sqlite3.open(file.path, mode: OpenMode.readOnly);
+    final db = sqlite3.open(await _catalogPath(), mode: OpenMode.readOnly);
     try {
       return db
           .select(
@@ -238,8 +245,7 @@ class SupplementCatalog {
   }
 
   Future<Map<String, CatalogSource>> sources() async {
-    final file = await _file();
-    final db = sqlite3.open(file.path, mode: OpenMode.readOnly);
+    final db = sqlite3.open(await _catalogPath(), mode: OpenMode.readOnly);
     try {
       return {
         for (final row in db.select(

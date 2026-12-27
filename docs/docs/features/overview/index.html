@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' data: https:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests;">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -148,7 +148,7 @@
 <li><a href="../../user-guide/measurements/index.html" class="sidebar-link">Record body weight and other measurements</a></li>
 <li><a href="../../user-guide/statistics/index.html" class="sidebar-link">Read the Statistics hub</a></li>
 <li><a href="../../user-guide/training-statistics/index.html" class="sidebar-link">Read training statistics</a></li>
-<li><a href="../../user-guide/body-nutrition-statistics/index.html" class="sidebar-link">Read Body &amp; Nutrition statistics</a></li>
+<li><a href="../../user-guide/body-nutrition-statistics/index.html" class="sidebar-link">Compare weight and nutrition in Any-Chart</a></li>
 <li><a href="../../user-guide/health-data/index.html" class="sidebar-link">Connect health data</a></li>
 <li><a href="../../user-guide/widgets/index.html" class="sidebar-link">Use Train Libre widgets and quick actions</a></li>
 <li><a href="../../user-guide/live-activities/index.html" class="sidebar-link">Live Activities and workout updates</a></li>
@@ -190,6 +190,9 @@
 <p>Telemetry is disabled unless the user opts in. Initialization reads the saved choice, and PostHog SDK setup is deferred until opt-in; setting <code>DISABLE_TELEMETRY=true</code> at build time selects a no-op implementation. Users can opt out in Settings. The app sends opted-in events to PostHog’s EU capture endpoint.</p>
 <p>The SDK configuration disables person profiles, lifecycle capture, surveys, replay, feature-flag events, push events, and rage-click capture, and filters selected event names. SDK events receive properties that disable PostHog person-profile processing and GeoIP lookup. In-app SDK identity is reset on SDK configuration to rotate its distinct ID. The separate <code>app_launched</code> event is sent directly over HTTP with a locally stored persistent install ID, so telemetry is pseudonymous rather than fully anonymous or identity-free.</p>
 <p>Event properties are not uniformly coarse buckets. Depending on the event, they include app/platform/OS version, locale, country, time zone, feature and screen keys, counts, durations, booleans, AI provider, and validation outcome metadata. The AI scan telemetry helpers report request metadata rather than the submitted meal text or images. The telemetry service uses closed values or sanitization for selected fields. This describes app-created telemetry payloads; it is not a guarantee about PostHog’s service-side retention or processing beyond the SDK configuration.</p>
+<h3 id="voluntary-survey-and-diagnostic-reports" class="doc-h3">Voluntary survey and diagnostic reports<a href="#voluntary-survey-and-diagnostic-reports" class="header-anchor" aria-label="Link to section">#</a></h3>
+<p>The <a href="../../user-guide/settings-and-privacy/index.html#answer-the-roadmap-survey">roadmap survey</a> uses a separate, one-time request to PostHog EU when you choose to send it. It works with usage statistics off. The payload includes answers, any text you enter, a timestamp and a random response ID. It omits analytics IDs, workout logs and diagnostic reports. Free text can identify you.</p>
+<p>A direct diagnostic report requires both usage statistics and explicit confirmation of the selected report. Its preview can contain personal or health data. The <a href="../../user-guide/settings-and-privacy/index.html#app-store-ratings-on-ios">iOS rating request</a> is handled separately by Apple.</p>
 <h2 id="feature-directory" class="doc-h2">Feature directory<a href="#feature-directory" class="header-anchor" aria-label="Link to section">#</a></h2>
 <p>These articles explain feature logic and its limitations. Practical instructions belong in the <a href="../../user-guide/overview/index.html">User Guide</a>; implementation internals belong in <a href="../../developer/overview/index.html">Developer Documentation</a>.</p>
 <h3 id="1-bayesian-tdee-estimate-and-adaptive-calorie-target" class="doc-h3">1. Bayesian TDEE Estimate and Adaptive Calorie Target<a href="#1-bayesian-tdee-estimate-and-adaptive-calorie-target" class="header-anchor" aria-label="Link to section">#</a></h3>
@@ -271,6 +274,7 @@
 <li class="toc-item toc-item-l3"><a href="#local-calculations-and-records">Local calculations and records</a></li>
 <li class="toc-item toc-item-l3"><a href="#optional-connections">Optional connections</a></li>
 <li class="toc-item toc-item-l3"><a href="#optional-usage-telemetry">Optional usage telemetry</a></li>
+<li class="toc-item toc-item-l3"><a href="#voluntary-survey-and-diagnostic-reports">Voluntary survey and diagnostic reports</a></li>
 <li class="toc-item toc-item-l2"><a href="#feature-directory">Feature directory</a></li>
 <li class="toc-item toc-item-l3"><a href="#1-bayesian-tdee-estimate-and-adaptive-calorie-target">1. Bayesian TDEE Estimate and Adaptive Calorie Target</a></li>
 <li class="toc-item toc-item-l3"><a href="#2-macronutrient-distribution">2. Macronutrient Distribution</a></li>

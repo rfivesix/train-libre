@@ -143,6 +143,8 @@ You can turn off future telemetry in Settings. The deletion control resets local
 
 A diagnostic report may be sent voluntarily in full through PostHog to the developer only after explicit confirmation for each submission. The preview, including an optional note, may contain personal information and health data and is used to investigate issues. You can review the selected content or cancel before sending.
 
+**Optional product survey.** Only when you tap Send does the app transmit your selected answers and free text to PostHog EU for product planning. The request includes a random identifier for this response and a timestamp. The app attaches no device or analytics identifier, profile details or training records. The network service handles the connection. Please avoid personal or medical details. Submission also works with usage analytics off and leaves that setting unchanged.
+
 ---
 
 ## 7. Data Subject Rights

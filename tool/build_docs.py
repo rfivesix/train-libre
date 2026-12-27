@@ -424,16 +424,16 @@ DOCS_STRUCTURE = [
                 "src_file": SRC_DOC_DIR / "user_guide" / "training_statistics.md",
                 "out_dir": OUTPUT_DOCS_DIR / "user-guide" / "training-statistics",
                 "url": "/docs/user-guide/training-statistics/",
-                "desc": "Interpret Training Rhythm, personal bests, and Muscle Groups views."
+                "desc": "Track Strength and DOTS, training rhythm, personal bests and muscle groups."
             },
             {
                 "id": "user-guide-body-nutrition-statistics",
-                "title": "Read Body & Nutrition statistics",
+                "title": "Compare weight and nutrition in Any-Chart",
                 "slug": "body-nutrition-statistics",
                 "src_file": SRC_DOC_DIR / "user_guide" / "body_nutrition_statistics.md",
                 "out_dir": OUTPUT_DOCS_DIR / "user-guide" / "body-nutrition-statistics",
                 "url": "/docs/user-guide/body-nutrition-statistics/",
-                "desc": "Review weight and nutrition trends, data coverage, and chart periods."
+                "desc": "Choose metrics, adjust the day offset and read comparisons in Any-Chart."
             },
             {
                 "id": "user-guide-health-data",
@@ -1030,7 +1030,7 @@ def build_page_html(
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' data: https:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests;">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -1184,7 +1184,7 @@ def build_redirect_stub(rel_target: str, canonical_url: str, title: str) -> str:
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests;">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">

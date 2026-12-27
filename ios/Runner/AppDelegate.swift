@@ -243,7 +243,11 @@ import UserNotifications
           result(false)
           return
         }
-        SKStoreReviewController.requestReview(in: scene)
+        if #available(iOS 16.0, *) {
+          AppStore.requestReview(in: scene)
+        } else {
+          SKStoreReviewController.requestReview(in: scene)
+        }
       } else if #available(iOS 10.3, *) {
         SKStoreReviewController.requestReview()
       }

@@ -10,6 +10,23 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String goalDistanceToTarget(String distance, String target) {
+    return '$distance to go to $target';
+  }
+
+  @override
+  String get goalTrendLegend => 'Weight trend';
+
+  @override
+  String get goalTargetLegend => 'Target line';
+
+  @override
+  String get goalNewAction => 'New goal';
+
+  @override
+  String get goalPrevious => 'Previous goals';
+
+  @override
   String get suppRemovedItems => 'Removed supplements';
 
   @override
@@ -6962,22 +6979,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statisticsActiveGapTitle => 'No data available';
 
   @override
-  String get reviewPromptTitle => 'Do you like Train Libre?';
-
-  @override
-  String get reviewPromptSubtitle =>
-      'Your feedback helps us continuously improve the app without ads or trackers.';
-
-  @override
-  String get reviewPromptYes => 'Yes, I like it';
-
-  @override
-  String get reviewPromptNo => 'No, not really';
-
-  @override
-  String get reviewPromptLater => 'Remind me later';
-
-  @override
   String get updateAvailableTitle => 'Update Available';
 
   @override
@@ -7493,7 +7494,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiCaptureTourStepVoiceDesc =>
-      'Tap the microphone to dictate ingredients, brands, or amounts (e.g. \'200g chicken breast with rice\'). AI tidies and analyzes your speech automatically.';
+      'Tap the microphone and say the ingredients and amounts. Tap Stop to review the text before analysis.';
 
   @override
   String get aiCaptureTourStepTextTitle => 'Text & Notes';
@@ -8623,9 +8624,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reviewActionAdjustTrajectory => 'Adjust goal & trajectory';
 
   @override
-  String get reviewActionKeepCurrent => 'Keep goal and update daily targets';
-
-  @override
   String get weeklyReviewKeepGoalAction => 'Keep goal';
 
   @override
@@ -8847,6 +8845,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goalJourneyInProgress => 'Your goal is in motion';
 
   @override
+  String get goalExtendAction => 'Extend goal';
+
+  @override
+  String get goalTapToContinue => 'Tap to continue';
+
+  @override
   String get goalJourneyTargetReached => 'You reached your target';
 
   @override
@@ -9055,13 +9059,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String goalAdjustError(String error) {
     return 'The goal could not be adjusted: $error';
   }
-
-  @override
-  String get reviewKeepAndApplyTitle => 'Keep goal and update daily targets?';
-
-  @override
-  String get reviewKeepAndApplyBody =>
-      'The goal remains unchanged. The recommendation will be recalculated and the resulting calorie and nutrient targets will be applied immediately.';
 
   @override
   String reviewActionError(String error) {
@@ -10860,4 +10857,661 @@ class AppLocalizationsEn extends AppLocalizations {
   String drinkInvalidVolume(String amount) {
     return 'Enter an amount up to $amount.';
   }
+
+  @override
+  String get aiFailureServerOverloadedTitle => 'AI provider temporarily busy';
+
+  @override
+  String get aiFailureServerOverloadedBody =>
+      'The AI provider is currently overloaded or unavailable. Wait a moment and try again, or switch to another model.';
+
+  @override
+  String get aiFailureProviderUnsupportedImage =>
+      'The selected AI provider does not support photo analysis. Describe the meal in text or choose another provider.';
+
+  @override
+  String get developerInternalDeviceTitle => 'Internal test device';
+
+  @override
+  String get developerInternalDeviceSubtitle =>
+      'Mark all telemetry events from this device as internal so they can be filtered out in analytics.';
+
+  @override
+  String get feedbackReportDirectAlreadySent => 'Report sent';
+
+  @override
+  String get statisticsStrengthTitle => 'Strength';
+
+  @override
+  String get bigThreeActual => 'Lifted';
+
+  @override
+  String get bigThreeSquat => 'Squat';
+
+  @override
+  String get bigThreeBench => 'Bench press';
+
+  @override
+  String get bigThreeDeadlift => 'Deadlift';
+
+  @override
+  String get bigThreePair => 'Weight per hand (×2)';
+
+  @override
+  String get bigThreeInvalid =>
+      'Choose a different exercise with weight and reps.';
+
+  @override
+  String get bigThreeInfo =>
+      'Your best working sets across all training days. e1RM estimates your max from 1–12 reps using Brzycki. DOTS uses the latest body weight recorded by each date. Individual exercise charts show the best set on each training day.';
+
+  @override
+  String get bigThreeMissing =>
+      'DOTS requires all three lifts, your body weight and a male or female profile setting.';
+
+  @override
+  String get bigThreeSelection => 'Custom selection';
+
+  @override
+  String get bigThreeCustom =>
+      'Custom selection · Compare only with the same exercises.';
+
+  @override
+  String get bigThreeBest => 'Best';
+
+  @override
+  String get anyChartTitle => 'Any-Chart';
+
+  @override
+  String get anyChartCategoryExplore => 'Explore';
+
+  @override
+  String get anyChartEmptyStateHint =>
+      'Track data for the selected metrics to compare them here.';
+
+  @override
+  String get anyChartAddSecondMetric => 'Add 2nd metric';
+
+  @override
+  String get anyChartRemoveSecondMetric => 'Single metric only';
+
+  @override
+  String get anyChartSwapMetrics => 'Swap metrics';
+
+  @override
+  String get anyChartPrimaryMetric => 'Metric 1';
+
+  @override
+  String get anyChartSecondaryMetric => 'Metric 2';
+
+  @override
+  String get anyChartSelectMetricTitle => 'Select metric';
+
+  @override
+  String get anyChartSearchMetricsHint => 'Search metrics...';
+
+  @override
+  String get anyChartCategoryAll => 'All';
+
+  @override
+  String get anyChartCategorySleep => 'Sleep';
+
+  @override
+  String get anyChartCategoryPulse => 'Pulse & HRV';
+
+  @override
+  String get anyChartCategoryNutrition => 'Nutrition';
+
+  @override
+  String get anyChartCategoryBody => 'Body';
+
+  @override
+  String get anyChartCategoryActivity => 'Activity';
+
+  @override
+  String get anyChartCategoryTraining => 'Training';
+
+  @override
+  String get anyChartCategoryWellbeing => 'Wellbeing';
+
+  @override
+  String get anyChartCategorySupplements => 'Supplements';
+
+  @override
+  String get anyChartCategoryMicronutrients => 'Micronutrients';
+
+  @override
+  String get anyChartOnlyWithData => 'With data only';
+
+  @override
+  String get anyChartNoMatchingMetrics => 'No matching metrics found.';
+
+  @override
+  String get anyChartProfilesTitle => 'Profiles';
+
+  @override
+  String anyChartProfileDefaultName(int number) {
+    return 'Profile $number';
+  }
+
+  @override
+  String get anyChartPresetRecovery => 'Recovery';
+
+  @override
+  String get anyChartPresetBodyNutrition => 'Body & Nutrition';
+
+  @override
+  String get anyChartPresetActivitySleep => 'Activity & Sleep';
+
+  @override
+  String get anyChartNewProfile => 'New profile';
+
+  @override
+  String get anyChartRenameProfile => 'Rename profile';
+
+  @override
+  String get anyChartDeleteProfile => 'Delete profile';
+
+  @override
+  String get anyChartProfileNameHint => 'Profile name';
+
+  @override
+  String get anyChartResetProfiles => 'Reset starter profiles';
+
+  @override
+  String get anyChartOptionsTitle => 'Chart options';
+
+  @override
+  String get anyChartTimeline => 'Timeline';
+
+  @override
+  String get anyChartAreaHint => 'Area shades the space below the line.';
+
+  @override
+  String get anyChartModeLabel => 'Chart type';
+
+  @override
+  String get anyChartModeAuto => 'Auto';
+
+  @override
+  String get anyChartModeLine => 'Line';
+
+  @override
+  String get anyChartModeBar => 'Bars';
+
+  @override
+  String get anyChartModeScatter => 'Scatter';
+
+  @override
+  String get anyChartSeriesStyleLabel => 'Series display';
+
+  @override
+  String get anyChartStyleArea => 'Area';
+
+  @override
+  String get anyChartSmoothingTitle => 'Smooth trend';
+
+  @override
+  String get anyChartSmoothingSubtitle => '7-day moving average or EWMA trend';
+
+  @override
+  String get anyChartShowPointsTitle => 'Show data points';
+
+  @override
+  String get anyChartLagTitle => 'Shift 2nd metric';
+
+  @override
+  String anyChartLagSubtitle(String offset) {
+    return 'Compares day T of metric 1 with day T$offset of metric 2';
+  }
+
+  @override
+  String anyChartLagChip(String offset) {
+    return 'Shift ${offset}d';
+  }
+
+  @override
+  String get anyChartSmoothedChip => 'Smoothed';
+
+  @override
+  String get anyChartCorrelationSection => 'Relationship';
+
+  @override
+  String get anyChartSummarySection => 'Summary';
+
+  @override
+  String anyChartOverlapDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count overlapping days',
+      one: '1 overlapping day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get anyChartCorrelationInsufficient =>
+      'At least 7 overlapping days are needed to assess a relationship.';
+
+  @override
+  String get anyChartCorrelationStrongPositive =>
+      'Strong positive relationship';
+
+  @override
+  String get anyChartCorrelationModeratePositive =>
+      'Moderate positive relationship';
+
+  @override
+  String get anyChartCorrelationWeakPositive => 'Slight positive relationship';
+
+  @override
+  String get anyChartCorrelationNeutral => 'No clear relationship';
+
+  @override
+  String get anyChartCorrelationWeakNegative => 'Slight negative relationship';
+
+  @override
+  String get anyChartCorrelationModerateNegative =>
+      'Moderate negative relationship';
+
+  @override
+  String get anyChartCorrelationStrongNegative =>
+      'Strong negative relationship';
+
+  @override
+  String anyChartSplitInsight(
+    String threshold,
+    String metricA,
+    String metricB,
+    String highValue,
+    String lowValue,
+  ) {
+    return 'When $metricA was at least $threshold, $metricB averaged $highValue, compared with $lowValue below that threshold.';
+  }
+
+  @override
+  String anyChartIncompleteDaysExcluded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count incomplete nutrition days excluded',
+      one: '1 incomplete nutrition day excluded',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get anyChartAvgLabel => 'Average';
+
+  @override
+  String get anyChartLatestLabel => 'Latest';
+
+  @override
+  String get anyChartRangeLabel => 'Min – Max';
+
+  @override
+  String get anyChartTrackedDaysLabel => 'Tracked days';
+
+  @override
+  String get anyChartScatterNeedsTwoMetrics =>
+      'Select a second metric to view the correlation scatter plot.';
+
+  @override
+  String get anyChartScatterInsufficientPoints =>
+      'At least 2 overlapping days are needed for the scatter plot.';
+
+  @override
+  String get anyChartMetricSleepScore => 'Sleep score';
+
+  @override
+  String get anyChartMetricSleepDuration => 'Sleep duration';
+
+  @override
+  String get anyChartMetricSleepEfficiency => 'Sleep efficiency';
+
+  @override
+  String get anyChartMetricSleepRegularity => 'Sleep regularity';
+
+  @override
+  String get anyChartMetricSleepDeep => 'Deep sleep';
+
+  @override
+  String get anyChartMetricSleepRem => 'REM sleep';
+
+  @override
+  String get anyChartMetricSleepLight => 'Light sleep';
+
+  @override
+  String get anyChartMetricSleepAwake => 'Awake time (sleep)';
+
+  @override
+  String get anyChartMetricSleepInterruptions => 'Sleep interruptions';
+
+  @override
+  String get anyChartMetricSleepRestingHr => 'Sleep resting HR';
+
+  @override
+  String get anyChartMetricPulseResting => 'Resting heart rate';
+
+  @override
+  String get anyChartMetricPulseAvg => 'Average heart rate';
+
+  @override
+  String get anyChartMetricPulseMin => 'Min heart rate';
+
+  @override
+  String get anyChartMetricPulseMax => 'Max heart rate';
+
+  @override
+  String get anyChartMetricPulseHrv => 'HRV (SDNN)';
+
+  @override
+  String get anyChartMetricCalories => 'Calories';
+
+  @override
+  String get anyChartMetricProtein => 'Protein';
+
+  @override
+  String get anyChartMetricCarbs => 'Carbohydrates';
+
+  @override
+  String get anyChartMetricFat => 'Fat';
+
+  @override
+  String get anyChartMetricWater => 'Hydration';
+
+  @override
+  String get anyChartMetricCaffeine => 'Caffeine';
+
+  @override
+  String get anyChartMetricSugar => 'Sugar';
+
+  @override
+  String get anyChartMetricFiber => 'Fiber';
+
+  @override
+  String get anyChartMetricSalt => 'Salt';
+
+  @override
+  String get anyChartMetricCalorieDelta => 'Calories vs. goal';
+
+  @override
+  String get anyChartMetricWeight => 'Body weight';
+
+  @override
+  String get anyChartMetricWeightTrend => 'Weight trend';
+
+  @override
+  String get anyChartMetricBodyFat => 'Body fat';
+
+  @override
+  String get anyChartMetricSteps => 'Steps';
+
+  @override
+  String get anyChartMetricCardioDuration => 'Cardio duration';
+
+  @override
+  String get anyChartMetricCardioDistance => 'Cardio distance';
+
+  @override
+  String get anyChartMetricCardioCalories => 'Cardio calories';
+
+  @override
+  String get anyChartMetricTrainingVolume => 'Training volume';
+
+  @override
+  String get anyChartMetricTrainingSets => 'Completed sets';
+
+  @override
+  String get anyChartMetricTrainingReps => 'Total reps';
+
+  @override
+  String get anyChartMetricTrainingDuration => 'Workout duration';
+
+  @override
+  String get anyChartMetricTrainingWorkouts => 'Workouts';
+
+  @override
+  String get anyChartMetricTrainingRpe => 'Average RPE';
+
+  @override
+  String get anyChartMetricTrainingRir => 'Average RIR';
+
+  @override
+  String get anyChartMetricTrainingMaxE1rm => 'Peak session e1RM';
+
+  @override
+  String get anyChartMetricWellbeingEnergy => 'Energy level';
+
+  @override
+  String get anyChartMetricWellbeingSleep => 'Restedness';
+
+  @override
+  String get anyChartMetricWellbeingHunger => 'Hunger';
+
+  @override
+  String get anyChartMetricWellbeingSatiety => 'Fullness';
+
+  @override
+  String get anyChartMetricWellbeingComplaints => 'Complaints';
+
+  @override
+  String get anyChartMetricWellbeingSeverity => 'Complaint severity';
+
+  @override
+  String get anyChartMetricWellbeingBowel => 'Bowel movements';
+
+  @override
+  String get anyChartMetricSupplementsLogs => 'Supplement intakes';
+
+  @override
+  String get surveyTitle => 'Your feedback';
+
+  @override
+  String get surveyInvite => 'What should come next?';
+
+  @override
+  String get surveyLetter =>
+      'Thanks for using Train Libre! I’d love to know what helps you and what’s missing. I read every response myself and use your ideas to decide what to build next.';
+
+  @override
+  String get surveyTime => 'About 2 minutes';
+
+  @override
+  String get surveyStart => 'Give feedback';
+
+  @override
+  String get surveyLater => 'Later';
+
+  @override
+  String get surveyNo => 'No thanks';
+
+  @override
+  String get surveyUses => 'What do you use Train Libre for?';
+
+  @override
+  String get surveyMultiple => 'Choose all that apply.';
+
+  @override
+  String get surveyPrimary => 'What matters most to you?';
+
+  @override
+  String get surveyUseOptions =>
+      'Workouts · Nutrition · Weight loss · Muscle gain · Strength · Statistics · Sleep & recovery · Health data · Supplements · AI assistant · Planning workouts · Habits · Other';
+
+  @override
+  String get surveyLayout => 'What should your app focus on?';
+
+  @override
+  String get surveyLayoutHint =>
+      'Imagine opening Train Libre tomorrow. What would you like to see?';
+
+  @override
+  String get surveyLayoutOptions =>
+      'Training only · Nutrition only · Everything together · My own layout';
+
+  @override
+  String get surveyLayoutDetail =>
+      'Workouts, plans and strength · Meals, nutrients and goals · Training and nutrition side by side · I choose which areas are visible';
+
+  @override
+  String get surveyPriorities => 'What should I build next?';
+
+  @override
+  String get surveyRankHint =>
+      'Select as many as you like in priority order. Tap a number to move it up or a row to remove it.';
+
+  @override
+  String get surveyFeatures =>
+      'Smartwatch app · Exercise animations · Friends & community · Public workout plans · More statistics · Strength benchmarks · Custom layout · Tablet app · Meal planning · AI without an API key · Private sync & backups · Streaks & achievements · Shortcuts & automation · Improve existing features';
+
+  @override
+  String get surveyWatch => 'Would you use Train Libre on your wrist?';
+
+  @override
+  String get surveyWatchOptions =>
+      'Apple Watch · Wear OS · Garmin · Another smartwatch · Maybe later · No';
+
+  @override
+  String get surveyWatchActions => 'What would you do on your watch?';
+
+  @override
+  String get surveyWatchTasks =>
+      'Log sets · Change weights and reps · Use rest timers · See heart rate · Train without a phone · Log meals and water';
+
+  @override
+  String get surveySocial => 'How important is community to you?';
+
+  @override
+  String get surveySocialItems =>
+      'Follow friends · Share progress · Discover workout plans · Discover people';
+
+  @override
+  String get surveyImportance => 'Not at all · A little · Important · Very';
+
+  @override
+  String get surveyPublish => 'Would you share your plans?';
+
+  @override
+  String get surveyPublishing =>
+      'Publicly · With friends only · Maybe · Only browse plans · No interest';
+
+  @override
+  String get surveyAi => 'How would you like to use AI?';
+
+  @override
+  String get surveyAiHint =>
+      'Built-in AI without your own key would cost me money to run. Only this option would be paid. Core features would stay free.';
+
+  @override
+  String get surveyAiOptions =>
+      'Keep my own API key · Pay for built-in AI · Only if it’s free · Prefer on-device AI · I don’t use AI · I couldn’t figure out setup';
+
+  @override
+  String get surveyPrice => 'What monthly price seems fair?';
+
+  @override
+  String get surveyPrices => 'Up to €2 · €3–5 · €6–8 · €9 or more';
+
+  @override
+  String get surveyStyle => 'What feels right for you?';
+
+  @override
+  String get surveyStats => 'Amount of statistics';
+
+  @override
+  String get surveyStatsOptions => 'Less · Just right · More';
+
+  @override
+  String get surveyDesign => 'Look and feel';
+
+  @override
+  String get surveyDesignOptions =>
+      'Minimal and data-focused · More personal and encouraging · Playful with animations · Let me customize it';
+
+  @override
+  String get surveyMotivation => 'What would motivate you?';
+
+  @override
+  String get surveyRewards =>
+      'Streaks · Badges · Weekly reports · Year in review · Colors & themes · Keep it as it is';
+
+  @override
+  String get surveyRating => 'How happy are you with Train Libre?';
+
+  @override
+  String get surveyLow => 'Not happy';
+
+  @override
+  String get surveyHigh => 'Very happy';
+
+  @override
+  String get surveyWrite => 'If you could change one thing, what would it be?';
+
+  @override
+  String get surveyHint => 'What’s missing? What should stay?';
+
+  @override
+  String get surveyPrivate => 'Please leave out personal and medical details.';
+
+  @override
+  String get surveyOnce =>
+      'Only your answers go to PostHog EU, with a random one-time ID. No profile, training logs or device ID. Usage analytics stays off.';
+
+  @override
+  String get surveySend => 'Send feedback';
+
+  @override
+  String get surveySendOnce => 'Send feedback once';
+
+  @override
+  String get surveyDecline => 'Don’t send feedback';
+
+  @override
+  String get surveySure => 'Are you sure?';
+
+  @override
+  String get surveyHelp => 'Your feedback would really help me.';
+
+  @override
+  String get surveyOnceShort =>
+      'One submission to PostHog EU. Analytics stays off.';
+
+  @override
+  String get surveySendInstead => 'No, send feedback';
+
+  @override
+  String get surveyDiscard => 'Discard your answers?';
+
+  @override
+  String get surveyConfirm => 'Yes, discard';
+
+  @override
+  String get surveyStay => 'Keep editing';
+
+  @override
+  String get surveyReassure =>
+      'Sending shares your answers with a one-time ID. No profile or training logs are attached. Your analytics setting stays unchanged.';
+
+  @override
+  String get surveyThanks => 'Thank you for helping!';
+
+  @override
+  String get surveySent =>
+      'Your feedback is in. I’ll read it personally as I plan the next steps for Train Libre.';
+
+  @override
+  String get surveyError =>
+      'Couldn’t confirm delivery. Your answers are still here. Please try again.';
+
+  @override
+  String get surveyOptional => 'All questions are optional.';
+
+  @override
+  String get surveySkip => 'Skip';
+
+  @override
+  String get surveyEmpty =>
+      'Choose an answer or write a comment to send feedback.';
 }

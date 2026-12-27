@@ -15,7 +15,7 @@ import '../../sleep/platform/permissions/sleep_permission_models.dart';
 import '../../sleep/platform/permissions/healthkit_sleep_permissions_service.dart';
 import '../../sleep/platform/sleep_platform_channel.dart';
 
-import 'dart:io';
+import 'dart:io' if (dart.library.js_interop) 'package:train_libre/demo/web_io.dart';
 
 class PulseSettingsScreen extends StatefulWidget {
   const PulseSettingsScreen({super.key, this._trackingService});

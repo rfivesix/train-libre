@@ -2,14 +2,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// Stable identifiers for the cards that can appear in the statistics hub.
 enum StatisticsHubCardId {
+  anyChart('anyChart', 'explore'),
   steps('steps', 'activity'),
   sleep('sleep', 'recovery'),
   pulse('pulse', 'recovery'),
   recoveryReadiness('recoveryReadiness', 'recovery'),
-  bodyNutrition('bodyNutrition', 'body'),
   bodyMeasurements('bodyMeasurements', 'body'),
   consistency('consistency', 'training'),
   performance('performance', 'training'),
+  bigThree('bigThree', 'training'),
   muscleGroups('muscleGroups', 'training'),
   macros('macros', 'nutrition'),
   water('water', 'nutrition'),
@@ -32,7 +33,7 @@ class StatisticsHubPreferences {
   static const _key = 'statistics_hub_pinned_cards_v2';
 
   static const defaultPinnedCards = <StatisticsHubCardId>[
-    StatisticsHubCardId.bodyNutrition,
+    StatisticsHubCardId.anyChart,
     StatisticsHubCardId.bodyMeasurements,
     StatisticsHubCardId.macros,
     StatisticsHubCardId.consistency,
@@ -40,11 +41,16 @@ class StatisticsHubPreferences {
     StatisticsHubCardId.performance,
   ];
 
-  static const _previousDefaultPinnedCards = <String>[
-    'steps',
-    'sleep',
-    'bodyNutrition',
-    'consistency',
+  static const _previousDefaultPinnedCardsList = <List<String>>[
+    ['steps', 'sleep', 'bodyNutrition', 'consistency'],
+    [
+      'bodyNutrition',
+      'bodyMeasurements',
+      'macros',
+      'consistency',
+      'muscleGroups',
+      'performance',
+    ],
   ];
 
   static Future<List<StatisticsHubCardId>> loadPinnedCards() async {
@@ -64,11 +70,18 @@ class StatisticsHubPreferences {
   }
 
   static bool _matchesPreviousDefaults(List<String> stored) {
-    if (stored.length != _previousDefaultPinnedCards.length) return false;
-    for (var i = 0; i < stored.length; i++) {
-      if (stored[i] != _previousDefaultPinnedCards[i]) return false;
+    for (final previous in _previousDefaultPinnedCardsList) {
+      if (stored.length != previous.length) continue;
+      var matches = true;
+      for (var i = 0; i < stored.length; i++) {
+        if (stored[i] != previous[i]) {
+          matches = false;
+          break;
+        }
+      }
+      if (matches) return true;
     }
-    return true;
+    return false;
   }
 
   static Future<void> savePinnedCards(List<StatisticsHubCardId> cards) async {

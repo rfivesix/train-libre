@@ -1,6 +1,6 @@
 Dear App Review Team,
 
-Train Libre 1.8.0 is an open-source workout and nutrition diary. No account, subscription, purchase or external service is required for core logging. The app supports English, German, French, Italian, Japanese, Spanish, Dutch and Swedish.
+Train Libre 1.8.1 is an open-source workout and nutrition diary. No account, subscription, purchase or external service is required for core logging. The app supports English, German, French, Italian, Japanese, Spanish, Dutch and Swedish.
 
 REVIEW PATHS
 
@@ -18,9 +18,13 @@ REVIEW PATHS
 
 7. Profile > Settings > Health offers optional Apple Health integration. With permission and available data, Statistics shows sleep, pulse and recovery information. Profile > Settings > Data backup & import opens backup, restore and workout import tools.
 
+8. In Statistics, open Any-Chart to compare two metrics. Under Show All Data > Training > Strength, compare lifted and estimated totals. DOTS requires three recorded lifts, body weight and a supported profile category.
+
+9. In Profile > Settings > Your feedback, open the optional roadmap survey. Questions can be skipped. To leave without submitting, select Don’t send feedback and confirm Yes, discard. The survey’s satisfaction score is private feedback for product planning. The separate iOS App Store rating request uses StoreKit directly.
+
 PRIVACY AND HEALTH
 
-Core diary and workout records are stored locally. Usage statistics are off by default. With consent, pseudonymous events can include workout duration, food entry counts and the number of weight records used in an estimate. A separate, voluntary feedback report may contain personal or health information. Users preview the report and confirm each submission before it is sent through PostHog. The app has no ads, IDFA access or cross-app tracking.
+Core diary and workout records are stored locally. Usage statistics are off by default. With consent, pseudonymous events can include workout duration, food entry counts and the number of weight records used in an estimate. Users can separately send survey answers and optional free text to PostHog EU without enabling usage statistics. Each response has its own random identifier. Direct diagnostic reports require usage statistics to be enabled and may contain personal or health information. Users preview the report and confirm each submission before it is sent through PostHog. The app has no ads, IDFA access or cross-app tracking.
 
 Wellbeing records and supplement schedules are for personal tracking. Train Libre does not diagnose or treat medical conditions. Users should consult a qualified healthcare professional for medical decisions.
 

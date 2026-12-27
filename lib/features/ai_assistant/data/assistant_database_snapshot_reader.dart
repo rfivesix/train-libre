@@ -2,7 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:drift/drift.dart' as drift;
-import 'package:sqlite3/sqlite3.dart' as sqlite;
+import 'package:sqlite3/sqlite3.dart'
+    if (dart.library.js_interop) 'package:train_libre/demo/sqlite_web.dart' as sqlite;
 
 import '../../../core/infrastructure/user_preferences_repository.dart';
 import '../../../data/drift_database.dart';

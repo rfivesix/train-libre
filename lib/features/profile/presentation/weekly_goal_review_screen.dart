@@ -305,52 +305,43 @@ class _WeeklyGoalReviewScreenState extends State<WeeklyGoalReviewScreen> {
     setState(() => _isApplying = true);
 
     try {
-      if (shouldReviseGoal && targetRate != null && targetDate != null) {
-        await _goalRepository!.reviseGoal(
-          currentGoal: widget.goal,
-          trackingMode: widget.goal.trackingMode,
-          targetValue: widget.goal.targetValue,
-          targetDate: targetDate,
-          desiredWeeklyRateKg: targetRate,
-          anchorValue: currentWeight,
-          reason: 'Weekly review: auto-adjusted pace and target date',
-        );
-        final notifications = GoalNotificationOrchestrator(
-          goalRepository: _goalRepository!,
-        );
-        await notifications.synchronize();
-      }
-
-      final rec = await _recommendationService!.recalculateAndApply();
-      if (rec != null && review != null) {
-        await _goalRepository!.updateReviewStatus(
-          review.id,
-          'applied',
-          decision: shouldReviseGoal ? 'plan_adjusted' : 'apply_recommendation',
-        );
-        final base = rec.baselineCalories;
-        final dir = base == null || rec.recommendedCalories == base
-            ? 'maintain'
-            : (rec.recommendedCalories > base ? 'increase' : 'decrease');
+      if (review == null) return;
+      final applied = await _goalRepository!.applyReviewTargets(
+        review,
+        targetDate: targetDate,
+        weeklyRate: targetRate,
+        anchorValue: currentWeight,
+      );
+      if (applied) {
+        final base = assessment?.currentCalories;
+        final calories = review.recommendedCalories!;
         _trackReviewCompleted(
           shouldReviseGoal ? 'goal_changed' : 'applied',
-          calorieDirection: dir,
+          calorieDirection: base == null || base == calories
+              ? 'maintain'
+              : calories > base
+              ? 'increase'
+              : 'decrease',
           hasMacroAdjustments: true,
         );
+        if (shouldReviseGoal) {
+          await GoalNotificationOrchestrator(goalRepository: _goalRepository!)
+              .synchronize();
+        }
       }
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            shouldReviseGoal
+            !applied
+                ? l10n.adaptiveRecommendationNotAvailableSnack
+                : shouldReviseGoal
                 ? l10n.weeklyReviewPlanUpdatedSnack
-                : (rec != null
-                      ? l10n.adaptiveRecommendationAppliedToGoalsSnack
-                      : l10n.adaptiveRecommendationNotAvailableSnack),
+                : l10n.adaptiveRecommendationAppliedToGoalsSnack,
           ),
         ),
       );
-      if (rec != null || shouldReviseGoal) Navigator.of(context).pop(true);
+      Navigator.of(context).pop(applied);
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -369,23 +360,15 @@ class _WeeklyGoalReviewScreenState extends State<WeeklyGoalReviewScreen> {
     }
     if (_isApplying) return;
     final l10n = AppLocalizations.of(context)!;
-    final confirmed = await showGlassConfirmation(
-      context: context,
-      title: l10n.reviewKeepAndApplyTitle,
-      content: l10n.reviewKeepAndApplyBody,
-      confirmLabel: l10n.reviewActionKeepCurrent,
-    );
-    if (!confirmed || !mounted) return;
     setState(() => _isApplying = true);
 
     try {
-      await _recommendationService!.recalculateAndApply();
       final review = _review;
       if (review != null) {
         await _goalRepository!.updateReviewStatus(
           review.id,
           'dismissed',
-          decision: 'keep_goal_and_update_targets',
+          decision: 'keep_goal',
         );
         _trackReviewCompleted('dismissed');
       }
@@ -514,6 +497,7 @@ class _WeeklyGoalReviewScreenState extends State<WeeklyGoalReviewScreen> {
 
     if (_isLoading) {
       return Scaffold(
+        extendBodyBehindAppBar: true,
         appBar: GlobalAppBar(title: l10n.weeklyReviewScreenTitle),
         body: const Center(child: CircularProgressIndicator()),
       );
@@ -543,6 +527,7 @@ class _WeeklyGoalReviewScreenState extends State<WeeklyGoalReviewScreen> {
         ? null
         : '${dateFormat.format(review.windowStart)} – ${dateFormat.format(review.windowEnd)}';
     return Scaffold(
+      extendBodyBehindAppBar: true,
       appBar: GlobalAppBar(title: l10n.weeklyReviewScreenTitle),
       bottomNavigationBar: _buildReviewActionsBar(
         context: context,
@@ -551,7 +536,12 @@ class _WeeklyGoalReviewScreenState extends State<WeeklyGoalReviewScreen> {
         needsTrajectoryChange: needsTrajectoryChange,
       ),
       body: ListView(
-        padding: DesignConstants.cardPadding,
+        padding: DesignConstants.cardPadding.copyWith(
+          top:
+              MediaQuery.paddingOf(context).top +
+              kToolbarHeight +
+              DesignConstants.spacingM,
+        ),
         children: [
           if (review != null)
             _buildReviewOverview(
@@ -900,8 +890,8 @@ class _WeeklyGoalReviewScreenState extends State<WeeklyGoalReviewScreen> {
             Expanded(
               child: AppButton.secondary(
                 label: l10n.weeklyReviewKeepGoalAction,
-                tooltip: l10n.reviewActionKeepCurrent,
-                semanticsLabel: l10n.reviewActionKeepCurrent,
+                tooltip: l10n.weeklyReviewKeepGoalAction,
+                semanticsLabel: l10n.weeklyReviewKeepGoalAction,
                 onPressed: _isApplying ? null : _dismissReview,
                 size: AppButtonSize.medium,
               ),
@@ -979,127 +969,151 @@ class _WeeklyGoalReviewScreenState extends State<WeeklyGoalReviewScreen> {
           onTap: () => setState(() => _showReviewDetails = !_showReviewDetails),
           child: AppSectionHeader(
             title: l10n.weeklyReviewDetailsTitle,
-            action: Icon(
-              _showReviewDetails
-                  ? LucideIcons.chevron_up
-                  : LucideIcons.chevron_down,
-              size: 18,
-              color: theme.colorScheme.onSurfaceVariant,
+            action: AnimatedRotation(
+              turns: _showReviewDetails ? .5 : 0,
+              duration: const Duration(milliseconds: 240),
+              child: Icon(
+                LucideIcons.chevron_down,
+                size: 18,
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
             ),
           ),
         ),
-        if (_showReviewDetails) ...[
-          const SizedBox(height: DesignConstants.spacingS),
-          if (review?.recommendedProtein != null ||
-              review?.recommendedCarbs != null ||
-              review?.recommendedFat != null) ...[
-            _buildDetailHeading(context, l10n.reviewRecommendationTitle),
-            MacroBadgeRow(
-              useBadges: true,
-              protein: review?.recommendedProtein?.toDouble(),
-              carbs: review?.recommendedCarbs?.toDouble(),
-              fat: review?.recommendedFat?.toDouble(),
-            ),
-            const SizedBox(height: DesignConstants.spacingL),
-          ],
-          if (assessment?.expectedValue != null ||
-              assessment?.currentSmoothedValue != null) ...[
-            _buildDetailHeading(context, l10n.reviewPlanVsRealityTitle),
-            _buildValueRow(
-              context,
-              l10n.reviewExpectedByNowLabel,
-              _formatWeight(assessment?.expectedValue, unitService),
-            ),
-            const SizedBox(height: DesignConstants.spacingS),
-            _buildValueRow(
-              context,
-              l10n.reviewSmoothedCurrentLabel,
-              _formatWeight(assessment?.currentSmoothedValue, unitService),
-            ),
-            const SizedBox(height: DesignConstants.spacingS),
-            _buildValueRow(
-              context,
-              l10n.reviewTrajectoryGapLabel,
-              _formatWeight(
-                assessment?.trajectoryGap,
-                unitService,
-                signed: true,
-              ),
-            ),
-            const SizedBox(height: DesignConstants.spacingL),
-          ],
-          if (review?.observedRateKgPerWeek != null ||
-              widget.goal.desiredWeeklyRateKg != null) ...[
-            _buildDetailHeading(context, l10n.reviewTrajectoryComparisonTitle),
-            _buildValueRow(
-              context,
-              l10n.reviewObservedRateLabel,
-              _formatRate(review?.observedRateKgPerWeek, unitService, l10n),
-            ),
-            const SizedBox(height: DesignConstants.spacingS),
-            _buildValueRow(
-              context,
-              l10n.reviewTargetRateLabel,
-              _formatRate(
-                assessment?.plannedRateKgPerWeek ??
-                    widget.goal.desiredWeeklyRateKg,
-                unitService,
-                l10n,
-              ),
-            ),
-            if (assessment?.requiredRemainingRateKgPerWeek != null) ...[
-              const SizedBox(height: DesignConstants.spacingS),
-              _buildValueRow(
-                context,
-                l10n.reviewRequiredRateLabel,
-                _formatRate(
-                  assessment?.requiredRemainingRateKgPerWeek,
-                  unitService,
-                  l10n,
+        TweenAnimationBuilder<double>(
+          tween: Tween(end: _showReviewDetails ? 1 : 0),
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 260),
+          curve: Curves.easeInOutCubic,
+          builder: (_, height, child) => height == 0
+              ? const SizedBox.shrink()
+              : ClipRect(
+                  child: Align(
+                    alignment: Alignment.topCenter,
+                    heightFactor: height,
+                    child: child,
+                  ),
                 ),
-              ),
-            ],
-            if (assessment?.projectedTargetDate != null) ...[
-              const SizedBox(height: DesignConstants.spacingS),
-              _buildValueRow(
-                context,
-                l10n.reviewProjectedDateLabel,
-                dateFormat.format(assessment!.projectedTargetDate!),
-              ),
-            ],
-            if (review?.tdeeEstimate != null) ...[
-              const SizedBox(height: DesignConstants.spacingS),
-              _buildValueRow(
-                context,
-                l10n.reviewEstimatedTDEELabel,
-                '${review!.tdeeEstimate!.round()} kcal',
-              ),
-            ],
-            const SizedBox(height: DesignConstants.spacingL),
-          ],
-          _buildDetailHeading(context, l10n.reviewSufficiencyGateTitle),
-          Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Expanded(
-                child: _buildGateMetric(
-                  context,
-                  label: l10n.reviewWeighInsCountLabel,
-                  value: '$_weightObservationCount / 3',
-                  isMet: _weightObservationCount >= 3,
+              const SizedBox(height: DesignConstants.spacingS),
+              if (review?.recommendedProtein != null ||
+                  review?.recommendedCarbs != null ||
+                  review?.recommendedFat != null) ...[
+                _buildDetailHeading(context, l10n.reviewRecommendationTitle),
+                MacroBadgeRow(
+                  useBadges: true,
+                  protein: review?.recommendedProtein?.toDouble(),
+                  carbs: review?.recommendedCarbs?.toDouble(),
+                  fat: review?.recommendedFat?.toDouble(),
                 ),
-              ),
-              const SizedBox(width: DesignConstants.spacingM),
-              Expanded(
-                child: _buildGateMetric(
+                const SizedBox(height: DesignConstants.spacingL),
+              ],
+              if (assessment?.expectedValue != null ||
+                  assessment?.currentSmoothedValue != null) ...[
+                _buildDetailHeading(context, l10n.reviewPlanVsRealityTitle),
+                _buildValueRow(
                   context,
-                  label: l10n.reviewLoggedDaysCountLabel,
-                  value: '$_loggedIntakeDaysCount / 4',
-                  isMet: _loggedIntakeDaysCount >= 4,
+                  l10n.reviewExpectedByNowLabel,
+                  _formatWeight(assessment?.expectedValue, unitService),
                 ),
+                const SizedBox(height: DesignConstants.spacingS),
+                _buildValueRow(
+                  context,
+                  l10n.reviewSmoothedCurrentLabel,
+                  _formatWeight(assessment?.currentSmoothedValue, unitService),
+                ),
+                const SizedBox(height: DesignConstants.spacingS),
+                _buildValueRow(
+                  context,
+                  l10n.reviewTrajectoryGapLabel,
+                  _formatWeight(
+                    assessment?.trajectoryGap,
+                    unitService,
+                    signed: true,
+                  ),
+                ),
+                const SizedBox(height: DesignConstants.spacingL),
+              ],
+              if (review?.observedRateKgPerWeek != null ||
+                  widget.goal.desiredWeeklyRateKg != null) ...[
+                _buildDetailHeading(
+                  context,
+                  l10n.reviewTrajectoryComparisonTitle,
+                ),
+                _buildValueRow(
+                  context,
+                  l10n.reviewObservedRateLabel,
+                  _formatRate(review?.observedRateKgPerWeek, unitService, l10n),
+                ),
+                const SizedBox(height: DesignConstants.spacingS),
+                _buildValueRow(
+                  context,
+                  l10n.reviewTargetRateLabel,
+                  _formatRate(
+                    assessment?.plannedRateKgPerWeek ??
+                        widget.goal.desiredWeeklyRateKg,
+                    unitService,
+                    l10n,
+                  ),
+                ),
+                if (assessment?.requiredRemainingRateKgPerWeek != null) ...[
+                  const SizedBox(height: DesignConstants.spacingS),
+                  _buildValueRow(
+                    context,
+                    l10n.reviewRequiredRateLabel,
+                    _formatRate(
+                      assessment?.requiredRemainingRateKgPerWeek,
+                      unitService,
+                      l10n,
+                    ),
+                  ),
+                ],
+                if (assessment?.projectedTargetDate != null) ...[
+                  const SizedBox(height: DesignConstants.spacingS),
+                  _buildValueRow(
+                    context,
+                    l10n.reviewProjectedDateLabel,
+                    dateFormat.format(assessment!.projectedTargetDate!),
+                  ),
+                ],
+                if (review?.tdeeEstimate != null) ...[
+                  const SizedBox(height: DesignConstants.spacingS),
+                  _buildValueRow(
+                    context,
+                    l10n.reviewEstimatedTDEELabel,
+                    '${review!.tdeeEstimate!.round()} kcal',
+                  ),
+                ],
+                const SizedBox(height: DesignConstants.spacingL),
+              ],
+              _buildDetailHeading(context, l10n.reviewSufficiencyGateTitle),
+              Row(
+                children: [
+                  Expanded(
+                    child: _buildGateMetric(
+                      context,
+                      label: l10n.reviewWeighInsCountLabel,
+                      value: '$_weightObservationCount / 3',
+                      isMet: _weightObservationCount >= 3,
+                    ),
+                  ),
+                  const SizedBox(width: DesignConstants.spacingM),
+                  Expanded(
+                    child: _buildGateMetric(
+                      context,
+                      label: l10n.reviewLoggedDaysCountLabel,
+                      value: '$_loggedIntakeDaysCount / 4',
+                      isMet: _loggedIntakeDaysCount >= 4,
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
-        ],
+        ),
       ],
     );
   }
@@ -1138,7 +1152,9 @@ class _WeeklyGoalReviewScreenState extends State<WeeklyGoalReviewScreen> {
       child: Row(
         children: [
           Icon(
-            isMet ? LucideIcons.circle_check : LucideIcons.circle_exclamation_point,
+            isMet
+                ? LucideIcons.circle_check
+                : LucideIcons.circle_exclamation_point,
             color: isMet ? Colors.green : Colors.orange,
             size: 16,
           ),

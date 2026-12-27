@@ -55,4 +55,51 @@ void main() {
         findsNothing);
     expect(find.text('Open AI settings'), findsOneWidget);
   });
+
+  testWidgets('server overload and non-Apple unsupported image show clear localized errors', (
+    tester,
+  ) async {
+    await tester.pumpWidget(MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: Builder(
+        builder: (context) => Scaffold(
+          body: Column(
+            children: [
+              TextButton(
+                onPressed: () => showAiMealErrorMenu(
+                  context: context,
+                  error: const AiServerOverloadedException(),
+                  apple: false,
+                ),
+                child: const Text('overload'),
+              ),
+              TextButton(
+                onPressed: () => showAiMealErrorMenu(
+                  context: context,
+                  error: const AiUnsupportedFeatureException(),
+                  apple: false,
+                ),
+                child: const Text('unsupported'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ));
+
+    await tester.tap(find.text('overload'));
+    await tester.pumpAndSettle();
+    expect(find.text('AI provider temporarily busy'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('unsupported'));
+    await tester.pumpAndSettle();
+    expect(
+      find.textContaining('does not support photo analysis'),
+      findsOneWidget,
+    );
+  });
 }

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -54,11 +55,12 @@ class LocalNotificationService implements WorkoutPlanNotificationScheduler {
   /// No permission prompt is needed to remove pending and delivered alerts.
   Future<void> cancelForLocalReset() async {
     _pendingNotificationTap = null;
+    if (kIsWeb) return;
     await _plugin.cancelAll();
   }
 
   Future<void> initialize() async {
-    if (_isInitialized) return;
+    if (kIsWeb || _isInitialized) return;
 
     try {
       const androidSettings = AndroidInitializationSettings(
@@ -100,6 +102,7 @@ class LocalNotificationService implements WorkoutPlanNotificationScheduler {
   }
 
   Future<bool> requestNotificationPermissions() async {
+    if (kIsWeb) return false;
     final android = _plugin
         .resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin
@@ -130,6 +133,7 @@ class LocalNotificationService implements WorkoutPlanNotificationScheduler {
   }
 
   Future<bool?> areNotificationsEnabled() async {
+    if (kIsWeb) return false;
     final android = _plugin
         .resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin
@@ -158,6 +162,7 @@ class LocalNotificationService implements WorkoutPlanNotificationScheduler {
 
   /// Android 12+ may require special access for timely background alarms.
   Future<bool?> canScheduleExactRestAlarms() async {
+    if (kIsWeb) return false;
     final android = _plugin
         .resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin
@@ -166,6 +171,7 @@ class LocalNotificationService implements WorkoutPlanNotificationScheduler {
   }
 
   Future<bool?> requestExactRestAlarmsPermission() async {
+    if (kIsWeb) return false;
     final android = _plugin
         .resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin
@@ -1020,7 +1026,9 @@ class LocalNotificationService implements WorkoutPlanNotificationScheduler {
       );
 
   Future<void> testDiaryReminder(AppLocalizations l10n) async {
+    if (kIsWeb) return;
     if (!_isInitialized) await initialize();
+    if (!_isInitialized) return;
     await _plugin.show(
       id: 8806,
       title: l10n.notificationSettingsTitle,
@@ -1032,6 +1040,7 @@ class LocalNotificationService implements WorkoutPlanNotificationScheduler {
   /// Replace only our own pending slots. IDs include the instant and kind,
   /// so a diary edit normally needs at most one cancellation or insertion.
   Future<void> replaceDiaryReminders(List<DiaryAlarm> alarms) async {
+    if (kIsWeb) return;
     if (!_isInitialized) await initialize();
     if (!_isInitialized) throw StateError('Notification service unavailable');
     final locale = basicLocaleListResolution(

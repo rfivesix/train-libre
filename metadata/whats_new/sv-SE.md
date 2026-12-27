@@ -1,5 +1,13 @@
 # What's New - sv-SE
 
+## 1.8.1
+
+{chart_line} Any-Chart: Jämför två värden i samma diagram. Hur aktiv är du till exempel efter en natt med lite sömn?
+
+{activity} Viktmål: Se din vikttrend och mållinjen i samma vy. Om du inte når målet i tid kan du flytta fram datumet direkt.
+
+{mic} Diktera måltider: Tryck på mikrofonen i AI-skannern för att följa texten i realtid och granska den före analysen. Vid tillfälliga fel i Gemini försöker appen automatiskt igen.
+
 ## 1.8.0
 
 {dumbbell} Flexiblare träning: Byt övning mitt i passet och behåll dina set och anteckningar. Med 150 nya övningar har du nu fler än 1 000 att välja bland. Sök på muskelgrupp, rörelse och utrustning. Ordna rutiner i mappar, ange ett intervall för antalet repetitioner, till exempel 8–12, och lägg till flera anteckningar per övning. Du ser fortfarande tiden för set och vila när du minimerar passet.

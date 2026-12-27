@@ -14,6 +14,7 @@ import 'package:train_libre/data/database_helper.dart';
 import 'package:train_libre/data/drift_database.dart';
 import 'package:train_libre/features/diary/presentation/ai_meal_capture_screen.dart';
 import 'package:train_libre/features/diary/presentation/widgets/ai_meal_capture_tour_overlay.dart';
+import 'package:train_libre/features/diary/presentation/widgets/ai_neural_cloud_orb_widget.dart';
 import 'package:train_libre/generated/app_localizations.dart';
 import 'package:train_libre/navigation/app_route_observer.dart';
 import 'package:train_libre/services/ai_meal_capture_tour_service.dart';
@@ -147,6 +148,129 @@ void main() {
       await tester.tap(find.text('Überspringen'));
       expect(skipClicked, isTrue);
     });
+  });
+
+  testWidgets('tap to dictate, review live speech and discard a second take', (
+    tester,
+  ) async {
+    await AiMealCaptureTourService.instance.markTourCompleted();
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    tester.view.physicalSize = const Size(402, 874);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    const channel = MethodChannel('plugin.csdcorp.com/speech_to_text');
+    final messenger = tester.binding.defaultBinaryMessenger;
+    Future<void> send(String method, Object data) async {
+      await messenger.handlePlatformMessage(
+        channel.name,
+        channel.codec.encodeMethodCall(MethodCall(method, data)),
+        (_) {},
+      );
+    }
+
+    var clicks = 0;
+    messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'SystemSound.play' &&
+          call.arguments == 'SystemSoundType.click') {
+        clicks++;
+      }
+      return null;
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+    );
+    var attempts = 0;
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      if (call.method == 'listen') {
+        attempts++;
+        // On the third recording, reject local recognition before fallback.
+        await send(
+          'notifyStatus',
+          attempts == 3 ? 'notListening' : 'listening',
+        );
+      }
+      if (call.method == 'stop' || call.method == 'cancel') {
+        await send('notifyStatus', 'notListening');
+        return null;
+      }
+      return true;
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+    await tester.pumpWidget(buildCaptureScreen());
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
+    final cloud = find.byType(AiNeuralCloudOrbWidget);
+    final stop = find.bySemanticsLabel('Hört zu — zum Beenden tippen');
+    final camera = find.byKey(
+      const ValueKey('meal-camera-scale'),
+      skipOffstage: false,
+    );
+    double scale() => tester.widget<Transform>(camera).transform.entry(0, 0);
+    Future<void> checkMidpoint() async {
+      await tester.pump(const Duration(milliseconds: 195));
+      expect(scale(), closeTo(.5, .01));
+      expect(
+        (tester.getCenter(camera) - tester.getCenter(cloud)).distance,
+        lessThan(.01),
+      );
+    }
+
+    for (final cancel in [false, true]) {
+      await tester.tap(find.bySemanticsLabel('Zum Aufnehmen tippen'));
+      await tester.pump();
+      await checkMidpoint();
+      await tester.pump(const Duration(milliseconds: 305));
+      expect(tester.getCenter(cloud), const Offset(201, 437));
+      final stopCenter = tester.getCenter(stop);
+      final cancelCenter = tester.getCenter(find.bySemanticsLabel('Abbrechen'));
+      expect(stopCenter.dx, tester.getCenter(cloud).dx);
+      expect(stopCenter.dy, greaterThan(800));
+      expect(cancelCenter.dy, stopCenter.dy);
+      expect(cancelCenter.dx, lessThan(80));
+      expect(scale(), 0);
+      await send('soundLevelChange', 8.0);
+      await send(
+        'textRecognition',
+        '{"alternates":[{"recognizedWords":"200 g Reis","confidence":0.9}],"resultType":0,"finalResult":false}',
+      );
+      await tester.pump();
+      expect(
+        tester.widget<AiNeuralCloudOrbWidget>(cloud).energy,
+        greaterThan(0),
+      );
+      expect(find.text('200 g Reis', findRichText: true), findsOneWidget);
+      await tester.tap(cancel ? find.bySemanticsLabel('Abbrechen') : stop);
+      await tester.pump();
+      if (!cancel) await tester.pump(const Duration(milliseconds: 400));
+      await checkMidpoint();
+      await tester.pump(const Duration(milliseconds: 305));
+      expect(cloud, findsNothing);
+      expect(scale(), 1);
+      expect(clicks, 1);
+      expect(
+        tester.widget<EditableText>(find.byType(EditableText)).controller.text,
+        '200 g Reis',
+      );
+    }
+    await tester.tap(find.bySemanticsLabel('Zum Aufnehmen tippen'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(attempts, 4);
+    await send(
+      'textRecognition',
+      '{"alternates":[{"recognizedWords":"mit Gemüse","confidence":0.9}],"resultType":0,"finalResult":false}',
+    );
+    await send('notifyStatus', 'notListening');
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(cloud, findsNothing);
+    expect(
+      tester.widget<EditableText>(find.byType(EditableText)).controller.text,
+      '200 g Reis mit Gemüse',
+    );
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 12));
   });
 
   group('AiMealCaptureScreen Interactive Tour', () {

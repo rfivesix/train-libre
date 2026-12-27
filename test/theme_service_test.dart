@@ -44,7 +44,31 @@ void main() {
       service.dispose();
       restored.dispose();
     });
-    test('loads defaults when no preferences are saved', () async {
+    test('fresh installs follow the system even after onboarding', () async {
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      final first = ThemeService(isFreshInstall: true);
+      expect(first.themeMode, ThemeMode.system);
+      await _waitForThemeServiceInit();
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getInt('theme_mode'), ThemeMode.system.index);
+      final next = ThemeService();
+      await _waitForThemeServiceInit();
+      expect(next.themeMode, ThemeMode.system);
+      first.dispose();
+      next.dispose();
+    });
+
+    test('a saved theme takes priority during onboarding', () async {
+      SharedPreferences.setMockInitialValues({'theme_mode': ThemeMode.light.index});
+      final service = ThemeService(isFreshInstall: true);
+      await _waitForThemeServiceInit();
+      expect(service.themeMode, ThemeMode.light);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getInt('theme_mode'), ThemeMode.light.index);
+      service.dispose();
+    });
+
+    test('existing installations without a saved theme stay dark', () async {
       SharedPreferences.setMockInitialValues(<String, Object>{});
 
       final service = ThemeService();

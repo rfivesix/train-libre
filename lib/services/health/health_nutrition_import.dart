@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'dart:convert';
 import 'dart:io';
 
@@ -110,7 +111,7 @@ class HealthNutritionImportResult {
 
 class HealthNutritionImportService {
   HealthNutritionImportService({bool? isIos, DatabaseHelper? databaseHelper})
-    : _isIos = isIos ?? Platform.isIOS,
+    : _isIos = isIos ?? (!kIsWeb && Platform.isIOS),
       _dbHelper = databaseHelper ?? DatabaseHelper.instance;
 
   static const _enabledKey = 'health_nutrition_import_enabled';

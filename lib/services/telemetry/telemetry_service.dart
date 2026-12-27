@@ -3,6 +3,8 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
+
 import 'telemetry_service_noop.dart';
 import 'telemetry_service_posthog.dart';
 
@@ -46,16 +48,11 @@ abstract class FoodLogSource {
       all.contains(raw) ? raw! : manualSearch;
 }
 
-/// Closed response values for the post-workout App Store review prompt.
-abstract class AppReviewPromptResponse {
-  static const String yes = 'yes';
-  static const String no = 'no';
-  static const String later = 'later';
+enum ReviewTrigger { workout, nutrition }
 
-  static const Set<String> all = {yes, no, later};
+enum ReviewOpening { launch, resume }
 
-  static String sanitize(String? raw) => all.contains(raw) ? raw! : later;
-}
+enum ReviewRequestResult { requested, unavailable, error }
 
 /// Closed set of `feature_key` values for the `feature_used` event.
 ///
@@ -185,6 +182,7 @@ abstract class ScreenName {
   static const String consistencyTracker = 'consistency_tracker';
   static const String bodyNutritionCorrelation = 'body_nutrition_correlation';
   static const String recoveryTracker = 'recovery_tracker';
+  static const String anyChart = 'any_chart';
 
   // Training Plans
   static const String trainingPlanHub = 'training_plan_hub';
@@ -241,7 +239,7 @@ abstract class TelemetryService {
       'DISABLE_TELEMETRY',
       defaultValue: false,
     );
-    if (isTelemetryDisabled) {
+    if (kIsWeb || isTelemetryDisabled) {
       return const NoOpTelemetryService();
     }
     return PostHogTelemetryService();
@@ -250,9 +248,11 @@ abstract class TelemetryService {
   /// Resolves the current system locale string (e.g. 'de_DE') and 2-letter ISO country code (e.g. 'DE').
   static (String locale, String country) resolveSystemLocaleAndCountry() {
     String localeStr = 'de_DE';
-    try {
-      localeStr = Platform.localeName;
-    } catch (_) {}
+    if (!kIsWeb) {
+      try {
+        localeStr = Platform.localeName;
+      } catch (_) {}
+    }
 
     String? countryCode;
 
@@ -601,6 +601,15 @@ abstract class TelemetryService {
   /// Returns true if telemetry is currently opted in.
   Future<bool> isOptedIn();
 
+  /// Returns true if this device is explicitly marked as an internal test device.
+  Future<bool> isInternalUser();
+
+  /// Marks or unmarks this device as an internal test device for analytics filtering.
+  Future<void> setInternalUser(bool value);
+
+  /// Records today's local calendar date as an active tracking day (rolling 30d window).
+  Future<void> recordActiveActionDay({DateTime? at});
+
   /// Resets and clears all local persistent telemetry IDs and cached data.
   Future<void> resetLocalData();
 
@@ -620,6 +629,28 @@ abstract class TelemetryService {
     String? installSource,
   });
 
+  /// Event 2a: workout_started
+  Future<void> trackWorkoutStarted({
+    required String workoutSessionId,
+    required String workoutType,
+    bool fromTrainingPlan = false,
+  });
+
+  /// Event 2b: workout_discarded
+  Future<void> trackWorkoutDiscarded({
+    required String workoutSessionId,
+    required String workoutType,
+    required int durationMinutes,
+    required int completedSetCount,
+    required int completedExerciseCount,
+  });
+
+  /// Event 2c: workout_deleted
+  Future<void> trackWorkoutDeleted({
+    required String source,
+    required bool wasCompleted,
+  });
+
   /// Event 2: workout_completed (Aggregated counts and subfeature usage flags, ZERO PII)
   Future<void> trackWorkoutCompleted({
     required String
@@ -627,6 +658,9 @@ abstract class TelemetryService {
     required int exerciseCount,
     required int setCount,
     required int durationMinutes,
+    String? workoutSessionId,
+    int? completedExerciseCount,
+    bool isBackdated = false,
     bool hasRestTimer = false,
     int restTimerCount = 0,
     bool hasRir = false,
@@ -797,8 +831,13 @@ abstract class TelemetryService {
     required Map<String, dynamic> properties,
   });
 
-  /// Records only the closed-set response to the App Store review prompt.
-  Future<void> trackAppReviewPromptResponded({required String response});
+  Future<void> trackAppReviewRequest({
+    required ReviewTrigger trigger,
+    required ReviewOpening opening,
+    required String screen,
+    required bool repeat,
+    required ReviewRequestResult result,
+  });
 
   /// Training Plan Event: training_plan_created
   Future<void> trackTrainingPlanCreated({

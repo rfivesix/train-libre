@@ -59,21 +59,11 @@ OPEN SOURCE UND OFFENE DATEN:
 Train Libre nutzt die Community-Kataloge Open Food Facts und OpenExerciseDB. Der vollständige Quellcode ist öffentlich einsehbar – so kannst du unsere Datenschutzversprechen selbst überprüfen.
 
 ## Release Notes (What's New / Release Notes in this version)
-Noch besser trainieren: Tausche im Training Übungen aus, ohne Sätze oder Notizen zu verlieren. Mit 150 neuen Übungen hast du jetzt über 1.000 zur Auswahl. Suche nach Muskelgruppe, Bewegung und Gerät. Sortiere Routinen in Ordner, lege Wiederholungsbereiche wie 8–12 fest und ergänze mehrere Notizen pro Übung. Auch im minimierten Workout bleiben Satz- und Pausentimer sichtbar.
+Any-Chart: Vergleiche zwei Werte in einem Diagramm. Wie aktiv bist du zum Beispiel nach einer kurzen Nacht?
 
-Neue Trainingsbibliothek: Entdecke 7 Trainingspläne und 23 Routinen für unterschiedliche Trainingslevel, zusammengestellt vom Entwickler von Train Libre. Auch sein persönlicher Trainingsplan ist dabei. Übernimm deine Favoriten und passe sie an deine Ziele an.
+Gewichtsziele: Du siehst deinen Gewichtstrend und die Ziellinie auf einen Blick. Hast du dein Ziel noch nicht erreicht, kannst du die Frist direkt verlängern.
 
-Essen und Getränke einfacher erfassen: Wähle aus 11 Getränken mit passenden Portionsgrößen. Beim Essen kannst du die letzte Portion übernehmen und siehst schon beim Anpassen die Kalorien und Nährwerte. Die Suche bietet neue Kategoriefilter. Isst du oft Joghurt mit Haferflocken? Wenn du den Joghurt einträgst, kann Train Libre dir direkt die Haferflocken vorschlagen.
-
-Mehr Möglichkeiten für Supplemente: Entdecke 40 Katalogeinträge, von Vitaminen und Mineralstoffen bis hin zu Aminosäuren. Stelle deine eigene Liste zusammen, plane deine Einnahmen und informiere dich über Inhaltsstoffe, Studien und Sicherheitshinweise.
-
-Dein Befinden im Tagebuch: Halte Beschwerden, Verdauung, Hunger, Sättigung, Energie und Schlafqualität fest. Sieh im Verlauf, wann Beschwerden auftreten und wie lange sie anhalten.
-
-Mehr Individualität: Dein App-Icon kann sich automatisch an deine Lieblingsfarbe anpassen. Du kannst dein bevorzugtes Icon auch selbst auswählen.
-
-Erinnerungen, die mitdenken: Lass dich ans Trinken und Wiegen erinnern. Abends kann Train Libre dich benachrichtigen, wenn du noch keine Mahlzeit eingetragen hast oder deutlich unter deinem Proteinziel liegst. Deine Ruhezeiten legst du selbst fest.
-
-Hallo, Schweden: Train Libre und der gesamte Übungskatalog sind jetzt auf Schwedisch verfügbar. Bei der Lebensmittelsuche kannst du Schweden als Region auswählen.
+Mahlzeiten diktieren: Tippe im KI-Scanner aufs Mikrofon und lies live mit. Vor der Analyse kannst du den Text prüfen. Bei vorübergehenden Gemini-Fehlern versucht es die App automatisch erneut.
 
 ## Support URL (Support Web Page URL)
 https://trainlibre.com/support

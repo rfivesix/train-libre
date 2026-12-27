@@ -59,21 +59,11 @@ OPEN SOURCE AND OPEN DATA:
 Train Libre uses the community catalogs Open Food Facts and OpenExerciseDB. The complete source code is public, so you can verify our privacy commitments for yourself.
 
 ## Release Notes (What's New / Release Notes in this version)
-Better workouts: Swap exercises mid-workout and keep your sets and notes. With 150 new exercises, you can now search over 1,000 by muscle group, movement and equipment. Organize routines in folders, set rep ranges like 8–12 and add multiple notes per exercise. Your set and rest timers stay visible when your workout is minimized.
+Any-Chart: Compare two metrics on one chart. For example, how active are you after a short night’s sleep?
 
-New training library: Explore 7 training plans and 23 routines for different experience levels, put together by the developer of Train Libre. You’ll even find the developer’s own training plan. Save a copy and adapt it to your goals.
+Weight goals: See your weight trend and target line together. If you miss your target date, you can extend it right there.
 
-Easier food and drink logging: Choose from 11 drinks with preset serving sizes. Reuse your last food portion and see calories and nutrients as you adjust it. Narrow your search by category. Often eat yogurt with oats? When you log the yogurt, Train Libre can suggest the oats next.
-
-More ways to track supplements: Browse 40 catalog entries, from vitamins and minerals to amino acids. Build your list, schedule intakes and read about ingredients, studies and safety.
-
-Wellbeing in your diary: Track symptoms, digestion, hunger, fullness, energy and sleep quality. Look back to see when symptoms started and how long they lasted.
-
-Make it yours: Let the app icon match your favorite color automatically or pick an icon yourself.
-
-Reminders that adapt to your day: Get a nudge if you’re behind on water or haven’t logged your weight. Evening reminders can flag a day without food entries or a big gap to your protein goal. Choose your own quiet hours.
-
-Hello, Sweden: Train Libre and the entire exercise catalog are now available in Swedish. You can also choose Sweden as your region for food searches.
+Dictate meals: Tap the microphone in the AI scanner to follow the live transcript and review it before analysis. The app now retries automatically after temporary Gemini errors.
 
 ## Support URL (Support Web Page URL)
 https://trainlibre.com/support

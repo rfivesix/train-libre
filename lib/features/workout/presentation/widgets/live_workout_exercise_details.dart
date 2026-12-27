@@ -16,10 +16,12 @@ class LiveWorkoutExerciseDetails extends StatelessWidget {
     required this.onAddNote,
     required this.onEditNote,
     required this.onDeleteNote,
+    this.weightToggle,
     this.noteTypes = const [],
     this.onChangeNoteType,
   });
 
+  final ({bool expanded, String unit, VoidCallback toggle})? weightToggle;
   final int? pauseSeconds;
   final List<String> notes;
   final List<String> noteTypes;
@@ -55,6 +57,12 @@ class LiveWorkoutExerciseDetails extends StatelessWidget {
                 label: l10n.wbNote,
                 onTap: onAddNote,
               ),
+              if (weightToggle case final action?)
+                _ExerciseAction(
+                  icon: action.expanded ? LucideIcons.minus : LucideIcons.plus,
+                  label: action.unit,
+                  onTap: action.toggle,
+                ),
             ],
           ),
           for (var index = 0; index < notes.length; index++)

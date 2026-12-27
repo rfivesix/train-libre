@@ -59,7 +59,7 @@ class WorkoutProgressionService {
     if (workingTemplates.isEmpty || workingTemplates.first.id == null) {
       return const {};
     }
-    final mode = config.loadMode ?? LoadMode.fromString(exercise.loadMode);
+    final mode = _modeFor(exercise, config);
     final mask = ExerciseLogMask.forExercise(exercise)
         .withSnapshotMode(mode.name);
     if (!mask.supportsLoadRepProgression) return const {};
@@ -105,14 +105,16 @@ class WorkoutProgressionService {
       return null;
     }
 
-    final mode = config.loadMode ?? LoadMode.fromString(exercise.loadMode);
+    final mode = _modeFor(exercise, config);
     final mask = ExerciseLogMask.forExercise(exercise)
         .withSnapshotMode(mode.name);
     if (!mask.supportsLoadRepProgression) return null;
 
     final previous = currentWorkingSets[targetIndex - 1];
     if (previous.isCompleted != true ||
-        (mode != LoadMode.bodyweight && previous.weightKg == null)) {
+        (mode != LoadMode.bodyweight &&
+            mode != LoadMode.weightedBodyweight &&
+            previous.weightKg == null)) {
       return null;
     }
 
@@ -134,6 +136,16 @@ class WorkoutProgressionService {
       mode: mode,
       bodyweightKg: bodyweightKg,
     );
+  }
+
+  LoadMode _modeFor(Exercise exercise, ProgressionConfig config) {
+    final mode = config.loadMode ?? LoadMode.fromString(exercise.loadMode);
+    // Older snapshots defaulted missing modes to external, even for pull-ups.
+    if (mode == LoadMode.external &&
+        ExerciseLogMask.forExercise(exercise).primary == LogField.addedWeight) {
+      return LoadMode.weightedBodyweight;
+    }
+    return mode;
   }
 
   // RPE is authoritative when both representations exist. Keep legacy RIR

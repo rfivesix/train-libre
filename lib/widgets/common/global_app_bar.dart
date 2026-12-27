@@ -1,5 +1,8 @@
 // lib/widgets/global_app_bar.dart
 
+import 'dart:ui' as ui;
+
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -123,13 +126,15 @@ class GlobalAppBar extends StatelessWidget implements PreferredSizeWidget {
           child: ClipRect(
             child: Stack(
               children: [
-                const Positioned.fill(
+                Positioned.fill(
                   child: IgnorePointer(
-                    child: ProgressiveBlur(
-                      maxSigma: _topBlurMaxSigma,
-                      direction: ProgressiveBlurDirection.topToBottom,
-                      falloff: _topBlurFalloff,
-                    ),
+                    child: kIsWeb && !ui.ImageFilter.isShaderFilterSupported
+                        ? const _WebProgressiveBlur(maxSigma: _topBlurMaxSigma)
+                        : const ProgressiveBlur(
+                            maxSigma: _topBlurMaxSigma,
+                            direction: ProgressiveBlurDirection.topToBottom,
+                            falloff: _topBlurFalloff,
+                          ),
                   ),
                 ),
                 Positioned.fill(
@@ -179,6 +184,67 @@ class GlobalAppBar extends StatelessWidget implements PreferredSizeWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Smooth top-to-bottom progressive blur fallback for Flutter Web (CanvasKit),
+/// where [ui.ImageFilter.isShaderFilterSupported] is false and [ProgressiveBlur]
+/// otherwise collapses to a single uniform-sigma rectangle.
+class _WebProgressiveBlur extends StatelessWidget {
+  const _WebProgressiveBlur({required this.maxSigma});
+
+  final double maxSigma;
+
+  // Ordered smallest-first -> largest-last: each larger band blurs the bottom
+  // clip boundary of every smaller band painted before it, removing visible
+  // stair-step seams while accumulating strong blur smoothly toward the top.
+  static const _bands = <({double heightFraction, double sigmaFactor})>[
+    (heightFraction: 0.14, sigmaFactor: 0.32),
+    (heightFraction: 0.22, sigmaFactor: 0.29),
+    (heightFraction: 0.30, sigmaFactor: 0.26),
+    (heightFraction: 0.38, sigmaFactor: 0.23),
+    (heightFraction: 0.46, sigmaFactor: 0.20),
+    (heightFraction: 0.54, sigmaFactor: 0.17),
+    (heightFraction: 0.62, sigmaFactor: 0.14),
+    (heightFraction: 0.70, sigmaFactor: 0.115),
+    (heightFraction: 0.78, sigmaFactor: 0.09),
+    (heightFraction: 0.86, sigmaFactor: 0.065),
+    (heightFraction: 0.93, sigmaFactor: 0.045),
+    (heightFraction: 1.00, sigmaFactor: 0.03),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final totalHeight = constraints.maxHeight;
+        if (!totalHeight.isFinite || totalHeight <= 0) {
+          return const SizedBox.shrink();
+        }
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+            for (final band in _bands)
+              Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                height: totalHeight * band.heightFraction,
+                child: ClipRect(
+                  child: BackdropFilter(
+                    filter: ui.ImageFilter.blur(
+                      sigmaX: maxSigma * band.sigmaFactor,
+                      sigmaY: maxSigma * band.sigmaFactor,
+                      tileMode: ui.TileMode.clamp,
+                    ),
+                    child: const SizedBox.expand(),
+                  ),
+                ),
+              ),
+          ],
+        );
+      },
     );
   }
 }

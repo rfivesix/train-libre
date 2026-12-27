@@ -68,19 +68,9 @@ https://trainlibre.com
 https://trainlibre.com/privacy-policy/
 
 ## Release Notes (What's New / Release Notes in this version)
-Entrenamientos más flexibles: Cambia de ejercicio en plena sesión sin perder tus series ni tus notas. Con 150 ejercicios nuevos, ya tienes más de 1.000 para elegir. Busca por grupo muscular, movimiento y equipamiento. Organiza las rutinas en carpetas, define rangos de repeticiones, por ejemplo de 8 a 12, y añade varias notas por ejercicio. Al minimizar el entrenamiento, los temporizadores de serie y descanso siguen visibles.
+Any-Chart: Compara dos valores en un gráfico. Por ejemplo, ¿cuánto te mueves después de dormir poco?
 
-Nueva biblioteca de entrenamiento: Descubre 7 planes y 23 rutinas para distintos niveles, preparados por el desarrollador de Train Libre. Encontrarás incluso su propio plan de entrenamiento. Guarda una copia y adáptala a tus objetivos.
+Objetivos de peso: Consulta tu tendencia y la línea del objetivo en la misma vista. Si no llegas a tiempo, puedes ampliar el plazo desde ahí.
 
-Registra comidas y bebidas más fácilmente: Elige entre 11 bebidas con cantidades predefinidas. Reutiliza tu última porción y consulta las calorías y los nutrientes mientras ajustas la cantidad. Filtra la búsqueda por categoría. ¿Sueles tomar yogur con avena? Al registrar el yogur, Train Libre puede sugerirte que añadas la avena.
-
-Más opciones para tus suplementos: Explora 40 fichas del catálogo, desde vitaminas y minerales hasta aminoácidos. Crea tu lista, planifica las tomas y consulta los ingredientes, los estudios y las precauciones de uso.
-
-Tu bienestar en el diario: Registra síntomas, digestión, hambre, saciedad, energía y calidad del sueño. Consulta el historial para ver cuándo empezó cada síntoma y cuánto duró.
-
-A tu gusto: Deja que el icono de la app se adapte automáticamente a tu color favorito o elige tú mismo el icono.
-
-Recordatorios adaptados a tu día: Recibe un aviso si vas por debajo de tu objetivo de agua o si aún no has registrado tu peso. Por la noche, Train Libre puede avisarte si no has registrado ninguna comida o si estás muy por debajo de tu objetivo de proteínas. Elige tus horas de silencio.
-
-Hola, Suecia: Train Libre y todo el catálogo de ejercicios ya están disponibles en sueco. También puedes elegir Suecia como región para buscar alimentos.
+Dicta tus comidas: Toca el micrófono del escáner con IA para ver la transcripción en directo y revisarla antes del análisis. La app vuelve a intentarlo automáticamente si Gemini falla temporalmente.
 

@@ -377,6 +377,33 @@ class AiRateLimitException extends AiServiceException {
   ]);
 }
 
+class AiServerOverloadedException extends AiServiceException {
+  const AiServerOverloadedException([
+    super.message =
+        'The AI provider is temporarily overloaded. Please try again in a moment.',
+  ]);
+}
+
+class AiServerException extends AiServiceException {
+  const AiServerException([
+    super.message = 'The AI provider returned a server error. Please try again.',
+  ]);
+}
+
+class AiBadRequestException extends AiServiceException {
+  const AiBadRequestException([
+    super.message =
+        'The AI provider rejected the request. Try another model or check your settings.',
+  ]);
+}
+
+class AiModelNotFoundException extends AiServiceException {
+  const AiModelNotFoundException([
+    super.message =
+        'The selected AI model is unavailable. Please choose another model in AI settings.',
+  ]);
+}
+
 class AiUnsupportedFeatureException extends AiServiceException {
   const AiUnsupportedFeatureException([
     super.message = 'Feature not supported.',
@@ -395,6 +422,10 @@ String aiServiceErrorCode(AiServiceException error) => switch (error) {
       AiAppleGenerationException() => 'apple_generation',
       AiCancelledException() => 'cancelled',
       AiRateLimitException() => 'rate_limit',
+      AiServerOverloadedException() => 'server_overloaded',
+      AiServerException() => 'server_error',
+      AiBadRequestException() => 'bad_request',
+      AiModelNotFoundException() => 'model_not_found',
       AiUnsupportedFeatureException() => 'unsupported',
     };
 

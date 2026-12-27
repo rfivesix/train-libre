@@ -709,7 +709,7 @@ Ihre Einträge werden hauptsächlich auf Ihrem Gerät gespeichert. Optionale KI-
     _LegalSection(
       title: '4. Open-Source-Regelung',
       content: '''
-Der Quellcode von Train Libre wird unter der GNU General Public License v3.0 (GPL-3.0) verbreitet, wie im Repository des Projekts veröffentlicht. Diese Nutzungsbedingungen regeln ausschließlich die Nutzung der kompilierten ausführbaren Anwendung (Binary) und schränken keine Rechte ein, die Ihnen durch die GPL-3.0 gewährt werden, einschließlich des Rechts auf Zugriff, Änderung und Weiterverbreitung des Quellcodes unter denselben Lizenzbedingungen.
+Der Quellcode von Train Libre wird unter der GNU General Public License Version 3 oder einer späteren Version Ihrer Wahl (GPL-3.0-or-later) verbreitet, wie im Repository des Projekts veröffentlicht. Diese Nutzungsbedingungen regeln ausschließlich die Nutzung der kompilierten ausführbaren Anwendung (Binary) und schränken keine Rechte ein, die Ihnen durch die GPL-3.0-or-later gewährt werden, einschließlich des Rechts auf Zugriff, Änderung und Weiterverbreitung des Quellcodes unter denselben Lizenzbedingungen.
 ''',
     ),
   ],
@@ -910,7 +910,7 @@ Your records are primarily stored on your device. Optional AI services, health i
     _LegalSection(
       title: '4. Open Source Governing',
       content: '''
-The source code for Train Libre is distributed under the GNU General Public License v3.0 (GPL-3.0) as published in the project's repository. These Terms of Service govern the use of the compiled binary application only and do not restrict, override, or limit any rights granted to you by the GPL-3.0, including the right to access, modify, and redistribute the source code under the same license terms.
+The source code for Train Libre is distributed under the GNU General Public License version 3 or (at your option) any later version (GPL-3.0-or-later) as published in the project's repository. These Terms of Service govern the use of the compiled binary application only and do not restrict, override, or limit any rights granted to you by the GPL-3.0-or-later, including the right to access, modify, and redistribute the source code under the same license terms.
 ''',
     ),
   ],

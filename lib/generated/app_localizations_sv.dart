@@ -10,6 +10,23 @@ class AppLocalizationsSv extends AppLocalizations {
   AppLocalizationsSv([String locale = 'sv']) : super(locale);
 
   @override
+  String goalDistanceToTarget(String distance, String target) {
+    return '$distance kvar till $target';
+  }
+
+  @override
+  String get goalTrendLegend => 'Vikttrend';
+
+  @override
+  String get goalTargetLegend => 'Mållinje';
+
+  @override
+  String get goalNewAction => 'Nytt mål';
+
+  @override
+  String get goalPrevious => 'Tidigare mål';
+
+  @override
   String get suppRemovedItems => 'Borttagna kosttillskott';
 
   @override
@@ -6986,22 +7003,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get statisticsActiveGapTitle => 'Ingen data tillgänglig';
 
   @override
-  String get reviewPromptTitle => 'Gillar du Train Libre?';
-
-  @override
-  String get reviewPromptSubtitle =>
-      'Din feedback hjälper oss att kontinuerligt förbättra appen utan annonser eller spårare.';
-
-  @override
-  String get reviewPromptYes => 'Ja, jag gillar den';
-
-  @override
-  String get reviewPromptNo => 'Nej, inte riktigt';
-
-  @override
-  String get reviewPromptLater => 'Påminn mig senare';
-
-  @override
   String get updateAvailableTitle => 'Uppdatering tillgänglig';
 
   @override
@@ -7520,7 +7521,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get aiCaptureTourStepVoiceDesc =>
-      'Tryck på mikrofonen för att diktera ingredienser, varumärken eller mängder (t.ex. \"200 g kycklingbröst med ris\"). AI ordnar upp och analyserar ditt tal automatiskt.';
+      'Tryck på mikrofonen och säg ingredienser och mängder. Tryck på Stopp för att granska texten före analysen.';
 
   @override
   String get aiCaptureTourStepTextTitle => 'Text och anteckningar';
@@ -8651,9 +8652,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get reviewActionAdjustTrajectory => 'Justera mål & målbana';
 
   @override
-  String get reviewActionKeepCurrent => 'Behåll mål och uppdatera dagliga mål';
-
-  @override
   String get weeklyReviewKeepGoalAction => 'Behåll mål';
 
   @override
@@ -8874,6 +8872,12 @@ class AppLocalizationsSv extends AppLocalizations {
   String get goalJourneyInProgress => 'Ditt mål är i rörelse';
 
   @override
+  String get goalExtendAction => 'Förläng mål';
+
+  @override
+  String get goalTapToContinue => 'Tryck för att fortsätta';
+
+  @override
   String get goalJourneyTargetReached => 'Du nådde ditt mål';
 
   @override
@@ -9082,13 +9086,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String goalAdjustError(String error) {
     return 'Målet kunde inte justeras: $error';
   }
-
-  @override
-  String get reviewKeepAndApplyTitle => 'Behåll mål och uppdatera dagliga mål?';
-
-  @override
-  String get reviewKeepAndApplyBody =>
-      'Målet förblir oförändrat. Rekommendationen räknas om och de resulterande kalori- och näringsmålen tillämpas omedelbart.';
 
   @override
   String reviewActionError(String error) {
@@ -10893,4 +10890,658 @@ class AppLocalizationsSv extends AppLocalizations {
   String drinkInvalidVolume(String amount) {
     return 'Ange en mängd upp till $amount.';
   }
+
+  @override
+  String get aiFailureServerOverloadedTitle =>
+      'AI-leverantören är tillfälligt överbelastad';
+
+  @override
+  String get aiFailureServerOverloadedBody =>
+      'AI-leverantören är för närvarande överbelastad eller otillgänglig. Vänta en stund och försök igen, eller välj en annan modell.';
+
+  @override
+  String get aiFailureProviderUnsupportedImage =>
+      'Den valda AI-leverantören stöder inte fotoanalys. Beskriv måltiden i text eller välj en annan leverantör.';
+
+  @override
+  String get developerInternalDeviceTitle => 'Intern testenhet';
+
+  @override
+  String get developerInternalDeviceSubtitle =>
+      'Markerar alla telemetrihändelser från den här enheten som interna så att de kan filtreras bort i analyser.';
+
+  @override
+  String get feedbackReportDirectAlreadySent => 'Rapport skickad';
+
+  @override
+  String get statisticsStrengthTitle => 'Styrka';
+
+  @override
+  String get bigThreeActual => 'Lyft';
+
+  @override
+  String get bigThreeSquat => 'Knäböj';
+
+  @override
+  String get bigThreeBench => 'Bänkpress';
+
+  @override
+  String get bigThreeDeadlift => 'Marklyft';
+
+  @override
+  String get bigThreePair => 'Vikt per hand (×2)';
+
+  @override
+  String get bigThreeInvalid =>
+      'Välj en annan övning med vikt och repetitioner.';
+
+  @override
+  String get bigThreeInfo =>
+      'Dina bästa arbetsset från alla pass. e1RM uppskattar ditt max från 1–12 repetitioner med Brzycki. DOTS använder den senast registrerade kroppsvikten för varje datum. Diagrammet för varje övning visar det bästa setet per träningsdag.';
+
+  @override
+  String get bigThreeMissing =>
+      'DOTS kräver alla tre lyft, din kroppsvikt och att du valt man eller kvinna i profilen.';
+
+  @override
+  String get bigThreeSelection => 'Eget urval';
+
+  @override
+  String get bigThreeCustom => 'Eget urval · Jämför bara samma övningar.';
+
+  @override
+  String get bigThreeBest => 'Bästa';
+
+  @override
+  String get anyChartTitle => 'Any-Chart';
+
+  @override
+  String get anyChartCategoryExplore => 'Utforska';
+
+  @override
+  String get anyChartEmptyStateHint =>
+      'Logga data för de valda mätvärdena för att jämföra dem här.';
+
+  @override
+  String get anyChartAddSecondMetric => 'Lägg till 2:a mätvärde';
+
+  @override
+  String get anyChartRemoveSecondMetric => 'Visa endast 1 mätvärde';
+
+  @override
+  String get anyChartSwapMetrics => 'Byt plats på mätvärden';
+
+  @override
+  String get anyChartPrimaryMetric => 'Mätvärde 1';
+
+  @override
+  String get anyChartSecondaryMetric => 'Mätvärde 2';
+
+  @override
+  String get anyChartSelectMetricTitle => 'Välj mätvärde';
+
+  @override
+  String get anyChartSearchMetricsHint => 'Sök mätvärden...';
+
+  @override
+  String get anyChartCategoryAll => 'Alla';
+
+  @override
+  String get anyChartCategorySleep => 'Sömn';
+
+  @override
+  String get anyChartCategoryPulse => 'Puls & HRV';
+
+  @override
+  String get anyChartCategoryNutrition => 'Kost';
+
+  @override
+  String get anyChartCategoryBody => 'Kropp';
+
+  @override
+  String get anyChartCategoryActivity => 'Aktivitet';
+
+  @override
+  String get anyChartCategoryTraining => 'Träning';
+
+  @override
+  String get anyChartCategoryWellbeing => 'Välbefinnande';
+
+  @override
+  String get anyChartCategorySupplements => 'Kosttillskott';
+
+  @override
+  String get anyChartCategoryMicronutrients => 'Mikronäringsämnen';
+
+  @override
+  String get anyChartOnlyWithData => 'Endast med data';
+
+  @override
+  String get anyChartNoMatchingMetrics => 'Inga matchande mätvärden hittades.';
+
+  @override
+  String get anyChartProfilesTitle => 'Profiler';
+
+  @override
+  String anyChartProfileDefaultName(int number) {
+    return 'Profil $number';
+  }
+
+  @override
+  String get anyChartPresetRecovery => 'Återhämtning';
+
+  @override
+  String get anyChartPresetBodyNutrition => 'Kropp & Kost';
+
+  @override
+  String get anyChartPresetActivitySleep => 'Aktivitet & Sömn';
+
+  @override
+  String get anyChartNewProfile => 'Ny profil';
+
+  @override
+  String get anyChartRenameProfile => 'Byt namn på profil';
+
+  @override
+  String get anyChartDeleteProfile => 'Ta bort profil';
+
+  @override
+  String get anyChartProfileNameHint => 'Profilnamn';
+
+  @override
+  String get anyChartResetProfiles => 'Återställ standardprofiler';
+
+  @override
+  String get anyChartOptionsTitle => 'Diagramalternativ';
+
+  @override
+  String get anyChartTimeline => 'Utveckling';
+
+  @override
+  String get anyChartAreaHint => 'Yta färglägger området under linjen.';
+
+  @override
+  String get anyChartModeLabel => 'Diagramtyp';
+
+  @override
+  String get anyChartModeAuto => 'Auto';
+
+  @override
+  String get anyChartModeLine => 'Linje';
+
+  @override
+  String get anyChartModeBar => 'Staplar';
+
+  @override
+  String get anyChartModeScatter => 'Korrelation';
+
+  @override
+  String get anyChartSeriesStyleLabel => 'Visning per mätvärde';
+
+  @override
+  String get anyChartStyleArea => 'Yta';
+
+  @override
+  String get anyChartSmoothingTitle => 'Jämna ut trend';
+
+  @override
+  String get anyChartSmoothingSubtitle =>
+      '7-dagars glidande medelvärde eller EWMA-trend';
+
+  @override
+  String get anyChartShowPointsTitle => 'Visa datapunkter';
+
+  @override
+  String get anyChartLagTitle => 'Förskjut 2:a mätvärde';
+
+  @override
+  String anyChartLagSubtitle(String offset) {
+    return 'Jämför dag T för mätvärde 1 med dag T$offset för mätvärde 2';
+  }
+
+  @override
+  String anyChartLagChip(String offset) {
+    return 'Förskjutning ${offset}d';
+  }
+
+  @override
+  String get anyChartSmoothedChip => 'Utjämnad';
+
+  @override
+  String get anyChartCorrelationSection => 'Samband';
+
+  @override
+  String get anyChartSummarySection => 'Sammanfattning';
+
+  @override
+  String anyChartOverlapDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count överlappande dagar',
+      one: '1 överlappande dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get anyChartCorrelationInsufficient =>
+      'Minst 7 överlappande dagar krävs för att bedöma ett samband.';
+
+  @override
+  String get anyChartCorrelationStrongPositive => 'Starkt positivt samband';
+
+  @override
+  String get anyChartCorrelationModeratePositive => 'Måttligt positivt samband';
+
+  @override
+  String get anyChartCorrelationWeakPositive => 'Svagt positivt samband';
+
+  @override
+  String get anyChartCorrelationNeutral => 'Inget tydligt samband';
+
+  @override
+  String get anyChartCorrelationWeakNegative => 'Svagt negativt samband';
+
+  @override
+  String get anyChartCorrelationModerateNegative => 'Måttligt negativt samband';
+
+  @override
+  String get anyChartCorrelationStrongNegative => 'Starkt negativt samband';
+
+  @override
+  String anyChartSplitInsight(
+    String threshold,
+    String metricA,
+    String metricB,
+    String highValue,
+    String lowValue,
+  ) {
+    return 'När $metricA var minst $threshold var snittet för $metricB $highValue, jämfört med $lowValue under gränsen.';
+  }
+
+  @override
+  String anyChartIncompleteDaysExcluded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ofullständiga kostdagar exkluderade',
+      one: '1 ofullständig kostdag exkluderad',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get anyChartAvgLabel => 'Genomsnitt';
+
+  @override
+  String get anyChartLatestLabel => 'Senaste';
+
+  @override
+  String get anyChartRangeLabel => 'Min – Max';
+
+  @override
+  String get anyChartTrackedDaysLabel => 'Loggade dagar';
+
+  @override
+  String get anyChartScatterNeedsTwoMetrics =>
+      'Välj ett andra mätvärde för att visa korrelationsdiagrammet.';
+
+  @override
+  String get anyChartScatterInsufficientPoints =>
+      'Minst 2 överlappande dagar krävs för spridningsdiagrammet.';
+
+  @override
+  String get anyChartMetricSleepScore => 'Sömnpoäng';
+
+  @override
+  String get anyChartMetricSleepDuration => 'Sömntid';
+
+  @override
+  String get anyChartMetricSleepEfficiency => 'Sömneffektivitet';
+
+  @override
+  String get anyChartMetricSleepRegularity => 'Sömnregelbundenhet';
+
+  @override
+  String get anyChartMetricSleepDeep => 'Djupsömn';
+
+  @override
+  String get anyChartMetricSleepRem => 'REM-sömn';
+
+  @override
+  String get anyChartMetricSleepLight => 'Lätt sömn';
+
+  @override
+  String get anyChartMetricSleepAwake => 'Vaken tid (sömn)';
+
+  @override
+  String get anyChartMetricSleepInterruptions => 'Sömnavbrott';
+
+  @override
+  String get anyChartMetricSleepRestingHr => 'Vilopuls (sömn)';
+
+  @override
+  String get anyChartMetricPulseResting => 'Vilopuls';
+
+  @override
+  String get anyChartMetricPulseAvg => 'Medelpuls';
+
+  @override
+  String get anyChartMetricPulseMin => 'Lägsta puls';
+
+  @override
+  String get anyChartMetricPulseMax => 'Maxpuls';
+
+  @override
+  String get anyChartMetricPulseHrv => 'HRV (SDNN)';
+
+  @override
+  String get anyChartMetricCalories => 'Kalorier';
+
+  @override
+  String get anyChartMetricProtein => 'Protein';
+
+  @override
+  String get anyChartMetricCarbs => 'Kolhydrater';
+
+  @override
+  String get anyChartMetricFat => 'Fett';
+
+  @override
+  String get anyChartMetricWater => 'Vätska';
+
+  @override
+  String get anyChartMetricCaffeine => 'Koffein';
+
+  @override
+  String get anyChartMetricSugar => 'Socker';
+
+  @override
+  String get anyChartMetricFiber => 'Fiber';
+
+  @override
+  String get anyChartMetricSalt => 'Salt';
+
+  @override
+  String get anyChartMetricCalorieDelta => 'Kalorier mot mål';
+
+  @override
+  String get anyChartMetricWeight => 'Kroppsvikt';
+
+  @override
+  String get anyChartMetricWeightTrend => 'Vikttrend';
+
+  @override
+  String get anyChartMetricBodyFat => 'Kroppsfett';
+
+  @override
+  String get anyChartMetricSteps => 'Steg';
+
+  @override
+  String get anyChartMetricCardioDuration => 'Konditionstid';
+
+  @override
+  String get anyChartMetricCardioDistance => 'Konditionsdistans';
+
+  @override
+  String get anyChartMetricCardioCalories => 'Konditionskalorier';
+
+  @override
+  String get anyChartMetricTrainingVolume => 'Träningsvolym';
+
+  @override
+  String get anyChartMetricTrainingSets => 'Slutförda set';
+
+  @override
+  String get anyChartMetricTrainingReps => 'Totala repetitioner';
+
+  @override
+  String get anyChartMetricTrainingDuration => 'Träningstid';
+
+  @override
+  String get anyChartMetricTrainingWorkouts => 'Träningspass';
+
+  @override
+  String get anyChartMetricTrainingRpe => 'Snitt-RPE';
+
+  @override
+  String get anyChartMetricTrainingRir => 'Snitt-RIR';
+
+  @override
+  String get anyChartMetricTrainingMaxE1rm => 'Högsta dags-e1RM';
+
+  @override
+  String get anyChartMetricWellbeingEnergy => 'Energinivå';
+
+  @override
+  String get anyChartMetricWellbeingSleep => 'Utviladhet';
+
+  @override
+  String get anyChartMetricWellbeingHunger => 'Hunger';
+
+  @override
+  String get anyChartMetricWellbeingSatiety => 'Mättnad';
+
+  @override
+  String get anyChartMetricWellbeingComplaints => 'Besvär';
+
+  @override
+  String get anyChartMetricWellbeingSeverity => 'Besvärsgrad';
+
+  @override
+  String get anyChartMetricWellbeingBowel => 'Tarmtömning';
+
+  @override
+  String get anyChartMetricSupplementsLogs => 'Tillskottsintag';
+
+  @override
+  String get surveyTitle => 'Din feedback';
+
+  @override
+  String get surveyInvite => 'Vad vill du se härnäst?';
+
+  @override
+  String get surveyLetter =>
+      'Tack för att du använder Train Libre! Vad hjälper dig i vardagen och vad saknar du? Jag läser alla svar själv och använder dina idéer för att välja vad jag ska utveckla härnäst.';
+
+  @override
+  String get surveyTime => 'Cirka 2 minuter';
+
+  @override
+  String get surveyStart => 'Ge feedback';
+
+  @override
+  String get surveyLater => 'Senare';
+
+  @override
+  String get surveyNo => 'Nej tack';
+
+  @override
+  String get surveyUses => 'Vad använder du Train Libre till?';
+
+  @override
+  String get surveyMultiple => 'Välj allt som passar.';
+
+  @override
+  String get surveyPrimary => 'Vad är viktigast för dig?';
+
+  @override
+  String get surveyUseOptions =>
+      'Träning · Kost · Viktnedgång · Muskelbygge · Styrka · Statistik · Sömn och återhämtning · Hälsa · Kosttillskott · AI-assistent · Träningsplanering · Vanor · Annat';
+
+  @override
+  String get surveyLayout => 'Vad ska stå i fokus?';
+
+  @override
+  String get surveyLayoutHint =>
+      'Tänk dig att du öppnar Train Libre imorgon. Vad vill du se?';
+
+  @override
+  String get surveyLayoutOptions =>
+      'Bara träning · Bara kost · Allt tillsammans · Egen layout';
+
+  @override
+  String get surveyLayoutDetail =>
+      'Pass, program och styrka · Måltider, näring och mål · Träning och kost sida vid sida · Jag väljer vilka delar som syns';
+
+  @override
+  String get surveyPriorities => 'Vad ska jag utveckla härnäst?';
+
+  @override
+  String get surveyRankHint =>
+      'Välj så många du vill i prioritetsordning. Tryck på siffran för att flytta upp eller på raden för att ta bort.';
+
+  @override
+  String get surveyFeatures =>
+      'App för smartklocka · Övningsanimationer · Vänner och gemenskap · Offentliga träningsprogram · Mer statistik · Jämföra styrka · Egen layout · App för surfplatta · Måltidsplanering · AI utan API-nyckel · Privat synk och säkerhetskopiering · Sviter och prestationer · Genvägar och automatisering · Förbättra befintliga funktioner';
+
+  @override
+  String get surveyWatch => 'Skulle du använda Train Libre på handleden?';
+
+  @override
+  String get surveyWatchOptions =>
+      'Apple Watch · Wear OS · Garmin · Annan smartklocka · Kanske senare · Nej';
+
+  @override
+  String get surveyWatchActions => 'Vad vill du göra på klockan?';
+
+  @override
+  String get surveyWatchTasks =>
+      'Logga set · Ändra vikt och repetitioner · Ta tid på vilan · Se pulsen · Träna utan telefon · Logga mat och vatten';
+
+  @override
+  String get surveySocial => 'Hur viktig är gemenskapen?';
+
+  @override
+  String get surveySocialItems =>
+      'Följa vänner · Dela framsteg · Upptäcka träningsprogram · Upptäcka personer';
+
+  @override
+  String get surveyImportance => 'Inte alls · Lite · Viktigt · Mycket';
+
+  @override
+  String get surveyPublish => 'Skulle du dela dina program?';
+
+  @override
+  String get surveyPublishing =>
+      'Offentligt · Bara med vänner · Kanske · Bara titta · Inte intresserad';
+
+  @override
+  String get surveyAi => 'Hur vill du använda AI?';
+
+  @override
+  String get surveyAiHint =>
+      'Inbyggd AI utan egen nyckel skulle ge mig löpande kostnader. Bara det alternativet skulle kosta pengar. Grundfunktionerna förblir gratis.';
+
+  @override
+  String get surveyAiOptions =>
+      'Behålla min API-nyckel · Betala för inbyggd AI · Bara om det är gratis · Helst lokal AI · Jag använder inte AI · Jag förstod inte inställningarna';
+
+  @override
+  String get surveyPrice => 'Vilket månadspris känns rimligt?';
+
+  @override
+  String get surveyPrices => 'Upp till 2 € · 3–5 € · 6–8 € · Från 9 €';
+
+  @override
+  String get surveyStyle => 'Hur ska Train Libre kännas?';
+
+  @override
+  String get surveyStats => 'Mängden statistik';
+
+  @override
+  String get surveyStatsOptions => 'Mindre · Lagom · Mer';
+
+  @override
+  String get surveyDesign => 'Utseende';
+
+  @override
+  String get surveyDesignOptions =>
+      'Minimalistiskt och datadrivet · Personligare och mer motiverande · Lekfullt med animationer · Anpassa själv';
+
+  @override
+  String get surveyMotivation => 'Vad skulle motivera dig?';
+
+  @override
+  String get surveyRewards =>
+      'Sviter · Märken · Veckorapporter · Årsöversikt · Färger och teman · Behåll som det är';
+
+  @override
+  String get surveyRating => 'Hur nöjd är du med Train Libre?';
+
+  @override
+  String get surveyLow => 'Missnöjd';
+
+  @override
+  String get surveyHigh => 'Mycket nöjd';
+
+  @override
+  String get surveyWrite => 'Om du fick ändra en sak, vad skulle det vara?';
+
+  @override
+  String get surveyHint => 'Vad saknas? Vad ska vara kvar?';
+
+  @override
+  String get surveyPrivate => 'Undvik personliga och medicinska uppgifter.';
+
+  @override
+  String get surveyOnce =>
+      'Bara dina svar skickas till PostHog EU med ett slumpmässigt engångs-ID. Ingen profil, träningslogg eller enhetsidentifierare. Användningsanalys förblir avstängd.';
+
+  @override
+  String get surveySend => 'Skicka feedback';
+
+  @override
+  String get surveySendOnce => 'Skicka en gång';
+
+  @override
+  String get surveyDecline => 'Skicka inte feedback';
+
+  @override
+  String get surveySure => 'Är du säker?';
+
+  @override
+  String get surveyHelp => 'Din feedback skulle hjälpa mig mycket.';
+
+  @override
+  String get surveyOnceShort =>
+      'Skickas en gång till PostHog EU. Analys förblir avstängd.';
+
+  @override
+  String get surveySendInstead => 'Nej, skicka feedback';
+
+  @override
+  String get surveyDiscard => 'Kasta dina svar?';
+
+  @override
+  String get surveyConfirm =>
+      'Dina svar skickas med ett engångs-ID utan profil eller träningslogg. Inställningen för användningsanalys ändras inte.';
+
+  @override
+  String get surveyStay => 'Ja, kasta';
+
+  @override
+  String get surveyReassure => 'Fortsätt redigera';
+
+  @override
+  String get surveyThanks => 'Tack för hjälpen!';
+
+  @override
+  String get surveySent =>
+      'Jag har fått din feedback. Jag läser den själv när jag planerar nästa steg för Train Libre.';
+
+  @override
+  String get surveyError =>
+      'Kunde inte bekräfta leveransen. Dina svar finns kvar. Försök igen.';
+
+  @override
+  String get surveyOptional => 'Alla frågor är frivilliga.';
+
+  @override
+  String get surveySkip => 'Hoppa över';
+
+  @override
+  String get surveyEmpty =>
+      'Välj ett svar eller skriv en kommentar för att skicka.';
 }

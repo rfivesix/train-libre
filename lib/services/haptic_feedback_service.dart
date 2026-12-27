@@ -146,3 +146,70 @@ class HapticFeedbackService {
     });
   }
 }
+
+/// Driven by the pixel clock, including the holds between taps. Short,
+/// non-looping envelopes also stop on their own if the app is suspended.
+class GoalCompletionHaptics {
+  bool? _custom;
+  bool _playing = false;
+  Duration _next = Duration.zero;
+  int _beat = 0;
+
+  Future<void> prepare() async {
+    try {
+      _custom =
+          await Vibration.hasCustomVibrationsSupport() &&
+          await Vibration.hasAmplitudeControl();
+    } catch (_) {
+      _custom = false;
+    }
+  }
+
+  void tick(Duration elapsed, double progress) {
+    final feedback = HapticFeedbackService.instance;
+    if (!feedback.isEnabled || progress >= 1) {
+      stop();
+      return;
+    }
+    if (elapsed < _next) return;
+    final strength = progress.clamp(0.0, 1.0);
+    final jitter = const [0, -13, 9, -6, 14, -10, 4][_beat++ % 7];
+    final period = (156 - 90 * strength).round() + jitter;
+    if (_custom == true) {
+      final peak = (105 + 150 * strength).round();
+      final floor = (peak * (.48 + .25 * strength)).round();
+      _next = elapsed + Duration(milliseconds: 2 * period);
+      _playing = true;
+      unawaited(_play(period, peak, floor, strength));
+    } else {
+      _next = elapsed + Duration(milliseconds: period);
+      if (strength < .25) {
+        feedback.lightImpact();
+      } else if (strength < .52) {
+        feedback.chartSelectionFeedback();
+      } else {
+        feedback.strongImpact();
+      }
+    }
+  }
+
+  Future<void> _play(int period, int peak, int floor, double strength) async {
+    final attack = period ~/ 3;
+    try {
+      await Vibration.vibrate(
+        pattern: [attack, period - attack, attack + 12, period - attack + 4],
+        intensities: [peak, floor, (peak * .9).round(), floor],
+        sharpness: .4 + .55 * strength,
+      );
+    } catch (_) {
+      _custom = false;
+      _playing = false;
+    }
+  }
+
+  void stop() {
+    if (!_playing) return;
+    _playing = false;
+    unawaited(Vibration.cancel().catchError((Object _) {}));
+  }
+}

@@ -34,15 +34,26 @@ extension ExercisesQueries on WorkoutLocalDataSource {
     return categories..sort();
   }
 
-  /// Equipment that at least one live exercise actually uses as its primary
-  /// implement, with names in [languageCode].
-  ///
-  /// Restricted to equipment in use so the filter cannot offer a chip that
-  /// selects nothing — the catalog carries 42 pieces, not all of which are the
-  /// load-bearing one anywhere.
+  Future<Map<String, Set<String>>> setupEquipmentFor(Set<String> ids) async {
+    final db = await database;
+    final table = db.exerciseEquipment;
+    final rows =
+        await (db.select(table)..where(
+              (row) => row.exerciseId.isIn(ids) & row.kind.equals('setup'),
+            ))
+            .get();
+    final result = <String, Set<String>>{};
+    for (final row in rows) {
+      (result[row.exerciseId] ??= <String>{}).add(row.equipmentId);
+    }
+    return result;
+  }
+
+  /// Include setup items such as benches when filtering entire routines.
   Future<List<({String id, String name})>> getPrimaryEquipment(
-    String languageCode,
-  ) async {
+    String languageCode, {
+    bool includeSetup = false,
+  }) async {
     final dbInstance = await database;
     final chain = await ExerciseLocaleChain.resolve(dbInstance, languageCode);
 
@@ -59,12 +70,15 @@ extension ExercisesQueries on WorkoutLocalDataSource {
       WHERE EXISTS (
         SELECT 1 FROM exercise_equipment ee
         JOIN exercises e ON e.id = ee.exercise_id
-        WHERE ee.equipment_id = q.id AND ee.kind = 'primary'
+        WHERE ee.equipment_id = q.id AND (ee.kind = 'primary' OR ? = 1)
           AND (e.status IS NULL OR e.status = 'active')
       )
       ORDER BY name ASC
       ''',
-          variables: [drift.Variable.withString(chain.first)],
+          variables: [
+            drift.Variable.withString(chain.first),
+            drift.Variable.withInt(includeSetup ? 1 : 0),
+          ],
           readsFrom: {
             dbInstance.equipment,
             dbInstance.equipmentTranslations,

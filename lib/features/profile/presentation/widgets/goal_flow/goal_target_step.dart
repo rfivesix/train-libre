@@ -97,7 +97,7 @@ class GoalTargetStep extends StatelessWidget {
                     if (baselineDisp != null) ...[
                       const SizedBox(height: 2),
                       Text(
-                        '${baselineDisp.toStringAsFixed(1)} $unitStr (± 1.0 $unitStr)',
+                        '${baselineDisp.toStringAsFixed(1)} $unitStr (± ${unitService.convertDisplayValue(1,UnitDimension.weight).toStringAsFixed(1)} $unitStr)',
                         style: theme.textTheme.bodyMedium?.copyWith(
                           color: theme.colorScheme.primary,
                           fontWeight: FontWeight.bold,
