@@ -1,3 +1,7 @@
+import 'dart:async';
+
+import '../features/body_model_3d/data/animation_repository.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -39,7 +43,9 @@ class ExerciseCatalogManifest {
   final int? minimumExerciseRows;
   final String dbSha256;
 
+  final Map? animations;
   const ExerciseCatalogManifest({
+    this.animations,
     required this.version,
     required this.schemaVersion,
     required this.minAppSchemaVersion,
@@ -250,6 +256,18 @@ class ExerciseCatalogRefreshService {
       }
 
       await prefs.setString(_keyLastRemoteVersion, manifest.version);
+      if (manifest.animations != null &&
+          manifestUri.scheme == 'https' &&
+          !(isSkipRequested?.call() ?? false)) {
+        unawaited(
+          AnimationRepository.instance.refresh(
+            _httpClient,
+            manifestUri,
+            manifest.animations!,
+            skip: isSkipRequested,
+          ),
+        );
+      }
 
       final shouldDownload = isRemoteVersionNewer(
         remoteVersion: manifest.version,
@@ -672,6 +690,7 @@ class ExerciseCatalogRefreshService {
         : null;
 
     return ExerciseCatalogManifest(
+      animations: json["animations"] is Map ? json["animations"] as Map : null,
       version: version,
       schemaVersion: effectiveSchemaVersion,
       minAppSchemaVersion: minAppSchemaVersion,

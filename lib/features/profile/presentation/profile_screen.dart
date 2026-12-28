@@ -11,6 +11,7 @@ import '../domain/models/user_gender.dart';
 import '../../../data/drift_database.dart' as db; // Access to Profile class
 import '../../../generated/app_localizations.dart';
 import '../../settings/presentation/settings_screen.dart';
+import '../../body_model_3d/presentation/body_model_settings_screen.dart';
 import 'my_goals_screen.dart';
 import '../../../services/profile_service.dart';
 import '../../../services/unit_service.dart';
@@ -468,6 +469,26 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     if (_shouldReloadAfterSettings(result) && mounted) {
                       _loadProfileData();
                     }
+                  },
+                ),
+                AppLinkRow(
+                  leading: Icon(
+                    LucideIcons.biceps_flexed,
+                    size: 24,
+                    color: theme.colorScheme.primary,
+                  ),
+                  title: Localizations.localeOf(context).languageCode == 'de'
+                      ? 'Mein Körper'
+                      : 'My Body',
+                  subtitle: Localizations.localeOf(context).languageCode == 'de'
+                      ? '3D-Körpermodell, Muskelmasse, Körperfett & Pose'
+                      : '3D body model, muscle mass, body fat & pose',
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) => const BodyModelSettingsScreen(),
+                      ),
+                    );
                   },
                 ),
                 AppLinkRow(

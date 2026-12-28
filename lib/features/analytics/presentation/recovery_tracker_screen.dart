@@ -1,13 +1,21 @@
+import 'package:flutter_body_highlighter/flutter_body_highlighter.dart';
+
+import '../../exercise_catalog/domain/body_slug_mapper.dart';
+import '../../../widgets/common/dual_body_highlighter.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
 import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_body_highlighter/flutter_body_highlighter.dart';
 
 import '../../../services/experience_level_service.dart';
 import '../../../services/profile_service.dart';
+import '../../body_model_3d/data/body_3d_settings_service.dart';
+import '../../body_model_3d/data/exercise_animation_index.dart';
+import '../../body_model_3d/domain/body_3d_settings.dart';
+import '../../body_model_3d/presentation/widgets/exercise_3d_model_view.dart';
 import '../../workout/data/sources/workout_local_data_source.dart';
 import '../../statistics/domain/analytics_state.dart';
 import '../../statistics/domain/recovery_domain_service.dart';
@@ -21,8 +29,6 @@ import '../../../widgets/common/global_app_bar.dart';
 import '../../../widgets/common/seamless_loading_overlay.dart';
 import '../../../widgets/common/summary_card.dart';
 import '../../../widgets/common/algorithm_info_sheet.dart';
-import '../../exercise_catalog/domain/body_slug_mapper.dart';
-import '../../../widgets/common/dual_body_highlighter.dart';
 
 import 'dart:async';
 
@@ -349,6 +355,16 @@ class _RecoveryTrackerScreenState extends State<RecoveryTrackerScreen> {
     BuildContext context,
     List<RecoveryMusclePayload> muscles,
   ) {
+    final profileGender = context.watch<ProfileService>().gender;
+    final body3dService = context.watch<Body3dSettingsService?>();
+    final body3dSettings = body3dService != null
+        ? body3dService.resolveFor(profileGender)
+        : Body3dSettings(
+            sex: profileGender.name == 'female'
+                ? Body3dSex.female
+                : Body3dSex.male,
+          );
+
     final List<BodyPartHighlightData> highlights = [];
 
     for (final muscle in muscles) {
@@ -366,7 +382,7 @@ class _RecoveryTrackerScreenState extends State<RecoveryTrackerScreen> {
       }
     }
 
-    return DualBodyHighlighter(
+    final fallback = DualBodyHighlighter(
       gender: context.watch<ProfileService>().gender.toBodyGender(),
       frontHighlights: BodySlugMapper.forSide(highlights, BodySide.front),
       backHighlights: BodySlugMapper.forSide(highlights, BodySide.back),
@@ -375,6 +391,33 @@ class _RecoveryTrackerScreenState extends State<RecoveryTrackerScreen> {
         if (data.payload is String) {
           unawaited(_scrollToMuscle(data.payload as String));
         }
+      },
+    );
+    return FutureBuilder<ExerciseAnimationIndex>(
+      future: ExerciseAnimationIndex.load(),
+      builder: (context, snapshot) {
+        final index = snapshot.data;
+        final customColors = <String, List<int>>{};
+        if (index != null) {
+          for (final muscle in muscles) {
+            final color = _stateColor(context, muscle.state);
+            final rgb = <int>[
+              (color.r * 255).round().clamp(0, 255),
+              (color.g * 255).round().clamp(0, 255),
+              (color.b * 255).round().clamp(0, 255),
+            ];
+            for (final id in index.structureIdsForGroup(muscle.muscleGroup)) {
+              customColors[id] = rgb;
+            }
+          }
+        }
+        return Exercise3dModelView(
+          fallback: fallback,
+          settings: body3dSettings,
+          height: 320,
+          showControls: true,
+          customColors: customColors,
+        );
       },
     );
   }

@@ -1,0 +1,30 @@
+name: Offline 3D integration
+on:
+  pull_request:
+    paths:
+      - 'assets/3d/**'
+      - 'lib/features/body_model_3d/**'
+      - 'lib/services/exercise_catalog_refresh_service.dart'
+      - 'script/sync_3d.*'
+      - 'test/features/body_model_3d/**'
+      - '.github/workflows/body-3d.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: ./script/sync_3d.sh --bundle-only
+      - name: Install pinned Flutter
+        run: |
+          sdk="$RUNNER_TEMP/flutter"
+          git init "$sdk"
+          git -C "$sdk" fetch --depth 1 https://github.com/flutter/flutter.git "$(cat tool/fdroid/flutter.version)"
+          git -C "$sdk" checkout --detach FETCH_HEAD
+          echo "$sdk/bin" >> "$GITHUB_PATH"
+      - run: flutter pub get
+      - run: flutter test test/features/body_model_3d test/features/exercise_catalog/exercise_detail_screen_test.dart

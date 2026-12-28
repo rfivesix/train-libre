@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.9.0] - Unreleased
+
+### Added
+- Preparing interactive, offline-first 3D exercise animations and personalized body visualization powered by `human-muscle-rig` and OpenExerciseDB.
+
 ## [1.8.1] - 2026-12-26
 
 ### Added

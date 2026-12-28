@@ -1,0 +1,1281 @@
+{
+  "schema_version": 1,
+  "rig": {
+    "versions": {
+      "api": 2,
+      "motion": 1,
+      "skeleton": 1,
+      "morph": 1,
+      "surface": 1
+    },
+    "fork_commit": "0ca5c02f0473045b25f585571f7c724ef46cbcee",
+    "name": "human-muscle-rig",
+    "upstream_repo": "https://github.com/robin38n/human-muscle-rig",
+    "fork_repo": "https://github.com/rfivesix/human-muscle-rig",
+    "release_tag": "v1.2.0",
+    "upstream_commit": "971cb4c6a417d7db42b3cbc0a333b3f65b25aa2f",
+    "assets_license": "CC-BY-4.0",
+    "attribution": "human-muscle-rig © 2026 Robin Neubauer, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Adapted from BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International (https://dbarchive.biosciencedbc.jp/en/bodyparts3d/).",
+    "default_body": "male",
+    "bodies": {
+      "male": {
+        "skeleton_sha256": "826d98c36da711fac5bd90d74309460c67ffbe505864b0c1ad9fcca12ebed5e4",
+        "joint_count": 118,
+        "structure_count": 328,
+        "glb_meshopt": "human-muscle-rig.meshopt.glb",
+        "metadata": "human-muscle-rig.json",
+        "morphs": "human-muscle-rig.morphs.bin",
+        "morphs_sha256": "87fb47c6d3fdfb8463dd7005ee4eea2e9de41bbce8b3be1ebcc88e48f25071b9",
+        "status": "pinned",
+        "surface": "human-muscle-rig.surface.bin",
+        "surface_sha256": "81d74dbf5efe58346cee4a8169d959a63c01bdbee6a8d716eb3dcea64fd838e0",
+        "glb_meshopt_sha256": "a41891629234240cd418a8c48e0d4a25ba03b93dc39bacaf3af12647ea91faf0",
+        "metadata_sha256": "af8f8c68a553cf2c05461464741ecd70be9febe4d5170eacf2639b27291d2da1"
+      },
+      "female": {
+        "skeleton_sha256": "2d67389a8e1d891e6a21ee38a8f7cd6e30bc1beb876ebd972b1c3d21fef03507",
+        "joint_count": 118,
+        "structure_count": 328,
+        "glb_meshopt": "human-muscle-rig.female.meshopt.glb",
+        "metadata": "human-muscle-rig.female.json",
+        "morphs": "human-muscle-rig.female.morphs.bin",
+        "morphs_sha256": "1376dc5c65edade94f40fe150b28685c5c6ebc3897ed3a2ba786df5f3c4472ae",
+        "status": "pinned",
+        "surface": "human-muscle-rig.female.surface.bin",
+        "surface_sha256": "4dc229cdaa3127b4b1e383d6fed6026ba3c5b51fcafd82fb96d9833dfdcd6a6e",
+        "glb_meshopt_sha256": "db54175e3742b8d50c0d8ea44ea1e00d9238c0c111168eb49b46ba599a72c8c8",
+        "metadata_sha256": "a3244c8206a26d7a765fe76d0bd09f6f327b8ce729aa593df35c1fcf62199309"
+      }
+    },
+    "shared_setups": [
+      "doorway",
+      "pole",
+      "pullup_bar",
+      "rings",
+      "wall"
+    ]
+  },
+  "viewer": {
+    "bundled": false,
+    "entry": null
+  },
+  "pack": {
+    "file": "motions.pack.deflate",
+    "encoding": "deflate-raw",
+    "clip_count": 23,
+    "raw_bytes": 246458,
+    "pack_bytes": 59026,
+    "sha256": "8727c261826181ae28d311bdadca525845f6262649562bb707e93062c0916c9c"
+  },
+  "muscle_map": {
+    "version": 1,
+    "leaves": {
+      "biceps_femoris": [
+        "biceps_femoris_long",
+        "biceps_femoris_short"
+      ],
+      "biceps_long_head": [
+        "biceps_brachii_long"
+      ],
+      "biceps_short_head": [
+        "biceps_brachii_short"
+      ],
+      "brachialis": [
+        "brachialis"
+      ],
+      "brachioradialis": [
+        "brachioradialis"
+      ],
+      "delt_anterior": [
+        "deltoid_anterior"
+      ],
+      "delt_lateral": [
+        "deltoid_lateral"
+      ],
+      "delt_posterior": [
+        "deltoid_posterior"
+      ],
+      "diaphragm": [],
+      "erector_spinae": [
+        "erector_spinae",
+        "deep_spinal_muscles"
+      ],
+      "gastrocnemius": [
+        "gastrocnemius_medial",
+        "gastrocnemius_lateral"
+      ],
+      "gluteus_maximus": [
+        "gluteus_maximus"
+      ],
+      "gluteus_medius": [
+        "gluteus_medius"
+      ],
+      "gluteus_minimus": [
+        "gluteus_minimus"
+      ],
+      "hip_adductors": [
+        "adductor_magnus",
+        "adductor_longus",
+        "adductor_brevis",
+        "gracilis",
+        "pectineus"
+      ],
+      "hip_flexors": [
+        "psoas_major",
+        "iliacus"
+      ],
+      "latissimus_dorsi": [
+        "latissimus_dorsi"
+      ],
+      "neck_extensors": [
+        "splenius",
+        "semispinalis_capitis",
+        "levator_scapulae"
+      ],
+      "neck_flexors": [
+        "sternocleidomastoid",
+        "scalenes",
+        "infrahyoid_muscles",
+        "suprahyoid_muscles"
+      ],
+      "obliques_external": [
+        "external_oblique"
+      ],
+      "obliques_internal": [
+        "internal_oblique"
+      ],
+      "pecs_clavicular": [
+        "pectoralis_major_clavicular"
+      ],
+      "pecs_sternocostal": [
+        "pectoralis_major_sternocostal",
+        "pectoralis_major_abdominal"
+      ],
+      "pectoralis_minor": [
+        "pectoralis_minor"
+      ],
+      "quadratus_lumborum": [
+        "quadratus_lumborum"
+      ],
+      "rectus_abdominis": [
+        "rectus_abdominis"
+      ],
+      "rectus_femoris": [
+        "rectus_femoris"
+      ],
+      "rhomboids": [
+        "rhomboids"
+      ],
+      "rotator_cuff": [
+        "supraspinatus",
+        "infraspinatus",
+        "teres_minor",
+        "subscapularis"
+      ],
+      "semimembranosus": [
+        "semimembranosus"
+      ],
+      "semitendinosus": [
+        "semitendinosus"
+      ],
+      "serratus_anterior": [
+        "serratus_anterior"
+      ],
+      "soleus": [
+        "soleus"
+      ],
+      "teres_major": [
+        "teres_major"
+      ],
+      "tibialis_anterior": [
+        "tibialis_anterior"
+      ],
+      "transversus_abdominis": [
+        "transversus_abdominis"
+      ],
+      "traps_lower": [
+        "trapezius_lower"
+      ],
+      "traps_middle": [
+        "trapezius_middle"
+      ],
+      "traps_upper": [
+        "trapezius_upper"
+      ],
+      "triceps_lateral_head": [
+        "triceps_lateral"
+      ],
+      "triceps_long_head": [
+        "triceps_long"
+      ],
+      "triceps_medial_head": [
+        "triceps_medial"
+      ],
+      "vastus_intermedius": [
+        "vastus_intermedius"
+      ],
+      "vastus_lateralis": [
+        "vastus_lateralis"
+      ],
+      "vastus_medialis": [
+        "vastus_medialis"
+      ],
+      "wrist_extensors": [
+        "extensor_carpi_radialis_longus",
+        "extensor_carpi_radialis_brevis",
+        "extensor_carpi_ulnaris",
+        "extensor_digitorum",
+        "thumb_extensors"
+      ],
+      "wrist_flexors": [
+        "flexor_carpi_radialis",
+        "flexor_carpi_ulnaris",
+        "palmaris_longus",
+        "flexor_digitorum_superficialis",
+        "flexor_digitorum_profundus",
+        "flexor_pollicis_longus"
+      ]
+    }
+  },
+  "exercises": {
+    "1198": {
+      "camera": {
+        "span": 2.6,
+        "targetY": 0.95
+      },
+      "clip_file": "clips/1198-inverted-row.json",
+      "clip_name": "inverted_row",
+      "variant_label": "Straight-body inverted row on low bar",
+      "setup": "low_bar",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "bodyweight",
+        "notes": "Horizontal bodyweight pull."
+      },
+      "source": "human-muscle-rig/motion/bars.json",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "setup_file": "setups/low_bar.json",
+      "roles_overlay": {
+        "source": "hmr_estimate",
+        "confidence": "medium",
+        "drives": {
+          "latissimus_dorsi": 0.6,
+          "rhomboids": 0.67,
+          "trapezius_middle": 0.6,
+          "trapezius_lower": 0.6,
+          "deltoid_posterior": 1.0,
+          "teres_major": 0.77
+        },
+        "assists": {
+          "biceps_brachii_long": 0.41,
+          "biceps_brachii_short": 0.21,
+          "brachialis": 0.3,
+          "brachioradialis": 0.3,
+          "flexor_digitorum_profundus": 0.3,
+          "flexor_digitorum_superficialis": 0.32,
+          "flexor_pollicis_longus": 0.3
+        },
+        "holds": {
+          "gluteus_maximus": 0.17,
+          "erector_spinae": 0.25
+        },
+        "notes": "Upstream inverse-dynamics/static-optimization estimate (ADR 11) from human-muscle-rig."
+      },
+      "female_file": "clips/female-1198-inverted-row.json",
+      "female_sha256": "6f2ecb36370c17f1733186cb4ed2741a3597f08459a5b839753cf308bd787d71",
+      "clip_bytes": 13895,
+      "clip_sha256": "48bb15bb4b88465032aca4fbfc029885cbc7bc86701e9217bad292b9c808332b"
+    },
+    "1245": {
+      "camera": {
+        "span": 3.25,
+        "targetY": 1.25
+      },
+      "clip_file": "clips/1245-front-lever.json",
+      "clip_name": "front_lever",
+      "variant_label": "Strict horizontal front lever hold on bar",
+      "setup": "pullup_bar",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "bodyweight",
+        "notes": "Static isometric hold wrapped as a 2-keyframe looping clip."
+      },
+      "source": "human-muscle-rig/motion/bars.json",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "roles_overlay": {
+        "source": "hmr_estimate",
+        "confidence": "medium",
+        "drives": {
+          "latissimus_dorsi": 0.76,
+          "teres_major": 1.0,
+          "deltoid_posterior": 0.98,
+          "trapezius_lower": 0.6
+        },
+        "assists": {
+          "biceps_brachii_long": 0.3,
+          "biceps_brachii_short": 0.3,
+          "flexor_digitorum_profundus": 0.47,
+          "flexor_digitorum_superficialis": 0.4,
+          "flexor_pollicis_longus": 0.3,
+          "triceps_long": 0.75,
+          "rhomboids": 0.75,
+          "serratus_anterior": 0.6
+        },
+        "holds": {
+          "rectus_abdominis": 0.65,
+          "iliacus": 0.25,
+          "psoas_major": 0.25,
+          "erector_spinae": 0.25,
+          "gluteus_maximus": 0.25
+        },
+        "notes": "Upstream inverse-dynamics/static-optimization estimate (ADR 11) from human-muscle-rig."
+      },
+      "female_file": "clips/female-1245-front-lever.json",
+      "female_sha256": "34bb9202c015f460a9b3d09545f7fe930f559c762162af08fe43d5d2bc48bc30",
+      "clip_bytes": 3085,
+      "clip_sha256": "1080bff33c304c622abc4ad972ba14ff0f4c68591c51850be23bbf6384f92323"
+    },
+    "1252": {
+      "camera": {
+        "span": 3.25,
+        "targetY": 1.25
+      },
+      "clip_file": "clips/1252-front-lever-pull-up.json",
+      "clip_name": "front_lever_pull_up",
+      "variant_label": "Strict front lever pull-up on bar",
+      "setup": "pullup_bar",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "bodyweight",
+        "notes": "Advanced bodyweight pulling clip."
+      },
+      "source": "human-muscle-rig/motion/bars.json",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "roles_overlay": {
+        "source": "hmr_estimate",
+        "confidence": "medium",
+        "drives": {
+          "latissimus_dorsi": 0.6,
+          "teres_major": 1.0,
+          "biceps_brachii_long": 0.52,
+          "biceps_brachii_short": 0.52
+        },
+        "assists": {
+          "deltoid_posterior": 0.75,
+          "rhomboids": 0.75,
+          "trapezius_lower": 0.75,
+          "flexor_digitorum_profundus": 0.3,
+          "flexor_digitorum_superficialis": 0.73,
+          "flexor_pollicis_longus": 0.29
+        },
+        "holds": {
+          "rectus_abdominis": 0.41,
+          "iliacus": 0.25,
+          "psoas_major": 0.22,
+          "erector_spinae": 0.22,
+          "gluteus_maximus": 0.22
+        },
+        "notes": "Upstream inverse-dynamics/static-optimization estimate (ADR 11) from human-muscle-rig."
+      },
+      "female_file": "clips/female-1252-front-lever-pull-up.json",
+      "female_sha256": "ce3a12a9e4d9d1c70ec51f50a4fd2e0fedbc02fe190d68f3570c3055a6739bda",
+      "clip_bytes": 10230,
+      "clip_sha256": "2277213fe1e1a5b3bed57ff8e499fd67f75a5eee5528c13064cf8cbfdb4ce41a"
+    },
+    "1312": {
+      "camera": {
+        "span": 2.35,
+        "targetY": 0.88
+      },
+      "clip_file": "clips/1312-bodyweight-squat-hd.json",
+      "clip_name": "squat",
+      "variant_label": "Full-depth bodyweight squat (arms forward)",
+      "setup": null,
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "bodyweight"
+      },
+      "roles_overlay": {
+        "source": "hmr_estimate",
+        "confidence": "medium",
+        "drives": {
+          "vastus_lateralis": 1.0,
+          "vastus_medialis": 0.74,
+          "vastus_intermedius": 0.6,
+          "gluteus_maximus": 0.83,
+          "adductor_magnus": 0.61
+        },
+        "assists": {
+          "rectus_femoris": 0.56,
+          "adductor_longus": 0.46,
+          "adductor_brevis": 0.35,
+          "gluteus_medius": 0.3,
+          "soleus": 0.36,
+          "gastrocnemius_medial": 0.3,
+          "gastrocnemius_lateral": 0.3
+        },
+        "holds": {
+          "biceps_femoris_long": 0.25,
+          "biceps_femoris_short": 0.25,
+          "semitendinosus": 0.25,
+          "semimembranosus": 0.52,
+          "erector_spinae": 0.65,
+          "deep_spinal_muscles": 0.65,
+          "rectus_abdominis": 0.25,
+          "transversus_abdominis": 0.25,
+          "tibialis_anterior": 0.25,
+          "deltoid_anterior": 0.38,
+          "serratus_anterior": 0.32,
+          "trapezius_upper": 0.39
+        },
+        "notes": "Upstream estimate (ADR 11). Arm/shoulder holds reflect outstretched counterbalance arms in this clip, not general squat targets."
+      },
+      "source": "human-muscle-rig v1.2.0 example clip",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "notes": "Check stance width, heel contact, hip crease depth, and camera angle.",
+      "female_file": "clips/female-1312-bodyweight-squat-hd.json",
+      "female_sha256": "ce9c5c2b15ac8a1d2a51ca68e77e29deab3a2e8d214ac6b9caf604713664e7c8",
+      "clip_bytes": 7520,
+      "clip_sha256": "b2aa467b958ec0635bc71d2f20aeec13530e60de0545a34288a39df61ce185fb"
+    },
+    "1314": {
+      "camera": {
+        "span": 2.35,
+        "targetY": 0.88
+      },
+      "clip_file": "clips/1314-jumping-jack.json",
+      "clip_name": "jumping_jack",
+      "variant_label": "Standard bodyweight jumping jack",
+      "setup": null,
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "bodyweight",
+        "notes": "Cardio/plyometric bodyweight cycle."
+      },
+      "source": "human-muscle-rig v1.2.0 example clip",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "roles_overlay": {
+        "source": "hmr_estimate",
+        "confidence": "medium",
+        "drives": {
+          "deltoid_lateral": 0.71,
+          "gluteus_medius": 0.6,
+          "rectus_femoris": 0.6,
+          "vastus_lateralis": 0.6,
+          "vastus_medialis": 0.6,
+          "vastus_intermedius": 0.6,
+          "gastrocnemius_medial": 0.62,
+          "gastrocnemius_lateral": 0.6,
+          "soleus": 1.0
+        },
+        "assists": {
+          "latissimus_dorsi": 0.3,
+          "pectoralis_major_clavicular": 0.3,
+          "pectoralis_major_sternocostal": 0.3,
+          "pectoralis_major_abdominal": 0.3,
+          "teres_major": 0.36,
+          "trapezius_upper": 0.75,
+          "deltoid_anterior": 0.3,
+          "supraspinatus": 0.48,
+          "gluteus_maximus": 0.3,
+          "gluteus_minimus": 0.3,
+          "tensor_fasciae_latae": 0.3,
+          "adductor_longus": 0.3,
+          "adductor_brevis": 0.3,
+          "adductor_magnus": 0.3,
+          "gracilis": 0.3
+        },
+        "holds": {
+          "rectus_abdominis": 0.25,
+          "external_oblique": 0.25,
+          "erector_spinae": 0.27
+        },
+        "notes": "Upstream inverse-dynamics/static-optimization estimate (ADR 11) from human-muscle-rig."
+      },
+      "female_file": "clips/female-1314-jumping-jack.json",
+      "female_sha256": "efcaadfb7d1bd03f333f79003a524c1cd36e845ffe4be028d0b55bf8f3b3a375",
+      "clip_bytes": 40081,
+      "clip_sha256": "fbe621c291cce834c698245960a31d3b735afbbc109477e88d5b368bf798afed"
+    },
+    "152": {
+      "camera": {
+        "span": 3.25,
+        "targetY": 1.25
+      },
+      "clip_file": "clips/152-chin-up.json",
+      "clip_name": "chin_up",
+      "variant_label": "Supinated shoulder-width chin-up",
+      "setup": "pullup_bar",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "bodyweight",
+        "notes": "Unweighted reference clip."
+      },
+      "roles_overlay": {
+        "source": "hmr_estimate",
+        "confidence": "medium",
+        "drives": {
+          "latissimus_dorsi": 1.0,
+          "biceps_brachii_long": 0.6,
+          "biceps_brachii_short": 0.6,
+          "brachialis": 0.93,
+          "pectoralis_major_sternocostal": 0.66
+        },
+        "assists": {
+          "pectoralis_major_abdominal": 0.53,
+          "trapezius_lower": 0.3,
+          "rhomboids": 0.44,
+          "teres_major": 0.61,
+          "flexor_digitorum_profundus": 0.75,
+          "flexor_digitorum_superficialis": 0.75,
+          "flexor_pollicis_longus": 0.3
+        },
+        "holds": {
+          "rectus_abdominis": 0.54,
+          "gluteus_maximus": 0.23
+        },
+        "notes": "Upstream estimate (ADR 11). Biceps intensity (0.60) is known to read conservatively relative to brachialis (0.93) and sternocostal pec (0.66); catalog primary/secondary remains unchanged."
+      },
+      "source": "human-muscle-rig v1.2.0 example clip",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "notes": "Base clip chin_up (5.5 s); check supinated grip contact and elbow path beside pull-up (#475).",
+      "female_file": "clips/female-152-chin-up.json",
+      "female_sha256": "5d754269da10230dcf345866bd5dacfd746d81db71293a4df96393070bead7df",
+      "clip_bytes": 15271,
+      "clip_sha256": "f720b416f957f261f0b45424cb4d8eaf03b83fbf9095d6ee58abb8c806eac085"
+    },
+    "1551": {
+      "camera": {
+        "span": 2.35,
+        "targetY": 0.88
+      },
+      "clip_file": "clips/1551-push-up.json",
+      "clip_name": "push_up",
+      "variant_label": "Standard floor push-up",
+      "setup": null,
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "bodyweight"
+      },
+      "roles_overlay": {
+        "source": "hmr_estimate",
+        "confidence": "medium",
+        "drives": {
+          "pectoralis_major_sternocostal": 0.84,
+          "pectoralis_major_clavicular": 0.6,
+          "triceps_long": 0.6,
+          "triceps_lateral": 0.9,
+          "triceps_medial": 0.86,
+          "deltoid_anterior": 1.0
+        },
+        "assists": {
+          "pectoralis_major_abdominal": 0.6,
+          "serratus_anterior": 0.73,
+          "pectoralis_minor": 0.3
+        },
+        "holds": {
+          "rectus_abdominis": 0.52,
+          "external_oblique": 0.45,
+          "internal_oblique": 0.25,
+          "transversus_abdominis": 0.25,
+          "gluteus_maximus": 0.25,
+          "erector_spinae": 0.25
+        },
+        "notes": "Upstream estimate (ADR 11). Deltoid anterior peaks at 1.0 relative to pec sternocostal (0.84); verify visually alongside catalog primary/secondary."
+      },
+      "source": "human-muscle-rig v1.2.0 example clip",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "notes": "Check wrist contact, trunk alignment, and shoulder tracking at bottom position.",
+      "female_file": "clips/female-1551-push-up.json",
+      "female_sha256": "3d1607bbec9c257b3fdc55df8fb562d8b7c26b6348693e6b1a8dc99d0e858b11",
+      "clip_bytes": 5892,
+      "clip_sha256": "c42fe48fa79ba2c62b22e6d3087504786316ae17fe5b18b9b2418bb92e0cfb06"
+    },
+    "167": {
+      "camera": {
+        "span": 2.35,
+        "targetY": 0.88
+      },
+      "clip_file": "clips/167-crunch.json",
+      "clip_name": "crunch",
+      "variant_label": "Floor crunch (knees bent)",
+      "setup": null,
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "bodyweight",
+        "notes": "Unweighted reference clip."
+      },
+      "source": "human-muscle-rig v1.2.0 example clip",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "roles_overlay": {
+        "source": "hmr_estimate",
+        "confidence": "medium",
+        "drives": {
+          "rectus_abdominis": 1.0
+        },
+        "assists": {
+          "external_oblique": 0.31,
+          "internal_oblique": 0.54
+        },
+        "holds": {
+          "transversus_abdominis": 0.25,
+          "sternocleidomastoid": 0.65
+        },
+        "notes": "Upstream inverse-dynamics/static-optimization estimate (ADR 11) from human-muscle-rig."
+      },
+      "female_file": "clips/female-167-crunch.json",
+      "female_sha256": "d32fb5050f94918cc6927e8ca7c717e160cfedb138e9de0119e1e84a3502acdc",
+      "clip_bytes": 7450,
+      "clip_sha256": "e42a8fb55eda9246632116959e136b9d4dd40e819bad37a95b86c9aae1369d0c"
+    },
+    "1742": {
+      "camera": {
+        "span": 3.25,
+        "targetY": 1.25
+      },
+      "clip_file": "clips/1742-back-lever.json",
+      "clip_name": "back_lever",
+      "variant_label": "Strict horizontal back lever hold on bar",
+      "setup": "pullup_bar",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "bodyweight",
+        "notes": "Static isometric hold wrapped as a 2-keyframe looping clip."
+      },
+      "source": "human-muscle-rig/motion/bars.json",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "roles_overlay": {
+        "source": "hmr_estimate",
+        "confidence": "medium",
+        "drives": {
+          "latissimus_dorsi": 0.6,
+          "teres_major": 0.6,
+          "deltoid_anterior": 1.0,
+          "pectoralis_major_sternocostal": 0.71,
+          "trapezius_lower": 0.6,
+          "serratus_anterior": 0.71
+        },
+        "assists": {
+          "pectoralis_major_abdominal": 0.48,
+          "biceps_brachii_long": 0.3,
+          "biceps_brachii_short": 0.36,
+          "flexor_digitorum_profundus": 0.33,
+          "flexor_digitorum_superficialis": 0.3,
+          "flexor_pollicis_longus": 0.3
+        },
+        "holds": {
+          "erector_spinae": 0.27,
+          "gluteus_maximus": 0.25,
+          "rectus_abdominis": 0.25
+        },
+        "notes": "Upstream inverse-dynamics/static-optimization estimate (ADR 11) from human-muscle-rig."
+      },
+      "female_file": "clips/female-1742-back-lever.json",
+      "female_sha256": "aa3603e1c7b92e25423c30f99635280d9552c0a300e8a7c474a92cecfcd8712e",
+      "clip_bytes": 3022,
+      "clip_sha256": "9004f47722ecedcdc1961f175abf2fe043e9cce61163739737f9387d367c0bae"
+    },
+    "1846": {
+      "camera": {
+        "span": 2.35,
+        "targetY": 0.88
+      },
+      "clip_file": "clips/1846-side-split.json",
+      "clip_name": "side_split",
+      "variant_label": "Isometric side/middle split stretch hold",
+      "setup": null,
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "bodyweight",
+        "notes": "Static isometric hold wrapped as a 2-keyframe looping clip."
+      },
+      "source": "human-muscle-rig v1.2.0 example pose",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-1846-side-split.json",
+      "female_sha256": "08589066f6a2fcb6338c8950c2d31a0c12d3d5c3eb185a90a0a481770f48b5d4",
+      "clip_bytes": 1681,
+      "clip_sha256": "0aa62d0080af675a3483557e915ef559204a842de28c9665bdb2e9be1dcaf354"
+    },
+    "1869": {
+      "camera": {
+        "span": 2.35,
+        "targetY": 0.88
+      },
+      "clip_file": "clips/1869-lying-figure-four-stretch.json",
+      "clip_name": "figure_four_stretch",
+      "variant_label": "Supine figure-four glute/hip stretch",
+      "setup": null,
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "bodyweight",
+        "notes": "Unloaded mobility stretch."
+      },
+      "source": "human-muscle-rig/motion/stretches.json",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "roles_overlay": {
+        "source": "hmr_estimate",
+        "confidence": "medium",
+        "notes": "Upstream inverse-dynamics/static-optimization estimate (ADR 11) from human-muscle-rig."
+      },
+      "female_file": "clips/female-1869-lying-figure-four-stretch.json",
+      "female_sha256": "6b443fe1ccbcb9481a389e8cfd31e75cfb7b41e2fe2f5a3725b28078e14fdec9",
+      "clip_bytes": 10421,
+      "clip_sha256": "60a5c9706ba65b7418604eb0bccec5b26a0350fcbe2c6c01cae8857a48b6e0cb"
+    },
+    "1938": {
+      "camera": {
+        "span": 2.35,
+        "targetY": 0.88
+      },
+      "clip_file": "clips/1938-cat-cow-stretch.json",
+      "clip_name": "cat_cow",
+      "variant_label": "Quadruped cat-cow spinal mobility cycle",
+      "setup": null,
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "bodyweight",
+        "notes": "Unloaded mobility cycle."
+      },
+      "source": "human-muscle-rig/motion/stretches.json",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "roles_overlay": {
+        "source": "hmr_estimate",
+        "confidence": "medium",
+        "drives": {
+          "erector_spinae": 0.6,
+          "rectus_abdominis": 1.0
+        },
+        "assists": {
+          "latissimus_dorsi": 0.3,
+          "gluteus_maximus": 0.3
+        },
+        "notes": "Upstream inverse-dynamics/static-optimization estimate (ADR 11) from human-muscle-rig."
+      },
+      "female_file": "clips/female-1938-cat-cow-stretch.json",
+      "female_sha256": "eb1b1ef010460829606c978af126f8fd22673b236768ba11925064462377b7c4",
+      "clip_bytes": 17735,
+      "clip_sha256": "dd9b8ecc13f7d3cd9f3a71a9bee6e0f89e8e55b8151a1bde151a4be3bdee35d6"
+    },
+    "194": {
+      "camera": {
+        "span": 2.6,
+        "targetY": 0.95
+      },
+      "clip_file": "clips/194-dips.json",
+      "clip_name": "dip",
+      "variant_label": "Parallel dip-bar dip",
+      "setup": "dip_bars",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "bodyweight",
+        "notes": "Unweighted reference clip; weighted dip-belt variant planned separately."
+      },
+      "source": "human-muscle-rig/motion/bars.json",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "setup_file": "setups/dip_bars.json",
+      "roles_overlay": {
+        "source": "hmr_estimate",
+        "confidence": "medium",
+        "drives": {
+          "triceps_long": 0.6,
+          "triceps_lateral": 0.6,
+          "triceps_medial": 0.6,
+          "pectoralis_major_sternocostal": 0.94,
+          "pectoralis_major_abdominal": 0.72,
+          "deltoid_anterior": 1.0
+        },
+        "assists": {
+          "pectoralis_major_clavicular": 0.38,
+          "latissimus_dorsi": 0.71,
+          "serratus_anterior": 0.52,
+          "trapezius_lower": 0.4
+        },
+        "holds": {
+          "rectus_abdominis": 0.24,
+          "external_oblique": 0.24,
+          "internal_oblique": 0.24,
+          "transversus_abdominis": 0.24
+        },
+        "notes": "Upstream inverse-dynamics/static-optimization estimate (ADR 11) from human-muscle-rig."
+      },
+      "female_file": "clips/female-194-dips.json",
+      "female_sha256": "6a9b6e48c3986c503fcda873931dd9452509993d433c6f656dd605d9e7d74503",
+      "clip_bytes": 19525,
+      "clip_sha256": "61796cfb55f800e1283b700c6877d1f81e156cefc258e84deb3276fd054a83d3"
+    },
+    "2525": {
+      "camera": {
+        "span": 2.85,
+        "targetY": 1.05
+      },
+      "clip_file": "clips/2525-couch-stretch.json",
+      "clip_name": "couch_stretch",
+      "variant_label": "Wall-assisted couch hip flexor stretch",
+      "setup": "wall",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "bodyweight",
+        "notes": "Unloaded static/dynamic stretch."
+      },
+      "source": "human-muscle-rig/motion/stretches.json",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "roles_overlay": {
+        "source": "hmr_estimate",
+        "confidence": "medium",
+        "notes": "Upstream inverse-dynamics/static-optimization estimate (ADR 11) from human-muscle-rig."
+      },
+      "female_file": "clips/female-2525-couch-stretch.json",
+      "female_sha256": "50a16601d3988e4038517c69166588a79c7dd07adb3075ade4ac6a0f1ee6a264",
+      "clip_bytes": 10111,
+      "clip_sha256": "053c26787315e4739280bf82f4fd0ab1f6070bf4200e2e1e6ceb969b2e8a7ecb"
+    },
+    "2527": {
+      "camera": {
+        "span": 2.35,
+        "targetY": 0.88
+      },
+      "clip_file": "clips/2527-front-split.json",
+      "clip_name": "front_split",
+      "variant_label": "Isometric front split stretch hold",
+      "setup": null,
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "bodyweight",
+        "notes": "Static isometric hold wrapped as a 2-keyframe looping clip."
+      },
+      "source": "human-muscle-rig v1.2.0 example pose",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-2527-front-split.json",
+      "female_sha256": "df986c66d6cf5e3bd45e2383ab075cb9443ccd3fe45b4eff91a3f64c9a07423a",
+      "clip_bytes": 2278,
+      "clip_sha256": "439a63816b977eca1215941e621fd24f3de75e6d50b29d0183c4275f50f7c8ba"
+    },
+    "265": {
+      "camera": {
+        "span": 2.35,
+        "targetY": 0.88
+      },
+      "clip_file": "clips/265-glute-bridge.json",
+      "clip_name": "glute_bridge",
+      "variant_label": "Isometric supine glute bridge hold",
+      "setup": null,
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "bodyweight",
+        "notes": "Static isometric hold wrapped as a 2-keyframe looping clip."
+      },
+      "source": "human-muscle-rig v1.2.0 example pose",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-265-glute-bridge.json",
+      "female_sha256": "d07960b938af1310d319b4320a194b3a9a5e1669c2994694e66e7e27119fb3d2",
+      "clip_bytes": 1528,
+      "clip_sha256": "511cbfdab09f3ac0c6eb9eb6a3833a11650db06be46e8cab34783153c345e998"
+    },
+    "282": {
+      "camera": {
+        "span": 2.35,
+        "targetY": 0.88
+      },
+      "clip_file": "clips/282-wall-handstand-push-up.json",
+      "clip_name": "wall_handstand_push_up",
+      "variant_label": "Chest-to-wall handstand push-up",
+      "setup": "wall_in_front",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "bodyweight",
+        "notes": "Bodyweight vertical press against wall."
+      },
+      "source": "human-muscle-rig/motion/handstand.json",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "setup_file": "setups/wall_in_front.json",
+      "roles_overlay": {
+        "source": "hmr_estimate",
+        "confidence": "medium",
+        "drives": {
+          "deltoid_anterior": 0.65,
+          "deltoid_lateral": 0.96,
+          "triceps_long": 0.6,
+          "triceps_lateral": 1.0,
+          "triceps_medial": 0.95
+        },
+        "assists": {
+          "trapezius_upper": 0.75,
+          "trapezius_middle": 0.3,
+          "trapezius_lower": 0.3,
+          "serratus_anterior": 0.67,
+          "pectoralis_major_clavicular": 0.3,
+          "rectus_abdominis": 0.28,
+          "transversus_abdominis": 0.28,
+          "gluteus_maximus": 0.28
+        },
+        "holds": {
+          "supraspinatus": 0.35,
+          "infraspinatus": 0.25,
+          "subscapularis": 0.25,
+          "teres_minor": 0.23,
+          "flexor_carpi_radialis": 0.62,
+          "flexor_carpi_ulnaris": 0.65,
+          "extensor_carpi_radialis_longus": 0.25,
+          "extensor_carpi_radialis_brevis": 0.25,
+          "extensor_carpi_ulnaris": 0.25,
+          "flexor_digitorum_superficialis": 0.65,
+          "extensor_digitorum": 0.25
+        },
+        "notes": "Upstream inverse-dynamics/static-optimization estimate (ADR 11) from human-muscle-rig."
+      },
+      "female_file": "clips/female-282-wall-handstand-push-up.json",
+      "female_sha256": "a13a67ab38799af09343beca45b2eb895e59f3455c8d52ede74c11723f028f22",
+      "clip_bytes": 8611,
+      "clip_sha256": "76e2df298ae80cc532cf62a9ed25e13f522a1f969828e63389a65756ea5f2dcb"
+    },
+    "283": {
+      "camera": {
+        "span": 3.25,
+        "targetY": 1.25
+      },
+      "clip_file": "clips/283-hanging-leg-raise.json",
+      "clip_name": "hanging_leg_raise",
+      "variant_label": "Strict hanging straight-leg raise",
+      "setup": "pullup_bar",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "bodyweight",
+        "notes": "Bodyweight core flexion hanging from bar."
+      },
+      "source": "human-muscle-rig/motion/bars.json",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "roles_overlay": {
+        "source": "hmr_estimate",
+        "confidence": "medium",
+        "drives": {
+          "rectus_abdominis": 1.0,
+          "external_oblique": 0.6,
+          "internal_oblique": 0.6,
+          "iliacus": 0.6,
+          "psoas_major": 0.6,
+          "rectus_femoris": 0.73,
+          "tensor_fasciae_latae": 0.6
+        },
+        "holds": {
+          "latissimus_dorsi": 0.65,
+          "flexor_digitorum_profundus": 0.65,
+          "flexor_digitorum_superficialis": 0.65,
+          "flexor_pollicis_longus": 0.25
+        },
+        "notes": "Upstream inverse-dynamics/static-optimization estimate (ADR 11) from human-muscle-rig."
+      },
+      "female_file": "clips/female-283-hanging-leg-raise.json",
+      "female_sha256": "eec64df2b4e6ff5c4d2c7b5720f255fcc8b0875080a36c72bf3dd3004eb954ab",
+      "clip_bytes": 11191,
+      "clip_sha256": "9f18bdb86a450f2b25c46ca4d061d2e7db9f3d33e3f5b4c62a1fee793ba5e358"
+    },
+    "423": {
+      "camera": {
+        "span": 3.25,
+        "targetY": 1.25
+      },
+      "clip_file": "clips/423-muscle-up.json",
+      "clip_name": "muscle_up",
+      "variant_label": "Strict bar muscle-up",
+      "setup": "pullup_bar",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "bodyweight",
+        "notes": "Full pull-over-transition-dip cycle."
+      },
+      "source": "human-muscle-rig/motion/bars.json",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "roles_overlay": {
+        "source": "hmr_estimate",
+        "confidence": "medium",
+        "drives": {
+          "latissimus_dorsi": 0.85,
+          "biceps_brachii_long": 0.6,
+          "biceps_brachii_short": 0.6,
+          "brachialis": 0.6,
+          "pectoralis_major_sternocostal": 0.6,
+          "pectoralis_major_abdominal": 0.6,
+          "triceps_long": 0.6,
+          "triceps_lateral": 1.0,
+          "triceps_medial": 0.95,
+          "deltoid_anterior": 0.6
+        },
+        "assists": {
+          "pectoralis_major_clavicular": 0.3,
+          "trapezius_lower": 0.3,
+          "trapezius_middle": 0.3,
+          "serratus_anterior": 0.37,
+          "rhomboids": 0.62,
+          "brachioradialis": 0.35,
+          "flexor_digitorum_profundus": 0.75,
+          "flexor_digitorum_superficialis": 0.74,
+          "flexor_pollicis_longus": 0.3
+        },
+        "holds": {
+          "rectus_abdominis": 0.44
+        },
+        "notes": "Upstream inverse-dynamics/static-optimization estimate (ADR 11) from human-muscle-rig."
+      },
+      "female_file": "clips/female-423-muscle-up.json",
+      "female_sha256": "dc62547775edce9bbea5eba6df65a8aaa1dc18a698771ce470fc7e3b096d8735",
+      "clip_bytes": 30776,
+      "clip_sha256": "a4b429cac332d86c22c9b1d390a1e07bf2ac1a6a0a7f7a8ea63ecefc3a8789cc"
+    },
+    "454": {
+      "camera": {
+        "span": 2.35,
+        "targetY": 0.88
+      },
+      "clip_file": "clips/454-pike-push-up.json",
+      "clip_name": "pike_push_up",
+      "variant_label": "Floor pike push-up",
+      "setup": null,
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "bodyweight",
+        "notes": "Bodyweight overhead press variation."
+      },
+      "source": "human-muscle-rig v1.2.0 example clip",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "roles_overlay": {
+        "source": "hmr_estimate",
+        "confidence": "medium",
+        "drives": {
+          "deltoid_anterior": 0.74,
+          "deltoid_lateral": 1.0,
+          "triceps_long": 0.6,
+          "triceps_lateral": 0.86,
+          "triceps_medial": 0.82
+        },
+        "assists": {
+          "serratus_anterior": 0.75,
+          "pectoralis_major_clavicular": 0.49,
+          "trapezius_lower": 0.3,
+          "trapezius_upper": 0.75
+        },
+        "holds": {
+          "rectus_abdominis": 0.25,
+          "supraspinatus": 0.25,
+          "infraspinatus": 0.25,
+          "teres_minor": 0.25,
+          "subscapularis": 0.25,
+          "flexor_carpi_radialis": 0.25,
+          "flexor_carpi_ulnaris": 0.38
+        },
+        "notes": "Upstream inverse-dynamics/static-optimization estimate (ADR 11) from human-muscle-rig."
+      },
+      "female_file": "clips/female-454-pike-push-up.json",
+      "female_sha256": "f321eea121f2d442ae419e13f766b427e412fb79c06b7f06e7fd6788f2441dbd",
+      "clip_bytes": 7836,
+      "clip_sha256": "e3af4efdae898cff2d0f3b2ac9b5099f081596f2a46084e7d9c86fc1dee6cb49"
+    },
+    "458": {
+      "camera": {
+        "span": 2.35,
+        "targetY": 0.88
+      },
+      "clip_file": "clips/458-plank.json",
+      "clip_name": "plank",
+      "variant_label": "Standard high/straight-arm plank hold",
+      "setup": null,
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "bodyweight",
+        "notes": "Static isometric hold wrapped as a 2-keyframe looping clip."
+      },
+      "source": "human-muscle-rig v1.2.0 example pose",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-458-plank.json",
+      "female_sha256": "1e9e5b12d84bf51ce1e6299182dc95d436f68fa26481eb3eefe094ea6e3183b4",
+      "clip_bytes": 1264,
+      "clip_sha256": "e5df804f0cc56f15626c459b3a77aca2c8ef15a4af53243dacbaee91befd2d11"
+    },
+    "475": {
+      "camera": {
+        "span": 3.25,
+        "targetY": 1.25
+      },
+      "clip_file": "clips/475-pull-up.json",
+      "clip_name": "pull_up",
+      "variant_label": "Pronated medium-width pull-up to chin over bar",
+      "setup": "pullup_bar",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "bodyweight",
+        "notes": "Unweighted reference clip; weighted dip-belt variant planned separately."
+      },
+      "roles_overlay": {
+        "source": "hmr_estimate",
+        "confidence": "medium",
+        "drives": {
+          "latissimus_dorsi": 1.0,
+          "teres_major": 0.6,
+          "biceps_brachii_long": 0.6,
+          "biceps_brachii_short": 0.6,
+          "brachialis": 0.66,
+          "brachioradialis": 0.6,
+          "trapezius_lower": 0.48,
+          "trapezius_middle": 0.6,
+          "rhomboids": 0.6
+        },
+        "assists": {
+          "infraspinatus": 0.3,
+          "deltoid_posterior": 0.67,
+          "flexor_digitorum_profundus": 0.75,
+          "flexor_digitorum_superficialis": 0.68,
+          "flexor_pollicis_longus": 0.3,
+          "pectoralis_major_sternocostal": 0.58,
+          "pectoralis_major_abdominal": 0.47
+        },
+        "holds": {
+          "rectus_abdominis": 0.47,
+          "gluteus_maximus": 0.21
+        },
+        "notes": "Upstream inverse-dynamics/static-optimization estimate (ADR 11). Note pectoralis_major adduction/extension contribution near deadhang and known scapular/biceps model caveats."
+      },
+      "source": "human-muscle-rig/motion/bars.json",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "notes": "Compare grip width, hand contact, scapular elevation/depression, and ROM directly beside chin-up (#152).",
+      "female_file": "clips/female-475-pull-up.json",
+      "female_sha256": "8fe7cfacb93ef78932a2710890b84d833f666ff4d12cbb2030659407b65f2df9",
+      "clip_bytes": 16268,
+      "clip_sha256": "ade8930883b6a631056e42fecb822c80d97652a03d2c67599eeb3cb58900b145"
+    },
+    "718": {
+      "camera": {
+        "span": 2.85,
+        "targetY": 1.05
+      },
+      "clip_file": "clips/718-wall-sit.json",
+      "clip_name": "wall_sit",
+      "variant_label": "Isometric 90-degree wall sit hold",
+      "setup": "wall",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "bodyweight",
+        "notes": "Static isometric hold wrapped as a 2-keyframe looping clip."
+      },
+      "source": "human-muscle-rig v1.2.0 example pose",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-718-wall-sit.json",
+      "female_sha256": "505c0f6fbaf273b4398a36e780fc962ce87380b23d43d875a18afa40d666de52",
+      "clip_bytes": 787,
+      "clip_sha256": "edd2b17decef046124e4a51673e7794b5ccb0ff8a06bdc2ca83b5c1474d46e1a"
+    }
+  }
+}

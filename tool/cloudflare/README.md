@@ -56,13 +56,26 @@ SecurityHeaders.com evaluates **HTTP response headers** returned directly by the
 | **Set static** | `Cross-Origin-Opener-Policy` | `same-origin` |
 | **Set static** | `Cross-Origin-Resource-Policy` | `same-origin` |
 
-5. Click **Deploy**.
+5. Deploy the global rule. Then create a **Response Header Transform Rule** named **Flutter demo** after it. Use this custom filter:
+
+   ```text
+   (http.host in {"trainlibre.com" "www.trainlibre.com"} and (http.request.uri.path eq "/demo" or starts_with(http.request.uri.path, "/demo/")))
+   ```
+
+6. Use **Set static** for both headers below. Replace existing values, never append. Keep this rule last so a global policy cannot block the iframe or WebAssembly.
+
+| Header | Value |
+| :--- | :--- |
+| `X-Frame-Options` | `SAMEORIGIN` |
+| `Content-Security-Policy` | `default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests;` |
+
+7. Check the final response with `curl -sS -D - -o /dev/null 'https://trainlibre.com/demo/?lang=en&theme=dark&frame=ios'`. Confirm exactly one value per header as above, then open [the launcher](https://trainlibre.com/?demo=1). The homepage should still send `DENY` and `frame-ancestors 'none'`. GitHub Pages does not apply `docs/_headers`.
 
 ---
 
 ## 3. Alternative Option: Deploy via Cloudflare Worker
 
-If you prefer deploying a worker:
+The worker implements both policies. Disable overlapping response header transforms when switching to the worker.
 1. Ensure `npx wrangler` is logged in (`npx wrangler login`).
 2. Run:
    ```bash

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Rigged 3D muscle model of the human body · human-muscle-rig</title>
+    <meta
+      name="description"
+      content="See how muscles and bones move: highlight any muscle, play poses and moves, bend the joints. Male and female. Free GLB and USDZ files for your own app."
+    />
+    <link rel="canonical" href="https://robin38n.github.io/human-muscle-rig/" />
+    <meta name="google-site-verification" content="v3SNQ44dms99Va5Otnmd9o_0Fz6JJY55fmKlKEWK5d0" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Cpath d='M27 5 5 27' stroke='%239aa1ab' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M24 8C25 16 18 25 8 24 7 14 16 7 24 8Z' fill='%23d63026'/%3E%3C/svg%3E"
+    />
+    <!-- what a link to the page shows in a chat or a post; the picture needs an absolute address -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="human-muscle-rig" />
+    <meta property="og:url" content="https://robin38n.github.io/human-muscle-rig/" />
+    <meta property="og:title" content="Rigged 3D muscle model of the human body" />
+    <meta
+      property="og:description"
+      content="Highlight any muscle, play moves, bend the joints. Male and female. Free GLB and USDZ."
+    />
+    <meta property="og:image" content="https://robin38n.github.io/human-muscle-rig/social-preview.jpg" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta
+      property="og:image:alt"
+      content="The model in six views: its muscles, the back highlighted, a planche, a handstand, a forward fold and x-ray"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <noscript>
+      <style>#boot .wait{display:none}#boot .intro{display:block!important}</style>
+    </noscript>
+    <script>
+      // The theme chosen last time (src/look.ts), set before the first paint so the page never flashes.
+      (function () {
+        var choice = null;
+        try {
+          choice = localStorage.getItem("hmr.theme");
+        } catch (e) {}
+        var dark = choice === "dark" || (choice !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      })();
+      // The files of the first picture (src/state.svelte.ts, Viewer.load), asked for with the page and handed to the script
+      // (src/ahead.ts), which would ask for each once it has the one before. A wait of more than a second shows how far it
+      // is (src/ui/progress.ts).
+      (function () {
+        var query = new URLSearchParams(location.search);
+        var body = query.get("body");
+        var head = null;
+        try {
+          body = body || localStorage.getItem("hmr.body");
+          head = localStorage.getItem("hmr.head");
+        } catch (e) {}
+        var name = "human-muscle-rig" + (body === "female" ? ".female" : "");
+        var files = ["bodies.json", name + ".json"];
+        if (!query.has("glb")) files.push(name + ".meshopt.glb");
+        if (head !== "plain") files.push(name + ".face.meshopt.glb");
+        window.ahead = {};
+        files.forEach(function (file) {
+          var answer = fetch("./model/" + file);
+          answer.catch(function () {}); // whoever loads it hears of it
+          window.ahead["./model/" + file] = answer;
+        });
+        setTimeout(function () {
+          document.documentElement.classList.add("waits");
+        }, 1000 - performance.now());
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-CiofvEfY.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-zFs2rf3I.css">
+  </head>
+  <body>
+    <div id="skip"></div>
+    <main>
+      <canvas id="view" tabindex="0" role="application" aria-describedby="stage-help"></canvas>
+      <!-- the stage's key help and its live region for changes of view (Stage.svelte fills them) -->
+      <p id="stage-help"></p>
+      <p id="stage-status" role="status"></p>
+      <div id="boot">
+        <div class="wait">
+          <p id="wait">Loading the figure…</p>
+          <div
+            class="load-track"
+            role="progressbar"
+            aria-labelledby="wait"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <div class="load-fill"><div class="load-ribs"></div></div>
+          </div>
+        </div>
+        <!-- in place of the figure where there is no JavaScript or no WebGL, as for a search engine's reader -->
+        <div class="intro">
+          <h1>human-muscle-rig</h1>
+          <p>
+            A free, rigged 3D model of the human body, male and female, with separate muscles, bones and tendons. This
+            page shows it: highlight a muscle, play poses and moves, bend the joints. It needs JavaScript and WebGL.
+          </p>
+          <p>
+            <a href="https://github.com/robin38n/human-muscle-rig#readme">Pictures and documentation</a> ·
+            <a href="https://github.com/robin38n/human-muscle-rig/releases/latest">Download as GLB and USDZ</a>
+          </p>
+        </div>
+      </div>
+    </main>
+    <div id="app"></div>
+  </body>
+</html>

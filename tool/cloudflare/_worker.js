@@ -15,14 +15,18 @@ export default {
     // 1. Strict-Transport-Security (HSTS) - 1 year, includes subdomains, preload
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
 
-    // 2. Content-Security-Policy (CSP) - Clean policy without 'unsafe-inline' in script-src
+    // The launcher embeds Flutter from the same origin. CanvasKit and SQLite need WASM.
+    const path = new URL(request.url).pathname;
+    const isDemo = path === "/demo" || path.startsWith("/demo/");
     headers.set(
       "Content-Security-Policy",
-      "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' data: https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests;"
+      isDemo
+        ? "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests;"
+        : "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' data: https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests;"
     );
 
     // 3. X-Frame-Options (Clickjacking defense)
-    headers.set("X-Frame-Options", "DENY");
+    headers.set("X-Frame-Options", isDemo ? "SAMEORIGIN" : "DENY");
 
     // 4. X-Content-Type-Options (MIME-sniffing defense)
     headers.set("X-Content-Type-Options", "nosniff");

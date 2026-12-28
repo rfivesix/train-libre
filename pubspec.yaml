@@ -2,7 +2,7 @@ name: train_libre
 description: "Train Libre is a modern, privacy-first fitness and nutrition
   tracking app. Offline-first, no cloud dependency, built with Flutter."
 publish_to: "none"
-version: 1.8.1+1008021
+version: 1.9.0+1009000
 environment:
   sdk: ">=3.14.0 <4.0.0"
   flutter: ">=3.50.0"
@@ -73,6 +73,7 @@ dependencies:
     git:
       url: https://github.com/rfivesix/flutter_body_highlighter
       ref: main
+  webview_flutter: ^4.10.0
   liquid_glass_widgets: ^1.29.0
   flutter_lucide: ^1.91.0 # 1.38 renamed LucideIcons.history to rotate_ccw_clock
   icloud_storage: ^2.2.0
@@ -121,6 +122,16 @@ flutter:
     - assets/privacy/
     - assets/legal/
     - assets/sounds/
+    - assets/3d/
+    - assets/3d/assets/
+    - assets/3d/model/
+    - assets/3d/library/
+    - assets/3d/library/bars/
+    - assets/3d/library/female/
+    - assets/3d/library/handstand/
+    - assets/3d/library/stretches/
+    - assets/3d/animations/
+    - assets/3d/animations/clips/
     - documentation/features/
     - documentation/user_guide/
     - documentation/developer/

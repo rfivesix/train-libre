@@ -1,12 +1,18 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_body_highlighter/flutter_body_highlighter.dart';
+
+import '../../../../widgets/common/dual_body_highlighter.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../generated/app_localizations.dart';
 import '../../../../services/experience_level_service.dart';
 import '../../../../services/profile_service.dart';
 import '../../../../util/design_constants.dart';
-import '../../../../widgets/common/dual_body_highlighter.dart';
+import '../../../body_model_3d/data/body_3d_settings_service.dart';
+import '../../../body_model_3d/data/exercise_animation_index.dart';
+import '../../../body_model_3d/domain/body_3d_settings.dart';
+import '../../../body_model_3d/presentation/widgets/exercise_3d_model_view.dart';
 import '../../domain/body_slug_mapper.dart';
 import '../../domain/models/exercise.dart';
 import '../../domain/muscle_vocabulary.dart';
@@ -74,6 +80,21 @@ class ExerciseMuscleBodyView extends StatelessWidget {
     );
     final backHighlights = BodySlugMapper.forSide(allHighlights, BodySide.back);
 
+    final profileGender = context.watch<ProfileService>().gender;
+    final fallback = DualBodyHighlighter(
+      gender: profileGender.toBodyGender(),
+      frontHighlights: frontHighlights,
+      backHighlights: backHighlights,
+    );
+    final body3dService = context.watch<Body3dSettingsService?>();
+    final body3dSettings = body3dService != null
+        ? body3dService.resolveFor(profileGender)
+        : Body3dSettings(
+            sex: profileGender.name == 'female'
+                ? Body3dSex.female
+                : Body3dSex.male,
+          );
+
     // The names are coarsened, the highlights above are not: a beginner reads
     // "shoulders" while the body map still paints the single head that works.
     final coarse = context
@@ -98,11 +119,44 @@ class ExerciseMuscleBodyView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // ── Body diagrams ──────────────────────────────────────────────
-        DualBodyHighlighter(
-          gender: context.watch<ProfileService>().gender.toBodyGender(),
-          frontHighlights: frontHighlights,
-          backHighlights: backHighlights,
+        // ── Interactive 3D body (looping clip or static pose) ──────────
+        FutureBuilder<ExerciseAnimationIndex>(
+          future: ExerciseAnimationIndex.load(),
+          builder: (context, snapshot) {
+            final index = snapshot.data;
+            if (index == null) {
+              return Exercise3dModelView(
+                fallback: fallback,
+                settings: body3dSettings,
+                height: 320,
+                showControls: true,
+              );
+            }
+            final clip = index.clipForExercise(
+              uuid: exercise.uuid,
+              source: exercise.source,
+              body: body3dSettings.sex.id,
+            );
+            final primaryIds = index.structureIdsForMuscleIds(primaryLabels);
+            final secondaryIds = index
+                .structureIdsForMuscleIds(secondaryLabels)
+                .where((id) => !primaryIds.contains(id))
+                .toList(growable: false);
+            return Exercise3dModelView(
+              fallback: fallback,
+              settings: body3dSettings,
+              height: 320,
+              showControls: true,
+              motionUrl: clip?.motionUrl(body3dSettings.sex.id),
+              clipName: clip?.clipName,
+              targetSpanMeters: clip?.span,
+              targetY: clip?.targetY,
+              roles: {
+                if (primaryIds.isNotEmpty) 'drives': primaryIds,
+                if (secondaryIds.isNotEmpty) 'assists': secondaryIds,
+              },
+            );
+          },
         ),
         if (showExerciseTitle)
           Padding(
