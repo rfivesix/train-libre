@@ -62,10 +62,10 @@
   "pack": {
     "file": "motions.pack.deflate",
     "encoding": "deflate-raw",
-    "clip_count": 58,
-    "raw_bytes": 654063,
-    "pack_bytes": 118276,
-    "sha256": "d37f64d701a3593c9b7390ef3733f2e41a6d3e0cbe1247380ddc0ef23e92685f"
+    "clip_count": 59,
+    "raw_bytes": 665404,
+    "pack_bytes": 119398,
+    "sha256": "428ffa54532024e72ffca1616e4c0c14c1e2245f60c02a220922a3c5fc4573ef"
   },
   "muscle_map": {
     "version": 1,
@@ -238,6 +238,57 @@
     }
   },
   "exercises": {
+    "1012": {
+      "camera": {
+        "span": 2.35,
+        "targetY": 0.92
+      },
+      "clip_file": "clips/1012-alternating-bicep-curls.json",
+      "clip_name": "alternating_bicep_curl",
+      "variant_label": "Standing alternating dumbbell bicep curl with active supination",
+      "setup": "dumbbells_pair",
+      "setup_file": "setups/dumbbells_pair.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "gravity_external",
+        "attachment": "hands",
+        "reference_mass_kg": 20,
+        "notes": "Pair of 10 kg dumbbells, alternating bilateral with supination."
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "high",
+        "drives": {
+          "biceps_brachii_long": 1.0,
+          "biceps_brachii_short": 0.96,
+          "brachialis": 0.82,
+          "brachioradialis": 0.64
+        },
+        "assists": {
+          "flexor_carpi_radialis": 0.4,
+          "deltoid_anterior": 0.34
+        },
+        "holds": {
+          "flexor_digitorum_superficialis": 0.55,
+          "flexor_digitorum_profundus": 0.55,
+          "flexor_pollicis_longus": 0.32,
+          "rectus_abdominis": 0.24,
+          "erector_spinae": 0.26
+        },
+        "notes": "Standing alternating dumbbell bicep curl with neutral start and active supination into peak contraction."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-1012-alternating-bicep-curls.json",
+      "female_sha256": "8baa29e9b67bc8b36b8d80f4cfd06c2084a7a5d940ff04d317ace2562fc4a2af",
+      "clip_bytes": 11341,
+      "clip_sha256": "902aa7e5276a80911a6f8925a384f8a3bfffc24414b9347f2213ee40a5c03d6f"
+    },
     "1088": {
       "camera": {
         "span": 2.45,
