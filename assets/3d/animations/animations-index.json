@@ -62,10 +62,10 @@
   "pack": {
     "file": "motions.pack.deflate",
     "encoding": "deflate-raw",
-    "clip_count": 54,
-    "raw_bytes": 622564,
-    "pack_bytes": 113379,
-    "sha256": "b1d0b2f010dfd52c75fba4f6ab0cc7c8a4b38c44f7f55469cba8411c0385ab90"
+    "clip_count": 57,
+    "raw_bytes": 643070,
+    "pack_bytes": 116697,
+    "sha256": "0a9b28f2d6b3a4f9b9656a387005a37d0b6eff38b1d85c128487776b23b6da03"
   },
   "muscle_map": {
     "version": 1,
@@ -1543,6 +1543,71 @@
       "clip_bytes": 3022,
       "clip_sha256": "9004f47722ecedcdc1961f175abf2fe043e9cce61163739737f9387d367c0bae"
     },
+    "1801": {
+      "camera": {
+        "span": 2.95,
+        "targetY": 0.92
+      },
+      "clip_file": "clips/1801-barbell-full-squat.json",
+      "clip_name": "barbell_full_squat",
+      "variant_label": "Conventional barbell deadlift from floor (45 cm IPF bumper plates)",
+      "setup": "barbell_deadlift",
+      "setup_file": "setups/barbell_deadlift.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "gravity_external",
+        "attachment": "olympic_barbell",
+        "reference_mass_kg": 120,
+        "notes": "20 kg olympic barbell loaded with 45 cm IPF bumper plates resting on floor."
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "gluteus_maximus": 1,
+          "biceps_femoris_long": 0.88,
+          "semitendinosus": 0.84,
+          "semimembranosus": 0.84,
+          "erector_spinae": 0.92,
+          "deep_spinal_muscles": 0.86,
+          "adductor_magnus": 0.72
+        },
+        "assists": {
+          "vastus_lateralis": 0.62,
+          "vastus_medialis": 0.58,
+          "vastus_intermedius": 0.54,
+          "rectus_femoris": 0.46,
+          "biceps_femoris_short": 0.42,
+          "latissimus_dorsi": 0.56,
+          "trapezius_upper": 0.62,
+          "trapezius_middle": 0.52,
+          "rhomboids": 0.46
+        },
+        "holds": {
+          "flexor_digitorum_profundus": 0.78,
+          "flexor_digitorum_superficialis": 0.74,
+          "flexor_pollicis_longus": 0.45,
+          "rectus_abdominis": 0.5,
+          "external_oblique": 0.44,
+          "transversus_abdominis": 0.42,
+          "quadratus_lumborum": 0.45,
+          "soleus": 0.32
+        },
+        "notes": "Biomechanically authored gym equipment showcase clip; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "notes": "Deep Ass-to-Grass Barbell Full Squat (hips well below knees, CoM over midfoot)",
+      "female_file": "clips/female-1801-barbell-full-squat.json",
+      "female_sha256": "b125f81d5d128a12a30c936e336ea7e540ad7e53f6bbacf3f7cbd24dde4a4dc8",
+      "clip_bytes": 6831,
+      "clip_sha256": "6370fe8d05db08374cd329492c62806410b9ed953a7357d1d60a3d53154e330d"
+    },
     "184": {
       "camera": {
         "span": 2.95,
@@ -2646,6 +2711,71 @@
       "clip_bytes": 9603,
       "clip_sha256": "a607f0552463ee178ce93e84821d7e27615163652bc9a29788222403b27e0248"
     },
+    "615": {
+      "camera": {
+        "span": 2.95,
+        "targetY": 0.92
+      },
+      "clip_file": "clips/615-squats.json",
+      "clip_name": "barbell_back_squat",
+      "variant_label": "Conventional barbell deadlift from floor (45 cm IPF bumper plates)",
+      "setup": "barbell_deadlift",
+      "setup_file": "setups/barbell_deadlift.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "gravity_external",
+        "attachment": "olympic_barbell",
+        "reference_mass_kg": 120,
+        "notes": "20 kg olympic barbell loaded with 45 cm IPF bumper plates resting on floor."
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "gluteus_maximus": 1,
+          "biceps_femoris_long": 0.88,
+          "semitendinosus": 0.84,
+          "semimembranosus": 0.84,
+          "erector_spinae": 0.92,
+          "deep_spinal_muscles": 0.86,
+          "adductor_magnus": 0.72
+        },
+        "assists": {
+          "vastus_lateralis": 0.62,
+          "vastus_medialis": 0.58,
+          "vastus_intermedius": 0.54,
+          "rectus_femoris": 0.46,
+          "biceps_femoris_short": 0.42,
+          "latissimus_dorsi": 0.56,
+          "trapezius_upper": 0.62,
+          "trapezius_middle": 0.52,
+          "rhomboids": 0.46
+        },
+        "holds": {
+          "flexor_digitorum_profundus": 0.78,
+          "flexor_digitorum_superficialis": 0.74,
+          "flexor_pollicis_longus": 0.45,
+          "rectus_abdominis": 0.5,
+          "external_oblique": 0.44,
+          "transversus_abdominis": 0.42,
+          "quadratus_lumborum": 0.45,
+          "soleus": 0.32
+        },
+        "notes": "Biomechanically authored gym equipment showcase clip; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "notes": "Standard High-Bar Barbell Back Squat (parallel / slightly below parallel, vertical bar path & CoM over midfoot)",
+      "female_file": "clips/female-615-squats.json",
+      "female_sha256": "0c1cb1c13b81546fca5dc2435858d47bca692fce1260b1abd9295f53da2d1882",
+      "clip_bytes": 6837,
+      "clip_sha256": "281a9f9fedb0146952c384a2f80152ddd49aae6109475357b06a8564c4509667"
+    },
     "627": {
       "camera": {
         "span": 2.95,
@@ -2890,6 +3020,71 @@
       "female_sha256": "e95a28ed516fdee3198aacdc637433176010531da14943421f12bee52bc1d4c5",
       "clip_bytes": 16166,
       "clip_sha256": "ba454789ec25d60a38978e63f0416811e1f4aaa6a4bec1f7bc936832893a3ad1"
+    },
+    "x-192262dfff01": {
+      "camera": {
+        "span": 2.95,
+        "targetY": 0.92
+      },
+      "clip_file": "clips/x-192262dfff01-barbell-pause-squat.json",
+      "clip_name": "barbell_pause_squat",
+      "variant_label": "Conventional barbell deadlift from floor (45 cm IPF bumper plates)",
+      "setup": "barbell_deadlift",
+      "setup_file": "setups/barbell_deadlift.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "gravity_external",
+        "attachment": "olympic_barbell",
+        "reference_mass_kg": 120,
+        "notes": "20 kg olympic barbell loaded with 45 cm IPF bumper plates resting on floor."
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "gluteus_maximus": 1,
+          "biceps_femoris_long": 0.88,
+          "semitendinosus": 0.84,
+          "semimembranosus": 0.84,
+          "erector_spinae": 0.92,
+          "deep_spinal_muscles": 0.86,
+          "adductor_magnus": 0.72
+        },
+        "assists": {
+          "vastus_lateralis": 0.62,
+          "vastus_medialis": 0.58,
+          "vastus_intermedius": 0.54,
+          "rectus_femoris": 0.46,
+          "biceps_femoris_short": 0.42,
+          "latissimus_dorsi": 0.56,
+          "trapezius_upper": 0.62,
+          "trapezius_middle": 0.52,
+          "rhomboids": 0.46
+        },
+        "holds": {
+          "flexor_digitorum_profundus": 0.78,
+          "flexor_digitorum_superficialis": 0.74,
+          "flexor_pollicis_longus": 0.45,
+          "rectus_abdominis": 0.5,
+          "external_oblique": 0.44,
+          "transversus_abdominis": 0.42,
+          "quadratus_lumborum": 0.45,
+          "soleus": 0.32
+        },
+        "notes": "Biomechanically authored gym equipment showcase clip; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "notes": "Barbell Pause Squat with 1.8s isometric hold at the bottom before driving up",
+      "female_file": "clips/female-x-192262dfff01-barbell-pause-squat.json",
+      "female_sha256": "6bb61c597ece925b385318aa6b3107115aa24e2daa894e45c1b946abc89ea490",
+      "clip_bytes": 6838,
+      "clip_sha256": "d63e8e661e9a14a47a940eaa82d1668e4975666974c626dd79e7960d237aa706"
     },
     "x-4340f96ca6e7": {
       "camera": {
