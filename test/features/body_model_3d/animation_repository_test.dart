@@ -51,6 +51,9 @@ void main() {
       {
         'versions': {'api': 3},
       },
+      {
+        'versions': {...AnimationPack.versions, 'motion': 1},
+      },
       {'schema_version': 2},
     ]) {
       expect(

@@ -3,12 +3,12 @@
   "rig": {
     "versions": {
       "api": 2,
-      "motion": 1,
+      "motion": 2,
       "skeleton": 1,
       "morph": 1,
       "surface": 1
     },
-    "fork_commit": "0ca5c02f0473045b25f585571f7c724ef46cbcee",
+    "fork_commit": "9eb228737b77832330d79922ef1b1761b75d6853",
     "name": "human-muscle-rig",
     "upstream_repo": "https://github.com/robin38n/human-muscle-rig",
     "fork_repo": "https://github.com/rfivesix/human-muscle-rig",
@@ -62,10 +62,10 @@
   "pack": {
     "file": "motions.pack.deflate",
     "encoding": "deflate-raw",
-    "clip_count": 23,
-    "raw_bytes": 246458,
-    "pack_bytes": 59026,
-    "sha256": "8727c261826181ae28d311bdadca525845f6262649562bb707e93062c0916c9c"
+    "clip_count": 30,
+    "raw_bytes": 328077,
+    "pack_bytes": 74011,
+    "sha256": "a9740a39869d9e28b20e921d11dcb08e6194cd1b0d8860b003b83bdcdc8a7580"
   },
   "muscle_map": {
     "version": 1,
@@ -626,6 +626,58 @@
       "clip_bytes": 5892,
       "clip_sha256": "c42fe48fa79ba2c62b22e6d3087504786316ae17fe5b18b9b2418bb92e0cfb06"
     },
+    "1567": {
+      "camera": {
+        "span": 2.35,
+        "targetY": 0.92
+      },
+      "clip_file": "clips/1567-alternating-dumbbell-hammer-curl.json",
+      "clip_name": "alternating_hammer_curl",
+      "variant_label": "Standing alternating dumbbell hammer curl (neutral grip)",
+      "setup": "dumbbells_pair",
+      "setup_file": "setups/dumbbells_pair.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "gravity_external",
+        "attachment": "hands",
+        "reference_mass_kg": 20,
+        "notes": "Pair of 10 kg dumbbells, alternating bilateral."
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "brachioradialis": 1.0,
+          "brachialis": 0.92,
+          "biceps_brachii_long": 0.74,
+          "biceps_brachii_short": 0.68
+        },
+        "assists": {
+          "flexor_carpi_radialis": 0.42,
+          "extensor_carpi_radialis_longus": 0.46,
+          "deltoid_anterior": 0.3
+        },
+        "holds": {
+          "flexor_digitorum_superficialis": 0.55,
+          "flexor_digitorum_profundus": 0.55,
+          "flexor_pollicis_longus": 0.32,
+          "rectus_abdominis": 0.24,
+          "erector_spinae": 0.26
+        },
+        "notes": "Biomechanically authored gym equipment showcase clip; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-1567-alternating-dumbbell-hammer-curl.json",
+      "female_sha256": "7a4f137fb98f19e66e51e110224d8257105f9c72fa2fdfe3222cebf72fd43c5f",
+      "clip_bytes": 12065,
+      "clip_sha256": "364cb5d4c767f2266d9845a3d9d0138be1f1df25eb743a7b87ebf29b4009ecce"
+    },
     "167": {
       "camera": {
         "span": 2.35,
@@ -719,6 +771,70 @@
       "female_sha256": "aa3603e1c7b92e25423c30f99635280d9552c0a300e8a7c474a92cecfcd8712e",
       "clip_bytes": 3022,
       "clip_sha256": "9004f47722ecedcdc1961f175abf2fe043e9cce61163739737f9387d367c0bae"
+    },
+    "184": {
+      "camera": {
+        "span": 2.95,
+        "targetY": 0.78
+      },
+      "clip_file": "clips/184-deadlifts.json",
+      "clip_name": "conventional_deadlift",
+      "variant_label": "Conventional barbell deadlift from floor (45 cm IPF bumper plates)",
+      "setup": "barbell_deadlift",
+      "setup_file": "setups/barbell_deadlift.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "gravity_external",
+        "attachment": "olympic_barbell",
+        "reference_mass_kg": 120,
+        "notes": "20 kg olympic barbell loaded with 45 cm IPF bumper plates resting on floor."
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "gluteus_maximus": 1.0,
+          "biceps_femoris_long": 0.88,
+          "semitendinosus": 0.84,
+          "semimembranosus": 0.84,
+          "erector_spinae": 0.92,
+          "deep_spinal_muscles": 0.86,
+          "adductor_magnus": 0.72
+        },
+        "assists": {
+          "vastus_lateralis": 0.62,
+          "vastus_medialis": 0.58,
+          "vastus_intermedius": 0.54,
+          "rectus_femoris": 0.46,
+          "biceps_femoris_short": 0.42,
+          "latissimus_dorsi": 0.56,
+          "trapezius_upper": 0.62,
+          "trapezius_middle": 0.52,
+          "rhomboids": 0.46
+        },
+        "holds": {
+          "flexor_digitorum_profundus": 0.78,
+          "flexor_digitorum_superficialis": 0.74,
+          "flexor_pollicis_longus": 0.45,
+          "rectus_abdominis": 0.5,
+          "external_oblique": 0.44,
+          "transversus_abdominis": 0.42,
+          "quadratus_lumborum": 0.45,
+          "soleus": 0.32
+        },
+        "notes": "Biomechanically authored gym equipment showcase clip; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-184-deadlifts.json",
+      "female_sha256": "00d6771a8f7998a4c3580472120f2b7fccf70284f27ac5a84e899d0ba4f940d1",
+      "clip_bytes": 9609,
+      "clip_sha256": "271b3f0caa0a7f8a896043337e79d9605181bdfe75fdef0cd3ebb7db708fec26"
     },
     "1846": {
       "camera": {
@@ -867,6 +983,59 @@
       "female_sha256": "6a9b6e48c3986c503fcda873931dd9452509993d433c6f656dd605d9e7d74503",
       "clip_bytes": 19525,
       "clip_sha256": "61796cfb55f800e1283b700c6877d1f81e156cefc258e84deb3276fd054a83d3"
+    },
+    "237": {
+      "camera": {
+        "span": 3.95,
+        "targetY": 1.08
+      },
+      "clip_file": "clips/237-fly-with-cable.json",
+      "clip_name": "cable_fly",
+      "variant_label": "Standing dual-tower cable chest fly (butterfly, mid-pulley)",
+      "setup": "dual_cable_crossover",
+      "setup_file": "setups/dual_cable_crossover.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "cable",
+        "attachment": "dual_d_handles",
+        "reference_mass_kg": 20,
+        "notes": "Dual cable crossover towers at chest height with two independent stacks."
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "pectoralis_major_sternocostal": 1.0,
+          "pectoralis_major_clavicular": 0.82,
+          "pectoralis_major_abdominal": 0.76
+        },
+        "assists": {
+          "deltoid_anterior": 0.56,
+          "biceps_brachii_short": 0.42,
+          "serratus_anterior": 0.45,
+          "pectoralis_minor": 0.36
+        },
+        "holds": {
+          "rectus_abdominis": 0.38,
+          "external_oblique": 0.34,
+          "internal_oblique": 0.28,
+          "flexor_digitorum_superficialis": 0.4,
+          "flexor_digitorum_profundus": 0.4,
+          "gluteus_maximus": 0.24
+        },
+        "notes": "Biomechanically authored gym equipment showcase clip; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-237-fly-with-cable.json",
+      "female_sha256": "13a93f9c9dbf4b0e1801b8fc3d360250257f38b050e9fb4fcf00eabbc91a0e79",
+      "clip_bytes": 17393,
+      "clip_sha256": "248fd58a4da4a9089f44d6cecda6de8eeea515b5e0bb92490789cd2e2d27488a"
     },
     "2525": {
       "camera": {
@@ -1250,6 +1419,221 @@
       "female_sha256": "8fe7cfacb93ef78932a2710890b84d833f666ff4d12cbb2030659407b65f2df9",
       "clip_bytes": 16268,
       "clip_sha256": "ade8930883b6a631056e42fecb822c80d97652a03d2c67599eeb3cb58900b145"
+    },
+    "537": {
+      "camera": {
+        "span": 2.65,
+        "targetY": 0.82
+      },
+      "clip_file": "clips/537-incline-bench-press-dumbbell.json",
+      "clip_name": "incline_dumbbell_bench_press",
+      "variant_label": "Incline dumbbell bench press on 35 deg adjustable bench",
+      "setup": "incline_bench_db",
+      "setup_file": "setups/incline_bench_db.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "gravity_external",
+        "attachment": "hands",
+        "reference_mass_kg": 36,
+        "notes": "Pair of 18 kg dumbbells on 35 deg incline bench."
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "pectoralis_major_clavicular": 1.0,
+          "pectoralis_major_sternocostal": 0.76,
+          "deltoid_anterior": 0.8,
+          "triceps_lateral": 0.72,
+          "triceps_medial": 0.68,
+          "triceps_long": 0.6
+        },
+        "assists": {
+          "serratus_anterior": 0.46,
+          "pectoralis_minor": 0.34,
+          "biceps_brachii_short": 0.28
+        },
+        "holds": {
+          "supraspinatus": 0.3,
+          "infraspinatus": 0.3,
+          "subscapularis": 0.32,
+          "flexor_digitorum_superficialis": 0.38,
+          "flexor_digitorum_profundus": 0.38,
+          "rectus_abdominis": 0.24
+        },
+        "notes": "Biomechanically authored gym equipment showcase clip; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-537-incline-bench-press-dumbbell.json",
+      "female_sha256": "0169db3bbb6baa30795e80ddb185f25a06b8e18dbc91548d122d5a5e8c0343fb",
+      "clip_bytes": 9524,
+      "clip_sha256": "c0138949f14f561fd5f741b0edf4e9f9164107dc90f1b75cefd89df19e3dec8a"
+    },
+    "538": {
+      "camera": {
+        "span": 3.15,
+        "targetY": 0.85
+      },
+      "clip_file": "clips/538-incline-bench-press-barbell.json",
+      "clip_name": "incline_barbell_bench_press",
+      "variant_label": "Incline barbell bench press on 35 deg bench with rack",
+      "setup": "incline_bench_bb",
+      "setup_file": "setups/incline_bench_bb.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "gravity_external",
+        "attachment": "olympic_barbell",
+        "reference_mass_kg": 80,
+        "notes": "20 kg olympic barbell loaded with 20 kg + 10 kg plates per side."
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "pectoralis_major_clavicular": 1.0,
+          "pectoralis_major_sternocostal": 0.78,
+          "deltoid_anterior": 0.82,
+          "triceps_lateral": 0.76,
+          "triceps_medial": 0.72,
+          "triceps_long": 0.62
+        },
+        "assists": {
+          "serratus_anterior": 0.44,
+          "pectoralis_minor": 0.32,
+          "pectoralis_major_abdominal": 0.35
+        },
+        "holds": {
+          "infraspinatus": 0.28,
+          "subscapularis": 0.3,
+          "flexor_digitorum_superficialis": 0.4,
+          "flexor_digitorum_profundus": 0.4,
+          "rectus_abdominis": 0.25
+        },
+        "notes": "Biomechanically authored gym equipment showcase clip; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-538-incline-bench-press-barbell.json",
+      "female_sha256": "f3270364c9790f2ac74ac9fe0a94b4de15d6838741605b2311f4509cdb4cfc08",
+      "clip_bytes": 11369,
+      "clip_sha256": "7b3ddf1d6e1ea11287a247bf506af7206793f504afb1c16ab2c2884ec71a00ad"
+    },
+    "567": {
+      "camera": {
+        "span": 2.65,
+        "targetY": 0.92
+      },
+      "clip_file": "clips/567-shoulder-press-dumbbells.json",
+      "clip_name": "dumbbell_shoulder_press",
+      "variant_label": "Seated dumbbell shoulder press on upright bench (82 deg)",
+      "setup": "upright_bench_db",
+      "setup_file": "setups/upright_bench_db.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "gravity_external",
+        "attachment": "hands",
+        "reference_mass_kg": 24,
+        "notes": "Pair of 12 kg dumbbells."
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "deltoid_anterior": 1.0,
+          "deltoid_lateral": 0.85,
+          "triceps_lateral": 0.78,
+          "triceps_medial": 0.74,
+          "triceps_long": 0.65
+        },
+        "assists": {
+          "pectoralis_major_clavicular": 0.48,
+          "trapezius_upper": 0.55,
+          "serratus_anterior": 0.52,
+          "supraspinatus": 0.45
+        },
+        "holds": {
+          "rectus_abdominis": 0.3,
+          "erector_spinae": 0.32,
+          "infraspinatus": 0.28,
+          "subscapularis": 0.28,
+          "flexor_digitorum_superficialis": 0.35,
+          "flexor_digitorum_profundus": 0.35
+        },
+        "notes": "Biomechanically authored gym equipment showcase clip; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-567-shoulder-press-dumbbells.json",
+      "female_sha256": "d4f640500e7404250d8771936bd08a836adab06061b81282ce8a814eec3d03dd",
+      "clip_bytes": 9365,
+      "clip_sha256": "c9597afe4d77e3dc806bfdb3aee0deb4c56f786182a6d8a59af4db3a25b4e760"
+    },
+    "660": {
+      "camera": {
+        "span": 3.05,
+        "targetY": 1.05
+      },
+      "clip_file": "clips/660-triceps-extensions-on-cable-with-bar.json",
+      "clip_name": "cable_tricep_pushdown_bar",
+      "variant_label": "Standing cable straight-bar triceps pushdown (high pulley)",
+      "setup": "cable_tower_high_bar",
+      "setup_file": "setups/cable_tower_high_bar.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "cable",
+        "attachment": "straight_bar",
+        "reference_mass_kg": 25,
+        "notes": "High pulley vertical cable tension with sliding stack."
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "triceps_lateral": 1.0,
+          "triceps_medial": 0.92,
+          "triceps_long": 0.8
+        },
+        "assists": {
+          "flexor_carpi_ulnaris": 0.38,
+          "flexor_carpi_radialis": 0.35,
+          "deltoid_posterior": 0.28,
+          "latissimus_dorsi": 0.3
+        },
+        "holds": {
+          "rectus_abdominis": 0.34,
+          "external_oblique": 0.28,
+          "flexor_digitorum_superficialis": 0.4,
+          "flexor_digitorum_profundus": 0.4
+        },
+        "notes": "Biomechanically authored gym equipment showcase clip; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-660-triceps-extensions-on-cable-with-bar.json",
+      "female_sha256": "a294b352d0b58787a44078b1c2b63f0f63e2bb32a85d1a2ef63f5eb00eaa38d0",
+      "clip_bytes": 12294,
+      "clip_sha256": "480fc55e2ca0dbe73e7eef1f32ba9fe1d16e41bca4312fc0cc7e4a8ccd04548f"
     },
     "718": {
       "camera": {

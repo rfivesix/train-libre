@@ -18,7 +18,7 @@ class AnimationPack {
   static const limit = 32 * 1024 * 1024;
   static const versions = {
     'api': 2,
-    'motion': 1,
+    'motion': 2,
     'skeleton': 1,
     'morph': 1,
     'surface': 1,

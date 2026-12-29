@@ -128,6 +128,9 @@ flutter:
     - assets/3d/library/
     - assets/3d/library/bars/
     - assets/3d/library/female/
+    - assets/3d/library/female/bars/
+    - assets/3d/library/female/handstand/
+    - assets/3d/library/female/stretches/
     - assets/3d/library/handstand/
     - assets/3d/library/stretches/
     - assets/3d/animations/
