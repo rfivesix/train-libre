@@ -67,6 +67,26 @@ class Body3dSettingsService extends ChangeNotifier {
                   (morphMap['hips'] as num?)?.toDouble() ?? defaultMorphs.hips,
             ).clamped();
 
+      final equipmentMap = map['equipment'] as Map<String, dynamic>?;
+      final equipmentFormat = Body3dDumbbellFormat.fromId(
+        equipmentMap?['dumbbellFormat'] as String?,
+      );
+      final equipment = equipmentMap == null
+          ? const Body3dEquipmentSettings()
+          : Body3dEquipmentSettings(
+              barbellPlates:
+                  (equipmentMap['barbellPlates'] as num?)?.round() ?? 2,
+              dumbbellFormat: equipmentFormat,
+              dumbbellDiameterCm:
+                  (equipmentMap['dumbbellDiameterCm'] as num?)?.toDouble() ??
+                  equipmentFormat.defaultDiameterCm,
+              dumbbellLengthCm:
+                  (equipmentMap['dumbbellLengthCm'] as num?)?.toDouble() ??
+                  equipmentFormat.defaultLengthCm,
+              cableStackPlates:
+                  (equipmentMap['cableStackPlates'] as num?)?.round() ?? 6,
+            ).clamped();
+
       _settings = Body3dSettings(
         sex: sex,
         sexOverridden: sexOverridden,
@@ -80,6 +100,7 @@ class Body3dSettingsService extends ChangeNotifier {
         skinOpacity: (map['skinOpacity'] as num?)?.toDouble() ?? 1.0,
         xrayOpacity: (map['xrayOpacity'] as num?)?.toDouble() ?? 0.22,
         staticPose: Body3dStaticPose.fromId(map['staticPose'] as String?),
+        equipment: equipment,
       );
     } catch (_) {
       _settings = Body3dSettings(
@@ -154,6 +175,53 @@ class Body3dSettingsService extends ChangeNotifier {
     await update(_settings.copyWith(staticPose: pose));
   }
 
+  Future<void> setEquipment(Body3dEquipmentSettings equipment) async {
+    await update(_settings.copyWith(equipment: equipment));
+  }
+
+  Future<void> setBarbellPlates(int plates) async {
+    await setEquipment(_settings.equipment.copyWith(barbellPlates: plates));
+  }
+
+  Future<void> setDumbbellFormat(Body3dDumbbellFormat format) async {
+    if (format == Body3dDumbbellFormat.custom) {
+      await setEquipment(
+        _settings.equipment.copyWith(
+          dumbbellFormat: Body3dDumbbellFormat.custom,
+          dumbbellDiameterCm: _settings.equipment.effectiveDumbbellDiameterCm,
+          dumbbellLengthCm: _settings.equipment.effectiveDumbbellLengthCm,
+        ),
+      );
+      return;
+    }
+    await setEquipment(
+      _settings.equipment.copyWith(
+        dumbbellFormat: format,
+        dumbbellDiameterCm: format.defaultDiameterCm,
+        dumbbellLengthCm: format.defaultLengthCm,
+      ),
+    );
+  }
+
+  Future<void> setCustomDumbbellDimensions({
+    double? diameterCm,
+    double? lengthCm,
+  }) async {
+    await setEquipment(
+      _settings.equipment.copyWith(
+        dumbbellFormat: Body3dDumbbellFormat.custom,
+        dumbbellDiameterCm:
+            diameterCm ?? _settings.equipment.effectiveDumbbellDiameterCm,
+        dumbbellLengthCm:
+            lengthCm ?? _settings.equipment.effectiveDumbbellLengthCm,
+      ),
+    );
+  }
+
+  Future<void> setCableStackPlates(int plates) async {
+    await setEquipment(_settings.equipment.copyWith(cableStackPlates: plates));
+  }
+
   Future<void> resetToDefaults(UserGender profileGender) async {
     final profileSex = profileGender == UserGender.female
         ? Body3dSex.female
@@ -170,6 +238,7 @@ class Body3dSettingsService extends ChangeNotifier {
         skinOpacity: 1.0,
         xrayOpacity: 0.22,
         staticPose: Body3dStaticPose.stand,
+        equipment: const Body3dEquipmentSettings(),
       ),
     );
   }
@@ -188,6 +257,7 @@ class Body3dSettingsService extends ChangeNotifier {
       'skinOpacity': _settings.skinOpacity,
       'xrayOpacity': _settings.xrayOpacity,
       'staticPose': _settings.staticPose.id,
+      'equipment': _settings.equipment.toStorageJson(),
     });
     await prefs.setString(_storageKey, encoded);
   }

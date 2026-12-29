@@ -93,5 +93,70 @@ void main() {
       expect(reloaded.settings.sex, Body3dSex.female);
       expect(reloaded.settings.sexOverridden, isTrue);
     });
+
+    test('persists and resets equipment weight settings', () async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+
+      final service = Body3dSettingsService();
+      await service.initialize(prefs: prefs, profileGender: UserGender.male);
+      expect(service.settings.equipment.barbellPlates, 2);
+      expect(
+        service.settings.equipment.dumbbellFormat,
+        Body3dDumbbellFormat.standard,
+      );
+      expect(service.settings.equipment.cableStackPlates, 6);
+
+      await service.setBarbellPlates(4);
+      await service.setDumbbellFormat(Body3dDumbbellFormat.heavy);
+      await service.setCableStackPlates(14);
+
+      expect(service.settings.equipment.estimatedBarbellKg, 180);
+      expect(service.settings.equipment.effectiveDumbbellDiameterCm, 21.0);
+      expect(service.settings.equipment.effectiveDumbbellLengthCm, 9.5);
+
+      await service.setCustomDumbbellDimensions(
+        diameterCm: 24.0,
+        lengthCm: 11.5,
+      );
+      expect(
+        service.settings.equipment.dumbbellFormat,
+        Body3dDumbbellFormat.custom,
+      );
+
+      final reloaded = Body3dSettingsService();
+      await reloaded.initialize(prefs: prefs, profileGender: UserGender.male);
+      expect(reloaded.settings.equipment.barbellPlates, 4);
+      expect(
+        reloaded.settings.equipment.dumbbellFormat,
+        Body3dDumbbellFormat.custom,
+      );
+      expect(reloaded.settings.equipment.effectiveDumbbellDiameterCm, 24.0);
+      expect(reloaded.settings.equipment.effectiveDumbbellLengthCm, 11.5);
+      expect(reloaded.settings.equipment.cableStackPlates, 14);
+      expect(reloaded.settings.equipment.toViewerJson(), {
+        'barbellPlates': 4,
+        'stackPlates': 14,
+        'dumbbellRadius': 0.12,
+        'dumbbellLength': 0.115,
+      });
+
+      await reloaded.resetToDefaults(UserGender.male);
+      expect(reloaded.settings.equipment, const Body3dEquipmentSettings());
+    });
+
+    test('clamps equipment bounds cleanly', () {
+      final eq = const Body3dEquipmentSettings().copyWith(
+        barbellPlates: 99,
+        dumbbellFormat: Body3dDumbbellFormat.custom,
+        dumbbellDiameterCm: 2.0,
+        dumbbellLengthCm: 99.0,
+        cableStackPlates: 0,
+      );
+      expect(eq.barbellPlates, 6);
+      expect(eq.effectiveDumbbellDiameterCm, 12.0);
+      expect(eq.effectiveDumbbellLengthCm, 18.0);
+      expect(eq.cableStackPlates, 1);
+    });
   });
 }

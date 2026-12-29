@@ -129,6 +129,144 @@ enum Body3dStaticPose {
   }
 }
 
+/// Visual dumbbell size preset for 3D exercise animations.
+enum Body3dDumbbellFormat {
+  compact('compact', 'Compact (light)', 'Kompakt (leicht)', 14.0, 5.5),
+  standard('standard', 'Standard (medium)', 'Standard (mittel)', 18.0, 7.5),
+  heavy('heavy', 'Heavy (large)', 'Massiv (schwer)', 21.0, 9.5),
+  custom('custom', 'Custom dimensions', 'Eigene Maße', 18.0, 7.5);
+
+  const Body3dDumbbellFormat(
+    this.id,
+    this.labelEn,
+    this.labelDe,
+    this.defaultDiameterCm,
+    this.defaultLengthCm,
+  );
+
+  final String id;
+  final String labelEn;
+  final String labelDe;
+  final double defaultDiameterCm;
+  final double defaultLengthCm;
+
+  String labelFor({required bool isGerman}) => isGerman ? labelDe : labelEn;
+
+  static Body3dDumbbellFormat fromId(String? raw) {
+    return Body3dDumbbellFormat.values.firstWhere(
+      (f) => f.id == raw,
+      orElse: () => Body3dDumbbellFormat.standard,
+    );
+  }
+}
+
+/// Visual weight & equipment proportions applied when loading 3D exercise
+/// animations (barbell plate count, dumbbell head format, cable stack load).
+@immutable
+class Body3dEquipmentSettings {
+  const Body3dEquipmentSettings({
+    this.barbellPlates = 2,
+    this.dumbbellFormat = Body3dDumbbellFormat.standard,
+    this.dumbbellDiameterCm = 18.0,
+    this.dumbbellLengthCm = 7.5,
+    this.cableStackPlates = 6,
+  });
+
+  /// Number of 20 kg plates rendered on each sleeve of a barbell (`1..6`).
+  final int barbellPlates;
+
+  /// Selected dumbbell size preset (`compact`, `standard`, `heavy`, `custom`).
+  final Body3dDumbbellFormat dumbbellFormat;
+
+  /// Dumbbell weight-head diameter in centimetres (`12..32`).
+  final double dumbbellDiameterCm;
+
+  /// Dumbbell weight-head length in centimetres (`4..18`).
+  final double dumbbellLengthCm;
+
+  /// Number of moving weight plates on cable tower stacks (`1..20`).
+  final int cableStackPlates;
+
+  /// Effective head diameter in cm (preset value unless [dumbbellFormat] is
+  /// [Body3dDumbbellFormat.custom]).
+  double get effectiveDumbbellDiameterCm =>
+      dumbbellFormat == Body3dDumbbellFormat.custom
+      ? dumbbellDiameterCm
+      : dumbbellFormat.defaultDiameterCm;
+
+  /// Effective head length in cm (preset value unless [dumbbellFormat] is
+  /// [Body3dDumbbellFormat.custom]).
+  double get effectiveDumbbellLengthCm =>
+      dumbbellFormat == Body3dDumbbellFormat.custom
+      ? dumbbellLengthCm
+      : dumbbellFormat.defaultLengthCm;
+
+  /// Approximate total Olympic barbell weight (20 kg bar + 20 kg plates).
+  int get estimatedBarbellKg => 20 + barbellPlates * 40;
+
+  Body3dEquipmentSettings clamped() => Body3dEquipmentSettings(
+    barbellPlates: barbellPlates.clamp(1, 6),
+    dumbbellFormat: dumbbellFormat,
+    dumbbellDiameterCm: dumbbellDiameterCm.clamp(12.0, 32.0),
+    dumbbellLengthCm: dumbbellLengthCm.clamp(4.0, 18.0),
+    cableStackPlates: cableStackPlates.clamp(1, 20),
+  );
+
+  Body3dEquipmentSettings copyWith({
+    int? barbellPlates,
+    Body3dDumbbellFormat? dumbbellFormat,
+    double? dumbbellDiameterCm,
+    double? dumbbellLengthCm,
+    int? cableStackPlates,
+  }) => Body3dEquipmentSettings(
+    barbellPlates: barbellPlates ?? this.barbellPlates,
+    dumbbellFormat: dumbbellFormat ?? this.dumbbellFormat,
+    dumbbellDiameterCm: dumbbellDiameterCm ?? this.dumbbellDiameterCm,
+    dumbbellLengthCm: dumbbellLengthCm ?? this.dumbbellLengthCm,
+    cableStackPlates: cableStackPlates ?? this.cableStackPlates,
+  ).clamped();
+
+  /// Payload passed to the WebView JS equipment configurator.
+  Map<String, Object> toViewerJson() => {
+    'barbellPlates': barbellPlates,
+    'stackPlates': cableStackPlates,
+    'dumbbellRadius': effectiveDumbbellDiameterCm / 200.0,
+    'dumbbellLength': effectiveDumbbellLengthCm / 100.0,
+  };
+
+  /// Persisted JSON representation in `SharedPreferences`.
+  Map<String, Object> toStorageJson() => {
+    'barbellPlates': barbellPlates,
+    'dumbbellFormat': dumbbellFormat.id,
+    'dumbbellDiameterCm': dumbbellDiameterCm,
+    'dumbbellLengthCm': dumbbellLengthCm,
+    'cableStackPlates': cableStackPlates,
+  };
+
+  /// Stable cache discriminator so changing equipment triggers a clip reload.
+  String get cacheKey =>
+      '$barbellPlates|${dumbbellFormat.id}|${effectiveDumbbellDiameterCm.toStringAsFixed(1)}|${effectiveDumbbellLengthCm.toStringAsFixed(1)}|$cableStackPlates';
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is Body3dEquipmentSettings &&
+          barbellPlates == other.barbellPlates &&
+          dumbbellFormat == other.dumbbellFormat &&
+          (dumbbellDiameterCm - other.dumbbellDiameterCm).abs() < 0.05 &&
+          (dumbbellLengthCm - other.dumbbellLengthCm).abs() < 0.05 &&
+          cableStackPlates == other.cableStackPlates;
+
+  @override
+  int get hashCode => Object.hash(
+    barbellPlates,
+    dumbbellFormat,
+    (dumbbellDiameterCm * 10).round(),
+    (dumbbellLengthCm * 10).round(),
+    cableStackPlates,
+  );
+}
+
 /// Normalized physique morph weights in `human-muscle-rig` scale:
 /// - `muscle`: 0.0 .. 1.25
 /// - `shoulders`: -1.0 .. 1.0
@@ -205,6 +343,7 @@ class Body3dSettings {
     this.skinOpacity = 1.0,
     this.xrayOpacity = 0.22,
     this.staticPose = Body3dStaticPose.stand,
+    this.equipment = const Body3dEquipmentSettings(),
   });
 
   final Body3dSex sex;
@@ -217,6 +356,7 @@ class Body3dSettings {
   final double skinOpacity;
   final double xrayOpacity;
   final Body3dStaticPose staticPose;
+  final Body3dEquipmentSettings equipment;
 
   /// V2 dynamic skin is always used whenever mannequin skin is enabled.
   bool get dynamicSkin => true;
@@ -238,6 +378,7 @@ class Body3dSettings {
     double? skinOpacity,
     double? xrayOpacity,
     Body3dStaticPose? staticPose,
+    Body3dEquipmentSettings? equipment,
   }) {
     final nextSex = sex ?? this.sex;
     final nextMaxBf = nextSex == Body3dSex.female ? 42.0 : 35.0;
@@ -252,6 +393,7 @@ class Body3dSettings {
       skinOpacity: (skinOpacity ?? this.skinOpacity).clamp(0.0, 1.0),
       xrayOpacity: (xrayOpacity ?? this.xrayOpacity).clamp(0.0, 1.0),
       staticPose: staticPose ?? this.staticPose,
+      equipment: (equipment ?? this.equipment).clamped(),
     );
   }
 
@@ -282,7 +424,8 @@ class Body3dSettings {
           viewMode == other.viewMode &&
           (skinOpacity - other.skinOpacity).abs() < 1e-3 &&
           (xrayOpacity - other.xrayOpacity).abs() < 1e-3 &&
-          staticPose == other.staticPose;
+          staticPose == other.staticPose &&
+          equipment == other.equipment;
 
   @override
   int get hashCode => Object.hash(
@@ -296,5 +439,6 @@ class Body3dSettings {
     (skinOpacity * 100).round(),
     (xrayOpacity * 100).round(),
     staticPose,
+    equipment,
   );
 }

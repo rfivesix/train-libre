@@ -279,6 +279,86 @@ class BodyModelSettingsScreen extends StatelessWidget {
                 if (value != null) service.setStaticPose(value);
               },
             ),
+            const SizedBox(height: DesignConstants.spacingL),
+
+            // ── Gewichte & Geräte (Animationen) ──────────────────────────
+            AppSectionHeader(
+              title: isDe ? 'Gewichte & Geräte' : 'Weights & Equipment',
+            ),
+            const SizedBox(height: DesignConstants.spacingS),
+            PlatformAdaptiveDropdownFormField<Body3dDumbbellFormat>(
+              value: settings.equipment.dumbbellFormat,
+              decoration: InputDecoration(
+                labelText: isDe ? 'Kurzhantel-Format' : 'Dumbbell format',
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(
+                    DesignConstants.borderRadiusM,
+                  ),
+                ),
+              ),
+              items: [
+                for (final format in Body3dDumbbellFormat.values)
+                  DropdownMenuItem(
+                    value: format,
+                    child: Text(format.labelFor(isGerman: isDe)),
+                  ),
+              ],
+              onChanged: (value) {
+                if (value != null) service.setDumbbellFormat(value);
+              },
+            ),
+            if (settings.equipment.dumbbellFormat ==
+                Body3dDumbbellFormat.custom) ...[
+              const SizedBox(height: DesignConstants.spacingM),
+              _LabeledAdaptiveSlider(
+                label: isDe ? 'Kurzhantel-Durchmesser' : 'Dumbbell diameter',
+                valueLabel:
+                    '${settings.equipment.effectiveDumbbellDiameterCm.toStringAsFixed(0)} cm',
+                value: settings.equipment.effectiveDumbbellDiameterCm,
+                min: 12.0,
+                max: 32.0,
+                divisions: 20,
+                onChanged: (v) => service.setCustomDumbbellDimensions(
+                  diameterCm: v.roundToDouble(),
+                ),
+              ),
+              _LabeledAdaptiveSlider(
+                label: isDe ? 'Kurzhantel-Kopfbreite' : 'Dumbbell head length',
+                valueLabel:
+                    '${settings.equipment.effectiveDumbbellLengthCm.toStringAsFixed(1)} cm',
+                value: settings.equipment.effectiveDumbbellLengthCm,
+                min: 4.0,
+                max: 18.0,
+                divisions: 28,
+                onChanged: (v) => service.setCustomDumbbellDimensions(
+                  lengthCm: (v * 2).round() / 2,
+                ),
+              ),
+            ],
+            const SizedBox(height: DesignConstants.spacingM),
+            _LabeledAdaptiveSlider(
+              label: isDe
+                  ? 'Langhantel-Scheiben je Seite'
+                  : 'Barbell plates per side',
+              valueLabel:
+                  '${settings.equipment.barbellPlates} (${settings.equipment.estimatedBarbellKg} kg)',
+              value: settings.equipment.barbellPlates.toDouble(),
+              min: 1.0,
+              max: 6.0,
+              divisions: 5,
+              onChanged: (v) => service.setBarbellPlates(v.round()),
+            ),
+            _LabeledAdaptiveSlider(
+              label: isDe ? 'Kabelturm-Steckgewicht' : 'Cable tower stack',
+              valueLabel: isDe
+                  ? '${settings.equipment.cableStackPlates} Platten'
+                  : '${settings.equipment.cableStackPlates} plates',
+              value: settings.equipment.cableStackPlates.toDouble(),
+              min: 1.0,
+              max: 20.0,
+              divisions: 19,
+              onChanged: (v) => service.setCableStackPlates(v.round()),
+            ),
             const BottomContentSpacer(),
           ],
         ),
@@ -294,6 +374,7 @@ class _LabeledAdaptiveSlider extends StatelessWidget {
     required this.value,
     required this.min,
     required this.max,
+    this.divisions,
     required this.onChanged,
   });
 
@@ -302,6 +383,7 @@ class _LabeledAdaptiveSlider extends StatelessWidget {
   final double value;
   final double min;
   final double max;
+  final int? divisions;
   final ValueChanged<double> onChanged;
 
   @override
@@ -329,6 +411,7 @@ class _LabeledAdaptiveSlider extends StatelessWidget {
             value: value.clamp(min, max),
             min: min,
             max: max,
+            divisions: divisions,
             semanticLabel: label,
             semanticValue: valueLabel,
             onChanged: onChanged,

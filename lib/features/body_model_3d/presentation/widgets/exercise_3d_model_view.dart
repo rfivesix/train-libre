@@ -115,7 +115,7 @@ class _Exercise3dModelViewState extends State<Exercise3dModelView> {
 
   String? get _clipKey => !_playingClip
       ? null
-      : '${widget.motionUrl}|${widget.clipName ?? ''}|${widget.showClipUse}';
+      : '${widget.motionUrl}|${widget.clipName ?? ''}|${widget.showClipUse}|${widget.settings.equipment.cacheKey}';
 
   @override
   void initState() {
@@ -336,6 +336,7 @@ class _Exercise3dModelViewState extends State<Exercise3dModelView> {
       'motionUrl': widget.motionUrl,
       'clipName': widget.clipName,
       'showClipUse': widget.showClipUse,
+      'equipment': s.equipment.toViewerJson(),
       'pose': _effectivePoseId,
       'roles': isClip
           ? const <String, List<String>>{}
