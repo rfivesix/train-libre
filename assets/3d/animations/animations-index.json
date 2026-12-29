@@ -62,10 +62,10 @@
   "pack": {
     "file": "motions.pack.deflate",
     "encoding": "deflate-raw",
-    "clip_count": 40,
-    "raw_bytes": 502947,
-    "pack_bytes": 97676,
-    "sha256": "9bcbe948f97f8410a1a9c28aca547c3f991d9901d711379145497437817a3be2"
+    "clip_count": 54,
+    "raw_bytes": 622564,
+    "pack_bytes": 113379,
+    "sha256": "b1d0b2f010dfd52c75fba4f6ab0cc7c8a4b38c44f7f55469cba8411c0385ab90"
   },
   "muscle_map": {
     "version": 1,
@@ -238,6 +238,64 @@
     }
   },
   "exercises": {
+    "1088": {
+      "camera": {
+        "span": 2.45,
+        "targetY": 0.86
+      },
+      "clip_file": "clips/1088-dumbbell-sumo-deadlift.json",
+      "clip_name": "dumbbell_sumo_deadlift",
+      "variant_label": "Dumbbell Sumo Deadlift (single vertical heavy dumbbell)",
+      "setup": "dumbbell_sumo_vertical",
+      "setup_file": "setups/dumbbell_sumo_vertical.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "gravity_external",
+        "attachment": "single_dumbbell",
+        "reference_mass_kg": 32,
+        "notes": "Dumbbell Sumo Deadlift (single vertical heavy dumbbell)"
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "gluteus_maximus": 1,
+          "adductor_magnus": 0.96,
+          "adductor_longus": 0.78,
+          "vastus_lateralis": 0.82,
+          "vastus_medialis": 0.8,
+          "biceps_femoris_long": 0.82,
+          "erector_spinae": 0.78
+        },
+        "assists": {
+          "rectus_femoris": 0.64,
+          "semitendinosus": 0.74,
+          "semimembranosus": 0.74,
+          "gluteus_medius": 0.58,
+          "trapezius_upper": 0.56,
+          "latissimus_dorsi": 0.5
+        },
+        "holds": {
+          "flexor_digitorum_profundus": 0.76,
+          "flexor_digitorum_superficialis": 0.72,
+          "rectus_abdominis": 0.5,
+          "external_oblique": 0.44,
+          "soleus": 0.34
+        },
+        "notes": "Biomechanically authored deadlift variant; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-1088-dumbbell-sumo-deadlift.json",
+      "female_sha256": "558bcfafc6e1eae01566006ca9424a2e6d26afc8d0c12ba05b85a8f337972bab",
+      "clip_bytes": 8122,
+      "clip_sha256": "a710073a7b5243acd664740b7a0bf38ca9c363ef69f31a59104de781c33a5f43"
+    },
     "1198": {
       "camera": {
         "span": 2.6,
@@ -268,7 +326,7 @@
           "rhomboids": 0.67,
           "trapezius_middle": 0.6,
           "trapezius_lower": 0.6,
-          "deltoid_posterior": 1.0,
+          "deltoid_posterior": 1,
           "teres_major": 0.77
         },
         "assists": {
@@ -317,7 +375,7 @@
         "confidence": "medium",
         "drives": {
           "latissimus_dorsi": 0.76,
-          "teres_major": 1.0,
+          "teres_major": 1,
           "deltoid_posterior": 0.98,
           "trapezius_lower": 0.6
         },
@@ -371,7 +429,7 @@
         "confidence": "medium",
         "drives": {
           "latissimus_dorsi": 0.6,
-          "teres_major": 1.0,
+          "teres_major": 1,
           "biceps_brachii_long": 0.52,
           "biceps_brachii_short": 0.52
         },
@@ -422,7 +480,7 @@
         "source": "human_curated",
         "confidence": "medium",
         "drives": {
-          "pectoralis_major_clavicular": 1.0,
+          "pectoralis_major_clavicular": 1,
           "pectoralis_major_sternocostal": 0.78,
           "pectoralis_major_abdominal": 0.45
         },
@@ -475,7 +533,7 @@
         "source": "human_curated",
         "confidence": "medium",
         "drives": {
-          "pectoralis_major_clavicular": 1.0,
+          "pectoralis_major_clavicular": 1,
           "pectoralis_major_sternocostal": 0.78,
           "pectoralis_major_abdominal": 0.45
         },
@@ -524,7 +582,7 @@
         "source": "hmr_estimate",
         "confidence": "medium",
         "drives": {
-          "vastus_lateralis": 1.0,
+          "vastus_lateralis": 1,
           "vastus_medialis": 0.74,
           "vastus_intermedius": 0.6,
           "gluteus_maximus": 0.83,
@@ -597,7 +655,7 @@
           "vastus_intermedius": 0.6,
           "gastrocnemius_medial": 0.62,
           "gastrocnemius_lateral": 0.6,
-          "soleus": 1.0
+          "soleus": 1
         },
         "assists": {
           "latissimus_dorsi": 0.3,
@@ -628,6 +686,122 @@
       "clip_bytes": 40081,
       "clip_sha256": "fbe621c291cce834c698245960a31d3b735afbbc109477e88d5b368bf798afed"
     },
+    "1370": {
+      "camera": {
+        "span": 2.35,
+        "targetY": 0.92
+      },
+      "clip_file": "clips/1370-dumbbell-deadlift.json",
+      "clip_name": "dumbbell_deadlift",
+      "variant_label": "Conventional Dumbbell Deadlift (pair)",
+      "setup": "dumbbells_pair",
+      "setup_file": "setups/dumbbells_pair.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "gravity_external",
+        "attachment": "dual_dumbbells",
+        "reference_mass_kg": 40,
+        "notes": "Conventional Dumbbell Deadlift (pair)"
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "gluteus_maximus": 1,
+          "biceps_femoris_long": 0.88,
+          "semitendinosus": 0.84,
+          "semimembranosus": 0.84,
+          "erector_spinae": 0.92,
+          "deep_spinal_muscles": 0.86,
+          "adductor_magnus": 0.72
+        },
+        "assists": {
+          "vastus_lateralis": 0.62,
+          "vastus_medialis": 0.58,
+          "vastus_intermedius": 0.54,
+          "rectus_femoris": 0.46,
+          "biceps_femoris_short": 0.42,
+          "latissimus_dorsi": 0.56,
+          "trapezius_upper": 0.62,
+          "trapezius_middle": 0.52,
+          "rhomboids": 0.46
+        },
+        "holds": {
+          "flexor_digitorum_profundus": 0.78,
+          "flexor_digitorum_superficialis": 0.74,
+          "flexor_pollicis_longus": 0.45,
+          "rectus_abdominis": 0.5,
+          "external_oblique": 0.44,
+          "transversus_abdominis": 0.42,
+          "quadratus_lumborum": 0.45,
+          "soleus": 0.32
+        },
+        "notes": "Biomechanically authored deadlift variant; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-1370-dumbbell-deadlift.json",
+      "female_sha256": "4071f081c83ab255f34f9383ed948b569fe3134a54b7bc28c8fe9a22e6e63e0e",
+      "clip_bytes": 8725,
+      "clip_sha256": "cfe9474eac014b11a2ccc8ede6ceba95c29e4ab3bb488b7747d6c360b982cb44"
+    },
+    "1388": {
+      "camera": {
+        "span": 2.35,
+        "targetY": 0.88
+      },
+      "clip_file": "clips/1388-single-leg-rdl.json",
+      "clip_name": "single_leg_bodyweight_rdl",
+      "variant_label": "Bodyweight Single-Leg Romanian Deadlift",
+      "setup": null,
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "bodyweight",
+        "attachment": "none",
+        "reference_mass_kg": 0,
+        "notes": "Bodyweight Single-Leg Romanian Deadlift"
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "biceps_femoris_long": 1,
+          "semitendinosus": 0.94,
+          "semimembranosus": 0.94,
+          "gluteus_maximus": 0.96,
+          "gluteus_medius": 0.86,
+          "erector_spinae": 0.72
+        },
+        "assists": {
+          "adductor_magnus": 0.62,
+          "gluteus_minimus": 0.68,
+          "soleus": 0.54,
+          "gastrocnemius_medial": 0.44
+        },
+        "holds": {
+          "rectus_abdominis": 0.52,
+          "external_oblique": 0.5,
+          "internal_oblique": 0.46
+        },
+        "notes": "Biomechanically authored deadlift variant; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-1388-single-leg-rdl.json",
+      "female_sha256": "a511b17dbf95a82fe7b7005ee1f3842ad58f92734a182b372243df0c547c13c8",
+      "clip_bytes": 4025,
+      "clip_sha256": "0e685da56dcf2d81770707c1433d1bfd3b3600e71f38374ebc856cbdc05aca17"
+    },
     "1469": {
       "camera": {
         "span": 3.95,
@@ -653,7 +827,7 @@
         "source": "human_curated",
         "confidence": "medium",
         "drives": {
-          "pectoralis_major_sternocostal": 1.0,
+          "pectoralis_major_sternocostal": 1,
           "pectoralis_major_abdominal": 0.88,
           "pectoralis_major_clavicular": 0.65
         },
@@ -706,7 +880,7 @@
         "source": "human_curated",
         "confidence": "medium",
         "drives": {
-          "pectoralis_major_sternocostal": 1.0,
+          "pectoralis_major_sternocostal": 1,
           "pectoralis_major_clavicular": 0.9,
           "pectoralis_major_abdominal": 0.88
         },
@@ -756,7 +930,7 @@
         "source": "hmr_estimate",
         "confidence": "medium",
         "drives": {
-          "latissimus_dorsi": 1.0,
+          "latissimus_dorsi": 1,
           "biceps_brachii_long": 0.6,
           "biceps_brachii_short": 0.6,
           "brachialis": 0.93,
@@ -812,7 +986,7 @@
           "triceps_long": 0.6,
           "triceps_lateral": 0.9,
           "triceps_medial": 0.86,
-          "deltoid_anterior": 1.0
+          "deltoid_anterior": 1
         },
         "assists": {
           "pectoralis_major_abdominal": 0.6,
@@ -863,7 +1037,7 @@
         "source": "human_curated",
         "confidence": "medium",
         "drives": {
-          "brachioradialis": 1.0,
+          "brachioradialis": 1,
           "brachialis": 0.92,
           "biceps_brachii_long": 0.74,
           "biceps_brachii_short": 0.68
@@ -890,6 +1064,63 @@
       "clip_bytes": 12065,
       "clip_sha256": "364cb5d4c767f2266d9845a3d9d0138be1f1df25eb743a7b87ebf29b4009ecce"
     },
+    "1652": {
+      "camera": {
+        "span": 2.35,
+        "targetY": 0.92
+      },
+      "clip_file": "clips/1652-dumbbell-romanian-deadlift.json",
+      "clip_name": "dumbbell_romanian_deadlift",
+      "variant_label": "Dumbbell Romanian Deadlift (RDL, pair)",
+      "setup": "dumbbells_pair",
+      "setup_file": "setups/dumbbells_pair.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "gravity_external",
+        "attachment": "dual_dumbbells",
+        "reference_mass_kg": 40,
+        "notes": "Dumbbell Romanian Deadlift (RDL, pair)"
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "biceps_femoris_long": 1,
+          "semitendinosus": 0.94,
+          "semimembranosus": 0.94,
+          "gluteus_maximus": 0.96,
+          "erector_spinae": 0.84,
+          "adductor_magnus": 0.68
+        },
+        "assists": {
+          "biceps_femoris_short": 0.45,
+          "deep_spinal_muscles": 0.72,
+          "latissimus_dorsi": 0.52,
+          "trapezius_middle": 0.48,
+          "rhomboids": 0.44,
+          "gluteus_medius": 0.38
+        },
+        "holds": {
+          "flexor_digitorum_profundus": 0.74,
+          "flexor_digitorum_superficialis": 0.7,
+          "rectus_abdominis": 0.48,
+          "external_oblique": 0.42,
+          "quadratus_lumborum": 0.46
+        },
+        "notes": "Biomechanically authored deadlift variant; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-1652-dumbbell-romanian-deadlift.json",
+      "female_sha256": "f589f40879c0110d5a7935aea8806710c0cac877ab48b0fc1cb5a18c6d1c23fc",
+      "clip_bytes": 8129,
+      "clip_sha256": "118b52d53ad2585362859c1b412eda8b6229f49b347a4fc0e2237288142cf69a"
+    },
     "167": {
       "camera": {
         "span": 2.35,
@@ -915,7 +1146,7 @@
         "source": "hmr_estimate",
         "confidence": "medium",
         "drives": {
-          "rectus_abdominis": 1.0
+          "rectus_abdominis": 1
         },
         "assists": {
           "external_oblique": 0.31,
@@ -931,6 +1162,62 @@
       "female_sha256": "d32fb5050f94918cc6927e8ca7c717e160cfedb138e9de0119e1e84a3502acdc",
       "clip_bytes": 7450,
       "clip_sha256": "e42a8fb55eda9246632116959e136b9d4dd40e819bad37a95b86c9aae1369d0c"
+    },
+    "1688": {
+      "camera": {
+        "span": 2.95,
+        "targetY": 0.78
+      },
+      "clip_file": "clips/1688-kickstand-rdl.json",
+      "clip_name": "kickstand_rdl",
+      "variant_label": "Barbell Kickstand Romanian Deadlift (staggered stance)",
+      "setup": "barbell_deadlift",
+      "setup_file": "setups/barbell_deadlift.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "gravity_external",
+        "attachment": "barbell_ipf",
+        "reference_mass_kg": 60,
+        "notes": "Barbell Kickstand Romanian Deadlift (staggered stance)"
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "biceps_femoris_long": 1,
+          "semitendinosus": 0.94,
+          "semimembranosus": 0.94,
+          "gluteus_maximus": 0.98,
+          "gluteus_medius": 0.82,
+          "erector_spinae": 0.76
+        },
+        "assists": {
+          "adductor_magnus": 0.66,
+          "gluteus_minimus": 0.64,
+          "deep_spinal_muscles": 0.68,
+          "soleus": 0.48,
+          "latissimus_dorsi": 0.44
+        },
+        "holds": {
+          "rectus_abdominis": 0.52,
+          "external_oblique": 0.5,
+          "internal_oblique": 0.46,
+          "flexor_digitorum_profundus": 0.68,
+          "flexor_digitorum_superficialis": 0.64
+        },
+        "notes": "Biomechanically authored deadlift variant; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-1688-kickstand-rdl.json",
+      "female_sha256": "e43f584082295272366bc8388c941db54489bff326a19b137cbd54a9f0073ec7",
+      "clip_bytes": 8923,
+      "clip_sha256": "f409c075b7f1cfe40e41fd021552f68810c40256cfc6aec9f24e71c8ac234c7b"
     },
     "1689": {
       "camera": {
@@ -957,7 +1244,7 @@
         "source": "human_curated",
         "confidence": "medium",
         "drives": {
-          "pectoralis_major_sternocostal": 1.0,
+          "pectoralis_major_sternocostal": 1,
           "pectoralis_major_clavicular": 0.82,
           "pectoralis_major_abdominal": 0.76
         },
@@ -1010,7 +1297,7 @@
         "source": "human_curated",
         "confidence": "medium",
         "drives": {
-          "pectoralis_major_clavicular": 1.0,
+          "pectoralis_major_clavicular": 1,
           "pectoralis_major_sternocostal": 0.78,
           "pectoralis_major_abdominal": 0.45
         },
@@ -1063,7 +1350,7 @@
         "source": "human_curated",
         "confidence": "medium",
         "drives": {
-          "pectoralis_major_abdominal": 1.0,
+          "pectoralis_major_abdominal": 1,
           "pectoralis_major_sternocostal": 0.92,
           "pectoralis_major_clavicular": 0.58
         },
@@ -1090,6 +1377,119 @@
       "female_sha256": "9bab9c94b77f343c98d67471b8faed0d0ae01d9560307f5c6f9ceadffe4631c9",
       "clip_bytes": 17490,
       "clip_sha256": "41a05368ffbc88580019bb92ca2fe8b780ee09328b8f7cf795114a26bde364f8"
+    },
+    "1700": {
+      "camera": {
+        "span": 2.95,
+        "targetY": 0.78
+      },
+      "clip_file": "clips/507-romanian-deadlift.json",
+      "clip_name": "romanian_deadlift",
+      "variant_label": "Barbell Romanian Deadlift (RDL)",
+      "setup": "barbell_deadlift",
+      "setup_file": "setups/barbell_deadlift.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "gravity_external",
+        "attachment": "barbell_ipf",
+        "reference_mass_kg": 100,
+        "notes": "Barbell Romanian Deadlift (RDL)"
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "biceps_femoris_long": 1,
+          "semitendinosus": 0.94,
+          "semimembranosus": 0.94,
+          "gluteus_maximus": 0.96,
+          "erector_spinae": 0.84,
+          "adductor_magnus": 0.68
+        },
+        "assists": {
+          "biceps_femoris_short": 0.45,
+          "deep_spinal_muscles": 0.72,
+          "latissimus_dorsi": 0.52,
+          "trapezius_middle": 0.48,
+          "rhomboids": 0.44,
+          "gluteus_medius": 0.38
+        },
+        "holds": {
+          "flexor_digitorum_profundus": 0.74,
+          "flexor_digitorum_superficialis": 0.7,
+          "rectus_abdominis": 0.48,
+          "external_oblique": 0.42,
+          "quadratus_lumborum": 0.46
+        },
+        "notes": "Biomechanically authored deadlift variant; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-507-romanian-deadlift.json",
+      "female_sha256": "29f31a8808fafa6f03d6a7847f462c78d29dcf3674b038a7130b84833bda7d38",
+      "clip_bytes": 8996,
+      "clip_sha256": "25d0b432ddf69dd38bd335d5a08f3b0f7c8b7de9815ede3f2dfe8c5058907a53"
+    },
+    "1736": {
+      "camera": {
+        "span": 2.35,
+        "targetY": 0.92
+      },
+      "clip_file": "clips/1736-single-leg-deadlift-with-dumbbell.json",
+      "clip_name": "single_leg_dumbbell_rdl",
+      "variant_label": "Single-Leg Dumbbell Romanian Deadlift",
+      "setup": "dumbbells_pair",
+      "setup_file": "setups/dumbbells_pair.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "gravity_external",
+        "attachment": "dual_dumbbells",
+        "reference_mass_kg": 24,
+        "notes": "Single-Leg Dumbbell Romanian Deadlift"
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "biceps_femoris_long": 1,
+          "semitendinosus": 0.94,
+          "semimembranosus": 0.94,
+          "gluteus_maximus": 0.98,
+          "gluteus_medius": 0.82,
+          "erector_spinae": 0.76
+        },
+        "assists": {
+          "adductor_magnus": 0.66,
+          "gluteus_minimus": 0.64,
+          "deep_spinal_muscles": 0.68,
+          "soleus": 0.48,
+          "latissimus_dorsi": 0.44
+        },
+        "holds": {
+          "rectus_abdominis": 0.52,
+          "external_oblique": 0.5,
+          "internal_oblique": 0.46,
+          "flexor_digitorum_profundus": 0.68,
+          "flexor_digitorum_superficialis": 0.64
+        },
+        "notes": "Biomechanically authored deadlift variant; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-1736-single-leg-deadlift-with-dumbbell.json",
+      "female_sha256": "6b1699f5a901e4de83125e8b37facacb8edd77bc3f8ef461361a5acb98f8cee9",
+      "clip_bytes": 7978,
+      "clip_sha256": "c09d9a75840eaf0802aab9c33cd866c41114e86d11ad0f10be4b267466ad2470"
     },
     "1742": {
       "camera": {
@@ -1118,7 +1518,7 @@
         "drives": {
           "latissimus_dorsi": 0.6,
           "teres_major": 0.6,
-          "deltoid_anterior": 1.0,
+          "deltoid_anterior": 1,
           "pectoralis_major_sternocostal": 0.71,
           "trapezius_lower": 0.6,
           "serratus_anterior": 0.71
@@ -1168,7 +1568,7 @@
         "source": "human_curated",
         "confidence": "medium",
         "drives": {
-          "gluteus_maximus": 1.0,
+          "gluteus_maximus": 1,
           "biceps_femoris_long": 0.88,
           "semitendinosus": 0.84,
           "semimembranosus": 0.84,
@@ -1264,6 +1664,70 @@
       "clip_bytes": 10421,
       "clip_sha256": "60a5c9706ba65b7418604eb0bccec5b26a0350fcbe2c6c01cae8857a48b6e0cb"
     },
+    "189": {
+      "camera": {
+        "span": 3.05,
+        "targetY": 0.82
+      },
+      "clip_file": "clips/189-deficit-deadlift.json",
+      "clip_name": "deficit_deadlift",
+      "variant_label": "Deficit barbell deadlift standing on 8 cm platform",
+      "setup": "barbell_deadlift_deficit",
+      "setup_file": "setups/barbell_deadlift_deficit.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "gravity_external",
+        "attachment": "barbell_ipf",
+        "reference_mass_kg": 120,
+        "notes": "Deficit barbell deadlift standing on 8 cm platform"
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "gluteus_maximus": 1,
+          "biceps_femoris_long": 0.88,
+          "semitendinosus": 0.84,
+          "semimembranosus": 0.84,
+          "erector_spinae": 0.92,
+          "deep_spinal_muscles": 0.86,
+          "adductor_magnus": 0.72
+        },
+        "assists": {
+          "vastus_lateralis": 0.62,
+          "vastus_medialis": 0.58,
+          "vastus_intermedius": 0.54,
+          "rectus_femoris": 0.46,
+          "biceps_femoris_short": 0.42,
+          "latissimus_dorsi": 0.56,
+          "trapezius_upper": 0.62,
+          "trapezius_middle": 0.52,
+          "rhomboids": 0.46
+        },
+        "holds": {
+          "flexor_digitorum_profundus": 0.78,
+          "flexor_digitorum_superficialis": 0.74,
+          "flexor_pollicis_longus": 0.45,
+          "rectus_abdominis": 0.5,
+          "external_oblique": 0.44,
+          "transversus_abdominis": 0.42,
+          "quadratus_lumborum": 0.45,
+          "soleus": 0.32
+        },
+        "notes": "Biomechanically authored deadlift variant; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-189-deficit-deadlift.json",
+      "female_sha256": "a3163e8c8e22937434dd847ee21c4d7e71b4ab8b89ea24fd95831b822de478f5",
+      "clip_bytes": 9825,
+      "clip_sha256": "d0b4f6174bbdb84c8412e3d441f3db1958af95b7c5763fa651e2421cc9179893"
+    },
     "1922": {
       "camera": {
         "span": 3.95,
@@ -1289,7 +1753,7 @@
         "source": "human_curated",
         "confidence": "medium",
         "drives": {
-          "pectoralis_major_sternocostal": 1.0,
+          "pectoralis_major_sternocostal": 1,
           "pectoralis_major_clavicular": 0.82,
           "pectoralis_major_abdominal": 0.76
         },
@@ -1343,7 +1807,7 @@
         "confidence": "medium",
         "drives": {
           "erector_spinae": 0.6,
-          "rectus_abdominis": 1.0
+          "rectus_abdominis": 1
         },
         "assists": {
           "latissimus_dorsi": 0.3,
@@ -1387,7 +1851,7 @@
           "triceps_medial": 0.6,
           "pectoralis_major_sternocostal": 0.94,
           "pectoralis_major_abdominal": 0.72,
-          "deltoid_anterior": 1.0
+          "deltoid_anterior": 1
         },
         "assists": {
           "pectoralis_major_clavicular": 0.38,
@@ -1433,7 +1897,7 @@
         "source": "human_curated",
         "confidence": "medium",
         "drives": {
-          "pectoralis_major_sternocostal": 1.0,
+          "pectoralis_major_sternocostal": 1,
           "pectoralis_major_clavicular": 0.82,
           "pectoralis_major_abdominal": 0.76
         },
@@ -1573,7 +2037,7 @@
           "deltoid_anterior": 0.65,
           "deltoid_lateral": 0.96,
           "triceps_long": 0.6,
-          "triceps_lateral": 1.0,
+          "triceps_lateral": 1,
           "triceps_medial": 0.95
         },
         "assists": {
@@ -1631,7 +2095,7 @@
         "source": "hmr_estimate",
         "confidence": "medium",
         "drives": {
-          "rectus_abdominis": 1.0,
+          "rectus_abdominis": 1,
           "external_oblique": 0.6,
           "internal_oblique": 0.6,
           "iliacus": 0.6,
@@ -1677,7 +2141,7 @@
         "source": "human_curated",
         "confidence": "medium",
         "drives": {
-          "pectoralis_major_sternocostal": 1.0,
+          "pectoralis_major_sternocostal": 1,
           "pectoralis_major_clavicular": 0.82,
           "pectoralis_major_abdominal": 0.76
         },
@@ -1737,7 +2201,7 @@
           "pectoralis_major_sternocostal": 0.6,
           "pectoralis_major_abdominal": 0.6,
           "triceps_long": 0.6,
-          "triceps_lateral": 1.0,
+          "triceps_lateral": 1,
           "triceps_medial": 0.95,
           "deltoid_anterior": 0.6
         },
@@ -1788,7 +2252,7 @@
         "confidence": "medium",
         "drives": {
           "deltoid_anterior": 0.74,
-          "deltoid_lateral": 1.0,
+          "deltoid_lateral": 1,
           "triceps_long": 0.6,
           "triceps_lateral": 0.86,
           "triceps_medial": 0.82
@@ -1863,7 +2327,7 @@
         "source": "hmr_estimate",
         "confidence": "medium",
         "drives": {
-          "latissimus_dorsi": 1.0,
+          "latissimus_dorsi": 1,
           "teres_major": 0.6,
           "biceps_brachii_long": 0.6,
           "biceps_brachii_short": 0.6,
@@ -1897,6 +2361,63 @@
       "clip_bytes": 16268,
       "clip_sha256": "ade8930883b6a631056e42fecb822c80d97652a03d2c67599eeb3cb58900b145"
     },
+    "507": {
+      "camera": {
+        "span": 2.95,
+        "targetY": 0.78
+      },
+      "clip_file": "clips/507-romanian-deadlift.json",
+      "clip_name": "romanian_deadlift",
+      "variant_label": "Barbell Romanian Deadlift (RDL, soft knee hip hinge)",
+      "setup": "barbell_deadlift",
+      "setup_file": "setups/barbell_deadlift.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "gravity_external",
+        "attachment": "barbell_ipf",
+        "reference_mass_kg": 100,
+        "notes": "Barbell Romanian Deadlift (RDL, soft knee hip hinge)"
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "biceps_femoris_long": 1,
+          "semitendinosus": 0.94,
+          "semimembranosus": 0.94,
+          "gluteus_maximus": 0.96,
+          "erector_spinae": 0.84,
+          "adductor_magnus": 0.68
+        },
+        "assists": {
+          "biceps_femoris_short": 0.45,
+          "deep_spinal_muscles": 0.72,
+          "latissimus_dorsi": 0.52,
+          "trapezius_middle": 0.48,
+          "rhomboids": 0.44,
+          "gluteus_medius": 0.38
+        },
+        "holds": {
+          "flexor_digitorum_profundus": 0.74,
+          "flexor_digitorum_superficialis": 0.7,
+          "rectus_abdominis": 0.48,
+          "external_oblique": 0.42,
+          "quadratus_lumborum": 0.46
+        },
+        "notes": "Biomechanically authored deadlift variant; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-507-romanian-deadlift.json",
+      "female_sha256": "29f31a8808fafa6f03d6a7847f462c78d29dcf3674b038a7130b84833bda7d38",
+      "clip_bytes": 8996,
+      "clip_sha256": "25d0b432ddf69dd38bd335d5a08f3b0f7c8b7de9815ede3f2dfe8c5058907a53"
+    },
     "537": {
       "camera": {
         "span": 2.65,
@@ -1922,7 +2443,7 @@
         "source": "human_curated",
         "confidence": "medium",
         "drives": {
-          "pectoralis_major_clavicular": 1.0,
+          "pectoralis_major_clavicular": 1,
           "pectoralis_major_sternocostal": 0.76,
           "deltoid_anterior": 0.8,
           "triceps_lateral": 0.72,
@@ -1977,7 +2498,7 @@
         "source": "human_curated",
         "confidence": "medium",
         "drives": {
-          "pectoralis_major_clavicular": 1.0,
+          "pectoralis_major_clavicular": 1,
           "pectoralis_major_sternocostal": 0.78,
           "deltoid_anterior": 0.82,
           "triceps_lateral": 0.76,
@@ -2031,7 +2552,7 @@
         "source": "human_curated",
         "confidence": "medium",
         "drives": {
-          "deltoid_anterior": 1.0,
+          "deltoid_anterior": 1,
           "deltoid_lateral": 0.85,
           "triceps_lateral": 0.78,
           "triceps_medial": 0.74,
@@ -2061,6 +2582,185 @@
       "clip_bytes": 9365,
       "clip_sha256": "c9597afe4d77e3dc806bfdb3aee0deb4c56f786182a6d8a59af4db3a25b4e760"
     },
+    "604": {
+      "camera": {
+        "span": 2.95,
+        "targetY": 0.78
+      },
+      "clip_file": "clips/604-speed-deadlift.json",
+      "clip_name": "speed_deadlift",
+      "variant_label": "Explosive conventional barbell speed deadlift",
+      "setup": "barbell_deadlift",
+      "setup_file": "setups/barbell_deadlift.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "gravity_external",
+        "attachment": "barbell_ipf",
+        "reference_mass_kg": 100,
+        "notes": "Explosive conventional barbell speed deadlift"
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "gluteus_maximus": 1,
+          "biceps_femoris_long": 0.88,
+          "semitendinosus": 0.84,
+          "semimembranosus": 0.84,
+          "erector_spinae": 0.92,
+          "deep_spinal_muscles": 0.86,
+          "adductor_magnus": 0.72
+        },
+        "assists": {
+          "vastus_lateralis": 0.62,
+          "vastus_medialis": 0.58,
+          "vastus_intermedius": 0.54,
+          "rectus_femoris": 0.46,
+          "biceps_femoris_short": 0.42,
+          "latissimus_dorsi": 0.56,
+          "trapezius_upper": 0.62,
+          "trapezius_middle": 0.52,
+          "rhomboids": 0.46
+        },
+        "holds": {
+          "flexor_digitorum_profundus": 0.78,
+          "flexor_digitorum_superficialis": 0.74,
+          "flexor_pollicis_longus": 0.45,
+          "rectus_abdominis": 0.5,
+          "external_oblique": 0.44,
+          "transversus_abdominis": 0.42,
+          "quadratus_lumborum": 0.45,
+          "soleus": 0.32
+        },
+        "notes": "Biomechanically authored deadlift variant; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-604-speed-deadlift.json",
+      "female_sha256": "413ca02a0d3030dfa2635debc54e1b13ea92adc897a5ffffab1effcbb7fc2d1f",
+      "clip_bytes": 9603,
+      "clip_sha256": "a607f0552463ee178ce93e84821d7e27615163652bc9a29788222403b27e0248"
+    },
+    "627": {
+      "camera": {
+        "span": 2.95,
+        "targetY": 0.78
+      },
+      "clip_file": "clips/627-stiff-legged-deadlifts.json",
+      "clip_name": "stiff_legged_deadlift",
+      "variant_label": "Barbell Stiff-Legged Deadlift (nearly straight knees)",
+      "setup": "barbell_deadlift",
+      "setup_file": "setups/barbell_deadlift.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "gravity_external",
+        "attachment": "barbell_ipf",
+        "reference_mass_kg": 90,
+        "notes": "Barbell Stiff-Legged Deadlift (nearly straight knees)"
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "biceps_femoris_long": 1,
+          "semitendinosus": 0.94,
+          "semimembranosus": 0.94,
+          "gluteus_maximus": 0.96,
+          "erector_spinae": 0.84,
+          "adductor_magnus": 0.68
+        },
+        "assists": {
+          "biceps_femoris_short": 0.45,
+          "deep_spinal_muscles": 0.72,
+          "latissimus_dorsi": 0.52,
+          "trapezius_middle": 0.48,
+          "rhomboids": 0.44,
+          "gluteus_medius": 0.38
+        },
+        "holds": {
+          "flexor_digitorum_profundus": 0.74,
+          "flexor_digitorum_superficialis": 0.7,
+          "rectus_abdominis": 0.48,
+          "external_oblique": 0.42,
+          "quadratus_lumborum": 0.46
+        },
+        "notes": "Biomechanically authored deadlift variant; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-627-stiff-legged-deadlifts.json",
+      "female_sha256": "426a00bf0a9b7f96ab78f1076c094ab44aa329ba359ab0473b836805acd8937d",
+      "clip_bytes": 9004,
+      "clip_sha256": "0a35db28b60ff1a8bfe60d7d267b812c55cabba126e02c3c09220261f223e761"
+    },
+    "630": {
+      "camera": {
+        "span": 2.95,
+        "targetY": 0.78
+      },
+      "clip_file": "clips/630-sumo-deadlift.json",
+      "clip_name": "sumo_deadlift",
+      "variant_label": "Wide-stance Barbell Sumo Deadlift",
+      "setup": "barbell_deadlift",
+      "setup_file": "setups/barbell_deadlift.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "gravity_external",
+        "attachment": "barbell_ipf",
+        "reference_mass_kg": 140,
+        "notes": "Wide-stance Barbell Sumo Deadlift"
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "gluteus_maximus": 1,
+          "adductor_magnus": 0.96,
+          "adductor_longus": 0.78,
+          "vastus_lateralis": 0.82,
+          "vastus_medialis": 0.8,
+          "biceps_femoris_long": 0.82,
+          "erector_spinae": 0.78
+        },
+        "assists": {
+          "rectus_femoris": 0.64,
+          "semitendinosus": 0.74,
+          "semimembranosus": 0.74,
+          "gluteus_medius": 0.58,
+          "trapezius_upper": 0.56,
+          "latissimus_dorsi": 0.5
+        },
+        "holds": {
+          "flexor_digitorum_profundus": 0.76,
+          "flexor_digitorum_superficialis": 0.72,
+          "rectus_abdominis": 0.5,
+          "external_oblique": 0.44,
+          "soleus": 0.34
+        },
+        "notes": "Biomechanically authored deadlift variant; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-630-sumo-deadlift.json",
+      "female_sha256": "fcf1d1a3e81314e6c270da7e547e1945d7b01ed99ff7cc764f3dcfdfd9c248ea",
+      "clip_bytes": 9247,
+      "clip_sha256": "21ed870b33af1d510ee3936c235ded55b8125d39d293cdba9584fbae814553c5"
+    },
     "660": {
       "camera": {
         "span": 3.05,
@@ -2086,7 +2786,7 @@
         "source": "human_curated",
         "confidence": "medium",
         "drives": {
-          "triceps_lateral": 1.0,
+          "triceps_lateral": 1,
           "triceps_medial": 0.92,
           "triceps_long": 0.8
         },
@@ -2163,7 +2863,7 @@
         "source": "human_curated",
         "confidence": "medium",
         "drives": {
-          "pectoralis_major_sternocostal": 1.0,
+          "pectoralis_major_sternocostal": 1,
           "pectoralis_major_clavicular": 0.84,
           "pectoralis_major_abdominal": 0.78
         },
@@ -2190,6 +2890,118 @@
       "female_sha256": "e95a28ed516fdee3198aacdc637433176010531da14943421f12bee52bc1d4c5",
       "clip_bytes": 16166,
       "clip_sha256": "ba454789ec25d60a38978e63f0416811e1f4aaa6a4bec1f7bc936832893a3ad1"
+    },
+    "x-4340f96ca6e7": {
+      "camera": {
+        "span": 2.95,
+        "targetY": 0.78
+      },
+      "clip_file": "clips/x-4340f96ca6e7-single-leg-barbell-romanian-deadlift.json",
+      "clip_name": "single_leg_barbell_rdl",
+      "variant_label": "Single-Leg Barbell Romanian Deadlift",
+      "setup": "barbell_deadlift",
+      "setup_file": "setups/barbell_deadlift.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "gravity_external",
+        "attachment": "barbell_ipf",
+        "reference_mass_kg": 40,
+        "notes": "Single-Leg Barbell Romanian Deadlift"
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "biceps_femoris_long": 1,
+          "semitendinosus": 0.94,
+          "semimembranosus": 0.94,
+          "gluteus_maximus": 0.98,
+          "gluteus_medius": 0.82,
+          "erector_spinae": 0.76
+        },
+        "assists": {
+          "adductor_magnus": 0.66,
+          "gluteus_minimus": 0.64,
+          "deep_spinal_muscles": 0.68,
+          "soleus": 0.48,
+          "latissimus_dorsi": 0.44
+        },
+        "holds": {
+          "rectus_abdominis": 0.52,
+          "external_oblique": 0.5,
+          "internal_oblique": 0.46,
+          "flexor_digitorum_profundus": 0.68,
+          "flexor_digitorum_superficialis": 0.64
+        },
+        "notes": "Biomechanically authored deadlift variant; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-x-4340f96ca6e7-single-leg-barbell-romanian-deadlift.json",
+      "female_sha256": "db003166c6e1b2a31451937033c0accee874b7348c08a6c719fc29d76000a302",
+      "clip_bytes": 8853,
+      "clip_sha256": "b4301aeb5830f9631e2e3555aa98c974ccf6ccf0acef565996a9c94cf7fc7d7e"
+    },
+    "x-6e70c95014e2": {
+      "camera": {
+        "span": 2.95,
+        "targetY": 0.78
+      },
+      "clip_file": "clips/x-6e70c95014e2-barbell-sumo-deadlift-high-pull.json",
+      "clip_name": "sumo_deadlift_high_pull",
+      "variant_label": "Barbell Sumo Deadlift High Pull to upper chest",
+      "setup": "barbell_deadlift",
+      "setup_file": "setups/barbell_deadlift.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "gravity_external",
+        "attachment": "barbell_ipf",
+        "reference_mass_kg": 60,
+        "notes": "Barbell Sumo Deadlift High Pull to upper chest"
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "gluteus_maximus": 1,
+          "trapezius_upper": 0.94,
+          "deltoid_lateral": 0.86,
+          "deltoid_anterior": 0.78,
+          "adductor_magnus": 0.84,
+          "vastus_lateralis": 0.78,
+          "biceps_femoris_long": 0.78
+        },
+        "assists": {
+          "erector_spinae": 0.76,
+          "biceps_brachii_long": 0.62,
+          "brachioradialis": 0.58,
+          "trapezius_middle": 0.68,
+          "vastus_medialis": 0.72
+        },
+        "holds": {
+          "flexor_digitorum_profundus": 0.78,
+          "flexor_digitorum_superficialis": 0.74,
+          "rectus_abdominis": 0.52,
+          "external_oblique": 0.46
+        },
+        "notes": "Biomechanically authored deadlift variant; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-x-6e70c95014e2-barbell-sumo-deadlift-high-pull.json",
+      "female_sha256": "7d5ae896de72780cc7fe5600cd6e9698537420c2c89de30982ec8345d89061bd",
+      "clip_bytes": 9191,
+      "clip_sha256": "49103599b2132efa97db62579dcfdbf6324548c6a293b8626ed588752892abe3"
     }
   }
 }
