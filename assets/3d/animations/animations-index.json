@@ -63,9 +63,9 @@
     "file": "motions.pack.deflate",
     "encoding": "deflate-raw",
     "clip_count": 57,
-    "raw_bytes": 643070,
-    "pack_bytes": 116697,
-    "sha256": "0a9b28f2d6b3a4f9b9656a387005a37d0b6eff38b1d85c128487776b23b6da03"
+    "raw_bytes": 643079,
+    "pack_bytes": 116717,
+    "sha256": "cfd30ad1a172c01e40c4cb49c0dc2550bf8a1111ec38065f9c38d374faddf2b5"
   },
   "muscle_map": {
     "version": 1,
@@ -798,9 +798,9 @@
       "license": "CC-BY-4.0",
       "review_status": "needs_review",
       "female_file": "clips/female-1388-single-leg-rdl.json",
-      "female_sha256": "a511b17dbf95a82fe7b7005ee1f3842ad58f92734a182b372243df0c547c13c8",
-      "clip_bytes": 4025,
-      "clip_sha256": "0e685da56dcf2d81770707c1433d1bfd3b3600e71f38374ebc856cbdc05aca17"
+      "female_sha256": "f938e100fb4eb2864738708af3fc30253ca43fd63e5093efc7368458cd4a3915",
+      "clip_bytes": 4028,
+      "clip_sha256": "100c955247c28072a57abdbbdea82b2c9843bb687098f303f0a6c9196bdc868c"
     },
     "1469": {
       "camera": {
@@ -1487,9 +1487,9 @@
       "license": "CC-BY-4.0",
       "review_status": "needs_review",
       "female_file": "clips/female-1736-single-leg-deadlift-with-dumbbell.json",
-      "female_sha256": "6b1699f5a901e4de83125e8b37facacb8edd77bc3f8ef461361a5acb98f8cee9",
-      "clip_bytes": 7978,
-      "clip_sha256": "c09d9a75840eaf0802aab9c33cd866c41114e86d11ad0f10be4b267466ad2470"
+      "female_sha256": "f202e54f3cee84c0950711e74ddc22ee2a325ec4764694b7399bae747e143fda",
+      "clip_bytes": 7981,
+      "clip_sha256": "b5c42446cdd2ceeb5abbb641701f71dd011b7a480f90fca110827ba5a87f53ba"
     },
     "1742": {
       "camera": {
@@ -1604,9 +1604,9 @@
       "review_status": "needs_review",
       "notes": "Deep Ass-to-Grass Barbell Full Squat (hips well below knees, CoM over midfoot)",
       "female_file": "clips/female-1801-barbell-full-squat.json",
-      "female_sha256": "b125f81d5d128a12a30c936e336ea7e540ad7e53f6bbacf3f7cbd24dde4a4dc8",
+      "female_sha256": "4bcaa41c78f4955572a71c86ce5dad19d2c0e5210504fff4b453f32e284da11b",
       "clip_bytes": 6831,
-      "clip_sha256": "6370fe8d05db08374cd329492c62806410b9ed953a7357d1d60a3d53154e330d"
+      "clip_sha256": "076bb09dc82610aef657b3ea81cbf1734c59be039b749046d93b2bde2cf8321e"
     },
     "184": {
       "camera": {
@@ -3138,9 +3138,9 @@
       "license": "CC-BY-4.0",
       "review_status": "needs_review",
       "female_file": "clips/female-x-4340f96ca6e7-single-leg-barbell-romanian-deadlift.json",
-      "female_sha256": "db003166c6e1b2a31451937033c0accee874b7348c08a6c719fc29d76000a302",
-      "clip_bytes": 8853,
-      "clip_sha256": "b4301aeb5830f9631e2e3555aa98c974ccf6ccf0acef565996a9c94cf7fc7d7e"
+      "female_sha256": "a01ad5837a2147c8a1029f8b9668c81b35221e0d8e591f6f9753ef68d7a8844b",
+      "clip_bytes": 8856,
+      "clip_sha256": "91f2412e2262828cf8587afed92b3ccd6679cd35ed1d53f86f70ba90fab2e46e"
     },
     "x-6e70c95014e2": {
       "camera": {
