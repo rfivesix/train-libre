@@ -62,10 +62,10 @@
   "pack": {
     "file": "motions.pack.deflate",
     "encoding": "deflate-raw",
-    "clip_count": 30,
-    "raw_bytes": 328077,
-    "pack_bytes": 74011,
-    "sha256": "a9740a39869d9e28b20e921d11dcb08e6194cd1b0d8860b003b83bdcdc8a7580"
+    "clip_count": 40,
+    "raw_bytes": 502947,
+    "pack_bytes": 97676,
+    "sha256": "9bcbe948f97f8410a1a9c28aca547c3f991d9901d711379145497437817a3be2"
   },
   "muscle_map": {
     "version": 1,
@@ -397,6 +397,112 @@
       "clip_bytes": 10230,
       "clip_sha256": "2277213fe1e1a5b3bed57ff8e499fd67f75a5eee5528c13064cf8cbfdb4ce41a"
     },
+    "1270": {
+      "camera": {
+        "span": 3.95,
+        "targetY": 1.08
+      },
+      "clip_file": "clips/1690-cable-fly-upper-chest.json",
+      "clip_name": "cable_fly_low_to_high",
+      "variant_label": "Low-pulley cable chest fly (upper chest focus)",
+      "setup": "dual_cable_crossover_low",
+      "setup_file": "setups/dual_cable_crossover_low.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "cable",
+        "attachment": "dual_d_handles",
+        "reference_mass_kg": 20,
+        "notes": "Low-pulley cable chest fly (upper chest focus)"
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "pectoralis_major_clavicular": 1.0,
+          "pectoralis_major_sternocostal": 0.78,
+          "pectoralis_major_abdominal": 0.45
+        },
+        "assists": {
+          "deltoid_anterior": 0.68,
+          "biceps_brachii_short": 0.45,
+          "serratus_anterior": 0.48,
+          "pectoralis_minor": 0.34
+        },
+        "holds": {
+          "rectus_abdominis": 0.4,
+          "external_oblique": 0.34,
+          "internal_oblique": 0.28,
+          "flexor_digitorum_superficialis": 0.4,
+          "flexor_digitorum_profundus": 0.4,
+          "gluteus_maximus": 0.24
+        },
+        "notes": "Biomechanically authored cable chest fly variant; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-1690-cable-fly-upper-chest.json",
+      "female_sha256": "7737bf068bd867b8d7f9fbbf29d030a71de3ca59b7b3465930b360560f8760fb",
+      "clip_bytes": 17476,
+      "clip_sha256": "b9d7f865eb23c218c353e6e1d7a2c170700a8026267868038b6835729c01c545"
+    },
+    "1296": {
+      "camera": {
+        "span": 3.95,
+        "targetY": 1.08
+      },
+      "clip_file": "clips/1690-cable-fly-upper-chest.json",
+      "clip_name": "cable_fly_low_to_high",
+      "variant_label": "Low-cable crossover (low-to-high upper chest fly)",
+      "setup": "dual_cable_crossover_low",
+      "setup_file": "setups/dual_cable_crossover_low.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "cable",
+        "attachment": "dual_d_handles",
+        "reference_mass_kg": 20,
+        "notes": "Low-cable crossover (low-to-high upper chest fly)"
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "pectoralis_major_clavicular": 1.0,
+          "pectoralis_major_sternocostal": 0.78,
+          "pectoralis_major_abdominal": 0.45
+        },
+        "assists": {
+          "deltoid_anterior": 0.68,
+          "biceps_brachii_short": 0.45,
+          "serratus_anterior": 0.48,
+          "pectoralis_minor": 0.34
+        },
+        "holds": {
+          "rectus_abdominis": 0.4,
+          "external_oblique": 0.34,
+          "internal_oblique": 0.28,
+          "flexor_digitorum_superficialis": 0.4,
+          "flexor_digitorum_profundus": 0.4,
+          "gluteus_maximus": 0.24
+        },
+        "notes": "Biomechanically authored cable chest fly variant; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-1690-cable-fly-upper-chest.json",
+      "female_sha256": "7737bf068bd867b8d7f9fbbf29d030a71de3ca59b7b3465930b360560f8760fb",
+      "clip_bytes": 17476,
+      "clip_sha256": "b9d7f865eb23c218c353e6e1d7a2c170700a8026267868038b6835729c01c545"
+    },
     "1312": {
       "camera": {
         "span": 2.35,
@@ -521,6 +627,112 @@
       "female_sha256": "efcaadfb7d1bd03f333f79003a524c1cd36e845ffe4be028d0b55bf8f3b3a375",
       "clip_bytes": 40081,
       "clip_sha256": "fbe621c291cce834c698245960a31d3b735afbbc109477e88d5b368bf798afed"
+    },
+    "1469": {
+      "camera": {
+        "span": 3.95,
+        "targetY": 1.08
+      },
+      "clip_file": "clips/1469-bent-over-cable-flye.json",
+      "clip_name": "cable_fly_bent_over",
+      "variant_label": "Bent-over high-pulley cable flye (~45 deg torso hinge)",
+      "setup": "dual_cable_crossover_high",
+      "setup_file": "setups/dual_cable_crossover_high.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "cable",
+        "attachment": "dual_d_handles",
+        "reference_mass_kg": 20,
+        "notes": "Bent-over high-pulley cable flye (~45 deg torso hinge)"
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "pectoralis_major_sternocostal": 1.0,
+          "pectoralis_major_abdominal": 0.88,
+          "pectoralis_major_clavicular": 0.65
+        },
+        "assists": {
+          "deltoid_anterior": 0.54,
+          "biceps_brachii_short": 0.4,
+          "serratus_anterior": 0.45,
+          "pectoralis_minor": 0.4
+        },
+        "holds": {
+          "erector_spinae": 0.44,
+          "rectus_abdominis": 0.4,
+          "external_oblique": 0.34,
+          "flexor_digitorum_superficialis": 0.4,
+          "flexor_digitorum_profundus": 0.4,
+          "gluteus_maximus": 0.34
+        },
+        "notes": "Biomechanically authored cable chest fly variant; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-1469-bent-over-cable-flye.json",
+      "female_sha256": "94e2a7c864b9ebee16808993d0ef2d7bd16d24bc47468b40a3e9ff6301bc757d",
+      "clip_bytes": 17501,
+      "clip_sha256": "9895b97333d8b591cab06ea38564d3e4da5c9bb7fe268b11dbee72f30e940bb9"
+    },
+    "1484": {
+      "camera": {
+        "span": 3.95,
+        "targetY": 1.08
+      },
+      "clip_file": "clips/1484-omni-cable-crossover.json",
+      "clip_name": "cable_fly_omni",
+      "variant_label": "Asymmetric omni cable crossover (one high pulley, one low pulley)",
+      "setup": "dual_cable_crossover_omni",
+      "setup_file": "setups/dual_cable_crossover_omni.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "cable",
+        "attachment": "dual_d_handles",
+        "reference_mass_kg": 20,
+        "notes": "Asymmetric omni cable crossover (one high pulley, one low pulley)"
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "pectoralis_major_sternocostal": 1.0,
+          "pectoralis_major_clavicular": 0.9,
+          "pectoralis_major_abdominal": 0.88
+        },
+        "assists": {
+          "deltoid_anterior": 0.58,
+          "biceps_brachii_short": 0.42,
+          "serratus_anterior": 0.46,
+          "pectoralis_minor": 0.38
+        },
+        "holds": {
+          "rectus_abdominis": 0.44,
+          "external_oblique": 0.48,
+          "internal_oblique": 0.42,
+          "flexor_digitorum_superficialis": 0.4,
+          "flexor_digitorum_profundus": 0.4,
+          "gluteus_maximus": 0.26
+        },
+        "notes": "Biomechanically authored cable chest fly variant; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-1484-omni-cable-crossover.json",
+      "female_sha256": "803d215522cc2acc1024540af62c5a313008c1b736bb4f2ac65ddfd42d5864c9",
+      "clip_bytes": 17485,
+      "clip_sha256": "7c805dc41db49027150992bacb73a5ee9c49d61dfb3341ed245243529e766c03"
     },
     "152": {
       "camera": {
@@ -720,6 +932,165 @@
       "clip_bytes": 7450,
       "clip_sha256": "e42a8fb55eda9246632116959e136b9d4dd40e819bad37a95b86c9aae1369d0c"
     },
+    "1689": {
+      "camera": {
+        "span": 3.95,
+        "targetY": 1.08
+      },
+      "clip_file": "clips/237-fly-with-cable.json",
+      "clip_name": "cable_fly",
+      "variant_label": "Standing dual-tower cable chest fly (middle chest, mid-pulley)",
+      "setup": "dual_cable_crossover",
+      "setup_file": "setups/dual_cable_crossover.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "cable",
+        "attachment": "dual_d_handles",
+        "reference_mass_kg": 20,
+        "notes": "Standing dual-tower cable chest fly (middle chest, mid-pulley)"
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "pectoralis_major_sternocostal": 1.0,
+          "pectoralis_major_clavicular": 0.82,
+          "pectoralis_major_abdominal": 0.76
+        },
+        "assists": {
+          "deltoid_anterior": 0.56,
+          "biceps_brachii_short": 0.42,
+          "serratus_anterior": 0.45,
+          "pectoralis_minor": 0.36
+        },
+        "holds": {
+          "rectus_abdominis": 0.38,
+          "external_oblique": 0.34,
+          "internal_oblique": 0.28,
+          "flexor_digitorum_superficialis": 0.4,
+          "flexor_digitorum_profundus": 0.4,
+          "gluteus_maximus": 0.24
+        },
+        "notes": "Biomechanically authored cable chest fly variant; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-237-fly-with-cable.json",
+      "female_sha256": "c66663d605cbe2bdb80700673554caf839d3c70daaa1450d755ef82eb3fbf9a0",
+      "clip_bytes": 17445,
+      "clip_sha256": "51ab44b1e732a073ed1de3bdf237c623b244c8f40cff7b89537f950ecc65169d"
+    },
+    "1690": {
+      "camera": {
+        "span": 3.95,
+        "targetY": 1.08
+      },
+      "clip_file": "clips/1690-cable-fly-upper-chest.json",
+      "clip_name": "cable_fly_low_to_high",
+      "variant_label": "Standing low-to-high cable chest fly (upper chest, low pulleys)",
+      "setup": "dual_cable_crossover_low",
+      "setup_file": "setups/dual_cable_crossover_low.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "cable",
+        "attachment": "dual_d_handles",
+        "reference_mass_kg": 20,
+        "notes": "Standing low-to-high cable chest fly (upper chest, low pulleys)"
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "pectoralis_major_clavicular": 1.0,
+          "pectoralis_major_sternocostal": 0.78,
+          "pectoralis_major_abdominal": 0.45
+        },
+        "assists": {
+          "deltoid_anterior": 0.68,
+          "biceps_brachii_short": 0.45,
+          "serratus_anterior": 0.48,
+          "pectoralis_minor": 0.34
+        },
+        "holds": {
+          "rectus_abdominis": 0.4,
+          "external_oblique": 0.34,
+          "internal_oblique": 0.28,
+          "flexor_digitorum_superficialis": 0.4,
+          "flexor_digitorum_profundus": 0.4,
+          "gluteus_maximus": 0.24
+        },
+        "notes": "Biomechanically authored cable chest fly variant; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-1690-cable-fly-upper-chest.json",
+      "female_sha256": "7737bf068bd867b8d7f9fbbf29d030a71de3ca59b7b3465930b360560f8760fb",
+      "clip_bytes": 17476,
+      "clip_sha256": "b9d7f865eb23c218c353e6e1d7a2c170700a8026267868038b6835729c01c545"
+    },
+    "1691": {
+      "camera": {
+        "span": 3.95,
+        "targetY": 1.08
+      },
+      "clip_file": "clips/1691-cable-fly-lower-chest.json",
+      "clip_name": "cable_fly_high_to_low",
+      "variant_label": "Standing high-to-low cable chest fly (lower chest, high pulleys)",
+      "setup": "dual_cable_crossover_high",
+      "setup_file": "setups/dual_cable_crossover_high.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "cable",
+        "attachment": "dual_d_handles",
+        "reference_mass_kg": 20,
+        "notes": "Standing high-to-low cable chest fly (lower chest, high pulleys)"
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "pectoralis_major_abdominal": 1.0,
+          "pectoralis_major_sternocostal": 0.92,
+          "pectoralis_major_clavicular": 0.58
+        },
+        "assists": {
+          "deltoid_anterior": 0.48,
+          "biceps_brachii_short": 0.38,
+          "serratus_anterior": 0.46,
+          "pectoralis_minor": 0.44
+        },
+        "holds": {
+          "rectus_abdominis": 0.42,
+          "external_oblique": 0.36,
+          "internal_oblique": 0.3,
+          "flexor_digitorum_superficialis": 0.4,
+          "flexor_digitorum_profundus": 0.4,
+          "gluteus_maximus": 0.24
+        },
+        "notes": "Biomechanically authored cable chest fly variant; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-1691-cable-fly-lower-chest.json",
+      "female_sha256": "9bab9c94b77f343c98d67471b8faed0d0ae01d9560307f5c6f9ceadffe4631c9",
+      "clip_bytes": 17490,
+      "clip_sha256": "41a05368ffbc88580019bb92ca2fe8b780ee09328b8f7cf795114a26bde364f8"
+    },
     "1742": {
       "camera": {
         "span": 3.25,
@@ -893,6 +1264,59 @@
       "clip_bytes": 10421,
       "clip_sha256": "60a5c9706ba65b7418604eb0bccec5b26a0350fcbe2c6c01cae8857a48b6e0cb"
     },
+    "1922": {
+      "camera": {
+        "span": 3.95,
+        "targetY": 1.02
+      },
+      "clip_file": "clips/1922-seated-cable-chest-fly.json",
+      "clip_name": "cable_fly_seated",
+      "variant_label": "Seated dual-tower cable chest fly on upright bench",
+      "setup": "dual_cable_crossover_seated",
+      "setup_file": "setups/dual_cable_crossover_seated.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "cable",
+        "attachment": "dual_d_handles",
+        "reference_mass_kg": 20,
+        "notes": "Seated dual-tower cable chest fly on upright bench"
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "pectoralis_major_sternocostal": 1.0,
+          "pectoralis_major_clavicular": 0.82,
+          "pectoralis_major_abdominal": 0.76
+        },
+        "assists": {
+          "deltoid_anterior": 0.56,
+          "biceps_brachii_short": 0.42,
+          "serratus_anterior": 0.45,
+          "pectoralis_minor": 0.36
+        },
+        "holds": {
+          "rectus_abdominis": 0.38,
+          "external_oblique": 0.34,
+          "internal_oblique": 0.28,
+          "flexor_digitorum_superficialis": 0.4,
+          "flexor_digitorum_profundus": 0.4,
+          "gluteus_maximus": 0.24
+        },
+        "notes": "Biomechanically authored cable chest fly variant; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-1922-seated-cable-chest-fly.json",
+      "female_sha256": "c07f79d386f4a1708c500fcf658c0713ea3cfbb38266a93b9a517a045401cd1f",
+      "clip_bytes": 18858,
+      "clip_sha256": "1adc4ee0a8cfbfbd7e1f6982066f8af037336f61ab1ba34fdd1219087729cba3"
+    },
     "1938": {
       "camera": {
         "span": 2.35,
@@ -1033,9 +1457,9 @@
       "license": "CC-BY-4.0",
       "review_status": "needs_review",
       "female_file": "clips/female-237-fly-with-cable.json",
-      "female_sha256": "13a93f9c9dbf4b0e1801b8fc3d360250257f38b050e9fb4fcf00eabbc91a0e79",
-      "clip_bytes": 17393,
-      "clip_sha256": "248fd58a4da4a9089f44d6cecda6de8eeea515b5e0bb92490789cd2e2d27488a"
+      "female_sha256": "c66663d605cbe2bdb80700673554caf839d3c70daaa1450d755ef82eb3fbf9a0",
+      "clip_bytes": 17445,
+      "clip_sha256": "51ab44b1e732a073ed1de3bdf237c623b244c8f40cff7b89537f950ecc65169d"
     },
     "2525": {
       "camera": {
@@ -1227,6 +1651,59 @@
       "female_sha256": "eec64df2b4e6ff5c4d2c7b5720f255fcc8b0875080a36c72bf3dd3004eb954ab",
       "clip_bytes": 11191,
       "clip_sha256": "9f18bdb86a450f2b25c46ca4d061d2e7db9f3d33e3f5b4c62a1fee793ba5e358"
+    },
+    "323": {
+      "camera": {
+        "span": 3.95,
+        "targetY": 1.08
+      },
+      "clip_file": "clips/237-fly-with-cable.json",
+      "clip_name": "cable_fly",
+      "variant_label": "Standing dual-tower cable crossover (shoulder-height pulleys)",
+      "setup": "dual_cable_crossover",
+      "setup_file": "setups/dual_cable_crossover.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "cable",
+        "attachment": "dual_d_handles",
+        "reference_mass_kg": 20,
+        "notes": "Standing dual-tower cable crossover (shoulder-height pulleys)"
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "pectoralis_major_sternocostal": 1.0,
+          "pectoralis_major_clavicular": 0.82,
+          "pectoralis_major_abdominal": 0.76
+        },
+        "assists": {
+          "deltoid_anterior": 0.56,
+          "biceps_brachii_short": 0.42,
+          "serratus_anterior": 0.45,
+          "pectoralis_minor": 0.36
+        },
+        "holds": {
+          "rectus_abdominis": 0.38,
+          "external_oblique": 0.34,
+          "internal_oblique": 0.28,
+          "flexor_digitorum_superficialis": 0.4,
+          "flexor_digitorum_profundus": 0.4,
+          "gluteus_maximus": 0.24
+        },
+        "notes": "Biomechanically authored cable chest fly variant; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-237-fly-with-cable.json",
+      "female_sha256": "c66663d605cbe2bdb80700673554caf839d3c70daaa1450d755ef82eb3fbf9a0",
+      "clip_bytes": 17445,
+      "clip_sha256": "51ab44b1e732a073ed1de3bdf237c623b244c8f40cff7b89537f950ecc65169d"
     },
     "423": {
       "camera": {
@@ -1660,6 +2137,59 @@
       "female_sha256": "505c0f6fbaf273b4398a36e780fc962ce87380b23d43d875a18afa40d666de52",
       "clip_bytes": 787,
       "clip_sha256": "edd2b17decef046124e4a51673e7794b5ccb0ff8a06bdc2ca83b5c1474d46e1a"
+    },
+    "x-07b3b67d10b8": {
+      "camera": {
+        "span": 3.95,
+        "targetY": 1.08
+      },
+      "clip_file": "clips/x-07b3b67d10b8-single-arm-cable-crossover.json",
+      "clip_name": "cable_fly_single_arm",
+      "variant_label": "Unilateral single-arm cable crossover crossing the midline",
+      "setup": "dual_cable_crossover_single",
+      "setup_file": "setups/dual_cable_crossover_single.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "cable",
+        "attachment": "single_d_handle",
+        "reference_mass_kg": 10,
+        "notes": "Unilateral single-arm cable crossover crossing the midline"
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "medium",
+        "drives": {
+          "pectoralis_major_sternocostal": 1.0,
+          "pectoralis_major_clavicular": 0.84,
+          "pectoralis_major_abdominal": 0.78
+        },
+        "assists": {
+          "deltoid_anterior": 0.56,
+          "biceps_brachii_short": 0.42,
+          "serratus_anterior": 0.48,
+          "pectoralis_minor": 0.36
+        },
+        "holds": {
+          "rectus_abdominis": 0.42,
+          "external_oblique": 0.52,
+          "internal_oblique": 0.48,
+          "flexor_digitorum_superficialis": 0.42,
+          "flexor_digitorum_profundus": 0.42,
+          "gluteus_maximus": 0.26
+        },
+        "notes": "Biomechanically authored cable chest fly variant; verify visually in 3D viewer."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-x-07b3b67d10b8-single-arm-cable-crossover.json",
+      "female_sha256": "e95a28ed516fdee3198aacdc637433176010531da14943421f12bee52bc1d4c5",
+      "clip_bytes": 16166,
+      "clip_sha256": "ba454789ec25d60a38978e63f0416811e1f4aaa6a4bec1f7bc936832893a3ad1"
     }
   }
 }
