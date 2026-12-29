@@ -62,10 +62,10 @@
   "pack": {
     "file": "motions.pack.deflate",
     "encoding": "deflate-raw",
-    "clip_count": 57,
-    "raw_bytes": 643079,
-    "pack_bytes": 116764,
-    "sha256": "622df545bf11ad88ef15be5b4f4ad14037f1bd24a935f91b4e1f6bad26df3868"
+    "clip_count": 58,
+    "raw_bytes": 654063,
+    "pack_bytes": 118276,
+    "sha256": "d37f64d701a3593c9b7390ef3733f2e41a6d3e0cbe1247380ddc0ef23e92685f"
   },
   "muscle_map": {
     "version": 1,
@@ -2967,6 +2967,60 @@
       "female_sha256": "505c0f6fbaf273b4398a36e780fc962ce87380b23d43d875a18afa40d666de52",
       "clip_bytes": 787,
       "clip_sha256": "edd2b17decef046124e4a51673e7794b5ccb0ff8a06bdc2ca83b5c1474d46e1a"
+    },
+    "73": {
+      "camera": {
+        "span": 3.05,
+        "targetY": 0.62
+      },
+      "clip_file": "clips/73-bench-press.json",
+      "clip_name": "barbell_bench_press",
+      "variant_label": "Flat barbell bench press on competition flat bench with rack",
+      "setup": "flat_bench_bb",
+      "setup_file": "setups/flat_bench_bb.json",
+      "bodies": [
+        "male",
+        "female"
+      ],
+      "mirror_supported": true,
+      "load_model": {
+        "mode": "gravity_external",
+        "attachment": "olympic_barbell",
+        "reference_mass_kg": 80,
+        "notes": "20 kg olympic barbell loaded with 20 kg + 10 kg plates per side."
+      },
+      "roles_overlay": {
+        "source": "human_curated",
+        "confidence": "high",
+        "drives": {
+          "pectoralis_major_sternocostal": 1.0,
+          "pectoralis_major_clavicular": 0.82,
+          "pectoralis_major_abdominal": 0.78,
+          "triceps_lateral": 0.78,
+          "triceps_medial": 0.74,
+          "triceps_long": 0.64,
+          "deltoid_anterior": 0.72
+        },
+        "assists": {
+          "serratus_anterior": 0.42,
+          "pectoralis_minor": 0.3
+        },
+        "holds": {
+          "infraspinatus": 0.28,
+          "subscapularis": 0.3,
+          "flexor_digitorum_superficialis": 0.4,
+          "flexor_digitorum_profundus": 0.4,
+          "rectus_abdominis": 0.25
+        },
+        "notes": "Biomechanically solved flat barbell bench press with J-curve bar path and fixed grip."
+      },
+      "source": "openexercisedb/gym-equipment-v1",
+      "license": "CC-BY-4.0",
+      "review_status": "needs_review",
+      "female_file": "clips/female-73-bench-press.json",
+      "female_sha256": "816d0e37e806b6bf9fc85bc8ca0e3db4ca591403647f254358e151e763961a4b",
+      "clip_bytes": 10984,
+      "clip_sha256": "b941baa12ee00913a8804bca86db5296fcd3c314a1ec0d64bcb0028b2a2f3629"
     },
     "x-07b3b67d10b8": {
       "camera": {
