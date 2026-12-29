@@ -64,8 +64,8 @@
     "encoding": "deflate-raw",
     "clip_count": 57,
     "raw_bytes": 643079,
-    "pack_bytes": 116717,
-    "sha256": "cfd30ad1a172c01e40c4cb49c0dc2550bf8a1111ec38065f9c38d374faddf2b5"
+    "pack_bytes": 116764,
+    "sha256": "622df545bf11ad88ef15be5b4f4ad14037f1bd24a935f91b4e1f6bad26df3868"
   },
   "muscle_map": {
     "version": 1,
@@ -1604,9 +1604,9 @@
       "review_status": "needs_review",
       "notes": "Deep Ass-to-Grass Barbell Full Squat (hips well below knees, CoM over midfoot)",
       "female_file": "clips/female-1801-barbell-full-squat.json",
-      "female_sha256": "4bcaa41c78f4955572a71c86ce5dad19d2c0e5210504fff4b453f32e284da11b",
+      "female_sha256": "770309f3c3628f0d38fbdc6744e89d249311f0b3590b1a77ba3f7b12c1312f44",
       "clip_bytes": 6831,
-      "clip_sha256": "076bb09dc82610aef657b3ea81cbf1734c59be039b749046d93b2bde2cf8321e"
+      "clip_sha256": "5611355ae3fba2442a7104b32bbfe7d27a514a4528a78dbbd2b9835f2570b11e"
     },
     "184": {
       "camera": {
