@@ -121,15 +121,17 @@ class ExerciseMuscleBodyView extends StatelessWidget {
       children: [
         // ── Interactive 3D body (looping clip or static pose) ──────────
         FutureBuilder<ExerciseAnimationIndex>(
-          future: ExerciseAnimationIndex.load(),
+          initialData: ExerciseAnimationIndex.cached,
+          future: ExerciseAnimationIndex.cached == null
+              ? ExerciseAnimationIndex.load()
+              : null,
           builder: (context, snapshot) {
             final index = snapshot.data;
             if (index == null) {
-              return Exercise3dModelView(
-                fallback: fallback,
-                settings: body3dSettings,
+              return const SizedBox(
                 height: 320,
-                showControls: true,
+                width: double.infinity,
+                child: Center(child: CircularProgressIndicator.adaptive()),
               );
             }
             final clip = index.clipForExercise(

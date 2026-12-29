@@ -181,11 +181,20 @@ class _Exercise3dModelViewState extends State<Exercise3dModelView> {
     final nowOwner = Body3dViewCache.instance.isOwner(_sex, _ownerToken);
     final gainedOwnership = !_wasOwner && nowOwner;
     _wasOwner = nowOwner;
+    final peeked = Body3dViewCache.instance.peek(_sex);
+    if (nowOwner && peeked != null && _controller == null) {
+      _controller = peeked;
+    }
     if (nowOwner && Body3dViewCache.instance.isReady(_sex)) {
-      _controller = Body3dViewCache.instance.peek(_sex);
+      _controller = peeked;
       if (gainedOwnership && _ready) {
-        _ready = true;
-        unawaited(_pushLiveState(forceClipReload: gainedOwnership));
+        _safeSetState();
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) {
+            unawaited(_pushLiveState(forceClipReload: true));
+          }
+        });
+        return;
       }
     }
     _safeSetState();
@@ -211,13 +220,21 @@ class _Exercise3dModelViewState extends State<Exercise3dModelView> {
     final cachedReady = Body3dViewCache.instance.isReady(_sex);
     final cachedController = Body3dViewCache.instance.peek(_sex);
     if (cachedReady && cachedController != null) {
+      // Yield one frame so any previous owner unmounts its WebViewWidget first
+      // and so we never call setState() synchronously inside initState().
+      await WidgetsBinding.instance.endOfFrame;
+      if (!mounted || sex != _sex) return;
       _controller = cachedController;
       _ready = true;
       _wasOwner = Body3dViewCache.instance.isOwner(_sex, _ownerToken);
+      // Mount WebViewWidget in the active UIWindow BEFORE running async JS
+      // (iOS WKWebView throttles setTimeout/rAF heavily while detached).
+      _safeSetState();
       if (_wasOwner) {
+        await WidgetsBinding.instance.endOfFrame;
+        if (!mounted || sex != _sex) return;
         await _pushLiveState(forceClipReload: true);
       }
-      if (mounted) setState(() {});
       return;
     }
 
@@ -228,10 +245,12 @@ class _Exercise3dModelViewState extends State<Exercise3dModelView> {
     _controller = controller;
     _ready = Body3dViewCache.instance.isReady(_sex);
     _wasOwner = Body3dViewCache.instance.isOwner(_sex, _ownerToken);
+    _safeSetState();
     if (_ready && _wasOwner) {
+      await WidgetsBinding.instance.endOfFrame;
+      if (!mounted || sex != _sex) return;
       await _pushLiveState(forceClipReload: true);
     }
-    if (mounted) setState(() {});
   }
 
   (double span, double targetY) _autoFraming(bool isClip) {

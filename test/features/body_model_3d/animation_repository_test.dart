@@ -7,8 +7,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:train_libre/features/body_model_3d/data/animation_repository.dart';
-import 'package:train_libre/features/body_model_3d/data/exercise_animation_index.dart';
 import 'package:train_libre/features/body_model_3d/data/body_3d_view_cache.dart';
+import 'package:train_libre/features/body_model_3d/data/exercise_animation_index.dart';
+import 'package:train_libre/features/body_model_3d/data/webview_body_3d_controller.dart';
 import 'package:train_libre/features/body_model_3d/domain/body_3d_settings.dart';
 
 void main() {
@@ -118,4 +119,30 @@ void main() {
       expect((await repo.restore(index))?.digest, manifest(bytes)['sha256']);
     },
   );
+  test('parses JS bridge status codes across iOS double and Android string forms', () {
+    expect(WebViewBody3dController.parseResultCode(1.0), 1);
+    expect(WebViewBody3dController.parseResultCode(-1.0), -1);
+    expect(WebViewBody3dController.parseResultCode(0.0), 0);
+    expect(WebViewBody3dController.parseResultCode(1), 1);
+    expect(WebViewBody3dController.parseResultCode(-1), -1);
+    expect(WebViewBody3dController.parseResultCode('1'), 1);
+    expect(WebViewBody3dController.parseResultCode('"1"'), 1);
+    expect(WebViewBody3dController.parseResultCode('"-1"'), -1);
+    expect(WebViewBody3dController.parseResultCode('"1.0"'), 1);
+    expect(WebViewBody3dController.parseResultCode(''), 0);
+    expect(WebViewBody3dController.parseResultCode(null), 0);
+    expect(WebViewBody3dController.parseResultCode('not-a-number'), 0);
+  });
+  test('normalizes WebView ready poll results across iOS and Android', () {
+    expect(Body3dViewCache.isReadyResult(true), isTrue);
+    expect(Body3dViewCache.isReadyResult('true'), isTrue);
+    expect(Body3dViewCache.isReadyResult('"true"'), isTrue);
+    expect(Body3dViewCache.isReadyResult(1), isTrue);
+    expect(Body3dViewCache.isReadyResult(1.0), isTrue);
+    expect(Body3dViewCache.isReadyResult(false), isFalse);
+    expect(Body3dViewCache.isReadyResult('false'), isFalse);
+    expect(Body3dViewCache.isReadyResult(0), isFalse);
+    expect(Body3dViewCache.isReadyResult(0.0), isFalse);
+    expect(Body3dViewCache.isReadyResult(null), isFalse);
+  });
 }

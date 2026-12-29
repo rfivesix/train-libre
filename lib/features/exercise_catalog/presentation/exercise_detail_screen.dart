@@ -143,6 +143,8 @@ class _ExerciseDetailScreenState extends State<ExerciseDetailScreen> {
         ? await _repository.getExerciseUuidByLocalId(exercise.id!)
         : null;
 
+    if (!mounted) return;
+
     // Statistics are keyed by the name that was logged, which may be in any
     // language the user has run the app in — so the primary key is the name
     // they see now and the alternate is the stable English one.

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 import '../domain/body_3d_controller.dart';
@@ -8,25 +9,44 @@ class WebViewBody3dController implements Body3dController {
   final WebViewController controller;
   int _sequence = 0;
 
-  @override
-  Future<void> suspend(bool paused) =>
-      controller.runJavaScript('window.hmr?.suspend?.($paused);void 0;');
+  /// Normalises a JS numeric status returned by either iOS WKWebView
+  /// (`double` like `1.0` / `-1.0` via `NSNumber`) or Android WebView
+  /// (`int` or JSON-quoted `String` like `"1"`).
+  @visibleForTesting
+  static int parseResultCode(Object? raw) {
+    if (raw is num) return raw.toInt();
+    final text = raw?.toString().trim() ?? '';
+    if (text.isEmpty) return 0;
+    final cleaned = text.replaceAll('"', '').trim();
+    return num.tryParse(cleaned)?.toInt() ?? 0;
+  }
 
   @override
-  Future<void> dispose() =>
-      controller.runJavaScript('window.hmr?.dispose?.();void 0;');
+  Future<void> suspend(bool paused) => controller.runJavaScript(
+    'window.__suspended = $paused; window.hmr?.suspend?.($paused); void 0;',
+  );
+
+  @override
+  Future<void> dispose() => controller.runJavaScript(
+    'clearInterval(window.__loopGuard);window.__loopGuard=null;window.hmr?.dispose?.();void 0;',
+  );
 
   @override
   Future<void> apply(String payload) async {
     final id = ++_sequence;
     await controller.runJavaScript('''
         window.__results = window.__results || {};
+        window.__errors = window.__errors || {};
         window.__sync = (window.__sync || Promise.resolve()).catch(() => {}).then(async () => {
           const h = window.hmr;
           if (!h) throw Error("missing viewer");
           if (h.ready) {
             await h.ready;
           }
+          clearInterval(window.__loopGuard);
+          window.__loopGuard = null;
+          window.__suspended = false;
+          h.suspend?.(false);
           const p = $payload;
           h.setTransparent?.(true);
           h.setPicking?.(Boolean(p.picking));
@@ -63,6 +83,17 @@ class WebViewBody3dController implements Body3dController {
           };
           if (p.isClip) {
             if (p.needsClipLoad && p.motionUrl) {
+              // Detach any active `file/*` clip before openFile() removes old
+              // `file/*` entries from `model.clips`; otherwise `#reshow()` ->
+              // `closeClip()` throws `unknown clip file/...` and poisons the view.
+              if (h.pause) {
+                h.pause();
+              } else {
+                h.setPlaying?.(false);
+              }
+              if (h.setPose) {
+                await h.setPose({ pose: 'stand' });
+              }
               if (h.loadExercise) {
                 await h.loadExercise(p.motionUrl, p.clipName || null, Boolean(p.showClipUse));
               } else if (h.loadMotion) {
@@ -73,6 +104,30 @@ class WebViewBody3dController implements Body3dController {
               h.play();
             } else {
               h.setPlaying?.(true);
+            }
+            const st = h.state?.();
+            const clips = st?.file?.motion?.clips;
+            const targetClip = p.clipName && clips?.[p.clipName]
+              ? clips[p.clipName]
+              : clips && Object.values(clips)[0];
+            const dur = targetClip?.keys?.[targetClip.keys.length - 1]?.time;
+            if (targetClip && !targetClip.loop && typeof dur === 'number' && dur > 0) {
+              let atEndTicks = 0;
+              window.__loopGuard = setInterval(() => {
+                if (document.hidden || window.__suspended) return;
+                const cur = h.state?.()?.clip;
+                if (!cur) return;
+                if (cur.time >= dur - 0.02) {
+                  atEndTicks++;
+                  if (atEndTicks >= 2) {
+                    atEndTicks = 0;
+                    h.seek?.(0);
+                    h.play?.();
+                  }
+                } else {
+                  atEndTicks = 0;
+                }
+              }, 300);
             }
             applyHighlights(p.roles || {});
             applyRecovery(p.customColors || {});
@@ -110,19 +165,40 @@ class WebViewBody3dController implements Body3dController {
               }
             } catch (_) {}
           }
-        }).then(() => { window.__results[$id] = 1; }, () => { window.__results[$id] = -1; });
+        }).then(
+          () => { window.__results[$id] = 1; },
+          (err) => {
+            window.__errors[$id] = String(err?.message || err || 'unknown error');
+            window.__results[$id] = -1;
+          },
+        );
         void 0;
       ''');
 
-    for (var i = 0; i < 120; i++) {
+    for (var i = 0; i < 250; i++) {
       final result = await controller.runJavaScriptReturningResult(
-        '(() => { const v = window.__results?.[$id] || 0; if (v) delete window.__results[$id]; return v; })()',
+        'window.__results?.[$id] || 0',
       );
-      final value = int.tryParse(result.toString()) ?? 0;
+      final value = parseResultCode(result);
       if (value < 0) {
-        throw StateError('Viewer rejected request');
+        final err = await controller
+            .runJavaScriptReturningResult(
+              '(() => { const e = window.__errors?.[$id] || ""; if (window.__results) delete window.__results[$id]; if (window.__errors) delete window.__errors[$id]; return e; })()',
+            )
+            .catchError((Object _) => '');
+        final detail = err.toString().replaceAll('"', '').trim();
+        throw StateError(
+          detail.isEmpty
+              ? 'Viewer rejected request'
+              : 'Viewer rejected request: $detail',
+        );
       }
       if (value > 0) {
+        await controller
+            .runJavaScript(
+              'if (window.__results) delete window.__results[$id]; if (window.__errors) delete window.__errors[$id]; void 0;',
+            )
+            .catchError((Object _) {});
         return;
       }
       await Future<void>.delayed(const Duration(milliseconds: 80));

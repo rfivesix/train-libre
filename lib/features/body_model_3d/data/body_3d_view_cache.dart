@@ -100,6 +100,7 @@ class Body3dViewCache extends ChangeNotifier with WidgetsBindingObserver {
     try {
       await (entry.starting ??= entry.boot(
         settings,
+        onControllerCreated: notifyListeners,
       )).timeout(const Duration(seconds: 15));
       await entry.waitForReady().timeout(const Duration(seconds: 15));
       if (!entry.ready) throw StateError('Incompatible 3D viewer');
@@ -116,8 +117,23 @@ class Body3dViewCache extends ChangeNotifier with WidgetsBindingObserver {
   bool isReady(Body3dSex sex) => _entries[sex]?.ready == true;
 
   /// Returns the controller synchronously if already created.
-  Body3dController? bridge(Body3dSex sex) => _entries[sex]?.bridge;
-  WebViewController? peek(Body3dSex sex) => _entries[sex]?.controller;
+  Body3dController? bridge(Body3dSex sex) {
+    final entry = _entries[sex];
+    return entry != null && entry.controllerCreated ? entry.bridge : null;
+  }
+
+  WebViewController? peek(Body3dSex sex) {
+    final entry = _entries[sex];
+    return entry != null && entry.controllerCreated ? entry.controller : null;
+  }
+
+  @visibleForTesting
+  static bool isReadyResult(Object? result) {
+    if (result == true) return true;
+    if (result is num) return result != 0;
+    final text = result?.toString().trim().replaceAll('"', '') ?? '';
+    return text == 'true' || (num.tryParse(text) ?? 0) != 0;
+  }
 
   /// Optional helper to start warming the controller ahead of time.
   void prewarm(Body3dSettings settings) {
@@ -142,6 +158,7 @@ class _WarmEntry {
   late final WebViewController controller;
   late final Body3dController bridge = WebViewBody3dController(controller);
   final Completer<void> _readyCompleter = Completer<void>();
+  bool controllerCreated = false;
   bool ready = false;
   Future<void>? starting;
   bool _booted = false;
@@ -150,7 +167,10 @@ class _WarmEntry {
 
   Future<void> waitForReady() => _readyCompleter.future;
 
-  Future<void> boot(Body3dSettings settings) async {
+  Future<void> boot(
+    Body3dSettings settings, {
+    VoidCallback? onControllerCreated,
+  }) async {
     if (_booted) return;
     _booted = true;
 
@@ -164,6 +184,8 @@ class _WarmEntry {
           },
         ),
       );
+    controllerCreated = true;
+    onControllerCreated?.call();
 
     final baseUri = await Local3dAssetServer.instance.ensureStarted();
     final target = baseUri.replace(
@@ -186,11 +208,11 @@ class _WarmEntry {
   Future<void> _pollReady() async {
     if (ready) return;
     try {
-      for (var i = 0; i < 60; i++) {
+      for (var i = 0; i < 140; i++) {
         final result = await controller.runJavaScriptReturningResult(
           'Boolean(window.hmr?.getCapabilities?.().api === 2 && window.hmr.loadExercise && window.hmr.suspend && window.hmr.setCustomColors && window.hmr.setSurface)',
         );
-        if (result == true || result == 'true') {
+        if (Body3dViewCache.isReadyResult(result)) {
           ready = true;
           if (!_readyCompleter.isCompleted) _readyCompleter.complete();
           return;

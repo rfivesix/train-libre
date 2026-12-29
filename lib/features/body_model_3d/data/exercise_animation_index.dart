@@ -18,6 +18,8 @@ class ExerciseAnimationIndex {
   final Map<String, ExerciseClipEntry> _clipsByExerciseId;
   final Map<String, List<String>> _leavesByMuscleId;
 
+  static ExerciseAnimationIndex? get cached => _cached;
+
   static Future<ExerciseAnimationIndex> load() {
     final current = _cached;
     if (current != null) return Future.value(current);
