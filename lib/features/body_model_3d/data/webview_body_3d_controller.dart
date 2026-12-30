@@ -50,6 +50,10 @@ class WebViewBody3dController implements Body3dController {
           const p = $payload;
           h.setTransparent?.(true);
           h.setPicking?.(Boolean(p.picking));
+          h.setCentre?.(Boolean(p.centre));
+          if (typeof p.speed === 'number' && p.speed > 0) {
+            h.setSpeed?.(p.speed);
+          }
           h.setMode?.(p.mode, typeof p.opacity === 'number' ? p.opacity : undefined);
           if (p.morphs) {
             if (h.setBodyComposition) {
@@ -116,10 +120,18 @@ class WebViewBody3dController implements Body3dController {
                 if (blobUrl) URL.revokeObjectURL(blobUrl);
               }
             }
-            if (h.play) {
-              h.play();
+            if (p.playing === false) {
+              if (h.pause) {
+                h.pause();
+              } else {
+                h.setPlaying?.(false);
+              }
             } else {
-              h.setPlaying?.(true);
+              if (h.play) {
+                h.play();
+              } else {
+                h.setPlaying?.(true);
+              }
             }
             const st = h.state?.();
             const clips = st?.file?.motion?.clips;
@@ -130,7 +142,7 @@ class WebViewBody3dController implements Body3dController {
             if (targetClip && !targetClip.loop && typeof dur === 'number' && dur > 0) {
               let atEndTicks = 0;
               window.__loopGuard = setInterval(() => {
-                if (document.hidden || window.__suspended) return;
+                if (document.hidden || window.__suspended || h.state?.()?.playing === false) return;
                 const cur = h.state?.()?.clip;
                 if (!cur) return;
                 if (cur.time >= dur - 0.02) {

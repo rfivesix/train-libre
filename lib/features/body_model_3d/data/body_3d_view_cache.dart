@@ -24,8 +24,15 @@ class Body3dViewCache extends ChangeNotifier with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     _background = state != AppLifecycleState.resumed;
-    for (final sex in _entries.keys) {
+    for (final sex in _entries.keys.toList()) {
       _visibility(sex);
+    }
+    if (state == AppLifecycleState.resumed) {
+      for (final sex in _entries.keys.toList()) {
+        if (_ownerStacks[sex]?.isNotEmpty == true && isReady(sex)) {
+          unawaited(checkAlive(sex));
+        }
+      }
     }
   }
 
@@ -53,13 +60,40 @@ class Body3dViewCache extends ChangeNotifier with WidgetsBindingObserver {
 
   void _evictIdle(Body3dSex sex) {
     if (_ownerStacks[sex]?.isNotEmpty == true || !isReady(sex)) return;
-    final unused = _entries.remove(sex)!;
-    unused.eviction?.cancel();
+    invalidate(sex, notify: false);
+  }
+
+  /// Drops the cached controller for [sex] (e.g. if the OS terminated the
+  /// underlying WebContent process while backgrounded) so the next attach
+  /// boots a fresh viewer cleanly.
+  void invalidate(Body3dSex sex, {bool notify = true}) {
+    final removed = _entries.remove(sex);
+    if (removed == null) return;
+    removed.eviction?.cancel();
     unawaited(
-      unused.bridge.dispose().catchError((Object error) {
+      removed.bridge.dispose().catchError((Object error) {
         debugPrint('3D release: $error');
       }),
     );
+    if (notify) notifyListeners();
+  }
+
+  /// Verifies that the warm WebView for [sex] still has a live `window.hmr`
+  /// runtime. If the OS killed the WebContent process in the background,
+  /// invalidates the dead entry and returns `false`.
+  Future<bool> checkAlive(Body3dSex sex) async {
+    final entry = _entries[sex];
+    if (entry == null || !entry.ready) return false;
+    try {
+      final result = await entry.controller
+          .runJavaScriptReturningResult(
+            'Boolean(window.hmr?.getCapabilities?.().api === 2)',
+          )
+          .timeout(const Duration(seconds: 2));
+      if (isReadyResult(result)) return true;
+    } catch (_) {}
+    invalidate(sex);
+    return false;
   }
 
   static final Body3dViewCache instance = Body3dViewCache._();
@@ -97,6 +131,11 @@ class Body3dViewCache extends ChangeNotifier with WidgetsBindingObserver {
   Future<WebViewController> getOrCreate(Body3dSettings settings) async {
     final sex = settings.sex;
     final entry = _entries.putIfAbsent(sex, () => _WarmEntry(sex));
+    if (entry.controllerCreated) {
+      // Ensure the current owner mounts the WebViewWidget immediately so iOS
+      // WKWebView does not throttle JS while detached during waitForReady().
+      notifyListeners();
+    }
     try {
       await (entry.starting ??= entry.boot(
         settings,

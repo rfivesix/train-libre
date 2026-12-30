@@ -18,6 +18,7 @@ enum Body3dPreset {
   standard('default'),
   athletic('athletic'),
   classic('classic'),
+  max('max'),
   custom('custom');
 
   const Body3dPreset(this.id);
@@ -68,6 +69,13 @@ enum Body3dPreset {
                 waist: -0.35,
                 hips: -0.10,
               );
+      case Body3dPreset.max:
+        return const Body3dMorphValues(
+          muscle: 1.25,
+          shoulders: 1.0,
+          waist: -0.30,
+          hips: -1.0,
+        );
       case Body3dPreset.custom:
         return Body3dPreset.athletic.valuesFor(sex);
     }

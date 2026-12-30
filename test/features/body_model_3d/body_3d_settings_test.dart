@@ -52,6 +52,18 @@ void main() {
       expect(settings.skinOpacity, 1.0);
       expect(settings.xrayOpacity, 0.0);
     });
+
+    test('provides exact Max physique preset values', () {
+      const expected = Body3dMorphValues(
+        muscle: 1.25,
+        shoulders: 1.0,
+        waist: -0.30,
+        hips: -1.0,
+      );
+      expect(Body3dPreset.fromId('max'), Body3dPreset.max);
+      expect(Body3dPreset.max.valuesFor(Body3dSex.male), expected);
+      expect(Body3dPreset.max.valuesFor(Body3dSex.female), expected);
+    });
   });
 
   group('Body3dSettingsService persistence', () {

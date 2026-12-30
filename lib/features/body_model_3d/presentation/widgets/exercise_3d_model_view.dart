@@ -92,6 +92,7 @@ class Exercise3dModelView extends StatefulWidget {
 
 class _Exercise3dModelViewState extends State<Exercise3dModelView> {
   static const _animationOptionId = '__animation__';
+  static const _speedOptions = <double>[0.25, 0.5, 1.0, 1.5, 2.0];
 
   final Object _ownerToken = Object();
   WebViewController? _controller;
@@ -102,6 +103,10 @@ class _Exercise3dModelViewState extends State<Exercise3dModelView> {
   bool _pendingForceReload = false;
   bool _useAnimation = true;
   bool _wasOwner = false;
+  bool _showCentre = false;
+  bool _paused = false;
+  double _speed = 1.0;
+  bool _recoveredOnce = false;
   String? _lastFramedKey;
 
   Body3dSex get _sex => widget.settings.sex;
@@ -136,6 +141,7 @@ class _Exercise3dModelViewState extends State<Exercise3dModelView> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.motionUrl != widget.motionUrl) {
       _useAnimation = widget.motionUrl != null;
+      _paused = false;
     }
     if (oldWidget.settings.sex != widget.settings.sex) {
       Body3dViewCache.instance.removeListener(_onCacheChanged);
@@ -146,6 +152,11 @@ class _Exercise3dModelViewState extends State<Exercise3dModelView> {
       _ready = false;
       _controller = null;
       _syncing = false;
+      _pushInFlight = false;
+      _pendingPush = false;
+      _pendingForceReload = false;
+      _wasOwner = false;
+      _recoveredOnce = false;
       _failed = false;
       unawaited(_attach());
       return;
@@ -184,6 +195,21 @@ class _Exercise3dModelViewState extends State<Exercise3dModelView> {
     final gainedOwnership = !_wasOwner && nowOwner;
     _wasOwner = nowOwner;
     final peeked = Body3dViewCache.instance.peek(_sex);
+    if (nowOwner &&
+        !Body3dViewCache.instance.isReady(_sex) &&
+        peeked == null &&
+        !_failed &&
+        _ready) {
+      // Cached WebView was invalidated (e.g. OS killed WebContent in background).
+      _ready = false;
+      _controller = null;
+      _syncing = false;
+      _pushInFlight = false;
+      _pendingPush = false;
+      _safeSetState();
+      unawaited(_attach());
+      return;
+    }
     if (nowOwner && peeked != null && _controller == null) {
       _controller = peeked;
     }
@@ -296,6 +322,7 @@ class _Exercise3dModelViewState extends State<Exercise3dModelView> {
     WebViewController controller, {
     required bool forceClipReload,
   }) async {
+    final sex = _sex;
     final s = widget.settings;
     final clipKey = _clipKey;
     final needsClipLoad =
@@ -322,6 +349,9 @@ class _Exercise3dModelViewState extends State<Exercise3dModelView> {
     final payload = jsonEncode({
       'transparent': true,
       'picking': widget.picking,
+      'centre': _showCentre,
+      'playing': !_paused,
+      'speed': _speed,
       'applyZoom': applyZoom,
       'targetSpanMeters': effectiveSpan,
       'targetY': targetY,
@@ -350,18 +380,35 @@ class _Exercise3dModelViewState extends State<Exercise3dModelView> {
     });
 
     try {
-      final bridge = Body3dViewCache.instance.bridge(_sex);
+      final bridge = Body3dViewCache.instance.bridge(sex);
       if (bridge == null) return;
       await bridge.apply(payload);
+      if (mounted && sex == _sex && controller == _controller) {
+        _recoveredOnce = false;
+      }
     } catch (e) {
       debugPrint('Exercise3dModelView state sync error: $e');
       if (!mounted ||
+          sex != _sex ||
           controller != _controller ||
-          !Body3dViewCache.instance.isOwner(_sex, _ownerToken)) {
+          !Body3dViewCache.instance.isOwner(sex, _ownerToken)) {
+        return;
+      }
+      final alive = await Body3dViewCache.instance.checkAlive(sex);
+      if (!mounted || sex != _sex) return;
+      if (!alive && !_recoveredOnce) {
+        _recoveredOnce = true;
+        _ready = false;
+        _controller = null;
+        _syncing = false;
+        _pushInFlight = false;
+        _pendingPush = false;
+        _safeSetState();
+        unawaited(_attach());
         return;
       }
       if (isClip && clipKey == _clipKey) {
-        Body3dViewCache.instance.setLastClipKey(_sex, null);
+        Body3dViewCache.instance.setLastClipKey(sex, null);
         _useAnimation = false;
         _pendingPush = true;
       } else if (!isClip) {
@@ -464,14 +511,80 @@ class _Exercise3dModelViewState extends State<Exercise3dModelView> {
                         ),
                       )
                     : Icon(
-                        _playingClip
-                            ? LucideIcons.play
-                            : LucideIcons.biceps_flexed,
+                        LucideIcons.biceps_flexed,
                         size: 20,
                         color: theme.colorScheme.onSurface,
                       ),
               ),
             ),
+          ),
+        ),
+        if (_playingClip) ...[
+          // Play / Pause button
+          IconButton(
+            tooltip: _paused
+                ? (isDe ? 'Abspielen' : 'Play')
+                : (isDe ? 'Pausieren' : 'Pause'),
+            visualDensity: VisualDensity.compact,
+            onPressed: _isBusy
+                ? null
+                : () {
+                    setState(() => _paused = !_paused);
+                    unawaited(_pushLiveState());
+                  },
+            icon: Icon(
+              _paused ? LucideIcons.play : LucideIcons.pause,
+              size: 20,
+              color: theme.colorScheme.onSurface,
+            ),
+          ),
+          // Speed dropdown
+          IgnorePointer(
+            ignoring: _isBusy,
+            child: PlatformAdaptivePopupMenu<double>(
+              enabled: !_isBusy,
+              selectedValue: _speed,
+              items: [
+                for (final speed in _speedOptions)
+                  PlatformAdaptivePopupMenuItem<double>(
+                    value: speed,
+                    label: '${speed == speed.roundToDouble() ? speed.toInt() : speed}×',
+                  ),
+              ],
+              onSelected: (value) {
+                setState(() => _speed = value);
+                unawaited(_pushLiveState());
+              },
+              icon: SizedBox(
+                width: 36,
+                height: 36,
+                child: Center(
+                  child: Icon(
+                    LucideIcons.gauge,
+                    size: 20,
+                    color: theme.colorScheme.onSurface,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+        // Center of mass toggle (default OFF)
+        IconButton(
+          tooltip: isDe ? 'Schwerpunkt' : 'Center of mass',
+          visualDensity: VisualDensity.compact,
+          onPressed: _isBusy
+              ? null
+              : () {
+                  setState(() => _showCentre = !_showCentre);
+                  unawaited(_pushLiveState());
+                },
+          icon: Icon(
+            _showCentre ? LucideIcons.locate_fixed : LucideIcons.locate_off,
+            size: 20,
+            color: _showCentre
+                ? theme.colorScheme.primary
+                : theme.colorScheme.onSurfaceVariant,
           ),
         ),
       ],

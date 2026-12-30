@@ -121,6 +121,10 @@ class BodyModelSettingsScreen extends StatelessWidget {
                   value: Body3dPreset.classic,
                   child: Text('Classic'),
                 ),
+                const DropdownMenuItem(
+                  value: Body3dPreset.max,
+                  child: Text('Max'),
+                ),
                 DropdownMenuItem(
                   value: Body3dPreset.custom,
                   child: Text(isDe ? 'Eigene' : 'Custom'),
