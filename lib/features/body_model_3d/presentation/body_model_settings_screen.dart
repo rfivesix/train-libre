@@ -286,6 +286,13 @@ class BodyModelSettingsScreen extends StatelessWidget {
               title: isDe ? 'Gewichte & Geräte' : 'Weights & Equipment',
             ),
             const SizedBox(height: DesignConstants.spacingS),
+            Text(
+              isDe
+                  ? 'Ohne persönlichen Rekord gelten diese Einstellungen. Sonst zeigt die Animation den schwersten abgeschlossenen Arbeitssatz. Bei zwei Kurzhanteln wird das Gesamtgewicht halbiert.'
+                  : 'These defaults apply until you have a personal record. Animations then use your heaviest completed working set. Two dumbbells split the total weight equally.',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            const SizedBox(height: DesignConstants.spacingS),
             PlatformAdaptiveDropdownFormField<Body3dDumbbellFormat>(
               value: settings.equipment.dumbbellFormat,
               decoration: InputDecoration(

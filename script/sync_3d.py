@@ -49,6 +49,15 @@ with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
         shutil.copyfile(rig / "LICENSE", stage / "rig-license.txt")
     else:
         shutil.copytree(dest, stage, ignore=shutil.ignore_patterns("animations"))
+    # Share the exact equipment builder with the offline catalog explorer.
+    shutil.copyfile(db / "web/gym-equipment.js", stage / "gym-equipment.js")
+    index = stage / "index.html"
+    html = index.read_text()
+    tag = '<script src="./gym-equipment.js"></script>'
+    if tag not in html:
+        if "</head>" not in html:
+            sys.exit("Missing viewer head")
+        index.write_text(html.replace("</head>", tag + "\n  </head>", 1))
     build_animations(output_dir=stage / "animations")
     package(root / "checks", stage)
     files = hashes(stage)

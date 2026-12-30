@@ -11,6 +11,7 @@ import '../../../../services/profile_service.dart';
 import '../../../../util/design_constants.dart';
 import '../../../body_model_3d/data/body_3d_settings_service.dart';
 import '../../../body_model_3d/data/exercise_animation_index.dart';
+import '../../../body_model_3d/data/exercise_record_load.dart';
 import '../../../body_model_3d/domain/body_3d_settings.dart';
 import '../../../body_model_3d/presentation/widgets/exercise_3d_model_view.dart';
 import '../../domain/body_slug_mapper.dart';
@@ -144,19 +145,31 @@ class ExerciseMuscleBodyView extends StatelessWidget {
                 .structureIdsForMuscleIds(secondaryLabels)
                 .where((id) => !primaryIds.contains(id))
                 .toList(growable: false);
-            return Exercise3dModelView(
-              fallback: fallback,
-              settings: body3dSettings,
-              height: 320,
-              showControls: true,
-              motionUrl: clip?.motionUrl(body3dSettings.sex.id),
-              clipName: clip?.clipName,
-              targetSpanMeters: clip?.span,
-              targetY: clip?.targetY,
-              roles: {
-                if (primaryIds.isNotEmpty) 'drives': primaryIds,
-                if (secondaryIds.isNotEmpty) 'assists': secondaryIds,
+            final records = context.watch<ExerciseRecordLoad?>();
+            final id = clip == null ? null : exercise.uuid;
+            return StreamProvider<double?>(
+              key: ValueKey(id),
+              initialData: null,
+              create: (_) => id == null ? null : records?.watch(id),
+              catchError: (_, error) {
+                debugPrint('3D record unavailable: $error');
+                return null;
               },
+              builder: (context, _) => Exercise3dModelView(
+                recordKg: context.watch<double?>(),
+                fallback: fallback,
+                settings: body3dSettings,
+                height: 320,
+                showControls: true,
+                motionUrl: clip?.motionUrl(body3dSettings.sex.id),
+                clipName: clip?.clipName,
+                targetSpanMeters: clip?.span,
+                targetY: clip?.targetY,
+                roles: {
+                  if (primaryIds.isNotEmpty) 'drives': primaryIds,
+                  if (secondaryIds.isNotEmpty) 'assists': secondaryIds,
+                },
+              ),
             );
           },
         ),

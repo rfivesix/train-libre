@@ -100,73 +100,7 @@ class WebViewBody3dController implements Body3dController {
                 try {
                   const resp = await fetch(p.motionUrl);
                   if (resp.ok) {
-                    const motion = await resp.json();
-                    const eq = p.equipment;
-                    const setups = motion && motion.setups ? motion.setups : {};
-                    for (const [name, setup] of Object.entries(setups)) {
-                      let props = setup && Array.isArray(setup.props) ? setup.props : null;
-                      if (!props) continue;
-                      if (name === 'barbell_deadlift' || name === 'barbell_deadlift_deficit' || name === 'barbell_squat' || name === 'incline_bench_bb') {
-                        const count = Math.round(Math.min(6, Math.max(1, Number(eq.barbellPlates) || 2)));
-                        props = props.filter((pr) => !String(pr.id || '').startsWith('plate_'));
-                        for (const [side, sign] of [['r', -1], ['l', 1]]) {
-                          for (let i = 0; i < count; i++) {
-                            props.push({
-                              id: 'plate_' + (i + 1) + '_' + side,
-                              kind: 'cylinder',
-                              attach: ['palm_r', 'palm_l'],
-                              at: [sign * (0.706 + i * 0.052), 0, 0],
-                              axis: 'x',
-                              radius: 0.225,
-                              length: 0.05,
-                              finish: 'rubber',
-                              edge: 0.006,
-                            });
-                          }
-                        }
-                      }
-                      if (name === 'dumbbells_pair' || name === 'incline_bench_db' || name === 'upright_bench_db' || name === 'dumbbell_sumo_vertical') {
-                        const radius = Math.min(0.16, Math.max(0.06, Number(eq.dumbbellRadius) || 0.09));
-                        const length = Math.min(0.18, Math.max(0.04, Number(eq.dumbbellLength) || 0.075));
-                        const handleHalf = name === 'dumbbell_sumo_vertical' ? 0.098 : 0.073;
-                        for (const pr of props) {
-                          if (!String(pr.id || '').startsWith('db_head_')) continue;
-                          const sign = pr.at && pr.at[0] < 0 ? -1 : 1;
-                          pr.radius = radius;
-                          pr.length = length;
-                          if (Array.isArray(pr.at)) {
-                            pr.at[0] = sign * (handleHalf + length / 2);
-                          }
-                        }
-                      }
-                      if (name === 'cable_tower_high_bar' || name.startsWith('dual_cable_crossover')) {
-                        const stack = Math.round(Math.min(20, Math.max(1, Number(eq.stackPlates) || 6)));
-                        const sides = name === 'dual_cable_crossover_single'
-                          ? ['_r']
-                          : name.startsWith('dual_cable_crossover')
-                            ? ['_r', '_l']
-                            : [''];
-                        for (const side of sides) {
-                          const cable = side ? 'cable' + side : 'cable_main';
-                          for (let i = 1; i <= 20; i++) {
-                            const plate = props.find((pr) => pr.id === 'stack_plate_' + i + side);
-                            if (!plate) continue;
-                            if (i > 20 - stack) {
-                              plate.slide = {
-                                cable,
-                                axis: 'y',
-                                ratio: side ? 0.45 : 0.5,
-                                rest: side ? 0.45 : 0.68,
-                                max: side ? 0.72 : 0.75,
-                              };
-                            } else {
-                              delete plate.slide;
-                            }
-                          }
-                        }
-                      }
-                      setup.props = props;
-                    }
+                    const motion = window.configurePreviewEquipment(await resp.json(), p.equipment);
                     blobUrl = URL.createObjectURL(new Blob([JSON.stringify(motion)], { type: 'application/json' }));
                     loadUrl = blobUrl;
                   }

@@ -35,6 +35,7 @@ class Exercise3dModelView extends StatefulWidget {
     required this.settings,
     this.height = 320,
     this.motionUrl,
+    this.recordKg,
     this.clipName,
     this.targetY,
     this.fallback,
@@ -53,6 +54,7 @@ class Exercise3dModelView extends StatefulWidget {
   /// Optional relative clip URL (e.g. `./animations/clips/475-pull-up.json`).
   /// When provided, the figure loops this animation seamlessly ("GIF mode").
   final String? motionUrl;
+  final double? recordKg;
   final String? clipName;
 
   /// Optional equipment setup name (`pullup_bar`, `rings`, `wall`, `dip_bars`,
@@ -115,7 +117,7 @@ class _Exercise3dModelViewState extends State<Exercise3dModelView> {
 
   String? get _clipKey => !_playingClip
       ? null
-      : '${widget.motionUrl}|${widget.clipName ?? ''}|${widget.showClipUse}|${widget.settings.equipment.cacheKey}';
+      : '${widget.motionUrl}|${widget.clipName ?? ''}|${widget.showClipUse}|${widget.settings.equipment.cacheKey}|${widget.recordKg}';
 
   @override
   void initState() {
@@ -336,7 +338,10 @@ class _Exercise3dModelViewState extends State<Exercise3dModelView> {
       'motionUrl': widget.motionUrl,
       'clipName': widget.clipName,
       'showClipUse': widget.showClipUse,
-      'equipment': s.equipment.toViewerJson(),
+      'equipment': {
+        ...s.equipment.toViewerJson(),
+        if (isClip && widget.recordKg != null) 'recordKg': widget.recordKg,
+      },
       'pose': _effectivePoseId,
       'roles': isClip
           ? const <String, List<String>>{}

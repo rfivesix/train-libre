@@ -187,6 +187,9 @@ class _WarmEntry {
     controllerCreated = true;
     onControllerCreated?.call();
 
+    // Pinches belong to the 3D camera. WebView page zoom would enlarge
+    // the already rasterized canvas and leave the underlying camera unchanged.
+    await controller.enableZoom(false);
     final baseUri = await Local3dAssetServer.instance.ensureStarted();
     final target = baseUri.replace(
       path: '/index.html',

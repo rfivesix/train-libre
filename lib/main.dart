@@ -34,6 +34,7 @@ import 'features/app/presentation/app_initializer_screen.dart';
 import 'services/experience_level_service.dart';
 import 'services/profile_service.dart';
 import 'features/body_model_3d/data/body_3d_settings_service.dart';
+import 'features/body_model_3d/data/exercise_record_load.dart';
 import 'services/training_autonomy_service.dart';
 import 'services/unit_service.dart';
 import 'features/workout/domain/services/workout_progression_service.dart';
@@ -363,6 +364,7 @@ Future<void> launchApp(db.AppDatabase database, SharedPreferences prefs,
       ),
       child: MultiProvider(
         providers: [
+          Provider.value(value: ExerciseRecordLoad(database)),
           Provider<DiaryReminderService>(
             create: (_) => DiaryReminderService(database),
             dispose: (_, service) => service.dispose(),
